@@ -15,6 +15,7 @@ lon = 31.2
 [[regions]]
 id = "sinai"
 name = { en = "Sinai and the wilderness", it = "Sinai e deserto" }
+short = { en = "Sinai", it = "Sinai" }
 aliases = ["Wilderness", "Deserto"]
 lat = 29.5
 lon = 33.9
@@ -28,6 +29,7 @@ lon = 35.5
 [[regions]]
 id = "canaan"
 name = { en = "Canaan / Land of Israel", it = "Canaan / Terra d’Israele" }
+short = { en = "Canaan", it = "Canaan" }
 aliases = ["Israel", "Israele", "Promised Land", "Terra Promessa"]
 lat = 31.8
 lon = 35.2
@@ -35,6 +37,7 @@ lon = 35.2
 [[regions]]
 id = "judah"
 name = { en = "Judah (Judea)", it = "Giuda (Giudea)" }
+short = { en = "Judah", it = "Giuda" }
 parent = "canaan"
 aliases = ["Judea", "Giudea", "Jerusalem", "Gerusalemme"]
 lat = 31.7
@@ -43,6 +46,7 @@ lon = 35.1
 [[regions]]
 id = "samaria"
 name = { en = "Samaria (northern kingdom of Israel)", it = "Samaria (regno settentrionale d’Israele)" }
+short = { en = "Samaria", it = "Samaria" }
 parent = "canaan"
 lat = 32.3
 lon = 35.2
@@ -57,6 +61,7 @@ lon = 35.4
 [[regions]]
 id = "transjordan"
 name = { en = "East of the Jordan (Moab, Ammon, Edom, Gilead)", it = "A est del Giordano (Moab, Ammon, Edom, Galaad)" }
+short = { en = "East of the Jordan", it = "A est del Giordano" }
 aliases = ["Plains of Moab", "Pianure di Moab"]
 lat = 31.5
 lon = 35.9
@@ -64,6 +69,7 @@ lon = 35.9
 [[regions]]
 id = "phoenicia"
 name = { en = "Phoenicia (Tyre and Sidon)", it = "Fenicia (Tiro e Sidone)" }
+short = { en = "Phoenicia", it = "Fenicia" }
 aliases = ["Tyre", "Tiro", "Sidon", "Sidone", "Lebanon"]
 lat = 34.12
 lon = 35.65
@@ -74,6 +80,7 @@ notes = "A narrow coastal strip between Syria and Israel, east to the Lebanon mo
 [[regions]]
 id = "aram"
 name = { en = "Aram (Syria)", it = "Aram (Siria)" }
+short = { en = "Aram", it = "Aram" }
 aliases = ["Syria", "Siria", "Haran", "Paddan-aram", "Damascus", "Antioch"]
 lat = 35.5
 lon = 37.5
@@ -87,6 +94,7 @@ lon = 44.0
 [[regions]]
 id = "babylonia"
 name = { en = "Babylonia (Chaldea)", it = "Babilonia (Caldea)" }
+short = { en = "Babylonia", it = "Babilonia" }
 parent = "mesopotamia"
 aliases = ["Babylon", "Babilonia", "Ur", "Chaldea", "Caldea"]
 lat = 32.5
@@ -124,6 +132,7 @@ lon = 30.0
 [[regions]]
 id = "greece"
 name = { en = "Macedonia and Achaia (Greece)", it = "Macedonia e Acaia (Grecia)" }
+short = { en = "Greece", it = "Grecia" }
 parent = "greco-roman-world"
 aliases = ["Corinth", "Corinto", "Macedonia", "Achaia", "Acaia"]
 lat = 39.5
@@ -132,6 +141,7 @@ lon = 22.5
 [[regions]]
 id = "italy"
 name = { en = "Italy (Rome)", it = "Italia (Roma)" }
+short = { en = "Italy", it = "Italia" }
 parent = "greco-roman-world"
 aliases = ["Rome", "Roma"]
 lat = 41.9

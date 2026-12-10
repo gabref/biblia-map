@@ -14,6 +14,7 @@ pub(super) fn regions(ctx: &Context) -> Vec<Region> {
          regions.push(Region {
             id: id.clone(),
             name: ctx.text(&region.name),
+            short: region.short.as_ref().map(|text| ctx.text(text)),
             aliases: region.aliases.0.clone(),
             parent: region.parent.clone(),
             top: ctx.top_region(id).to_owned(),

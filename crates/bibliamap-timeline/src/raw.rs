@@ -361,6 +361,8 @@ pub struct Region {
    #[serde(default)]
    pub former_ids: ScalarList,
    pub name: Text,
+   /// Shorter name for the chart's gutter and chips, e.g. "Samaria" for the northern kingdom's region.
+   pub short: Option<Text>,
    pub parent: Option<String>,
    /// Map colour from the shared palette.
    pub color: Option<String>,

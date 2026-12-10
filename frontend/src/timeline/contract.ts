@@ -170,6 +170,8 @@ export interface TimelineManifest {
 export interface Region extends EntryMeta {
    id: string;
    name: LangText;
+   /** Shorter name for the gutter, chips and headings; the full name stays in titles and labels. */
+   short: LangText | null;
    aliases: string[];
    parent: string | null;
    top: string;

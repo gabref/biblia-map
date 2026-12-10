@@ -1802,6 +1802,10 @@ fn check_region(checker: &mut Checker, src: Src, region: &raw::Region, defaults:
    let what = format!("region `{id}`");
 
    checker.check_text(&region.name, &format!("{what} name"), at);
+   if let Some(short) = &region.short {
+      checker.check_text(short, &format!("{what} short"), at);
+      check_shorter(checker, short, &region.name, &what, at);
+   }
    checker.check_color(&region.color, at);
    checker.check_meta(
       defaults,
@@ -3957,6 +3961,26 @@ importance = "major"
       let (errors, _) = group("{ it = \"Medo-Persia\" }");
       assert!(
          has(&errors, "short `Medo-Persia` has no English text"),
+         "{errors:?}"
+      );
+   }
+
+   #[test]
+   fn a_region_short_name_is_shorter_than_its_name() {
+      let region = |short: &str| {
+         let text = format!(
+            "[[regions]]\nid = \"samaria-north\"\nname = {{ en = \"Samaria (northern kingdom of Israel)\", it = \"Samaria (regno settentrionale d'Israele)\" }}\nshort = {short}\n"
+         );
+         check(&[("regions/more.toml", FileKind::Regions, &text)])
+      };
+      let (errors, _) = region("{ en = \"Samaria\", it = \"Samaria\" }");
+      assert!(errors.is_empty(), "{errors:?}");
+      let (errors, _) = region("{ en = \"Samaria (northern kingdom of Israel)\", it = \"Samaria\" }");
+      assert!(
+         has(
+            &errors,
+            "region `samaria-north` short `Samaria (northern kingdom of Israel)` (en) is not shorter"
+         ),
          "{errors:?}"
       );
    }

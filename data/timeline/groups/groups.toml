@@ -12,6 +12,7 @@ confidence = "medium"
 [[groups]]
 id = "united-kingdom-of-israel"
 name = { en = "United kingdom of Israel", it = "Regno unito d’Israele" }
+short = { en = "United Israel", it = "Israele unito" }
 kind = "kingdom"
 when = "1117-997 BCE"
 region = "canaan"
@@ -126,6 +127,7 @@ notes = "Start = 27 BCE, when Octavian was proclaimed Augustus and became empero
 [[groups]]
 id = "kingdom-of-tyre"
 name = { en = "Kingdom of Tyre", it = "Regno di Tiro" }
+short = { en = "Tyre", it = "Tiro" }
 aliases = ["Phoenicia"]
 kind = "kingdom"
 region = "phoenicia"
@@ -138,6 +140,7 @@ notes = "The verses show a king of Tyre allied with David and Solomon. Sidon, fr
 [[groups]]
 id = "kingdom-of-aram-damascus"
 name = { en = "Syria of Damascus (Aram)", it = "Siria di Damasco (Aram)" }
+short = { en = "Damascus", it = "Damasco" }
 kind = "kingdom"
 region = "aram"
 place = "damascus"
@@ -149,6 +152,7 @@ notes = "The kingdom whose kings Ben-hadad, Hazael and Rezin the verses name, wi
 [[groups]]
 id = "kingdom-of-moab"
 name = { en = "Kingdom of Moab", it = "Regno di Moab" }
+short = { en = "Moab", it = "Moab" }
 kind = "kingdom"
 region = "transjordan"
 refs = ["2 Sam 8:2", "2 Ki 3:4-27"]
@@ -159,6 +163,7 @@ notes = "Moab paid tribute to David and later to Ahab, and rebelled under Mesha.
 [[groups]]
 id = "kingdom-of-edom"
 name = { en = "Kingdom of Edom", it = "Regno di Edom" }
+short = { en = "Edom", it = "Edom" }
 kind = "kingdom"
 refs = ["2 Sam 8:13-14", "2 Ki 8:20-22", "2 Ki 16:6"]
 confidence = "medium"
@@ -168,6 +173,7 @@ notes = "Garrisoned by David, it revolted against Judah in Jehoram’s day and s
 [[groups]]
 id = "kingdom-of-ammon"
 name = { en = "Kingdom of Ammon", it = "Regno di Ammon" }
+short = { en = "Ammon", it = "Ammon" }
 kind = "kingdom"
 region = "transjordan"
 refs = ["2 Sam 10:1-2", "2 Sam 12:26-31"]

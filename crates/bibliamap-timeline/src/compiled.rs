@@ -375,6 +375,7 @@ pub struct Manifest {
 pub struct Region {
    pub id: String,
    pub name: LangText,
+   pub short: Option<LangText>,
    pub aliases: Vec<String>,
    pub parent: Option<String>,
    pub top: String,

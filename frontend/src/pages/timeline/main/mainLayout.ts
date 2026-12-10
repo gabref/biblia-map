@@ -601,8 +601,10 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
    const labels = backdropLabels(ticks, row0, spanEnds, locale);
    if (!fill) return { plates, marks, bars, labels };
    const skip = new Set([ ...spanEnds, ...selectedTick.keys() ]);
+   // C.E. labels and plates: a plate counts where its text names C.E. ("2 B.C.E.–33 C.E."), from its left edge.
+   const bceWord = tickLabel(0, locale, true).replace(/^1\s*/, ''), ceWord = tickLabel(1, locale, true).replace(/^1\s*/, '');
    const ce = [ ...labels.filter(t => t.zone === 'main' && t.year > 0 && t.label).map(t => t.x),
-      ...plates.filter(p => p.year !== undefined && p.year > 0).map(p => p.x) ];
+      ...plates.filter(p => p.text.split(bceWord).join('').includes(ceWord)).map(p => plateBox(p)[0]) ];
    // The zoom's fill and the busy years left over, then the era (it may drop a label next to the change of era), then
    // round years in the holes the plates and the era opened, with the era where a label there must name it.
    const filled = placeFill(labels, [ ...fill.years, ...fill.spare.filter(y => y.kind === 'notable') ], { boxes: row0, skip });

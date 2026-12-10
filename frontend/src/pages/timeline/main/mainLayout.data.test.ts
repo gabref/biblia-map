@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { span } from '../../../timeline/__fixtures__/all/core';
 import type { Axis, Chapter } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
@@ -92,12 +93,14 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
       const selected = [ -1 ];
       const notable = notableFromCounts(map);
       const ticks = scale.ticks(30, 'en', { minor: true, eraOnEvery: false, selected, notable });
-      const items = [ { key: 'f', chapter: 'luke-2', color: 'var(--select)', weight: 700, year: selected[0] } ];
+      // The referred axis also gets a span across the change of era, whose plate names both eras.
+      const items = [ { key: 'f', chapter: 'luke-2', color: 'var(--select)', weight: 700, year: selected[0] },
+         ...(axisIndex ? [ { key: 's', chapter: 'luke-2', color: 'var(--select)', weight: 700, when: span(-1, 33) } ] : []) ];
       const fill = axisFill(scale.ticks(30, 'en', { minor: true, eraOnEvery: false, notable }), { busy: notableFromCounts(map, 1), scale, locale: 'en' });
       const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { ...fill, every } });
       const all = [ ...layout.labels.filter(t => t.label && t.zone === 'main').map(t => ({ x: t.x, text: t.label, plate: false })),
          ...layout.plates.filter(p => p.row === 0).map(p => ({ x: p.x, text: p.text, plate: true })) ].sort((a, b) => a.x - b.x);
-      const isCe = (text: string) => text.endsWith('C.E.') && !text.includes('B.C.E.');
+      const isCe = (text: string) => text.split('B.C.E.').join('').includes('C.E.');
       const bare = (text: string) => /^\d+$/.test(text);
       all.forEach((label, i) => {
          if (!isCe(label.text) || i === 0) return;

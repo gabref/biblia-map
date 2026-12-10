@@ -118,7 +118,7 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
    }, [rows, all]);
    const year = parseYear(useViewParam('year')) ?? years[0] ?? null;
    // Years many prophecies land on: labelled first on the fan's axis and in the band's gutter (owner rule 2026-12-09).
-   const notable = useMemo(() => notableFromCounts(landingCounts(rows)), [rows]);
+   const notable = useMemo(() => notableFromCounts(landingCounts(rows, true)), [rows]);
    const hits = useMemo(() => mode === 'fan' ? all.filter(h => h.prophecy === prophecy)
       : all.filter(h => year !== null && landingYear(h.fulfilment) === year), [all, mode, prophecy, year]);
    const [isolated, setIsolated] = useState<string | null>(null);

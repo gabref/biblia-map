@@ -5,7 +5,7 @@ import type { Chapter, Prophecy } from '../../../timeline/contract';
 import { useResolvedEntry } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { whenBounds } from '../../../timeline/format/dates';
+import { formatRange, whenBounds } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
@@ -21,7 +21,7 @@ import { WindowTrack } from '../../../timeline/ui/WindowTrack';
 import { usePinchWindow, useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
-import { BAND, bandDateWindow, bandGutterLabels, bandLayout, landingYear, type ChartWindow } from './fanLayout';
+import { BAND, bandDateWindow, bandGutterLabels, bandLayout, singleYear, type ChartWindow } from './fanLayout';
 import { axisYear, dateText } from './prophecyText';
 
 function WriterName({ id, store }: { id: string; store: TimelineStore }) {
@@ -81,7 +81,7 @@ export function CanonBand({ store, selected, onSelect, notable }: {
          const left = Math.max(0, Math.min(count - size, Math.round(lo + (oldSpan - size) * (value - lo) / oldSpan)));
          return size === count ? null : [left, left + size];
       } }, narrow);
-   const { visible, columns, marks, dateLabels } = useMemo(() => {
+   const { visible, columns, marks, dateLabels, yOf } = useMemo(() => {
       const eras = store.eras().flatMap(e => {
          const { lo, hi } = whenBounds(e.when);
          return lo !== null && hi !== null ? [{ lo, hi }] : [];
@@ -95,15 +95,25 @@ export function CanonBand({ store, selected, onSelect, notable }: {
       // The gutter's years (P-1, item 7): spaced by line height, the selected prophecy's landing years exact and first.
       const [ lo, hi ] = domain ?? [ axis.start, axis.end ];
       const entry = selected ? store.get(selected) : null;
-      const landings = entry?.kind === 'prophecy' ? entry.row.fulfilments.flatMap(f => {
-         const year = f.future ? null : landingYear(f);
-         return year === null ? [] : [ year ];
-      }) : [];
-      const dateLabels = bandGutterLabels({ lo, hi, y: year => mainScale.x(year), selected: landings, notable,
+      // Exact years only (exact or circa, a period's ends); a "between" date is a range, never one year (PM ruling).
+      const landings: number[] = [], ranges: Array<[ number, number ]> = [];
+      for (const f of entry?.kind === 'prophecy' ? entry.row.fulfilments : []) {
+         if (f.future || !f.when) continue;
+         if ('from' in f.when) {
+            for (const edge of [ f.when.from, f.when.to ]) { const year = singleYear(edge); if (year !== null) landings.push(year); }
+            continue;
+         }
+         const year = singleYear(f.when);
+         if (year !== null) landings.push(year);
+         else if (f.when.q === 'between' && f.when.lo !== null && f.when.hi !== null) ranges.push([ f.when.lo, f.when.hi ]);
+      }
+      const dateLabels = bandGutterLabels({ lo, hi, y: year => mainScale.x(year), selected: landings, ranges, notable,
          eras: eras.flatMap(era => [ era.lo, era.hi ]) }).map(label => ({ ...label, x: label.y }));
-      return { visible, dateLabels, ...bandLayout(visible, [start, end], main) };
+      const yOf = (year: number) => mainScale.x(year);
+      return { visible, dateLabels, yOf, ...bandLayout(visible, [start, end], main) };
    }, [chapters, start, end, store, full, selected, notable]);
    const summary = t('timeline.prophecies.bandAlt', { count: visible.length });
+   const gutterText = (tick: { year: number; range?: [ number, number ] }) => tick.range ? formatRange(...tick.range, locale) : axisYear(tick.year, locale);
    const firstChapter = visible[0], last = visible.at(-1);
    const label = full || !firstChapter || !last ? t('timeline.prophecies.bandAll') :
       chapterName(firstChapter.id, store, locale) + '–' + (firstChapter.book === last.book ? last.chapter : chapterName(last.id, store, locale));
@@ -175,10 +185,14 @@ export function CanonBand({ store, selected, onSelect, notable }: {
          hostProps={{ className: 'pf-drawing pf-band', onPointerLeave: hover.leave }}>
          <svg viewBox={`0 0 ${BAND.W} ${BAND.H}`} role="img" aria-label={summary}>
             <g pointerEvents="none">
-         {dateLabels.map(tick => <g key={tick.year}>
+         {dateLabels.map(tick => <g key={tick.year} data-kind={tick.kind}>
+            {/* A range (a "between" date, or selected years a line apart) is a light band, never one exact year. */}
+            {tick.range && <rect x={BAND.GUTTER} width={BAND.BW} y={BAND.FY + (yOf(tick.range[0]) ?? tick.x)}
+               height={Math.max(1, (yOf(tick.range[1]) ?? tick.x) - (yOf(tick.range[0]) ?? tick.x))} fill="var(--select)" opacity={0.12} />}
             <text className="pf-band-date" x={BAND.GUTTER - 10} y={BAND.FY + tick.x + 4} textAnchor="end"
-               fontWeight={tick.kind === 'selected' ? 700 : undefined}>{axisYear(tick.year, locale)}</text>
-            <path d={`M${BAND.GUTTER} ${BAND.FY + tick.x}h${BAND.BW}`} stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--line)'} /></g>)}
+               fontWeight={tick.kind === 'selected' || tick.kind === 'range' ? 700 : undefined}>{gutterText(tick)}</text>
+            <path d={`M${BAND.GUTTER} ${BAND.FY + tick.x}h${BAND.BW}`} stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--line)'}
+               strokeDasharray={tick.kind === 'range' ? '3 3' : undefined} /></g>)}
             </g>
             <WindowTrack width={BAND.W} start={BAND.GUTTER} end={BAND.GUTTER + BAND.BW}>
                {staticLayer}
@@ -188,7 +202,7 @@ export function CanonBand({ store, selected, onSelect, notable }: {
          </svg>
          {/* Scroll mode: the gutter's years stay at the left edge while the band scrolls (design 4.2). */}
          <div className="tl-lane-labels">{dateLabels.map(tick => <span key={tick.year} className="tl-lane-label" aria-hidden="true"
-            style={laneLabelStyle(BAND.FY + tick.x - 8, BAND.W)}>{axisYear(tick.year, locale)}</span>)}</div>
+            style={laneLabelStyle(BAND.FY + tick.x - 8, BAND.W)}>{gutterText(tick)}</span>)}</div>
          {hover.card && hovered && <HoverCard {...hover.card} viewWidth={drawing.current!.clientWidth} viewHeight={drawing.current!.clientHeight}>
             <strong>{chapterName(hovered.id, store, locale)}</strong><span>{dateText(hovered.written, locale)}</span>
             <span>{hovered.writers.length ? hovered.writers.map((id, i) => <Fragment key={id}>

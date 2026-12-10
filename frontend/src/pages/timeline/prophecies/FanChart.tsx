@@ -114,7 +114,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       const ticks = scale.ticks(FAN_TICK_MIN_PX, locale, { selected: selection.years, notable, eraOnEvery });
       return fanSpanLabels(ticks, selection.spans, (a, b) => formatRange(a, b, locale), scale.mainStart, scale.end);
    }, [scale, locale, selection, notable, eraOnEvery]);
-   const rowsExtra = axisRowsExtra(axisMarks.ticks.filter(tick => tick.kind === 'selected'), TICK_ROW_PX);
+   const rowsExtra = axisRowsExtra([ ...axisMarks.ticks.filter(tick => tick.kind === 'selected'), ...axisMarks.ranges ], TICK_ROW_PX);
    const height = fanHeight(mode, hits.length, rowsExtra);
    const segments = useMemo(() => {
       const segments = buildPeriodSegments(store.eras(), locale, bounds);
@@ -206,8 +206,10 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       return <g pointerEvents="none">
          {ticks.filter(tick => tick.label).map(tick =>
             <path key={tick.year} d={`M${tick.x} 28V${height - 8}`} stroke="var(--line)" opacity={0.5} />)}
-         {main && selection.spans.map(span => <path key={span.lo} className="pf-axis-span" d={`M${span.a} ${FAN.Y_LAND}H${span.b}`}
-            stroke="var(--select)" strokeWidth={3} />)}
+         {/* A period's bar is solid; a "between" date's is dashed and lighter: it is uncertain (PM ruling). */}
+         {main && selection.spans.map(span => <path key={span.lo + ':' + span.hi} className="pf-axis-span" data-uncertain={span.uncertain ? '' : undefined}
+            d={`M${span.a} ${FAN.Y_LAND}H${span.b}`} stroke="var(--select)" strokeWidth={span.uncertain ? 2 : 3}
+            strokeDasharray={span.uncertain ? '3 3' : undefined} opacity={span.uncertain ? 0.6 : undefined} />)}
          {ticks.map(tick => tick.kind === 'selected' ? <g key={tick.year} data-tick={tick.year} data-landing-year="">
             <path d={`M${tick.x} ${FAN.Y_LAND + 2}v8`} stroke="var(--select)" strokeWidth={1.6} />
             {tick.label && <text x={tick.x} y={FAN.Y_LAND + 19 + (tick.row ?? 0) * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
@@ -215,7 +217,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
             : <g key={tick.year} data-tick={tick.year}>
             <path d={`M${tick.x} ${FAN.Y_LAND}v5`} stroke="var(--ink-2)" />
             {tick.label && <text x={tick.x} y={FAN.Y_LAND + 19} textAnchor={tick.anchor ?? 'middle'}>{tick.label}</text>}</g>)}
-         {main && axisMarks.ranges.map(range => <text key={range.text} data-landing-year="" className="pf-axis-range" x={range.x}
+         {main && axisMarks.ranges.map(range => <text key={range.text} data-landing-year="" data-uncertain={range.uncertain ? '' : undefined} className="pf-axis-range" x={range.x}
             y={FAN.Y_LAND + 19 + range.row * TICK_ROW_PX} textAnchor={range.anchor} fontWeight={700}>{range.text}</text>)}
          {!main && future !== null && <g data-landing-year="">
             <path d={`M${future} ${FAN.Y_LAND + 2}v8`} stroke="var(--select)" strokeWidth={1.6} />

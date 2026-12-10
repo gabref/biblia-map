@@ -1,6 +1,6 @@
 import { linkVertical } from 'd3-shape';
-import type { Axis, Chapter, Fulfilment, FulfilmentKind, Prophecy, When } from '../../../timeline/contract';
-import { whenBounds, whenMid } from '../../../timeline/format/dates';
+import type { Axis, Chapter, Fulfilment, FulfilmentKind, Instant, Prophecy, When } from '../../../timeline/contract';
+import { isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { EraSpan, Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { labelBox, roundYears, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
@@ -145,29 +145,56 @@ export const FAN_TICK_MIN_PX = 30;
 export const SPAN_ENDS_PX = 140;
 /** A bold label is a little wider than `textWidth` measures for regular text. */
 const BOLD = 1.08;
-/** A span landing of the selected prophecy, as a bar on the axis between `a` and `b` (main zone only). */
-export interface AxisSpan { lo: number; hi: number; a: number; b: number; wide: boolean }
-export interface RangeLabel { x: number; text: string; anchor: TickAnchor; row: number }
+/**
+ * A range landing of the selected prophecy, as a bar on the axis between `a` and `b` (main zone only): a period
+ * (from/to) or, `uncertain`, a "between" date, which is never shown as one exact year (PM ruling).
+ */
+export interface AxisSpan { lo: number; hi: number; a: number; b: number; wide: boolean; uncertain?: boolean }
+export interface RangeLabel { x: number; text: string; anchor: TickAnchor; row: number; uncertain?: boolean }
+/** Label rows under the axis (as Track A's `SELECTED_ROWS`). */
+const RANGE_ROWS = 4;
 
-/** Landings per year over these prophecies: the axis's notable years and the convergence years. */
-export function landingCounts(prophecies: readonly Prophecy[]): Map<number, number> {
+/** The year of a date that names one year (exact or circa), else null: a range is never an exact tick (PM ruling). */
+export function singleYear(when: When | Instant | null | undefined): number | null {
+   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
+   const year = when.lo ?? when.hi;
+   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
+}
+/** The exact year a fulfilment lands on: its single-year date, a period's single-year start (its end across zones). */
+export function exactLanding(f: Fulfilment): number | null {
+   if (f.future || !f.when) return null;
+   if (isSpan(f.when)) return singleYear(f.zoneEnd ? f.when.to : f.when.from);
+   return singleYear(f.when);
+}
+
+/**
+ * Landings per year over these prophecies: the convergence years; with `exact`, only landings on one exact year (the
+ * axis's notable years, which are labelled as exact years).
+ */
+export function landingCounts(prophecies: readonly Prophecy[], exact = false): Map<number, number> {
    const counts = new Map<number, number>();
    for (const p of prophecies) for (const f of p.fulfilments) {
-      const year = landingYear(f);
+      const year = exact ? exactLanding(f) : landingYear(f);
       if (year !== null && !f.future) counts.set(year, (counts.get(year) ?? 0) + 1);
    }
    return counts;
 }
 
 /**
- * The selected prophecy on the fan's axis (P-2, owner rule 2026-12-09): `years` for `ticks({ selected })`, exact; its
- * span landings in the main zone as bars (item 5: a bar wider than `SPAN_ENDS_PX` has both years, a shorter one only
- * its start, which `fanSpanLabels` turns into a range); `future`, the x of the first shown future landing ("In the
- * future" once, review m-5). Folded zones give nothing.
+ * The selected prophecy on the fan's axis (P-2, owner rule 2026-12-09): `years` for `ticks({ selected })`, exact years
+ * only (exact or circa); its range landings in the main zone as bars: a period wider than `SPAN_ENDS_PX` has its two
+ * years, a shorter one and every "between" date one range label from `fanSpanLabels`; `future`, the x of the first
+ * shown future landing ("In the future" once, review m-5). Folded zones give nothing.
  */
 export function fanAxisSelection(hits: readonly Hit[], scale: TimeScale, shown: { modern: boolean; future: boolean }) {
    const years: number[] = [], spans: AxisSpan[] = [];
    let future: number | null = null;
+   const bar = (lo: number, hi: number) => {
+      const xa = scale.x(lo), xb = scale.x(hi);
+      const a = Math.max(scale.mainStart, Math.min(scale.mainEnd, xa ?? scale.mainStart));
+      const b = Math.max(scale.mainStart, Math.min(scale.mainEnd, xb ?? scale.mainEnd));
+      return b > a ? { a, b } : null;
+   };
    for (const { fulfilment: f } of hits) {
       const zone = f.zoneEnd ?? f.zone;
       if ((zone === 'modern' && !shown.modern) || (zone === 'future' && !shown.future)) continue;
@@ -176,45 +203,51 @@ export function fanAxisSelection(hits: readonly Hit[], scale: TimeScale, shown: 
          if (x !== null && (future === null || x < future)) future = x;
          continue;
       }
-      const { lo, hi } = whenBounds(f.when);
-      if (f.when && 'from' in f.when && !f.zoneEnd && f.zone === 'main' && lo !== null && hi !== null && lo < hi) {
-         const xa = scale.x(lo), xb = scale.x(hi);
-         const a = Math.max(scale.mainStart, Math.min(scale.mainEnd, xa ?? scale.mainStart));
-         const b = Math.max(scale.mainStart, Math.min(scale.mainEnd, xb ?? scale.mainEnd));
-         if (b > a) {
-            const wide = b - a > SPAN_ENDS_PX;
-            spans.push({ lo, hi, a, b, wide });
-            years.push(...wide ? [ lo, hi ] : [ lo ]);
-            continue;
+      const when = f.when, { lo, hi } = whenBounds(when);
+      const ranged = when && !f.zoneEnd && f.zone === 'main' && lo !== null && hi !== null && lo < hi
+         && (isSpan(when) || when.q === 'between') ? bar(lo, hi) : null;
+      if (ranged && when) {
+         const uncertain = !isSpan(when), wide = !uncertain && ranged.b - ranged.a > SPAN_ENDS_PX;
+         spans.push({ lo: lo!, hi: hi!, ...ranged, wide, uncertain });
+         if (wide && isSpan(when)) for (const edge of [ when.from, when.to ]) {
+            const year = singleYear(edge);
+            if (year !== null) years.push(year);
          }
+         continue;
       }
-      const year = landingYear(f);
+      const year = exactLanding(f);
       if (year !== null) years.push(year);
    }
    return { years: [ ...new Set(years) ].sort((x, y) => x - y), spans, future };
 }
 
 /**
- * A short span's label (item 5): its range ("607–537 B.C.E.") centred on its bar, on the row of its start's selected
- * label, which it replaces (that tick keeps its mark); ordinary labels it covers give way. Wide spans keep their two
- * selected labels from `ticks()`.
+ * Range labels (item 5, PM ruling): a short period's or a "between" date's range ("624–582 B.C.E.", era once) centred
+ * on its bar, on the first label row where it prints over no selected label or other range; on the tick row, ordinary
+ * labels it covers give way. With no free row it is left out (the row under the axis names the date).
  */
 export function fanSpanLabels(ticks: readonly Tick[], spans: readonly AxisSpan[], range: (lo: number, hi: number) => string,
    start: number, end: number): { ticks: Tick[]; ranges: RangeLabel[] } {
-   const out = [ ...ticks ], ranges: RangeLabel[] = [];
+   const out = [ ...ticks ], ranges: RangeLabel[] = [], boxes: Array<{ row: number; lo: number; hi: number }> = [];
+   for (const tick of ticks) if (tick.kind === 'selected' && tick.label) {
+      const [ lo, hi ] = labelBox(tick);
+      boxes.push({ row: tick.row ?? 0, lo: lo - 4, hi: hi + 4 });
+   }
    for (const span of spans) {
       if (span.wide) continue;
-      const i = out.findIndex(tick => tick.kind === 'selected' && tick.year === span.lo);
-      if (i < 0) continue;
-      const row = out[i].row ?? 0, text = range(span.lo, span.hi), x = (span.a + span.b) / 2;
+      const text = range(span.lo, span.hi), x = (span.a + span.b) / 2;
       const width = textWidth(text, TICK_FONT) * BOLD, anchor = tickAnchor(x, width, start, end);
-      ranges.push({ x, text, anchor, row });
-      out[i] = { ...out[i], label: '' };
-      const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+      const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2, right = left + width;
+      let row = 0;
+      while (row < RANGE_ROWS && boxes.some(box => box.row === row && box.hi > left && box.lo < right)) row++;
+      if (row === RANGE_ROWS) continue;
+      boxes.push({ row, lo: left - 4, hi: right + 4 });
+      ranges.push({ x, text, anchor, row, ...span.uncertain ? { uncertain: true } : {} });
+      if (row) continue;
       out.forEach((tick, j) => {
-         if (!tick.label || tick.kind === 'selected' || (tick.row ?? 0) !== row) return;
+         if (!tick.label || tick.kind === 'selected' || (tick.row ?? 0) !== 0) return;
          const [ p, q ] = labelBox(tick);
-         if (q + 4 > left && p < left + width + 4) out[j] = { ...tick, label: '' };
+         if (q + 4 > left && p < right + 4) out[j] = { ...tick, label: '' };
       });
    }
    return { ticks: out, ranges };
@@ -229,15 +262,20 @@ function roundness(year: number): number {
 }
 /** Steps whose multiples include every rounder year (500 is a multiple of 100, 50 of 10…). */
 const GUTTER_STEPS = [ 1, 5, 10, 50, 100, 500, 1000 ];
-export interface GutterLabel { year: number; y: number; kind: 'end' | 'selected' | 'era' | 'notable' | 'round' }
+export interface GutterLabel {
+   year: number; y: number; kind: 'end' | 'selected' | 'range' | 'era' | 'notable' | 'round';
+   /** A "between" landing (`kind` 'range'): its years, labelled as a range at their middle, never as one year. */
+   range?: [ number, number ];
+}
 /**
  * The canon band's vertical gutter of years (P-1, item 7): spaced by line height, not label width, so about eight show
  * on its 226 px. Candidates in order: the domain's ends, the selected landing years, era boundaries, notable years by
  * weight, then round years (rounder first); each kept when `line` px from every kept one. Sorted top to bottom.
  */
-export function bandGutterLabels({ lo, hi, y, eras, selected = [], notable = [], height = BAND.FHT, line = 26 }: {
+export function bandGutterLabels({ lo, hi, y, eras, selected = [], ranges = [], notable = [], height = BAND.FHT, line = 26 }: {
    lo: number; hi: number; y: (year: number) => number | null; eras: readonly number[];
-   selected?: readonly number[]; notable?: ReadonlyArray<{ year: number; weight: number }>; height?: number; line?: number;
+   selected?: readonly number[]; ranges?: ReadonlyArray<[ number, number ]>; notable?: ReadonlyArray<{ year: number; weight: number }>;
+   height?: number; line?: number;
 }): GutterLabel[] {
    // Round candidates a few per line, so the greedy pass can fill the gaps the era-weighted scale leaves.
    const rows = Math.max(1, Math.floor(height / line));
@@ -245,18 +283,33 @@ export function bandGutterLabels({ lo, hi, y, eras, selected = [], notable = [],
    const inside = (year: number) => year >= lo && year <= hi;
    const candidates: Array<{ year: number; kind: GutterLabel['kind'] }> = [
       { year: lo, kind: 'end' }, { year: hi, kind: 'end' },
-      ...selected.filter(inside).map(year => ({ year, kind: 'selected' as const })),
       ...eras.filter(inside).map(year => ({ year, kind: 'era' as const })),
       ...[ ...notable ].sort((a, b) => b.weight - a.weight).filter(n => inside(n.year)).map(n => ({ year: n.year, kind: 'notable' as const })),
       ...roundYears(lo, hi, step).sort((a, b) => roundness(b) - roundness(a) || a - b)
          .map(year => ({ year, kind: 'round' as const })),
    ];
+   // The selected years and "between" landings are always shown, first. Two less than a line apart join into one range
+   // label at their middle, so they never print over each other (review n-3).
+   const forced: Array<{ lo: number; hi: number; between: boolean }> = [
+      ...selected.filter(inside).map(year => ({ lo: year, hi: year, between: false })),
+      ...ranges.filter(([ a, b ]) => inside((a + b) / 2)).map(([ a, b ]) => ({ lo: a, hi: b, between: true })),
+   ].sort((a, b) => a.lo + a.hi - b.lo - b.hi);
    const kept: GutterLabel[] = [];
+   for (const item of forced) {
+      const mid = (item.lo + item.hi) / 2, at = y(mid);
+      if (at === null) continue;
+      const last = kept.at(-1);
+      if (last && at - last.y < line) {
+         const [ a, b ] = last.range ?? [ last.year, last.year ];
+         const range: [ number, number ] = [ Math.min(a, item.lo), Math.max(b, item.hi) ];
+         kept[kept.length - 1] = { year: (range[0] + range[1]) / 2, y: y((range[0] + range[1]) / 2) ?? last.y, kind: 'range', range };
+         continue;
+      }
+      kept.push(item.between || item.lo !== item.hi ? { year: mid, y: at, kind: 'range', range: [ item.lo, item.hi ] } : { year: mid, y: at, kind: 'selected' });
+   }
    for (const { year, kind } of candidates) {
       const at = y(year);
-      if (at === null || kept.some(k => k.year === year)) continue;
-      // Selected years are always shown; the rest need a free line.
-      if (kind !== 'selected' && kept.some(k => Math.abs(k.y - at) < line)) continue;
+      if (at === null || kept.some(k => k.year === year || Math.abs(k.y - at) < line)) continue;
       kept.push({ year, y: at, kind });
    }
    return kept.sort((a, b) => a.y - b.y);

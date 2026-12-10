@@ -61,7 +61,8 @@ it('spaces the canon band\'s years by line height, the selected prophecy\'s land
    const dates = [ ...band.querySelectorAll('.pf-band-date') ];
    expect(dates.length).toBeGreaterThanOrEqual(6);
    const bold = dates.filter(text => text.getAttribute('font-weight') === '700').map(text => text.textContent);
-   expect(bold).toEqual(expect.arrayContaining([ '607 B.C.E.', '539 B.C.E.' ]));
+   // 607 and 539 B.C.E. are less than a line apart on the whole axis: one range label, never printed over each other.
+   expect(bold).toEqual([ '607–539 B.C.E.' ]);
 });
 
 it('folds the future zone without changing the list filter', async () => {

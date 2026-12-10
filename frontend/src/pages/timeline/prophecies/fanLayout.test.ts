@@ -55,32 +55,42 @@ it('splits a crossing period at the gap and draws an open modern start inside it
       .toEqual([{ a: scale.gapEnd, b: scale.x(1914), gap: false }]);
 });
 
-it('lists the selected prophecy\'s landing years, its span bars and one future spot for the axis (P-2, item 5)', () => {
+it('lists the selected prophecy\'s exact landing years, its range bars and one future spot for the axis (P-2, item 5)', () => {
    const scale = createTimeScale({ axis: core.axis, x0: 20, width: 1070, widths: fanWidths(200, 140), window: [-700, -500], eras: [] });
    const hit = (when: typeof ful.when, extra: Partial<typeof ful> = {}) => ({ prophecy: rows[0], fulfilment: { ...ful, when, ...extra } });
+   const between = { lo: -623, hi: -581, q: 'between' as const, p: 'year' as const };
    const { years, spans, future } = fanAxisSelection([
-      hit(year(-606)), hit(span(-606, -536)), hit(span(-620, -610)), hit(year(1914), { zone: 'modern' }),
+      hit(year(-606)), hit(span(-606, -536)), hit(span(-620, -610)), hit(between), hit(year(1914), { zone: 'modern' }),
       hit(null, { future: true, zone: 'future', order: 2 }), hit(null, { future: true, zone: 'future', order: 1 }),
    ], scale, { modern: true, future: true });
-   // A wide span gives both years, a short one its start (a range label later); exact years, once each.
-   expect(years).toEqual([ -620, -606, -536, 1914 ]);
-   expect(spans.map(s => [ s.lo, s.hi, s.wide ])).toEqual([ [ -606, -536, true ], [ -620, -610, false ] ]);
+   // A wide period gives both exact years; a short one and a "between" date a range label, never one year (PM ruling).
+   expect(years).toEqual([ -606, -536, 1914 ]);
+   expect(spans.map(s => [ s.lo, s.hi, s.wide, !!s.uncertain ])).toEqual([ [ -606, -536, true, false ], [ -620, -610, false, false ],
+      [ -623, -581, false, true ] ]);
    expect(spans[0].b - spans[0].a).toBeGreaterThan(140);
    // "In the future" once, at the first future landing (review m-5).
    expect(future).toBe(scale.future(1));
-   // A folded zone gives nothing.
+   // A folded zone gives nothing; a "between" date alone is no exact year.
    expect(fanAxisSelection([ hit(year(1914), { zone: 'modern' }) ], scale, { modern: false, future: true }).years).toEqual([]);
+   expect(fanAxisSelection([ hit(between) ], scale, { modern: true, future: true }).years).toEqual([]);
 });
 
-it('labels a short span with its range on its bar and lets the round labels under it give way (item 5)', () => {
+it('centres a range label on its bar on a row where it covers no selected label (item 5, review n-4)', () => {
    const tick = (x: number, year: number, label: string, kind: Tick['kind'] = 'round'): Tick => ({ x, year, label, zone: 'main', anchor: 'middle', kind });
-   const ticks = [ tick(100, -699, '700 B.C.E.'), tick(300, -619, '620', 'selected'), tick(320, -599, '600'), tick(700, -399, '400') ];
-   const { ticks: out, ranges } = fanSpanLabels(ticks, [ { lo: -619, hi: -609, a: 300, b: 340, wide: false } ],
-      (lo, hi) => `${1 - lo}–${1 - hi} B.C.E.`, 20, 1090);
-   expect(ranges).toEqual([ { x: 320, text: '620–610 B.C.E.', anchor: 'middle', row: 0 } ]);
-   expect(out.map(t => t.label)).toEqual([ '700 B.C.E.', '', '', '400' ]);
-   // A wide span keeps its two selected labels.
-   expect(fanSpanLabels(ticks, [ { lo: -619, hi: -399, a: 300, b: 700, wide: true } ], () => 'x', 20, 1090)).toEqual({ ticks, ranges: [] });
+   const range = (lo: number, hi: number) => `${1 - lo}–${1 - hi} B.C.E.`;
+   const short = { lo: -619, hi: -609, a: 300, b: 340, wide: false };
+   const plain = [ tick(100, -699, '700 B.C.E.'), tick(320, -599, '600'), tick(700, -399, '400') ];
+   // On the tick row: the round label under it gives way.
+   const first = fanSpanLabels(plain, [ short ], range, 20, 1090);
+   expect(first.ranges).toEqual([ { x: 320, text: '620–610 B.C.E.', anchor: 'middle', row: 0 } ]);
+   expect(first.ticks.map(t => t.label)).toEqual([ '700 B.C.E.', '', '400' ]);
+   // A selected label there: the range takes the next row with its full width, the tick row stays as it was.
+   const selected = [ ...plain, tick(290, -606, '607', 'selected') ];
+   const second = fanSpanLabels(selected, [ { ...short, uncertain: true } ], range, 20, 1090);
+   expect(second.ranges).toEqual([ { x: 320, text: '620–610 B.C.E.', anchor: 'middle', row: 1, uncertain: true } ]);
+   expect(second.ticks).toEqual(selected);
+   // A wide period keeps its two exact labels from ticks().
+   expect(fanSpanLabels(plain, [ { ...short, wide: true } ], range, 20, 1090)).toEqual({ ticks: plain, ranges: [] });
 });
 
 it('reserves room under the axis for selected labels past the second row', () => {
@@ -98,6 +108,10 @@ it('spaces the canon band\'s gutter years by line height, selected and era years
    // The whole axis on 226 px: about eight labels, 26 px apart.
    const lo = -4025, hi = 100, y = (year: number) => (year - lo) / (hi - lo) * 226;
    const labels = bandGutterLabels({ lo, hi, y, eras: [ -2369, -1512 ], selected: [ -606 ], notable: [ { year: -538, weight: 3 } ] });
+   // Two selected years less than a line apart join into one range; a "between" date is a range (review n-3, PM ruling).
+   const close = bandGutterLabels({ lo, hi, y, eras: [], selected: [ -606, -538 ], ranges: [ [ -3000, -2900 ] ] });
+   expect(close.filter(l => l.kind === 'range').map(l => l.range)).toEqual([ [ -3000, -2900 ], [ -606, -538 ] ]);
+   expect(close.some(l => l.kind === 'selected')).toBe(false);
    expect(labels.length).toBeGreaterThanOrEqual(7);
    expect(labels.length).toBeLessThanOrEqual(9);
    for (let i = 1; i < labels.length; i++) {

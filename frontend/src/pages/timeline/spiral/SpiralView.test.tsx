@@ -13,7 +13,6 @@ import { people } from '../../../timeline/__fixtures__/all/people';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import type { Label } from './SpiralChart';
 import { DEFAULT_LABELS, SpiralView, filterCount } from './SpiralView';
-import { spiralPoint } from './spiralGeometry';
 
 beforeEach(clearTimelineCache);
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });

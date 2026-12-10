@@ -249,7 +249,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                      onPointerLeave={label ? undefined : () => actions.current.leave()}>
                      {label && <title>{txt(group.name, locale)} · {regionDate(group.when, locale)}</title>}
                      <rect x={x1} y={y} width={Math.max(1, x2 - x1)} height={15} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={0.6} />
-                     {label && <text x={x1 + 4} y={y + 11} fill={`color-mix(in oklab, ${color} 68%, var(--ink))`}>{label}</text>}</g>;
+                     {label && <text x={x1 + 4} y={y + 11} style={{ fill: `light-dark(color-mix(in oklab, ${color} 50%, var(--ink)), color-mix(in oklab, ${color} 68%, var(--ink)))` }}>{label}</text>}</g>;
                })}
                {/* Book names: the light theme mixes the colour half with ink, as the names (≥ 5:1, design review N-3). */}
                {row.books.map(b => <text key={b.book + ':' + b.x} x={b.x} y={b.y} textAnchor="middle" className="regions-book"

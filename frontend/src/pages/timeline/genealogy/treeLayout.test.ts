@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { core } from '../../../timeline/__fixtures__/all/core';
 import { minorPeople, people as majorPeople } from '../../../timeline/__fixtures__/all/people';
 import type { Person } from '../../../timeline/contract';
-import { filterCount, fitZoom, limitOffset, OPEN_TOP, openView, packPills, treeLayout } from './treeLayout';
+import { filterCount, fitZoom, limitOffset, MAX_BOX, MIN_BOX, OPEN_TOP, openHeight, openView, packPills, treeLayout } from './treeLayout';
 
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
@@ -156,23 +156,33 @@ it('opens with the people above the selected person near the top of the box, not
    expect(openView(nodes, target, size, 2)).toEqual({ x: 350 - 520, y: OPEN_TOP - 600, k: 2 });
 });
 
-it('opens on the highlighted people: framed when they fit, else the person at 65% / 60% for ancestors up-left (review I-9)', () => {
+it('opens on as many highlighted people as the box holds, the person in it (review I-9)', () => {
    const size = { w: 700, h: 960 };
-   // A line of ancestors up and to the left, too wide for the box.
-   const line = Array.from({ length: 12 }, (_, i) => ({ x: 2000 - i * 150, y: 2000 - i * 30, lit: true }));
+   // A line of ancestors running up and far to the left: the box takes the person and the nearest of them.
+   const line = Array.from({ length: 30 }, (_, i) => ({ x: 4000 - i * 150, y: 2000 - i * 30, lit: true }));
    const target = line[0];
-   const anc = openView([ ...line, { x: 5000, y: 0, lit: false } ], target, size, 1, 'anc');
-   expect(anc.x + target.x).toBeCloseTo(0.65 * 700);
-   // 12 people 30 apart fit down: they start at OPEN_TOP.
-   expect(anc.y + line[11].y).toBe(OPEN_TOP);
-   // Descendants down and to the right, too tall and too wide: the person at 35% / 30%.
-   const down = Array.from({ length: 50 }, (_, i) => ({ x: 100 + i * 150, y: 100 + i * 30, lit: true }));
-   const desc = openView(down, down[0], size, 1, 'desc');
-   expect(desc.x + down[0].x).toBeCloseTo(0.35 * 700);
-   expect(desc.y + down[0].y).toBeCloseTo(0.3 * 960);
-   // A small lit family is centred across.
-   const small = [ { x: 100, y: 100, lit: true }, { x: 300, y: 130, lit: true } ];
-   expect(openView(small, small[1], size, 1, 'anc').x).toBeCloseTo(350 - (100 + 300 + 140) / 2);
+   const view = openView([ ...line, { x: 5000, y: 0, lit: false } ], target, size, 1, 'anc');
+   const inBox = (n: { x: number; y: number }) => n.x * view.k + view.x >= 0 && n.x * view.k + view.x <= size.w - 140
+      && n.y * view.k + view.y >= 0 && n.y * view.k + view.y <= size.h;
+   // The person in the middle third, at the right of it, the nearest ancestors up-left of them.
+   expect(target.x + view.x).toBeGreaterThan(440);
+   expect(target.x + view.x).toBeLessThanOrEqual(700 * 2 / 3);
+   expect(target.y + view.y).toBeGreaterThanOrEqual(320);
+   expect(target.y + view.y).toBeLessThanOrEqual(640);
+   expect(line.filter(inBox).length).toBe(4);
+   // A family that fits is framed whole.
+   const small = [ { x: 100, y: 100, lit: true }, { x: 300, y: 160, lit: true }, { x: 500, y: 220, lit: true } ];
+   const framed = openView(small, small[2], size, 1, 'desc');
+   expect(small.every(n => n.x + framed.x >= 0 && n.x + framed.x <= 560 && n.y + framed.y >= 0)).toBe(true);
+});
+
+it('shrinks the box to the people across it when they run across, not down (review I-9)', () => {
+   const line = Array.from({ length: 30 }, (_, i) => ({ x: 4000 - i * 150, y: 2000 - i * 30, lit: true }));
+   expect(openHeight(line, line[0], 700, 'anc')).toBe(MIN_BOX);
+   const tall = Array.from({ length: 60 }, (_, i) => ({ x: 100, y: i * 30, lit: true }));
+   expect(openHeight(tall, tall[59], 700, 'anc')).toBe(MAX_BOX);
+   const mid = Array.from({ length: 20 }, (_, i) => ({ x: 100, y: i * 30, lit: true }));
+   expect(openHeight(mid, mid[19], 700, 'anc')).toBe(19 * 30 + 3 * OPEN_TOP);
 });
 
 it('packs pills of one line 4px apart and clear of the names on it (review I-10)', () => {

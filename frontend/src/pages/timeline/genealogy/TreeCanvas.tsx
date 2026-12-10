@@ -13,7 +13,7 @@ import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { LegendDisclosure } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
-import { fitZoom, limitOffset, MIN_BOX, OPEN_REACH, OPEN_TOP, openView, packPills, type Highlight, type TreeLayout, type TreeNode, type TreePill } from './treeLayout';
+import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, packPills, type Highlight, type TreeLayout, type TreeNode, type TreePill } from './treeLayout';
 
 interface TreeCoverage { left: number; right: number; top: number; bottom: number }
 function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): TreeCoverage {
@@ -101,6 +101,9 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       return () => { observer?.disconnect(); window.removeEventListener('resize', measure); };
    }, []);
    const { fit, min, max } = fitZoom(layout, size);
+   // A short opening band: the box shrinks to it (desktop; the phone tree has its own short box), review I-9.
+   const boxHeight = useMemo(() => phone ? undefined : openHeight(layout.nodes, layout.nodes.find(n => n.id === selected)!, size.w, highlight),
+      [phone, layout, selected, size.w, highlight]);
    const byId = useMemo(() => new Map(layout.nodes.map(n => [n.id, n])), [layout]);
    const target = byId.get(selected)!;
    function centred(k: number): PanZoomView {
@@ -205,9 +208,9 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
          {/* Narrow, the hint is in "About this view" (design §4.1). */}
          {!narrow && <span className="caption">{t('timeline.genealogy.hint')}</span>}
       </div>}
-      {/* A short tree: the box shrinks to it, never under MIN_BOX (review I-9, prototype hv). */}
+      {/* A short opening band: the box shrinks to it, never under MIN_BOX (review I-9, prototype hv). */}
       <div className="gen-well"><div className="gen-viewport" ref={bind} tabIndex={0} role="region" aria-label={t('timeline.genealogy.title')}
-         style={{ maxHeight: Math.max(MIN_BOX, layout.height + OPEN_TOP) }}>
+         style={boxHeight ? { maxHeight: boxHeight } : undefined}>
          <svg role="img" aria-label={summary} width="100%" height="100%">
             <g ref={layer} data-tree-drawing="" transform={`translate(${x} ${y}) scale(${k})`}>
                {layout.links.map((link, i) => visibleEdge(link.from, link.to) &&

@@ -49,7 +49,8 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    const dots = [ ...layout.positions.values() ];
    /** `clearOfDots`: the label may not cover a chapter dot either (the gap's length, PM ruling). */
    function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfDots = false, extra: { year?: number; bold?: boolean } = {}): boolean {
-      const [x, y] = spiralPoint(t, offset), width = textWidth(text, font) * (extra.bold ? 1.08 : 1);
+      // The short set's labels are large in drawing units: their distance from the spine grows with them.
+      const [x, y] = spiralPoint(t, short ? offset * em : offset), width = textWidth(text, font) * (extra.bold ? 1.08 : 1);
       const left = x - width / 2, top = y - 11 * em, height = 15 * em;
       if (clearOfDots && dots.some(([ dx, dy ]) => dx > left - 4 && dx < left + width + 4 && dy > top - 4 && dy < top + height + 4)) return false;
       if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, top, width, height, 2)) {
@@ -64,7 +65,7 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    if (selected) {
       const t = layout.time(selected.year), text = formatYear(selected.year, locale), extra = { year: selected.year, bold: true };
       if (!place(t, -9, text, 'var(--select)', false, extra) && !place(t, -22, text, 'var(--select)', false, extra)) {
-         const [ x, y ] = spiralPoint(t, -9);
+         const [ x, y ] = spiralPoint(t, short ? -9 * em : -9);
          placed.push({ x, y, text, fill: 'var(--select)', ...extra });
          boxes.fits(x - textWidth(text, font) / 2, y - 11 * em, textWidth(text, font) * 1.08, 15 * em, 0);
       }

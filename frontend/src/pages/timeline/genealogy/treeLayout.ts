@@ -287,25 +287,42 @@ export const OPEN_TOP = 48;
 /** Screen width of a name beside its dot, for `openView`'s band. */
 const OPEN_LABEL = 140;
 /**
- * The view the tree opens on. With other people highlighted (design review I-9) it frames them: on each axis where
- * they fit they are centred across and start at `OPEN_TOP` down; where they do not, the person is put at 65% across
- * when the highlighted people lie to their left (35% when to the right) and at 60% down for ancestors (30% for
- * descendants), so the highlighted line fills the box. Nothing else highlighted: the person centred, and when the
- * people in that vertical band would then start lower than `OPEN_TOP` (a short family in a tall box leaves the top
- * half empty), the view moves up until they start there; the person stays in view because they are part of the band.
+ * The view the tree opens on. With other people highlighted (design review I-9) it frames as many of them as the box
+ * holds, the person always in its middle third: each highlighted person is tried at each edge of the box, and the
+ * view holding the most wins; on a tie the one nearest to the person at 65% across when the highlighted people lie to
+ * their left (35% to the right) and 60% down for ancestors (30% for descendants, then pulled into the middle third).
+ * Nothing else highlighted: the person centred, and when the people in that vertical band would then start lower
+ * than `OPEN_TOP` (a short family in a tall box leaves the top half empty), the view moves up until they start there;
+ * the person stays in view because they are part of the band.
  */
 export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
    k: number, highlight: Highlight = 'anc'): { x: number; y: number; k: number } {
    const lit = nodes.filter(node => (node as Partial<TreeNode>).lit);
    if (lit.length > 1) {
-      const xs = lit.map(node => node.x), ys = lit.map(node => node.y);
-      const left = Math.min(...xs), right = Math.max(...xs) + OPEN_LABEL / k, top = Math.min(...ys), bottom = Math.max(...ys);
-      const meanX = xs.reduce((sum, v) => sum + v, 0) / xs.length;
-      const x = (right - left) * k <= size.w ? size.w / 2 - (left + right) / 2 * k
-         : (meanX < target.x ? 0.65 : 0.35) * size.w - target.x * k;
-      const y = (bottom - top) * k <= size.h - 2 * OPEN_TOP ? OPEN_TOP - top * k
-         : (highlight === 'desc' ? 0.3 : highlight === 'anc' ? 0.6 : 0.5) * size.h - target.y * k;
-      return { x, y, k };
+      const margin = 16, right = size.w - OPEN_LABEL, bottom = size.h - OPEN_TOP;
+      const meanX = lit.reduce((sum, node) => sum + node.x, 0) / lit.length;
+      const ax = (meanX < target.x ? 0.65 : 0.35) * size.w, ay = (highlight === 'desc' ? 0.3 : highlight === 'anc' ? 0.6 : 0.5) * size.h;
+      // Where the person may sit on screen: the middle third. Offsets that put a highlighted person on an edge.
+      const fit = (v: number, length: number) => Math.min(length * 2 / 3, Math.max(length / 3, v));
+      const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right ].map(edge => edge + (target.x - n.x) * k)) ].map(v => fit(v, size.w))) ];
+      const ys = [ ...new Set([ ay, ...lit.flatMap(n => [ OPEN_TOP, bottom ].map(edge => edge + (target.y - n.y) * k)) ].map(v => fit(v, size.h))) ];
+      const inside = (set: readonly Pick<TreeNode, 'x' | 'y'>[], x: number, y: number) => {
+         let count = 0;
+         for (const n of set) {
+            const px = n.x * k + x, py = n.y * k + y;
+            if (px >= margin - 0.5 && px <= right + 0.5 && py >= OPEN_TOP - 0.5 && py <= bottom + 0.5) count++;
+         }
+         return count;
+      };
+      // Most highlighted people; then most people of any kind (the box is not left empty); then nearest the anchor.
+      let best = { count: -1, all: -1, miss: Infinity, x: 0, y: 0 };
+      for (const sx of xs) for (const sy of ys) {
+         const x = sx - target.x * k, y = sy - target.y * k, count = inside(lit, x, y);
+         if (count < best.count) continue;
+         const all = inside(nodes, x, y), miss = Math.abs(sx - ax) + Math.abs(sy - ay);
+         if (count > best.count || all > best.all || (all === best.all && miss < best.miss)) best = { count, all, miss, x, y };
+      }
+      return { x: best.x, y: best.y, k };
    }
    const x = size.w / 2 - target.x * k;
    // A name is drawn to the right of its dot: a person just off the left edge still shows theirs.
@@ -329,6 +346,20 @@ export function limitOffset(value: number, available: number, scaled: number, re
 export const OPEN_REACH = 2 * OPEN_TOP;
 /** The tree's box never shorter than this when it shrinks to a short tree (design review I-9, prototype `hv`). */
 export const MIN_BOX = 420;
+/** The tallest the box gets (the CSS clamp's top): the opening view is worked out for it before the box shrinks. */
+export const MAX_BOX = 960;
+/**
+ * How tall the box needs to be for the view the tree opens on (design review I-9): the people across the box's width
+ * at that view, top to bottom, with `OPEN_TOP` above and below; never under `MIN_BOX` nor over `MAX_BOX`. A line that
+ * runs across rather than down then fills a short box instead of leaving most of a tall one empty.
+ */
+export function openHeight(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, width: number,
+   highlight: Highlight = 'anc'): number {
+   const view = openView(nodes, target, { w: width, h: MAX_BOX }, 1, highlight);
+   const band = nodes.filter(node => node.x + view.x >= -OPEN_LABEL && node.x + view.x <= width).map(node => node.y);
+   const extent = Math.max(...band, target.y) - Math.min(...band, target.y);
+   return Math.max(MIN_BOX, Math.min(MAX_BOX, Math.ceil(extent + 3 * OPEN_TOP)));
+}
 
 interface PillBox { left: number; w: number; y: number }
 /**

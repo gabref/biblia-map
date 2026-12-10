@@ -190,3 +190,19 @@ it('fanEraLabels: "near C.E." is 180 screen px, whatever the scale of the drawin
    // Drawn 1375px wide (0.8 units per px): 170 units are 212px on screen, so 800 stays bare.
    expect(named(FAN.W / 1375)).toEqual([ -999, -599 ]);
 });
+
+it('drops a duplicate start year only when the range label prints, and leaves room around it', () => {
+   const ticks: Tick[] = [
+      { x: 290, year: -538, label: '539 B.C.E.', zone: 'main', kind: 'selected' },
+      { x: 250, year: -996, label: '997', zone: 'main', kind: 'notable' },
+      { x: 100, year: -1116, label: '1117', zone: 'main', kind: 'notable' },
+   ];
+   const span = { lo: -538, hi: -330, a: 290, b: 320, wide: false };
+   const laid = fanSpanLabels(ticks, [span], () => '539–331 B.C.E.', 20, 1090);
+   expect(laid.ranges[0].row).toBe(0);
+   expect(laid.ticks.map(t => [t.year, t.label])).toEqual([[-538, ''], [-996, ''], [-1116, '1117']]);
+   const blocked: Tick[] = [0, 1, 2, 3].map(row => ({ ...ticks[0], row, year: -537, label: '538' }));
+   const overflow = fanSpanLabels([...ticks, ...blocked], [span], () => '539–331 B.C.E.', 20, 1090);
+   expect(overflow.ranges).toEqual([]);
+   expect(overflow.ticks).toContainEqual(ticks[0]);
+});

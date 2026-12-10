@@ -187,7 +187,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
          <ChapterHeader store={store} chapter={focus} {...{ prophecies, params, pins }} onUnpin={togglePin} onPrev={prev} onNext={next} />
          {target ? <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
             onClear={() => changeTarget(null)} onChapter={focusChapter} /> : !narrow && <p className="caption">{t('timeline.main.hint')}</p>}
-         <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id}
+         <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id} resting={resting?.id}
             below={narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />} regionRef={region} zoomSink={zoomSink}
             onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
             onPin={id => {

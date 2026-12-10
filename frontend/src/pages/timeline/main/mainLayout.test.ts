@@ -5,18 +5,18 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { axisPlateY, PLATE_HEIGHT, axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve } from './mainLayout';
-import { SPAN_ENDS_PX } from '../../../timeline/scale/ticks';
+import { SELECTED_ROWS, SPAN_ENDS_PX } from '../../../timeline/scale/ticks';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
 beforeEach(clearTimelineCache);
 afterEach(() => vi.restoreAllMocks());
 const widths = { gap: 52, modern: 160, future: 140 };
 it('stacks only enabled lanes at the prototype offsets', () => {
-   expect(laneOffsets(new Set([ 'writing', 'events', 'people', 'world', 'prophecies' ]), 2)).toEqual({
+   expect(laneOffsets(new Set([ 'writing', 'events', 'people', 'world', 'prophecies' ]), 2).offsets).toEqual({
       writingAxis: 236, referredAxis: 430, names: 447, events: 484, people: 596, world: 762, fulfilments: 846, height: 914 });
-   expect(laneOffsets(new Set([ 'people' ]), 0)).toMatchObject({ writingAxis: 30, referredAxis: 64, events: null, people: 118 });
+   expect(laneOffsets(new Set([ 'people' ]), 0).offsets).toMatchObject({ writingAxis: 30, referredAxis: 64, events: null, people: 118 });
 });
 it('reserves the Prophecies detail rows of the chapter that needs the most, whatever the focus', async () => {
    const store = await readyStore('all', FIRST_FILES.main);
@@ -50,6 +50,9 @@ it('orders a family top to bottom and leaves unknown edges open', async () => {
    const rows = packPeople(store.people(), mainScale(store, null, widths), { hot: new Set(), maxRows: 6 });
    expect(rows.find(r => r.person.id === 'abraham')!.row).toBeLessThan(rows.find(r => r.person.id === 'isaac')!.row);
    expect(rows.find(r => r.person.id === 'jeremiah')).toMatchObject({ bornKnown: false, diedKnown: true });
+   const compact = packPeople(store.people(), mainScale(store, null, widths), { hot: new Set(['jeremiah']), maxRows: 3, compact: true });
+   expect(compact.every(row => row.row < 3)).toBe(true);
+   expect(compact.find(r => r.person.id === 'jeremiah')?.row).toBe(0);
 });
 it('matches only explicit targets, dates and future fulfilments', async () => {
    const store = await readyStore('all', FIRST_FILES.main);
@@ -329,4 +332,27 @@ it('counts the chapters written and the landings on each year of the two axes', 
    if (low.length) expect(total(axisCounts(store.chapters(), [], { hideLow: true }).referred)).toBeLessThan(all);
    if (prophetic.length) expect(total(axisCounts(store.chapters(), [], { prophecyLane: true }).referred)).toBeLessThan(all);
    expect(low.length + prophetic.length).toBeGreaterThan(0);
+});
+
+it('fits the compact drawing using shorter lanes and chapter stacks, not smaller text', () => {
+   const lanes = new Set(['writing', 'events', 'people', 'world', 'prophecies'] as const);
+   const compact = laneOffsets(lanes, 5, 670);
+   expect(compact).toMatchObject({ field: 80, rows: 3, offsets: { writingAxis: 156, referredAxis: 305, height: 720 } });
+   expect(laneOffsets(lanes, 5, 745)).toMatchObject({ field: 105, rows: 3 });
+   expect(laneOffsets(lanes, 5, 760)).toMatchObject({ field: 82, rows: 4 });
+   expect(laneOffsets(lanes, 5, 999)).toMatchObject({ field: 132, rows: 6 });
+   expect(laneOffsets(lanes, 5)).toMatchObject({ field: 132, rows: 6 });
+   const cell = chapterCell(Array(130).fill(400), false, 24, undefined, undefined, 80);
+   expect(Math.max(...cell.rows.map(r => r.row))).toBe(15);
+   expect(cell.cell).toBe(5);
+});
+
+it('keeps four writing plates clear of four landing plates even when they share the same x', () => {
+   const lanes = new Set(['writing', 'events', 'people', 'world', 'prophecies'] as const);
+   for (const room of [0, 670, 745, 760, 999, undefined]) {
+      const { offsets: { writingAxis, referredAxis } } = laneOffsets(lanes, 5, room);
+      const deepestWritingBottom = axisPlateY(0, writingAxis, SELECTED_ROWS - 1) - 12 + PLATE_HEIGHT;
+      const highestLandingTop = axisPlateY(1, referredAxis, SELECTED_ROWS - 1) - 12;
+      expect(highestLandingTop - deepestWritingBottom).toBeGreaterThanOrEqual(PLATE_GAP);
+   }
 });

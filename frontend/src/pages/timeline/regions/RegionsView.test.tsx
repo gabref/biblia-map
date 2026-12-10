@@ -711,7 +711,7 @@ it('narrow: the flag has no caption, the year is read at the left edge, and drag
       fireEvent.pointerMove(hit, { clientX: 860, pointerId: 1 });
       fireEvent.pointerUp(hit, { clientX: 860, pointerId: 1 });
       await waitFor(() => expect(axis.querySelector('.tl-year-flag')).toHaveTextContent(formatYear(-500, 'en')), { timeout: 4000 });
-      expect(screen.getByRole('button', { name: 'Release the year' })).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: 'Release the year' }, { timeout: 4000 })).toBeInTheDocument();
       await waitFor(() => expect(window.location.search).toContain('year=-500'), { timeout: 4000 });
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });

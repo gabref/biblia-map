@@ -199,7 +199,7 @@ export function drawnWidth(box: number, natural: number, scroll: boolean): numbe
    // Fixed gutters still need space in a very small embedded box.
    return Math.max(Math.ceil(natural * 0.6 / DRAWN_STEP), Math.floor(box / DRAWN_STEP)) * DRAWN_STEP;
 }
-export function useDrawnWidth(measure: () => HTMLElement | null, natural: number) {
+export function useDrawnWidth(measure: () => Element | null, natural: number, exact = false) {
    const scroll = useTimelineScroll();
    const [ box, setBox ] = useState(0);
    const latest = useRef(measure);
@@ -207,7 +207,7 @@ export function useDrawnWidth(measure: () => HTMLElement | null, natural: number
    useLayoutEffect(() => {
       const el = latest.current();
       if (!el) return;
-      const read = () => el.clientWidth;
+      const read = () => (exact && el.getBoundingClientRect().width) || el.clientWidth;
       setBox(read());
       if (scroll || typeof ResizeObserver === 'undefined') return;
       let frame = 0, settle = 0;
@@ -223,8 +223,69 @@ export function useDrawnWidth(measure: () => HTMLElement | null, natural: number
       });
       observer.observe(el);
       return () => { observer.disconnect(); cancelAnimationFrame(frame); clearTimeout(settle); };
-   }, [ scroll ]);
+   }, [ scroll, exact ]);
    return { width: drawnWidth(box, natural, scroll), box: box || natural };
+}
+
+function chartViewport(el: Element) {
+   const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0;
+   const nav = el.closest('.app-shell')?.querySelector('.nav-list');
+   const tabTop = nav && getComputedStyle(nav).position === 'fixed' && nav.getBoundingClientRect().top;
+   const bottom = tabTop || window.innerHeight;
+   return { top, bottom };
+}
+
+/** Room for the drawing with its preceding strip aligned just below the shell's sticky top bar. */
+export function useChartRoom(chart: RefObject<ChartScrollApi | null>, enabled: boolean, width: number) {
+   const [room, setRoom] = useState(0);
+   useLayoutEffect(() => {
+      const el = chart.current?.scroller;
+      const strip = el?.previousElementSibling?.querySelector('.tl-period');
+      if (!el || !strip || !enabled) return;
+      const read = () => {
+         const { top, bottom } = chartViewport(el);
+         const overhead = el.getBoundingClientRect().top - strip.getBoundingClientRect().top;
+         setRoom(Math.floor((bottom - top - overhead) / (chart.current?.unitPx() || 1)));
+      };
+      read();
+      let frame = 0;
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; read(); }); };
+      const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+      observer?.observe(strip);
+      // Observe the bars as well: a wrapped top bar or expanded tab list can change without a window resize.
+      const shell = el.closest('.app-shell');
+      for (const bar of shell?.querySelectorAll('.sidebar, .nav-list') ?? []) observer?.observe(bar);
+      window.addEventListener('resize', schedule);
+      return () => { observer?.disconnect(); window.removeEventListener('resize', schedule); cancelAnimationFrame(frame); };
+   }, [chart, enabled, width]);
+   return room;
+}
+
+/** A change of vertical geometry should not send a previously visible selected mark outside the screen. */
+export function useKeepChartMark(host: RefObject<HTMLElement | null>, selector: string, compact: boolean, position: unknown) {
+   const prior = useRef<{ selector: string; compact: boolean; y: number } | null>(null);
+   useLayoutEffect(() => {
+      const el = host.current, mark = el?.querySelector(selector);
+      const old = prior.current;
+      if (!el || !mark) { prior.current = null; return; }
+      const y = mark.getBoundingClientRect().top, origin = el.getBoundingClientRect().top;
+      prior.current = { selector, compact, y: y - origin };
+      if (old?.selector !== selector || old.compact === compact) return;
+      const { top, bottom } = chartViewport(el);
+      if (old.y + origin >= top && old.y + origin < bottom && (y < top || y >= bottom)) {
+         window.scrollBy({ top: y - Math.max(top + 12, Math.min(bottom - 24, y)), behavior: 'instant' });
+      }
+   }, [host, selector, compact, position]);
+}
+
+/** The counted lane text and the extra context an image's accessible name needs. */
+export function useChartLaneLabel() {
+   const t = useT();
+   return (name: string, shown = 0, total = shown) => {
+      if (shown >= total) return { text: name, description: '' };
+      const text = t('timeline.main.trimmedLane', { name, shown, total });
+      return { text, description: t('timeline.main.hiddenLane', { lane: text }) };
+   };
 }
 
 /**

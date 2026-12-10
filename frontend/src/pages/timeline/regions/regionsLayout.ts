@@ -551,46 +551,39 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
 
    const rank = (p: Person) => p.id === selected ? -1 : priority[p.importance];
    const ordered = [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || a.bounds.lo - b.bounds.lo);
-   // A bar that runs past the window has no room for its name after the end: the name sits on its visible start, above
-   // the bar (R-2). Such a row is 24 units tall instead of 13 (R2-13: 12 units between two baselines); the lane takes
-   // the taller pitch when any bar needs it.
-   let pitch = 13;
-   const WRAPPED_PITCH = 24;
-   for (let pass = 0; pass < 2; pass++) {
-      const peopleRows = createRowPacker();
-      const placed: PeriodMark[] = [];
-      let wrapped = false;
-      used = 0;
-      for (const item of ordered) {
-         const { x1, x2 } = pixelRange(scale, item.bounds);
-         const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
-         const full = suffix ? name + ' · ' + suffix : name;
-         const left = x1 - (fadesStart(item) ? 20 : 0);
-         const after = Math.max(x2, x1 + 3) + (fadesEnd(item) ? 25 : 5);
-         const [ off, above ] = pitch === WRAPPED_PITCH ? [ 18, true ] : [ 5, false ];
-         const candidates = [ ...[ full, name ].map(label => ({ label, labelX: after, atStart: false })),
-            ...(above ? [ full, name ].map(label => ({ label, labelX: x1 + 4, atStart: true })) : []) ];
-         let mark: PeriodMark | null = null;
-         if (![ full, name ].some(label => after + textWidth(label) <= scale.mainEnd)) wrapped = true;
-         for (const { label, labelX, atStart } of [ ...candidates, { label: '', labelX: after, atStart: false } ]) {
-            const end = labelX + textWidth(label);
-            // The name of a start-anchored bar sits over the bar: the row holds the bar as well as the name.
-            const right = atStart ? Math.max(x2, end) : Math.max(labelX, x2) + textWidth(label);
-            if (label && end > scale.mainEnd) continue;
-            const slot = peopleRows.place(atStart ? Math.min(left, x1) : left, label ? right : labelX, 10, 2);
-            if (slot < 0) continue;
-            mark = { ...item, x1, x2, y: y + off + slot * pitch, label, labelX,
-               labelY: y + off + slot * pitch + (atStart ? -8 : 4) };
-            used = Math.max(used, slot + 1);
-            break;
-         }
-         if (mark) placed.push(mark);
+   // Only a row that actually places a name above a bar needs the taller pitch.
+   const peopleRows = createRowPacker();
+   const pitches: number[] = [];
+   const placed: Array<{ mark: PeriodMark; slot: number; above: boolean }> = [];
+   for (const item of ordered) {
+      const { x1, x2 } = pixelRange(scale, item.bounds);
+      const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
+      const short = txt(item.person.short, locale);
+      const names = [...new Set([suffix ? name + ' · ' + suffix : name, name, short].filter(Boolean))];
+      const left = x1 - (fadesStart(item) ? 20 : 0);
+      const after = Math.max(x2, x1 + 3) + (fadesEnd(item) ? 25 : 5);
+      const candidates = [
+         ...names.map(label => ({ label, labelX: after, above: false })),
+         ...names.map(label => ({ label, labelX: x1 + 4, above: true })),
+         { label: '', labelX: after, above: false },
+      ];
+      for (const { label, labelX, above } of candidates) {
+         const end = labelX + textWidth(label);
+         if (label && end > scale.mainEnd) continue;
+         const slot = peopleRows.place(left, Math.max(after, end), 10, 2);
+         if (slot < 0) continue;
+         pitches[slot] = Math.max(pitches[slot] ?? 13, above ? 26 : 13);
+         placed.push({ mark: { ...item, x1, x2, y: 0, label, labelX, labelY: 0 }, slot, above });
+         break;
       }
-      if (pass === 0 && wrapped) { pitch = WRAPPED_PITCH; continue; }
-      row.periods.push(...placed);
-      break;
    }
-   if (used) y += 8 + used * pitch;
+   const tops = pitches.map(pitch => { const top = y; y += pitch; return top; });
+   for (const { mark, slot, above } of placed) {
+      mark.y = tops[slot] + (pitches[slot] === 26 ? 20 : 5);
+      mark.labelY = mark.y + (above ? -8 : 4);
+      row.periods.push(mark);
+   }
+   if (placed.length) y += 8;
 
    const eventRows = createRowPacker();
    used = 0;

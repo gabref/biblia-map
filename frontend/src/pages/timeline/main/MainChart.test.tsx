@@ -5,16 +5,21 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
-import { textWidth } from '../../../timeline/scale/packing';
-import { blockNumberFonts, chapterNumberFont, MainChart, MIN_NUMBER_FONT, TAP_RADIUS, type MainChartProps } from './MainChart';
+import { blockNumberFonts, chapterNumberFont, MIN_NUMBER_FONT, textWidth } from '../../../timeline/scale/packing';
+import { MainChart, TAP_RADIUS, type MainChartProps } from './MainChart';
 import * as layout from './mainLayout';
 import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
-import { defaultWidths, HOLE_PX, laneOffsets, mainLanes, mainScale } from './mainLayout';
+import { axisFill, HOLE_PX } from '../../../timeline/scale/ticks';
+import { defaultWidths, laneOffsets, mainLanes, mainScale } from './mainLayout';
 
 // The axis fill is spied on to prove it runs once per zoom, not per hover (review n-3).
 vi.mock('./mainLayout', async original => {
    const actual = await original<typeof import('./mainLayout')>();
-   return { ...actual, axisFill: vi.fn(actual.axisFill), layoutAxis: vi.fn(actual.layoutAxis) };
+   return { ...actual, layoutAxis: vi.fn(actual.layoutAxis) };
+});
+vi.mock('../../../timeline/scale/ticks', async original => {
+   const actual = await original<typeof import('../../../timeline/scale/ticks')>();
+   return { ...actual, axisFill: vi.fn(actual.axisFill) };
 });
 
 beforeEach(clearTimelineCache);
@@ -591,7 +596,7 @@ it('lets a scroll under a still pointer end the hover: the chart moved under it 
 });
 it('works out the axis fill once per zoom: a new focus (a hover) only lays the plates out again (review n-3)', async () => {
    const { rerender, props } = await renderChart();
-   const fill = vi.mocked(layout.axisFill), axis = vi.mocked(layout.layoutAxis);
+   const fill = vi.mocked(axisFill), axis = vi.mocked(layout.layoutAxis);
    const before = fill.mock.calls.length, laid = axis.mock.calls.length;
    expect(before).toBeGreaterThan(0);
    for (const focus of ['genesis-12', 'daniel-2', 'jeremiah-25']) rerender(<MainChart {...props} focus={focus} />);
@@ -629,7 +634,7 @@ it('says the zoom shows chapter numbers only when a square shows one (review n-9
 });
 it('keeps the third row of world events clear of the Fulfilments lane name (design n-8)', async () => {
    const { props } = await renderChart();
-   const offsets = laneOffsets(props.lanes, 1);
+   const { offsets } = laneOffsets(props.lanes, 1);
    // Third row baseline (world + 40 + 2 × 13) plus its descent stays above the name's 15px plate (fulfilments + 4 − 10).
    expect(offsets.world! + 40 + 2 * 13 + 4).toBeLessThanOrEqual(offsets.fulfilments! - 6);
 });

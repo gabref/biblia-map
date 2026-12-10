@@ -3,9 +3,9 @@ import { span } from '../../../timeline/__fixtures__/all/core';
 import type { Axis, Chapter, Fulfilment, When } from '../../../timeline/contract';
 import { whenBounds } from '../../../timeline/format/dates';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
+import { axisFill, HOLE_PX, labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
 import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
-import { AXIS_FONT, axisCounts, axisFill, chapterMarks, defaultWidths, HOLE_PX, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
+import { AXIS_FONT, axisCounts, chapterMarks, defaultWidths, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
 
 // The compiled data the app ships (1,189 chapters): layout rules checked on the real density, not a fixture.
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
@@ -154,7 +154,12 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
          const plate = texts.findIndex(t => t.text === '607–537 B.C.E.'), ce = texts.findIndex(t => t.text === '100 C.E.');
          expect(plate, texts.map(t => t.text).join(' · ')).toBeGreaterThanOrEqual(0);
          expect(ce - plate, texts.map(t => t.text).join(' · ')).toBeGreaterThan(1);
-         expect(texts[ce - 1].text).toMatch(/B\.C\.E\.$/);
+         // On a phone the plate may be off-screen. On a mouse axis it names B.C.E. for the gap (CT n-1).
+         if (every) expect(texts[ce - 1].text).toMatch(/B\.C\.E\.$/);
+         else {
+            expect(texts[ce - 1].text).toMatch(/^\d+$/);
+            expect(texts.filter(t => t.text.endsWith('B.C.E.')).map(t => t.text)).toEqual(['4026 B.C.E.', '607–537 B.C.E.']);
+         }
       }
    });
 });

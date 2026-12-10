@@ -1017,6 +1017,8 @@ export const it: Messages = {
    'timeline.main.lane.people': 'Personaggi',
    'timeline.main.lane.world': 'Storia del mondo',
    'timeline.main.lane.prophecies': 'Profezie',
+   'timeline.main.trimmedLane': '{name} · {shown} di {total}',
+   'timeline.main.hiddenLane': '{lane}. Alcune voci sono nascoste. Puoi trovarle nel selettore o ingrandire la cronologia.',
    'timeline.main.pill.writing': 'Scritto · quando',
    'timeline.main.pill.prophecies': 'Profezie',
    'timeline.main.pill.events': 'Eventi biblici',

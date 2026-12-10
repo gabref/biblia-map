@@ -1023,6 +1023,8 @@ export const en = {
    'timeline.main.lane.people': 'People',
    'timeline.main.lane.world': 'World history',
    'timeline.main.lane.prophecies': 'Prophecies',
+   'timeline.main.trimmedLane': '{name} · {shown} of {total}',
+   'timeline.main.hiddenLane': '{lane}. Some entries are hidden. Find them in the picker or zoom in.',
    'timeline.main.pill.writing': 'Written · when',
    'timeline.main.pill.prophecies': 'Prophecies',
    'timeline.main.pill.events': 'Bible events',

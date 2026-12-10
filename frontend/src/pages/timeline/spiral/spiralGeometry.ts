@@ -1,7 +1,7 @@
 import type { Chapter, Person, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
@@ -66,24 +66,27 @@ export function createHitGrid<T>(cell: number) {
 export const SPIRAL_MODERN_YEARS = [ 1914, 2000 ] as const;
 /**
  * Year labels on the spine, in order (`spiralTickYears`: round tick years, S-1, then 1914 and 2000). `place` draws a label if it has room
- * and says whether it did. The first B.C.E. label that is drawn carries the era ("3000 B.C.E."), the later B.C.E. ones
- * are the bare number; C.E. labels always carry it (as the time axes, X-1).
+ * and says whether it did. The era rule of the time axes (X-1, final review I-2): the first B.C.E. label that is drawn
+ * carries the era ("3000 B.C.E."), and so does the B.C.E. label nearest C.E. (design r4-1, review n-7: "986 · 460 · 61 C.E."
+ * read as if 460 could be C.E.); the B.C.E. ones between are the bare number; C.E. labels always carry it. The label
+ * nearest C.E. is placed first: when it has no room with its era it is left out and the one before it takes the era.
+ * Along the spine "near" C.E. is not a screen distance, so only that one label is dressed for it.
  */
 export function spiralYearLabels(years: readonly number[], locale: Locale, place: (year: number, text: string) => boolean): void {
+   // The years tried for the label nearest C.E.: the one drawn with its era, and the ones after it left out.
+   const done = new Set<number>();
+   if (years.some(year => year > 0)) {
+      for (const year of years.filter(year => year <= 0).sort((a, b) => b - a).slice(0, 8)) {
+         done.add(year);
+         if (place(year, tickLabel(year, locale, true))) break;
+      }
+   }
    let era = true;
    for (const year of years) {
+      if (done.has(year)) continue;
       // A one-digit B.C.E. year keeps its era: a bare "2" reads as a chord number (review m-7).
       if (place(year, tickLabel(year, locale, era || (year <= 0 && 1 - year < 10))) && year <= 0) era = false;
    }
-}
-/** Chapters written and events per year (rounded): the spiral's notable years (owner rule 2026-12-09). */
-export function spiralYearCounts(years: Iterable<number>): Map<number, number> {
-   const counts = new Map<number, number>();
-   for (const year of years) {
-      const y = Math.round(year);
-      counts.set(y, (counts.get(y) ?? 0) + 1);
-   }
-   return counts;
 }
 
 /** Short ticks across the spine (prototype `seg(t, −4, 4)`), one per year label, as one path. */
@@ -203,8 +206,8 @@ export function layoutSpiral(store: TimelineStore) {
       }
    }
    const future = (order: number | null) => spiralFutureT(order, futureSlots);
-   // Years with many chapters written or events: labelled before round years on the spine.
-   const notable = notableFromCounts(spiralYearCounts([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
+   // Busy years (countYears): many chapters written or events, labelled before round years on the spine.
+   const notable = notableFromCounts(countYears([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
    return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, people, arcs, notable };
 }
 

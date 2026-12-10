@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { readyStore } from '../../../timeline/__fixtures__/testing';
 import { FIRST_FILES } from '../../../timeline/views';
 import { TimeScrubber } from './TimeScrubber';
+import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
@@ -70,10 +71,18 @@ it('labels round years on the bar, the first one inside the left edge, and the s
       // The first label starts at the bar's left end instead of being cut there.
       expect(labels[0]).toHaveAttribute('text-anchor', 'start');
       expect(years[0]).toMatch(/B\.C\.E\.$/);
-      // Desktop: the era on the first B.C.E. label only; phones scroll, so every label has it.
+      // Desktop: the era on the first B.C.E. label and next to C.E. (the last one before it, any within ERA_EVERY_PX of a
+      // C.E. label: design r4-1, final review I-2); phones scroll, so every label has it.
       const bce = years.filter(text => !text.endsWith(' C.E.') || text.endsWith('B.C.E.'));
       if (options.phone) expect(bce.every(text => text.endsWith('B.C.E.'))).toBe(true);
-      else expect(years.slice(1).filter(text => text.endsWith('B.C.E.'))).toEqual([]);
+      else {
+         const x = (i: number) => Number(labels[i].getAttribute('x'));
+         const ce = years.flatMap((text, i) => text.endsWith(' C.E.') && !text.endsWith('B.C.E.') ? [ i ] : []);
+         const lastBce = ce.length ? ce[0] - 1 : -1;
+         expect(years.flatMap((text, i) => i > 0 && i !== lastBce && text.endsWith('B.C.E.')
+            && !ce.some(c => Math.abs(x(c) - x(i)) < ERA_EVERY_PX) ? [ text ] : [])).toEqual([]);
+         if (lastBce > 0) expect(years[lastBce]).toMatch(/B\.C\.E\.$/);
+      }
       unmount(); vi.restoreAllMocks(); vi.unstubAllGlobals();
    }
    // A selected person: the exact birth year in bold; the "between" death is never shown as one year.

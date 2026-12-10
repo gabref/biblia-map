@@ -8,7 +8,8 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { blockNumberFonts, chapterNumberFont, MainChart, MIN_NUMBER_FONT, TAP_RADIUS, type MainChartProps } from './MainChart';
 import * as layout from './mainLayout';
-import { defaultWidths, ERA_EVERY_PX, HOLE_PX, laneOffsets, mainLanes, mainScale } from './mainLayout';
+import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
+import { defaultWidths, HOLE_PX, laneOffsets, mainLanes, mainScale } from './mainLayout';
 
 // The axis fill is spied on to prove it runs once per zoom, not per hover (review n-3).
 vi.mock('./mainLayout', async original => {

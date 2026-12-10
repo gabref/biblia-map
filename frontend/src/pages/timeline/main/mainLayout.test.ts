@@ -5,8 +5,9 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, SPAN_ENDS_PX, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve } from './mainLayout';
+import { SPAN_ENDS_PX } from '../../../timeline/scale/ticks';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
 beforeEach(clearTimelineCache);
@@ -259,8 +260,9 @@ describe('selected years on the axes', () => {
       expect(labels(false)).toEqual(['1000 B.C.E.', '500', '50 B.C.E.', '10 B.C.E.', '20 C.E.']);
       // A plate is not the era's carrier: the first plain label still names it.
       expect(placeEra(ticks, { every: false, locale: 'en', boxes: [[20, 60]], ce: [900] })[0].label).toBe('1000 B.C.E.');
-      // Scroll mode: again ERA_EVERY_PX past the last one.
-      expect(labels(true, [])).toEqual(['1000 B.C.E.', '500 B.C.E.', '50 B.C.E.', '10', '20 C.E.']);
+      // Scroll mode: again ERA_EVERY_PX past the last one. The C.E. label counts on its own (`ce` adds the plates):
+      // 10, the last B.C.E. label before it, names its era.
+      expect(labels(true, [])).toEqual(['1000 B.C.E.', '500 B.C.E.', '50 B.C.E.', '10 B.C.E.', '20 C.E.']);
    });
 });
 it('places era names, then zone names, without overlap; cuts a name to its band and drops the ones under the flag', () => {

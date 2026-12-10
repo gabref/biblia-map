@@ -45,7 +45,9 @@ it('labels round years on the fan axis with gridlines and puts the selected land
    expect(years.length).toBeGreaterThan(6);
    expect(years.filter(text => /\d01( |$)/.test(text))).toEqual([]);
    expect(labels[0]).toHaveAttribute('text-anchor', 'start');
-   expect(years.filter(text => text.endsWith('B.C.E.'))).toHaveLength(1);
+   // The era on the first B.C.E. label and on the last one before C.E. (design r4-1, final review I-2), the others bare.
+   const firstCe = years.findIndex(text => text.endsWith(' C.E.') && !text.endsWith('B.C.E.'));
+   expect(years.flatMap((text, i) => text.endsWith('B.C.E.') ? [ i ] : [])).toEqual([ 0, firstCe - 1 ]);
    // A gridline for each labelled tick, behind the curves.
    expect(chart.querySelectorAll('path[stroke="var(--line)"][opacity="0.5"]').length).toBeGreaterThanOrEqual(years.length);
    const landing = [ ...chart.querySelectorAll('[data-landing-year] text') ];

@@ -5,7 +5,7 @@ import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { bookName, translate, useLocale, useT, type Locale } from '../../../i18n';
 import type { Chapter, Person } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { chapterColor, paletteVar } from '../../../timeline/format/colors';
+import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/format/colors';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
@@ -101,7 +101,7 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    place(1.15, 30, translate(locale, 'timeline.zone.future'));
    // A book's name beyond its dots, clear of every dot (design re-review m-10); else at its old spot.
    if (labels.has('books')) for (const { book, t, rim } of layout.books) {
-      const name = bookName(book, locale) ?? String(book), color = chapterColor(book);
+      const name = bookName(book, locale) ?? String(book), color = bookTextColor(book);
       if (!place(t, Math.max(35, (rim ?? 8) + 14), name, color, true)) place(t, 35, name, color);
    }
    if (labels.has('events')) for (const { event, year } of layout.events) {

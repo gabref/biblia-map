@@ -4,7 +4,8 @@ import type { Axis, Chapter, Fulfilment, When } from '../../../timeline/contract
 import { whenBounds } from '../../../timeline/format/dates';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
-import { AXIS_FONT, axisCounts, axisFill, chapterMarks, defaultWidths, ERA_EVERY_PX, HOLE_PX, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
+import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
+import { AXIS_FONT, axisCounts, axisFill, chapterMarks, defaultWidths, HOLE_PX, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
 
 // The compiled data the app ships (1,189 chapters): layout rules checked on the real density, not a fixture.
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');

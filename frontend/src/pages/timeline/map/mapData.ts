@@ -1,6 +1,6 @@
 import type { Confidence, Leg, Period, Person, Place, Position, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
 import { labelBox, type Tick } from '../../../timeline/scale/ticks';
-import { singleYear, whenBounds } from '../../../timeline/format/dates';
+import { countYears, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { KXW, KYW, LAT_MAX, LAT_MIN, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
 
@@ -109,7 +109,6 @@ export function clampLensCentre([ lon, lat ]: Position, lens: Lens): Position {
    const round = (n: number) => Math.round(n * 1000) / 1000;
    return [ round(Math.max(-180 + halfLon, Math.min(180 - halfLon, lon))), round(Math.max(LAT_MIN + halfLat, Math.min(LAT_MAX - halfLat, lat))) ];
 }
-export function sameCentre(a: Position, b: Position): boolean { return a[0] === b[0] && a[1] === b[1]; }
 /** The lens still looks where it opens: within a quarter of a degree of `LENS_CENTRE` (a jittery click is not a move). */
 export function lensAtHome(centre: Position): boolean {
    return Math.abs(centre[0] - LENS_CENTRE[0]) <= 0.25 && Math.abs(centre[1] - LENS_CENTRE[1]) <= 0.25;
@@ -138,15 +137,13 @@ export function lensGeometry(view: MapView, lens: Lens, centre: Position = LENS_
       view: { lon, lat, zoom: magnification / KXW } };
 }
 /**
- * Entries per year for the time bar's notable years (owner rule 2026-12-09): each event at its first year, each person
- * at birth and death. Years shared by many entries are labelled before round ones.
+ * Entries per year for the time bar's notable years (owner rule 2026-12-09, `countYears`): each event at its first year
+ * (a period) or its year (the middle of a "between" date, as on the other views), each person at birth and death. Years
+ * shared by many entries are labelled before round ones.
  */
 export function entryYearCounts(events: ReadonlyArray<{ when: When | null }>, people: ReadonlyArray<Pick<Person, 'born' | 'died'>>): Map<number, number> {
-   const counts = new Map<number, number>();
-   const add = (year: number | null | undefined) => { if (year != null) counts.set(year, (counts.get(year) ?? 0) + 1); };
-   for (const event of events) add(whenBounds(event.when).lo);
-   for (const person of people) { add(person.born?.lo); add(person.died?.hi); }
-   return counts;
+   const at = (when: When | null) => when && isSpan(when) ? whenBounds(when).lo : whenMid(when);
+   return countYears([ ...events.map(event => at(event.when)), ...people.flatMap(person => [ whenMid(person.born), whenMid(person.died) ]) ]);
 }
 /**
  * The time bar's selected years: the selected person's birth and death when each is a single year. The current year

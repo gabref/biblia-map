@@ -5,7 +5,7 @@ import { translate, useLocale, useT, type Locale } from '../../../i18n';
 import type { Chapter, Fulfilment, Prophecy } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { useEnsureMinor } from '../../../timeline/data/hooks';
-import { chapterColor, paletteVar } from '../../../timeline/format/colors';
+import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/format/colors';
 import { formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
@@ -618,12 +618,12 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    // The era is placed by placeEra (every ERA_EVERY_PX in scroll mode, and next to the change of era), so the labels are
    // bare and more fit.
    const axisTicks = useMemo(() => ([0, 1] as const).map(axis => scale.ticks(30, locale,
-      { minor: true, eraOnEvery: false, selected: selection.picked[axis].years, notable: notable[axis] })), [scale, locale, selection, notable]);
+      { minor: true, selected: selection.picked[axis].years, notable: notable[axis] })), [scale, locale, selection, notable]);
    // More years where there is room: every busy year by weight, then round years in the holes (owner 2026-12-10). Worked
    // out once per zoom and data, on the ticks without a selection: a hover only drops those its plates cover (review n-3).
    const fillYears = useMemo(() => {
       const busy = [notableFromCounts(counts.writing, 1), notableFromCounts(counts.referred, 1)] as const;
-      return ([0, 1] as const).map(axis => axisFill(scale.ticks(30, locale, { minor: true, eraOnEvery: false, notable: notable[axis] }),
+      return ([0, 1] as const).map(axis => axisFill(scale.ticks(30, locale, { minor: true, notable: notable[axis] }),
          { busy: busy[axis], scale, locale }));
    }, [scale, locale, counts, notable]);
    // Selected years, spans and place labels on plates, on shared rows (I-1/I-3/I-5); the ordinary labels they cover give way.
@@ -763,7 +763,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       reserveMarks(marks, writingAxis, boxes);
       const books = bookLabels(marks, !!window, writingAxis, store, locale, boxes);
       return <g pointerEvents="none">
-         {books.map(b => <text key={b.book+'/'+b.x} className="main-book-label" x={b.x} y={b.y} textAnchor="middle" style={{ fill: chapterColor(b.book),
+         {books.map(b => <text key={b.book+'/'+b.x} className="main-book-label" x={b.x} y={b.y} textAnchor="middle" style={{ fill: bookTextColor(b.book),
             fontSize: 'var(--text-2xs)', ...halo }}>{b.label}</text>)}
          {chapterNames.map(n => <g key={n.id}>
             {/* A plate, so the name reads over the marks and curves it may cover (design m-2). */}

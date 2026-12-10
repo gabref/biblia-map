@@ -1,10 +1,12 @@
 import { linkVertical } from 'd3-shape';
 import type { Axis, Chapter, Fulfilment, FulfilmentKind, Instant, Prophecy, When } from '../../../timeline/contract';
-import { isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { textWidth } from '../../../timeline/scale/packing';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import type { EraSpan, Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
-import { labelBox, roundYears, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
+import { labelBox, roundYears, SPAN_ENDS_PX, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
+import { namedEras, placeEraLabels } from '../../../timeline/scale/eraLabels';
+import type { Locale } from '../../../i18n';
 
 export const FAN = { W: 1100, X0: 20, AW: 1070, GAP: 40, MODERN: 200, FUTURE: 140,
    FOLDED: 9, FOLDED_ONE: 14, Y_ORIGIN: 74, Y_LAND: 284, CHAIN_TOP: 46, CHAIN_ROW: 18 } as const;
@@ -142,8 +144,6 @@ export function bandLayout(visible: readonly Chapter[], window: ChartWindow, mai
 
 /** Fan axis: ticks at least this far apart (P-1, as the prototype's `TL.ticks(ax, 30)`). */
 export const FAN_TICK_MIN_PX = 30;
-/** A span landing's bar wider than this gets its two years at its ends; a shorter one one range label on its middle. */
-export const SPAN_ENDS_PX = 140;
 /** A bold label is a little wider than `textWidth` measures for regular text. */
 const BOLD = 1.08;
 /**
@@ -167,12 +167,7 @@ export function exactLanding(f: Fulfilment): number | null {
  * axis's notable years, which are labelled as exact years).
  */
 export function landingCounts(prophecies: readonly Prophecy[], exact = false): Map<number, number> {
-   const counts = new Map<number, number>();
-   for (const p of prophecies) for (const f of p.fulfilments) {
-      const year = exact ? exactLanding(f) : landingYear(f);
-      if (year !== null && !f.future) counts.set(year, (counts.get(year) ?? 0) + 1);
-   }
-   return counts;
+   return countYears(prophecies.flatMap(p => p.fulfilments.filter(f => !f.future).map(f => exact ? exactLanding(f) : landingYear(f))));
 }
 
 /**
@@ -246,6 +241,21 @@ export function fanSpanLabels(ticks: readonly Tick[], spans: readonly AxisSpan[]
       });
    }
    return { ticks: out, ranges };
+}
+
+/**
+ * The era on the fan axis's labels where they do not all carry it (a wide mouse screen, final review I-2): the one rule,
+ * `placeEraLabels`, so the B.C.E. label next to C.E. names its era. The range labels of the tick row are in the way; a
+ * range that names C.E. counts as a C.E. label (from its left edge), one that names B.C.E. says it for the labels before.
+ */
+export function fanEraLabels({ ticks, ranges }: { ticks: readonly Tick[]; ranges: readonly RangeLabel[] }, locale: Locale): Tick[] {
+   const box = ({ x, text, anchor }: RangeLabel): [ number, number ] => {
+      const width = textWidth(text, TICK_FONT) * BOLD, left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+      return [ left, left + width ];
+   };
+   return placeEraLabels(ticks, { locale, obstacles: ranges.filter(r => r.row === 0).map(box),
+      ceAt: ranges.filter(r => namedEras(r.text, locale).ce).map(r => box(r)[0]),
+      bceAt: ranges.filter(r => namedEras(r.text, locale).bce).map(r => r.x) });
 }
 
 /**

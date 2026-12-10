@@ -11,6 +11,8 @@ export type TickKind = 'selected' | 'notable' | 'round' | 'era';
 export const SELECTED_ROWS = 4;
 /** Distance between two label rows: a view draws row n `n × TICK_ROW_PX` further from the axis. */
 export const TICK_ROW_PX = 14;
+/** A span bar on an axis wider than this prints its two years at its two ends instead of one range label on its middle. */
+export const SPAN_ENDS_PX = 140;
 /**
  * A year tick. `label` is '' for a minor tick (drawn 3 px tall, no label) and for a label blanked by a collision.
  * `anchor` is set on every labelled tick; `minor` only on minor ticks (asked for with `{ minor: true }`).
@@ -60,9 +62,9 @@ export const TICK_FONT = 11;
 /** Room between two tick labels. */
 export const TICK_LABEL_GAP = 8;
 /** A zoomed zone shows at most about this many labels, so a wide axis does not turn into a ruler. */
-export const MAX_LABELS = 16;
+const MAX_LABELS = 16;
 /** Minor ticks closer than this are not drawn. */
-export const MINOR_MIN_PX = 6;
+const MINOR_MIN_PX = 6;
 export const MAIN_STEPS: readonly number[] = [ 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000 ];
 export const MODERN_STEPS: readonly number[] = [ 5, 10, 20, 25, 50 ];
 
@@ -99,6 +101,14 @@ export function labelBox(tick: Pick<Tick, 'x' | 'label' | 'anchor'>, font = TICK
    if (tick.anchor === 'start') return [ tick.x, tick.x + width ];
    if (tick.anchor === 'end') return [ tick.x - width, tick.x ];
    return [ tick.x - width / 2, tick.x + width / 2 ];
+}
+
+/**
+ * Two label boxes closer than `gap` (or overlapping): the one overlap test of the time axes (ticks, the era, the Main
+ * view's plates and fill years), each with its own room between labels.
+ */
+export function boxesOverlap([ a, b ]: readonly [ number, number ], [ lo, hi ]: readonly [ number, number ], gap: number): boolean {
+   return !(b + gap <= lo || a >= hi + gap);
 }
 
 /** The number people read: 600 for 600 B.C.E. (−599), 100 for 100 C.E. */
@@ -142,9 +152,6 @@ function allRoom(ticks: readonly Tick[], minPx: number): boolean {
    return ticks.every((tick, i) => !i || room(ticks[i - 1], tick, minPx));
 }
 function blank(tick: Tick): Tick { return { ...tick, label: '', anchor: undefined }; }
-function overlaps([ a, b ]: readonly [ number, number ], [ lo, hi ]: readonly [ number, number ]): boolean {
-   return !(b + TICK_LABEL_GAP <= lo || a >= hi + TICK_LABEL_GAP);
-}
 
 export function buildTicks(zones: readonly TickZone[], x: (year: number) => number | null, minPx: number, locale: Locale,
    options: TickOptions = {}): Tick[] {
@@ -217,7 +224,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
          const rows: Array<Array<{ tick: Tick; box: [ number, number ]; lo: number; hi: number }>> =
             Array.from({ length: SELECTED_ROWS }, () => []);
          const labelled = new Map<Tick, Tick>();
-         const free = (box: [ number, number ], row: number) => rows[row].every(({ box: [ lo, hi ] }) => !overlaps(box, [ lo, hi ]));
+         const free = (box: [ number, number ], row: number) => rows[row].every(({ box: [ lo, hi ] }) => !boxesOverlap(box, [ lo, hi ], TICK_LABEL_GAP));
          for (const tick of selectedInX) {
             const next = dress(tick, labelOf(tick)), box = labelBox(next);
             const row = rows.findIndex((_, r) => free(box, r));
@@ -365,7 +372,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
    const out = result.sort((p, q) => p.x - q.x);
    const rows: number[][] = Array.from({ length: SELECTED_ROWS }, () => []);
    const ranges = new Map<number, [ number, number ]>();
-   const hits = (i: number, row: number) => rows[row].filter(k => out[k].label && overlaps(labelBox(out[k]), labelBox(out[i])));
+   const hits = (i: number, row: number) => rows[row].filter(k => out[k].label && boxesOverlap(labelBox(out[k]), labelBox(out[i]), TICK_LABEL_GAP));
    out.forEach((tick, i) => {
       if (!tick.label) return;
       const own = tick.row ?? 0;

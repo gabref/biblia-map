@@ -3,7 +3,7 @@ import type { Axis, Chapter, Fulfilment, FulfilmentKind, Prophecy, When } from '
 import { whenBounds, whenMid } from '../../../timeline/format/dates';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { EraSpan, Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
-import { labelBox, MAIN_STEPS, roundYears, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
+import { labelBox, roundYears, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
 
 export const FAN = { W: 1100, X0: 20, AW: 1070, GAP: 40, MODERN: 200, FUTURE: 140,
    FOLDED: 9, FOLDED_ONE: 14, Y_ORIGIN: 74, Y_LAND: 284, CHAIN_TOP: 46, CHAIN_ROW: 18 } as const;
@@ -227,6 +227,8 @@ function roundness(year: number): number {
    while (n % 10 === 0 && r < 6) { n /= 10; r++; }
    return r + (n % 5 === 0 ? 0.5 : 0);
 }
+/** Steps whose multiples include every rounder year (500 is a multiple of 100, 50 of 10…). */
+const GUTTER_STEPS = [ 1, 5, 10, 50, 100, 500, 1000 ];
 export interface GutterLabel { year: number; y: number; kind: 'end' | 'selected' | 'era' | 'notable' | 'round' }
 /**
  * The canon band's vertical gutter of years (P-1, item 7): spaced by line height, not label width, so about eight show
@@ -237,15 +239,16 @@ export function bandGutterLabels({ lo, hi, y, eras, selected = [], notable = [],
    lo: number; hi: number; y: (year: number) => number | null; eras: readonly number[];
    selected?: readonly number[]; notable?: ReadonlyArray<{ year: number; weight: number }>; height?: number; line?: number;
 }): GutterLabel[] {
+   // Round candidates a few per line, so the greedy pass can fill the gaps the era-weighted scale leaves.
    const rows = Math.max(1, Math.floor(height / line));
-   const step = MAIN_STEPS.find(s => (hi - lo) / s <= rows) ?? MAIN_STEPS[MAIN_STEPS.length - 1];
+   const step = GUTTER_STEPS.find(s => (hi - lo) / s <= rows * 6) ?? 1000;
    const inside = (year: number) => year >= lo && year <= hi;
    const candidates: Array<{ year: number; kind: GutterLabel['kind'] }> = [
       { year: lo, kind: 'end' }, { year: hi, kind: 'end' },
       ...selected.filter(inside).map(year => ({ year, kind: 'selected' as const })),
       ...eras.filter(inside).map(year => ({ year, kind: 'era' as const })),
       ...[ ...notable ].sort((a, b) => b.weight - a.weight).filter(n => inside(n.year)).map(n => ({ year: n.year, kind: 'notable' as const })),
-      ...roundYears(lo, hi, Math.max(1, step / 2)).sort((a, b) => roundness(b) - roundness(a) || a - b)
+      ...roundYears(lo, hi, step).sort((a, b) => roundness(b) - roundness(a) || a - b)
          .map(year => ({ year, kind: 'round' as const })),
    ];
    const kept: GutterLabel[] = [];

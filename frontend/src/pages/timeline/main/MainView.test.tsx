@@ -141,8 +141,8 @@ it('can pin a chapter in another book using the keyboard picker', async () => {
    renderView('/timeline?pin=jeremiah-25');
    fireEvent.change(await screen.findByRole('combobox', { name: 'Books' }), { target: { value: '27' } });
    fireEvent.click(screen.getByRole('button', { name: 'Select in the chart' }));
-   fireEvent.change(screen.getByRole('combobox', { name: 'Chapter' }), { target: { value: 'genesis-12' } });
-   expect(screen.getByText('Selected chapter').parentElement).toHaveTextContent('Genesis 12');
+   fireEvent.change(await screen.findByRole('combobox', { name: 'Chapter' }), { target: { value: 'genesis-12' } });
+   expect((await screen.findByText('Selected chapter')).parentElement).toHaveTextContent('Genesis 12');
 });
 
 it('retries a failed minor file on the same zoomed page', async () => {

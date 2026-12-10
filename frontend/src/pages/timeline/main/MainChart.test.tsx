@@ -501,7 +501,7 @@ it('prints a world power’s short name in its band and keeps the full name for 
    fireEvent.pointerEnter(band.closest('g')!, { pointerType: 'mouse' });
    expect(screen.getByRole('tooltip')).toHaveTextContent(/Babylonian Empire/);
 });
-it('touch: hides the flag’s hint while the year chip covers it, and shows it again once the chart scrolls away (design r4-4)', async () => {
+it('touch: hides the flag’s hint and head while the year chip covers them, and shows it again once the chart scrolls away (design r4-4)', async () => {
    vi.stubGlobal('matchMedia', (query: string) => ({
       matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
    }));
@@ -518,6 +518,14 @@ it('touch: hides the flag’s hint while the year chip covers it, and shows it a
       at.mockReturnValue(rect(220, 280, 64, 78));
       fireEvent.scroll(window);
       await waitFor(() => expect(hint).not.toHaveAttribute('data-covered'));
+      // Design r5-2: the flag's head under the chip hides whole (its line stays), not as a sliver beside it.
+      const flag = hint.closest('.tl-year-flag')!, head = flag.querySelector('rect')!;
+      const tab = vi.spyOn(head, 'getBoundingClientRect').mockReturnValue(rect(120, 190, 60, 78));
+      fireEvent.scroll(window);
+      await waitFor(() => expect(flag).toHaveAttribute('data-covered'));
+      tab.mockReturnValue(rect(200, 270, 60, 78));
+      fireEvent.scroll(window);
+      await waitFor(() => expect(flag).not.toHaveAttribute('data-covered'));
    } finally {
       vi.unstubAllGlobals();
    }
@@ -590,6 +598,33 @@ it('works out the axis fill once per zoom: a new focus (a hover) only lays the p
    expect(fill.mock.calls.length).toBe(before);
    rerender(<MainChart {...props} window={[-900, -500]} />);
    expect(fill.mock.calls.length).toBeGreaterThan(before);
+});
+it('says the zoom shows chapter numbers only when a square shows one (review n-9)', async () => {
+   const seen = new Set<string>();
+   for (const window of [[-700, -500], [-660, -560], [-620, -560], [-610, -600], [-1100, -500], [-2000, 100]] as const) {
+      const onMarksNote = vi.fn();
+      const { container, unmount } = await renderChart({ window: [...window], onMarksNote });
+      const note = onMarksNote.mock.calls.at(-1)?.[0] ?? null;
+      const numbers = container.querySelectorAll('.main-number').length;
+      seen.add(`${note}/${numbers > 0}`);
+      expect(note === 'numbered', `${window}: ${note}, ${numbers} numbers`).toBe(numbers > 0);
+      unmount();
+   }
+   // A crowd of two-digit chapters in one year: 13px squares, too small for "25" at 10px, so no number and no claim.
+   for (const count of [20, 40, 50, 60, 70, 80, 100]) {
+      const onMarksNote = vi.fn();
+      const { container, unmount } = await renderChart({ window: [-640, -580], onMarksNote }, store => {
+         const chapters = store.chapters(), jer = chapters.find(ch => ch.id === 'jeremiah-25')!;
+         vi.spyOn(store, 'chapters').mockReturnValue([...Array.from({ length: count }, (_, i) =>
+            ({ ...jer, id: 'crowd-' + i, chapter: 10 + i, written: year(-604) }))]);
+      });
+      const note = onMarksNote.mock.calls.at(-1)?.[0] ?? null;
+      const numbers = container.querySelectorAll('.main-number').length;
+      seen.add(`${note}/${numbers > 0}`);
+      expect(note === 'numbered', `${count}: ${note}, ${numbers} numbers`).toBe(numbers > 0);
+      unmount();
+   }
+   expect([...seen].join(" ")).toContain("enlarged/false");
 });
 it('keeps the third row of world events clear of the Fulfilments lane name (design n-8)', async () => {
    const { props } = await renderChart();

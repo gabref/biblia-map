@@ -26,7 +26,8 @@ vi.mock('./search/useSearchData', async (importOriginal) => {
    return { ...actual, useSearchData: () => STATIC_SEARCH_DATA };
 });
 
-vi.mock('./routing/pageRegistry', () => {
+vi.mock('./routing/pageRegistry', async () => {
+   const { retryableLazy } = await import('./components/ChunkBoundary');
    const stub =
       (name: string) =>
       (props: Record<string, unknown>): React.ReactElement => {
@@ -40,8 +41,14 @@ vi.mock('./routing/pageRegistry', () => {
       };
    const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'timeline', 'research', 'researchSubmit', 'researchStatus', 'researchPrivacy', 'contribute', 'about', 'styleguide' ];
 
+   // The privacy page's chunk fails once (offline, a new deploy), then arrives: see the route error boundary test.
+   let tries = 0;
+   const flaky = retryableLazy(() => (++tries === 1
+      ? Promise.reject(new Error('Failed to fetch dynamically imported module'))
+      : Promise.resolve({ default: stub('researchPrivacy') })));
+
    return {
-      pages: Object.fromEntries(names.map((name) => [ name, stub(name) ])),
+      pages: { ...Object.fromEntries(names.map((name) => [ name, stub(name) ])), researchPrivacy: flaky },
       preloadPageHref: () => undefined,
       preloadPagesWhenIdle: () => undefined,
       loadPageMessages: () => Promise.resolve(),
@@ -65,6 +72,24 @@ async function renderAt(path: string): Promise<void> {
 
 const page = (): HTMLElement => screen.getByTestId('page');
 const url = (): string => `${window.location.pathname}${window.location.search}`;
+
+describe('App route error boundary', () => {
+   it('keeps the shell when a page chunk fails, shows “Couldn’t load this part” and loads it again on Try again', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      window.history.replaceState({}, '', '/research/privacy');
+      render(
+         <ToastProvider>
+            <App />
+         </ToastProvider>,
+      );
+      const alert = await screen.findByRole('alert');
+      expect(alert).toHaveTextContent('Couldn’t load this part.');
+      expect(document.querySelector('#main-content')).toContainElement(alert);
+      expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0);
+      fireEvent.click(within(alert).getByRole('button', { name: 'Try again' }));
+      expect(await screen.findByTestId('page')).toHaveTextContent('researchPrivacy');
+   });
+});
 
 describe('App routing', () => {
    beforeEach(() => {

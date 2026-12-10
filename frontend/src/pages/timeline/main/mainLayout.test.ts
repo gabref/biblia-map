@@ -232,10 +232,12 @@ describe('selected years on the axes', () => {
    it('hands the B.C.E. era to the next label when a plate covers the one that carried it', () => {
       const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const });
       const ticks = [tick(100, -649, '650 B.C.E.'), tick(200, -599, '600'), tick(300, -549, '550')];
-      expect(backdropLabels(ticks, [[80, 130]], new Set(), 'en').map(t => t.label)).toEqual(['', '600 B.C.E.', '550']);
-      expect(backdropLabels(ticks, [], new Set(), 'en').map(t => t.label)).toEqual(['650 B.C.E.', '600', '550']);
+      const era = (labels: ReturnType<typeof backdropLabels>, boxes: Array<[number, number]>) =>
+         placeEra(labels, { every: false, locale: 'en', boxes, ce: [] }).map(t => t.label);
+      expect(era(backdropLabels(ticks, [[80, 130]], new Set()), [[80, 130]])).toEqual(['', '600 B.C.E.', '550']);
+      expect(era(backdropLabels(ticks, [], new Set()), [])).toEqual(['650 B.C.E.', '600', '550']);
       // A round label on a span's end year gives way to the span.
-      expect(backdropLabels(ticks, [], new Set([-599]), 'en').map(t => t.label)).toEqual(['650 B.C.E.', '', '550']);
+      expect(era(backdropLabels(ticks, [], new Set([-599])), [])).toEqual(['650 B.C.E.', '', '550']);
    });
    it('labels a minor tick with a fill year without replacing its mark, and marks fill ticks explicitly (review n-5)', () => {
       const minor = { x: 200, year: -599, label: '', zone: 'main' as const, minor: true };

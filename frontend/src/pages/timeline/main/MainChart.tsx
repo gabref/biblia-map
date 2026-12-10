@@ -321,17 +321,22 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    useEffect(() => () => chipDrag.current?.(), []);
    const chipRef = useRef<HTMLDivElement>(null);
    /**
-    * Touch (design r4-4): the flag's hint ("tap = pin") hides while the year chip, stuck to the top of the screen, would
-    * cover it. Measured on the page, after each render and on every scroll (the chip stays, the chart moves under it).
+    * Touch (design r4-4, r5-2): the flag's hint ("tap = pin"), and its head, hide while the year chip, stuck to the top
+    * of the screen, would cover them. Measured on the page, after each render and on every scroll (the chip stays, the chart moves under it).
     */
    const coverHint = useCallback(() => {
-      const hint = host.current?.querySelector<SVGTextElement>('.tl-year-flag .tl-chart-label'), chip = chipRef.current;
-      if (!hint) return;
-      if (!chip) { hint.removeAttribute('data-covered'); return; }
-      const a = hint.getBoundingClientRect(), b = chip.getBoundingClientRect();
-      const covered = b.width > 0 && a.right > b.left - 4 && a.left < b.right + 4 && a.bottom > b.top && a.top < b.bottom;
-      if (covered) hint.setAttribute('data-covered', '');
-      else hint.removeAttribute('data-covered');
+      const flag = host.current?.querySelector<SVGGElement>('.tl-year-flag'), chip = chipRef.current;
+      const hint = flag?.querySelector<SVGTextElement>('.tl-chart-label'), head = flag?.querySelector<SVGRectElement>('rect');
+      if (!flag) return;
+      const box = chip?.getBoundingClientRect();
+      const under = (el: Element | null | undefined) => {
+         if (!el || !box || box.width <= 0) return false;
+         const a = el.getBoundingClientRect();
+         return a.right > box.left - 4 && a.left < box.right + 4 && a.bottom > box.top && a.top < box.bottom;
+      };
+      // The flag's head under the chip goes whole, not as a sliver beside it (design r5-2); the line stays.
+      flag.toggleAttribute('data-covered', under(head));
+      hint?.toggleAttribute('data-covered', under(hint));
    }, [host]);
    useLayoutEffect(coverHint);
    useEffect(() => {
@@ -391,9 +396,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const markRoot = useRef<SVGGElement>(null), curveRoot = useRef<SVGGElement>(null);
    const pinchCanvas = useRef<HTMLCanvasElement>(null);
    const pinchDrawing = useRef<ReturnType<typeof mainPinchDrawing>>(null);
-   // The pinch drawing loads right after the chart (route chunk budget); a pinch comes later than that.
+   // The pinch drawing loads right after the chart (route chunk budget); a pinch comes later than that. Without it (a
+   // failed download) a pinch just has no live preview.
    const pinchModule = useRef<typeof import('./mainPinch') | null>(null);
-   useEffect(() => { void import('./mainPinch').then(m => { pinchModule.current = m; }); }, []);
+   useEffect(() => { import('./mainPinch').then(m => { pinchModule.current = m; }, () => undefined); }, []);
    // Keep the laid-out chart in place during the pinch. Only release builds the exact window.
    const gesture = useWindowGesture(chart, { scale, width: W, window, bounds: WINDOW_BOUNDS,
       onStart: () => { pinchDrawing.current = null; },
@@ -497,7 +503,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const offsets = useMemo(() => laneOffsets(lanes, detailRows), [lanes, detailRows]);
    const { height, writingAxis, referredAxis } = offsets;
    const { marks, numbered, enlarged } = useMemo(() => chapterMarks(chapters, scale, !!window), [chapters, scale, !!window]);
-   useEffect(() => { onMarksNote?.(enlarged ? numbered ? 'numbered' : 'enlarged' : null); }, [enlarged, numbered, onMarksNote]);
+   const numberFonts = useMemo(() => blockNumberFonts(marks), [marks]);
+   // 'numbered' only when a square really shows its number: with the 10px floor a 13px block may have none (review n-9).
+   const anyNumber = numbered && [...numberFonts.values()].some(font => font !== null);
+   useEffect(() => { onMarksNote?.(enlarged ? anyNumber ? 'numbered' : 'enlarged' : null); }, [enlarged, anyNumber, onMarksNote]);
    const markById = useMemo(() => new Map(marks.map(m => [m.chapter.id, m])), [marks]);
    const hasRightMarks = useMemo(() => marks.some(m => m.x > scale.mainEnd), [marks, scale.mainEnd]);
    /** Narrow: the selection sheet (or the one chapter); a coarse pointer on a wide screen pins the nearest. */
@@ -696,7 +705,6 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       changedCurves.current = next;
    }, [curveLayer, curves, curveMatches, litCurves]);
 
-   const numberFonts = useMemo(() => blockNumberFonts(marks), [marks]);
    const markLayer = useMemo(() => lanes.has('writing') && <g ref={markRoot} data-main-pinch-marks="">
       {marks.map(mark => {
          const { chapter: ch, x, cell } = mark, numbered = cell >= 13;

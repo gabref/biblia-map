@@ -162,6 +162,15 @@ it('keeps secondary lists closed by default', () => {
    expect(screen.getByRole('button', { name: 'Who speaks of it' })).toHaveAttribute('aria-expanded', 'false');
    expect(screen.queryByText('list')).toBeNull();
 });
+it('reports a hover or focus on a disclosure before it opens, to warm up its content', () => {
+   const onIntent = vi.fn();
+   render(<Disclosure label="Pick" onIntent={onIntent}>list</Disclosure>);
+   const toggle = screen.getByRole('button', { name: 'Pick' });
+   fireEvent.pointerEnter(toggle);
+   fireEvent.focus(toggle);
+   expect(onIntent).toHaveBeenCalledTimes(2);
+   expect(screen.queryByText('list')).toBeNull();
+});
 it('closes the hover card on click', () => {
    const { result } = renderHook(() => useHoverCard<string>());
    act(() => result.current.enter('a', 1, 2)); expect(result.current.card).not.toBeNull();

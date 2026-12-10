@@ -1,4 +1,6 @@
-import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import { Suspense, useMemo, useRef, useState } from 'react';
+import { ChunkBoundary, retryableLazy } from '../../../components/ChunkBoundary';
+import { Skeleton } from '../../../components/ui/Skeleton';
 import { ErrorState } from '../../../components/ErrorState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
@@ -24,31 +26,22 @@ import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls,
 import { defaultWidths, mainLanes, mainScale, markVisible, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
 
-/** The panels under the chart load after it (route chunk budget, design pass round 5). */
-const ChapterDetail = lazy(() => import('./ChapterDetail').then(m => ({ default: m.ChapterDetail })));
-
-function writePins(ids: string[]) { return ids.slice(-4).join(',') || null; }
-function Picker({ store, onPin, onTarget, minor }: {
-   store: TimelineStore; onPin(id: string): void; onTarget(target: Target | null): void; minor: boolean;
-}): React.ReactElement {
-   const t = useT(), locale = useLocale();
-   return <div className="main-picker main-row">
-      <label>{t('timeline.kind.chapter')} <select value="" onChange={e => onPin(e.target.value)}>
-         <option value="">—</option>{store.chapters().map(c => <option key={c.id} value={c.id}>{chapterName(c.id,store,locale)}
-            {!c.written && ' · ' + t('timeline.main.dateNotVerified')}</option>)}</select></label>
-      <label>{t('timeline.main.refersTo')} <select value="" onChange={e => onTarget(parseTarget(e.target.value, store))}>
-         <option value="">—</option><option value="future">{t('timeline.zone.future')}</option>
-         {[...store.events().filter(e => e.kind === 'event'), ...store.people(), ...store.core().groups.filter(g => g.scope === 'world')]
-            .filter(e => minor || e.importance !== 'minor').map(row => <option key={row.id} value={row.id}>{entryName(store.get(row.id)!,store,locale)}</option>)}
-      </select></label>
-      <form className="main-row" onSubmit={e => {
-         e.preventDefault();
-         const input = e.currentTarget.elements.namedItem('year') as HTMLInputElement;
-         if (Number.isSafeInteger(input.valueAsNumber)) onTarget({ kind: 'years', lo: input.valueAsNumber, hi: input.valueAsNumber });
-      }}><label>{t('timeline.main.axisYear')} <input type="number" step={1} required name="year" /></label>
-         <button type="submit" className="main-mini">{t('timeline.main.selectYear')}</button></form>
+/**
+ * The panels under the chart are their own chunk (route chunk budget, design pass round 5), requested as soon as this
+ * view loads, in parallel with its data (design r5-3); a failed download shows a Retry in their place.
+ */
+const ChapterDetail = retryableLazy(() => import('./ChapterDetail').then(m => ({ default: m.ChapterDetail })), { eager: true });
+/** Where the panels will be, while their chunk loads: the page does not grow under the reader (design r5-3). */
+function DetailsSkeleton(): React.ReactElement {
+   return <div className="main-details" data-main-details-skeleton="" aria-hidden="true">
+      <section className="panel main-detail main-detail--skeleton"><Skeleton lines={9} /></section>
+      <section className="panel main-detail main-detail--skeleton"><Skeleton lines={6} /></section>
    </div>;
 }
+
+function writePins(ids: string[]) { return ids.slice(-4).join(',') || null; }
+/** The chapter, target and year pickers: their own chunk, loaded when the reader opens them (route chunk budget). */
+const Picker = retryableLazy(() => import('./MainPicker').then(m => ({ default: m.Picker })));
 
 /** What the selection sheet shows (design 4.5): one entry, or the chapters under one tap until one is picked. */
 type Sheet = { ids: string[]; picked: string | null };
@@ -191,12 +184,16 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
             }}
             onReselect={narrow ? id => setSheet(single(id)) : undefined}
             onClear={() => { setHover(null); setViewParams({ pin: null, sel: null }); }} />
-         <Disclosure label={t('timeline.main.pick')}>
-            <Picker store={store} onPin={togglePin} onTarget={changeTarget} minor={!!window && window[1] - window[0] <= 300} />
+         <Disclosure label={t('timeline.main.pick')} onIntent={Picker.preload}>
+            <ChunkBoundary inline><Suspense fallback={<p className="main-picker-loading" role="status">{t('shell.loading')}</p>}>
+               <Picker store={store} onPin={togglePin} onTarget={changeTarget} minor={!!window && window[1] - window[0] <= 300} />
+            </Suspense></ChunkBoundary>
          </Disclosure>
       </section>
       {entry && <SelectionPanel store={store} entry={entry} params={params} onClose={() => changeTarget(null)} onShowInChart={focusChapter} />}
-      <Suspense fallback={null}><ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={prev} onNext={next} /></Suspense>
+      <ChunkBoundary inline><Suspense fallback={<DetailsSkeleton />}>
+         <ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={prev} onNext={next} />
+      </Suspense></ChunkBoundary>
       {narrow && <MainSelectionSheet store={store} sheet={sheet} params={params} returnFocus={region} onClose={() => setSheet(null)}
          onPick={id => pickChapter(id, sheet?.ids)} onBack={() => sheet && setSheet({ ...sheet, picked: null })}
          onShowInChart={id => { setSheet(null); focusChapter(id); }} />}

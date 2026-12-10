@@ -465,8 +465,11 @@ export interface AxisMark { key: string; x: number; color: string }
 export interface AxisBar { key: string; x1: number; x2: number; color: string; fade?: 'left' | 'right' }
 /** How far an open span's bar runs from its known end. */
 export const OPEN_BAR_PX = 28;
-/** A tick on a Main axis. `fill`: a year the Main view added where the axis had room; it draws no gridline. */
-export type AxisTick = Tick & { fill?: boolean };
+/**
+ * A tick on a Main axis. `fill`: a year the Main view added where the axis had room; it draws no gridline. `added`: the
+ * fill made the tick itself (it was no tick before), so the tick goes when its label does (review n-8).
+ */
+export type AxisTick = Tick & { fill?: boolean; added?: boolean };
 export interface AxisLayout { plates: Plate[]; marks: AxisMark[]; bars: AxisBar[]; labels: AxisTick[] }
 /** The words of an open span: "until 539 B.C.E.", "from 30 B.C.E.". */
 export interface SpanWords { until(date: string): string; from(date: string): string }
@@ -598,17 +601,18 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
    }
    const plates = rows.flatMap(row => row.map(r => r.plate));
    const row0 = rows[0].map(r => r.box);
-   const labels = backdropLabels(ticks, row0, spanEnds, locale);
-   if (!fill) return { plates, marks, bars, labels };
+   const labels = backdropLabels(ticks, row0, spanEnds);
    const skip = new Set([ ...spanEnds, ...selectedTick.keys() ]);
    // C.E. labels and plates: a plate counts where its text names C.E. ("2 B.C.E.–33 C.E."), from its left edge.
    const bceWord = tickLabel(0, locale, true).replace(/^1\s*/, ''), ceWord = tickLabel(1, locale, true).replace(/^1\s*/, '');
    const ce = [ ...labels.filter(t => t.zone === 'main' && t.year > 0 && t.label).map(t => t.x),
       ...plates.filter(p => p.text.split(bceWord).join('').includes(ceWord)).map(p => plateBox(p)[0]) ];
+   const bcePlates = plates.filter(p => p.text.includes(bceWord)).map(p => p.x);
+   if (!fill) return { plates, marks, bars, labels: placeEra(labels, { every: false, locale, boxes: row0, ce, bcePlates }) };
    // The zoom's fill and the busy years left over, then the era (it may drop a label next to the change of era), then
    // round years in the holes the plates and the era opened, with the era where a label there must name it.
    const filled = placeFill(labels, [ ...fill.years, ...fill.spare.filter(y => y.kind === 'notable') ], { boxes: row0, skip });
-   const dressed = placeEra(filled, { every: fill.every, locale, boxes: row0, ce });
+   const dressed = placeEra(filled, { every: fill.every, locale, boxes: row0, ce, bcePlates });
    const carriers = dressed.filter(t => t.zone === 'main' && t.year <= 0 && t.label === tickLabel(t.year, locale, true)).map(t => t.x);
    const firstCe = Math.min(...ce), lastBce = Math.max(-Infinity, ...dressed.filter(t => t.zone === 'main' && t.year <= 0 && t.label).map(t => t.x));
    const era = (x: number) => x < Math.min(...carriers) || ce.some(c => Math.abs(c - x) < ERA_EVERY_PX) || (ce.length > 0 && x > lastBce && x < firstCe);
@@ -617,24 +621,12 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
 }
 /**
  * The ordinary tick labels of an axis under its selected labels: the selected ticks are drawn by the selected layer, a
- * label a row-0 plate covers or on a span's end year is blanked. Only the first B.C.E. label carries the era (bare
- * numbers follow it); when that one is blanked the next B.C.E. label takes the era, if it fits.
+ * label a row-0 plate covers or on a span's end year is blanked. The era is placed after (`placeEra`).
  */
 export function backdropLabels(ticks: readonly Tick[], boxes: ReadonlyArray<[ number, number ]>, spanEnds: ReadonlySet<number>,
-   locale: Locale, gap = 4): Tick[] {
-   const plain = ticks.filter(tick => tick.kind !== 'selected');
-   const blanked = new Set(plain.filter(tick => tick.label && (spanEnds.has(tick.year)
-      || boxes.some(b => overlaps(labelBox(tick, AXIS_FONT), b, gap)))).map(tick => tick.year));
-   const out = plain.map(tick => blanked.has(tick.year) && tick.label ? { ...tick, label: '', anchor: undefined } : tick);
-   const carrier = plain.find(tick => tick.zone === 'main' && tick.year <= 0 && tick.label === formatYear(tick.year, locale));
-   if (!carrier || !blanked.has(carrier.year)) return out;
-   const next = out.findIndex(tick => tick.zone === 'main' && tick.year <= 0 && tick.label && tick.x > carrier.x);
-   if (next < 0) return out;
-   const candidate = { ...out[next], label: formatYear(out[next].year, locale) };
-   const box = labelBox(candidate, AXIS_FONT);
-   const others = [ ...out.filter((tick, i) => i !== next && tick.label).map(tick => labelBox(tick, AXIS_FONT)), ...boxes ];
-   if (others.every(b => !overlaps(box, b, gap))) out[next] = candidate;
-   return out;
+   gap = 4): Tick[] {
+   return ticks.filter(tick => tick.kind !== 'selected').map(tick => tick.label && (spanEnds.has(tick.year)
+      || boxes.some(b => overlaps(labelBox(tick, AXIS_FONT), b, gap))) ? { ...tick, label: '', anchor: undefined } : tick);
 }
 /** Fill labels sit at least this far apart, centre to centre, so the axis does not turn into a ruler. */
 export const FILL_PITCH = 32;
@@ -733,18 +725,25 @@ export function placeFill(labels: readonly AxisTick[], years: readonly FillYear[
       }
       return right - left > HOLE_PX;
    };
+   // In a hole a label may also start or end at its year, 4px from its neighbours, where centred it has no room
+   // (design r5-1: "250 B.C.E." between the "607–537 B.C.E." plate and "100 C.E.").
+   const anchors: Array<[ TickAnchor, number ]> = hole ? [ [ 'middle', FILL_GAP ], [ 'start', 4 ], [ 'end', 4 ] ] : [ [ 'middle', FILL_GAP ] ];
    for (const year of years) {
       if (skip.has(year.year)) continue;
       const at = out.findIndex(t => t.year === year.year);
       if (at >= 0 && out[at].label) continue;
       const label = era?.(year.x) && locale ? tickLabel(year.year, locale, true) : year.label;
-      const tick: AxisTick = at >= 0 ? { ...out[at], label, anchor: 'middle', kind: year.kind, fill: true }
-         : { x: year.x, year: year.year, label, zone: 'main', anchor: 'middle', kind: year.kind, fill: true };
-      const box = labelBox(tick, AXIS_FONT);
-      if (!taken.every(t => !overlaps(box, t.box, FILL_GAP) && Math.abs(t.x - year.x) >= FILL_PITCH)) continue;
-      if (hole && !inHole(box)) continue;
-      if (at >= 0) out[at] = tick; else out.push(tick);
-      taken.push({ x: year.x, box });
+      for (const [ anchor, gap ] of anchors) {
+         const tick: AxisTick = at >= 0 ? { ...out[at], label, anchor, kind: year.kind, fill: true }
+            : { x: year.x, year: year.year, label, zone: 'main', anchor, kind: year.kind, fill: true, added: true };
+         const box = labelBox(tick, AXIS_FONT);
+         if (box[0] < (hole?.[0] ?? -Infinity) || box[1] > (hole?.[1] ?? Infinity)) continue;
+         if (!taken.every(t => !overlaps(box, t.box, gap) && Math.abs(t.x - year.x) >= FILL_PITCH)) continue;
+         if (hole && !inHole(box)) continue;
+         if (at >= 0) out[at] = tick; else out.push(tick);
+         taken.push({ x: year.x, box });
+         break;
+      }
    }
    return out.sort((a, b) => a.x - b.x);
 }
@@ -755,34 +754,54 @@ export function placeFill(labels: readonly AxisTick[], years: readonly FillYear[
  * plate (`ce`), carry it too. A plate is not the carrier for the plain labels. Fill years in the way of an era are left
  * out; a label that must carry the era and still has no room for it is left out, and the next one takes it.
  */
-export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce }: {
+export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce, bcePlates = [] }: {
    every: boolean; locale: Locale; boxes: ReadonlyArray<[ number, number ]>; ce: readonly number[];
+   /** Where plates name B.C.E.: one between the last label and the first C.E. one already says it. */
+   bcePlates?: readonly number[];
 }): AxisTick[] {
-   const out = [ ...sorted ];
-   const bce = (t: AxisTick) => t.zone === 'main' && t.year <= 0 && !!t.label
+   const out: Array<AxisTick | null> = [ ...sorted ];
+   const bce = (t: AxisTick | null): t is AxisTick => !!t && t.zone === 'main' && t.year <= 0 && !!t.label
       && (t.label === tickLabel(t.year, locale, false) || t.label === tickLabel(t.year, locale, true));
+   // A label that gives way: a tick the fill made goes with it (review n-8); any other keeps its mark, unlabelled.
+   const unlabel = (i: number) => {
+      const t = out[i]!;
+      out[i] = t.added ? null : { ...t, label: '', anchor: undefined, fill: undefined };
+   };
+   /** The era on label i, if it fits once the fill years in its way give their place (refilled after). */
+   const dress = (i: number) => {
+      const dressed = { ...out[i]!, label: tickLabel(out[i]!.year, locale, true) }, box = labelBox(dressed, AXIS_FONT);
+      const blocking = out.flatMap((o, j) => j !== i && o?.label && overlaps(box, labelBox(o, AXIS_FONT), 4) ? [ j ] : []);
+      if (!boxes.every(b => !overlaps(box, b, 4)) || !blocking.every(j => out[j]!.fill)) return false;
+      for (const j of blocking) unlabel(j);
+      out[i] = dressed;
+      return true;
+   };
    const firstCe = Math.min(...ce);
-   let lastBefore = -1;
-   out.forEach((t, i) => { if (ce.length && bce(t) && t.x < firstCe) lastBefore = i; });
+   const lastBefore = () => {
+      for (let i = out.length - 1; ce.length && i >= 0; i--) if (bce(out[i]) && out[i]!.x < firstCe) return i;
+      return -1;
+   };
+   const last = lastBefore();
    let lastEra = -Infinity;
    out.forEach((tick, i) => {
       if (!bce(tick)) return;
       const bare = tickLabel(tick.year, locale, false), full = tickLabel(tick.year, locale, true);
-      const first = lastEra === -Infinity, forced = i === lastBefore || ce.some(x => Math.abs(x - tick.x) < ERA_EVERY_PX);
+      const first = lastEra === -Infinity, forced = i === last || ce.some(x => Math.abs(x - tick.x) < ERA_EVERY_PX);
       if (!first && !forced && !(every && tick.x - lastEra >= ERA_EVERY_PX)) {
          if (tick.label !== bare) out[i] = { ...tick, label: bare };
          return;
       }
-      const dressed = { ...tick, label: full }, box = labelBox(dressed, AXIS_FONT);
-      // Fill years in the way give their place to the era (the holes they leave are filled again after).
-      const blocking = out.flatMap((o, j) => j !== i && o.label && overlaps(box, labelBox(o, AXIS_FONT), 4) ? [ j ] : []);
-      if (boxes.every(b => !overlaps(box, b, 4)) && blocking.every(j => out[j].fill)) {
-         for (const j of blocking) out[j] = { ...out[j], label: '', anchor: undefined };
-         out[i] = dressed;
-         lastEra = tick.x;
-      } else if (first || forced) out[i] = { ...tick, label: '', anchor: undefined };
+      if (tick.label === full || dress(i)) lastEra = tick.x;
+      else if (first || forced) unlabel(i);
    });
-   return out;
+   // The B.C.E. label nearest the first C.E. one names its era: when the one that had to was left out, the next one
+   // back takes it (review n-7: "986 · [460] · 61 C.E." read as if 460 could be C.E.).
+   for (let i = lastBefore(), guard = 0; i >= 0 && guard < 8; i = lastBefore(), guard++) {
+      if (bcePlates.some(x => x > out[i]!.x && x < firstCe)) break;
+      if (out[i]!.label === tickLabel(out[i]!.year, locale, true) || dress(i)) break;
+      unlabel(i);
+   }
+   return out.filter((t): t is AxisTick => t !== null);
 }
 /**
  * The selected years of one axis for `ticks({ selected })`, focus first, and the colour and weight of each (the first

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { span } from '../../../timeline/__fixtures__/all/core';
-import type { Axis, Chapter } from '../../../timeline/contract';
+import type { Axis, Chapter, Fulfilment, When } from '../../../timeline/contract';
+import { whenBounds } from '../../../timeline/format/dates';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
 import { AXIS_FONT, axisCounts, axisFill, chapterMarks, defaultWidths, ERA_EVERY_PX, HOLE_PX, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
@@ -10,6 +11,15 @@ const { readFileSync } = await vi.importActual<{ readFileSync(path: string, enco
 const chapters = (JSON.parse(readFileSync('public/generated/timeline/all/chapters.json', 'utf8')) as { chapters: Chapter[] }).chapters;
 const axis = (JSON.parse(readFileSync('public/generated/timeline/all/core.json', 'utf8')) as { axis: Axis }).axis;
 const scaleFor = (window: [number, number] | null) => createTimeScale({ axis, window, widths: defaultWidths, x0: 24, width: 1092, eras: [] });
+// As the app draws it: the era bands widen the scale where history is dense, and the fulfilments count as busy years.
+const events = (JSON.parse(readFileSync('public/generated/timeline/all/events.json', 'utf8')) as { events: Array<{ kind: string; when: When }> }).events;
+const eras = events.filter(e => e.kind === 'era').flatMap(e => {
+   const { lo, hi } = whenBounds(e.when);
+   return lo === null || hi === null ? [] : [ { lo, hi } ];
+});
+const fulfilments = (JSON.parse(readFileSync('public/generated/timeline/all/prophecies.json', 'utf8')) as { prophecies: Array<{ fulfilments: Fulfilment[] }> })
+   .prophecies.flatMap(p => p.fulfilments);
+const appScale = (window: [number, number] | null) => createTimeScale({ axis, window, widths: defaultWidths, x0: 24, width: 1092, eras });
 
 function overlaps(marks: readonly ChapterMark[]): string[] {
    const boxes = marks.map(m => ({ m, x: m.x - m.cell / 2, y: markY(m, 236) - m.cell / 2, s: m.cell }));
@@ -108,5 +118,42 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
       });
       const firstPlain = all.find(l => !l.plate && !isCe(l.text));
       if (firstPlain) expect(firstPlain.text).toMatch(/B\.C\.E\.$/);
+   });
+   const appCounts = axisCounts(chapters, fulfilments, { prophecyLane: true });
+   function appAxis(window: [number, number] | null, every: boolean, axisIndex: 0 | 1, items: Parameters<typeof layoutAxis>[0]['items']) {
+      const scale = appScale(window), map = axisIndex === 0 ? appCounts.writing : appCounts.referred, notable = notableFromCounts(map);
+      const selected = items.flatMap(item => item.year === undefined ? [] : [ item.year ]);
+      const ticks = scale.ticks(30, 'en', { minor: true, eraOnEvery: false, selected, notable });
+      const fill = axisFill(scale.ticks(30, 'en', { minor: true, eraOnEvery: false, notable }), { busy: notableFromCounts(map, 1), scale, locale: 'en' });
+      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { ...fill, every } });
+      const texts = [ ...layout.labels.filter(t => t.label && t.zone === 'main').map(t => ({ x: t.x, text: t.label, plate: false })),
+         ...layout.plates.filter(p => p.row === 0).map(p => ({ x: p.x, text: p.text, plate: true })) ].sort((a, b) => a.x - b.x);
+      return { ticks, layout, texts };
+   }
+   const item = (key: string, rest: { year?: number; when?: When }) => ({ key, chapter: 'c', color: 'var(--select)', weight: 700, ...rest });
+   it('names B.C.E. on the text nearest the first C.E. label when a bare plate sits there (review n-7: 1 Chronicles 13)', () => {
+      for (const year of [ -459, -479 ]) {
+         const { texts } = appAxis([ -4025, 100 ], false, 0, [ item('y', { year }) ]);
+         const first = texts.findIndex(t => t.text.split('B.C.E.').join('').includes('C.E.'));
+         const before = texts.slice(0, first).filter(t => !t.plate || t.text.includes('B.C.E.'));
+         expect(before.at(-1)?.text, texts.map(t => t.text).join(' · ')).toMatch(/B\.C\.E\.$/);
+      }
+   });
+   it('drops the tick of a fill year that gives way to an era, keeps the input ticks (review n-8)', () => {
+      for (const every of [ false, true ]) for (const axisIndex of [ 0, 1 ] as const) for (const window of [ null, [ -1100, -500 ], [ -200, 104 ] ] as Array<[number, number] | null>) {
+         const { ticks, layout } = appAxis(window, every, axisIndex, [ item('y', { year: axisIndex ? -606 : -624 }) ]);
+         const input = new Set(ticks.map(t => t.year));
+         const strays = layout.labels.filter(t => !t.label && !input.has(t.year)).map(t => t.year);
+         expect(strays, `${every} ${axisIndex} ${window}`).toEqual([]);
+      }
+   });
+   it('prints a year between the "607–537 B.C.E." plate and "100 C.E." on the default lower axis (design r5-1)', () => {
+      for (const every of [ false, true ]) {
+         const { texts } = appAxis(null, every, 1, [ item('s', { when: span(-606, -536) }) ]);
+         const plate = texts.findIndex(t => t.text === '607–537 B.C.E.'), ce = texts.findIndex(t => t.text === '100 C.E.');
+         expect(plate, texts.map(t => t.text).join(' · ')).toBeGreaterThanOrEqual(0);
+         expect(ce - plate, texts.map(t => t.text).join(' · ')).toBeGreaterThan(1);
+         expect(texts[ce - 1].text).toMatch(/B\.C\.E\.$/);
+      }
    });
 });

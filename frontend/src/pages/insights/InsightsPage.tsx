@@ -1,6 +1,7 @@
 import { BarChart3, Boxes, Flame, GitCompareArrows, Grid3x3, Network } from 'lucide-react';
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 
+import { ChunkBoundary, retryableLazy } from '../../components/ChunkBoundary';
 import { datasetDisplayName } from '../../components/DatasetBadge';
 import { TabPanel, Tabs, type TabItem } from '../../components/ui';
 import { loadBooks, loadManifest } from '../../data/generated';
@@ -38,12 +39,13 @@ export interface InsightsPanelProps {
 
 const TAB_IDS = 'insights';
 
-// One chunk per tab: the chord (d3) and the other visualisations load only when opened.
-const ChordPanel = lazy(() => import('./ChordPanel').then((module) => ({ default: module.ChordPanel })));
-const HubVerses = lazy(() => import('./HubVerses').then((module) => ({ default: module.HubVerses })));
-const ChapterHeatmap = lazy(() => import('./ChapterHeatmap').then((module) => ({ default: module.ChapterHeatmap })));
-const QuotationFlows = lazy(() => import('./QuotationFlows').then((module) => ({ default: module.QuotationFlows })));
-const ClustersPanel = lazy(() => import('./ClustersPanel').then((module) => ({ default: module.ClustersPanel })));
+// One chunk per tab: the chord (d3) and the other visualisations load only when opened. A tab whose chunk fails shows
+// a Retry in its place; the page and the other tabs stay.
+const ChordPanel = retryableLazy(() => import('./ChordPanel').then((module) => ({ default: module.ChordPanel })));
+const HubVerses = retryableLazy(() => import('./HubVerses').then((module) => ({ default: module.HubVerses })));
+const ChapterHeatmap = retryableLazy(() => import('./ChapterHeatmap').then((module) => ({ default: module.ChapterHeatmap })));
+const QuotationFlows = retryableLazy(() => import('./QuotationFlows').then((module) => ({ default: module.QuotationFlows })));
+const ClustersPanel = retryableLazy(() => import('./ClustersPanel').then((module) => ({ default: module.ClustersPanel })));
 
 /**
  * Insights: the analytics of the reference graph as study entry points. The tab, the reference
@@ -120,7 +122,7 @@ export function InsightsPage({ datasetId }: InsightsPageProps): React.ReactEleme
          {error ? <PanelError error={error} /> : null}
          {!error && (!panelProps || showLoading) ? <PanelSkeleton rows={8} /> : null}
          {panelProps && !error ? (
-            <Suspense fallback={<PanelSkeleton rows={8} />}>
+            <ChunkBoundary inline key={location.tab}><Suspense fallback={<PanelSkeleton rows={8} />}>
                <TabPanel idBase={TAB_IDS} value="overview" activeValue={location.tab} className="ins-panel" tabIndex={-1}>
                   <OverviewPanel {...panelProps} />
                </TabPanel>
@@ -139,7 +141,7 @@ export function InsightsPage({ datasetId }: InsightsPageProps): React.ReactEleme
                <TabPanel idBase={TAB_IDS} value="clusters" activeValue={location.tab} className="ins-panel" tabIndex={-1}>
                   <ClustersPanel {...panelProps} />
                </TabPanel>
-            </Suspense>
+            </Suspense></ChunkBoundary>
          ) : null}
       </div>
    );

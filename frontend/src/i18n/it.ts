@@ -40,6 +40,7 @@ export const it: Messages = {
    'shell.error.reload': 'Ricarica la pagina',
    'shell.error.registry': 'Non è stato possibile caricare l’elenco delle edizioni della Bibbia',
    'shell.error.generic': 'Si è verificato un problema',
+   'shell.error.chunk': 'Non è stato possibile caricare questa parte.',
    'shell.credit.builtBy': 'Realizzato da',
    'shell.credit.source': 'Codice sorgente',
    'shell.close': 'Chiudi',

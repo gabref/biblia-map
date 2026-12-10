@@ -53,6 +53,8 @@
 .main-pins i, .main-section i { width: 9px; height: 9px; border-radius: 2px; }
 .main-who { padding: 8px 0; display: grid; gap: 6px; }
 .main-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr)); gap: 14px; }
+.main-detail--skeleton { min-height: 370px; }
+.main-picker-loading { margin: 6px 0; color: var(--ink-3); font-size: 13px; }
 .main-detail { min-width: 0; padding: 18px; overflow-wrap: anywhere; }
 .main-detail :is(h2,h3,p) { margin: 0 0 6px; }
 .main-detail-title { padding-inline-start: 10px; border-inline-start: 4px solid var(--select); }
@@ -139,6 +141,7 @@
 .main-year-chip > .tl-year-readout[data-pinned] { border-color: var(--select); }
 /* The flag's hint under the year chip is hidden, not half covered (design r4-4). */
 .main-drawing .tl-year-flag .tl-chart-label[data-covered] { visibility: hidden; }
+.main-drawing .tl-year-flag[data-covered] > :not(line) { visibility: hidden; }
 @media (width < 900px) {
    .main-period-head { display: block; position: sticky; top: var(--topbar-h); z-index: var(--z-sticky); }
    .main-period-head > :is(.tl-period, .main-year-row) { position: relative; top: auto; }

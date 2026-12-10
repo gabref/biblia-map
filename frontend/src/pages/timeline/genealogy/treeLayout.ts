@@ -364,13 +364,15 @@ export function openHeight(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: 
 interface PillBox { left: number; w: number; y: number }
 /**
  * Pills that would print over each other or over a name (design review I-10): each pill, in order across, moves right
- * until it is `gap` clear of the pills already placed and of every name box on its line. Returns the new lefts.
+ * until it is `gap` clear of the pills already placed and of every name box on its line. A pill that would move more
+ * than `maxShift` from its link is dropped (null): it would read as another link's; it stays in its title's place, the
+ * Hidden generations list (code re-review m-3). Returns the new lefts.
  */
 export function packPills(pills: readonly PillBox[], names: ReadonlyArray<{ left: number; right: number; top: number; bottom: number }>,
-   height: number, gap = 4): number[] {
+   height: number, gap = 4, maxShift = Infinity): Array<number | null> {
    const order = pills.map((_, i) => i).sort((a, b) => pills[a].left - pills[b].left);
    const placed: Array<{ left: number; right: number; top: number; bottom: number }> = [];
-   const lefts = pills.map(p => p.left);
+   const lefts: Array<number | null> = pills.map(p => p.left);
    for (const i of order) {
       const { w, y } = pills[i], top = y - height / 2, bottom = y + height / 2;
       const obstacles = [ ...placed, ...names ].filter(box => box.bottom > top && box.top < bottom);
@@ -379,6 +381,7 @@ export function packPills(pills: readonly PillBox[], names: ReadonlyArray<{ left
          moved = false;
          for (const box of obstacles) if (box.right + gap > left && box.left - gap < left + w) { left = box.right + gap; moved = true; }
       }
+      if (left - pills[i].left > maxShift) { lefts[i] = null; continue; }
       lefts[i] = left;
       placed.push({ left, right: left + w, top, bottom });
    }

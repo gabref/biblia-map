@@ -189,4 +189,6 @@ it('packs pills of one line 4px apart and clear of the names on it (review I-10)
    const names = [ { left: 90, right: 170, top: 95, bottom: 105 } ];
    const lefts = packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 }, { left: 400, w: 30, y: 100 }, { left: 100, w: 30, y: 200 } ], names, 14);
    expect(lefts).toEqual([ 174, 208, 400, 100 ]);
+   // Pushed further than the cap: left out, the others as before (code re-review m-3).
+   expect(packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 } ], names, 14, 4, 80)).toEqual([ 174, null ]);
 });

@@ -43,6 +43,8 @@ const PHONE_FONT = 11;
 const TAP = '(max-width: 760px), (pointer: coarse)';
 /** Below this zoom (desktop) the tree is an overview: no pills, only the highlighted names, whole (review m-9). */
 const OVERVIEW = 0.6;
+/** How far (screen px) a pill may be pushed from its link before it is left out (code re-review m-3). */
+const PILL_SHIFT = 48;
 
 function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): React.ReactElement {
    const t = useT(), locale = useLocale();
@@ -193,8 +195,9 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       const label = labels.get(n.id);
       return { left: n.x - 7, right: n.x + (label ? 10 + textWidth(label, font) : 7), top: n.y - font * 0.6, bottom: n.y + font * 0.6 };
    });
-   const packed = packPills(shown.map(({ p, w, left }) => ({ left, w, y: p.y })), nameBoxes, pillHeight, 4 / k);
-   const pills = shown.map((pill, i) => ({ ...pill, left: packed[i] }))
+   // A pill pushed more than 48px from its link is left out (the list and the link's title still have it): m-3.
+   const packed = packPills(shown.map(({ p, w, left }) => ({ left, w, y: p.y })), nameBoxes, pillHeight, 4 / k, PILL_SHIFT / k);
+   const pills = shown.flatMap((pill, i) => { const left = packed[i]; return left === null ? [] : [ { ...pill, left } ]; })
       .filter(({ p, w, left }) => inView(left, p.y - pillHeight / 2, w, pillHeight));
    function clickPill(p: TreePill) { if (!pan.dragged() && p.kind !== 'gap') toggleRun(p); }
    // Touch: a transparent 44px target behind each pill that opens or closes generations. It is drawn

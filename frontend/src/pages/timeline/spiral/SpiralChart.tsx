@@ -20,7 +20,7 @@ import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend'
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { chapterWriter, personDates, prophecyName, writtenDate } from './SpiralPanels';
 import { formatYear, singleYear } from '../../../timeline/format/dates';
-import type { Tick } from '../../../timeline/scale/ticks';
+import { tickLabel, type Tick } from '../../../timeline/scale/ticks';
 import { SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
 
 export const LABELS = ['books', 'events', 'people', 'eras', 'years'] as const;
@@ -64,7 +64,21 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    const selected = ticks.find(tick => tick.kind === 'selected');
    if (selected) {
       const t = layout.time(selected.year), text = formatYear(selected.year, locale), extra = { year: selected.year, bold: true };
-      if (!place(t, -9, text, 'var(--select)', false, extra) && !place(t, -22, text, 'var(--select)', false, extra)) {
+      // A year label that would sit under it inside the spine (607 beside 625): the selected one goes outside first, so
+      // both show (design re-review N-3).
+      const box = (at: number, label: string, bold = false) => {
+         const [ x, y ] = spiralPoint(at, short ? -9 * em : -9), w = textWidth(label, font) * (bold ? 1.08 : 1);
+         return { left: x - w / 2 - 2, right: x + w / 2 + 2, top: y - 11 * em, bottom: y + 4 * em };
+      };
+      const own = box(t, text, true);
+      const others = short ? layout.eras.flatMap(era => [ era.lo, era.hi ]) : spiralTickYears(ticks);
+      const crowded = labels.has('years') && others.some(year => {
+         if (year === selected.year) return false;
+         const b = box(layout.time(year), tickLabel(year, locale, false));
+         return b.left < own.right && own.left < b.right && b.top < own.bottom && own.top < b.bottom;
+      });
+      const spots = crowded ? [ 9, -9, -22 ] : [ -9, -22 ];
+      if (!spots.some(offset => place(t, offset, text, 'var(--select)', false, extra))) {
          const [ x, y ] = spiralPoint(t, short ? -9 * em : -9);
          placed.push({ x, y, text, fill: 'var(--select)', ...extra });
          boxes.fits(x - textWidth(text, font) / 2, y - 11 * em, textWidth(text, font) * 1.08, 15 * em, 0);

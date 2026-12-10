@@ -488,3 +488,17 @@ it('the phone\'s short label set follows the Years switch (code re-review m-2)',
    const none = chartLabels(layout, new Set(), 'en', [], [], 12, true).map(l => l.text);
    expect(none.filter(text => /\d/.test(text))).toEqual([]);
 });
+
+it('moves the selected year outside the spine when a year label sits under it, so both show (design re-review N-3)', () => {
+   // A point of the spine where it runs across (the labels inside and outside it are above each other).
+   let t0 = 0.4;
+   for (let t = 0.4; t <= 0.7; t += 0.005) {
+      const gap = (at: number) => Math.abs(spiralPoint(at, 9)[1] - spiralPoint(at, -9)[1]);
+      if (gap(t) > gap(t0)) t0 = t;
+   }
+   const layout = { positions: new Map(), time: (year: number) => t0 + (year + 624) / 200000, books: [], events: [], eras: [] } as never;
+   const selected = { x: 0, year: -624, label: '625', zone: 'main', kind: 'selected', anchor: 'middle' } as const;
+   const busy = { x: 0, year: -606, label: '607', zone: 'main', kind: 'notable', anchor: 'middle' } as const;
+   const texts = chartLabels(layout, new Set([ 'years' ]), 'en', [], [ selected, busy ], 12).map(l => l.text);
+   expect(texts).toEqual(expect.arrayContaining([ '625 B.C.E.', expect.stringMatching(/^607/) ]));
+});

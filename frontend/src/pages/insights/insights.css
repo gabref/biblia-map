@@ -6,6 +6,9 @@
 /* ---------- Page scaffolding ---------- */
 
 .ins-page {
+   /* Chapter bars are 5 to 28px wide: they keep a 2px top radius instead of --radius-xs. */
+   --bar-radius: 2px;
+
    gap: var(--space-5);
 }
 
@@ -159,7 +162,7 @@
    width: 0.6em;
    height: 0.6em;
    margin-right: 0.45em;
-   border-radius: 2px;
+   border-radius: var(--radius-xs);
 }
 
 .ins-dot--lg {
@@ -386,7 +389,7 @@
    flex-shrink: 0;
    width: 10px;
    height: 10px;
-   border-radius: 2px;
+   border-radius: var(--radius-xs);
 }
 
 .ins-legend__swatch--line {
@@ -459,7 +462,7 @@
    display: inline-block;
    width: 14px;
    height: 14px;
-   border-radius: 3px;
+   border-radius: var(--radius-xs);
 }
 
 /* ---------- Overview ---------- */
@@ -721,7 +724,7 @@
 
 .ins-chord__label {
    fill: var(--viz-label);
-   font-size: 15px;
+   font-size: var(--text-md);
    font-weight: 500;
    pointer-events: none;
 }
@@ -744,7 +747,7 @@
 
 .ins-chord__section-label {
    fill: var(--ink-3);
-   font-size: 13px;
+   font-size: var(--text-sm);
    font-weight: 650;
    letter-spacing: 0.08em;
    text-transform: uppercase;
@@ -894,7 +897,7 @@
    display: block;
    width: 16px;
    height: 16px;
-   border-radius: 3px;
+   border-radius: var(--radius-xs);
    transition:
       scale var(--dur-instant) var(--ease-standard),
       box-shadow var(--dur-instant) var(--ease-standard);
@@ -976,8 +979,8 @@
 }
 
 /*
- * Sizes below are viewBox units (560 wide). The diagram never renders under 480px, so the
- * smallest text (13 units) stays at 11px or more on screen (mobile rule 1.3).
+ * Text is --text-sm (14 viewBox units, 560 wide). The diagram never renders under 480px, so it
+ * stays at 12px or more on screen (mobile rule 1.3: nothing under 11px).
  */
 .ins-flow {
    display: block;
@@ -987,7 +990,7 @@
 
 .ins-flow__axis {
    fill: var(--ink-3);
-   font-size: 13px;
+   font-size: var(--text-sm);
    font-weight: 650;
    letter-spacing: 0.08em;
    text-transform: uppercase;
@@ -995,13 +998,13 @@
 
 .ins-flow__label {
    fill: var(--ink);
-   font-size: 14px;
+   font-size: var(--text-sm);
    font-weight: 500;
 }
 
 .ins-flow__value {
    fill: var(--ink-3);
-   font-size: 13px;
+   font-size: var(--text-sm);
    font-variant-numeric: tabular-nums;
 }
 
@@ -1273,7 +1276,7 @@
    width: 100%;
    min-height: 2px;
    background: var(--viz-bar);
-   border-radius: 3px 3px 0 0;
+   border-radius: var(--radius-xs) var(--radius-xs) 0 0;
    transform-origin: bottom;
    animation: ins-grow-y var(--dur-slower) var(--ease-enter) backwards;
 }
@@ -1398,7 +1401,7 @@
    flex-direction: column;
    justify-content: flex-end;
    height: 100%;
-   border-radius: 2px 2px 0 0;
+   border-radius: var(--bar-radius) var(--bar-radius) 0 0;
    outline: none;
    transform-origin: bottom;
    animation: ins-grow-y var(--dur-slower) var(--ease-enter) backwards;
@@ -1418,7 +1421,7 @@
 }
 
 .ins-spark__bar span:first-child {
-   border-radius: 2px 2px 0 0;
+   border-radius: var(--bar-radius) var(--bar-radius) 0 0;
 }
 
 .ins-spark__bar:hover,
@@ -1571,11 +1574,11 @@
    }
 
    .ins-chord__label {
-      font-size: 17px;
+      font-size: var(--text-lg);
    }
 
    .ins-chord__section-label {
-      font-size: 15px;
+      font-size: var(--text-md);
    }
 
    .ins-chord-canvas,

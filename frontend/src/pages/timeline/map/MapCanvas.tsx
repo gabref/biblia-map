@@ -284,7 +284,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const tools = useRef<HTMLDivElement>(null);
    /** The tool groups' boxes in stage units, read once per layout (code re-review m-1), not on every pointer move. */
    const toolBoxes = useRef<Box[] | null>(null);
-   useLayoutEffect(() => { toolBoxes.current = null; }, [ size, phone, props.enlarged, lens, divisions ]);
+   useLayoutEffect(() => { toolBoxes.current = null; }, [ size, phone, props.enlarged, lens, divisions, locale ]);
    useEffect(() => {
       const reset = () => { toolBoxes.current = null; };
       window.addEventListener('resize', reset);

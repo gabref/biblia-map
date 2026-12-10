@@ -1929,6 +1929,10 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
    let what = format!("person `{id}`");
 
    checker.check_text(&person.name, &format!("{what} name"), at);
+   if let Some(short) = &person.short {
+      checker.check_text(short, &format!("{what} short"), at);
+      check_shorter(checker, short, &person.name, &what, at);
+   }
    let mut seen_roles = HashSet::new();
    for role in &person.roles {
       if !seen_roles.insert(role) {
@@ -3980,6 +3984,26 @@ importance = "major"
          has(
             &errors,
             "region `samaria-north` short `Samaria (northern kingdom of Israel)` (en) is not shorter"
+         ),
+         "{errors:?}"
+      );
+   }
+
+   #[test]
+   fn a_person_short_name_is_shorter_than_its_name() {
+      let person = |short: &str| {
+         let text = format!(
+            "[[people]]\nid = \"uzziah-king-of-judah\"\nname = {{ en = \"Uzziah (king of Judah)\", it = \"Uzzia (re di Giuda)\" }}\nshort = {short}\nborn = \"829 BCE\"\n"
+         );
+         check(&[("people/more.toml", FileKind::People, &text)])
+      };
+      let (errors, _) = person("{ en = \"Uzziah\", it = \"Uzzia\" }");
+      assert!(errors.is_empty(), "{errors:?}");
+      let (errors, _) = person("{ en = \"Uzziah\", it = \"Uzzia (re di Giuda)\" }");
+      assert!(
+         has(
+            &errors,
+            "person `uzziah-king-of-judah` short `Uzzia (re di Giuda)` (it) is not shorter"
          ),
          "{errors:?}"
       );

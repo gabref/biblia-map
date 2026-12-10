@@ -374,6 +374,8 @@ export interface RelatedFrom {
 export interface Person extends EntryMeta {
    id: string;
    name: LangText;
+   /** Shorter name where the context says what the name's parenthesis adds (a king in his kingdom's row). */
+   short: LangText | null;
    aliases: string[];
    sex: Sex | null;
    scope: Scope;

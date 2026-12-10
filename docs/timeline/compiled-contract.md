@@ -446,6 +446,7 @@ constants of [the extended axis](data-model.md#the-extended-axis-modern-era-and-
 | Key | Type | Notes |
 | --- | --- | --- |
 | `id`, `name`, `aliases` | | |
+| `short` | `LangText \| null` | The name without a parenthesis the context gives (a king in his kingdom's row on the Regions view). The page shows `short ?? name` there only. |
 | `sex` | `'male' \| 'female' \| null` | `null` when unknown. |
 | `scope`, `importance` | | Effective. |
 | `roles` | `PersonRole[]` | As written, in order. `[]` when none. |
@@ -1146,7 +1147,7 @@ planned addition.
 `Group.short` (`LangText | null`, right after `name`) is an additive key; the contract version stays 3. It comes from the optional
 `short` text on a `[[groups]]` entry ([data model](data-model.md#groups)), and the validator rejects one that is not shorter
 than the name. `Region.short` is added the same way (right after `name`, from `[[regions]]`, [data model](data-model.md#regions)),
-with the same check.
+with the same check, and so is `Person.short` (right after `name`, from `[[people]]`).
 
 `contributedBy` is an additive optional key on every entry, on a section (only when it differs from its chapter's) and on article metadata; the contract version stays 3. It lists the ids of the people whose submission produced the entry, and is omitted when empty.
 

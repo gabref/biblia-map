@@ -658,6 +658,7 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | --- | --- | --- | --- |
 | `id` | yes | id | |
 | `name` | yes | text | |
+| `short` | | text | The name without a parenthesis that the context already gives, for a king in his kingdom's row on the Regions view: `{ en = "Uzziah", it = "Uzzia" }` for "Uzziah (king of Judah)". The full name stays in titles and everywhere else. It abbreviates the name, so it needs no source of its own. In every language it must be shorter than the name. |
 | `aliases` | | list | Other names in either language: `["Abram", "Abramo"]`. |
 | `sex` | | `male` \| `female` | Record when the text gives it. |
 | `roles` | | ordered list of roles | Use the vocabulary below. Put the main role first, e.g. `["king", "prophet"]`. A single string is shorthand for a one-item list. |
@@ -1273,7 +1274,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | A `passages` item without refs, or `mode = "speaks"` on an event | Overlapping verses in `passages` and an effective `refersTo` for the same entry and mode (including whole chapters, excluding `speaks`) |
 | `today` with neither `name` nor `state` | Place with explicit `importance` and missing coordinates |
 | Unknown `color` on a region, group or journey (anything outside `c1`…`c12`), or `short` on an event other than an era | |
-| A region's or group's `short` that is not shorter than its `name` in some language (each compared as the reader sees it, falling back to English) | |
+| A region's, group's or person's `short` that is not shorter than its `name` in some language (each compared as the reader sees it, falling back to English) | |
 | Journey without a person or without a leg | A leg starts somewhere other than the previous leg's end |
 | A leg goes from a place to itself, or `days` is less than 1 | A leg endpoint or `via` place has no coordinates |
 | A `route` without at least one intermediate point | A leg starts before or ends after its journey, where those bounds are known |

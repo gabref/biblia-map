@@ -35,6 +35,7 @@ notes = "Window: after Abraham’s death in 1843 BCE (it-1 “Abimelech”: Isaa
 [[people]]
 id = "nahash-king-of-ammon"
 name = { en = "Nahash (king of Ammon)", it = "Naas (re di Ammon)" }
+short = { en = "Nahash", it = "Naas" }
 aliases = ["Nahash the Ammonite", "Naas l’ammonita"]
 sex = "male"
 roles = ["ruler"]
@@ -59,6 +60,7 @@ notes = "Window: Saul’s reign, 1117-1078 BCE (entry saul, period King over all
 [[people]]
 id = "hanun"
 name = { en = "Hanun (king of Ammon)", it = "Anun (re di Ammon)" }
+short = { en = "Hanun", it = "Anun" }
 sex = "male"
 roles = ["ruler"]
 region = "ammon"

@@ -575,6 +575,7 @@ pub struct RelatedFrom {
 pub struct Person {
    pub id: String,
    pub name: LangText,
+   pub short: Option<LangText>,
    pub aliases: Vec<String>,
    pub sex: Option<Sex>,
    pub scope: Scope,

@@ -92,7 +92,7 @@ test.describe('insights', () => {
       await gotoReady(page, '/insights?tab=heatmap');
 
       const panel = page.getByRole('tabpanel', { name: 'Chapter heatmap' });
-      const name = panel.getByRole('link', { name: 'Exodus', exact: true });
+      const name = panel.getByRole('link', { name: 'Genesis', exact: true });
 
       await name.tap();
       await expect(page).toHaveURL(/[?&]tab=heatmap/);
@@ -100,10 +100,10 @@ test.describe('insights', () => {
 
       const links = panel.locator('.ins-hm__readout').getByRole('link');
 
-      await expect(links).toHaveText([ 'Exodus profile' ]);
+      await expect(links).toHaveText([ 'Genesis profile' ]);
       expect((await links.first().boundingBox())?.height).toBeGreaterThanOrEqual(44);
       await links.first().tap();
-      await expect(page).toHaveURL(/\/book\/exodus/);
+      await expect(page).toHaveURL(/\/book\/genesis/);
    });
 
    test('the books graph defaults to the matrix on phones', async ({ page }, testInfo) => {

@@ -108,6 +108,18 @@ it('reloads at the first Retry when the chunk file answers 404 or HTML (a deploy
    expect(reload).toHaveBeenCalledTimes(1);
 });
 
+it('relabels the button when the file check answers after the note is up: it says Reload page before it reloads (m-9)', async () => {
+   let answer: (response: Response) => void = () => undefined;
+   vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(resolve => { answer = resolve; })));
+   const { Chunk } = chunk(Infinity, fetchError(`${location.origin}/assets/Late-abc123.js`));
+   render(<ChunkBoundary><Suspense fallback={null}><Chunk name="Late" /></Suspense></ChunkBoundary>);
+   expect(await screen.findByRole('button', { name: 'Try again' })).toBeInTheDocument();
+   await act(async () => { answer(new Response('', { status: 404 })); await Promise.resolve(); });
+   const button = await screen.findByRole('button', { name: 'Reload page' });
+   fireEvent.click(button);
+   expect(reload).toHaveBeenCalledTimes(1);
+});
+
 it('probes only a file of this site, not a URL on another host named in the error (R-m1)', async () => {
    const head = vi.fn(() => Promise.resolve(new Response('', { status: 404 })));
    vi.stubGlobal('fetch', head);

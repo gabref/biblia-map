@@ -20,7 +20,7 @@ import { EntrySelection, SelectionBack, SelectionList, SelectionSheet } from '..
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
-import { useYearFlagCaption, YearFlag, YearReadout } from '../../../timeline/ui/YearFlag';
+import { useYearFlagCaption, YEAR_FLAG_HIT, YEAR_FLAG_SLOP, YearFlag, YearReadout } from '../../../timeline/ui/YearFlag';
 import { snapYear, yearMarkColors } from '../../../timeline/ui/yearLine';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { WindowTrack } from '../../../timeline/ui/WindowTrack';
@@ -135,7 +135,49 @@ function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pi
          label.toggleAttribute('data-under-readout', label.getBoundingClientRect().left < edge);
       }
    }, []);
-   useLayoutEffect(hideUnderReadout);
+   // Only when the drawn labels or the mode change (scrolls are handled by `follow`): a flag drag re-renders every frame,
+   // and measuring there would force a layout per frame (code review N-2).
+   const labelKey = labels.map(tick => tick.year + ':' + tick.label).join();
+   useLayoutEffect(hideUnderReadout, [labelKey, narrow, hideUnderReadout]);
+   // A press on the stuck axis that moves past the slop pans the chart (design review N-4); one that does not stays a
+   // click (the year). The flag's handle stops its own presses before they get here.
+   const panned = useRef(false);
+   useEffect(() => {
+      const scroller = chart.api.current?.scroller, host = chart.host.current, axis = ref.current;
+      if (!scroller || !host || !axis) return;
+      let press: { id: number; x: number; y: number; left: number; moved: boolean } | null = null;
+      const down = (e: PointerEvent) => {
+         panned.current = false;
+         if (!axis.hasAttribute('data-stuck') || e.button !== 0) return;
+         press = { id: e.pointerId, x: e.clientX, y: e.clientY, left: scroller.scrollLeft, moved: false };
+         // A window (wider screens): the chart's own window drag starts from this press, and follows the pointer.
+         if (!narrow) host.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: e.clientX,
+            clientY: e.clientY, pointerId: e.pointerId, pointerType: e.pointerType, isPrimary: e.isPrimary, button: 0, buttons: e.buttons }));
+      };
+      const move = (e: PointerEvent) => {
+         if (!press || e.pointerId !== press.id) return;
+         const dx = e.clientX - press.x;
+         if (!press.moved && Math.hypot(dx, e.clientY - press.y) < YEAR_FLAG_SLOP) return;
+         press.moved = panned.current = true;
+         // Phones: the chart is a scroller; the axis follows it (`follow`).
+         if (narrow) scroller.scrollLeft = press.left - dx;
+      };
+      const up = (e: PointerEvent) => { if (press?.id === e.pointerId) press = null; };
+      axis.addEventListener('pointerdown', down);
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+      return () => {
+         axis.removeEventListener('pointerdown', down);
+         window.removeEventListener('pointermove', move);
+         window.removeEventListener('pointerup', up);
+         window.removeEventListener('pointercancel', up);
+      };
+   }, [chart.api, chart.host, narrow]);
+   const onAxisClick = (e: React.MouseEvent<HTMLDivElement>) => {
+      if (panned.current) { panned.current = false; return; }
+      events.onClick?.(e);
+   };
    useEffect(() => {
       const scroller = chart.api.current?.scroller, host = chart.host.current, axis = ref.current, inner = track.current;
       if (!scroller || !host || !axis || !inner) return;
@@ -162,7 +204,7 @@ function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pi
       return () => { window.removeEventListener('scroll', stick, { capture: true }); scroller.removeEventListener('scroll', follow); observer?.disconnect(); };
    }, [chart.api, chart.host, narrow, hideUnderReadout]);
    const style = { marginBottom: narrow ? -header - 1 : `calc(${-header / VIEW_WIDTH * 100}% - 1px)` };
-   return <div ref={ref} className="regions-axis" aria-hidden="true" style={style} {...events}
+   return <div ref={ref} className="regions-axis" aria-hidden="true" style={style} {...events} onClick={onAxisClick}
       data-caption-clash={clash || undefined} data-bare={bare || undefined}>
       <div ref={track} className="regions-axis-track" style={narrow ? { width: VIEW_WIDTH } : undefined}>
          <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${header}`}>
@@ -310,7 +352,13 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       const value = pointerYear(e);
       if (value !== null) queueYear(value);
    };
-   const onPointerLeave = () => commitYear();
+   // The URL takes the year when the pointer leaves the chart, not when it crosses between the stuck axis and the lanes
+   // (code review N-1).
+   const onPointerLeave = (e: React.PointerEvent) => {
+      const to = e.relatedTarget;
+      if (to instanceof Element && (chart.host.current?.contains(to) || to.closest('.regions-axis'))) return;
+      commitYear();
+   };
    const axisProps = { scale, ticks, font: axisDrawing.font, header, year, pinned, yearSource, yearKey, narrow, touch, chart,
       events: { onPointerDownCapture, onClick, onPointerMove, onPointerLeave } };
    return <>
@@ -414,7 +462,10 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const committedTicks = useMemo(() => regionTicks(committedScale, locale, axis, axisDrawing),
       [committedScale, locale, axis, axisDrawing]);
    // The strip over the first lane has room for the selected years' label rows, TICK_ROW_PX each (up to 3 more rows).
-   const header = HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0);
+   // Where the flag can be dragged by touch it is at least as tall as the flag's handle, which then ends on the axis's
+   // edge instead of hanging over the lane under it (code review N-3).
+   const header = Math.max(HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0),
+      narrow || touch ? YEAR_FLAG_HIT : 0);
 
    // Collapsed lanes stay local (5.9). When narrow they follow the window until a lane is toggled by hand;
    // a new window derives them again. From 900px only the hand-made set counts, as before.

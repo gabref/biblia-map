@@ -168,7 +168,7 @@
    position: sticky; top: var(--topbar-h); z-index: calc(var(--z-sticky) - 1); overflow: hidden; pointer-events: none;
    background: var(--bg-sunken); border-bottom: 1px solid var(--line);
 }
-.regions-axis[data-stuck] { pointer-events: auto; }
+.regions-axis[data-stuck] { pointer-events: auto; touch-action: pan-y; }
 /* Phones and touch: the flag's 44 px drag handle reaches below the 33 px axis (design review M-3); only x is clipped. */
 .regions-axis[data-bare] { overflow-x: clip; overflow-y: visible; }
 .regions-axis[data-bare] .regions-drawing { overflow: visible; }

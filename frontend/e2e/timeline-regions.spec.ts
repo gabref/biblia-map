@@ -271,6 +271,47 @@ test('the year axis stays in view when the page scrolls past the first lanes (R2
    }).length);
    expect(inView).toBeGreaterThanOrEqual(3);
    await expect(axis.locator('.tl-year-flag')).toBeInViewport();
+   // Crossing from the stuck axis into the lanes does not write the year to the URL; leaving the chart does (code N-1).
+   const a = (await axis.boundingBox())!;
+   await page.mouse.move(600, a.y + a.height / 2);
+   await page.mouse.move(610, a.y + a.height + 30, { steps: 4 });
+   await page.mouse.move(620, a.y + a.height / 2, { steps: 4 });
+   await expect(page).toHaveURL(url => url.searchParams.get('year') === '-600');
+   await page.mouse.move(100, a.y + a.height / 2, { steps: 4 });
+   await expect(page).toHaveURL(url => url.searchParams.get('year') !== '-600');
+   // A drag that starts on the stuck axis pans the window, as on the lanes (design N-4).
+   const before = new URL(page.url()).searchParams.get('win');
+   await page.mouse.move(900, a.y + a.height / 2);
+   await page.mouse.down();
+   await page.mouse.move(1100, a.y + a.height / 2, { steps: 8 });
+   await page.mouse.up();
+   await expect(page).toHaveURL(url => url.searchParams.get('win') !== before);
+   expect(Number(new URL(page.url()).searchParams.get('win')!.split('..')[0])).toBeLessThan(-700);
+});
+
+test('on a phone a sideways swipe on the stuck axis scrolls the chart; a tap still sets the year (design N-4)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-700..-500&year=-640');
+   await page.evaluate(() => { document.body.style.paddingBottom = '1500px'; });
+   await page.getByRole('img', { name: /^Babylonia ·/ }).evaluate(svg => svg.scrollIntoView({ block: 'start', behavior: 'instant' }));
+   const axis = page.locator('.regions-axis');
+   await expect(axis).toHaveAttribute('data-stuck');
+   const scroller = page.locator('.tl-chart-scroll');
+   const left = await scroller.evaluate(el => el.scrollLeft);
+   const a = (await axis.boundingBox())!;
+   const flag = (await axis.locator('.tl-year-flag-hit').boundingBox())!;
+   // Away from the flag's handle.
+   const x = flag.x > 200 ? 60 : 300, y = a.y + a.height / 2;
+   const pointer = { pointerId: 9, pointerType: 'touch', isPrimary: true };
+   await axis.dispatchEvent('pointerdown', { ...pointer, button: 0, clientX: x, clientY: y });
+   for (const dx of [ 10, 30, 60 ]) await page.evaluate(([ cx, cy ]) => window.dispatchEvent(new PointerEvent('pointermove',
+      { pointerId: 9, pointerType: 'touch', isPrimary: true, clientX: cx, clientY: cy, bubbles: true })), [ x + (x > 200 ? -dx : dx), y ]);
+   await page.evaluate(([ cx, cy ]) => window.dispatchEvent(new PointerEvent('pointerup',
+      { pointerId: 9, pointerType: 'touch', isPrimary: true, clientX: cx, clientY: cy, bubbles: true })), [ x, y ]);
+   await expect.poll(() => scroller.evaluate(el => el.scrollLeft)).not.toBe(left);
+   await expect(page).toHaveURL(url => url.searchParams.get('year') === '-640');
+   await page.touchscreen.tap(x, y);
+   await expect(page).toHaveURL(url => url.searchParams.get('year') !== '-640');
 });
 
 test('on a phone the flag has no caption, tick labels stay readable and dragging the flag moves the year (R2-4)', async ({ page }, testInfo) => {
@@ -286,6 +327,10 @@ test('on a phone the flag has no caption, tick labels stay readable and dragging
    }).length)).toBeGreaterThanOrEqual(2);
    const hit = axis.locator('.tl-year-flag-hit');
    const box = (await hit.boundingBox())!;
+   // The 44 px handle ends on the axis's edge, not over the lane under it (code review N-3).
+   const axisBox = (await axis.boundingBox())!;
+   expect(box.height).toBeGreaterThanOrEqual(43);
+   expect(box.y + box.height).toBeLessThanOrEqual(axisBox.y + axisBox.height + 1);
    const x = box.x + box.width / 2, y = box.y + box.height / 2;
    await hit.dispatchEvent('pointerdown', { pointerId: 7, pointerType: 'touch', button: 0, clientX: x, clientY: y, isPrimary: true });
    for (const dx of [ 20, 40, 60 ]) {

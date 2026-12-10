@@ -422,7 +422,8 @@
 
    .ui-tabs__count {
       padding: 0.1rem 0.4rem;
-      color: var(--ink-3);
+      /* ink-3 on the count's own wash measured 4.15:1 (dark) and 4.37:1 (light): one step toward ink. */
+      color: var(--ink-2);
       background: var(--surface-hover);
       border-radius: var(--radius-full);
       font-size: var(--text-2xs);

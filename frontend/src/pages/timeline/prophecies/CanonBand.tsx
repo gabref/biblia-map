@@ -11,7 +11,7 @@ import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { zoomAnchor, type AnchorScale } from '../../../timeline/scale/windows';
-import { ChartScroll, laneLabelStyle, useChartScroll, type ChartScrollScale } from '../../../timeline/ui/ChartScroll';
+import { ChartScroll, laneLabelStyle, useChartScroll, useDrawnWidth, type ChartScrollScale } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
@@ -22,7 +22,7 @@ import { WindowTrack } from '../../../timeline/ui/WindowTrack';
 import { usePinchWindow, useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
-import { BAND, bandDateWindow, bandGutterLabels, bandLayout, exactLanding, type ChartWindow } from './fanLayout';
+import { BAND, bandDateWindow, bandGutterLabels, bandLayout, bandWidth, exactLanding, type ChartWindow } from './fanLayout';
 import { notableFromCounts } from '../../../timeline/scale/ticks';
 import { axisYear, dateText } from './prophecyText';
 
@@ -32,13 +32,13 @@ function WriterName({ id, store }: { id: string; store: TimelineStore }) {
    return entry?.kind === 'person' ? txt(entry.row.name, locale) || id : id;
 }
 
-/** The band's window is a range of chapter indices, drawn across the BW units after the book gutter. */
-export function bandScale(start: number, end: number): ChartScrollScale & AnchorScale {
-   const span = Math.max(1, end - start), mainEnd = BAND.GUTTER + BAND.BW;
+/** The band's window is a range of chapter indices, drawn across the `bw` units (BW, `bandWidth`) after the book gutter. */
+export function bandScale(start: number, end: number, bw: number = BAND.BW): ChartScrollScale & AnchorScale {
+   const span = Math.max(1, end - start), mainEnd = BAND.GUTTER + bw;
    return {
       mainStart: BAND.GUTTER, mainEnd,
-      x: value => BAND.GUTTER + (value - start) * BAND.BW / span,
-      invert: x => x < BAND.GUTTER || x > mainEnd ? null : start + (x - BAND.GUTTER) * span / BAND.BW,
+      x: value => BAND.GUTTER + (value - start) * bw / span,
+      invert: x => x < BAND.GUTTER || x > mainEnd ? null : start + (x - BAND.GUTTER) * span / bw,
    };
 }
 
@@ -57,6 +57,12 @@ export function CanonBand({ store, selected, onSelect }: {
    const window: ChartWindow = [start, end];
    const chart = useChartScroll();
    const drawing = chart.host, hover = useHoverCard<Chapter>();
+   /**
+    * The drawing's width in viewBox units: BAND.W, or the box's own width where that is narrower (font-aware layout), so
+    * the 11-unit text prints at 11 px or more; the band (`bw`) gives up the difference, the gutter keeps its width.
+    */
+   const { width: W } = useDrawnWidth(() => chart.api.current?.scroller ?? null, BAND.W);
+   const bw = bandWidth(W);
    const lastClick = useRef<{ chapter: string; prophecy: string } | null>(null);
    function move(a: number, size: number) {
       hover.leave();
@@ -67,9 +73,9 @@ export function CanonBand({ store, selected, onSelect }: {
       const size = Math.min(count, Math.max(1, Math.round(span / factor)));
       move(start + (span - size) * fraction, size);
    }
-   useTimeChartWheel(drawing, (factor, x) => zoom(factor, Math.min(1, Math.max(0, (x * BAND.W - BAND.GUTTER) / BAND.BW))));
-   const scale = useMemo(() => bandScale(start, end), [start, end]);
-   const gesture = useWindowGesture(chart, { scale, width: BAND.W, window: committed, bounds: [0, count],
+   useTimeChartWheel(drawing, (factor, x) => zoom(factor, Math.min(1, Math.max(0, (x * W - BAND.GUTTER) / bw))));
+   const scale = useMemo(() => bandScale(start, end, bw), [start, end, bw]);
+   const gesture = useWindowGesture(chart, { scale, width: W, window: committed, bounds: [0, count],
       pinchPreview, onWindow: next => setPosition(next ?? [0, count]), onStart: hover.leave, minSpan: 1,
       panRange(from, fraction) {
          const left = Math.max(0, Math.min(count - span, Math.round(from[0] + span * fraction)));
@@ -117,8 +123,8 @@ export function CanonBand({ store, selected, onSelect }: {
          notable: notableFromCounts(counts), content, eras: eras.flatMap(era => [ era.lo, era.hi ]) })
          .map(label => ({ ...label, x: label.y }));
       const yOf = (year: number) => mainScale.x(year);
-      return { visible, dateLabels, yOf, landings, ...bandLayout(visible, [start, end], main) };
-   }, [chapters, start, end, store, full, selected]);
+      return { visible, dateLabels, yOf, landings, ...bandLayout(visible, [start, end], main, bw) };
+   }, [chapters, start, end, store, full, selected, bw]);
    const summary = t('timeline.prophecies.bandAlt', { count: visible.length });
    const gutterText = (tick: { year: number; range?: [ number, number ] }) => tick.range ? formatRange(...tick.range, locale) : axisYear(tick.year, locale);
    const firstChapter = visible[0], last = visible.at(-1);
@@ -149,7 +155,7 @@ export function CanonBand({ store, selected, onSelect }: {
       hover.leave();
       const api = chart.api.current;
       const prefer = selected ? visible.flatMap((ch, i) => ch.prophecies.includes(selected) ? [ start + i + 0.5 ] : []) : [];
-      const at = zoomAnchor(scale, api?.view() ?? [ 0, BAND.W ], prefer, api?.unitPx() ?? 1);
+      const at = zoomAnchor(scale, api?.view() ?? [ 0, W ], prefer, api?.unitPx() ?? 1);
       if (!at) return zoom(factor);
       const size = Math.min(count, Math.max(1, Math.round(span / factor)));
       const left = Math.max(0, Math.min(count - size, Math.round(at.value - at.fraction * size)));
@@ -203,24 +209,24 @@ export function CanonBand({ store, selected, onSelect }: {
    return <section className="pf-well pf-band-well" aria-label={title}>
       <h2>{title}</h2><p>{t('timeline.prophecies.bandDescription')}</p>
       {!narrow && <>{zoomBar}<small>{t(coarse ? 'timeline.prophecies.bandNoteTouch' : 'timeline.prophecies.bandNote')}</small></>}
-      <ChartScroll ref={chart.api} width={BAND.W} label={title} scale={scale} window={window}
+      <ChartScroll ref={chart.api} width={W} label={title} scale={scale} window={window}
          hostProps={{ className: 'pf-drawing pf-band', onPointerLeave: hover.leave }}>
-         <svg viewBox={`0 0 ${BAND.W} ${BAND.H}`} role="img" aria-label={summary}>
+         <svg viewBox={`0 0 ${W} ${BAND.H}`} role="img" aria-label={summary}>
             <g pointerEvents="none">
          {dateLabels.map(tick => <g key={tick.year} data-kind={tick.kind}>
             {/* A range (a "between" date, or selected years a line apart) is a light band, never one exact year. */}
-            {tick.range && <rect x={BAND.GUTTER} width={BAND.BW} y={BAND.FY + (yOf(tick.range[0]) ?? tick.x)}
+            {tick.range && <rect x={BAND.GUTTER} width={bw} y={BAND.FY + (yOf(tick.range[0]) ?? tick.x)}
                height={Math.max(1, (yOf(tick.range[1]) ?? tick.x) - (yOf(tick.range[0]) ?? tick.x))} fill="var(--select)" opacity={0.12} />}
             {tick.labelY !== undefined && <path className="pf-band-leader" d={`M${BAND.GUTTER - 8} ${BAND.FY + tick.labelY}L${BAND.GUTTER} ${BAND.FY + tick.x}`}
                stroke="var(--select)" fill="none" />}
             <text className="pf-band-date" x={BAND.GUTTER - 10} y={BAND.FY + (tick.labelY ?? tick.x) + 4} textAnchor="end"
                fontWeight={tick.kind === 'selected' || tick.kind === 'range' ? 700 : undefined}>{gutterText(tick)}</text>
-            <path d={`M${BAND.GUTTER} ${BAND.FY + tick.x}h${BAND.BW}`} stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--line)'}
+            <path d={`M${BAND.GUTTER} ${BAND.FY + tick.x}h${bw}`} stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--line)'}
                strokeDasharray={tick.kind === 'range' ? '3 3' : undefined} /></g>)}
                {landings.map(year => { const at = yOf(year); return at !== null && <path key={year} className="pf-band-landing"
-                  d={`M${BAND.GUTTER} ${BAND.FY + at}h${BAND.BW}`} stroke="var(--gilt)" opacity={0.6} />; })}
+                  d={`M${BAND.GUTTER} ${BAND.FY + at}h${bw}`} stroke="var(--gilt)" opacity={0.6} />; })}
             </g>
-            <WindowTrack width={BAND.W} start={BAND.GUTTER} end={BAND.GUTTER + BAND.BW}>
+            <WindowTrack width={W} start={BAND.GUTTER} end={BAND.GUTTER + bw}>
                {staticLayer}
                <g pointerEvents="none">{activeMarks.map(({ ch, x }) =>
                   <path key={ch.id} d={`M${x - 4} 12h8l-4 7Z`} fill="var(--select)" />)}</g>
@@ -228,7 +234,7 @@ export function CanonBand({ store, selected, onSelect }: {
          </svg>
          {/* Scroll mode: the gutter's years stay at the left edge while the band scrolls (design 4.2). */}
          <div className="tl-lane-labels">{dateLabels.map(tick => <span key={tick.year} className="tl-lane-label" aria-hidden="true"
-            style={laneLabelStyle(BAND.FY + (tick.labelY ?? tick.x) - 8, BAND.W)}>{gutterText(tick)}</span>)}</div>
+            style={laneLabelStyle(BAND.FY + (tick.labelY ?? tick.x) - 8, W)}>{gutterText(tick)}</span>)}</div>
          {hover.card && hovered && <HoverCard {...hover.card} viewWidth={drawing.current!.clientWidth} viewHeight={drawing.current!.clientHeight}>
             <strong>{chapterName(hovered.id, store, locale)}</strong><span>{dateText(hovered.written, locale)}</span>
             <span>{hovered.writers.length ? hovered.writers.map((id, i) => <Fragment key={id}>

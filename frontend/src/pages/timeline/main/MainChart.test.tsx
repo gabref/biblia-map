@@ -815,3 +815,42 @@ it('draws no curve from a chapter that has no mark: nothing starts at the window
       expect(Number(start)).not.toBeCloseTo(scale.mainEnd, 3);
    }
 });
+
+it('closes a minimum-width zone and sends keyboard, toggle and drag widths in natural units at 992', async () => {
+   vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(992);
+   const widths = { ...defaultWidths, modern: 44, gap: 20, future: 0 };
+   const { props, rerender } = await renderChart({ widths });
+   const svg = screen.getByRole('img', { name: /written/ });
+   expect(svg.getAttribute('viewBox')).toMatch(/^0 0 992 /);
+   const modern = screen.getByRole('separator', { name: /narrow or close: Modern/i });
+   expect(modern).toHaveAttribute('aria-valuenow', '39');
+   for (const [zone, handle] of [
+      ['modern', modern], ['gap', screen.getByRole('separator', { name: /narrow or close: Gap/i })],
+   ] as const) {
+      fireEvent.keyDown(handle, { key: 'ArrowRight' });
+      expect(props.onZone).toHaveBeenLastCalledWith(zone, 0);
+   }
+   fireEvent.keyDown(modern, { key: 'ArrowLeft' });
+   expect(props.onZone).toHaveBeenLastCalledWith('modern', 53);
+   rerender(<MainChart {...props} widths={{ ...widths, modern: 0, gap: 0 }} />);
+   fireEvent.keyDown(screen.getByRole('separator', { name: /Modern.*closed/i }), { key: 'Enter' });
+   expect(props.onZone).toHaveBeenLastCalledWith('modern', 160);
+   rerender(<MainChart {...props} widths={defaultWidths} />);
+   vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 0, 1000, 800));
+   const dragged = screen.getByRole('separator', { name: /narrow or close: Modern/i });
+   Object.assign(dragged, { setPointerCapture: vi.fn() });
+   fireEvent.pointerDown(dragged, { button: 0, pointerId: 1, clientX: 500 });
+   fireEvent.pointerMove(dragged, { pointerId: 1, clientX: 475 });
+   expect(props.onZone).toHaveBeenLastCalledWith('modern', 189);
+});
+
+it('pins the year under the mouse in a scaled 992-unit drawing', async () => {
+   vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(995);
+   const { container, props } = await renderChart({ window: [-630, -600],
+      options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+   const host = container.querySelector('.main-drawing')!;
+   vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(40, 0, 995, 800));
+   const x = mainScale(props.store, props.window, layout.drawnZoneWidths(props.widths, 992), 992).x(-602)!;
+   fireEvent.click(screen.getByRole('img', { name: /written/ }), { clientX: 40 + x * 995 / 992 });
+   expect(screen.getByRole('slider', { name: 'Year line' })).toHaveValue('-602');
+});

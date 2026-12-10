@@ -18,11 +18,13 @@ import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { regionDate } from './regionDates';
-import { barShape, chapterDotSize, fadesEnd, fadesStart, fitText, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout, type PeriodMark, type Row } from './regionsLayout';
+import { barShape, chapterDotSize, fadesEnd, fadesStart, fitText, GUTTER, stripIntensity, type FamilyLayout, type PeriodMark, type Row } from './regionsLayout';
 import type { RegionYearSource } from './regionYear';
 
 interface Props {
    family: FamilyLayout; scale: TimeScale; store: TimelineStore; span: number;
+   /** The drawing's width in viewBox units: VIEW_WIDTH, or the box's own width where that is narrower (font-aware layout). */
+   viewWidth: number;
    selected: string | null; onSelect(id: string): void; onToggle(id: string): void;
    /** Scroll mode (under 900px): lane names and their toggles are sticky HTML labels, event taps open the sheet. */
    narrow: boolean;
@@ -103,7 +105,7 @@ export const RegionLane = memo(function RegionLane(props: Props): React.ReactEle
 });
 
 function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle, narrow, touch, onEvents, onChapter, ticks: axisTicks,
-   yearSource, yearKey, year }: Props): React.ReactElement {
+   yearSource, yearKey, year, viewWidth }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const ref = useRef<HTMLDivElement>(null);
    const tooltipId = useId();
@@ -120,7 +122,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
    function showEvent(event: TimelineEvent, x: number, y: number, pointerType?: string) {
       const body = <><strong>{txt(event.title, locale)}</strong><div>{regionDate(event.when, locale)}</div>
          <ReviewMark review={event.review} /><UnverifiedLinksNote count={event.unverifiedLinks} /></>;
-      hover.enter({ body, eventId: event.id }, x / VIEW_WIDTH * ref.current!.clientWidth, y / height * ref.current!.clientHeight, pointerType);
+      hover.enter({ body, eventId: event.id }, x / viewWidth * ref.current!.clientWidth, y / height * ref.current!.clientHeight, pointerType);
    }
    // The pointer that pressed an event mark: a touch must not open the card through focus or click (1.6).
    const pressed = useRef<string | null>(null);
@@ -131,7 +133,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
    function eventsAt(e: MouseEvent, id: string): string[] {
       if (!e.detail) return [ id ];
       const box = ref.current!.querySelector('svg')!.getBoundingClientRect();
-      const sx = (box.width || VIEW_WIDTH) / VIEW_WIDTH, sy = (box.height || height) / height;
+      const sx = (box.width || viewWidth) / viewWidth, sy = (box.height || height) / height;
       const held = new Set([...ref.current!.querySelectorAll<HTMLElement>('.regions-event-hit')].filter(el => {
          const r = el.getBoundingClientRect();
          return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
@@ -163,7 +165,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
    function chapterAt(e: MouseEvent, chapter: Chapter): Chapter {
       if (!e.detail) return chapter;
       const box = ref.current!.querySelector('svg')!.getBoundingClientRect();
-      const sx = (box.width || VIEW_WIDTH) / VIEW_WIDTH, sy = (box.height || height) / height;
+      const sx = (box.width || viewWidth) / viewWidth, sy = (box.height || height) / height;
       let best = chapter, bestD = Infinity;
       for (const { chapter: c, x, y } of rows.flatMap(row => row.chapters)) {
          const d = Math.hypot(box.left + x * sx - e.clientX, box.top + y * sy - e.clientY);
@@ -182,7 +184,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
    const shownCell = useRef<unknown>(null);
    function showCell(e: PointerEvent<SVGElement>, strip: Strip, name: string) {
       const box = ref.current!.querySelector('svg')!.getBoundingClientRect();
-      const x = (e.clientX - box.left) / (box.width || VIEW_WIDTH) * VIEW_WIDTH;
+      const x = (e.clientX - box.left) / (box.width || viewWidth) * viewWidth;
       const cell = strip.cells[Math.max(0, Math.min(strip.cells.length - 1, Math.floor((x - scale.mainStart) / 8)))];
       if (!cell || shownCell.current === cell) return;
       shownCell.current = cell;
@@ -199,12 +201,12 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
    // Gridlines only where a major tick is labelled (R-1); the selected year's line is the selection colour.
    const ticks = useMemo(() => axisTicks.filter(tick => tick.label && !tick.minor), [axisTicks]);
    const drawing = useMemo(() =>
-      <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${height}`} role="img"
+      <svg className="regions-drawing" viewBox={`0 0 ${viewWidth} ${height}`} role="img"
          aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
          {/* A top-level lane is a band, a child lane shows the well; a rule closes every lane (R2-25). */}
          {rows.map(row => <g key={row.lane.region.id}>
-            <rect x={0} y={row.y} width={VIEW_WIDTH} height={row.height} fill={row.lane.region.parent ? 'transparent' : 'var(--surface-hover)'} />
-            <line x1={0} x2={VIEW_WIDTH} y1={row.y + row.height - 0.5} y2={row.y + row.height - 0.5} stroke="var(--line)" />
+            <rect x={0} y={row.y} width={viewWidth} height={row.height} fill={row.lane.region.parent ? 'transparent' : 'var(--surface-hover)'} />
+            <line x1={0} x2={viewWidth} y1={row.y + row.height - 0.5} y2={row.y + row.height - 0.5} stroke="var(--line)" />
          </g>)}
          <line x1={GUTTER} x2={GUTTER} y1={family.top ? 0 : family.header} y2={height} stroke="var(--line-strong)" />
          {rows.map(row => {
@@ -223,7 +225,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                   x={GUTTER - 8} y={kings[0].y + 4 + i * 12} textAnchor="end">{fitText(office, GUTTER - 14)}</text>)}
             </g>;
          })}
-         <WindowTrack width={VIEW_WIDTH} start={GUTTER} end={scale.mainEnd}>
+         <WindowTrack width={viewWidth} start={GUTTER} end={scale.mainEnd}>
          {ticks.map(tick => <g key={tick.zone + tick.year} pointerEvents="none">
             <line x1={tick.x} x2={tick.x} y1={family.top ? 0 : family.header - 4} y2={height}
                stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--viz-grid)'} strokeOpacity={tick.kind === 'selected' ? 0.55 : 1} />
@@ -342,7 +344,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
          // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden.
          return <div key={lane.region.id} className={cx('tl-lane-label regions-lane-label', lane.region.parent && 'regions-lane-child')}
             // The hit area is the row's own band (44px, or the whole of a shorter row): it never reaches a neighbour (1.2).
-            style={{ ...laneLabelStyle(y + 1, VIEW_WIDTH), '--lane-row-h': `${rowHeight}px` } as React.CSSProperties}>
+            style={{ ...laneLabelStyle(y + 1, viewWidth), '--lane-row-h': `${rowHeight}px` } as React.CSSProperties}>
             <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
                onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}>
                <ChevronRight aria-hidden="true" size={14} /><span aria-hidden="true">{short}</span>
@@ -352,10 +354,10 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
          const name = txt(lane.region.name, locale);
          return <button type="button" className="regions-chevron" key={lane.region.id} aria-expanded={!strip}
             aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
-            style={{ left: (lane.region.parent ? 14 : 2) / VIEW_WIDTH * 100 + '%', top: (y + (touch && strip ? rowHeight / 2 : 11)) / height * 100 + '%' }}
+            style={{ left: (lane.region.parent ? 14 : 2) / viewWidth * 100 + '%', top: (y + (touch && strip ? rowHeight / 2 : 11)) / height * 100 + '%' }}
             onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}><ChevronRight aria-hidden="true" size={14} /></button>;
       })}
-      <div className="regions-event-window" data-window-clip="" style={windowClip(VIEW_WIDTH, GUTTER, scale.mainEnd)}>
+      <div className="regions-event-window" data-window-clip="" style={windowClip(viewWidth, GUTTER, scale.mainEnd)}>
       <div className="regions-event-window" data-window-track="">
       {rows.flatMap(row => row.events.map(({ event, x, y, label }) => {
          const open = (pointerType?: string) => showEvent(event, x, y, pointerType);
@@ -364,8 +366,8 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
          return <button type="button" className={cx('regions-event-hit', centred && 'regions-event-hit--centred')} key={event.id}
             data-event={event.id} aria-label={txt(event.title, locale)}
             aria-describedby={card?.item.eventId === event.id ? tooltipId : undefined}
-            style={{ left: (centred ? x : x - 4) / VIEW_WIDTH * 100 + '%', top: y / height * 100 + '%',
-               width: (11 + textWidth(label)) / VIEW_WIDTH * 100 + '%', height: family.eventRowHeight / height * 100 + '%' }}
+            style={{ left: (centred ? x : x - 4) / viewWidth * 100 + '%', top: y / height * 100 + '%',
+               width: (11 + textWidth(label)) / viewWidth * 100 + '%', height: family.eventRowHeight / height * 100 + '%' }}
             onPointerDown={e => { pressed.current = e.pointerType; }}
             onPointerEnter={e => { if (!e.buttons) open(e.pointerType); }} onPointerLeave={hover.leave}
             onFocus={() => { if (pressed.current !== 'touch') open(); }}

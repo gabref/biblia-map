@@ -588,7 +588,7 @@ it('narrow: a tap on a chapter dot opens the chapter in the sheet, with a row th
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
-it('puts the selected person’s exact year on the axis and lets the flag caption give way when they clash', async () => {
+it('keeps the selected person’s exact years and the flag caption on separate rows', async () => {
    renderView('?win=-660..-560&sel=jeremiah&year=-585');
    const strip = await waitFor(() => {
       const el = document.querySelector('.regions-axis');
@@ -597,7 +597,11 @@ it('puts the selected person’s exact year on the axis and lets the flag captio
    });
    // Death 581 B.C.E., and the exact start of his work as a prophet, 647.
    expect([ ...strip.querySelectorAll('text.regions-axis-selected') ].map(node => node.textContent)).toEqual([ '647', '581' ]);
-   expect(strip).toHaveAttribute('data-caption-clash');
+   const hint = strip.querySelector('.tl-year-flag .tl-chart-label')!;
+   expect(hint).toHaveTextContent('follows the mouse');
+   for (const label of strip.querySelectorAll('text.regions-axis-selected')) {
+      expect(Number(label.getAttribute('y')) - Number(hint.getAttribute('y'))).toBeGreaterThanOrEqual(14);
+   }
 });
 
 it('narrow: a tap on a person bar selects them and opens the sheet', async () => {

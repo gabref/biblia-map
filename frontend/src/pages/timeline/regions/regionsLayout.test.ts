@@ -8,7 +8,7 @@ import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
 import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, bookLabels, fillAxisHoles, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
+import { barShape, bookLabels, fillAxisHoles, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
 
 let store: TimelineStore;
 // Every test gets its own store: clearTimelineCache() drops the cached stores, and the fetch mock answers with fresh JSON,
@@ -299,11 +299,11 @@ describe('regionTicks: the era placed as on the Main view at every width (design
       }
    });
    it('labels are bare between the carriers, and never overlap at the size they are drawn', () => {
-      for (const [ font, scroll ] of [ [ 11, true ], [ 11, false ], [ 13, false ] ] as const) {
-         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { font, scroll, repeat: scroll });
+      for (const scroll of [ true, false ]) {
+         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { scroll, repeat: scroll });
          const shown = ticks.filter(t => t.label);
          expect(shown.filter(t => !era(t)).length).toBeGreaterThan(0);
-         shown.forEach((t, i) => { if (i) expect(labelBox(t, font)[0] - labelBox(shown[i - 1], font)[1]).toBeGreaterThanOrEqual(8 - 1e-9); });
+         shown.forEach((t, i) => { if (i) expect(labelBox(t)[0] - labelBox(shown[i - 1])[1]).toBeGreaterThanOrEqual(8 - 1e-9); });
       }
    });
    it('a wider drawing than the screen asks the era more often in drawing units', () => {
@@ -376,33 +376,6 @@ describe('axis years (round 2)', () => {
       const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en', { selected: [ -600 ], notable: [] });
       const mark = ticks.find(t => t.year === -600)!;
       expect(mark).toMatchObject({ kind: 'selected', label: '601' });
-   });
-});
-
-describe('stripLabels (selected years are never hidden)', () => {
-   const tick = (year: number, x: number, kind?: 'selected' | 'round') => ({ x, year, label: String(1 - year), zone: 'main' as const, kind, anchor: 'middle' as const });
-   it('hides a round label under the flag but keeps the selected one, and reports the clash', () => {
-      const ticks = [ tick(-646, 100, 'selected'), tick(-640, 140, 'round'), tick(-620, 600, 'round') ];
-      const { labels, clash } = stripLabels(ticks, { start: 60, end: 300 });
-      expect(labels.map(t => t.year)).toEqual([ -646, -620 ]);
-      expect(labels[0].label).toBe('647');
-      expect(clash).toBe(true);
-   });
-   it('has no clash when the selected year is clear of the flag', () => {
-      expect(stripLabels([ tick(-646, 500, 'selected') ], { start: 60, end: 300 }).clash).toBe(false);
-      expect(stripLabels([ tick(-646, 100, 'selected') ], null).labels).toHaveLength(1);
-   });
-   it('a C.E. flag over the era carrier: the bare B.C.E. label left of it takes the era, or gives way (design P-1)', () => {
-      // "100 B.C.E. | 50 | [2 B.C.E. under a 48 C.E. flag]".
-      const axis = [ { ...tick(-99, 100, 'round'), label: '100 B.C.E.' }, tick(-49, 200, 'round'), { ...tick(-1, 300, 'round'), label: '2 B.C.E.' } ];
-      const flag = { start: 270, end: 360 };
-      const dressed = stripLabels(axis, flag, 11, { year: 48, locale: 'en' }).labels;
-      expect(dressed.map(t => t.label)).toEqual([ '100 B.C.E.', '50 B.C.E.' ]);
-      // No room for the wider text: the bare label goes too.
-      const tight = stripLabels(axis, { start: 225, end: 360 }, 11, { year: 48, locale: 'en' }).labels;
-      expect(tight.map(t => t.label)).toEqual([ '100 B.C.E.' ]);
-      // A B.C.E. flag changes nothing.
-      expect(stripLabels(axis, flag, 11, { year: -20, locale: 'en' }).labels.map(t => t.label)).toEqual([ '100 B.C.E.', '50' ]);
    });
 });
 
@@ -538,14 +511,4 @@ it('labels a narrow kingdom box with its short name when the full name does not 
    const babylon = groups.find(g => g.group.id === 'babylonian-empire')!;
    expect(babylon.x2 - babylon.x1).toBeLessThan(textWidth('Babylonian Empire') + 8);
    expect(babylon.label).toBe('Babylon');
-});
-
-it('places the labels again for a larger font: selected kept, the rest blanked when they collide (design M-10)', () => {
-   const tick = (year: number, x: number, kind: 'selected' | 'round' | 'notable') =>
-      ({ x, year, label: String(1 - year), zone: 'main' as const, kind, anchor: 'middle' as const });
-   // 30 units apart: clear at 11 px, too close at 13 px for three-digit labels.
-   const ticks = [ tick(-600, 100, 'round'), tick(-580, 128, 'selected'), tick(-560, 300, 'notable'), tick(-540, 326, 'round') ];
-   const spaced = respaceTicks(ticks, 13);
-   expect(spaced.map(t => t.label)).toEqual([ '', '581', '561', '' ]);
-   expect(respaceTicks(ticks, 4).map(t => t.label)).toEqual(ticks.map(t => t.label));
 });

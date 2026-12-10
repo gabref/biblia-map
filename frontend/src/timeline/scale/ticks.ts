@@ -50,6 +50,8 @@ export interface TickOptions {
     * See `notableFromCounts`.
     */
    notable?: readonly NotableYear[];
+   /** A compact full-view axis packs bare B.C.E. years before its host places the era suffixes. */
+   deferEra?: boolean;
 }
 
 /** Years with at least `minWeight` entries, heaviest first: the `notable` option of `ticks()`. */
@@ -178,24 +180,32 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
     * Selected and notable years on top of the round ticks of a zone. Selected years always keep their label; notable years
     * go in by weight while their labels have room at this zoom; a notable year replaces the round tick within half a step
     * of it; then every label is placed again by priority (selected, the era label, era boundaries, notable, round) and the
-    * ones that collide are blanked, keeping their marks.
+    * ones that collide are blanked, keeping their marks. On compact axes, defer the suffix and let the interior era
+    * boundaries compete with notable years before filling the remaining gaps.
     */
    function overlay(spec: TickZone, base: readonly Tick[]): Tick[] {
       const inZone = (year: number) => year >= spec.a && year <= spec.b;
       const selectedYears = [ ...new Set((options.selected ?? []).filter(inZone)) ];
       // A zone without steps (the gap) takes selected years only: every year there sits at the same x.
-      const notableYears = (spec.steps.length ? options.notable ?? [] : []).filter(n => inZone(n.year) && !selectedYears.includes(n.year))
-         .slice().sort((a, b) => b.weight - a.weight || a.year - b.year);
+      const defer = options.deferEra && !every && spec.zone === 'main';
+      // Interior era boundaries are exact years too. On the compact axis they compete after busy years, before fill.
+      const boundaries = defer ? new Set(spec.anchors?.slice(1, -1)) : new Set<number>();
+      const candidates = new Map([...boundaries].map(year => [year, 0]));
+      if (spec.steps.length) for (const { year, weight } of options.notable ?? []) {
+         if (inZone(year)) candidates.set(year, Math.max(candidates.get(year) ?? -Infinity, weight));
+      }
+      for (const year of selectedYears) candidates.delete(year);
+      const notableYears = [...candidates].sort(([a, wa], [b, wb]) => wb - wa || a - b);
       if (!selectedYears.length && !notableYears.length) return [ ...base ];
       const pitch = zonePitch(spec);
       const majors = base.filter(tick => !tick.minor);
       const selected = selectedYears.map(year => make(year, spec, false, 'selected')).filter((t): t is Tick => t !== null);
-      const eras = majors.filter(tick => tick.kind === 'era' && !selectedYears.includes(tick.year));
+      const eras = majors.filter(tick => tick.kind === 'era' && !boundaries.has(tick.year) && !selectedYears.includes(tick.year));
       const placed: Tick[] = [ ...selected, ...eras ];
       const notable: Tick[] = [], weight = new Map<number, number>();
-      for (const { year, weight: w } of notableYears) {
+      for (const [year, w] of notableYears) {
          if (eras.some(tick => tick.year === year)) continue;
-         const tick = make(year, spec, false, 'notable');
+         const tick = make(year, spec, false, boundaries.has(year) ? 'era' : 'notable');
          // Beside a selected year only minPx and clear labels are asked: the zone's pitch would drop 607 next to a selected
          // 625 that it does not overlap (round 5 re-review m-r5-3).
          if (!tick || !placed.every(p => Math.abs(p.x - tick.x) >= (p.kind === 'selected' ? minPx : pitch)
@@ -211,8 +221,8 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       const shown = new Set([ ...selected, ...eras, ...notable, ...kept ].map(tick => tick.year));
       const minorTicks = base.filter(tick => tick.minor && !shown.has(tick.year));
       const all = [ ...selected, ...eras, ...notable, ...kept ].sort((a, b) => a.x - b.x);
-      const rank = (tick: Tick) => tick.kind === 'selected' ? 4 : tick.kind === 'era' ? 3 : tick.kind === 'notable' ? 2 : 1;
-      const order = all.slice().sort((a, b) => rank(b) - rank(a) || (a.kind === 'notable' ? weight.get(b.year)! - weight.get(a.year)! : 0)
+      const rank = (tick: Tick) => tick.kind === 'selected' ? 4 : eras.includes(tick) ? 3 : weight.has(tick.year) ? 2 : 1;
+      const order = all.slice().sort((a, b) => rank(b) - rank(a) || ((weight.get(b.year) ?? 0) - (weight.get(a.year) ?? 0))
          || roundness(b.year) - roundness(a.year) || a.x - b.x);
       const selectedInX = all.filter(tick => tick.kind === 'selected');
       const others = order.filter(tick => tick.kind !== 'selected');
@@ -254,7 +264,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       const finish = (labelled: Map<Tick, Tick>) => [ ...all.map(tick => labelled.get(tick) ?? blank(tick)), ...minorTicks ];
       for (let attempt = 0; attempt < 4; attempt++) {
          // The era goes on the first B.C.E. label; when that label gives way to a selected year, the next one takes it.
-         const carrier = every || eraShown ? undefined : all.find(tick => tick.year <= 0 && !excluded.has(tick));
+         const carrier = defer || every || eraShown ? undefined : all.find(tick => tick.year <= 0 && !excluded.has(tick));
          const labelled = place(carrier);
          if (!carrier || labelled.get(carrier)?.label) return finish(labelled);
          excluded.add(carrier);
@@ -327,7 +337,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
     * fills keep the `MAX_LABELS` pitch, so a wide scale (the spiral) does not fill up with 20- and 25-year steps.
     */
    function weighted(spec: TickZone, anchors: readonly number[]): Tick[] {
-      let era = !eraShown;
+      let era = !eraShown && !(options.deferEra && !every && spec.zone === 'main');
       const made: Tick[] = [];
       for (const year of anchors) {
          const tick = make(year, spec, era && year <= 0, 'era');

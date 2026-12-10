@@ -214,9 +214,11 @@ export function contemporaries(store: TimelineStore, year: number, includeMinor 
    return store.core().regions.filter(r => groups.has(r.id)).map(region => ({ region, people: Array.from(groups.get(region.id)!.values()) }));
 }
 
+/** The drawing's natural width (viewBox units): phones scroll it at this width, wide screens scale it up. */
 export const VIEW_WIDTH = 1110;
 export const GUTTER = 150;
-export const AXIS_WIDTH = 946;
+/** The time axis runs from GUTTER to 14 units before the drawing's right edge. */
+export const AXIS_WIDTH = VIEW_WIDTH - GUTTER - 14;
 /** Height of the year strip over the first lane; selected years' extra label rows add to it. */
 export const HEADER = 32;
 
@@ -243,6 +245,7 @@ export function regionEras(store: TimelineStore): EraSpan[] {
  * which may run past 100 C.E. (extended). No gap, modern or future zones.
  */
 export function regionScale(axis: Axis, eras: readonly EraSpan[], window: [ number, number ] | null, x0 = GUTTER, width = AXIS_WIDTH): TimeScale {
+   // `width`: the axis of a drawing narrower than VIEW_WIDTH is `viewWidth − GUTTER − 14` (font-aware layout).
    return createTimeScale({ axis, x0, width, widths: { gap: 0, modern: 0, future: 0 }, extended: window !== null,
       eras: window ? [] : eras, window });
 }
@@ -291,53 +294,28 @@ export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
    return notableFromCounts(yearCounts(contents));
 }
 
-/**
- * The labelled ticks the cursor strip draws. Labels under the year flag (and its caption) give way, except the
- * selected years: those are never hidden (owner rule), so `clash` says the caption must give way instead.
- * With `era` (the flag's year): when the flag names a C.E. year and the nearest label left of it is a bare B.C.E.
- * number (the label that carried the era is under the flag), that label takes the era if its wider text fits, else it
- * gives way too (design review P-1). Nothing changes while the flag is on a B.C.E. year.
- */
-export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null, font = TICK_FONT,
-   era?: { year: number; locale: Locale }): { labels: Tick[]; clash: boolean } {
-   const labelled = ticks.filter(tick => tick.label && !tick.minor);
-   if (!avoid) return { labels: labelled, clash: false };
-   const under = (tick: Tick) => { const [ from, to ] = labelBox(tick, font); return !(to < avoid.start || from > avoid.end); };
-   const labels = labelled.filter(tick => tick.kind === 'selected' || !under(tick)).sort((a, b) => a.x - b.x);
-   const clash = labelled.some(tick => tick.kind === 'selected' && under(tick));
-   if (!era || era.year <= 0) return { labels, clash };
-   const i = labels.map((tick, j) => (tick.row ?? 0) === 0 && labelBox(tick, font)[1] < avoid.start ? j : -1).reduce((a, b) => Math.max(a, b), -1);
-   const near = labels[i];
-   if (!near || near.year > 0 || near.kind === 'selected' || near.label !== tickLabel(near.year, era.locale, false)) return { labels, clash };
-   const dressed = { ...near, label: tickLabel(near.year, era.locale, true) }, box = labelBox(dressed, font);
-   const fits = box[1] + TICK_LABEL_GAP <= avoid.start && labels.every((tick, j) => j === i || (tick.row ?? 0) !== 0
-      || box[1] + TICK_LABEL_GAP <= labelBox(tick, font)[0] || box[0] >= labelBox(tick, font)[1] + TICK_LABEL_GAP);
-   return { labels: fits ? labels.map((tick, j) => j === i ? dressed : tick) : labels.filter((_, j) => j !== i), clash };
-}
-
 export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[] }
 /**
- * How the axis is drawn: `font`, the label size in drawing units; `unitsPerPx`, drawing units per screen pixel;
+ * How the axis is drawn: `unitsPerPx`, drawing units per screen pixel;
  * `scroll`, the chart scrolls inside a narrower screen (phones), where the holes between labels are filled
  * (`fillAxisHoles`); `repeat`, the era comes back every ERA_EVERY_PX (phones and touch screens, as Main's `every:
  * touch`; a wide mouse screen has it on the first label and next to C.E. only).
  */
-export interface RegionAxisDrawing { font?: number; unitsPerPx?: number; scroll?: boolean; repeat?: boolean }
+export interface RegionAxisDrawing { unitsPerPx?: number; scroll?: boolean; repeat?: boolean }
 
 /**
  * The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first, spaced
- * again at `font` when it is not the default (`respaceTicks`), with the era placed as on the Main view at every width
+ * with the era placed as on the Main view at every width
  * (`placeEraLabels`, design review N-1, R5-2): bare numbers, the era on the first label, next to C.E., and with `repeat`
  * again every ERA_EVERY_PX on screen.
  */
-export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { font = TICK_FONT, unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
+export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
    const ticks = scale.ticks(TICK_MIN_PX, locale, axis);
-   const spaced = font === TICK_FONT ? ticks : respaceTicks(ticks, font);
    // Where the era repeats (phones, touch), a selected year names it too: it may be the only label in view (final review I-2).
-   const era = { locale, font, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined, selectedEra: repeat };
-   const dressed = placeEraLabels(spaced, era);
+   const era = { locale, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined, selectedEra: repeat };
+   const dressed = placeEraLabels(ticks, era);
    // The holes are filled around the labels as they are drawn (with their era), then the era is placed again.
-   return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale, { font }), era) : dressed;
+   return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale), era) : dressed;
 }
 
 /** Tick marks of the region axis are at least this far apart (drawing units). */
@@ -399,27 +377,6 @@ export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: 
       }
    }
    return out.sort((a, b) => a.x - b.x);
-}
-
-/**
- * Tick labels drawn at a larger size than the one they were spaced for (`MID_TICK_FONT` between 900 and 1199 px, where
- * the drawing is scaled down, design review M-10): place them again at `font`, selected first (never blanked), then the
- * era label, notable years, the rest by x; a label that now collides loses its text, its mark stays.
- */
-export const MID_TICK_FONT = 13;
-export function respaceTicks(ticks: readonly Tick[], font: number): Tick[] {
-   const rank = (tick: Tick) => tick.kind === 'selected' ? 3 : tick.kind === 'era' ? 2 : tick.kind === 'notable' ? 1 : 0;
-   const order = ticks.map((_, i) => i).filter(i => ticks[i].label && !ticks[i].minor)
-      .sort((a, b) => rank(ticks[b]) - rank(ticks[a]) || ticks[a].x - ticks[b].x);
-   const kept: Array<[ number, number ]> = [], keep = new Set<number>();
-   for (const i of order) {
-      const [ a, b ] = labelBox(ticks[i], font);
-      if (rank(ticks[i]) === 3 || kept.every(([ lo, hi ]) => b + TICK_LABEL_GAP <= lo || a >= hi + TICK_LABEL_GAP)) {
-         kept.push([ a, b ]);
-         keep.add(i);
-      }
-   }
-   return ticks.map((tick, i) => keep.has(i) || !tick.label || tick.minor ? tick : { ...tick, label: '' });
 }
 
 /** The x of a year, clamped to the drawn window (an era-weighted full view has no x past 100 C.E.). */
@@ -540,7 +497,8 @@ export function bookLabels(points: ReadonlyArray<{ chapter: Chapter; x: number; 
 }
 
 const priority = { major: 0, normal: 1, minor: 2 };
-function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number) {
+function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number,
+   viewWidth: number) {
    let y = row.y + 8;
    const lane = row.lane;
    const groupRows = createRowPacker();
@@ -583,7 +541,9 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
       const inside = width + 6 < x2 - x1;
       // A name inside its bar starts at the bar; one below is centred under it (labelX is then the centre, R2-16).
       const labelX = inside ? x1 + 3 : Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (x1 + x2) / 2));
-      const slot = inside ? 0 : labels.place(labelX - width / 2, labelX + width / 2, 3, 4);
+      // 8 units apart: the estimate runs short on short names with wide capitals ("Menahem" prints about 10 wider),
+      // and centred names give up half of that on each side (drawn at 1:1, chart text size pass).
+      const slot = inside ? 0 : labels.place(labelX - width / 2, labelX + width / 2, 3, 8);
       row.kings.push({ ...king, x1, x2, y: y + 7, label: slot < 0 ? '' : name, labelX, labelY: y + (inside ? 11 : 26 + slot * 12), inside });
       if (!inside) used = Math.max(used, slot + 1);
    }
@@ -637,7 +597,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    for (const event of [...lane.events].sort((a, b) => priority[a.importance] - priority[b.importance])) {
       const x = markX(scale, event.when), name = txt(event.title, locale);
       const right = x + 7 + textWidth(name);
-      let slot = right < VIEW_WIDTH ? eventRows.place(x - 4, right, 3, 2) : -1;
+      let slot = right < viewWidth ? eventRows.place(x - 4, right, 3, 2) : -1;
       const label = slot >= 0 ? name : '';
       if (slot < 0) slot = eventRows.place(x - 4, x + 4, 3, 2);
       if (slot < 0) continue;
@@ -648,13 +608,16 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
 }
 
 interface ChartGeometry {
+   /** The drawing's width on screen (CSS px). */
    chartWidth: number;
+   /** Its width in viewBox units (default VIEW_WIDTH): the box's own width where that is narrower (font-aware layout). */
+   viewWidth?: number;
    header?: number;
    touch: boolean;
 }
 
 export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null,
-   locale: Locale, { chartWidth, touch, base, header = HEADER }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
+   locale: Locale, { chartWidth, viewWidth = VIEW_WIDTH, touch, base, header = HEADER }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
    // A selected person gets first pick of the packed rows. Reuse geometry that cannot change.
    // The optional base is the unselected layout for the same data, window, collapse set, width and touch geometry.
    const baseFamilies = new Map(base?.map(family => [family.region.id, family]));
@@ -663,10 +626,10 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
    const families: FamilyLayout[] = [];
    const dots = chapterDotSize(scale.invert(scale.mainEnd)! - scale.invert(scale.mainStart)!);
    // Keep the 13-unit event rows at least 13 CSS pixels tall on narrow charts. In scroll mode the host is drawn at
-   // VIEW_WIDTH, so this is 13 there.
-   const eventRowHeight = 13 * Math.max(1, VIEW_WIDTH / chartWidth);
+   // VIEW_WIDTH, and a narrower box lays the drawing out at its own width (font-aware layout), so this is 13 there.
+   const eventRowHeight = 13 * Math.max(1, viewWidth / chartWidth);
    // 44 CSS px (the shared --tap-min), expressed in viewBox units for a scaled host.
-   const collapsedHeight = touch ? 44 * Math.max(1, VIEW_WIDTH / chartWidth) : 36;
+   const collapsedHeight = touch ? 44 * Math.max(1, viewWidth / chartWidth) : 36;
    const marks = new Map<Person, Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>>();
    let top = 0;
    function descendants(lane: LaneContent): LaneContent[] {
@@ -687,7 +650,7 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
          else {
             row = { lane, y: family.height, height: isCollapsed ? collapsedHeight : 36, groups: [], events: [], chapters: [], books: [], periods: [], kings: [] };
             if (isCollapsed) row.strip = compressed(subtree, scale, selected);
-            else openRow(row, scale, selected, locale, dots, eventRowHeight);
+            else openRow(row, scale, selected, locale, dots, eventRowHeight, viewWidth);
          }
          family.rows.push(row);
          family.height += row.height;

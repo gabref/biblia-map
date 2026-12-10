@@ -160,3 +160,11 @@ describe('placeEraLabels', () => {
       expect(placeEraLabels(named, main).map(t => t.label)).toEqual([ full(-1009), bare(-999) ]);
    });
 });
+
+it('moves the compact axis suffix earlier without blanking a busy year near C.E.', () => {
+   const ticks = [tick(-4025, 0), tick(-1727, 100, 'era'), tick(-1116, 200, 'era'),
+      tick(-996, 234, 'notable'), tick(100, 276)];
+   const out = placeEraLabels(ticks, { locale: 'en', preserveNotable: true });
+   expect(out.map(t => t.label)).toEqual(['4026 B.C.E.', '1728 B.C.E.', '1117', '997', '100 C.E.']);
+   expectClear(out);
+});

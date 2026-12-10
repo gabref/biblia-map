@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref, type RefObject } from 'react';
+import { useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref, type RefObject } from 'react';
 import { useT } from '../../i18n';
 import { prefersReducedMotion } from '../../lib/motion';
 import { useTimelineScroll } from './TimelineFilters';
@@ -181,6 +181,50 @@ export function useChartScroll(): { api: RefObject<ChartScrollApi | null>; host:
       set current(_: HTMLDivElement | null) { /* owned by ChartScroll */ },
    }), []);
    return { api, host };
+}
+
+/** The drawing is laid out again only when its box changes by this many px (a window resize, the side rail). */
+export const DRAWN_STEP = 8;
+const DRAWN_SETTLE_MS = 150;
+/**
+ * The width a time chart's drawing is laid out at, in viewBox units (font-aware layout): `natural` in scroll mode and
+ * wherever the box is at least that wide (the drawing is then scaled up); otherwise the box's own width, rounded down to
+ * `DRAWN_STEP` (with a floor for fixed gutters). At supported chart widths one viewBox unit is one screen px or a little
+ * more, so text set at 11 units prints at 11 px or more
+ * and every label box the layout packs is the size it is drawn at. Measured on the box (`measure`) before paint, and
+ * again when it is resized; `natural` while there is nothing to measure (tests, the first render).
+ */
+export function drawnWidth(box: number, natural: number, scroll: boolean): number {
+   if (scroll || !(box > 0) || box >= natural) return natural;
+   // Fixed gutters still need space in a very small embedded box.
+   return Math.max(Math.ceil(natural * 0.6 / DRAWN_STEP), Math.floor(box / DRAWN_STEP)) * DRAWN_STEP;
+}
+export function useDrawnWidth(measure: () => HTMLElement | null, natural: number) {
+   const scroll = useTimelineScroll();
+   const [ box, setBox ] = useState(0);
+   const latest = useRef(measure);
+   useLayoutEffect(() => { latest.current = measure; });
+   useLayoutEffect(() => {
+      const el = latest.current();
+      if (!el) return;
+      const read = () => el.clientWidth;
+      setBox(read());
+      if (scroll || typeof ResizeObserver === 'undefined') return;
+      let frame = 0, settle = 0;
+      const observer = new ResizeObserver(() => {
+         clearTimeout(settle);
+         settle = window.setTimeout(() => setBox(read()), DRAWN_SETTLE_MS);
+         if (frame) return;
+         frame = requestAnimationFrame(() => {
+            frame = 0;
+            const next = read();
+            setBox(prev => Math.abs(prev - next) < DRAWN_STEP ? prev : next);
+         });
+      });
+      observer.observe(el);
+      return () => { observer.disconnect(); cancelAnimationFrame(frame); clearTimeout(settle); };
+   }, [ scroll ]);
+   return { width: drawnWidth(box, natural, scroll), box: box || natural };
 }
 
 /**

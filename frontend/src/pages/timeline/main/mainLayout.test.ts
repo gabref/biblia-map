@@ -246,4 +246,15 @@ it('counts the chapters written and the landings on each year of the two axes', 
    // Jeremiah 25 and 52 refer to 607 B.C.E., and two fulfilments land there.
    expect(counts.referred.get(-606)).toBe(4);
    expect(counts.referred.get(70)).toBe(1);
+   // Only what the view draws: the chapters of the chosen book, without the low references when they are hidden, and
+   // without the references the Prophecies lane draws as fulfilments.
+   const jeremiah = store.chapters().filter(c => c.book === 24);
+   expect(axisCounts(jeremiah, []).writing.get(-1512)).toBeUndefined();
+   const low = store.chapters().flatMap(c => (c.refersTo ?? []).filter(r => r.confidence === 'low' || r.confidence === 'unverified'));
+   const prophetic = store.chapters().flatMap(c => (c.refersTo ?? []).filter(r => r.prophecy && r.target !== 'future'));
+   const total = (map: Map<number, number>) => [...map.values()].reduce((a, b) => a + b, 0);
+   const all = total(axisCounts(store.chapters(), []).referred);
+   if (low.length) expect(total(axisCounts(store.chapters(), [], { hideLow: true }).referred)).toBeLessThan(all);
+   if (prophetic.length) expect(total(axisCounts(store.chapters(), [], { prophecyLane: true }).referred)).toBeLessThan(all);
+   expect(low.length + prophetic.length).toBeGreaterThan(0);
 });

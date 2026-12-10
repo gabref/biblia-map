@@ -195,7 +195,14 @@ test('phone: dragging the year flag moves the year and does not scroll the chart
    await expect(page.locator('.tl-year-readout')).toHaveAttribute('data-pinned', '');
    await still();
    expect(await region.evaluate(el => el.scrollLeft)).toBe(left);
-   expect(await page.evaluate(() => window.scrollY)).toBe(top);
+   expect(await page.evaluate(() => window.scrollY)).toBe(top);   // Near the right edge of the screen the hint turns left instead of being cut (design m-8).
+   const width = page.viewportSize()!.width;
+   const at = (await handle.boundingBox())!, hx = Math.round(at.x + at.width / 2);
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ { x: hx, y } ] });
+   for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ { x: hx + (width - 40 - hx) * i / 10, y } ] });
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+   const hint = (await page.locator('.tl-year-flag .tl-chart-label').boundingBox())!;
+   expect(hint.x + hint.width).toBeLessThanOrEqual(width);
 });
 
 test('phone: the chart scrolls sideways at its natural width, with the zoom bar under it', async ({ page }, testInfo) => {

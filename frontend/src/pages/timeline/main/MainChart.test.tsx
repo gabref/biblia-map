@@ -272,8 +272,12 @@ it('keeps the pinned year visible and announces when it leaves the window', asyn
       expect(slider).toBeDisabled();
       expect(slider).toHaveValue('-610');
       expect(slider.getAttribute('aria-valuetext')).toMatch(/611 B\.C\.E\..*outside the visible window/i);
-      expect(screen.getByText(/611 B\.C\.E\..*outside the visible window/i)).toBeVisible();
+      // Visible on screen, not only in jsdom: the row is not the focus-only keyboard row while the year is outside.
+      const notice = screen.getByText(/611 B\.C\.E\..*outside the visible window/i);
+      expect(notice.closest('.main-yearline')).not.toHaveClass('main-yearline--keyboard');
    }
+   rerender(<MainChart {...props} window={[-620, -600]} />);
+   expect(slider.closest('.main-yearline')).toHaveClass('main-yearline--keyboard');
    rerender(<MainChart {...props} />);
    expect(slider).toHaveAttribute('aria-valuetext', '611 B.C.E.');
    expect(screen.queryByText(/outside the visible window/i)).toBeNull();
@@ -460,6 +464,18 @@ it('coarse pointer at 1,200px: a tap beside a chapter mark pins the nearest chap
    } finally {
       vi.unstubAllGlobals();
    }
+});
+it('starts a fulfilment row’s text after its own span bar (code m-5)', async () => {
+   const window: [number, number] = [-650, -500];
+   const { container, props } = await renderChart({ window }, store => {
+      const prophecies = store.prophecies();
+      vi.spyOn(store, 'prophecies').mockReturnValue(prophecies.map(p => ({ ...p, fulfilments: p.fulfilments.map(f =>
+         f.id === 'seventy-years-desolation' ? { ...f, when: span(-606, -536) } : f) })));
+   });
+   const scale = mainScale(props.store, window, props.widths);
+   const text = container.querySelector('[data-fulfilment-row="seventy-years-desolation"]')!;
+   expect(text).toHaveTextContent('607–537 B.C.E.');
+   expect(Number(text.getAttribute('x'))).toBeGreaterThanOrEqual(scale.x(-536)! + 9);
 });
 it('releases a pinned year with Escape', async () => {
    await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });

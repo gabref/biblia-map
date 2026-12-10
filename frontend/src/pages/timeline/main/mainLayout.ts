@@ -406,7 +406,14 @@ export function splitCurve(x1: number, y1: number, x2: number, y2: number, tail:
  * How many things sit on each year of the two axes: on the writing axis the chapters written that year, on the referred
  * axis the references and fulfilments landing that year (a span counts at both ends). Years are whole (astronomical).
  */
-export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly Fulfilment[]): { writing: Map<number, number>; referred: Map<number, number> } {
+/**
+ * Busy years: chapters written and landings per year, counting only what the view draws (code m-4): the chapters after the
+ * book filter, their references without the low ones when `hideLow`, and without the prophecy ones when the Prophecies lane
+ * draws those (its fulfilments are passed instead, already filtered to the drawn prophecies).
+ */
+export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly Fulfilment[], options: { prophecyLane?: boolean; hideLow?: boolean } = {}):
+   { writing: Map<number, number>; referred: Map<number, number> } {
+   const low = (confidence: string | null | undefined) => !!options.hideLow && (confidence === 'low' || confidence === 'unverified');
    const writing = new Map<number, number>(), referred = new Map<number, number>();
    const add = (map: Map<number, number>, year: number | null) => {
       if (year !== null && Number.isFinite(year)) map.set(Math.round(year), (map.get(Math.round(year)) ?? 0) + 1);
@@ -418,9 +425,11 @@ export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly F
    };
    for (const chapter of chapters) {
       add(writing, whenMid(chapter.written));
-      for (const item of chapter.refersTo ?? []) if (item.target !== 'future') landing(item.at);
+      for (const item of chapter.refersTo ?? []) {
+         if (item.target !== 'future' && !(options.prophecyLane && item.prophecy) && !low(item.confidence)) landing(item.at);
+      }
    }
-   for (const f of fulfilments) if (!f.future) landing(f.when);
+   for (const f of fulfilments) if (!f.future && !low(f.confidence)) landing(f.when);
    return { writing, referred };
 }
 

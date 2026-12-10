@@ -215,9 +215,13 @@ function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailSta
             {parent && parent.y !== null && <path d={`M${parent.x2} ${parent.y + 5}V${y - 4}H${x2 + (x2 < parent.x2 ? 7 : -7)}`}
                fill="none" stroke="var(--ink-2)" markerEnd={marker} />}
             {showLanding && <Glyph x={x2} y={y} kind={f.kind} color={color} />}
-            <text x={x2 + (x2 > W - 320 ? -9 : 9)} y={y + 4} textAnchor={x2 > W - 320 ? 'end' : 'start'}>
-               {hidden && '→ '}{label} · {t(`timeline.fulfilment.${f.kind}`)} · {f.future ? t('timeline.year.future') : formatDated(f.when, locale)}
-               {hidden && ' ' + t('timeline.main.hidden')}</text></g>}
+            {(() => {
+               // The row's text starts after its own span bar, or ends before it near the right edge (code m-5).
+               const end = x2 > W - 320, from = span && span.x2 > span.x1 ? (end ? Math.min(x2, span.x1) : Math.max(x2, span.x2)) : x2;
+               return <text data-fulfilment-row={f.id} x={from + (end ? -9 : 9)} y={y + 4} textAnchor={end ? 'end' : 'start'}>
+                  {hidden && '→ '}{label} · {t(`timeline.fulfilment.${f.kind}`)} · {f.future ? t('timeline.year.future') : rangeText(f.when, locale)}
+                  {hidden && ' ' + t('timeline.main.hidden')}</text>;
+            })()}</g>}
       </g>;
    })}</g>;
 }
@@ -242,7 +246,9 @@ function YearLineControls({ line, scale, store, window, touch }: {
    const outside = line.pinned && !inView;
    const formatted = formatYear(year, locale);
    const valueText = outside ? t('timeline.main.yearOutsideWindow', { year: formatted }) : formatted;
-   return <div className={'main-row main-yearline' + (touch ? '' : ' main-yearline--keyboard')}>
+   // The keyboard row is hidden until focused, except while a pinned year is outside the window (code m-3): then it says
+   // so and offers "Release year".
+   return <div className={'main-row main-yearline' + (touch || outside ? '' : ' main-yearline--keyboard')}>
       <label>{t('timeline.yearLine.label')} <input type="range" min={outside ? year : lo} max={outside ? year : max}
          value={!outside && year > hi ? year - skipped : year} aria-valuetext={valueText} disabled={line.pinned && !touch}
          onFocus={() => { if (!touch) line.onMove(year); }} onChange={e => {
@@ -338,6 +344,16 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const hover = useHoverCard<{ name: string; date: string; lines?: string[]; hint?: string }>();
    // Removing a hovered SVG node during zoom does not dispatch mouseleave.
    useEffect(() => { hover.leave(); }, [scale, lanes, props.book, store]);
+   /**
+    * Touch, scrolled sideways (design m-8): the flag's hint turns left at the right edge of what is on screen, not of the
+    * whole drawing. Read at render; the flag renders again on every year step.
+    */
+   function flagViewWidth(x: number): number {
+      const scroller = chart.api.current?.scroller, box = host.current?.getBoundingClientRect();
+      if (!touch || !scroller || !box?.width) return W;
+      const right = (scroller.getBoundingClientRect().right - box.left) * W / box.width;
+      return right > x + 40 && right < W ? right : W;
+   }
    function localX(clientX: number) {
       const box = host.current!.getBoundingClientRect();
       return (clientX - box.left) * W / (box.width || W);
@@ -492,7 +508,12 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }, [store, store.version, scale, locale, options.hideLow, focus, pins, lanes, markById]);
    // Busy years (owner rule 2026-12-09): years where many chapters were written, or many references land, get labels
    // as the zoom gives them room; the modern era's three years come first there.
-   const counts = useMemo(() => axisCounts(store.chapters(), store.prophecies().flatMap(p => p.fulfilments)), [store, store.version]);
+   const counts = useMemo(() => {
+      const ids = new Set(chapters.map(c => c.id)), prophecyLane = lanes.has('prophecies');
+      const fulfilments = prophecyLane ? store.prophecies().filter(p => ids.has(p.chapters[0])).flatMap(p => p.fulfilments) : [];
+      return axisCounts(chapters, fulfilments, { prophecyLane, hideLow: options.hideLow });
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
+   }, [store, store.version, chapters, lanes, options.hideLow]);
    const modernOpen = scale.zoneOpen('modern');
    const notable = useMemo(() => {
       const modern = modernOpen ? MODERN : [];
@@ -822,7 +843,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                })}
             </WindowTrack>
             {/* The year line runs under the chapter marks and above the curves (design m-9). */}
-            {yearX !== null && year !== null && <YearFlag x={yearX} year={year} pinned={line.pinned} height={height} viewWidth={W}
+            {yearX !== null && year !== null && <YearFlag x={yearX} year={year} pinned={line.pinned} height={height} viewWidth={flagViewWidth(yearX)}
                onDrag={touch || line.pinned ? clientX => { const value = pointerYear(clientX); if (value !== null) line.pin(value); } : undefined} />}
             {lanes.has('writing') && <foreignObject className="main-pinch-canvas" width={W} height={referredAxis + 5}
                aria-hidden="true" pointerEvents="none">

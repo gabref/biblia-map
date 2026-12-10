@@ -139,7 +139,9 @@ entries the article now supports, so the owner can tick them.
 ## Constraints
 
 - No new crates or npm packages; cargo offline.
-- Admin CSP, session and CSRF rules unchanged in strength.
+- Admin CSP, session and CSRF rules unchanged in strength. The admin is script-free today
+  (`default-src 'none'`); only the research page's response adds `script-src 'self'` and
+  `connect-src 'self'` for its own script file, nothing inline **[PM call]**.
 - Frontend size budgets must hold (removing the review page only lowers them).
 - `review = "checked"` is written only by `mark-checked` run on the owner's ticks.
 

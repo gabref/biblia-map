@@ -8,7 +8,7 @@ import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
 import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, bookLabels, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
+import { barShape, bookLabels, fillAxisHoles, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
 
 let store: TimelineStore;
 // Every test gets its own store: clearTimelineCache() drops the cached stores, and the fetch mock answers with fresh JSON,
@@ -311,6 +311,18 @@ describe('regionTicks: the era placed as on the Main view at every width (design
       const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', { selected: [], notable: [] }, { unitsPerPx, repeat: true })
          .filter(t => t.label && /B\.C\.E\./.test(t.label)).length;
       expect(carriers(0.5)).toBeGreaterThan(carriers(1.5));
+   });
+   it('a year the phone fill adds keeps 36 units from every tick mark, labelled or not (R5-3)', () => {
+      let total = 0;
+      for (const window of [ [ -1011, -426 ], [ -300, 100 ], [ -700, -500 ] ] as Array<[ number, number ]>) {
+         const scale = regionScale(store.core().axis, [], window);
+         const raw = scale.ticks(36, 'en', { selected: [ -600 ], notable: [] });
+         const filled = fillAxisHoles(raw, scale, 'en');
+         const old = new Set(raw.map(t => t.year)), added = filled.filter(t => !old.has(t.year));
+         for (const t of added) for (const o of filled) if (o !== t) expect(Math.abs(o.x - t.x)).toBeGreaterThanOrEqual(36);
+         total += added.length;
+      }
+      expect(total).toBeGreaterThan(0);
    });
    it('a wide mouse screen does not repeat the era: the first label and next to C.E. only, as Main (R5-2)', () => {
       const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);

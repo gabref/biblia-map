@@ -336,8 +336,8 @@ export const SCROLL_HOLE = 64;
 /**
  * Round years in the holes of an axis (design review M-2): between two labels (or a label and an end of the main zone)
  * more than `hole` apart, round years go in, coarse steps first, wherever their labels fit, until the hole is closed;
- * each keeps TICK_MIN_PX from the marks and TICK_LABEL_GAP from the labels beside it. A blanked tick on such a year gets its label
- * back. Labels are bare B.C.E. numbers (`placeEraLabels` dresses them after) and C.E. years with the era.
+ * each keeps TICK_MIN_PX from every tick mark of the main zone (the lanes draw a gridline for each, labelled or not) and
+ * TICK_LABEL_GAP from the labels beside it. A blanked tick on such a year gets its label back. Labels are bare B.C.E. numbers (`placeEraLabels` dresses them after) and C.E. years with the era.
  */
 export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: Locale,
    { hole = SCROLL_HOLE, font = TICK_FONT }: { hole?: number; font?: number } = {}): Tick[] {
@@ -352,6 +352,9 @@ export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: 
    const edges: Edge[] = [ { x: start, year: first, box: [ start, start ], end: true },
       ...labelled.map(tick => ({ x: tick.x, year: tick.year, box: labelBox(tick, font) })), { x: end, year: last, box: [ end, end ], end: true } ];
    const apart = (a: Edge, b: Edge) => !!(a.end || b.end) || (b.x - a.x >= TICK_MIN_PX && b.box[0] - a.box[1] >= TICK_LABEL_GAP);
+   // Unlabelled marks count too (review R5-3); a blanked tick on the same year is the one that gets its label back.
+   const marks = out.filter(tick => tick.zone === 'main' && !tick.minor && !tick.label);
+   const clearOfMarks = (year: number, x: number) => marks.every(m => m.year === year || Math.abs(m.x - x) >= TICK_MIN_PX);
    const make = (year: number): Tick | null => {
       const x = scale.x(year);
       if (x === null || !Number.isFinite(x) || x < start || x > end) return null;
@@ -369,7 +372,7 @@ export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: 
       for (const step of MAIN_STEPS.filter(step => step < right.year - left.year && step * perYear >= TICK_MIN_PX / 2).reverse()) {
          for (const year of roundYears(Math.ceil(left.year) + 1, Math.floor(right.year) - 1, step)) {
             const tick = make(year);
-            if (!tick) continue;
+            if (!tick || !clearOfMarks(year, tick.x)) continue;
             const edge = { x: tick.x, year, box: labelBox(tick, font) };
             const after = chain.findIndex(c => c.x > tick.x);
             if (after <= 0 || chain[after - 1].x === tick.x || !apart(chain[after - 1], edge) || !apart(edge, chain[after])) continue;

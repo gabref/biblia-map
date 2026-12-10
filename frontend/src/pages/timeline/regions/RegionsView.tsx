@@ -33,7 +33,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { budgetCollapsed, chartLayout, emptyLanes, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, stripLabels, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, stripLabels, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -168,6 +168,8 @@ interface DrawingProps {
    families: FamilyLayout[];
    store: TimelineStore;
    selectedId: string | null;
+   /** The `sel` of the URL, whatever its kind: the phone chart scrolls it into view (design review I-5). */
+   revealId: string | null;
    span: number;
    narrow: boolean;
    touch: boolean;
@@ -194,8 +196,20 @@ interface DrawingProps {
 /** A sampled pinch redraws only the drawing, not the surrounding controls, table or panels. */
 function RegionsDrawing({ chart, window: committed, scale: committedScale, makeScale, layoutPreview,
    families: committedFamilies, bounds, store, span, narrow, touch, chartWidth, year, pinned, yearSource, yearKey,
-   selectedId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect, onToggle, onEvents, onChapter, axis, committedTicks, header }: DrawingProps) {
+   selectedId, revealId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect: select, onToggle, onEvents, onChapter, axis, committedTicks, header }: DrawingProps) {
    const t = useT(), locale = useLocale();
+   // A phone shows a part of the drawing: on load and when the selection changes from outside the chart (a list, the
+   // URL), it scrolls the selected mark, else the year flag, into the middle. A mark tapped in the chart stays put.
+   const picked = useRef<string | null>(null);
+   const onSelect = useCallback((id: string) => { picked.current = id; select(id); }, [select]);
+   const revealX = useRef<number | null>(null);
+   revealX.current = (revealId ? entryMarkX(committedFamilies, revealId) : null) ?? (revealId ? null : committedScale.x(year));
+   useEffect(() => {
+      const chosenHere = revealId !== null && picked.current === revealId;
+      picked.current = null;
+      if (narrow && !chosenHere && revealX.current !== null) chart.api.current?.reveal(revealX.current);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection (or the switch to narrow) moves the chart
+   }, [ revealId, narrow ]);
    const pinchPreview = usePinchWindow(committed);
    const preview = pinchPreview.window;
    const scale = useMemo(() => preview === committed ? committedScale : makeScale(preview),
@@ -490,7 +504,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          <div ref={well}>
             <RegionsStrip visible={visible} segments={segments} window={win} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
             <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
-               {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, span, narrow, touch, chartWidth, year,
+               {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, revealId: id, span, narrow, touch, chartWidth, year,
                   pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, committedTicks, header }} />
          </div>
          {narrow && <div className="regions-under">

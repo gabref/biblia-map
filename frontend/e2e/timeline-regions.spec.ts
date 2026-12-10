@@ -271,3 +271,12 @@ test('on a phone the flag has no caption, tick labels stay readable and dragging
    await expect(page).toHaveURL(url => Number(url.searchParams.get('year')) > -640);
    await expect(page.getByRole('button', { name: 'Release the year' })).toBeVisible();
 });
+
+test('on a phone the selection in the URL, else the year flag, is scrolled into view (design I-5)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-1011..-426&sel=jeremiah&year=-601');
+   const bar = page.getByRole('img', { name: /^Judah ·/ }).locator('g.regions-period[data-selected]').first();
+   await expect(bar).toBeInViewport({ ratio: 0.3 });
+   await gotoReady(page, '/timeline/regions?win=-1011..-426&year=-601');
+   await expect(page.locator('.regions-axis .tl-year-flag rect').first()).toBeInViewport();
+});

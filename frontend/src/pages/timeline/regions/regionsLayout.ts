@@ -350,6 +350,24 @@ export interface Row {
    periods: PeriodMark[]; kings: PeriodMark[]; events: Array<{ event: TimelineEvent; x: number; y: number; label: string }>;
 }
 interface Connection { person: Person; fromX: number; fromY: number; toX: number; toY: number }
+
+/**
+ * Where an entry is drawn (viewBox x): the middle of a person's first bar or a king's reign, an event's diamond, a
+ * chapter's dot. Null when the entry has no mark in these lanes (collapsed, outside the window, filtered out).
+ */
+export function entryMarkX(families: readonly FamilyLayout[], id: string): number | null {
+   for (const family of families) {
+      for (const row of family.rows) {
+         const bar = row.kings.find(k => k.person.id === id) ?? row.periods.find(p => p.person.id === id);
+         if (bar) return (bar.x1 + bar.x2) / 2;
+         const event = row.events.find(e => e.event.id === id);
+         if (event) return event.x;
+         const chapter = row.chapters.find(c => c.chapter.id === id);
+         if (chapter) return chapter.x;
+      }
+   }
+   return null;
+}
 export interface FamilyLayout {
    region: Region; rows: Row[]; top: number; height: number; connections: Connection[];
    people: number; events: number; eventRowHeight: number;

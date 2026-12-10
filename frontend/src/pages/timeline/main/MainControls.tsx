@@ -3,7 +3,7 @@ import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
 import type { Book } from '../../../timeline/contract';
 import { txt } from '../../../timeline/format/text';
-import { panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
+import { panWindow, windowLabel } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import type { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
@@ -29,10 +29,10 @@ export function MainActions({ books, book, onBook, options, onOptions }: OptionP
 }
 
 /** The zoom bar of the main chart: inside the controls from 900px, under the chart when narrow (design 4.6). */
-export function MainZoomBar({ window, onWindow }: { window: MainWindow; onWindow(window: MainWindow): void }): React.ReactElement {
+export function MainZoomBar({ window, onWindow, onZoom }: { window: MainWindow; onWindow(window: MainWindow): void; onZoom(factor: number): void }): React.ReactElement {
    const t = useT(), locale = useLocale();
    return <ZoomBar label={windowLabel(window, locale)} hint={t('timeline.zoom.hint')}
-      onZoomIn={() => onWindow(zoomWindow(window, 1.5))} onZoomOut={() => onWindow(zoomWindow(window, 1 / 1.5))}
+      onZoomIn={() => onZoom(1.5)} onZoomOut={() => onZoom(1 / 1.5)}
       onBack={() => window && onWindow(panWindow(window, -0.3))} onForward={() => window && onWindow(panWindow(window, 0.3))}
       onAll={() => onWindow(null)} allPressed={!window} />;
 }
@@ -56,9 +56,9 @@ function SinkNote({ sink, fallback }: { sink: NoteSink; fallback: string }): Rea
    }, [sink]);
    return <small>{note || fallback}</small>;
 }
-export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, yearNote, marksNote = null, inSheet = false }: OptionProps & {
+export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, onZoom, yearNote, marksNote = null, inSheet = false }: OptionProps & {
    lanes: ReadonlySet<MainLane>; onLanes(lanes: Set<MainLane>): void; zones: ReturnType<typeof useZoneWidths>;
-   window: MainWindow; onWindow(window: MainWindow): void; yearNote: NoteSink; inSheet?: boolean;
+   window: MainWindow; onWindow(window: MainWindow): void; onZoom(factor: number): void; yearNote: NoteSink; inSheet?: boolean;
    /** The chapter squares are enlarged by the zoom (M-6): 'numbered' when they carry the chapter number. */
    marksNote?: 'enlarged' | 'numbered' | null;
 }): React.ReactElement {
@@ -74,7 +74,7 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
          { lanes: mainLanes.filter(lane => lanes.has(lane)).map(lane => t(`timeline.main.lane.${lane}`)).join(', ') })}</small>}>
          {laneRow}
       </Disclosure>}
-      {!inSheet && <MainZoomBar window={window} onWindow={onWindow} />}
+      {!inSheet && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />}
       <div className="main-row"><span className="eyebrow">{t('timeline.main.show')}</span>
          {(['modern', 'future', 'gap'] as const).map(zone => <button type="button" className="main-chip" key={zone}
             aria-pressed={!!zones.widths[zone]} disabled={zone === 'gap' && !zones.widths.modern} onClick={() => zones.toggle(zone)}>

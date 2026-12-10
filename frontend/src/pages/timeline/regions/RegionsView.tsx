@@ -12,7 +12,7 @@ import { textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
 import { TICK_FONT, TICK_ROW_PX } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
-import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
+import { clampWindow, panWindow, zoomAnchor, zoomWindow, zoomWindowAt, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
@@ -259,12 +259,14 @@ interface DrawingProps {
    axisDrawing: RegionAxisDrawing;
    committedTicks: readonly Tick[];
    header: number;
+   /** Filled in with the zoom buttons' action, which needs to know what is on screen (final audit I-1). */
+   zoomSink: { zoom: ((factor: number, year: number) => void) | null };
 }
 
 /** A sampled pinch redraws only the drawing, not the surrounding controls, table or panels. */
 function RegionsDrawing({ chart, window: committed, scale: committedScale, makeScale, layoutPreview,
    families: committedFamilies, bounds, store, span, narrow, touch, chartWidth, year, pinned, yearSource, yearKey,
-   selectedId, revealId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect: select, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header }: DrawingProps) {
+   selectedId, revealId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect: select, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header, zoomSink }: DrawingProps) {
    const t = useT(), locale = useLocale();
    // A phone shows a part of the drawing: on load and when the selection changes from outside the chart (a list, the
    // URL), it scrolls the selected mark, else the year flag, into the middle. A mark tapped in the chart stays put.
@@ -303,6 +305,19 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    const canPan = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: VIEW_WIDTH, window: committed, bounds, pinchPreview,
       onWindow: changeWindow, canPan: () => canPan.current, fullWindow: bounds, zoomFromFull: false, zoomRange }, narrow);
+   /**
+    * The zoom buttons (final audit I-1): around the year flag if it is on screen, else the middle of what is on screen;
+    * that year keeps its place (on a phone, its place on screen, so the flag does not scroll away).
+    */
+   function zoomBy(factor: number, flagYear: number) {
+      if (!committed && factor < 1) return;
+      const at = zoomAnchor(committedScale, chart.api.current?.view() ?? [ 0, VIEW_WIDTH ], [ flagYear ]);
+      const from: WindowRange = [ committedScale.invert(committedScale.mainStart)!, committedScale.invert(committedScale.mainEnd)! ];
+      const next = at ? zoomWindowAt(from, factor, at, bounds) ?? bounds : zoomWindow(from, factor, flagYear, bounds) ?? bounds;
+      gesture.zoomTo(next, at);
+   }
+   useLayoutEffect(() => { zoomSink.zoom = zoomBy; });
+   useEffect(() => () => { zoomSink.zoom = null; }, [zoomSink]);
    const pointerType = useRef<string | null>(null);
    function pointerYear({ clientX }: { clientX: number }) {
       const rect = chart.host.current!.getBoundingClientRect();
@@ -550,7 +565,11 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       const nextYear = current < lo || current > hi ? Math.round((lo + hi) / 2) : current;
       setViewParams({ win: formatWindow(next), ...(nextYear === routeYearInView ? {} : { year: String(nextYear) }) });
    }
-   function zoom(factor: number, at = currentYear()) {
+   const [ zoomSink ] = useState<DrawingProps['zoomSink']>(() => ({ zoom: null }));
+   /** Ctrl + wheel zooms around the pointer (`at`); the zoom buttons around what is on screen (final audit I-1). */
+   function zoom(factor: number, at?: number) {
+      if (at === undefined && zoomSink.zoom) return zoomSink.zoom(factor, currentYear());
+      at ??= currentYear();
       if (!win && factor < 1) return;
       const next = zoomWindow(range, factor, clampYear(at, range), bounds);
       changeWindow(next ?? bounds);
@@ -583,7 +602,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const onToggle = useCallback((id: string) => actions.current.setCollapsed(toggle(actions.current.collapsed, id)), [actions]);
    const onEvents = useCallback((ids: string[]) => setSheet({ kind: 'events', ids, picked: ids.length === 1 ? ids[0] : null }), []);
    const onChapter = useCallback((chapter: string) => setSheet({ kind: 'chapter', id: chapter }), []);
-   const zoomProps = { window: win, zoom, pan: (fraction: number) => changeWindow(panWindow(range, fraction, bounds)), reset: () => changeWindow(null) };
+   const zoomProps = { window: win, zoom: (factor: number) => zoom(factor), pan: (fraction: number) => changeWindow(panWindow(range, fraction, bounds)), reset: () => changeWindow(null) };
    return <>
       <TimelineFilters count={filterCount({ lanes, regions, roots, set: store.set })}>
          <RegionsControls lanes={lanes} toggleLane={type => setLanes(toggle(lanes, type))} regions={roots} selectedRegions={regions}
@@ -597,7 +616,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
             <RegionsStrip visible={visible} segments={segments} window={win} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
             <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
                {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, revealId: id, span, narrow, touch, chartWidth, year,
-                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header }} />
+                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header, zoomSink }} />
          </div>
          {narrow && <div className="regions-under">
             <RegionsZoomBar {...zoomProps} />

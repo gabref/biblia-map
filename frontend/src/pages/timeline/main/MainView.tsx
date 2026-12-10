@@ -10,7 +10,7 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import { formatDated, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName } from '../../../timeline/format/entries';
-import { clampWindow, WINDOW_BOUNDS } from '../../../timeline/scale/windows';
+import { clampWindow, WINDOW_BOUNDS, zoomWindow } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { SelectionPanel } from '../../../timeline/ui/SelectionPanel';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
@@ -21,7 +21,7 @@ import { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { ChapterHeader, WhoSpeaksBar } from './ChapterHeader';
-import { MainChart } from './MainChart';
+import { MainChart, type ZoomSink } from './MainChart';
 import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, useNoteSink, type MainOptions } from './MainControls';
 import { defaultWidths, mainLanes, mainScale, markVisible, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
@@ -112,8 +112,15 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const scale = useMemo(() => mainScale(store, window, widths), [store, window, widths]);
    const chapters = useMemo(() => store.chapters().filter(c => !book || c.book === book), [store, book]);
    const drawable = useMemo(() => chapters.filter(c => markVisible(c, scale)), [chapters, scale]);
-   const focus = chapters.find(c => c.id === (hover ?? pins.at(-1))) ?? drawable.find(c => c.id === 'jeremiah-25')
-      ?? drawable[0] ?? chapters.find(c => c.written) ?? chapters[0];
+   /**
+    * The chapter a zoom kept (final audit I-1): an unpinned selection follows the window to its first chapter when the
+    * period changes, but a zoom never changes it, even when it leaves the window.
+    */
+   const [ kept, setKept ] = useState<string | null>(null);
+   const resting = chapters.find(c => c.id === pins.at(-1)) ?? chapters.find(c => c.id === kept)
+      ?? drawable.find(c => c.id === 'jeremiah-25') ?? drawable[0] ?? chapters.find(c => c.written) ?? chapters[0];
+   const focus = (hover !== null && chapters.find(c => c.id === hover)) || resting;
+   const [ zoomSink ] = useState<ZoomSink>(() => ({ zoom: null }));
 
    function changeTarget(next: Target | null) {
       setViewParams({ sel: formatTarget(next), ...(legacy && { pin: writePins(pins) }) });
@@ -122,6 +129,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       const item = store.get(id);
       if (!pins.includes(id) && item?.kind === 'chapter' && book && item.row.book !== book) onBook(null);
       setHover(null);
+      setKept(null);
       setViewParams({ pin: writePins(pins.includes(id) ? pins.filter(p => p !== id) : [...pins, id]) });
    }
    /** Narrow: show a chapter in the sheet and pin it if it is not pinned yet (`ids`: the list it was picked from). */
@@ -137,6 +145,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       const year = whenMid(entry.row.written);
       const next = pins.slice(0, -1).filter(p => p !== id);
       setHover(null);
+      setKept(null);
       let range = window;
       if (window && year !== null && !markVisible(entry.row, scale)) {
          const half = (window[1] - window[0]) / 2;
@@ -144,7 +153,12 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       }
       setViewParams({ pin: writePins([...next, id]), win: formatWindow(range) });
    }
-   function onWindow(value: MainWindow) { setHover(null); setViewParams({ win: formatWindow(value) }); }
+   function onWindow(value: MainWindow, kind?: 'pan' | 'zoom') {
+      setHover(null);
+      setKept(kind === 'zoom' && !pins.length ? resting?.id ?? null : null);
+      setViewParams({ win: formatWindow(value) });
+   }
+   const onZoom = (factor: number) => zoomSink.zoom ? zoomSink.zoom(factor) : onWindow(zoomWindow(window, factor), 'zoom');
    const missing = (targetId && (selected.status === 'notShown' || (selected.status === 'found' && !entry))) ? targetId :
       pinEntry.status === 'notShown' || (legacy && !entry) ? rawPins.at(-1) : null;
    const error = selected.status === 'error' ? selected : pinEntry.status === 'error' ? pinEntry : null;
@@ -160,7 +174,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    return <>
       <TimelineFilters count={count}>
          {narrow && <MainActions {...{ books, book, onBook, options, onOptions }} />}
-         <MainControls {...{ lanes, onLanes: setLanes, options, onOptions, zones, window, onWindow, yearNote, marksNote }} inSheet={narrow} />
+         <MainControls {...{ lanes, onLanes: setLanes, options, onOptions, zones, window, onWindow, onZoom, yearNote, marksNote }} inSheet={narrow} />
       </TimelineFilters>
       {error && <ErrorState title={t('timeline.error.title')} error={error.error} onRetry={error.retry} />}
       {missing && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: missing })}</p>}
@@ -169,7 +183,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
          {target ? <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
             onClear={() => changeTarget(null)} onChapter={focusChapter} /> : !narrow && <p className="caption">{t('timeline.main.hint')}</p>}
          <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id}
-            below={narrow && <MainZoomBar window={window} onWindow={onWindow} />} regionRef={region}
+            below={narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />} regionRef={region} zoomSink={zoomSink}
             onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
             onPin={id => {
                // Narrow, a tap on a mark opens its selection sheet (4.5): a pinned chapter's sheet opens again and

@@ -158,7 +158,7 @@ it('scrolls on a plain wheel, zooms with Ctrl, and keeps a pinned year until rel
    expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 400 })).toBe(true);
    expect(props.onWindow).not.toHaveBeenCalled();
    expect(fireEvent.wheel(svg, { cancelable: true, ctrlKey: true, deltaY: -120, clientX: 400 })).toBe(false);
-   expect(props.onWindow).toHaveBeenLastCalledWith([expect.any(Number), expect.any(Number)]);
+   expect(props.onWindow).toHaveBeenLastCalledWith([expect.any(Number), expect.any(Number)], 'zoom');
    fireEvent.mouseMove(svg, { clientX: 330 });
    fireEvent.click(svg, { clientX: 330 });
    expect(screen.getByText('year pinned · click to release')).toBeInTheDocument();
@@ -241,7 +241,7 @@ it('accumulates small pointer movements across a slow drag at minimum zoom', asy
    for (let dx = 2; dx <= 100; dx += 2) fireEvent.pointerMove(host, { pointerId: 1, clientX: 450 + dx });
    fireEvent.pointerUp(host, { pointerId: 1 });
    const years = Math.round(-100 * 20 / width);
-   expect(props.onWindow).toHaveBeenLastCalledWith([-620 + years, -600 + years]);
+   expect(props.onWindow).toHaveBeenLastCalledWith([-620 + years, -600 + years], 'pan');
 });
 
 it('moves, pins and releases the same year line from the keyboard', async () => {

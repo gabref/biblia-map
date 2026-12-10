@@ -22,6 +22,8 @@ export interface ChartScrollApi {
    anchor(value: number, offset: number): void;
    /** The pinch anchor for a client x: the value under it (nearest main-zone edge where `invert` is null) and its offset. */
    anchorAt(clientX: number): { value: number; offset: number } | null;
+   /** The viewBox x range on screen: the scrolled-to part when narrow, the whole drawing from 900px. */
+   view(): [ number, number ];
 }
 export interface ChartScrollProps {
    /** Natural width of the drawing in CSS px when narrow: the SVG's viewBox width. */
@@ -144,6 +146,12 @@ export function ChartScroll({ width, label, scale, window: range, onVisible, cla
             value = s.invert(Math.max(0, Math.min(w, x)));
          }
          return value === null ? null : { value, offset: midX - el.scrollLeft };
+      },
+      view() {
+         const el = scroller.current, w = latest.current.width;
+         if (!el || !latest.current.narrow) return [ 0, w ];
+         const r = ratio();
+         return [ Math.max(0, el.scrollLeft / r), Math.min(w, (el.scrollLeft + el.clientWidth) / r) ];
       },
    }), []);
 

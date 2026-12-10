@@ -13,7 +13,7 @@ import { createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
-import { WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
+import { WINDOW_BOUNDS, windowLabel, zoomAnchor, zoomWindow, zoomWindowAt } from '../../../timeline/scale/windows';
 import { ChartScroll, laneLabelStyle, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../../timeline/ui/DotLegend';
@@ -41,7 +41,8 @@ export interface MainChartProps {
    store: TimelineStore; lanes: ReadonlySet<MainLane>; window: MainWindow; widths: ZoneWidths; options: MainOptions;
    pins: readonly string[]; focus: string; target: Target | null; book?: number | null;
    onHover(chapterId: string | null): void; onPin(chapterId: string): void; onTarget(target: Target | null): void;
-   onWindow(window: MainWindow): void; onZone(zone: keyof ZoneWidths, width: number): void;
+   /** A new window; `kind` 'zoom' for the zoom buttons, Ctrl + wheel and a pinch, which keep the chapter (final audit I-1). */
+   onWindow(window: MainWindow, kind?: 'pan' | 'zoom'): void; onZone(zone: keyof ZoneWidths, width: number): void;
    onClear?(): void; onYearNote?(note: string): void;
    /** Zoomed chapter squares: 'enlarged', 'numbered' (enlarged with numbers) or null (the overview size). */
    onMarksNote?(note: 'enlarged' | 'numbered' | null): void;
@@ -56,7 +57,11 @@ export interface MainChartProps {
    below?: React.ReactNode;
    /** Set to the chart's scroll region, where focus returns when a selection sheet closes (1.9). */
    regionRef?: RefObject<HTMLElement | null>;
+   /** Filled in with the zoom buttons' action: zoom around what is on screen (final audit I-1). */
+   zoomSink?: ZoomSink;
 }
+/** The zoom bar's way into the chart, which knows what is on screen (as NoteSink, no re-render of the view). */
+export interface ZoomSink { zoom: ((factor: number) => void) | null }
 
 const W = 1128;
 /** Screen px around a tap that count as touching a chapter mark (design 1.2: half of a 44px target). */
@@ -391,7 +396,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }
    const year = line.year;
    useTimeChartWheel(host, (factor, fraction) => props.onWindow(zoomWindow(window, factor,
-      scale.invert(Math.min(scale.mainEnd, Math.max(scale.mainStart, fraction * W))) ?? undefined)));
+      scale.invert(Math.min(scale.mainEnd, Math.max(scale.mainStart, fraction * W))) ?? undefined), 'zoom'));
    const resizing = useRef(false);
    const markRoot = useRef<SVGGElement>(null), curveRoot = useRef<SVGGElement>(null);
    const pinchCanvas = useRef<HTMLCanvasElement>(null);
@@ -414,6 +419,19 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          pinchDrawing.current = null;
       },
       onWindow: props.onWindow, canPan: () => !resizing.current }, narrow);
+   /**
+    * The zoom buttons (final audit I-1): around the year line if it is on screen, else the selected chapter's year if it
+    * is, else the middle of what is on screen; that year keeps its place (on a phone, its place on screen).
+    */
+   function zoomBy(factor: number) {
+      const at = zoomAnchor(scale, chart.api.current?.view() ?? [ 0, W ], [ year, focusYear ]);
+      if (!at) return props.onWindow(zoomWindow(window, factor), 'zoom');
+      const from: Range = [ scale.invert(scale.mainStart)!, scale.invert(scale.mainEnd)! ];
+      gesture.zoomTo(zoomWindowAt(from, factor, at, WINDOW_BOUNDS), at);
+   }
+   const zoomSink = props.zoomSink;
+   useLayoutEffect(() => { if (zoomSink) zoomSink.zoom = zoomBy; });
+   useEffect(() => () => { if (zoomSink) zoomSink.zoom = null; }, [zoomSink]);
    const hover = useHoverCard<{ name: string; date: string; lines?: string[]; hint?: string }>();
    // Removing a hovered SVG node during zoom does not dispatch mouseleave.
    useEffect(() => { hover.leave(); }, [scale, lanes, props.book, store]);

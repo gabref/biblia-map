@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { fixtureAxis, fixtureEras } from '../__fixtures__';
 import { createTimeScale } from './timeScale';
-import { clampWindow, zoomWindow, panWindow } from './windows';
+import { clampWindow, zoomAnchor, zoomWindow, zoomWindowAt, panWindow } from './windows';
 import { buildPeriodSegments, layoutSegments } from './periods';
 import { beeswarm, createRowPacker, createLabelBoxes } from './packing';
 const manySegments = Array.from({ length: 12 }, (_, i) => ({ lo: i, hi: i+1, label: String(i), title: '', gap: false }));
@@ -32,6 +32,31 @@ it('clamps, zooms and pans windows', () => {
    expect(clampWindow(-100, -95)).toEqual([ -107, -87 ]);        // widened to MIN_WINDOW around the centre
    expect(zoomWindow(null, 2, -2000)).toEqual([ -3032, -968 ]);   // span 4129 → 2064.5 around −2000, rounded
    expect(panWindow([ -1000, -500 ], 0.3)).toEqual([ -850, -350 ]);
+});
+it('zoom buttons zoom around what is on screen, preferring the year line (final audit I-1)', () => {
+   const full = createTimeScale({ ...zones, window: null, eras: [ { lo: -4025, hi: -2370 }, { lo: -2370, hi: 100 } ] });
+   const x625 = full.x(-625)!;
+   // A phone shows 360 px around 625 B.C.E.: the year line there is the anchor and keeps its place on screen.
+   const view = [ x625 - 200, x625 + 160 ] as const;
+   const at = zoomAnchor(full, view, [ -625, -1500 ])!;
+   expect(at.value).toBe(-625);
+   expect(at.offset).toBeCloseTo(200, 5);
+   const next = zoomWindowAt([ -4025, 100 ], 1.5, at)!;
+   expect(next[0]).toBeLessThan(-625); expect(next[1]).toBeGreaterThan(-625);
+   expect(next[1] - next[0]).toBe(2750);
+   // Same place in the drawing: 625 lies the same fraction of the way across the new (linear) window.
+   const zoomed = createTimeScale({ ...zones, window: next });
+   expect(zoomed.x(-625)!).toBeCloseTo(x625, -1);
+   // Off screen the preferred years are skipped: the middle of the screen is the anchor.
+   const centre = zoomAnchor(full, [ 24, 200 ], [ -625 ])!;
+   expect(centre.value).toBeCloseTo(full.invert(112)!, 5);
+   expect(centre.offset).toBeCloseTo(88, 5);
+   // A second tap still holds 625; zooming out never loses it either.
+   const again = zoomWindowAt(next, 1.5, zoomAnchor(zoomed, [ 0, 1128 ], [ -625 ])!)!;
+   expect(again[0]).toBeLessThan(-625); expect(again[1]).toBeGreaterThan(-625);
+   expect(zoomWindowAt(next, 1 / 1.5, zoomAnchor(zoomed, [ 0, 1128 ], [ -625 ])!)).toEqual([ -4025, 100 ]);
+   // Clamped at the bounds.
+   expect(zoomWindowAt([ -4025, 100 ], 4, { value: -4000, fraction: 0.5 })).toEqual([ -4025, -2994 ]);
 });
 it('builds period segments with gaps', () => {
    const segs = buildPeriodSegments(fixtureEras, 'en');

@@ -361,3 +361,37 @@ test('a live pinch moves dates without stretching glyphs and lays out once on re
    await expect(host.locator('[data-main-pinch-marks]')).toBeVisible();
    await expect(host.locator('[data-window-track] .main-tick').first()).toHaveCSS('visibility', 'visible');
 });
+
+test('“+” zooms around the selected chapter: it stays selected and its year line stays on screen (final audit I-1)', async ({ page }, testInfo) => {
+   const phone = isMobileProject(testInfo);
+   await gotoReady(page, '/timeline');
+   const header = page.locator('.main-chapter-header');
+   await expect(header).toContainText('Jeremiah 25');
+   const region = page.getByRole('region', { name: /scroll sideways/ });
+   const line = page.locator('.tl-year-flag-hit');
+   const still = () => expect.poll(async () => {
+      const a = await region.evaluate(el => el.scrollLeft);
+      await page.waitForTimeout(150);
+      return a === await region.evaluate(el => el.scrollLeft);
+   }).toBe(true);
+   if (phone) await still();
+   const zoomIn = page.getByRole('button', { name: 'Zoom in' }).first();
+   for (let tap = 0; tap < 2; tap++) {
+      const before = phone ? (await line.boundingBox())!.x : 0;
+      if (phone) await zoomIn.tap();
+      else await zoomIn.click();
+      await expect(page).toHaveURL(url => {
+         const [ lo, hi ] = (url.searchParams.get('win') ?? '').split('..').map(Number);
+         return lo < -624 && hi > -624;
+      });
+      await expect(header).toContainText('Jeremiah 25');
+      if (!phone) continue;
+      await still();
+      await expect(page.locator('.tl-year-flag')).toContainText('625 B.C.E.');
+      // The line keeps its place on screen instead of the scroller jumping to the start of the new window.
+      await expect.poll(async () => Math.abs((await line.boundingBox())!.x - before)).toBeLessThan(24);
+      const box = (await region.boundingBox())!, at = (await line.boundingBox())!;
+      expect(at.x).toBeGreaterThanOrEqual(box.x);
+      expect(at.x + at.width).toBeLessThanOrEqual(box.x + box.width);
+   }
+});

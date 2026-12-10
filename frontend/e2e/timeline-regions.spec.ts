@@ -360,3 +360,32 @@ test('the period strip keeps a short window after 100 C.E. whole in view (design
    expect(win[0]).toBeGreaterThanOrEqual(box[0]);
    expect(win[1]).toBeLessThanOrEqual(box[1] + 0.5);
 });
+
+test('“+” zooms around the year flag, which stays on screen at its year (final audit I-1)', async ({ page }, testInfo) => {
+   const phone = isMobileProject(testInfo);
+   const region = page.getByRole('region', { name: /scroll sideways/ });
+   const flag = page.locator('.regions-axis .tl-year-flag rect').first();
+   const still = () => expect.poll(async () => {
+      const a = await region.evaluate(el => el.scrollLeft);
+      await page.waitForTimeout(150);
+      return a === await region.evaluate(el => el.scrollLeft);
+   }).toBe(true);
+   if (phone) await still();
+   const zoomIn = page.getByRole('button', { name: 'Zoom in' }).first();
+   for (let tap = 0; tap < 2; tap++) {
+      const before = phone ? (await flag.boundingBox())!.x : 0;
+      if (phone) await zoomIn.tap();
+      else await zoomIn.click();
+      await expect(page).toHaveURL(url => {
+         const [ lo, hi ] = (url.searchParams.get('win') ?? '').split('..').map(Number);
+         return lo < -1000 && hi > -1000 && (url.searchParams.get('year') ?? '-1000') === '-1000';
+      });
+      if (!phone) continue;
+      await still();
+      // Where it was on screen, not scrolled off with the start of the new window.
+      await expect.poll(async () => Math.abs((await flag.boundingBox())!.x - before)).toBeLessThan(24);
+      const box = (await region.boundingBox())!, at = (await flag.boundingBox())!;
+      expect(at.x).toBeGreaterThanOrEqual(box.x);
+      expect(at.x + at.width).toBeLessThanOrEqual(box.x + box.width);
+   }
+});

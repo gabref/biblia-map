@@ -120,7 +120,8 @@ export function useWindowGesture(
       pinchPreview?: Pick<ReturnType<typeof usePinchWindow>, 'show' | 'clear'>;
       onPinchFrame?(ratio: number, shift: number): void;
       onPinchEnd?(): void;
-      onWindow(next: Range | null): void;
+      /** A new window: by a drag ('pan'), or by a pinch or `zoomTo` ('zoom'). */
+      onWindow(next: Range | null, kind: 'pan' | 'zoom'): void;
       canPan?(): boolean;
       onStart?(): void;
       /** Regions represents an extended overview by an explicit window rather than null. */
@@ -196,7 +197,16 @@ export function useWindowGesture(
       pinchNodes.current = null;
       if (next === undefined || sameRange(next, window)) return;
       anchor.current = at ? { ...at, window: next } : null;
-      onWindow(next);
+      onWindow(next, at ? 'zoom' : 'pan');
+   }
+   /**
+    * A zoom button (final audit I-1): commit `next` and, on a phone, scroll so `at.value` stays `at.offset` px from the
+    * scroller's left edge once the new window has rendered.
+    */
+   function zoomTo(next: Range | null, at: { value: number; offset: number } | null) {
+      if (sameRange(next, window)) return;
+      anchor.current = at ? { ...at, window: next } : null;
+      onWindow(next, 'zoom');
    }
    useLayoutEffect(() => {
       const requested = anchor.current;
@@ -250,5 +260,5 @@ export function useWindowGesture(
          onPinchEnd?.();
       },
    });
-   return { dragged: () => pan.dragged() || pinch.pinched(), dragging: () => pan.dragging() || pinch.pinched() };
+   return { dragged: () => pan.dragged() || pinch.pinched(), dragging: () => pan.dragging() || pinch.pinched(), zoomTo };
 }

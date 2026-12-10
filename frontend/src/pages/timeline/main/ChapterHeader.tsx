@@ -40,7 +40,8 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
       {!narrow && <span>{chapter.written ? t('timeline.main.writtenOn', { date: rangeText(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>}
       {!narrow && chapter.refersTo?.map((r, i) => {
          const ref = referenceText(r, store, locale);
-         return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.name} <small>{ref.date}</small></span>;
+         // A target with no name ("Period") shows only its dates, as on the card (design n-4).
+         return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.named && <>{ref.name} </>}<small>{ref.date}</small></span>;
       })}
       {!narrow && state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
          : state === 'notVerified' ? 'timeline.confidence.unverified' : 'timeline.main.notResearched')}</span>}

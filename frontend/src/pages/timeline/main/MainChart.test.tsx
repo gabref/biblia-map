@@ -444,7 +444,7 @@ it('names the focus and pinned marks beside them and opens a chapter hover card 
    expect(card).toHaveTextContent(/written .*B\.C\.E\./);
    expect(card).toHaveTextContent('Click to pin');
    expect(card).toHaveTextContent('→');
-   fireEvent.pointerLeave(mark, { pointerType: 'mouse' });
+   fireEvent.pointerLeave(mark, { pointerType: 'mouse', clientX: 40, clientY: 40 });
    expect(screen.queryByRole('tooltip')).toBeNull();
    fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
    fireEvent.click(mark);
@@ -520,6 +520,19 @@ it('touch: a tap on the year chip goes to the chapter mark under it, and an unmo
       delete (document as { elementFromPoint?: unknown }).elementFromPoint;
       vi.unstubAllGlobals();
    }
+});
+it('keeps the hovered chapter while the pointer has not moved, even if the stack under it changes (design n-6)', async () => {
+   const { container, props } = await renderChart();
+   const [a, b] = [...container.querySelectorAll('[data-chapter]')];
+   fireEvent.pointerEnter(a, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(a.getAttribute('data-chapter'));
+   // The marks moved under a still pointer: leave and enter at the same point change nothing.
+   fireEvent.pointerLeave(a, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenCalledTimes(1);
+   // A real move does.
+   fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 130, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(b.getAttribute('data-chapter'));
 });
 it('releases a pinned year with Escape', async () => {
    await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });

@@ -27,7 +27,8 @@
 .main-drawing .main-number { stroke: none; font-weight: 700; }
 .main-drawing :is(.main-tick, .main-gap-years) { font-size: 11px; fill: var(--ink-2); }
 /* Round and fill years are the scale (--ink-3); busy years, where things happen, read --ink-2 (design m-3). */
-.main-drawing .main-tick:not(.main-tick--busy) { fill: var(--ink-3); }
+/* Weight 500 keeps them readable on the shaded era bands in light (design n-7). */
+.main-drawing .main-tick:not(.main-tick--busy) { fill: var(--ink-3); font-weight: 500; }
 .main-drawing .main-pill { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .main-hit { cursor: pointer; }
 /* From 900px with a mouse the year line follows the pointer; its slider row is for the keyboard and shows on focus (M-1). */

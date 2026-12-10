@@ -312,6 +312,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const narrow = useTimelineNarrow();
    const chart = useChartScroll(), host = chart.host;
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
+   /** Where the pointer was when the hovered chapter was entered (design n-6). */
+   const hoverAt = useRef<{ key: string; x: number; y: number } | null>(null);
    /** The readout chip's drag, removed on unmount mid-drag (code n-2). */
    const chipDrag = useRef<(() => void) | null>(null);
    useEffect(() => () => chipDrag.current?.(), []);
@@ -420,13 +422,23 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }
    function chapterHit(key: string, resolve = false) {
       // A touch "hover" would move the focus to the chapter before the tap pins it: only mouse and pen hover.
+      // A pointer that has not moved keeps its chapter: lighting a mark can reshuffle a dense stack under a still pointer,
+      // which must not swap the hover (design n-6).
+      const still = (e: React.PointerEvent) => hoverAt.current !== null
+         && Math.abs(e.clientX - hoverAt.current.x) < 1 && Math.abs(e.clientY - hoverAt.current.y) < 1;
       return { className: 'main-hit', onPointerEnter: (e: React.PointerEvent) => {
             if (e.pointerType === 'touch' || e.buttons || dragging()) return;
+            if (still(e) && hoverAt.current!.key !== key) return;
+            hoverAt.current = { key, x: e.clientX, y: e.clientY };
             props.onHover(key);
             const box = host.current!.getBoundingClientRect();
             hover.enter(chapterCard(key), e.clientX - box.left, e.clientY - box.top, e.pointerType);
          },
-         onPointerLeave: (e: React.PointerEvent) => { if (e.pointerType !== 'touch' && !e.buttons) { props.onHover(null); hover.leave(); } },
+         onPointerLeave: (e: React.PointerEvent) => {
+            if (e.pointerType === 'touch' || e.buttons || still(e)) return;
+            hoverAt.current = null;
+            props.onHover(null); hover.leave();
+         },
          onClick(e: React.MouseEvent) {
             e.stopPropagation();
             hover.click();
@@ -824,7 +836,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          onVisible={range => visibleSink.current?.(range)} hostProps={{ className: 'main-drawing',
             // A zone handle or the year flag's handle drags itself, not the window.
             onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle, .' + YEAR_FLAG_HIT_CLASS); },
-            onMouseLeave: () => { hover.leave(); line.onLeave(); } }}>
+            onMouseLeave: () => { hover.leave(); line.onLeave(); if (hoverAt.current) { hoverAt.current = null; props.onHover(null); } } }}>
          <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}
             onMouseMove={e => {
                if (!options.yearLine || touch || e.buttons || dragging()) return;

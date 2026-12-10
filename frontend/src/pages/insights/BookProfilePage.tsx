@@ -171,18 +171,21 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
                         {t(doc.labelKey)}
                      </a>
                   ))}
-                  {previous ? (
-                     <BookLink book={previous} params={kindParams(kind)} className="ins-more">
-                        <ArrowLeft size={14} aria-hidden="true" />
-                        {previous.name}
-                     </BookLink>
-                  ) : null}
-                  {next ? (
-                     <BookLink book={next} params={kindParams(kind)} className="ins-more">
-                        {next.name}
-                        <ArrowRight size={14} aria-hidden="true" />
-                     </BookLink>
-                  ) : null}
+                  {/* Previous / next book: inline on desktop, their own row on phones. */}
+                  <div className="ins-book-nav__steps">
+                     {previous ? (
+                        <BookLink book={previous} params={kindParams(kind)} className="ins-more">
+                           <ArrowLeft size={14} aria-hidden="true" />
+                           {previous.name}
+                        </BookLink>
+                     ) : null}
+                     {next ? (
+                        <BookLink book={next} params={kindParams(kind)} className="ins-more ins-book-nav__next">
+                           {next.name}
+                           <ArrowRight size={14} aria-hidden="true" />
+                        </BookLink>
+                     ) : null}
+                  </div>
                </nav>
             </div>
             {hasStudyNotes ? (

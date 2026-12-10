@@ -501,6 +501,27 @@ it('prints a world power’s short name in its band and keeps the full name for 
    fireEvent.pointerEnter(band.closest('g')!, { pointerType: 'mouse' });
    expect(screen.getByRole('tooltip')).toHaveTextContent(/Babylonian Empire/);
 });
+it('touch: hides the flag’s hint while the year chip covers it, and shows it again once the chart scrolls away (design r4-4)', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   const rect = (left: number, right: number, top: number, bottom: number) =>
+      ({ left, right, top, bottom, width: right - left, height: bottom - top, x: left, y: top, toJSON: () => ({}) }) as DOMRect;
+   try {
+      const { container } = await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+      const chip = container.querySelector<HTMLElement>('[data-main-year-chip]')!;
+      const hint = container.querySelector<SVGTextElement>('.tl-year-flag .tl-chart-label')!;
+      vi.spyOn(chip, 'getBoundingClientRect').mockReturnValue(rect(8, 140, 60, 84));
+      const at = vi.spyOn(hint, 'getBoundingClientRect').mockReturnValue(rect(120, 180, 64, 78));
+      fireEvent.scroll(window);
+      await waitFor(() => expect(hint).toHaveAttribute('data-covered'));
+      at.mockReturnValue(rect(220, 280, 64, 78));
+      fireEvent.scroll(window);
+      await waitFor(() => expect(hint).not.toHaveAttribute('data-covered'));
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
 it('touch: a tap on the year chip goes to the chapter mark under it, and an unmount mid-drag removes its listeners (code n-2)', async () => {
    vi.stubGlobal('matchMedia', (query: string) => ({
       matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,

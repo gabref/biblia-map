@@ -382,7 +382,7 @@ export function namesUnderFlag(names: readonly BandName[], flag: [number, number
    if (!flag) return '';
    return names.filter(n => {
       const half = textWidth(n.label) / 2;
-      return n.x + half + 4 > flag[0] && n.x - half - 4 < flag[1];
+      return n.x + half + 8 > flag[0] && n.x - half - 8 < flag[1];
    }).map(n => n.key).join(',');
 }
 

@@ -319,6 +319,32 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    /** The readout chip's drag, removed on unmount mid-drag (code n-2). */
    const chipDrag = useRef<(() => void) | null>(null);
    useEffect(() => () => chipDrag.current?.(), []);
+   const chipRef = useRef<HTMLDivElement>(null);
+   /**
+    * Touch (design r4-4): the flag's hint ("tap = pin") hides while the year chip, stuck to the top of the screen, would
+    * cover it. Measured on the page, after each render and on every scroll (the chip stays, the chart moves under it).
+    */
+   const coverHint = useCallback(() => {
+      const hint = host.current?.querySelector<SVGTextElement>('.tl-year-flag .tl-chart-label'), chip = chipRef.current;
+      if (!hint) return;
+      if (!chip) { hint.removeAttribute('data-covered'); return; }
+      const a = hint.getBoundingClientRect(), b = chip.getBoundingClientRect();
+      const covered = b.width > 0 && a.right > b.left - 4 && a.left < b.right + 4 && a.bottom > b.top && a.top < b.bottom;
+      if (covered) hint.setAttribute('data-covered', '');
+      else hint.removeAttribute('data-covered');
+   }, [host]);
+   useLayoutEffect(coverHint);
+   useEffect(() => {
+      let frame = 0;
+      const later = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; coverHint(); }); };
+      globalThis.addEventListener('scroll', later, { capture: true, passive: true });
+      globalThis.addEventListener('resize', later);
+      return () => {
+         globalThis.removeEventListener('scroll', later, { capture: true });
+         globalThis.removeEventListener('resize', later);
+         cancelAnimationFrame(frame);
+      };
+   }, [coverHint]);
    const id = useId(), marker = `url(#${id})`;
    const minor = !!window && window[1] - window[0] <= 300;
    const peopleFile = useEnsureMinor(store, 'people', minor), eventsFile = useEnsureMinor(store, 'events', minor);
@@ -549,7 +575,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             name: zone === 'gap' ? '⋯' : translate(locale, `timeline.zone.${zone}`) }] : []),
    ]), [store, store.version, scale, locale, widths]);
    const flagCaption = useYearFlagCaption(line.pinned);
-   const hiddenNames = namesUnderFlag(names, flagExtent(yearX, year === null ? '' : formatYear(year, locale), flagCaption, line.pinned, W));
+   // The hint turns where the flag turns it: at the right edge of what is on screen on touch (design r4-4).
+   const hiddenNames = namesUnderFlag(names, flagExtent(yearX, year === null ? '' : formatYear(year, locale), flagCaption, line.pinned,
+      yearX === null ? W : flagViewWidth(yearX)));
    // The focus and pinned chapters' years on the two axes (M-4). Single years become selected ticks of the axis.
    const selection = useMemo(() => {
       const years = selectedAxisYears({ scale, locale, hideLow: options.hideLow, futureLabel: translate(locale, 'timeline.main.future'),
@@ -818,7 +846,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       {/* Touch (design I-4): the year sticks to the top of the screen under the period strip, also with the lower axis
           in view; a sideways drag on it moves the year as the flag does. */}
       {touch && options.yearLine && <div className="main-year-row">
-         {yearX !== null && year !== null && <div className="main-year-chip" data-main-year-chip="" onPointerDown={e => {
+         {yearX !== null && year !== null && <div ref={chipRef} className="main-year-chip" data-main-year-chip="" onPointerDown={e => {
             if (e.button !== 0) return;
             const box = host.current!.getBoundingClientRect(), from = box.left + yearX * (box.width || W) / W, start = e.clientX;
             e.currentTarget.setPointerCapture?.(e.pointerId);

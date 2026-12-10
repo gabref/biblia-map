@@ -1273,6 +1273,7 @@ export const it: Messages = {
    'timeline.genealogy.title': 'Albero genealogico',
    'timeline.genealogy.hidden': '{count, plural, one {# generazione nascosta} other {# generazioni nascoste}}',
    'timeline.genealogy.closeRun': '−{count}',
+   'timeline.genealogy.hiddenShort': '+{count}',
    'timeline.genealogy.show': 'Mostra',
    'timeline.genealogy.level.main': 'Solo i principali',
    'timeline.genealogy.level.secondary': 'Principali e secondari',

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { core } from '../../../timeline/__fixtures__/all/core';
 import { minorPeople, people as majorPeople } from '../../../timeline/__fixtures__/all/people';
 import type { Person } from '../../../timeline/contract';
-import { filterCount, fitZoom, limitOffset, OPEN_TOP, openView, treeLayout } from './treeLayout';
+import { filterCount, fitZoom, limitOffset, OPEN_TOP, openView, packPills, treeLayout } from './treeLayout';
 
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
@@ -93,7 +93,9 @@ it('collapses, opens and closes two minor generations without losing the kind of
    const opts = { ...options, selected: 'd', level: 0 } as const;
    const collapsed = treeLayout(family, opts);
    const pill = collapsed.pills.find(p => p.kind === 'hidden')!;
-   expect(pill.label).toBe('2 hidden generations');
+   expect(pill.label).toBe('+2');
+   expect(pill.title).toBe('2 hidden generations');
+   expect(pill.parent).toBe('a');
    expect(new Set(pill.run)).toEqual(new Set(['b', 'c']));
    expect(collapsed.links).toMatchObject([{ from: 'a', to: 'd', kind: 'legal' }]);
    const traced = treeLayout(family, { ...opts, line: { ...core.lineages[0], from: 'a', to: 'd', path: ['a', 'b', 'c', 'd'] } });
@@ -152,4 +154,29 @@ it('opens with the people above the selected person near the top of the box, not
    const deep = [ { x: 0, y: 0 }, { x: 10, y: 2000 } ];
    expect(openView(deep, deep[1], size, 1).y).toBe(480 - 2000);
    expect(openView(nodes, target, size, 2)).toEqual({ x: 350 - 520, y: OPEN_TOP - 600, k: 2 });
+});
+
+it('opens on the highlighted people: framed when they fit, else the person at 65% / 60% for ancestors up-left (review I-9)', () => {
+   const size = { w: 700, h: 960 };
+   // A line of ancestors up and to the left, too wide for the box.
+   const line = Array.from({ length: 12 }, (_, i) => ({ x: 2000 - i * 150, y: 2000 - i * 30, lit: true }));
+   const target = line[0];
+   const anc = openView([ ...line, { x: 5000, y: 0, lit: false } ], target, size, 1, 'anc');
+   expect(anc.x + target.x).toBeCloseTo(0.65 * 700);
+   // 12 people 30 apart fit down: they start at OPEN_TOP.
+   expect(anc.y + line[11].y).toBe(OPEN_TOP);
+   // Descendants down and to the right, too tall and too wide: the person at 35% / 30%.
+   const down = Array.from({ length: 50 }, (_, i) => ({ x: 100 + i * 150, y: 100 + i * 30, lit: true }));
+   const desc = openView(down, down[0], size, 1, 'desc');
+   expect(desc.x + down[0].x).toBeCloseTo(0.35 * 700);
+   expect(desc.y + down[0].y).toBeCloseTo(0.3 * 960);
+   // A small lit family is centred across.
+   const small = [ { x: 100, y: 100, lit: true }, { x: 300, y: 130, lit: true } ];
+   expect(openView(small, small[1], size, 1, 'anc').x).toBeCloseTo(350 - (100 + 300 + 140) / 2);
+});
+
+it('packs pills of one line 4px apart and clear of the names on it (review I-10)', () => {
+   const names = [ { left: 90, right: 170, top: 95, bottom: 105 } ];
+   const lefts = packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 }, { left: 400, w: 30, y: 100 }, { left: 100, w: 30, y: 200 } ], names, 14);
+   expect(lefts).toEqual([ 174, 208, 400, 100 ]);
 });

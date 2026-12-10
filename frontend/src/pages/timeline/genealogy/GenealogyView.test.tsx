@@ -82,7 +82,7 @@ it('phone: a tap on a person opens the selection sheet, which closes the generat
    expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 
    const chart = screen.getByRole('img', { name: /Family tree for Later/ });
-   fireEvent.click(within(chart).getByText('1 hidden generation', { selector: 'text' }));
+   fireEvent.click(within(chart).getByText('+1', { selector: 'text' }));
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
    expect(screen.getByRole('button', { name: 'Filters, 2 active' })).toBeVisible();
    fireEvent.click(within(chart).getByText('Later', { selector: 'text' }));
@@ -109,7 +109,7 @@ it('phone: the hidden generations in the filters sheet have a search field when 
    fireEvent.click(within(filters).getByRole('button', { name: 'Hidden generations (13)' }));
    const search = within(filters).getByRole('searchbox', { name: 'Search a name' });
    fireEvent.change(search, { target: { value: 'heir 12' } });
-   expect(within(filters).getByRole('button', { name: 'Heir 12 · 1 hidden generation' })).toBeVisible();
+   expect(within(filters).getByRole('button', { name: 'Root → Heir 12 · 1 hidden generation' })).toBeVisible();
    expect(within(filters).queryByRole('button', { name: /Heir 1 ·/ })).toBeNull();
    // The count is announced; the status region is always there (review m-8).
    expect(within(filters).getByRole('status')).toHaveTextContent('1 name matches');
@@ -117,10 +117,10 @@ it('phone: the hidden generations in the filters sheet have a search field when 
    expect(within(filters).getByText('No name matches.')).toBeVisible();
    // Showing a run keeps the keyboard in the list: on the next run.
    fireEvent.change(search, { target: { value: 'heir 1' } });
-   const runs = within(filters).getAllByRole('button', { name: /^Heir 1/ });
+   const runs = within(filters).getAllByRole('button', { name: /^Root → Heir 1/ });
    expect(runs.length).toBeGreaterThan(1);
    fireEvent.click(runs[0]);
-   expect(document.activeElement).toHaveAccessibleName(/^Heir 1/);
+   expect(document.activeElement).toHaveAccessibleName(/^Root → Heir 1/);
 });
 
 function renderView(query: string) {
@@ -227,12 +227,12 @@ it('opens a filtered run from the chart and closes it from the name below', asyn
    renderView('sel=later');
    fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
    const chart = screen.getByRole('img', { name: /Family tree for Later/ });
-   fireEvent.click(within(chart).getByText('1 hidden generation', { selector: 'text' }));
+   fireEvent.click(within(chart).getByText('+1', { selector: 'text' }));
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
    expect(within(chart).getByText('−1', { selector: 'text' })).toBeVisible();
    fireEvent.doubleClick(within(chart).getByText('Later', { selector: 'text' }));
    expect(within(chart).queryByText('Isaac', { selector: 'text' })).toBeNull();
-   expect(within(chart).getByText('1 hidden generation', { selector: 'text' })).toBeVisible();
+   expect(within(chart).getByText('+1', { selector: 'text' })).toBeVisible();
 });
 
 it('desktop: the hidden generations wait in a closed group under the level chips (G-1)', async () => {
@@ -244,9 +244,9 @@ it('desktop: the hidden generations wait in a closed group under the level chips
    fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
    const group = screen.getByRole('button', { name: 'Hidden generations (1)' });
    expect(group).toHaveAttribute('aria-expanded', 'false');
-   expect(screen.queryByRole('button', { name: 'Later · 1 hidden generation' })).toBeNull();
+   expect(screen.queryByRole('button', { name: 'Abraham → Later · 1 hidden generation' })).toBeNull();
    fireEvent.click(group);
-   fireEvent.click(screen.getByRole('button', { name: 'Later · 1 hidden generation' }));
+   fireEvent.click(screen.getByRole('button', { name: 'Abraham → Later · 1 hidden generation' }));
    const chart = screen.getByRole('img', { name: /Family tree for Later/ });
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
 });
@@ -267,7 +267,12 @@ it('keeps the gap marker clear of the hidden-generations pill when zooming a mix
       return { left, right: left + Number(rect.getAttribute('width')) };
    }
    function checkPills() {
-      const hidden = bounds('1 hidden generation'), gap = bounds('⋯');
+      // Under 60% the tree is an overview without pills (review m-9).
+      if (parseInt(document.querySelector('.gen-zoom')!.textContent!) < 60) {
+         expect(within(chart).queryByText('+1', { selector: 'text' })).toBeNull();
+         return;
+      }
+      const hidden = bounds('+1'), gap = bounds('⋯');
       expect(hidden.right).toBeLessThan(gap.left);
    }
    checkPills();

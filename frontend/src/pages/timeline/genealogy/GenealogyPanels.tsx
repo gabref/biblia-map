@@ -31,7 +31,11 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
    const [more, setMore] = useState(false);
    const legal = useMemo(() => [...people.values()].filter(p =>
       [...p.parents, ...p.ancestors].some(link => link.kind === 'legal')), [people]);
-   const runs = pills.filter(p => p.kind !== 'gap').map(p => ({ pill: p, label: `${txt(people.get(p.child)!.name, locale)} · ${p.label}` }));
+   // "Jacob → Achan · 3": the two people a run lies between tell apart runs that start at the same person (review m-8).
+   const runs = pills.filter(p => p.kind !== 'gap').map(p => {
+      const between = `${txt(people.get(p.parent)!.name, locale)} → ${txt(people.get(p.child)!.name, locale)}`;
+      return { pill: p, text: `${between} · ${p.kind === 'hidden' ? p.run.length : p.label}`, label: `${between} · ${p.title}` };
+   });
    const closeOpened = open.size > 0 && <button type="button" onClick={onCloseOpened}>{t('timeline.genealogy.closeOpened')}</button>;
    // Closed by default on every screen (G-1): the list grows with the data and would push the tree down the page.
    const hidden = runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: runs.length })}>
@@ -91,7 +95,7 @@ function fold(text: string) { return text.normalize('NFD').replace(/\p{M}/gu, ''
 
 /** The buttons that open or close hidden generations, with a search field first when there are more than 12. */
 function HiddenRuns({ runs, toggleRun }: {
-   runs: Array<{ pill: TreePill; label: string }>; toggleRun(pill: TreePill): void;
+   runs: Array<{ pill: TreePill; label: string; text: string }>; toggleRun(pill: TreePill): void;
 }): React.ReactElement {
    const t = useT();
    const [query, setQuery] = useState('');
@@ -114,7 +118,8 @@ function HiddenRuns({ runs, toggleRun }: {
       <p className={shown.length ? 'visually-hidden' : 'gen-run-empty'} role="status">{!needle ? ''
          : shown.length ? t('timeline.genealogy.hiddenMatches', { count: shown.length }) : t('timeline.genealogy.hiddenNoMatch')}</p>
       {shown.length > 0 && <div className="gen-run-list">
-         {shown.map(({ pill, label }, i) => <button key={pill.id} type="button" onClick={() => { opened.current = i; toggleRun(pill); }}>{label}</button>)}
+         {shown.map(({ pill, label, text }, i) => <button key={pill.id} type="button" aria-label={label}
+            onClick={() => { opened.current = i; toggleRun(pill); }}>{text}</button>)}
       </div>}
    </div>;
 }

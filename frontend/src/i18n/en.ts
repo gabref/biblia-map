@@ -1279,6 +1279,7 @@ export const en = {
    'timeline.genealogy.title': 'Family tree',
    'timeline.genealogy.hidden': '{count, plural, one {# hidden generation} other {# hidden generations}}',
    'timeline.genealogy.closeRun': '−{count}',
+   'timeline.genealogy.hiddenShort': '+{count}',
    'timeline.genealogy.show': 'Show',
    'timeline.genealogy.level.main': 'Main only',
    'timeline.genealogy.level.secondary': 'Main and secondary',

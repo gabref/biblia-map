@@ -172,10 +172,11 @@ and fails the build when one is over budget.
 
 | Budget | Limit | Current |
 | --- | --- | --- |
-| Initial JS (entry + React vendor), gz | **≤ 90 KB** | 85.9 KB (2026-12-05, with the Timeline) |
-| Any single lazy chunk, gz | **≤ 25 KB** | 21.4 KB (Italian strings; 2026-12-05) |
-| Total JS, gz | **≤ 400 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; a reader loads only the views opened) | 331.0 KB (2026-12-05) |
-| Initial CSS, gz | **≤ 20 KB** | 16.7 KB |
+| Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.0 KB (2026-12-10) |
+| First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 105 KB** (new 2026-12-10) | 103.7 KB (Italian core 12.7 KB) |
+| Any single lazy chunk, gz | **≤ 25 KB** | 17.7 KB (Timeline Main view); dictionary parts 6.4–12.7 KB (2026-12-10) |
+| Total JS, gz | **≤ 400 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; a reader loads only the views opened) | 395.0 KB (2026-12-10) |
+| Initial CSS, gz | **≤ 20 KB** | 18.2 KB (2026-12-10) |
 | Web fonts on first view (latin subsets) | **≤ 120 KB** | about 100 KB |
 | Mobile LCP (slow 4G, 4× CPU), Overview / About | **≤ 2.5 s** | 1.7–1.9 s |
 | Mobile LCP, Verse | **≤ 3.0 s** | 2.7 s |
@@ -193,6 +194,50 @@ Rules for page streams:
 - Never fetch `edges/*.compact.json` (about 325 KB br, about 3 MB parsed) for a view that needs one
   book or one verse.
 - New routes go through `lazyPages.ts`.
+- Keys of `timeline.*`, `research.*`, `submit.*`, `receipt.*`, `privacy.*` and `contribute.*` ship in
+  on-demand dictionary parts. Use them only inside their pages, or add the key to `CORE_KEEP` in
+  `src/i18n/parts.ts`; `src/i18n/parts.test.ts` fails otherwise.
+
+### Budget change of 2026-12-10: dictionary split and lazy shell extras
+
+Before the change, `initialJs` was over its budget (92.0 KB against 90) and both dictionary chunks
+were over the 25 KB chunk budget (en 27.0, it 29.2). `main.tsx` awaits the active dictionary before
+the first render, so the JS that the first paint really waited for was **119.0 KB (en) and 121.2 KB
+(it)**, and the budget did not see the dictionary at all. The details are in
+`.superpowers/sdd/2026-12-09-timeline-design-pass/size-analysis.md`.
+
+What changed:
+
+1. **Lazy shell extras.** `RailViewsFlyout` (folded-menu Timeline list) and `ShellSettingsSheet`
+   (phone settings) left the entry chunk. App.tsx starts their download as soon as the control can
+   appear (wide screen, phone), and `main.tsx` fetches the flyout at boot when the menu is stored
+   folded, so the button is there on the first paint. The entry went from 17.4 to 16.2 KB gz.
+2. **Dictionary split at build time.** `scripts/vite-plugin-i18n-parts.mjs` cuts the unchanged
+   `en.ts` / `it.ts` into three chunks per language: `core` (what the shell and Bible pages use, awaited
+   before the first render), `timeline` (Timeline and Research pages) and `submissions` (the submission
+   pages). Pages wait for their part with their own chunk (`withMessages` in `pageRegistry.tsx`), and a
+   language switch keeps the old language until every part in use has loaded, so no raw key is ever
+   shown. `npm run i18n:check` still reads the two source files.
+3. **Budgets.** `initialJs` 90 → 95 KB: React 19 alone is 65.7 KB and fixed, and the shell grew with
+   owner-requested features (folding menu, Contribute and Research links). The raise comes with a new
+   `firstRenderJs` budget of 105 KB (initial JS plus the larger core dictionary), so the dictionary on the
+   critical path can no longer grow unseen. `routeChunk` stays 25 KB.
+
+| KB gz | Before (2026-12-10) | After |
+| --- | --- | --- |
+| initialJs | 92.0 | **91.0** |
+| entry chunk | 17.4 | 16.2 |
+| core dictionary on the first paint (en / it) | 27.0 / 29.2 (whole dictionary) | **11.8 / 12.7** |
+| firstRenderJs (en / it) | 119.0 / 121.2 | **102.8 / 103.7** |
+| timeline part (en / it) | in the dictionary | 9.7 / 10.6 |
+| submissions part (en / it) | in the dictionary | 6.4 / 7.1 |
+| largest lazy chunk | 29.2 (it dictionary, over) | 17.7 (Main view) |
+| totalJs | 389.7 | 395.0 |
+
+totalJs grows by about 5 KB because three smaller chunks compress less well than one, and the two
+shell extras became chunks of their own. A reader downloads at most one language's parts, which is
+about the old single dictionary plus 1 KB, and the Timeline parts only on the pages that use them (or
+during idle page warming).
 
 ## Recommendations for Sprint 2 page streams
 

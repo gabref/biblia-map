@@ -3,9 +3,8 @@ import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useS
 
 import { DatasetBadge } from './components/DatasetBadge';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
-import { RailViewsFlyout } from './components/RailViewsFlyout';
 import { LoadingShimmer } from './components/LoadingShimmer';
-import { ShellSettingsSheet } from './components/ShellSettingsSheet';
+import { WIDE_SIDEBAR, railViewsFlyout, shellSettingsSheet, useDeferred } from './components/shellExtras';
 import { ThemeToggle } from './components/ui/ThemeToggle';
 import { useToast } from './components/ui/Toast';
 import { VerseSearchTrigger } from './components/VerseSearchTrigger';
@@ -209,8 +208,11 @@ export function App(): React.ReactElement {
    const phone = useMediaQuery('(max-width: 760px)');
    const rail = useNavRailState();
    // The rail exists only where the menu is a left column; below 1101 px it is a top bar + tab bar.
-   const sidebarWide = useMediaQuery('(min-width: 1101px)');
+   const sidebarWide = useMediaQuery(WIDE_SIDEBAR);
    const railOn = sidebarWide && rail.collapsed;
+   // Fetched as soon as the menu can fold (or the phone sheet can open), well before the first click.
+   const RailViewsFlyout = useDeferred(railViewsFlyout, sidebarWide);
+   const ShellSettingsSheet = useDeferred(shellSettingsSheet, phone);
    // Keep keyboard focus when the control that has it disappears (a cross-tab collapse, or the 1101 px breakpoint).
    const sidebarHadFocus = useRef(false);
    useEffect(() => {
@@ -538,7 +540,7 @@ export function App(): React.ReactElement {
                         {item.id === 'timeline' && route.name === 'timeline' && route.view !== 'review' && (
                            <>
                               <TimelineSubnav active={route.view} params={linkParams} />
-                              {railOn ? <RailViewsFlyout active={route.view} params={linkParams} /> : null}
+                              {railOn && RailViewsFlyout ? <RailViewsFlyout active={route.view} params={linkParams} /> : null}
                            </>
                         )}
                      </Fragment>
@@ -583,7 +585,8 @@ export function App(): React.ReactElement {
             </button>
          </CreditLinks>
 
-         {phone ? (
+         {/* A tap before the chunk is in keeps `settingsOpen`: the sheet opens as it mounts. */}
+         {phone && ShellSettingsSheet ? (
             <ShellSettingsSheet
                open={settingsOpen}
                onClose={() => setSettingsOpen(false)}

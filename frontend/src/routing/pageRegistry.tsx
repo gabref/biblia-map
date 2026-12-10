@@ -9,6 +9,8 @@
  * │    study: () => import('../pages/StudyPage').then((m) => ({ default: m.StudyPage })), │
  * │ Your component receives the props type named next to the line (extra props are fine │
  * │ to ignore). Don't edit App.tsx; ask E-A if you need a new prop.                      │
+ * │ A page whose keys ship in an on-demand dictionary part (i18n/parts.ts) wraps its     │
+ * │ import: withMessages(import('../pages/X'), 'timeline').then(...)                     │
  * └──────────────────────────────────────────────────────────────────────────────────────┘
  *
  * Shell guarantees for every page: one dataset id that exists in the registry; scroll reset
@@ -17,6 +19,7 @@
  */
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 
+import { loadMessages, type LazyMessagePart } from '../i18n';
 import { loadBookMatrix, loadBooks, loadChapters, loadDatasets, loadManifest, loadStatsSummary } from '../data/generated';
 import { loadChecklists, loadSetFile } from '../timeline/data/loader';
 import { parseSet } from '../timeline/data/sets';
@@ -100,6 +103,14 @@ export type RegisteredPage = keyof PagePropsByRoute;
 type Loader<P> = () => Promise<{ default: ComponentType<P> }>;
 type Loaders = { [K in RegisteredPage]: Loader<PagePropsByRoute[K]> };
 
+/**
+ * A page module together with the dictionary parts it renders with (see `i18n/parts.ts`). Both downloads
+ * start at once and the page waits for both, so it never shows a raw key.
+ */
+function withMessages<T>(module: Promise<T>, ...parts: LazyMessagePart[]): Promise<T> {
+   return Promise.all([ module, ...parts.map(loadMessages) ]).then(([ loaded ]) => loaded);
+}
+
 export const pageLoaders: Loaders = {
    home: () => import('../pages/HomePage').then((m) => ({ default: m.HomePage })),
    notFound: () => import('./NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
@@ -112,12 +123,12 @@ export const pageLoaders: Loaders = {
    book: () => import('../pages/insights/BookProfilePage').then((m) => ({ default: m.BookProfilePage })),
    // E-C (reads collectionId / print from useRoute() itself).
    study: () => import('../pages/StudyPage').then((m) => ({ default: m.StudyPage })),
-   timeline: () => import('../pages/timeline/TimelinePage').then((m) => ({ default: m.TimelinePage })),
-   research: () => import('../pages/research/ResearchPage').then((m) => ({ default: m.ResearchPage })),
-   researchSubmit: () => import('../pages/submissions/SubmitPage').then((m) => ({ default: m.SubmitPage })),
-   researchStatus: () => import('../pages/submissions/ReceiptPage').then((m) => ({ default: m.ReceiptPage })),
-   researchPrivacy: () => import('../pages/submissions/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
-   contribute: () => import('../pages/submissions/ContributePage').then((m) => ({ default: m.ContributePage })),
+   timeline: () => withMessages(import('../pages/timeline/TimelinePage'), 'timeline').then((m) => ({ default: m.TimelinePage })),
+   research: () => withMessages(import('../pages/research/ResearchPage'), 'timeline').then((m) => ({ default: m.ResearchPage })),
+   researchSubmit: () => withMessages(import('../pages/submissions/SubmitPage'), 'submissions').then((m) => ({ default: m.SubmitPage })),
+   researchStatus: () => withMessages(import('../pages/submissions/ReceiptPage'), 'submissions').then((m) => ({ default: m.ReceiptPage })),
+   researchPrivacy: () => withMessages(import('../pages/submissions/PrivacyPage'), 'submissions').then((m) => ({ default: m.PrivacyPage })),
+   contribute: () => withMessages(import('../pages/submissions/ContributePage'), 'submissions').then((m) => ({ default: m.ContributePage })),
    about: () => import('../pages/AboutPage').then((m) => ({ default: m.AboutPage })),
    styleguide: () => import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })),
 };

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { App } from './App';
+import { preloadShellExtras } from './components/shellExtras';
 import { ToastProvider } from './components/ui/Toast';
 import { initI18n } from './i18n';
 import { readStoredDatasetId } from './routing/datasets';
@@ -12,9 +13,10 @@ import './styles/index.css';
 // preloads below; the first render waits for it so no raw keys flash.
 const i18nReady = initI18n();
 
-// Start the current route's code and timeline data without waiting for the edition registry.
-// Bible data warms once the registry has validated the edition.
+// Start the current route's code, dictionary part and timeline data without waiting for the
+// edition registry. Bible data warms once the registry has validated the edition.
 preloadInitialPage(window.location.href, readStoredDatasetId());
+preloadShellExtras();
 
 void i18nReady.then(() => {
    createRoot(document.getElementById('root') as HTMLElement).render(

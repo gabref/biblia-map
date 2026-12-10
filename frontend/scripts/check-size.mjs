@@ -6,7 +6,11 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const budgetsKb = {
-   initialJs: 90, // JS loaded by index.html before any route chunk (entry + react vendor)
+   // JS loaded by index.html before any route chunk (entry + react vendor). React 19 alone is ~66 KB;
+   // raised from 90 on 2026-12-10 together with firstRenderJs, which now counts the awaited dictionary.
+   initialJs: 95,
+   // What the first paint really waits for: initialJs + the larger core dictionary (main.tsx awaits initI18n()).
+   firstRenderJs: 105,
    initialCss: 20, // design system (tokens, ui, shell, pages) as of Sprint 1
    routeChunk: 25, // any single lazily loaded chunk (page or vendor such as d3)
    totalJs: 400, // raised for the Timeline (7 views, research, review): users only load the views they open
@@ -22,9 +26,13 @@ const initialFiles = new Set(
 );
 const files = (await readdir(assetsDir)).filter((file) => /\.(?:js|css)$/.test(file));
 
+// Core dictionary chunks, named by scripts/vite-plugin-i18n-parts.mjs (`i18n-<locale>-core-<hash>.js`).
+const coreDictionary = /^i18n-[a-z]+-core-[\w-]+\.js$/;
+
 let initialJs = 0;
 let initialCss = 0;
 let totalJs = 0;
+let coreDictionaryJs = 0;
 const rows = [];
 const failures = [];
 
@@ -35,6 +43,10 @@ for (const file of files) {
 
    if (file.endsWith('.js')) {
       totalJs += size;
+
+      if (coreDictionary.test(file)) {
+         coreDictionaryJs = Math.max(coreDictionaryJs, size);
+      }
 
       if (initial) {
          initialJs += size;
@@ -49,7 +61,13 @@ for (const file of files) {
 rows.sort((left, right) => right.gzKb - left.gzKb);
 console.table(rows);
 
-for (const [ name, value ] of Object.entries({ initialJs, initialCss, totalJs })) {
+if (coreDictionaryJs === 0) {
+   failures.push('no core dictionary chunk (i18n-<locale>-core-*.js) found: firstRenderJs cannot be measured');
+}
+
+const firstRenderJs = initialJs + coreDictionaryJs;
+
+for (const [ name, value ] of Object.entries({ initialJs, firstRenderJs, initialCss, totalJs })) {
    const status = value > budgetsKb[name] ? 'OVER' : 'ok';
    console.log(`${status.padEnd(4)} ${name}: ${value.toFixed(1)} KB gz (budget ${budgetsKb[name]} KB)`);
 

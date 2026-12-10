@@ -56,7 +56,8 @@ test('Home waits for idle to fetch example text and keeps only the active dictio
    page.on('request', request => {
       const path = new URL(request.url()).pathname;
       if (path.includes('/verse-text/')) texts.push(path);
-      if (/\/assets\/(en|it)-[^/]+\.js$/.test(path)) dictionaries.push(path);
+      const dictionary = /\/assets\/i18n-([a-z]+-[a-z]+)-[^/]+\.js$/.exec(path);
+      if (dictionary) dictionaries.push(dictionary[1]);
    });
 
    await gotoReady(page, '/?lang=it');
@@ -64,7 +65,10 @@ test('Home waits for idle to fetch example text and keeps only the active dictio
    type StartupWindow = Window & { startupIdleCount(): number; runStartupIdle(): void };
    await expect.poll(() => page.evaluate(() => (window as StartupWindow).startupIdleCount())).toBeGreaterThanOrEqual(2);
    expect(texts).toEqual([]);
+   // Home renders with the core part of the Italian dictionary only.
+   expect(dictionaries).toEqual([ 'it-core' ]);
    await page.evaluate(() => (window as StartupWindow).runStartupIdle());
    await expect.poll(() => texts.length).toBe(4);
-   expect(dictionaries).toEqual([ expect.stringMatching(/\/assets\/it-/) ]);
+   // Idle page warming fetches the other pages' parts, still only in Italian.
+   await expect.poll(() => [ ...dictionaries ].sort()).toEqual([ 'it-core', 'it-submissions', 'it-timeline' ]);
 });

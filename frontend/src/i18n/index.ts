@@ -11,9 +11,10 @@
  * Outside React (loaders, utils) call `t()` / `getLocale()` directly; they read the current
  * locale but do not subscribe.
  *
- * Dictionaries are lazy chunks: only the active locale is fetched. `main.tsx` awaits
- * `initI18n()` before rendering; a language switch loads the other chunk, then hooks re-render
- * (see `dictionaries.ts`).
+ * Dictionaries are lazy chunks: only the active locale is fetched, split into a core part and
+ * on-demand parts (`parts.ts`). `main.tsx` awaits `initI18n()` (core) before rendering, pages
+ * that need a part wait for `loadMessages(part)`; a language switch loads the other locale's
+ * parts in use, then hooks re-render (see `dictionaries.ts`).
  *
  * Message syntax:
  *  - `{name}` — replaced by `vars.name` (numbers are NOT auto-formatted: years would get a
@@ -32,7 +33,9 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from './locale';
 
 // Type-only: the dictionaries themselves are lazy chunks (see dictionaries.ts).
 export type { MessageKey, Messages } from './en';
-export { getRenderedLocale, initI18n, isLocaleLoaded, loadLocale } from './dictionaries';
+export { getRenderedLocale, initI18n, isLocaleLoaded, isPartLoaded, loadLocale, loadMessages, loadPart } from './dictionaries';
+export { MESSAGE_PARTS } from './parts';
+export type { LazyMessagePart, MessagePart } from './parts';
 export {
    DEFAULT_LOCALE,
    LOCALES,

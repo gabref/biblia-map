@@ -507,8 +507,9 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
             <Geography {...geography} inset projection={lensProjection} features={detail} labelScale={lensLabelScale} />
          </svg>
          <div className="map-lens-head">
-            <div className="map-lens-title" aria-live="polite">
-               <span>{lensTitle}</span>{' '}<span className="map-lens-zoom">×{(magnification / pxPerDegree(view)).toFixed(1)}</span>
+            {/* Only the place is announced when the lens moves; zooming changes the magnification, which stays quiet (n-1). */}
+            <div className="map-lens-title">
+               <span aria-live="polite">{lensTitle}</span>{' '}<span className="map-lens-zoom">×{(magnification / pxPerDegree(view)).toFixed(1)}</span>
             </div>
             <div className="map-lens-actions">
                <button aria-label={t(max ? 'timeline.map.lens.restore' : 'timeline.map.lens.max')} onClick={() => props.onLens(max ? 'on' : 'max')}>

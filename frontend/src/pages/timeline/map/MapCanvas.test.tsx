@@ -191,8 +191,10 @@ it('moves the lens by its frame on the map, inside the lens and with the arrow k
    rerender(<MapCanvas {...props} lensCentre={[ 35.4, 32.05 ]} onLensCentre={onLensCentre} />);
    expect(screen.queryByRole('button', { name: 'Bring the lens back to the Bible lands' })).toBeNull();
    rerender(<MapCanvas {...props} lensCentre={[ 44.4, 32.5 ]} onLensCentre={onLensCentre} />);
-   // Moved: named after the nearest region, with a button that brings it back.
+   // Moved: named after the nearest region, with a button that brings it back. Only the name is announced (n-1).
    expect(screen.getByText('Babylonia')).toBeVisible();
+   expect(screen.getByText('Babylonia').closest('[aria-live]')).toHaveTextContent(/^Babylonia$/);
+   expect(container.querySelector('.map-lens-zoom')!.closest('[aria-live]')).toBeNull();
    fireEvent.click(screen.getByRole('button', { name: 'Bring the lens back to the Bible lands' }));
    expect(onLensCentre).toHaveBeenLastCalledWith([ 35.3, 32.1 ]);
 });

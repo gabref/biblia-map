@@ -1,5 +1,5 @@
-import type { Confidence, Instant, Leg, Period, Person, Place, Position, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
-import { isSpan, whenBounds } from '../../../timeline/format/dates';
+import type { Confidence, Leg, Period, Person, Place, Position, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
+import { singleYear, whenBounds } from '../../../timeline/format/dates';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { KXW, KYW, LAT_MAX, LAT_MIN, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
 
@@ -146,15 +146,6 @@ export function entryYearCounts(events: ReadonlyArray<{ when: When | null }>, pe
    for (const event of events) add(whenBounds(event.when).lo);
    for (const person of people) { add(person.born?.lo); add(person.died?.hi); }
    return counts;
-}
-/**
- * The year of a date that names one year (exact or circa), else null: a "between" range, before/after and spans are
- * never shown as an exact year (PM ruling, as Main and Regions).
- */
-export function singleYear(when: When | Instant | null | undefined): number | null {
-   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
-   const year = when.lo ?? when.hi;
-   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
 }
 /**
  * The time bar's selected years: the selected person's birth and death when each is a single year. The current year

@@ -1,6 +1,6 @@
 import { linkVertical } from 'd3-shape';
 import type { Axis, Chapter, Fulfilment, FulfilmentKind, Instant, Prophecy, When } from '../../../timeline/contract';
-import { isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { EraSpan, Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { labelBox, roundYears, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
@@ -154,12 +154,6 @@ export interface RangeLabel { x: number; text: string; anchor: TickAnchor; row: 
 /** Label rows under the axis (as Track A's `SELECTED_ROWS`). */
 const RANGE_ROWS = 4;
 
-/** The year of a date that names one year (exact or circa), else null: a range is never an exact tick (PM ruling). */
-export function singleYear(when: When | Instant | null | undefined): number | null {
-   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
-   const year = when.lo ?? when.hi;
-   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
-}
 /** The exact year a fulfilment lands on: its single-year date, a period's single-year start (its end across zones). */
 export function exactLanding(f: Fulfilment): number | null {
    if (f.future || !f.when) return null;

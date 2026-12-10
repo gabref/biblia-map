@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { chapters } from '../__fixtures__/all/chapters';
 import { span, year } from '../__fixtures__/all/core';
-import { formatDated, formatYear, formatYearNumber, formatRange, formatWhen, whenAlternatives } from './dates';
+import { formatDated, formatYear, formatYearNumber, formatRange, formatWhen, singleYear, whenAlternatives } from './dates';
 import { verseRangeLabel, verseRangeHref } from './verses';
 import { chapterColor, paletteVar } from './colors';
 import { refersState, entryHref } from './entries';
@@ -82,4 +82,13 @@ it('formats the bare number people read', () => {
    expect(formatYearNumber(0)).toBe('1');
    expect(formatYearNumber(33)).toBe('33');
    expect(formatYearNumber(-606.4)).toBe('607');
+});
+
+it('names a single year only for an exact or circa date', () => {
+   expect(singleYear(year(-606))).toBe(-606);
+   expect(singleYear({ ...year(-580), q: 'circa' })).toBe(-580);
+   expect(singleYear({ ...year(-623), hi: -581, q: 'between' })).toBeNull();
+   expect(singleYear({ ...year(-600), q: 'before' })).toBeNull();
+   expect(singleYear(span(-606, -536))).toBeNull();
+   expect(singleYear(null)).toBeNull();
 });

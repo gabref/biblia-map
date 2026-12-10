@@ -1178,11 +1178,6 @@
       --btn-h: var(--tap-min);
    }
 
-   .vs-switch .ui-tabs__tab,
-   .vs-refs__head .ui-tabs__tab {
-      min-height: calc(var(--tap-min) - 8px);
-   }
-
    /* Verse actions: row 1 steps left and save right, row 2 "Read in context" full width,
       row 3 the available icon actions spread evenly. An open note follows them. */
    .vs-studied__bar {

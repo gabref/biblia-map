@@ -422,7 +422,8 @@
 
    .ui-tabs__count {
       padding: 0.1rem 0.4rem;
-      color: var(--ink-3);
+      /* ink-3 on the count's own wash measured 4.15:1 (dark) and 4.37:1 (light): one step toward ink. */
+      color: var(--ink-2);
       background: var(--surface-hover);
       border-radius: var(--radius-full);
       font-size: var(--text-2xs);
@@ -544,6 +545,8 @@
       box-shadow: var(--shadow-3);
       font-size: var(--text-sm);
       font-weight: 400;
+      /* Hoverable (WCAG 1.4.13): the pointer can move onto the card to read or select its text. */
+      pointer-events: auto;
    }
 
    /* VerseLink preview: one compact verse card, whose own padding replaces the bubble's. */
@@ -1204,6 +1207,16 @@
          bottom: min(0px, calc((100% - var(--tap-min)) / 2));
          left: min(0px, calc((100% - var(--tap-min)) / 2));
          content: "";
+      }
+
+      /* A tab list scrolls sideways, so it clips anything outside it: a tab's hit area cannot reach past the
+         list, the tab itself is 44px. In a pill the hit area also takes the pill's 3px padding: tab 38px. */
+      .ui-tabs:not(.ui-tabs--pill) .ui-tabs__tab {
+         min-height: var(--tap-min);
+      }
+
+      .ui-tabs.ui-tabs--pill .ui-tabs__tab {
+         min-height: calc(var(--tap-min) - 6px);
       }
    }
 }

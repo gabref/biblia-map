@@ -317,7 +317,7 @@ function ClusterCard({ datasetId, books, cluster, locator, location, lang }: Clu
             <h3 className="t-label">
                {t('insights.clusters.card.title', { verses: formatNumber(cluster.size), links: formatNumber(cluster.edgeCount) })}
             </h3>
-            <p className="t-caption">
+            <p className="ins-cluster__books t-caption">
                {cluster.books.map((entry, index) => {
                   const book = books[entry.bookNumber - 1];
 

@@ -38,7 +38,7 @@ it.each(['/research', '/research/seventy-years'])('opens %s and fetches only the
    ]);
    const details = screen.getByRole('complementary');
    expect(within(details).getByText('Verified by owner')).toBeVisible();
-   expect(within(details).getByText('2026-03-02')).toHaveAttribute('datetime', '2026-03-02');
+   expect(within(details).getByText('Mar 2, 2026')).toHaveAttribute('datetime', '2026-03-02');
    expect(within(details).getByRole('link', { name: 'Jeremiah 25' })).toHaveAttribute('href', '/timeline?pin=jeremiah-25');
 });
 
@@ -50,7 +50,7 @@ it('uses the secondary ink for the selected article’s kind and update date', a
    renderPage('/research');
    const row = await screen.findByRole('button', { name: /^Seventy years/, pressed: true });
    expect(within(row).getByText(/Chapter ·/)).toHaveStyle({ color: '#456' });
-   expect(within(row).getByText('2026-03-02')).toHaveStyle({ color: '#456' });
+   expect(within(row).getByText('Mar 2, 2026')).toHaveStyle({ color: '#456' });
 });
 
 it('navigates to a filtered article and shows its fallback language and pending review', async () => {

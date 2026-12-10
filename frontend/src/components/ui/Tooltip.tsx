@@ -59,10 +59,17 @@ function place(anchor: DOMRect, bubble: DOMRect, preferred: TooltipSide): Positi
    };
 }
 
+/** A card stays open this long after the pointer leaves its trigger: time to cross the gap onto the card. */
+export const CARD_CLOSE_DELAY = 150;
+
 /**
  * Hover/focus tooltip. Opens after a short delay on hover, immediately on keyboard
  * focus, closes on Escape, scroll or pointer leave. Never opens from touch — anything
  * shown here must also be reachable another way.
+ *
+ * A `card` can be hovered (WCAG 1.4.13): it stays open while the pointer is over the
+ * trigger or the card, closes a moment after it leaves both, and Escape dismisses it.
+ * A `label` lets the pointer pass through and closes as soon as it leaves the trigger.
  */
 export function Tooltip({
    content,
@@ -75,11 +82,15 @@ export function Tooltip({
    const anchorRef = useRef<HTMLSpanElement | null>(null);
    const bubbleRef = useRef<HTMLDivElement | null>(null);
    const timerRef = useRef<number | undefined>(undefined);
+   /** The pointer is over the card: a blur of the trigger (a click to select its text) keeps it open. */
+   const overBubbleRef = useRef(false);
    const [ open, setOpen ] = useState(false);
    const [ position, setPosition ] = useState<Position | null>(null);
+   const hoverable = variant === 'card';
 
    const close = useCallback((): void => {
       window.clearTimeout(timerRef.current);
+      overBubbleRef.current = false;
       setOpen(false);
       setPosition(null);
    }, []);
@@ -88,6 +99,19 @@ export function Tooltip({
       window.clearTimeout(timerRef.current);
       timerRef.current = window.setTimeout(() => setOpen(true), ms);
    };
+
+   /** The pointer left the trigger or the card: a card waits a moment, in case it is on its way to the other. */
+   const closeSoon = (): void => {
+      if (!hoverable) {
+         close();
+         return;
+      }
+
+      window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(close, CARD_CLOSE_DELAY);
+   };
+
+   const inBubble = (target: EventTarget | null): boolean => target instanceof Node && !!bubbleRef.current?.contains(target);
 
    useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
@@ -127,12 +151,19 @@ export function Tooltip({
          }
       };
 
+      // The page scrolled: the card would float away from its trigger. Scrolling inside the card is reading it.
+      const handleScroll = (event: Event): void => {
+         if (!(event.target instanceof Node && bubbleRef.current?.contains(event.target))) {
+            close();
+         }
+      };
+
       window.addEventListener('keydown', handleKeyDown);
-      window.addEventListener('scroll', close, { capture: true, passive: true });
+      window.addEventListener('scroll', handleScroll, { capture: true, passive: true });
 
       return () => {
          window.removeEventListener('keydown', handleKeyDown);
-         window.removeEventListener('scroll', close, { capture: true });
+         window.removeEventListener('scroll', handleScroll, { capture: true });
       };
    }, [ close, open ]);
 
@@ -144,19 +175,35 @@ export function Tooltip({
       <span
          ref={anchorRef}
          className="ui-tooltip-anchor"
+         // React passes the card's events (a portal) through this span too: entering the card cancels a pending close.
          onPointerEnter={(event) => {
-            if (event.pointerType !== 'touch') {
+            if (event.pointerType === 'touch') {
+               return;
+            }
+
+            if (open) {
+               window.clearTimeout(timerRef.current);
+            } else {
                openAfter(delay);
             }
          }}
-         onPointerLeave={close}
-         onPointerDown={close}
+         onPointerLeave={closeSoon}
+         onPointerDown={(event) => {
+            // A press in the card (to select its text) keeps it; a press on the trigger closes it.
+            if (!inBubble(event.target)) {
+               close();
+            }
+         }}
          onFocus={(event) => {
             if (event.target instanceof Element && event.target.matches(':focus-visible')) {
                openAfter(0);
             }
          }}
-         onBlur={close}
+         onBlur={() => {
+            if (!(hoverable && overBubbleRef.current)) {
+               close();
+            }
+         }}
       >
          {cloneElement(children as React.ReactElement<{ 'aria-describedby'?: string }>, {
             'aria-describedby': open ? id : undefined,
@@ -170,6 +217,13 @@ export function Tooltip({
                     className={cx('ui-tooltip', `ui-tooltip--${variant}`, position && 'is-placed')}
                     data-side={position?.side ?? side}
                     style={position ? { top: position.top, left: position.left } : { top: 0, left: 0 }}
+                    onPointerEnter={hoverable ? () => {
+                       overBubbleRef.current = true;
+                       window.clearTimeout(timerRef.current);
+                    } : undefined}
+                    onPointerLeave={hoverable ? () => {
+                       overBubbleRef.current = false;
+                    } : undefined}
                  >
                     {content}
                  </div>,

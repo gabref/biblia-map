@@ -64,6 +64,45 @@ let storeReady = false;
 const late = new Set<MessagePart>();
 let version = 0;
 
+/** Late parts (and a failed core) are fetched again when the browser is back online and after a growing wait. */
+const RETRY_FIRST_MS = 4_000;
+const RETRY_LIMIT = 6;
+let retries = 0;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+
+function scheduleRetry(): void {
+   if (retryTimer !== undefined || retries >= RETRY_LIMIT) return;
+
+   retryTimer = setTimeout(() => {
+      retryTimer = undefined;
+      retryLate();
+   }, RETRY_FIRST_MS * 2 ** retries);
+   retries += 1;
+}
+
+/** Fetches again what the UI is showing without: late parts (keys, or English standing in) and a failed core. */
+function retryLate(): void {
+   const locales = new Set([ getRenderedLocale(), getLocale() ]);
+   const attempts = [ ...late ].flatMap((part) => [ ...locales ]
+      .filter((locale) => !isPartLoaded(locale, part))
+      .map((locale) => loadPart(locale, part)));
+
+   if (getRenderedLocale() !== getLocale()) syncRendered();
+
+   if (attempts.length === 0) return;
+
+   Promise.all(attempts).then(() => {
+      retries = 0;
+   }, scheduleRetry);
+}
+
+function onOnline(): void {
+   retries = 0;
+   clearTimeout(retryTimer);
+   retryTimer = undefined;
+   retryLate();
+}
+
 export function getMessagesVersion(): number {
    return version;
 }
@@ -162,7 +201,10 @@ export function loadMessages(part: LazyMessagePart, { use = true }: LoadMessages
 
    return Promise.all(
       [ ...locales ].map((locale) => loadPart(locale, part).catch((error: unknown) => {
-         if (use) late.add(part);
+         if (use) {
+            late.add(part);
+            scheduleRetry();
+         }
 
          if (locale === DEFAULT_LOCALE) throw error;
 
@@ -192,16 +234,32 @@ function syncRendered(): void {
    }
 
    // Keep showing the previous language while the parts load. If one fails but the target's core is in, English
-   // stands in for it and the switch goes ahead; a failed core (offline) leaves the old language in place.
+   // stands in for it and the switch goes ahead; with no English part either (or for English itself), the switch
+   // goes ahead anyway and the part is fetched again later. A failed core (offline) leaves the old language in place.
    loadLocale(target).catch(() => {
-      if (target === DEFAULT_LOCALE || !isLocaleLoaded(target)) return;
+      scheduleRetry();
+
+      if (!isLocaleLoaded(target)) return;
 
       const missing = [ ...wanted ].filter((part) => !isPartLoaded(target, part) && !hasStandIn(target, part));
 
       missing.forEach((part) => late.add(part));
 
-      Promise.all(missing.map((part) => standIn(target, part))).then(syncRendered, () => undefined);
+      if (target === DEFAULT_LOCALE) {
+         switchTo(target);
+         return;
+      }
+
+      Promise.all(missing.map((part) => standIn(target, part))).then(syncRendered, () => switchTo(target));
    });
+}
+
+/** Renders `target` although a part is missing: the reader asked for this language, and the old one lacks it too. */
+function switchTo(target: Locale): void {
+   if (getLocale() === target && rendered !== target) {
+      rendered = target;
+      notify();
+   }
 }
 
 function ensureStore(): void {
@@ -211,6 +269,8 @@ function ensureStore(): void {
 
    storeReady = true;
    subscribeLocale(syncRendered);
+
+   if (typeof window !== 'undefined') window.addEventListener('online', onOnline);
 }
 
 /** Locale the UI is rendered in: the requested one once loaded (see the module comment). */
@@ -252,6 +312,9 @@ export async function initI18n(): Promise<Locale> {
       await loadPart(locale, 'core');
    } catch {
       await loadPart(DEFAULT_LOCALE, 'core').catch(() => undefined);
+
+      // English stands in for the whole shell: render it as English, with English plural rules.
+      if (isLocaleLoaded(DEFAULT_LOCALE)) rendered = DEFAULT_LOCALE;
    }
 
    syncRendered();

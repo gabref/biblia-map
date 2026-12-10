@@ -8,6 +8,7 @@ import { rankBookPairs, testamentFlows, type BookPair, type PairFlow } from '../
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useOverflowEdges } from '../../hooks/useOverflowEdges';
+import { prefersReducedMotion } from '../../lib/motion';
 import { useT } from '../../i18n';
 import { cx } from '../../lib/cx';
 import { navigate } from '../../routing/routes';
@@ -76,7 +77,7 @@ export function QuotationFlows({ datasetId, books, kind, location, lang }: Insig
       const box = element.getBoundingClientRect();
 
       if (box.top < 0 || box.top > window.innerHeight * 0.6) {
-         element.scrollIntoView({ block: 'start', behavior: 'smooth' });
+         element.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       }
    }, [ pairKey ]);
 

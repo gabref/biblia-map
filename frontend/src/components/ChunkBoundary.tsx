@@ -11,6 +11,8 @@ interface ChunkRecord {
    reset(): void;
    /** Its file answered 404 or HTML: deleted by a deploy, only a reload (new file names) can get past it. */
    gone: boolean;
+   /** The check of the file after the last failure: settles once `gone` is known (the note relabels its button). */
+   probed: Promise<void>;
 }
 
 /** The errors a `retryableLazy` download rejected with, and their chunk: the boundary decides from the error it caught. */
@@ -20,21 +22,26 @@ function chunkOf(error: unknown): ChunkRecord | undefined {
    return typeof error === 'object' && error !== null ? chunkErrors.get(error) : undefined;
 }
 
+/** Lets the chunk that failed with `error` load again on its next render: for a small boundary of its own. */
+export function resetChunk(error: unknown): void {
+   chunkOf(error)?.reset();
+}
+
 /**
  * After a failed download, asks for the file once more: a 404 or an HTML page means a deploy removed it. Only a file of
  * this site: a URL on another host in the message is not ours to request.
  */
-function probe(error: Error, chunk: ChunkRecord): void {
+function probe(error: Error, chunk: ChunkRecord): Promise<void> {
    const named = /(https?:\/\/[^\s'"]+\.(?:js|css))/.exec(error.message)?.[1];
-   if (!named || typeof fetch !== 'function' || offline()) return;
+   if (!named || typeof fetch !== 'function' || offline()) return Promise.resolve();
    let url: URL;
    try {
       url = new URL(named, location.href);
    } catch {
-      return;
+      return Promise.resolve();
    }
-   if (url.origin !== location.origin) return;
-   fetch(url.href, { method: 'HEAD', cache: 'no-store' }).then(response => {
+   if (url.origin !== location.origin) return Promise.resolve();
+   return fetch(url.href, { method: 'HEAD', cache: 'no-store' }).then(response => {
       if (!response.ok || (response.headers.get('content-type') ?? '').includes('html')) chunk.gone = true;
    }, () => undefined);
 }
@@ -56,7 +63,7 @@ export function retryableLazy<T extends ComponentType<any>>(load: () => Promise<
    { eager = false }: { eager?: boolean } = {}): ChunkComponent<ComponentProps<T>> {
    let Loaded: T | null = null;
    let pending: Promise<{ default: T }> | null = null;
-   const record: ChunkRecord = { reset: () => { if (!Loaded) Lazy = lazy(attempt); }, gone: false };
+   const record: ChunkRecord = { reset: () => { if (!Loaded) Lazy = lazy(attempt); }, gone: false, probed: Promise.resolve() };
    const attempt = () => pending ??= load().then(module => {
       Loaded = module.default;
       return module;
@@ -64,7 +71,7 @@ export function retryableLazy<T extends ComponentType<any>>(load: () => Promise<
       pending = null;
       const tagged = error instanceof Error ? error : new Error(String(error));
       chunkErrors.set(tagged, record);
-      probe(tagged, record);
+      record.probed = probe(tagged, record);
       throw tagged;
    });
    let Lazy = lazy(attempt);
@@ -138,9 +145,23 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
    state: ChunkBoundaryState = { failed: false, error: null, attempt: 0, retried: null };
    private start = createRef<HTMLSpanElement>();
    private focusPending = false;
+   private mounted = false;
 
    static getDerivedStateFromError(error: unknown): Partial<ChunkBoundaryState> {
       return { failed: true, error };
+   }
+
+   componentDidMount(): void {
+      this.mounted = true;
+   }
+
+   /** The file check can find the chunk gone after the note is up: render again so the button names what it will do. */
+   componentDidCatch(error: unknown): void {
+      const chunk = chunkOf(error);
+      if (!chunk) return;
+      void chunk.probed.then(() => {
+         if (this.mounted && chunk.gone && this.state.error === error) this.forceUpdate();
+      });
    }
 
    componentDidUpdate(prev: ChunkBoundaryProps): void {
@@ -151,6 +172,7 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
    }
 
    componentWillUnmount(): void {
+      this.mounted = false;
       if (this.state.failed) chunkOf(this.state.error)?.reset();
    }
 

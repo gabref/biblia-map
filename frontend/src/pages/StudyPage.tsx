@@ -214,7 +214,7 @@ function CollectionsPanel({ params }: { params: RouteParams }): React.ReactEleme
                title={t('study.collections.emptyTitle')}
                description={t(touch ? 'study.collections.emptyBodyTouch' : 'study.collections.emptyBody')}
                action={(
-                  <Button variant="primary" size="sm" onClick={() => navigate(verseHref(DEFAULT_VERSE, params))}>
+                  <Button variant="primary" onClick={() => navigate(verseHref(DEFAULT_VERSE, params))}>
                      {t('study.collections.emptyAction')}
                   </Button>
                )}

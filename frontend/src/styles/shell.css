@@ -676,7 +676,8 @@
          align-content: center;
          gap: 3px;
          min-height: 3.25rem;
-         padding: var(--space-1) 2px;
+         /* No side padding: the tabs touch anyway, and at 360px "Mio studio" (55px) then fits on one line. */
+         padding: var(--space-1) 0;
          font-size: var(--text-2xs);
          font-weight: 600;
          line-height: 1.15;

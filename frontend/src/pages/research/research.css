@@ -119,4 +119,6 @@
    .research-controls .ui-chip { min-height: var(--tap-min); padding-inline: var(--space-3); }
    .research-related { min-height: var(--tap-min); }
    .research-empty button { min-height: var(--tap-min); }
+   /* Source links: a one-line link plus 12px above and below is a 44px target; the rows move apart to fit. */
+   .research-aside .tl-sources a { display: inline-block; max-width: 100%; padding-block: 12px; }
 }

@@ -7,7 +7,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-import { useLocale, useT } from '../../i18n';
+import { formatDateIn, useLocale, useT, type Locale } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
 import type { ResearchPageProps } from '../../routing/pageRegistry';
 import { bookNumberFromSlug, contributeHref, navigate, researchHref, researchSubmitHref, useRoute, type RouteParams } from '../../routing/routes';
@@ -39,6 +39,11 @@ interface ArticleProps {
 const kinds: readonly ResearchKindFilter[] = ['all', 'chapter', 'event', 'person', 'prophecy', 'other'];
 
 /** The list's search text and kind filter live in the URL (`q`, `kind`), so Back restores them. */
+/** An article's "YYYY-MM-DD" in the reader's language ("Dec 5, 2026", "5 dic 2026"); the date itself, in UTC. */
+function articleDate(iso: string, locale: Locale): string {
+   return formatDateIn(locale, iso, { dateStyle: 'medium', timeZone: 'UTC' }) || iso;
+}
+
 function useListState(): { query: string; kind: ResearchKindFilter } {
    useRoute();
    const search = new URLSearchParams(window.location.search);
@@ -76,7 +81,7 @@ function ArticleList({ index, article, params }: { index: ResearchIndex; article
          <span className="research-bar" style={{ background: book ? chapterColor(book) : 'var(--ink-3)' }} />
          <span className="research-row-text">
             <strong>{txt(summary.title, locale)}</strong>
-            <small>{t(entry ? entryKindKey(entry.kind) : 'research.kind.other')} · <time dateTime={summary.updated}>{summary.updated}</time></small>
+            <small>{t(entry ? entryKindKey(entry.kind) : 'research.kind.other')} · <time dateTime={summary.updated}>{articleDate(summary.updated, locale)}</time></small>
             <ReviewMark review={summary.review} />
          </span>
       </button>;
@@ -143,7 +148,7 @@ function ArticleAside({ index, article, params }: ArticleProps & { index: Resear
          <h2 className="eyebrow">{t('research.details')}</h2>
          <dl>
             <dt>{t('research.id')}</dt><dd className="mono">{article.id}</dd>
-            <dt>{t('research.updated')}</dt><dd><time dateTime={article.updated}>{article.updated}</time></dd>
+            <dt>{t('research.updated')}</dt><dd><time dateTime={article.updated}>{articleDate(article.updated, locale)}</time></dd>
             <dt>{t('research.review')}</dt><dd>{article.review === 'pending' ? <ReviewMark review={article.review} />
                : article.reviewedBy ? t('timeline.entry.reviewedBy', { name: article.reviewedBy }) : t('research.verified')}</dd>
             <dt>{t('timeline.entry.sources')}</dt><dd><SourceList sources={article.sources} params={params} /></dd>

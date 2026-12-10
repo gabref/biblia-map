@@ -420,3 +420,19 @@ it('the overview names the selected person, the line\'s ends and only the highli
    const names = [ ...document.querySelectorAll('.gen-person text') ].map(text => text.textContent);
    expect(names).toEqual([ 'Name a', 'Name d' ]);
 });
+
+it('keeps clear of a forced overview name even when it overlaps another forced one (round 5 re-review m-r5-2)', () => {
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 700, 500) : new DOMRect();
+   });
+   const node = (id: string, row: number, y: number) => ({ id, person: { ...people.people[0], name: { en: 'Name ' + id } }, row, lane: 0,
+      x: 100, y, onTimeline: true, lit: true });
+   // D is selected and last, A first: both forced, overlapping. B overlaps only A.
+   const nodes = [ node('a', 0, 610), node('b', 1, 625), node('d', 3, 600) ];
+   render(<TreeCanvas layout={{ width: 800, height: 2000, colW: 150, rowH: 30, nodes, links: [], pills: [], spouses: [] }}
+      selected="d" name="Name d" summary="Overview" select={vi.fn()} toggleRun={vi.fn()} />);
+   for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
+   expect(parseInt(document.querySelector('.gen-zoom')!.textContent!)).toBeLessThan(60);
+   const names = [ ...document.querySelectorAll('.gen-person text') ].map(text => text.textContent);
+   expect(names).toEqual([ 'Name a', 'Name d' ]);
+});

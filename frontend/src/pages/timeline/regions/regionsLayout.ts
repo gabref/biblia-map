@@ -206,6 +206,16 @@ export const AXIS_WIDTH = 946;
 /** Height of the year strip over the first lane; selected years' extra label rows add to it. */
 export const HEADER = 32;
 
+/** A label cut with "…" to fit `max` viewBox units (the `textWidth` estimate); '' when not even one letter fits. */
+export function fitText(text: string, max: number, px = 11): string {
+   if (textWidth(text, px) <= max) return text;
+   for (let n = text.length - 1; n > 0; n--) {
+      const cut = text.slice(0, n).trimEnd() + '…';
+      if (textWidth(cut, px) <= max) return cut;
+   }
+   return '';
+}
+
 /** The eras with both bounds, for the era-weighted full view. */
 export function regionEras(store: TimelineStore): EraSpan[] {
    return store.eras().flatMap(era => {
@@ -422,13 +432,16 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    }
 
    const labels = createRowPacker();
+   // The "Kings of …" gutter label sits on the kings row, never on the lane name's line (R2-10).
+   if (lane.kings.length && y + 7 - row.y < 24) y += 14;
    used = 0;
    for (const king of [...lane.kings].sort((a, b) => a.bounds.lo - b.bounds.lo)) {
       const { x1, x2 } = pixelRange(scale, king.bounds);
       const name = txt(king.person.name, locale), width = textWidth(name);
       const inside = width + 6 < x2 - x1;
-      const labelX = inside ? x1 + 3 : Math.max(scale.mainStart, Math.min(scale.mainEnd - width, (x1 + x2 - width) / 2));
-      const slot = inside ? 0 : labels.place(labelX, labelX + width, 3, 4);
+      // A name inside its bar starts at the bar; one below is centred under it (labelX is then the centre, R2-16).
+      const labelX = inside ? x1 + 3 : Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (x1 + x2) / 2));
+      const slot = inside ? 0 : labels.place(labelX - width / 2, labelX + width / 2, 3, 4);
       row.kings.push({ ...king, x1, x2, y: y + 7, label: slot < 0 ? '' : name, labelX, labelY: y + (inside ? 11 : 26 + slot * 12), inside });
       if (!inside) used = Math.max(used, slot + 1);
    }
@@ -558,7 +571,8 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
          const fromY = start.family.top + start.mark.y, toY = end.family.top + end.mark.y;
          for (const family of families) {
             if (family.top > Math.max(fromY, toY) || family.top + family.height < Math.min(fromY, toY)) continue;
-            family.connections.push({ person, fromX: start.mark.x2, toX: end.mark.x1, fromY: fromY - family.top, toY: toY - family.top });
+            // A later period that starts before the earlier one ends still curves forward (R2-17).
+            family.connections.push({ person, fromX: start.mark.x2, toX: Math.max(end.mark.x1, start.mark.x2 + 6), fromY: fromY - family.top, toY: toY - family.top });
          }
       }
    }

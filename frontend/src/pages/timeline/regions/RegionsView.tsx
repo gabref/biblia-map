@@ -225,9 +225,9 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       const touchesSelection = selectedId && (family.connections.some(c => c.person.id === selectedId) ||
          family.rows.some(row => row.chapters.some(({ chapter }) => chapter.writers.includes(selectedId))
             || row.kings.some(k => k.person.id === selectedId) || row.periods.some(p => p.person.id === selectedId)));
-      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks }}
+      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks, yearSource, yearKey, year }}
          selected={touchesSelection ? selectedId : null} />;
-   }), [families, store, scale, span, selectedId, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks]);
+   }), [families, store, scale, span, selectedId, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks, yearSource, yearKey, year]);
    // The flag can be dragged on phones, touch screens and when the year is pinned (R2-4); on desktop in follow mode its
    // handle would sit under the pointer. A drag pins the year; the URL follows once the drag rests.
    const dragCommit = useRef(0);

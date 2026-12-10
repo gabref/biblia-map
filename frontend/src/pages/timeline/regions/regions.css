@@ -14,8 +14,27 @@
 .regions-chart { touch-action: pan-y; user-select: none; }
 .regions-lane { position: relative; }
 .regions-drawing { display: block; width: 100%; height: auto; overflow: hidden; fill: var(--ink); font-size: 11px; }
+/* Text colours (R2-7): names take their bar's colour mixed with ink; events and ticks are soft; a child lane is ink-2. */
+.regions-drawing text.regions-soft { fill: var(--ink-3); }
+.regions-drawing text.regions-lane-child { fill: var(--ink-2); }
+.regions-drawing g.regions-period > text.regions-name { fill: color-mix(in oklab, var(--bar) 68%, var(--ink)); }
+.regions-drawing g.regions-king > text.regions-name,
+.regions-drawing text.regions-kings-label { fill: color-mix(in oklab, var(--canon-history) 68%, var(--ink)); }
+.regions-drawing g[data-selected] > text.regions-name { fill: var(--select); }
+/* Who is not alive at the cursor year steps back (R2-6, prototype: bars .62 / kings .6, names 46 % colour + ink-3). */
+.regions-drawing g.regions-period:not([data-live]):not([data-selected]) > .regions-bar { opacity: .62; }
+.regions-drawing g.regions-king:not([data-live]):not([data-selected]) > .regions-bar { opacity: .6; }
+.regions-drawing g.regions-period:not([data-live]):not([data-selected]) > text.regions-name { fill: color-mix(in oklab, var(--bar) 46%, var(--ink-3)); }
+.regions-drawing g.regions-king:not([data-live]):not([data-selected]) > text.regions-name { fill: color-mix(in oklab, var(--canon-history) 46%, var(--ink-3)); }
+/* Names inside a king's bar (R2-16) and chapter numbers (R2-15): background ink, no halo. */
+.regions-drawing text.regions-in-bar { fill: var(--bg); stroke: none; }
 .regions-drawing text.regions-in-bar.regions-selected-king { fill: var(--on-select); stroke: none; }
-.regions-drawing text.regions-number { font-size: 11px; font-weight: 700; }
+.regions-drawing text.regions-number { font-size: 11px; font-weight: 700; fill: var(--bg); stroke: none; pointer-events: none; }
+.regions-drawing .regions-dot-hover { display: none; pointer-events: none; }
+.regions-drawing g[data-hover] > .regions-dot-hover { display: inline; }
+@media (hover: hover) {
+   .regions-drawing g.regions-period:hover > rect.regions-row-hit { fill: color-mix(in oklab, var(--ink) 10%, transparent); }
+}
 .regions-hit, .regions-person-row { cursor: pointer; }
 .regions-event-hit {
    position: absolute; transform: translateY(-50%); min-width: 8px; padding: 0;

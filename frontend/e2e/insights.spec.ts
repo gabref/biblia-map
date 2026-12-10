@@ -78,11 +78,32 @@ test.describe('insights', () => {
          const read = panel.locator('.ins-hm__readout').getByRole('link', { name: 'Read Genesis 3' });
 
          expect((await read.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+         await expect(panel.locator('.ins-hm__readout').getByRole('link', { name: 'Genesis profile' })).toBeVisible();
          await read.click();
       }
 
       await expect(page).toHaveURL(/\/read\/genesis\/3(\?|#|$)/);
       await expect(page.locator('main h1')).toHaveText('Genesis 3');
+   });
+
+   test('on phones a tap on a heatmap book name selects the book; the read-out opens its profile', async ({ page }, testInfo) => {
+      test.skip(!isMobileProject(testInfo), 'phone layout');
+
+      await gotoReady(page, '/insights?tab=heatmap');
+
+      const panel = page.getByRole('tabpanel', { name: 'Chapter heatmap' });
+      const name = panel.getByRole('link', { name: 'Exodus', exact: true });
+
+      await name.tap();
+      await expect(page).toHaveURL(/[?&]tab=heatmap/);
+      await expect(name).toHaveAttribute('aria-current', 'true');
+
+      const links = panel.locator('.ins-hm__readout').getByRole('link');
+
+      await expect(links).toHaveText([ 'Exodus profile' ]);
+      expect((await links.first().boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      await links.first().tap();
+      await expect(page).toHaveURL(/\/book\/exodus/);
    });
 
    test('the books graph defaults to the matrix on phones', async ({ page }, testInfo) => {

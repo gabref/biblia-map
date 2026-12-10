@@ -642,7 +642,7 @@ export const en = {
    'insights.heatmap.cell.count': '{chapter}: {value} references (cited {incoming}, cites {outgoing})',
    'insights.heatmap.cell.perVerse': '{chapter}: {value} references per verse (cited {incoming}, cites {outgoing})',
    'insights.heatmap.hint': 'One square per chapter, in order; every tenth chapter has a tick. Select a square to read the chapter, or a book name for its profile.',
-   'insights.heatmap.hintTouch': 'One square per chapter, in order; every tenth chapter has a tick. Tap a square to see its references and open the chapter, or a book name for its profile.',
+   'insights.heatmap.hintTouch': 'One square per chapter, in order; every tenth chapter has a tick. Tap a square or a book name: the buttons under the book open the chapter or the book’s profile.',
    'insights.flows.title': 'Which books cite which',
    'insights.flows.description': 'Books on the left cite books on the right. Band width is the number of references.',
    'insights.flows.direction.label': 'Direction',

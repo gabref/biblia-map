@@ -26,6 +26,13 @@ import { parsePairParam } from './flows';
  */
 export const TOUCH_QUERY = '(max-width: 760px), (pointer: coarse)';
 
+/**
+ * Screens without hover (phones, touch tablets): a tap on a small chart mark selects it and a
+ * read-out holds the real 44px controls. Width alone does not switch this on: a narrow desktop
+ * window keeps hover tooltips and links that navigate.
+ */
+export const TAP_QUERY = '(hover: none)';
+
 export type InsightsTab = 'overview' | 'chord' | 'hubs' | 'heatmap' | 'flows' | 'clusters';
 
 export const INSIGHTS_TABS: readonly InsightsTab[] = [ 'overview', 'chord', 'hubs', 'heatmap', 'flows', 'clusters' ];
@@ -118,7 +125,7 @@ export function pairUrl(source: number, target: number, location: Pick<InsightsL
    });
 }
 
-function isPlainLeftClick(event: React.MouseEvent<HTMLAnchorElement>): boolean {
+export function isPlainLeftClick(event: React.MouseEvent<Element>): boolean {
    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 

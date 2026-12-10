@@ -49,6 +49,10 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
    }
    // Today, in the selection colour (prototype "oggi"): placed first so it is always there.
    place(layout.time(new Date().getFullYear()), 22, translate(locale, 'timeline.entry.today'), 'var(--select)');
+   // The zones after the Bible's time, with the gap's length (prototype): before the other labels, so they always show.
+   place(1.015, 28, translate(locale, 'timeline.spiral.gapYears'));
+   place(1.07, 30, translate(locale, 'timeline.zone.modern'));
+   place(1.15, 30, translate(locale, 'timeline.zone.future'));
    if (labels.has('books')) for (const { book, t } of layout.books) place(t, 35, bookName(book, locale) ?? String(book), chapterColor(book));
    if (labels.has('events')) for (const { event, year } of layout.events) {
       if (event.importance === 'major') place(layout.time(year), -12, txt(event.short ?? event.title, locale));
@@ -59,9 +63,6 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
    if (labels.has('years')) {
       spiralYearLabels(spiralTickYears(ticks), locale, (year, text) => place(layout.time(year), -9, text));
    }
-   place(1.015, 28, translate(locale, 'timeline.spiral.gapYears'));
-   place(1.07, 30, translate(locale, 'timeline.zone.modern'));
-   place(1.15, 30, translate(locale, 'timeline.zone.future'));
    return placed;
 }
 

@@ -354,7 +354,7 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                      <BarRow
                         key={verse.verseId}
                         rank={index + 1}
-                        label={<VerseLink verse={verse} params={location.carry} className="ins-link t-ref" />}
+                        label={<VerseLink verse={verse} params={location.carry} preview={{ datasetId }} className="ins-link t-ref" />}
                         value={verse.count}
                         max={citingVerses[0]?.count ?? 0}
                         color="var(--outgoing)"

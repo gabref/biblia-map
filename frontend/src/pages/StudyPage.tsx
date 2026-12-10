@@ -52,7 +52,7 @@ export function StudyPage({ datasetId }: StudyPageProps = {}): React.ReactElemen
          {collectionId ? (
             <CollectionView key={collectionId} collectionId={collectionId} datasetId={activeDataset} params={linkParams} />
          ) : (
-            <StudyOverview params={linkParams} />
+            <StudyOverview params={linkParams} datasetId={activeDataset} />
          )}
       </div>
    );
@@ -83,7 +83,7 @@ function StorageBanner(): React.ReactElement | null {
    );
 }
 
-function StudyOverview({ params }: { params: RouteParams }): React.ReactElement {
+function StudyOverview({ params, datasetId }: { params: RouteParams; datasetId: string }): React.ReactElement {
    const t = useT();
 
    return (
@@ -96,10 +96,10 @@ function StudyOverview({ params }: { params: RouteParams }): React.ReactElement 
          <div className="study-grid">
             <div className="study-grid__main">
                <CollectionsPanel params={params} />
-               <NotesPanel params={params} />
+               <NotesPanel params={params} datasetId={datasetId} />
             </div>
             <div className="study-grid__side">
-               <HistoryPanel params={params} />
+               <HistoryPanel params={params} datasetId={datasetId} />
                <BackupPanel />
             </div>
          </div>
@@ -226,7 +226,8 @@ function CollectionsPanel({ params }: { params: RouteParams }): React.ReactEleme
 
 const HISTORY_PREVIEW = 12;
 
-function HistoryPanel({ params }: { params: RouteParams }): React.ReactElement {
+/** Rows print only the reference, so each link previews the verse text on hover (in the edition it was read in). */
+function HistoryPanel({ params, datasetId }: { params: RouteParams; datasetId: string }): React.ReactElement {
    const t = useT();
    const { toast } = useToast();
    const { entries } = useHistory();
@@ -273,7 +274,12 @@ function HistoryPanel({ params }: { params: RouteParams }): React.ReactElement {
 
                      return (
                         <li key={entry.key} className="study-history__item">
-                           <VerseLink verse={ref} params={{ ...params, ...(entry.datasetId ? { ds: entry.datasetId } : {}) }} className="study-history__link t-ref" />
+                           <VerseLink
+                              verse={ref}
+                              params={{ ...params, ...(entry.datasetId ? { ds: entry.datasetId } : {}) }}
+                              preview={{ datasetId: entry.datasetId ?? datasetId }}
+                              className="study-history__link t-ref"
+                           />
                            <span className="study-history__meta">
                               <time dateTime={new Date(entry.visitedAt).toISOString()}>{relativeTime(entry.visitedAt)}</time>
                               {entry.datasetId ? <span className="t-mono">{entry.datasetId}</span> : null}
@@ -296,7 +302,8 @@ function HistoryPanel({ params }: { params: RouteParams }): React.ReactElement {
    );
 }
 
-function NotesPanel({ params }: { params: RouteParams }): React.ReactElement {
+/** The note is the reader's text, not the verse's: the reference previews the verse on hover. */
+function NotesPanel({ params, datasetId }: { params: RouteParams; datasetId: string }): React.ReactElement {
    const t = useT();
    const notes = useNotes();
    const items = (Object.entries(notes) as Array<[ VerseKey, { text: string; updatedAt: number } ]>)
@@ -319,7 +326,7 @@ function NotesPanel({ params }: { params: RouteParams }): React.ReactElement {
                   return ref ? (
                      <li key={key} className="study-notes__item">
                         <div className="study-notes__head">
-                           <VerseLink verse={ref} params={params} className="t-ref" />
+                           <VerseLink verse={ref} params={params} preview={{ datasetId }} className="t-ref" />
                            <time className="study-notes__time" dateTime={new Date(note.updatedAt).toISOString()}>{relativeTime(note.updatedAt)}</time>
                         </div>
                         <p className="study-notes__text">{note.text}</p>

@@ -5,9 +5,10 @@ import type { PaletteKey, PersonRole } from '../contract';
 export function paletteVar(key: PaletteKey | 'neutral' | null): string {
    return key && key !== 'neutral' ? `var(--tl-${key})` : 'var(--ink-2)';
 }
+/** A chapter's canon-section colour (as in Insights), in three shades so neighbouring books part. */
 export function chapterColor(book: number): string {
    const section = canonSection(book);
-   const base = section.id === 'prophets' ? paletteVar('c4') : section.color;
+   const base = section.color;
    const shade = (book - section.first) % 3;
    return shade ? `color-mix(in oklab, ${base} 70%, var(--${shade === 1 ? 'ink' : 'bg'}))` : base;
 }

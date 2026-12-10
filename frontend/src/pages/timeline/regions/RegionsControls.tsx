@@ -1,6 +1,5 @@
 import { useLocale, useT } from '../../../i18n';
 import type { Region, SetId } from '../../../timeline/contract';
-import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { windowLabel } from '../../../timeline/scale/windows';
 import { DotLegend, LegendDisclosure, roleLegend } from '../../../timeline/ui/DotLegend';
@@ -66,7 +65,7 @@ export function RegionsLegends(): React.ReactElement {
       <DotLegend title={t('timeline.legend.roles')} items={[ ...roleLegend(t), { label: t('timeline.legend.selected'), color: 'var(--select)', shape: 'bar' } ]} />
       <div className="tl-legend"><strong>{t('timeline.regions.shape.title')}</strong>
          {([ 'solid', 'hollow', 'line', 'uncertain', 'move', 'chapter', 'event', 'intensity' ] as const).map(shape => <span key={shape}>
-            <i aria-hidden="true" className={'regions-key-' + shape} style={shape === 'chapter' ? { background: paletteVar('c4') } : undefined} />
+            <i aria-hidden="true" className={'regions-key-' + shape} style={shape === 'chapter' ? { background: 'var(--ink-2)' } : undefined} />
             {t(shape === 'uncertain' ? 'timeline.legend.uncertain' : `timeline.regions.shape.${shape}`)}
          </span>)}
       </div>

@@ -42,11 +42,12 @@ export function HoverCard({ x, y, viewWidth, viewHeight, children }: {
    const viewport = document.documentElement.clientWidth;
    const pointer = Math.min(Math.max(origin.left + x, 0), viewport);
    const flip = pointer > 0.72 * viewport;
+   // A flipped card is anchored by its right edge: anchored by `left` and translated, its shrink-to-fit width would be
+   // the strip between the pointer and the viewport's edge, one word per line near the edge.
    return <>
       <span ref={anchor} className="tl-pop-anchor" aria-hidden="true" />
       <div role="tooltip" className="tl-pop" style={{
-         left: flip ? pointer - 8 : pointer + 8,
-         transform: flip ? 'translateX(-100%)' : undefined,
+         ...flip ? { right: viewport - pointer + 8 } : { left: pointer + 8 },
          top: origin.top + Math.min(y + 8, viewHeight),
       }}>{children}</div>
    </>;

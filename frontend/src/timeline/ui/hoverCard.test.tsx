@@ -28,6 +28,8 @@ it('flips to the left of the pointer without depending on the viewport width', (
    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 1000 });
    render(<HoverCard x={900} y={0} viewWidth={1000} viewHeight={500}>Card</HoverCard>);
    const style = screen.getByRole('tooltip').style;
-   expect(style.left).toBe('892px');
-   expect(style.transform).toBe('translateX(-100%)');
+   // Anchored by its right edge, 8px left of the pointer, so its width does not shrink to the 100px left of the edge.
+   expect(style.right).toBe('108px');
+   expect(style.left).toBe('');
+   expect(style.transform).toBe('');
 });

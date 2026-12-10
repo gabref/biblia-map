@@ -498,7 +498,7 @@ export const en = {
 
    // ---- insights.* (E-D) ----
    'insights.title': 'Insights',
-   'insights.eyebrow': '{edition} reference graph',
+   'insights.eyebrow': 'References in the {edition}',
    'insights.description': 'Where Scripture is most interconnected: the verses, chapters and books that the references keep returning to. Everything here opens a verse, a chapter or a book.',
    'insights.tabs.label': 'Insights views',
    'insights.tab.overview': 'Overview',

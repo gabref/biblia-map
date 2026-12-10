@@ -44,7 +44,7 @@ const PAIR_PAGE = 12;
  * and a ranked list. Selecting a pair (here, in the chord, or on a book profile) lists the verse
  * pairs behind it; the selection lives in the URL (`?tab=flows&pair=40-23`).
  */
-export function QuotationFlows({ datasetId, books, kind, location }: InsightsPanelProps): React.ReactElement {
+export function QuotationFlows({ datasetId, books, kind, location, lang }: InsightsPanelProps): React.ReactElement {
    const t = useT();
    const drilldownRef = useRef<HTMLDivElement | null>(null);
    const flow: FlowChoice = (FLOW_CHOICES as readonly string[]).includes(location.flow ?? '')
@@ -196,6 +196,7 @@ export function QuotationFlows({ datasetId, books, kind, location }: InsightsPan
                      forward={matrix[pair.source - 1]?.[pair.target - 1] ?? 0}
                      backward={matrix[pair.target - 1]?.[pair.source - 1] ?? 0}
                      kind={kind}
+                     lang={lang}
                      location={{ ...location, flow }}
                   />
                ) : (
@@ -338,6 +339,7 @@ interface PairDrilldownProps {
    backward: number;
    kind: InsightsPanelProps['kind'];
    location: InsightsPanelProps['location'];
+   lang?: string;
 }
 
 /** The verse pairs behind one book-to-book link, with text, a page at a time. */
@@ -350,6 +352,7 @@ function PairDrilldown({
    backward,
    kind,
    location,
+   lang,
 }: PairDrilldownProps): React.ReactElement {
    const t = useT();
    const { data, error, showLoading } = useAsyncData(
@@ -439,7 +442,7 @@ function PairDrilldown({
                                  params={location.carry}
                                  className="ins-link t-ref"
                               />
-                              <VerseText text={sourceText} />
+                              <VerseText text={sourceText} lang={lang} />
                            </div>
                            <ArrowRight className="ins-pair-row__arrow" size={16} aria-label={t('insights.pair.cites')} />
                            <div className="ins-pair-row__side">
@@ -459,7 +462,7 @@ function PairDrilldown({
                                     <Chip size="sm">{t('insights.kind.crossref')}</Chip>
                                  ) : null}
                               </span>
-                              <VerseText text={targetText} continued={edge.targetEnd > edge.targetStart} />
+                              <VerseText text={targetText} lang={lang} continued={edge.targetEnd > edge.targetStart} />
                            </div>
                         </li>
                      );
@@ -483,7 +486,15 @@ function PairDrilldown({
    );
 }
 
-function VerseText({ text, continued }: { text: string | null | undefined; continued?: boolean }): React.ReactElement | null {
+function VerseText({
+   text,
+   continued,
+   lang,
+}: {
+   text: string | null | undefined;
+   continued?: boolean;
+   lang?: string;
+}): React.ReactElement | null {
    if (text === undefined) {
       return <Skeleton lines={2} />;
    }
@@ -493,7 +504,7 @@ function VerseText({ text, continued }: { text: string | null | undefined; conti
    }
 
    return (
-      <p className="ins-pair-row__text">
+      <p className="ins-pair-row__text" lang={lang}>
          {text}
          {continued ? ' …' : ''}
       </p>

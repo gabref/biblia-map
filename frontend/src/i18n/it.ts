@@ -493,7 +493,7 @@ export const it: Messages = {
 
    // ---- insights.* (E-D) ----
    'insights.title': 'Statistiche',
-   'insights.eyebrow': 'Grafo dei riferimenti · {edition}',
+   'insights.eyebrow': 'Riferimenti: {edition}',
    'insights.description': 'Dove la Bibbia è più collegata: i versetti, i capitoli e i libri a cui i riferimenti tornano più spesso. Ogni elemento apre un versetto, un capitolo o un libro.',
    'insights.tabs.label': 'Viste delle statistiche',
    'insights.tab.overview': 'Panoramica',

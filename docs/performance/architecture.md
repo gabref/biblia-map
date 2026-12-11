@@ -55,7 +55,7 @@ Counts from `manifest.json`: 2,880 people (340 major or normal, 2,540 minor), 22
 | File | Raw | Brotli | Parse (desktop) | Heap after parse | Loaded by |
 | --- | --- | --- | --- | --- | --- |
 | `people-minor.json` | 2,423 KB | 106 KB | 13–26 ms | **11.0 MB** | Genealogy first; other views on zoom-in, a minor id or search |
-| `checklists.json` | 1,378 KB | 166 KB | 6 ms | | internal Review page only |
+| `checklists.json` | ~1,490 KB | ~179 KB | 6 ms (prior build) | | Research admin only |
 | `chapters.json` | 822 KB | 15 KB | 4 ms | | Main, Regions, Spiral, Prophecies |
 | `people.json` | 453 KB | 37 KB | 2 ms | | every view except Prophecies and Research |
 | `core.json` | 203 KB | 25 KB | 0.7 ms | | every view |

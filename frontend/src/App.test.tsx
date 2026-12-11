@@ -170,12 +170,12 @@ describe('App routing', () => {
       expect(document.title).toBe('Contribute · BibliaMap');
    });
 
-   it('keeps the review page out of navigation', async () => {
+   it('shows the main Timeline on the old review URL', async () => {
       await renderAt('/timeline/review');
       const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
       expect(nav.queryByRole('link', { name: /review/i })).toBeNull();
-      expect(nav.queryByRole('link', { current: 'page' })).toBeNull();
-      expect(page()).toHaveTextContent('"view":"review"');
+      expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');
+      expect(page()).toHaveTextContent('"view":"main"');
    });
 
    it('opens a research article and carries the checked set across navigation', async () => {

@@ -3,7 +3,7 @@ import { manifest } from '../__fixtures__';
 import { mockTimelineFetch } from '../__fixtures__/testing';
 import { passageBucket } from './fnv';
 import {
-   clearTimelineCache, loadArticleBody, loadChecklists, loadPassages, loadSetFile, loadTimelineManifest, TimelineOutOfDateError,
+   clearTimelineCache, loadArticleBody, loadPassages, loadSetFile, loadTimelineManifest, TimelineOutOfDateError,
 } from './loader';
 
 beforeEach(clearTimelineCache);
@@ -53,15 +53,6 @@ it('loads only the selected article body with the hash in the research index', a
    expect(vi.mocked(fetch).mock.calls.at(-1)![0]).toBe(`/generated/timeline/checked/research/seventy-years.en.json?v=${article.bodies.en!.hash}`);
    expect(await loadArticleBody('checked', article, 'en')).toBe(body);
    expect(requests).toEqual([ 'manifest.json', 'checked/research/index.json', 'checked/research/seventy-years.en.json' ]);
-});
-
-it('shares the top-level checklists using the manifest hash', async () => {
-   const { requests } = mockTimelineFetch();
-   const file = await loadChecklists();
-   expect(file.lists).toHaveLength(5);
-   expect(await loadChecklists()).toBe(file);
-   expect(requests).toEqual([ 'manifest.json', 'checklists.json' ]);
-   expect(vi.mocked(fetch).mock.calls.at(-1)![0]).toBe(`/generated/timeline/checklists.json?v=${manifest.checklists.hash}`);
 });
 
 it('retries after a failed request', async () => {

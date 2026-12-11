@@ -40,8 +40,10 @@ test('narrow frame: description behind "About this view", view select, research 
    await expect(page).toHaveURL(url => url.pathname === '/timeline/map' && url.searchParams.get('set') === 'checked');
 });
 
-test('the review page is not in the navigation', async ({ page }) => {
-   await gotoReady(page, '/timeline/review');
+test('the old review URL opens the main timeline and keeps the selected set', async ({ page }) => {
+   await gotoReady(page, '/timeline/review?set=checked&list=people');
+   await expect(page).toHaveURL(url => url.pathname === '/timeline' && url.search === '?set=checked');
+   await expect(page.getByRole('heading', { name: 'Written → refers to', level: 1 })).toBeVisible();
    await expect(page.getByRole('navigation', { name: 'Pages' }).getByRole('link', { name: /review/i })).toHaveCount(0);
 });
 

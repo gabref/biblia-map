@@ -78,7 +78,7 @@ lists what changed.
 ```text
 frontend/public/generated/timeline/
   manifest.json                 always fetched first, revalidated every time; lists both sets
-  checklists.json               owner's research lists (internal review page only, §15)
+  checklists.json               owner's research lists (Research admin only, §15)
   all/                          set "all": every entry
   checked/                      set "checked": only reviewed entries (§15)
 ```
@@ -168,8 +168,7 @@ layout, so the manifest keeps version 3.
 `manifest.json` is the only file with a fixed URL and no hash. The page fetches it with
 `fetch(url, { cache: 'no-cache' })`, so it is revalidated on every visit (nginx serves
 `/generated/` with `max-age=3600`). The page fetches every data file of the reader's set at
-`/generated/timeline/<set>/<path>?v=<hash>`, and `checklists.json` at
-`/generated/timeline/checklists.json?v=<hash>`. The hash comes from the manifest, or from the
+`/generated/timeline/<set>/<path>?v=<hash>`. The hash comes from the manifest, or from the
 research index for bodies. File names stay stable, so git diffs stay readable. The query string
 changes exactly when the bytes change.
 
@@ -905,7 +904,6 @@ view, a minor file is also fetched whenever an id resolves to it ([§2.1](#21-mi
 | **Spiral** | `core`, `events`, `chapters`, `people` | none (the Spiral draws no minor entries) |
 | **Prophecies** | `core`, `prophecies`, `chapters`, `events` | `people` and `research/index` (idle) |
 | **Research** | `core`, `research/index` | the body of the selected article in the chosen language (on selection) |
-| **Review** (internal page) | `checklists.json` only | nothing until an item is opened. Then the `all` set's files that the item's entry resolves to ([§2.1](#21-minor-entries-and-resolving-an-id)), or the article body. |
 | **Genealogy** | `core`, `people`, `people-minor` | `research/index` (idle); passage bucket (on selection) |
 
 What each view reads, so that no view needs anything outside its files:
@@ -941,7 +939,7 @@ from the per-record sizes of `demo-data.json`, plus the new fields.
 | File | Rows | Raw | gz |
 | --- | --- | --- | --- |
 | `manifest.json` | both sets | 5 KB | 2 KB |
-| `checklists.json` | ~6,500 items in 5 lists | 1.4 MB | 250 KB |
+| `checklists.json` | ~5,600 items in 12 lists | 1.5 MB | 232 KB |
 | `core.json` | 30 regions, 150 groups, 300 places, 66 books, 20 lineages, 3,200 minor ids | 350 KB | 65 KB |
 | `chapters.json` | 1,189 | 750 KB | 75 KB |
 | `events.json` | 1,200 major/normal | 780 KB | 120 KB |
@@ -968,7 +966,6 @@ First screen per view (gz, raw in brackets):
 | Spiral | core, events, chapters, people | ~355 KB (2.5 MB) |
 | Prophecies | core, prophecies, chapters, events | ~300 KB (2.1 MB) |
 | Research | core, research/index | ~125 KB (650 KB) |
-| Review | checklists.json | ~250 KB (1.4 MB) |
 | Genealogy | core, people, people-minor | ~360 KB (2.25 MB) |
 
 Zooming in to the minor level adds about 275 KB gz (both minor files) to the time charts.
@@ -1114,7 +1111,7 @@ Each line is a decision this document had to take, with its reason.
     entry that wrote the link.
 43. **Unchecked chapters keep their row with every writing field emptied**, not only the dates:
     writers, place and `refersTo` come from the same unchecked research.
-44. **`checklists.json` outside the sets**: it serves the internal review page, and its `status`
+44. **`checklists.json` outside the sets**: it serves the Research admin, and its `status`
     must see unchecked entries.
 45. **Checklist `entry` falls back to the item's own `id`**: the CSV says that `id` is the id the
     entry takes, so a filled-in entry counts without editing the CSV twice.
@@ -1255,15 +1252,16 @@ timeline entry with that id exists. Otherwise there is none. Former ids are redi
 | `checked` | The entry exists and its effective `review` is `checked`. |
 
 **`checklists.json`**, at `timeline/checklists.json` beside the manifest, outside both sets.
-Only the internal review page loads it.
+Only the [Research admin](research-checklist.md) loads it, using a fresh same-origin request
+to `/generated/timeline/checklists.json`.
 
 ```ts
 {
   lists: ChecklistList[],                 // sorted by `list`, byte-wise
   counts: ChecklistCounts                 // over all lists
 }
-ChecklistList = { list: string, counts: ChecklistCounts, items: ChecklistItem[] }   // items in CSV order
-ChecklistCounts = { total: number, todo: number, pending: number, checked: number }
+ChecklistList = { list: string, counts: ChecklistCounts, items: ChecklistItem[] }   // CSV rows first, generated rows by id
+ChecklistCounts = { total: number, todo: number, pending: number, checked: number, entries: number, entriesChecked: number }
 ChecklistItem = {
   id: string, name: LangText, kind: string | null,
   firstRef: VerseRange[], otherRefs: VerseRange[], what: string | null, needsCheck: boolean,
@@ -1274,7 +1272,8 @@ ChecklistItem = {
 }
 ```
 
-`entry` is written without the `article:` prefix. `entryKind: "article"` says what it is.
+Article entries use the `article:<id>` key. The entry counts deduplicate linked ids per list
+and across all lists. The other counts are row counts.
 
 **Checks the compile step adds** (errors):
 
@@ -1288,7 +1287,8 @@ ChecklistItem = {
 
 ### 15.3 Review marks
 
-The internal review page writes `review-marks.json` (the reviewer downloads it). A CLI command of
+The Research admin exports saved ticks for pending entries in `review-marks.json` with an
+empty `unchecked` array. The CLI still supports the full format below. A CLI command of
 `bibliamap-timeline` reads it and writes `review = "checked"` / `"pending"` and `reviewedBy` into
 the source files.
 

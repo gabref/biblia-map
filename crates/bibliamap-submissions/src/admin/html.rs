@@ -134,6 +134,7 @@ pub fn csrf_field(csrf: &str) -> String {
 pub enum Section {
    Submissions,
    Credits,
+   Research,
    TrustedSites,
 }
 
@@ -152,12 +153,13 @@ pub fn admin_bar(csrf: &str, email: &str, current: Section) -> String {
       "<a class=\"skip\" href=\"#main\">Skip to content</a>\n\
        <header class=\"bar\">\n\
        <a class=\"brand\" href=\"/api/admin/\">{BRAND_MARK}<span class=\"brand-name\">BibliaMap</span> <span class=\"brand-tag\">admin</span></a>\n\
-       <nav class=\"bar-nav\" aria-label=\"Sections\">{}{}{}</nav>\n\
+       <nav class=\"bar-nav\" aria-label=\"Sections\">{}{}{}{}</nav>\n\
        <p class=\"bar-user\"><span class=\"bar-user-label\">Signed in as</span> <span class=\"bar-email\">{}</span></p>\n\
        <form class=\"bar-out\" method=\"post\" action=\"/api/admin/logout\">{}<button type=\"submit\" class=\"btn btn--ghost\">Log out</button></form>\n\
        </header>",
       link(Section::Submissions, "/api/admin/", "Submissions"),
       link(Section::Credits, "/api/admin/credits", "Credits"),
+      link(Section::Research, "/api/admin/research", "Research"),
       link(
          Section::TrustedSites,
          "/api/admin/trusted-sites",

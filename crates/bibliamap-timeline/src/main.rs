@@ -48,7 +48,7 @@ enum Command {
       #[arg(long, default_value = "frontend/public/generated/timeline")]
       out: PathBuf,
    },
-   /// Apply the review page's marks file to the sources.
+   /// Apply a review-marks file (the Research admin's Download ticks) to the sources.
    MarkChecked {
       marks: PathBuf,
       #[arg(long)]

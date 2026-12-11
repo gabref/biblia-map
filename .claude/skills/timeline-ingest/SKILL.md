@@ -16,7 +16,8 @@ disagree, the validator and that page win.
 
 Follow the [research rules](../../../docs/timeline/research-rules.md) for evidence, confidence
 and human review. Keep new entries pending. An agent never writes `review = "checked"` or
-signs `reviewedBy`. Only the owner or a reviewer the owner names marks an entry checked.
+signs `reviewedBy`. Only the owner ticks entries in the Research admin. Only `mark-checked`,
+run on the owner's export, writes `review = "checked"` or `reviewedBy`.
 Before adding an entry, inspect the file's `[defaults]`. For a new fulfilment, also inspect
 the parent prophecy, whose review fields take precedence over the file defaults. If the new
 entry would inherit `checked`, leave it unwritten and report the conflict to the owner.
@@ -582,7 +583,15 @@ inventing a field value. If you cannot make it clean, undo that one entry and re
 
 ## Report
 
-End with a report the owner can skim (Italian if the notes were in Italian):
+End with a report the owner can skim (Italian if the notes were in Italian). After an article
+ingest, add a section headed **You can tick**. List each entry the article actually supports
+once as `id — name — reference in the article`, using the `entry` IDs in the regenerated
+`frontend/public/generated/timeline/checklists.json` (including `article:<id>` for articles).
+Name the heading, paragraph or citation in the article that supports the entry. Say if there
+are no supported entries. Never tick, run `mark-checked`, or write `review = "checked"` or
+`reviewedBy`. See [Research checklist](../../../docs/timeline/research-checklist.md).
+
+Example:
 
 ```text
 Added (3)
@@ -601,6 +610,9 @@ To check
 - Italian spelling "Manasse"; refs chosen by me for manasseh-king-of-judah; no coordinates for place X
 Validator: cargo --offline timeline-check --strict → 0 errors, 0 warnings
 Compile: done
+You can tick
+- manasseh-king-of-judah — Manasseh — article section “Manasseh’s reign”, 2 Kings 21:1
 ```
 
-Every assertion from the notes appears in exactly one of these lists.
+Every assertion from the notes appears in exactly one of the filing sections. **You can tick**
+is a separate handoff for verification, not a filing category.

@@ -5,6 +5,7 @@ mod detail;
 pub mod html;
 mod labels;
 pub mod pages;
+mod research;
 pub mod session;
 
 pub use auth::{AdminError, create_admin};
@@ -41,6 +42,11 @@ pub fn router(state: AppState) -> Router<AppState> {
       .route("/trusted-sites", get(pages::trusted_sites))
       .route("/trusted-sites/add", post(pages::trusted_site_add))
       .route("/trusted-sites/remove", post(pages::trusted_site_remove))
+      .route("/research", get(research::page))
+      .route("/research.js", get(research::script))
+      .route("/research/marks", get(research::marks).post(research::mark))
+      .route("/research/forget", post(research::forget))
+      .route("/research/by", post(research::by))
       .route("/admin.css", get(html::stylesheet))
       .route("/login", get(auth::login_page).post(auth::login_submit))
       .route("/logout", post(auth::logout))
@@ -59,10 +65,9 @@ pub fn router(state: AppState) -> Router<AppState> {
 async fn admin_headers(req: Request, next: Next) -> Response {
    let mut res = next.run(req).await;
    let headers = res.headers_mut();
-   headers.insert(
-      header::CONTENT_SECURITY_POLICY,
-      HeaderValue::from_static(html::CSP),
-   );
+   headers
+      .entry(header::CONTENT_SECURITY_POLICY)
+      .or_insert(HeaderValue::from_static(html::CSP));
    headers.insert(
       header::REFERRER_POLICY,
       HeaderValue::from_static("same-origin"),

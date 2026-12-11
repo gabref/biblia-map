@@ -79,8 +79,11 @@ entry?
 
 - `review = "pending"` is the default. Everything an agent adds is pending, however good its
   sources.
-- `review = "checked"`, with `reviewedBy`, is written only by the owner or by a reviewer the owner
-  names. **An agent never writes `checked`.**
+- Only the owner ticks entries in the Research admin. Only `mark-checked`, run on the owner's
+  export, writes `review = "checked"` or `reviewedBy`. **An agent never ticks or writes either field.**
+
+See the [research checklist](research-checklist.md) for the owner workflow and the **You can tick**
+section agents include after ingesting an article.
 
 ## 5. Names and languages
 

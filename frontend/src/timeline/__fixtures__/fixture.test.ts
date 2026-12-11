@@ -2,7 +2,7 @@ import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ResearchIndex, SetId, TimelinePassagesFile } from '../contract';
 import { passageBucket } from '../data/fnv';
 import { clearTimelineCache, loadPassages, loadSetFile } from '../data/loader';
-import { checklists, fixtureFiles, manifest } from './index';
+import { fixtureFiles, manifest } from './index';
 import { mockTimelineFetch } from './testing';
 
 it('serves every file and body listed in both sets, including empty buckets', () => {
@@ -17,7 +17,6 @@ it('serves every file and body listed in both sets, including empty buckets', ()
          }
       }
    }
-   expect(fixtureFiles['checklists.json']).toEqual(checklists);
 });
 
 it('puts each passage key in its own bucket', () => {
@@ -157,14 +156,4 @@ it('keeps checked links inside the checked set, including article body entry lin
    expect(fixtureFiles['checked/chapters.json']).toMatchObject({
       chapters: expect.arrayContaining([ expect.objectContaining({ id: 'jeremiah-25', refersTo: [], unverifiedLinks: 1 }) ]),
    });
-});
-
-it('counts checklist rows by effective status', () => {
-   expect(checklists.lists.map((l) => l.list)).toEqual([ 'events', 'people', 'places', 'prayers', 'prophecies' ]);
-   for (const list of [ ...checklists.lists, { items: checklists.lists.flatMap((l) => l.items), counts: checklists.counts } ]) {
-      expect(list.counts.total).toBe(list.items.length);
-      for (const status of [ 'todo', 'pending', 'checked' ] as const) {
-         expect(list.counts[status]).toBe(list.items.filter((item) => item.status === status).length);
-      }
-   }
 });

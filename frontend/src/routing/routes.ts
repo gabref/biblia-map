@@ -33,7 +33,7 @@
  */
 import { useMemo, useSyncExternalStore } from 'react';
 
-import type { TimelinePageId } from '../timeline/views';
+import type { TimelineViewId } from '../timeline/views';
 import type { DirectionMode, EdgeKindFilter } from '../types/generated';
 import { bookByNumber, bookNumberFromSlug, bookSlug } from './bookSlugs';
 import { targetFromOpenParams } from './inboundLinks';
@@ -54,7 +54,7 @@ export type AppRoute =
    | { name: 'insights'; tab?: string }
    | { name: 'book'; book: number }
    | { name: 'study'; collectionId?: string; print?: boolean }
-   | { name: 'timeline'; view: TimelinePageId }
+   | { name: 'timeline'; view: TimelineViewId }
    | { name: 'research'; articleId?: string }
    | { name: 'researchSubmit' }
    | { name: 'researchStatus'; token: string }
@@ -245,8 +245,11 @@ function parsePath(segments: string[], search: URLSearchParams): Omit<ParsedLoca
       case 'timeline': {
          if (!rest.length) return { route: { name: 'timeline', view: 'main' } };
          const [ view ] = rest;
+         if (rest.length === 1 && view === 'review') {
+            return { route: { name: 'timeline', view: 'main' }, redirectTo: '' };
+         }
          if (rest.length === 1 && (view === 'regions' || view === 'map' || view === 'genealogy'
-            || view === 'spiral' || view === 'prophecies' || view === 'review')) {
+            || view === 'spiral' || view === 'prophecies')) {
             return { route: { name: 'timeline', view } };
          }
          return { route: notFound };
@@ -380,7 +383,7 @@ export function studyHref(collectionId?: string, opts?: { print?: boolean }, par
    return withQuery(opts?.print ? `${base}/print` : base, params);
 }
 
-export function timelineHref(view: TimelinePageId, params?: RouteParams, extra?: Array<[string, string]>): string {
+export function timelineHref(view: TimelineViewId, params?: RouteParams, extra?: Array<[string, string]>): string {
    return withQuery(view === 'main' ? '/timeline' : `/timeline/${view}`, params, extra);
 }
 

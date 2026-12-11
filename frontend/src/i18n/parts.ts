@@ -48,7 +48,6 @@ export const CORE_KEEP: readonly string[] = [
    'timeline.view.spiral.title',
    'timeline.view.prophecies.title',
    'timeline.view.prophecies.nav',
-   'timeline.view.review.title',
    'research.title',
    'submit.title',
    'receipt.title',

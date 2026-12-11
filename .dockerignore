@@ -4,5 +4,10 @@
 !rust-toolchain.toml
 !rustfmt.toml
 !crates/
+!docs/
+docs/*
+!docs/timeline/
+docs/timeline/*
+!docs/timeline/chronology-guide.md
 crates/*/tests/golden
 **/target

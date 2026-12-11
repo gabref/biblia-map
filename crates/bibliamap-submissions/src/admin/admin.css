@@ -1890,6 +1890,10 @@ a .url {
    .bar {
       gap: 0;
    }
+
+   .bar-nav a {
+      padding-inline: var(--space-2);
+   }
 }
 
 @media (min-width: 40rem) {
@@ -2396,4 +2400,59 @@ a .url {
 
 #research [hidden] {
    display: none;
+}
+
+/* ---------- 13. Chronology guide ---------- */
+
+#guide {
+   overflow-wrap: anywhere;
+}
+
+#guide h2 {
+   margin-block: var(--space-6) var(--space-3);
+}
+
+#guide p {
+   margin-block: var(--space-2);
+}
+
+#guide blockquote {
+   margin: var(--space-4) 0;
+   padding: var(--space-1) var(--space-3);
+   background: var(--surface);
+   border-inline-start: var(--adm-rule) solid var(--gilt);
+   border-radius: var(--radius-sm);
+}
+
+#guide :is(ol, ul) {
+   padding-inline-start: var(--space-8);
+}
+
+#guide ol {
+   list-style: decimal;
+}
+
+#guide ul {
+   list-style: disc;
+}
+
+#guide li {
+   margin-block: var(--space-3);
+   padding: var(--space-3);
+   background: var(--surface);
+   border: 1px solid var(--line);
+   border-radius: var(--radius-md);
+}
+
+#guide .guide-chip {
+   min-height: 1.25rem;
+   padding-inline: var(--space-1);
+   font-size: var(--text-xs);
+}
+
+#guide .guide-progress {
+   margin-bottom: 0;
+   color: var(--ink-2);
+   font-size: var(--text-sm);
+   font-weight: 650;
 }

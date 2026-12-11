@@ -1,8 +1,7 @@
-'use strict';
+import { effectiveStatus as checklistStatus, element, endpoint, json, loadChecklist } from './checklist.js';
 
 const root = document.getElementById('research');
 const get = id => document.getElementById(`research-${id}`);
-const endpoint = '/api/admin/research';
 const pageSize = 200;
 const statusLabels = {
    ticked: 'Ticked', checked: 'Checked in data', todo: 'To research',
@@ -31,6 +30,7 @@ let limit = pageSize;
 let data;
 let ticks;
 let exporting = false;
+let exactEntry = null;
 const lists = new Map();
 const pending = new Set();
 const inData = new Set();
@@ -39,19 +39,6 @@ const saving = new Map(); // entry -> pre-request tick, for rollback and stable 
 const failures = new Map();
 const rowItems = new WeakMap();
 let shownIds = new Set();
-
-function element(tag, label, className) {
-   const node = document.createElement(tag);
-   if (label !== undefined) node.textContent = label;
-   if (className) node.className = className;
-   return node;
-}
-
-async function json(url) {
-   const response = await fetch(url, { cache: 'no-store', redirect: 'error' });
-   if (!response.ok) throw new Error('Read failed');
-   return response.json();
-}
 
 async function post(action, body) {
    const response = await fetch(`${endpoint}/${action}`, {
@@ -112,7 +99,7 @@ function renderSummary() {
 
 function effectiveStatus(item, filter = false) {
    const ticked = filter && saving.has(item.entry) ? saving.get(item.entry) : ticks.has(item.entry);
-   return item.status === 'pending' && ticked ? 'ticked' : item.status;
+   return checklistStatus(item.status, ticked);
 }
 
 function reference([from, to]) {
@@ -178,7 +165,7 @@ function renderRows(append = false) {
    const matches = (list?.items ?? []).filter(({ item, searchText }) =>
       (!needsCheck.checked || item.needsCheck)
       && (!statusFilter.value || effectiveStatus(item, true) === statusFilter.value)
-      && searchText.includes(query));
+      && (exactEntry === null ? searchText.includes(query) : item.entry === exactEntry));
    const visible = matches.slice(0, limit);
    if (append) rows.append(...visible.slice(rows.childElementCount).map(({ item, index }) => row(item, index)));
    else rows.replaceChildren(...visible.map(({ item, index }) => row(item, index)));
@@ -361,10 +348,7 @@ async function exportTicks(event) {
 
 async function load() {
    try {
-      const [checklists, marks] = await Promise.all([
-         json('/generated/timeline/checklists.json'),
-         json(`${endpoint}/marks`),
-      ]);
+      const [checklists, marks] = await loadChecklist();
       data = checklists;
       ticks = new Set(marks.ids);
       reviewer.value = savedBy = marks.by;
@@ -380,7 +364,12 @@ async function load() {
          });
          lists.set(list.list, { items, counts: list.counts, pending: pendingIds });
       }
-      if (lists.has('people')) listSelect.value = 'people';
+      const params = new URLSearchParams(location.search);
+      const initialList = params.get('list');
+      if (lists.has(initialList)) listSelect.value = initialList;
+      else if (lists.has('people')) listSelect.value = 'people';
+      exactEntry = params.get('entry');
+      if (exactEntry !== null) search.value = exactEntry;
       renderSummary();
       renderRows();
       updateDownload();
@@ -412,9 +401,13 @@ reviewer.value = savedBy;
 listSelect.addEventListener('change', resetPage);
 statusFilter.addEventListener('change', resetPage);
 needsCheck.addEventListener('change', resetPage);
-search.addEventListener('input', resetPage);
+search.addEventListener('input', () => {
+   exactEntry = null;
+   resetPage();
+});
 get('clear').addEventListener('click', () => {
    search.value = '';
+   exactEntry = null;
    statusFilter.value = '';
    needsCheck.checked = false;
    resetPage();

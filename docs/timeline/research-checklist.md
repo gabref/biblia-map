@@ -1,5 +1,7 @@
 # Research checklist
 
+Read the [chronology guide](chronology-guide.md) for the order of work.
+
 The project owner verifies entries in the Research admin at `/api/admin/research` on the production host.
 It uses the same sign-in as Submissions and Credits. Only the owner ticks or unticks entries.
 A tick is saved on the server and is visible from another device after signing in. It does not

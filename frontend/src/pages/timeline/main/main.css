@@ -50,6 +50,7 @@
 .main-reference { border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font-size: var(--text-sm); }
 .main-reference small { color: var(--ink-2); }
 .main-pins { margin-inline-start: auto; }
+.main-well:not(:has([data-short-plates])) .main-pin-dates { display: none; }
 .main-pins i, .main-section i { width: 9px; height: 9px; border-radius: 2px; }
 .main-who { padding: 8px 0; display: grid; gap: 6px; }
 .main-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr)); gap: 14px; }

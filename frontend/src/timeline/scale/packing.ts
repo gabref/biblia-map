@@ -81,7 +81,7 @@ export function chapterNumberFont(cell: number, chapter: number, book: boolean, 
    }
    return null;
 }
-/** The numbered mouse square uses more of its existing cell, leaving a gap to its neighbours. */
+/** The 13-unit mouse square borrows face width for two digits. A 1.2-unit stroke leaves 0.425 units between marks. */
 export function markFaceRatio(cell: number, widerSquares: boolean): number { return widerSquares && cell === 13 ? 0.875 : 0.82; }
 /** Design r4-2: under 10px the numbers can be made out, not read; a block that cannot hold its widest number at 10px has none. */
 export const MIN_NUMBER_FONT = 10;

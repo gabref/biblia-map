@@ -52,7 +52,9 @@ export function HoverCard({ x, y, viewWidth, viewHeight, above, children }: {
    let top = origin.top + Math.min(y + 8, viewHeight);
    if (above) {
       const preferred = origin.top + Math.min(y - 8, viewHeight) - origin.height;
-      top = preferred >= origin.floor ? preferred : Math.max(origin.floor, Math.min(top, window.innerHeight - origin.height));
+      // If above is blocked, keep the card beside the pointer rather than over the axis below it.
+      top = preferred >= origin.floor ? preferred : Math.max(origin.floor,
+         Math.min(origin.top + y - origin.height / 2, window.innerHeight - origin.height));
    }
    return <>
       <span ref={anchor} className="tl-pop-anchor" aria-hidden="true" />

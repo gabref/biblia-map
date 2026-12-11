@@ -9,7 +9,7 @@ import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/forma
 import { formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
-import { blockNumberFonts, markFaceRatio, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
+import { blockNumberFonts, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { axisFill, labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
@@ -29,7 +29,7 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { AXIS_FONT, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
+import { AXIS_FONT, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
    flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
    visible, type AxisTick, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
@@ -337,13 +337,14 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const fine = useMediaQuery('(pointer: fine)');
    const zoomed = !!window && window[1] - window[0] < WINDOW_BOUNDS[1] - WINDOW_BOUNDS[0];
    const canFit = !touch && fine && !zoomed;
-   const room = useChartRoom(chart.api, canFit, W);
+   const viewport = useChartRoom(chart.api, canFit, W, COMPACT_HEIGHT);
+   const widerSquares = fine && !touch;
    const detailRows = useMemo(() => {
       const counts = new Map(store.prophecies().map(p => [p.id, p.fulfilments.length]));
       return reservedDetailRows(store.chapters(), id => counts.get(id) ?? 0);
    }, [store]);
    const { compact, plateRows, offsets, field, rows: laneRows } = useMemo(
-      () => laneOffsets(lanes, detailRows, canFit ? room : undefined), [lanes, detailRows, canFit, room]);
+      () => laneOffsets(lanes, detailRows, canFit ? viewport : undefined), [lanes, detailRows, canFit, viewport]);
    const mouseLine = useYearLine({ enabled: options.yearLine && !touch, yearAt: year => year });
    // Touch: the line follows the selected chapter's writing year until a tap, the slider or "Pin year" sets it by hand.
    const [ handYear, setHandYear ] = useState<number | null>(null);
@@ -724,10 +725,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const y = markY(mark, writingAxis), color = chapterColor(ch.book);
          const opacity = ch.refersTo === null ? (numbered ? 0.5 : 0.2) : (numbered ? 0.82 : 0.36);
          const font = numberFonts.get(ch.id) ?? null;
-         const face = markFaceRatio(cell, fine && !touch && ch.writtenFrom !== 'book');
-         const r = cell * face / 2;
+         const r = markRadius(mark, widerSquares), tightSquare = r * 2 > cell * 0.82;
          // Keep two digits inside the face even when the browser's real advances exceed the packing estimate.
-         const tightNumber = face > 0.82 && ch.chapter >= 10;
+         const tightNumber = tightSquare && ch.chapter >= 10;
          return <g key={ch.id} data-chapter={ch.id} data-level="normal" className="main-hit"
             onPointerEnter={e => handlers.current.chapterHit(ch.id).onPointerEnter(e)}
             onPointerLeave={e => handlers.current.chapterHit(ch.id).onPointerLeave(e)}
@@ -737,13 +737,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             <rect x={x-cell/2} y={y-cell/2} width={cell} height={cell} fill="transparent" />
             {ch.writtenFrom === 'book' ? <circle data-main-pinch-dot="" cx={x} cy={y} r={r*0.84} fill={color} opacity={opacity} /> :
                <rect data-main-pinch-dot="" x={x-r} y={y-r} width={r*2} height={r*2} fill={ch.writtenFrom === 'composed' ? 'none' : color}
-                  stroke={color} strokeWidth={numbered ? 1.6 : 1} opacity={opacity} />}
+                  stroke={color} strokeWidth={tightSquare ? 1.2 : numbered ? 1.6 : 1} opacity={opacity} />}
             {font !== null && <text className="main-number" x={x} y={y} textAnchor="middle" dominantBaseline="central"
                textLength={tightNumber ? textWidth(String(ch.chapter), font) : undefined}
-               lengthAdjust={tightNumber ? 'spacingAndGlyphs' : undefined} style={{ fontSize: font, fill: ch.writtenFrom === 'composed' ? 'var(--ink)' : 'var(--bg)' }}>{ch.chapter}</text>}
+               lengthAdjust={tightNumber ? 'spacing' : undefined} style={{ fontSize: font, fill: ch.writtenFrom === 'composed' ? 'var(--ink)' : 'var(--bg)' }}>{ch.chapter}</text>}
          </g>;
       })}
-   </g>, [marks, numberFonts, lanes, writingAxis, referredAxis, store, handlers, fine, touch]);
+   </g>, [marks, numberFonts, lanes, writingAxis, referredAxis, store, handlers, widerSquares]);
    const markMatches = useMemo(() => target ? marks.filter(({ chapter }) =>
       chapter.refersTo?.some(r => referenceMatches(r, target))).map(m => m.chapter.id) : [], [marks, target]);
    const activeMarks = useMemo(() => {
@@ -777,7 +777,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const mark = markById.get(id);
          return mark ? [{ mark, focus: id === focus }] : [];
       });
-      const chapterNames = chapterLabels(lit, writingAxis, W, locale, boxes, marks);
+      const chapterNames = chapterLabels(lit, writingAxis, W, locale, boxes, marks, widerSquares);
       reserveMarks(marks, writingAxis, boxes);
       const books = bookLabels(marks, !!window, writingAxis, store, locale, boxes);
       return <g pointerEvents="none">
@@ -790,7 +790,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             <text className="main-chapter-label" data-chapter-label={n.id} x={n.x} y={n.y} textAnchor={n.anchor}
                style={{ fontSize: CHAPTER_LABEL_FONT, fontWeight: 650, fill: 'var(--ink)' }}>{n.label}</text></g>)}
       </g>;
-   }, [lanes, marks, markById, focus, pins, !!window, writingAxis, store, locale]);
+   }, [lanes, marks, markById, focus, pins, !!window, writingAxis, store, locale, widerSquares]);
    const nameRows = createRowPacker(), modeRows = createRowPacker();
    const targetEvents = new Map([...bible.filter(e => e.label).map(e => [e.event.id, offsets.events! + 22 + e.row * 15] as const),
       ...world.filter(e => e.label).map(e => [e.event.id, offsets.world! + 40 + e.row * 13] as const)]);
@@ -918,7 +918,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             // A zone handle or the year flag's handle drags itself, not the window.
             onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle, .' + YEAR_FLAG_HIT_CLASS); },
             onMouseLeave: () => { hover.leave(); line.onLeave(); if (hoverAt.current) { hoverAt.current = null; props.onHover(null); } } }}>
-         <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
+         <svg viewBox={`0 0 ${W} ${height}`} data-short-plates={plateRows === 3 || undefined} role="img" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
             onMouseMove={e => {
                if (!options.yearLine || touch || e.buttons || dragging()) return;
                const year = pointerYear(e.clientX);
@@ -1007,7 +1007,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   const mark = markById.get(chapterId);
                   if (!mark) return null;
                   const { x, chapter } = mark;
-                  const y = markY(mark, writingAxis), r = mark.cell * 0.41, pin = pins.indexOf(chapterId);
+                  const y = markY(mark, writingAxis), r = markRadius(mark, widerSquares), pin = pins.indexOf(chapterId);
                   return <g key={chapterId} pointerEvents="stroke" {...chapterHit(chapterId, true)}>
                      {target && chapter.refersTo?.some(item => referenceMatches(item, target)) &&
                         <circle cx={x} cy={y} r={r+6} fill="none" stroke="var(--gilt)" strokeWidth={1.3} />}

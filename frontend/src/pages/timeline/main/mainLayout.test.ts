@@ -334,21 +334,28 @@ it('counts the chapters written and the landings on each year of the two axes', 
    expect(low.length + prophetic.length).toBeGreaterThan(0);
 });
 
-it('fits between minimum and natural height without shrinking the field or losing rows', () => {
+it('fits short windows and blends from the 800px geometry to the natural height', () => {
    const lanes = new Set(['writing', 'events', 'people', 'world', 'prophecies'] as const);
-   const compact = laneOffsets(lanes, 5, 600);
+   const compact = laneOffsets(lanes, 5, { room: 600, height: 720 });
    expect(compact).toMatchObject({ compact: true, field: 80, rows: 3, offsets: { writingAxis: 156, referredAxis: 269, height: 665 } });
    const tall = laneOffsets(lanes, 5);
-   expect(laneOffsets(lanes, 5, tall.offsets.height)).toEqual(tall);
+   const fit = (height: number) => laneOffsets(lanes, 5, { room: 745, height });
+   const short = fit(800), halfway = fit(850);
+   expect(short.offsets.height).toBe(745);
+   expect(halfway.field).toBeCloseTo((short.field + tall.field) / 2);
+   for (const axis of ['writingAxis', 'referredAxis'] as const) {
+      expect(halfway.offsets[axis]).toBeCloseTo((short.offsets[axis] + tall.offsets[axis]) / 2);
+   }
+   expect(fit(900)).toEqual(tall);
+   expect(laneOffsets(lanes, 5, { room: 400, height: 950 })).toEqual(tall);
    const seen = new Set<number>();
-   let previous = compact;
-   for (let room = 665; room <= tall.offsets.height; room++) {
-      const current = laneOffsets(lanes, 5, room);
-      expect(current.offsets.height).toBe(room);
-      expect(current.field).toBeGreaterThanOrEqual(previous.field);
-      expect(current.rows).toBeGreaterThanOrEqual(previous.rows);
+   let previous = short.offsets.height;
+   for (let height = 800; height <= 900; height++) {
+      const current = fit(height);
+      expect(current.offsets.height - previous).toBeGreaterThanOrEqual(0);
+      expect(current.offsets.height - previous).toBeLessThanOrEqual(3);
       seen.add(current.rows);
-      previous = current;
+      previous = current.offsets.height;
    }
    expect([...seen]).toEqual([3, 4, 5, 6]);
    const cell = chapterCell(Array(130).fill(400), false, 24, undefined, undefined, compact.field);
@@ -360,9 +367,9 @@ it('keeps full writing and landing plate stacks clear even when all plates share
    const lanes = new Set(['writing', 'events', 'people', 'world', 'prophecies'] as const);
    const scale = mainScale(await readyStore('all', FIRST_FILES.main), null, widths);
    const items = Array.from({ length: 5 }, (_, i) => ({ key: String(i), chapter: String(i), x: 400, text: 'Place ' + i, color: 'red', weight: 700 }));
-   for (const room of [0, 665, 745, 810, 958, 959, undefined]) {
-      const { plateRows, offsets: { writingAxis, referredAxis } } = laneOffsets(lanes, 5, room);
-      expect(plateRows).toBe(room !== undefined && room < 959 ? 3 : SELECTED_ROWS);
+   for (const room of [0, 665, 745, 795, 796, 810, 958, 959, undefined]) {
+      const { plateRows, offsets: { writingAxis, referredAxis } } = laneOffsets(lanes, 5, room === undefined ? undefined : { room, height: 800 });
+      expect(plateRows).toBe(room !== undefined && room < 796 ? 3 : SELECTED_ROWS);
       const { plates, marks } = layoutAxis({ ticks: [], items, scale, locale: 'en', plateRows, words: { until: String, from: String } });
       expect(plates.map(p => p.row)).toEqual(Array.from({ length: plateRows }, (_, i) => i));
       expect(marks).toHaveLength(items.length);

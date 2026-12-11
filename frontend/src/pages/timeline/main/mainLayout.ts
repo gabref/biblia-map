@@ -2,7 +2,7 @@ import { BOOK_ALIASES } from '../../../data/bookAliases';
 import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { countYears, edgeKnown, formatDated, formatYear, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
-import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, textWidth } from '../../../timeline/scale/packing';
+import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, markFaceRatio, textWidth } from '../../../timeline/scale/packing';
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, FILL_GAP, FILL_PITCH, HOLE_PX, labelBox, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type AxisFill, type FillYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
@@ -27,12 +27,14 @@ export function axisPlateY(axis: number, y: number, row: number): number {
 }
 
 /** World history is 84px: its third row stays clear of the Fulfilments lane name below (design n-8). */
-export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number, compactRoom?: number) {
+export const COMPACT_HEIGHT = 800;
+const TALL_HEIGHT = 900;
+export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number, viewport?: { room: number; height: number }) {
    const top = lanes.has('writing') || lanes.has('prophecies');
    const compactPlateRows = 3;
    // Reserve both full stacks even with no pins. Keep the 80-unit chapter field and the 4-unit plate clearance.
-   const links = axisPlateY(0, 0, compactPlateRows - 1) - axisPlateY(1, 0, compactPlateRows - 1) + PLATE_HEIGHT + PLATE_GAP;
-   const minLanding = top ? 76 + MIN_FIELD + links : 64;
+   const links = (rows: number) => axisPlateY(0, 0, rows - 1) - axisPlateY(1, 0, rows - 1) + PLATE_HEIGHT + PLATE_GAP;
+   const minLanding = top ? 76 + MIN_FIELD + links(compactPlateRows) : 64;
    const world = lanes.has('world') ? 84 : 0;
    const prophecies = lanes.has('prophecies');
    const detail = 26 + Math.max(1, detailFulfilments) * 15;
@@ -45,8 +47,11 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
    const tallLanding = top ? 430 : 64;
    const tall = tallLanding + base + 6 * pitch;
    const min = minLanding + base + 3 * pitch - detailTrim;
-   const compact = compactRoom !== undefined && compactRoom < Math.max(tall, 480);
-   const fit = compact ? Math.min(1, Math.max(0, (compactRoom - min) / Math.max(1, tall - min))) : 1;
+   // Blend from the geometry at 800px, not from the growing room in the current window.
+   const shortFit = viewport ? Math.min(1, Math.max(0, (viewport.room - min) / (tall - min))) : 1;
+   const blend = viewport ? Math.max(0, (viewport.height - COMPACT_HEIGHT) / (TALL_HEIGHT - COMPACT_HEIGHT)) : 1;
+   const fit = blend >= 1 ? 1 : shortFit + (1 - shortFit) * blend;
+   const compact = fit < 1;
    const interpolate = (short: number, full: number) => short + (full - short) * fit;
    // Reserve fractional tracks so promoting a row never shrinks the chapter field or jumps the chart height.
    const tracks = interpolate(3, 6), rows = Math.floor(tracks);
@@ -60,7 +65,8 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
       y += height;
       return start;
    }
-   return { compact, plateRows: compact ? compactPlateRows : SELECTED_ROWS, field, rows, offsets: { writingAxis, referredAxis, names: referredAxis + 17,
+   const plateRows = !top || referredAxis - writingAxis >= links(SELECTED_ROWS) ? SELECTED_ROWS : compactPlateRows;
+   return { compact, plateRows, field, rows, offsets: { writingAxis, referredAxis, names: referredAxis + 17,
       events: lane('events', 22 + EVENT_PITCH * tracks),
       people: lane('people', 28 + PEOPLE_PITCH * tracks), world: lane('world', 84),
       fulfilments: lane('prophecies', interpolate(detail - detailTrim, detail)),
@@ -313,6 +319,9 @@ export function chapterShortName(chapter: Pick<Chapter, 'book' | 'chapter'>, loc
    const names = BOOK_ALIASES[chapter.book - 1]?.[locale];
    return (names?.[1] ?? names?.[0] ?? String(chapter.book)) + ' ' + chapter.chapter;
 }
+export function markRadius({ chapter, cell }: ChapterMark, widerSquares: boolean): number {
+   return cell * markFaceRatio(cell, widerSquares && chapter.writtenFrom !== 'book') / 2;
+}
 export const CHAPTER_LABEL_FONT = 12;
 export type LabelBoxes = ReturnType<typeof createLabelBoxes>;
 /**
@@ -321,10 +330,10 @@ export type LabelBoxes = ReturnType<typeof createLabelBoxes>;
  * (design m-2), or when the right side is taken. A label that fits nowhere is left out.
  */
 export function chapterLabels(lit: ReadonlyArray<{ mark: ChapterMark; focus: boolean }>, writingAxis: number,
-   viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes(), all: readonly ChapterMark[] = []) {
+   viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes(), all: readonly ChapterMark[] = [], widerSquares = false) {
    return lit.flatMap(({ mark, focus }) => {
       const label = chapterShortName(mark.chapter, locale), width = textWidth(label, CHAPTER_LABEL_FONT);
-      const y = markY(mark, writingAxis), r = mark.cell * 0.41;
+      const y = markY(mark, writingAxis), r = markRadius(mark, widerSquares);
       const crowded = lit.some(o => o.mark !== mark && o.mark.x > mark.x && o.mark.x - mark.x <= 60
          && Math.abs(markY(o.mark, writingAxis) - y) < 20);
       const preferred = mark.x > viewWidth - 80 || crowded ? ['end', 'start'] as const : ['start', 'end'] as const;

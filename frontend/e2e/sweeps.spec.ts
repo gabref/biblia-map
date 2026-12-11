@@ -264,9 +264,34 @@ for (const [width, height] of [[1130, 720], [1280, 720], [1366, 768]]) {
          }
          expect(previous).toBeGreaterThan(900);
       }
-      // Go tall enough for the natural chart and strip together, then check the untrimmed lane.
-      await page.setViewportSize({ width, height: 1100 });
-      await expect(chart.getByText('People', { exact: true })).toBeAttached();
+   });
+}
+
+test('Main shows both localized hidden-entry counts at 1280×720', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await page.setViewportSize({ width: 1280, height: 720 });
+   await gotoReady(page, '/timeline?lang=it');
+   const chart = page.locator('.main-drawing > svg');
+   for (const lane of ['Eventi biblici', 'Personaggi']) {
+      const label = chart.getByText(new RegExp(`^${lane} · [0-9]+ di [0-9]+$`));
+      await expect(label).toBeAttached();
+      const [shown, total] = (await label.textContent())!.match(/\d+/g)!.map(Number);
+      expect(shown).toBeGreaterThan(0);
+      expect(shown).toBeLessThan(total);
+   }
+});
+
+for (const [width, height] of [[1280, 900], [1440, 900], [1920, 950], [1920, 1080]]) {
+   test(`Main shows the full Bible events and People lanes at ${width}×${height}`, async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo));
+      await page.unroute('**/generated/timeline/**');
+      await page.setViewportSize({ width, height });
+      await gotoReady(page, '/timeline');
+      const chart = page.locator('.main-drawing > svg');
+      for (const lane of ['Bible events', 'People']) await expect(chart.getByText(lane, { exact: true })).toBeAttached();
+      await expect(chart.getByText(/^(Bible events|People) · [0-9]+ of /)).toHaveCount(0);
+      await expect(chart).not.toHaveAttribute('data-short-plates');
    });
 }
 
@@ -353,6 +378,7 @@ test('Main keeps its selected event and stable plate clearance with pins after r
       };
    });
    expect(stacks.rows).toEqual([3, 3]);
+   await expect(page.locator('.main-pin-dates').filter({ hasText: /613–c\. 591 B\.C\.E\./ })).toBeVisible();
    expect(stacks.gap).toBeGreaterThanOrEqual(4);
    const pinned = mark('haggai-1');
    await pinned.scrollIntoViewIfNeeded();

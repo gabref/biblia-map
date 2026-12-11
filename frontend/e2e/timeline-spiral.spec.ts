@@ -10,11 +10,30 @@ test.beforeEach(async ({ page }, testInfo) => {
 
 test('plain wheel over the spiral scrolls the page', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
-   const chart = page.getByRole('img', { name: /Time spiral/ });
+   const chart = page.getByRole('group', { name: /Time spiral/ });
    await chart.hover();
    const before = await page.evaluate(() => window.scrollY);
    await page.mouse.wheel(0, 360);
    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
+});
+
+test('a chapter preview stays card-free until activation and Escape keeps the pin', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/spiral?pin=daniel-2');
+   const keyboardMark = page.locator('.spiral-keyboard-mark');
+   await keyboardMark.focus();
+   const drawing = page.locator('.spiral-drawing');
+   const mark = (await keyboardMark.boundingBox())!;
+   await drawing.scrollIntoViewIfNeeded();
+   const point = (await keyboardMark.boundingBox()) ?? mark;
+   await page.mouse.move(point.x + point.width / 2, point.y + point.height / 2);
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await keyboardMark.press('Enter');
+   const card = page.getByRole('dialog', { name: 'Daniel 2' });
+   await expect(card).toContainText('The statue dream');
+   await page.keyboard.press('Escape');
+   await expect(card).toHaveCount(0);
+   await expect(page).toHaveURL(url => url.searchParams.get('pin') === 'daniel-2');
 });
 
 test('the era list is reachable by Tab and Enter selects an era', async ({ page }, testInfo) => {
@@ -36,7 +55,7 @@ test('opens the chapter table', async ({ page }) => {
 
 test('on a phone, the spiral zooms with its tools, shows labels from 2x and keeps the page narrow', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
-   const chart = page.getByRole('img', { name: /Time spiral/ });
+   const chart = page.getByRole('group', { name: /Time spiral/ });
    const drawing = page.getByRole('region', { name: 'Time spiral' });
    await expect(drawing).toHaveCSS('touch-action', 'pan-y');
    // At 1x only the short set (review I-8): Today, the selected year and era years; the full labels wait for zoom.
@@ -80,7 +99,7 @@ test('a short desktop window (1280x600) keeps the spiral at its column width', a
 test('on a phone held sideways, the labels reach 11px on screen by 2.5x and never show smaller', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await page.setViewportSize({ width: 844, height: 390 });
-   const chart = page.getByRole('img', { name: /Time spiral/ });
+   const chart = page.getByRole('group', { name: /Time spiral/ });
    await chart.scrollIntoViewIfNeeded();
    const zoomIn = page.getByRole('button', { name: 'Zoom in' });
    for (let i = 0; i < 6; i++) {

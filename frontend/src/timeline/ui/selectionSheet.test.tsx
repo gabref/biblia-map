@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { clearTimelineCache } from '../data/loader';
 import { readyStore } from '../__fixtures__/testing';
-import { useHoverCard } from './HoverCard';
+import { isTouchClick } from './ChartCard';
 import { SelectionPanel } from './SelectionPanel';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from './SelectionSheet';
 
@@ -90,14 +90,14 @@ it('focuses returnFocus when the sheet closes', () => {
    region.remove();
 });
 
-it('ignores touch pointers in useHoverCard', () => {
-   const { result } = renderHook(() => useHoverCard<string>());
-   act(() => result.current.enter('a', 1, 2, 'touch'));
-   expect(result.current.card).toBeNull();
-   act(() => result.current.enter('a', 1, 2, 'mouse'));
-   expect(result.current.card).toEqual({ item: 'a', x: 1, y: 2 });
-   act(() => result.current.enter('b', 3, 4));
-   expect(result.current.card?.item).toBe('b');
+it('distinguishes a touch selection from mouse, pen or keyboard activation', () => {
+   const tap = vi.fn();
+   render(<button onClick={e => tap(isTouchClick(e))}>Mark</button>);
+   const mark = screen.getByRole('button', { name: 'Mark' });
+   for (const pointerType of ['touch', 'mouse', 'pen', '']) {
+      fireEvent(mark, new PointerEvent('click', { bubbles: true, pointerType }));
+   }
+   expect(tap.mock.calls).toEqual([[true], [false], [false], [false]]);
 });
 
 it('gives every view the same sheet action: a full-width primary link, "Open {ref} in BibliaMap"', () => {

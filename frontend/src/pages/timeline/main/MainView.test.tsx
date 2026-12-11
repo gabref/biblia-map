@@ -34,7 +34,7 @@ it('restores a pin and target and keeps the chapter and prophecy list closed unt
    expect(list).toHaveAttribute('aria-expanded', 'false');
    expect(screen.getByText('2 chapters · 1 prophecy')).toBeVisible();
    await act(async () => { fireEvent.click(list); });
-   const chapter = await screen.findByRole('button', { name: 'Jeremiah 52' });
+   const chapter = await within(list.closest('.main-who')!).findByRole('button', { name: 'Jeremiah 52' });
    await act(async () => { fireEvent.click(chapter); });
    expect(header()).toHaveTextContent('Jeremiah 52');
 });
@@ -66,7 +66,7 @@ it('describes removed checked references without drawing a self-anchor', async (
 });
 it('moves the window to a chapter whose writing overlaps it but whose middle is outside (no mark there)', async () => {
    renderView('/timeline?pin=jeremiah-25&win=-630..-600');
-   await screen.findByRole('img', { name: /written/ });
+   await screen.findByRole('group', { name: /written/ });
    fireEvent.click(screen.getByRole('button', { name: 'Previous chapter' }));
    await waitFor(() => expect(new URLSearchParams(location.search).get('pin')).toBe('psalms-90'));
    // Psalm 90 is dated 1512–459 B.C.E.: the span overlaps −630..−600, its middle (about 985 B.C.E.) does not.
@@ -84,7 +84,7 @@ it('writes the visible period to the URL without adding history', async () => {
 const urlWindow = () => new URLSearchParams(location.search).get('win')!.split('..').map(Number);
 it('zooms “+” around the selected chapter, not the middle of the range, and keeps it selected (final audit I-1)', async () => {
    const { container } = renderView('/timeline');
-   await screen.findByRole('img', { name: /written/ });
+   await screen.findByRole('group', { name: /written/ });
    const header = () => container.querySelector('.main-chapter-header');
    expect(header()).toHaveTextContent('Jeremiah 25');
    for (let tap = 0; tap < 3; tap++) {
@@ -99,7 +99,7 @@ it('zooms “+” around the selected chapter, not the middle of the range, and 
 });
 it('a zoom keeps the selected chapter even when it leaves the window; a new period moves it (final audit I-1, M-20)', async () => {
    const { container } = renderView('/timeline?win=-700..-500');
-   const svg = await screen.findByRole('img', { name: /written/ });
+   const svg = await screen.findByRole('group', { name: /written/ });
    const header = () => container.querySelector('.main-chapter-header');
    expect(header()).toHaveTextContent('Jeremiah 25');
    // Ctrl + wheel at the left edge: the window closes in on 700 B.C.E., away from 624.
@@ -112,7 +112,7 @@ it('a zoom keeps the selected chapter even when it leaves the window; a new peri
 });
 it('a new book filter drops the chapter a zoom kept (W2 review m-2)', async () => {
    const { container } = renderView('/timeline?win=-700..-500');
-   const svg = await screen.findByRole('img', { name: /written/ });
+   const svg = await screen.findByRole('group', { name: /written/ });
    const header = () => container.querySelector('.main-chapter-header');
    for (let i = 0; i < 6; i++) await act(async () => { fireEvent.wheel(svg, { cancelable: true, ctrlKey: true, deltaY: -120, clientX: 0 }); });
    expect(header()).toHaveTextContent('Jeremiah 25');
@@ -136,7 +136,7 @@ it('keeps a full-axis grip range selected until All clears it', async () => {
 });
 it('drops the oldest of five pins, steps canonically, unpins and clears on a background click', async () => {
    const { container } = renderView('/timeline');
-   await screen.findByRole('img', { name: /written/ });
+   await screen.findByRole('group', { name: /written/ });
    const chapters = ['genesis-12', 'psalms-90', 'jeremiah-25', 'jeremiah-52', 'daniel-2'];
    const pins = () => new URLSearchParams(location.search).get('pin')?.split(',');
    const chips = () => screen.queryAllByRole('button', { name: /^Remove / });
@@ -153,10 +153,10 @@ it('drops the oldest of five pins, steps canonically, unpins and clears on a bac
    await waitFor(() => expect(chips()).toHaveLength(3));
    expect(pins()).toHaveLength(3);
    // The year line is on by default: a background click pins or releases the year and keeps the pins (M-1).
-   fireEvent.click(screen.getByRole('img', { name: /written/ }));
+   fireEvent.click(screen.getByRole('group', { name: /written/ }));
    expect(chips()).toHaveLength(3);
    fireEvent.click(screen.getByRole('button', { name: 'Year line' }));
-   fireEvent.click(screen.getByRole('img', { name: /written/ }));
+   fireEvent.click(screen.getByRole('group', { name: /written/ }));
    await waitFor(() => expect(chips()).toHaveLength(0));
    expect(pins()).toBeUndefined();
 });
@@ -200,7 +200,7 @@ it('retries a failed minor file on the same zoomed page', async () => {
 });
 it('keeps filters closed on entry and loads only first files before idle', async () => {
    const { requests } = renderView('/timeline');
-   await screen.findByRole('img', { name: /written/ });
+   await screen.findByRole('group', { name: /written/ });
    expect(requests.slice().sort()).toEqual(['manifest.json', 'all/core.json', 'all/chapters.json', 'all/events.json', 'all/people.json', 'all/prophecies.json'].sort());
    expect(screen.getByRole('button', { name: /^Filters/ })).toHaveAttribute('aria-expanded', 'false');
    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
@@ -269,7 +269,7 @@ it('filterCount is 0 for the default state and counts each changed control', () 
 it('narrow: the controls move to the filters sheet and the zoom bar sits under the chart', async () => {
    mockNarrow();
    const { container } = renderView('/timeline');
-   await screen.findByRole('img', { name: /written/ });
+   await screen.findByRole('group', { name: /written/ });
    // The header actions and the controls are not in the page; the Filters button is, in the control row.
    expect(screen.queryByRole('combobox', { name: 'Books' })).toBeNull();
    expect(container.querySelector('.main-controls')).toBeNull();
@@ -291,9 +291,9 @@ it('narrow: the controls move to the filters sheet and the zoom bar sits under t
 it('narrow: a tap on a mark opens the selection sheet and closing it returns focus to the chart', async () => {
    mockNarrow();
    renderView('/timeline');
-   await screen.findByRole('img', { name: /written/ });
+   await screen.findByRole('group', { name: /written/ });
    expect(screen.queryByText(/Click an event/)).toBeNull();
-   fireEvent.click(screen.getAllByText('Fall of Jerusalem').find(el => el.closest('.main-hit'))!);
+   fireEvent(screen.getAllByText('Fall of Jerusalem').find(el => el.closest('.main-hit'))!, new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
    const sheet = await screen.findByRole('dialog', { name: 'Fall of Jerusalem' });
    expect(await within(sheet).findByText('Passages that speak of it · 3')).toBeVisible();
    fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
@@ -302,7 +302,7 @@ it('narrow: a tap on a mark opens the selection sheet and closing it returns foc
    // The selection stays: the inline panel under the chart keeps it.
    expect(new URLSearchParams(location.search).get('sel')).toBe('fall-of-jerusalem');
    // A second tap on the same mark reopens its sheet (as Map does) instead of clearing the selection.
-   fireEvent.click(screen.getAllByText('Fall of Jerusalem').find(el => el.closest('.main-hit'))!);
+   fireEvent(screen.getAllByText('Fall of Jerusalem').find(el => el.closest('.main-hit'))!, new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
    expect(await screen.findByRole('dialog', { name: 'Fall of Jerusalem' })).toBeVisible();
    expect(new URLSearchParams(location.search).get('sel')).toBe('fall-of-jerusalem');
 });
@@ -310,15 +310,15 @@ it('narrow: a tap on a mark opens the selection sheet and closing it returns foc
 it('narrow: a tap on a pinned chapter reopens its sheet and keeps the pin; the pin chip unpins', async () => {
    mockNarrow();
    const { container } = renderView('/timeline');
-   await screen.findByRole('img', { name: /written/ });
+   await screen.findByRole('group', { name: /written/ });
    const mark = () => container.querySelector('[data-chapter="genesis-12"]')!;
    const pins = () => new URLSearchParams(location.search).get('pin');
-   fireEvent.click(mark());
+   fireEvent(mark(), new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
    expect(pins()).toBe('genesis-12');
    const sheet = await screen.findByRole('dialog', { name: 'Genesis 12' });
    fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
    expect(screen.queryByRole('dialog', { name: 'Genesis 12' })).toBeNull();
-   fireEvent.click(mark());
+   fireEvent(mark(), new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
    expect(await screen.findByRole('dialog', { name: 'Genesis 12' })).toBeVisible();
    expect(pins()).toBe('genesis-12');
    fireEvent.click(within(screen.getByRole('dialog', { name: 'Genesis 12' })).getByRole('button', { name: 'Close' }));
@@ -328,7 +328,7 @@ it('narrow: a tap on a pinned chapter reopens its sheet and keeps the pin; the p
 it('narrow: a tap among several chapter marks lists them; a pick opens and pins that chapter', async () => {
    mockNarrow();
    const { container } = renderView('/timeline');
-   const svg = await screen.findByRole('img', { name: /written/ });
+   const svg = await screen.findByRole('group', { name: /written/ });
    const centre = (id: string) => {
       const rect = container.querySelector(`[data-chapter="${id}"] > rect`)!, size = Number(rect.getAttribute('width'));
       return [Number(rect.getAttribute('x')) + size / 2, Number(rect.getAttribute('y')) + size / 2];
@@ -349,7 +349,7 @@ it('on a touch screen the year line is on and set to the selected chapter until 
       addEventListener: () => undefined, removeEventListener: () => undefined,
    }));
    renderView('/timeline');
-   await screen.findByRole('img', { name: /written/ });
+   await screen.findByRole('group', { name: /written/ });
    expect(screen.getByRole('button', { name: 'Year line' })).toHaveAttribute('aria-pressed', 'true');
    expect(document.querySelector('.tl-year-flag')).toHaveTextContent('625 B.C.E.');
    expect(await screen.findByText(/^Year line · 625 B\.C\.E\./)).toBeInTheDocument();

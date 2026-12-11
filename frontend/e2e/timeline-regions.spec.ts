@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { core } from '../src/timeline/__fixtures__/all/core';
+import { core, span } from '../src/timeline/__fixtures__/all/core';
 import { events } from '../src/timeline/__fixtures__/all/events';
+import { people } from '../src/timeline/__fixtures__/all/people';
 import { gotoReady, isMobileProject } from './support';
 import { checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
@@ -12,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 
 test('plain wheel over a lane scrolls the page and keeps the full window', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
-   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
    await lane.hover();
    const before = await page.evaluate(() => window.scrollY);
    await page.mouse.wheel(0, 400);
@@ -23,7 +24,7 @@ test('plain wheel over a lane scrolls the page and keeps the full window', async
 
 test('clicking the chart background pins and releases the year', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
-   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
    await expect(lane).toBeVisible();
    const box = (await lane.boundingBox())!;
    // The sticky axis lies over the lane's top strip; once pinned, the flag's drag handle is under the pointer, and a
@@ -58,7 +59,7 @@ test('desktop: a pinned flag is dragged with the mouse through the real hit path
 
 test('a tap on the chart pins the year where it lands; "Release the year" lets it go', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
-   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
    await lane.evaluate(svg => svg.scrollIntoView({ block: 'center', behavior: 'instant' }));
    const box = (await lane.boundingBox())!;
    // On touch the flag has no caption (R2-4: the wording is in "About this view"); the year is read at the left edge.
@@ -85,7 +86,7 @@ test('opens the extended window after 100 C.E.', async ({ page }) => {
 
 test('the period strip sits immediately above the first lane and starts at its left edge', async ({ page }, testInfo) => {
    const strip = page.getByRole('group', { name: /Period shown/ });
-   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
    // Coarse pointers scroll the strip under the finger: no arrow buttons there.
    if (isMobileProject(testInfo)) await expect(strip.getByRole('button', { name: 'Earlier periods' })).toHaveCount(0);
    else await expect(strip.getByRole('button', { name: 'Earlier periods' })).toBeDisabled();
@@ -173,7 +174,7 @@ test('phone: controls below the chart stay put when the lane drawings mount', as
    });
    await gotoReady(page, '/timeline/regions');
    await page.evaluate(async () => { await document.fonts.ready; });
-   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
    const controls = page.locator('.regions-under');
    await expect(lane).toHaveCount(0);
    const before = (await controls.boundingBox())!.y;
@@ -218,7 +219,7 @@ test('tapping two same-date diamonds lists both, and each opens its own details'
    await page.route(url => url.pathname.endsWith('/all/events.json'), route => route.fulfill({ json: { events: [first, second] } }));
    await gotoReady(page, '/timeline/regions?win=-700..-500');
 
-   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
    // Every event target is at least 44px wide and high in the touch band (1.2), labelled or not.
    for (const hit of await page.locator('.regions-event-hit').all()) {
       const box = (await hit.boundingBox())!;
@@ -233,7 +234,7 @@ test('tapping two same-date diamonds lists both, and each opens its own details'
    await page.touchscreen.tap(center.x, center.y);
    const sheet = page.getByRole('dialog', { name: '2 entries here' });
    await expect(sheet).toBeVisible();
-   await expect(page.getByRole('tooltip')).toHaveCount(0);
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
    for (const name of [first.title.en, second.title.en]) {
       await sheet.getByRole('button', { name: new RegExp('^' + name) }).click();
       await expect(page.getByRole('dialog').getByRole('heading', { name })).toBeVisible();
@@ -246,13 +247,65 @@ test('tapping two same-date diamonds lists both, and each opens its own details'
    await expect(page.getByRole('button', { name: second.title.en, exact: true })).toBeFocused();
 });
 
-test('a mouse click on a diamond keeps the details card on desktop', async ({ page }, testInfo) => {
+test('an event with a review mark opens a card only on activation and Escape keeps it selected', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
+   const event = events.events.find(event => event.id === 'fall-of-jerusalem')!;
    await gotoReady(page, '/timeline/regions?win=-700..-500');
-   const name = events.events.find(event => event.id === 'fall-of-jerusalem')!.title.en;
-   await page.getByRole('button', { name, exact: true }).click();
-   await expect(page.getByRole('tooltip').getByText(name, { exact: true })).toBeVisible();
-   await expect(page.getByRole('dialog')).toHaveCount(0);
+   const mark = page.getByRole('button', { name: event.title.en, exact: true });
+   await mark.hover();
+   await mark.focus();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await mark.press('Enter');
+   const card = page.getByRole('dialog', { name: event.title.en });
+   await expect(card).toContainText('to be verified');
+   await page.keyboard.press('Escape');
+   await expect(card).toHaveCount(0);
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === event.id);
+   await expect(page.locator('#regions-selection-details h2')).toHaveText(event.title.en);
+});
+
+test('an unlabelled reign card shows its name and X keeps the person selected', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   const king = people.people.find(person => person.id === 'nebuchadnezzar')!;
+   const kings = Array.from({ length: 6 }, (_, i) => ({
+      ...king, id: `king-${i}`, scope: 'bible', short: null, name: { en: `King number ${i} whose reign is too short to fit a very long descriptive name` },
+      periods: [{ ...king.periods[0], regions: ['judah'], of: 'kingdom-of-judah', when: span(-700 + 4 * i, -697 + 4 * i) }],
+   }));
+   await page.route(/\/all\/people\.json(?:\?|$)/, route => route.fulfill({ json: { people: kings } }));
+   await gotoReady(page, '/timeline/regions?win=-740..-660');
+   const mark = page.locator('.regions-king[aria-label]:not(:has(> text))').first();
+   await expect(mark).toBeVisible();
+   const name = (await mark.getAttribute('aria-label'))!;
+   const selected = kings.find(king => king.name.en === name)!;
+   const bar = mark.locator('.regions-bar');
+   await bar.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+   await bar.hover();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await bar.click();
+   const card = page.getByRole('dialog', { name });
+   await expect(card).toContainText('reigned');
+   await card.getByRole('button', { name: 'Close' }).click();
+   await expect(card).toHaveCount(0);
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === selected.id);
+});
+
+test('chapter dots and compressed strips do not open cards', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-642..-606');
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
+   const dot = lane.locator('.regions-chapter[aria-label="Jeremiah 25"]');
+   await dot.hover();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await dot.click();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'jeremiah');
+   await page.getByRole('button', { name: 'Collapse Judah' }).click();
+   const strip = lane.locator('g[data-strip="judah"] > rect').first();
+   await strip.hover();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await strip.click();
+   await expect(page.getByRole('button', { name: 'Collapse Judah' })).toBeVisible();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
 });
 
 test('panning a lane keeps its gutter label and year flag out of the moving drawing', async ({ page }) => {
@@ -278,15 +331,17 @@ test('a 100-year window has several round year labels (R-1)', async ({ page }) =
 
 test('a bar that runs past the window keeps its name (R-2)', async ({ page }) => {
    await gotoReady(page, '/timeline/regions?win=-625..-610');
-   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
    await expect(lane.locator('.regions-hit text').first()).toBeVisible();
 });
 
 test('on a phone a tap on a chapter dot names the chapter in the sheet, with a writer row (R-3)', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await gotoReady(page, '/timeline/regions?win=-642..-606');
-   const lane = page.getByRole('img', { name: /^Judah ·/ });
-   await lane.getByText('25', { exact: true }).first().dispatchEvent('click');
+   const lane = page.getByRole('group', { name: /^Judah ·/ });
+   const dot = lane.locator('.regions-chapter[aria-label="Jeremiah 25"] > circle').first();
+   await dot.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+   await dot.tap();
    const sheet = page.getByRole('dialog', { name: 'Chapter' });
    await expect(sheet.getByRole('heading', { name: 'Jeremiah 25' })).toBeVisible();
    await sheet.getByRole('button', { name: 'Writer: Jeremiah' }).click();
@@ -307,13 +362,13 @@ test('the year axis stays in view when the page scrolls past the first lanes (R2
    await expect(page.locator('.regions-axis')).not.toHaveAttribute('data-stuck');
    // The fixture has two lanes: room under the chart lets the page scroll the first lane out of view.
    await page.evaluate(() => { document.body.style.paddingBottom = '1500px'; });
-   const last = page.getByRole('img', { name: /^Babylonia ·/ });
+   const last = page.getByRole('group', { name: /^Babylonia ·/ });
    await last.evaluate(svg => svg.scrollIntoView({ block: 'start', behavior: 'instant' }));
    const axis = page.locator('.regions-axis');
    await expect.poll(async () => (await axis.boundingBox())!.y).toBeLessThan(80);
    // Stuck over the lanes, it takes the hits itself (review M-5).
    await expect(axis).toHaveAttribute('data-stuck');
-   const firstLane = (await page.getByRole('img', { name: /^Judah ·/ }).boundingBox())!;
+   const firstLane = (await page.getByRole('group', { name: /^Judah ·/ }).boundingBox())!;
    expect(firstLane.y).toBeLessThan(0);
    const inView = await axis.locator('text.regions-tick').evaluateAll(nodes => nodes.filter(node => {
       const r = node.getBoundingClientRect();
@@ -343,7 +398,7 @@ test('on a phone a sideways swipe on the stuck axis scrolls the chart; a tap sti
    test.skip(!isMobileProject(testInfo));
    await gotoReady(page, '/timeline/regions?win=-700..-500&year=-640');
    await page.evaluate(() => { document.body.style.paddingBottom = '1500px'; });
-   await page.getByRole('img', { name: /^Babylonia ·/ }).evaluate(svg => svg.scrollIntoView({ block: 'start', behavior: 'instant' }));
+   await page.getByRole('group', { name: /^Babylonia ·/ }).evaluate(svg => svg.scrollIntoView({ block: 'start', behavior: 'instant' }));
    const axis = page.locator('.regions-axis');
    await expect(axis).toHaveAttribute('data-stuck');
    const scroller = page.locator('.tl-chart-scroll');
@@ -394,7 +449,7 @@ test('on a phone the flag has no caption, tick labels stay readable and dragging
 test('on a phone the selection in the URL, else the year flag, is scrolled into view (design I-5)', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await gotoReady(page, '/timeline/regions?win=-1011..-426&sel=jeremiah&year=-601');
-   const bar = page.getByRole('img', { name: /^Judah ·/ }).locator('g.regions-period[data-selected]').first();
+   const bar = page.getByRole('group', { name: /^Judah ·/ }).locator('g.regions-period[data-selected]').first();
    await expect(bar).toBeInViewport({ ratio: 0.3 });
    await gotoReady(page, '/timeline/regions?win=-1011..-426&year=-601');
    await expect(page.locator('.regions-axis .tl-year-flag rect').first()).toBeInViewport();

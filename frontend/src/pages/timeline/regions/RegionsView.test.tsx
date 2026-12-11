@@ -81,7 +81,7 @@ it('shows a region\'s short name in the gutter, the chips and the contemporaries
    const regions = core.regions.map(r => r.id === 'judah' ? { ...r, short: { en: 'Jud', it: 'Gd' } } : r);
    renderView('?year=-600&win=-700..-500', undefined, { 'all/core.json': { ...core, regions } });
    const container = document.body;
-   expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   expect(await screen.findByRole('group', { name: /^Judah ·/ })).toBeInTheDocument();
    const gutter = [ ...container.querySelectorAll('text.regions-lane-name') ].find(node => node.querySelector('title')?.textContent === 'Judah')!;
    expect(gutter.lastChild!.textContent).toBe('Jud');
    const chip = screen.getByRole('button', { name: 'Judah' });
@@ -116,7 +116,7 @@ it('zooms “+” around the year flag, which stays in the window and keeps its 
 
 it('selects a person from the list and shows their passages and writings link', async () => {
    const requests = renderView();
-   fireEvent.click(await screen.findByRole('button', { name: /^Jeremiah/ }));
+   fireEvent.click(within(await screen.findByRole('list', { name: /All people/ })).getByRole('button', { name: /^Jeremiah/ }));
    expect(window.location.search).toContain('sel=jeremiah');
    expect(await screen.findByText('Jeremiah 25:1-14')).toBeVisible();
    const passages = screen.getByRole('region', { name: 'Passages about Jeremiah' });
@@ -135,7 +135,7 @@ it('hides empty lanes and offers a table for the visible periods', async () => {
 
 it('loads only the first files before selection or zoom', async () => {
    const requests = renderView();
-   await screen.findByRole('img', { name: /^Judah/ });
+   await screen.findByRole('group', { name: /^Judah/ });
    expect([...requests].sort()).toEqual([ 'manifest.json', ...[ 'core', 'people', 'events', 'chapters' ].map(f => 'all/' + f + '.json') ].sort());
 });
 
@@ -164,11 +164,11 @@ it('keeps only lanes inside the observation margin mounted', async () => {
       const [el, callback] = [...observers][0];
       const intersect = (isIntersecting: boolean) => act(() => callback(
          [ { target: el, isIntersecting } as IntersectionObserverEntry ], {} as IntersectionObserver));
-      expect(within(el as HTMLElement).queryByRole('img')).toBeNull();
+      expect(within(el as HTMLElement).queryByRole('group')).toBeNull();
       intersect(true);
-      expect(within(el as HTMLElement).getByRole('img')).toBeInTheDocument();
+      expect(within(el as HTMLElement).getByRole('group')).toBeInTheDocument();
       intersect(false);
-      expect(within(el as HTMLElement).queryByRole('img')).toBeNull();
+      expect(within(el as HTMLElement).queryByRole('group')).toBeNull();
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
@@ -176,14 +176,14 @@ it.each([ 'core.json', 'research/index.json' ])('recovers the Regions chart afte
    const path = 'all/' + file, fail = [path];
    const requests = renderView('', fail);
    if (file === 'research/index.json') {
-      await screen.findByRole('img', { name: /^Judah/ });
+      await screen.findByRole('group', { name: /^Judah/ });
       await waitFor(() => expect(idle.scheduled).toBe(true));
       await act(async () => { idle.flush(); });
    }
    expect(await screen.findByRole('alert')).toHaveTextContent(path);
    fail.pop();
    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-   await screen.findByRole('img', { name: /^Judah/ });
+   await screen.findByRole('group', { name: /^Judah/ });
    await waitFor(() => expect(requests.filter(p => p === path)).toHaveLength(2));
    expect(screen.queryByRole('alert')).toBeNull();
 });
@@ -202,15 +202,12 @@ it('keeps one lane type and one top-level region enabled', async () => {
    expect(within(regions).getByRole('button', { name: 'Judah' })).toHaveAttribute('aria-pressed', 'true');
 });
 
-it('shows a chapter’s writer on hover, selects them on click, and dismisses the card', async () => {
+it('selects a chapter’s writer on click without opening a card', async () => {
    renderView('?win=-642..-606');
-   const lane = await screen.findByRole('img', { name: /^Judah/ });
+   const lane = await screen.findByRole('group', { name: /^Judah/ });
    const dot = within(lane).getByText('25', { selector: 'text' });
    fireEvent.pointerEnter(dot);
-   const card = screen.getByRole('tooltip');
-   expect(card).toHaveTextContent('Jeremiah 25');
-   expect(card).toHaveTextContent('625 B.C.E.');
-   fireEvent.pointerLeave(dot);
+   expect(screen.queryByRole('dialog')).toBeNull();
    expect(screen.queryByRole('tooltip')).toBeNull();
    fireEvent.pointerEnter(dot);
    fireEvent.click(dot);
@@ -251,7 +248,7 @@ it('opens a link covering the entire extended axis and retains its modern year',
 it('allows a plain wheel and zooms at the pointer on Ctrl or Command wheel', async () => {
    const listeners = watchNativeListeners();
    renderView();
-   const lane = await screen.findByRole('img', { name: /^Judah/ });
+   const lane = await screen.findByRole('group', { name: /^Judah/ });
    // Desktop listens on the well. Zoom can replace the lane SVGs, but not this host.
    const well = lane.closest('.regions-well')!.firstElementChild!;
    await waitForNativeListener(listeners, well, 'wheel');
@@ -283,7 +280,7 @@ it('writes a king’s short name in his kingdom’s row, the full name in the ti
    const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
    const period = { ...king.periods[0], regions: [ 'judah' ], of: 'kingdom-of-judah' };
    renderView('', undefined, { 'all/people.json': { people: [ { ...king, short: { en: 'Nebby', it: 'Nebby' }, scope: 'bible', periods: [period] } ] } });
-   const lane = await screen.findByRole('img', { name: /^Judah ·/ });
+   const lane = await screen.findByRole('group', { name: /^Judah ·/ });
    const mark = lane.querySelector('g.regions-king')!;
    expect(mark.querySelector('text')).toHaveTextContent(/^Nebby$/);
    expect(mark.querySelector('title')).toHaveTextContent(/^Nebuchadnezzar/);
@@ -305,7 +302,7 @@ it('labels a secular reign and its alternative in the king tooltip, period list 
    renderView('?sel=nebuchadnezzar', undefined, {
       'all/people.json': { people: [{ ...king, periods: [reign] }] },
    });
-   const lane = await screen.findByRole('img', { name: /^Judah/ });
+   const lane = await screen.findByRole('group', { name: /^Judah/ });
    const title = within(lane).getByText(/^Nebuchadnezzar ·/, { selector: 'title' });
    const period = within(screen.getByRole('article')).getByText('reigned', { selector: 'li span' }).closest('li')!;
    fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
@@ -360,12 +357,12 @@ it('lists every person whatever the window, loading the minor people when idle (
 
 it('a failed idle load of the minor people shows the inline error above a working chart, with retry', async () => {
    renderView('', [ 'all/people-minor.json' ]);
-   expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   expect(await screen.findByRole('group', { name: /^Judah ·/ })).toBeInTheDocument();
    await waitFor(() => expect(idle.scheduled).toBe(true));
    await act(async () => { idle.flush(); });
    expect(await screen.findByRole('button', { name: /retry|try again/i })).toBeVisible();
    // The chart and its controls are still there.
-   expect(screen.getByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   expect(screen.getByRole('group', { name: /^Judah ·/ })).toBeInTheDocument();
    expect(screen.getByRole('heading', { name: /^All people/ })).toBeVisible();
 });
 
@@ -391,7 +388,7 @@ it('desktop: a click on an event selects it and opens its passages in the first 
    fireEvent.click(marker);
    expect(window.location.search).toContain('sel=fall-of-babylon');
    expect(await screen.findByRole('heading', { name: /Fall of Babylon/, level: 2 })).toBeVisible();
-   fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+   fireEvent.click(within(document.getElementById('regions-selection-details')!).getByRole('button', { name: 'Close' }));
    expect(window.location.search).not.toContain('sel=');
 });
 
@@ -418,11 +415,16 @@ it('shows the pending mark and removed-link count in All people and keyboard-acc
    expect(row).toHaveTextContent('2 links not yet verified');
    const marker = screen.getByRole('button', { name: 'Fall of Babylon' });
    act(() => marker.focus());
-   const detail = screen.getByRole('tooltip');
-   expect(detail).toHaveTextContent('539 B.C.E.');
+   fireEvent.pointerEnter(marker);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   fireEvent.click(marker);
+   const detail = screen.getByRole('dialog', { name: 'Fall of Babylon' });
+   expect(detail).not.toHaveTextContent('539 B.C.E.');
    expect(detail).toHaveTextContent('to be verified');
    expect(detail).toHaveTextContent('1 link not yet verified');
-   expect(marker).toHaveAccessibleDescription(/1 link not yet verified/);
+   fireEvent.keyDown(marker, { key: 'Escape' });
+   expect(detail).not.toBeInTheDocument();
+   expect(window.location.search).toContain('sel=fall-of-babylon');
 });
 
 // ---------- Phones (design 5.9) ----------
@@ -434,21 +436,27 @@ function mockMedia(queries: string[]): void {
 }
 const NARROW = '(width < 900px)';
 
-it('a bar whose name did not fit opens the card on hover, without a native title (design M-6)', async () => {
+it('a bar whose name did not fit opens the card on click, without a native title (design M-6)', async () => {
    // Six short reigns in a row: their names cannot all fit under the bars.
    const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
    const kings = [ 0, 1, 2, 3, 4, 5 ].map(i => ({ ...king, id: `king-${i}`, name: { en: `King Number ${i}`, it: `Re numero ${i}` }, scope: 'bible',
       periods: [ { ...king.periods[0], regions: [ 'judah' ], of: 'kingdom-of-judah', when: span(-700 + i * 4, -697 + i * 4) } ] }));
    renderView('', undefined, { 'all/people.json': { people: kings } });
-   await screen.findByRole('img', { name: /^Judah ·/ });
+   await screen.findByRole('group', { name: /^Judah ·/ });
    const bars = [ ...document.querySelectorAll('g.regions-period, g.regions-king') ];
-   const bare = bars.find(bar => !bar.querySelector(':scope > text'))!;
+   const bare = bars.find(bar => ![...bar.children].some(child => child.matches('text, title')))!;
    expect(bare).toBeTruthy();
    expect(bare.querySelector(':scope > title')).toBeNull();
    fireEvent.pointerEnter(bare, { pointerType: 'mouse' });
-   const card = await screen.findByRole('tooltip');
+   expect(screen.queryByRole('dialog')).toBeNull();
+   fireEvent.click(bare);
+   expect(window.location.search).toContain('sel=king-');
+   const card = await screen.findByRole('dialog');
    expect(card.querySelector('strong')!.textContent).not.toBe('');
    expect(card).toHaveTextContent(/B\.C\.E\.|C\.E\./);
+   fireEvent.click(within(card).getByRole('button', { name: 'Close' }));
+   expect(card).not.toBeInTheDocument();
+   expect(window.location.search).toContain('sel=king-');
 });
 
 it('on touch the contemporaries header says how to set the year, not that it follows the pointer (design M-5)', async () => {
@@ -476,7 +484,7 @@ it('narrow: the controls move to the filters sheet and the zoom bar sits under t
    mockMedia([ NARROW ]);
    try {
       renderView('?win=-700..-500');
-      await screen.findByRole('img', { name: /^Judah/ });
+      await screen.findByRole('group', { name: /^Judah/ });
       expect(screen.queryByRole('group', { name: 'Lanes' })).toBeNull();
       const zoomIn = screen.getByRole('button', { name: 'Zoom in' });
       const chart = screen.getByRole('region', { name: /^Regions and people: scroll sideways/ });
@@ -552,7 +560,7 @@ it('lays the chart out at the host width, which is the natural 1110 in scroll mo
       get(this: Element) { return this.classList.contains('tl-chart-host') ? 1110 : 313; } });
    try {
       renderView('?win=-700..-500');
-      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
+      const lane = await screen.findByRole('group', { name: /^Babylonia/ });
       const height = Number(lane.getAttribute('viewBox')!.split(' ')[3]);
       const hit = screen.getByRole('button', { name: 'Fall of Babylon' });
       expect(parseFloat(hit.style.height)).toBeCloseTo(13 / height * 100, 3);
@@ -567,7 +575,7 @@ it('narrow: a tap on an event opens it in the selection sheet instead of a hover
       fireEvent.pointerDown(marker, { pointerType: 'touch' });
       act(() => marker.focus());
       fireEvent.click(marker);
-      expect(screen.queryByRole('tooltip')).toBeNull();
+      expect(document.querySelector('.tl-pop')).toBeNull();
       const sheet = await screen.findByRole('dialog', { name: 'Event' });
       expect(await within(sheet).findByRole('heading', { name: /Fall of Babylon/ })).toBeVisible();
    } finally { cleanup(); vi.unstubAllGlobals(); }
@@ -577,8 +585,8 @@ it('narrow: a tap on a chapter dot opens the chapter in the sheet, with a row th
    mockMedia([ NARROW, '(pointer: coarse)' ]);
    try {
       renderView('?win=-642..-606');
-      const lane = await screen.findByRole('img', { name: /^Judah/ });
-      fireEvent.click(within(lane).getByText('25', { selector: 'text' }));
+      const lane = await screen.findByRole('group', { name: /^Judah/ });
+      fireEvent(within(lane).getByText('25', { selector: 'text' }), new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
       expect(window.location.search).not.toContain('sel=');
       const sheet = await screen.findByRole('dialog', { name: 'Chapter' });
       expect(await within(sheet).findByRole('heading', { name: 'Jeremiah 25' })).toBeVisible();
@@ -608,8 +616,8 @@ it('narrow: a tap on a person bar selects them and opens the sheet', async () =>
    mockMedia([ NARROW ]);
    try {
       renderView('?win=-700..-500');
-      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
-      fireEvent.click(within(lane).getByText(/^Daniel ·/, { selector: 'title' }).parentElement!);
+      const lane = await screen.findByRole('group', { name: /^Babylonia/ });
+      fireEvent(within(lane).getByText(/^Daniel ·/, { selector: 'title' }).parentElement!, new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
       expect(window.location.search).toContain('sel=daniel');
       const sheet = await screen.findByRole('dialog', { name: 'Person' });
       expect(await within(sheet).findByRole('heading', { name: 'Daniel' })).toBeVisible();
@@ -659,24 +667,24 @@ it('narrow: a tap resolves by distance to the diamonds; coincident diamonds open
       const first = events.events.find(event => event.id === 'fall-of-babylon')!;
       const second = { ...first, id: 'second-event', title: { en: 'Second event', it: 'Secondo evento' } };
       renderView('?win=-700..-500', undefined, { 'all/events.json': { events: [ ...events.events, second ] } });
-      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
+      const lane = await screen.findByRole('group', { name: /^Babylonia/ });
       // jsdom lays the lane out at 0×0, so the drawing maps 1:1 to client px.
       const [ x, y ] = /^M([\d.]+) ([\d.]+)/.exec(within(lane).getAllByText('Fall of Babylon')[0].parentElement!.querySelector('path')!.getAttribute('d')!)!
          .slice(1).map(Number);
       const hit = screen.getByRole('button', { name: 'Fall of Babylon' });
       // Unlabelled on touch: centred on its diamond.
-      fireEvent.click(hit, { detail: 1, clientX: x + 4, clientY: y + 3.4 });
+      fireEvent(hit, new PointerEvent('click', { bubbles: true, pointerType: 'touch', detail: 1, clientX: x + 4, clientY: y + 3.4 }));
       expect(await screen.findByRole('dialog', { name: '2 entries here' })).toBeVisible();
       fireEvent.click(screen.getByRole('button', { name: 'Close' }));
       // The same button, tapped far from both diamonds: only its own event.
-      fireEvent.click(hit, { detail: 1, clientX: x + 60, clientY: y + 3.4 });
+      fireEvent(hit, new PointerEvent('click', { bubbles: true, pointerType: 'touch', detail: 1, clientX: x + 60, clientY: y + 3.4 }));
       expect(await screen.findByRole('dialog', { name: 'Event' })).toBeVisible();
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
 it('shows a live pointer year and persists it once on leaving the chart', async () => {
    renderView('?year=-600&win=-800..-400');
-   const svg = await screen.findByRole('img', { name: /^Judah/ });
+   const svg = await screen.findByRole('group', { name: /^Judah/ });
    const host = svg.closest('.regions-chart')!;
    vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 300));
    fireEvent.pointerMove(host, { pointerType: 'mouse', clientX: 623 });
@@ -688,24 +696,24 @@ it('shows a live pointer year and persists it once on leaving the chart', async 
    expect(window.location.search).toContain('year=-500');
 });
 
-it('a compressed lane answers anywhere on its strip with the cell’s years, short counts and "click = expand" (R2-11)', async () => {
+it('a compressed lane expands on click without showing a card (R2-11)', async () => {
    renderView('?win=-700..-500');
    fireEvent.click(await screen.findByRole('button', { name: 'Collapse Judah' }));
-   const lane = await screen.findByRole('img', { name: /^Judah/ });
+   const lane = await screen.findByRole('group', { name: /^Judah/ });
    vi.spyOn(lane, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 40));
    const strip = lane.querySelector('g.regions-hit > rect[fill="transparent"]')!;
    fireEvent.pointerMove(strip, { pointerType: 'mouse', clientX: 152, clientY: 20 });
-   const card = await screen.findByRole('tooltip');
-   expect(card).toHaveTextContent(/^Judah · 701–699 B\.C\.E\./);
-   expect(card).toHaveTextContent(/\d+ (person|people) · \d+ events? · \d+ chapters? written/);
-   expect(card).toHaveTextContent('click = expand');
+   expect(screen.queryByRole('dialog')).toBeNull();
+   fireEvent.click(strip);
+   expect(screen.getByRole('button', { name: 'Collapse Judah' })).toBeVisible();
+   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
 it('narrow: the flag has no caption, the year is read at the left edge, and dragging the flag pins a new year (R2-4)', async () => {
    mockMedia([ NARROW, '(pointer: coarse)' ]);
    try {
       renderView('?year=-600&win=-800..-400');
-      const svg = await screen.findByRole('img', { name: /^Judah/ });
+      const svg = await screen.findByRole('group', { name: /^Judah/ });
       const host = svg.closest('.regions-chart')!;
       vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 300));
       const axis = document.querySelector('.regions-axis')!;
@@ -729,7 +737,7 @@ function touch(host: Element, type: string, xs: number[]) {
 }
 
 async function pinchHost(listeners: ReturnType<typeof watchNativeListeners>) {
-   const chart = await screen.findByRole('img', { name: /^Judah/ });
+   const chart = await screen.findByRole('group', { name: /^Judah/ });
    const host = chart.closest('.regions-chart')!;
    vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 400));
    await waitForNativeListener(listeners, host, 'touchmove');
@@ -754,7 +762,7 @@ it('previews a pinch in the drawing without rerendering controls or changing the
    const rows = () => [...screen.getByRole('table').querySelectorAll('tr')].map(row => row.textContent);
    const originalRows = rows();
    const renders = regionShellRender.mock.calls.length;
-   const drawing = () => screen.getByRole('img', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
+   const drawing = () => screen.getByRole('group', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
    const before = drawing();
 
    await previewPinch(host);
@@ -775,7 +783,7 @@ it('keeps collapsed touch lanes 44px tall through a sampled pinch preview', asyn
    const open = screen.queryByRole('button', { name: 'Collapse Judah' });
    if (open) await act(async () => { fireEvent.click(open); });
    const rowHeight = () => screen.getByRole('button', { name: 'Expand Judah' }).parentElement!.style.getPropertyValue('--lane-hit-h');
-   const drawing = () => screen.getByRole('img', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
+   const drawing = () => screen.getByRole('group', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
    expect(rowHeight()).toBe('min(var(--tap-min), 44px)');
    const before = drawing();
 

@@ -86,24 +86,40 @@ it('selects and deselects an event and picks years or future on the axis', async
    fireEvent.click(container.querySelector('[data-axis-hit]')!, { clientX: 1100 });
    expect(props.onTarget).toHaveBeenLastCalledWith({ kind: 'future' });
 });
-it('shows a dated hover card only until leave or click', async () => {
-   await renderChart();
+it('does not open a card for an event whose full name is drawn', async () => {
+   const { props, rerender } = await renderChart();
    const event = screen.getByText('Fall of Jerusalem');
    fireEvent.pointerEnter(event);
-   expect(screen.getByRole('tooltip')).toHaveTextContent('607 B.C.E.');
-   fireEvent.pointerLeave(event);
-   expect(screen.queryByRole('tooltip')).toBeNull();
-   fireEvent.pointerEnter(event);
+   expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.click(event);
-   expect(screen.queryByRole('tooltip')).toBeNull();
+   expect(props.onTarget).toHaveBeenCalledWith({ kind: 'event', id: 'fall-of-jerusalem' });
+   rerender(<MainChart {...props} target={{ kind: 'event', id: 'fall-of-jerusalem' }} />);
+   expect(screen.queryByRole('dialog')).toBeNull();
 });
 it('ignores a touch "hover": no card and no chapter focus before the tap', async () => {
    const { container, props } = await renderChart();
    fireEvent.pointerEnter(screen.getByText('Fall of Jerusalem'), { pointerType: 'touch' });
-   expect(screen.queryByRole('tooltip')).toBeNull();
+   expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.pointerEnter(container.querySelector('[data-chapter]')!, { pointerType: 'touch' });
    expect(props.onHover).not.toHaveBeenCalled();
 });
+it('opens a chapter card for an unverified writing date even without references', async () => {
+   const { container, props, rerender } = await renderChart({}, store => {
+      const get = store.get.bind(store);
+      vi.spyOn(store, 'get').mockImplementation(id => {
+         const entry = get(id);
+         return id === 'revelation-1' && entry?.kind === 'chapter'
+            ? { ...entry, row: { ...entry.row, written: { ...year(96), confidence: 'unverified' } } } : entry;
+      });
+   });
+   const mark = container.querySelector('[data-chapter="revelation-1"]')!;
+   fireEvent.pointerEnter(mark);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   fireEvent.click(mark);
+   rerender(<MainChart {...props} pins={['revelation-1']} />);
+   expect(await screen.findByRole('dialog', { name: 'Revelation 1' })).toHaveTextContent(/not verified/i);
+});
+
 it('labels a focused curve ending in a closed zone', async () => {
    await renderChart({ focus: 'daniel-2', widths: { ...defaultWidths, future: 0 } });
    expect(screen.getAllByText(/\(hidden\)$/).length).toBeGreaterThan(0);
@@ -170,7 +186,7 @@ it('sizes the lane pills to their 11px uppercase labels', async () => {
 it('scrolls on a plain wheel, zooms with Ctrl, and keeps a pinned year until released', async () => {
    const onClear = vi.fn();
    const { props } = await renderChart({ onClear, options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
-   const svg = screen.getByRole('img', { name: /written/ });
+   const svg = screen.getByRole('group', { name: /written/ });
    expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 400 })).toBe(true);
    expect(props.onWindow).not.toHaveBeenCalled();
    expect(fireEvent.wheel(svg, { cancelable: true, ctrlKey: true, deltaY: -120, clientX: 400 })).toBe(false);
@@ -185,12 +201,15 @@ it('scrolls on a plain wheel, zooms with Ctrl, and keeps a pinned year until rel
    expect(onClear).not.toHaveBeenCalled();
 });
 
-it('dismisses the hover card when zooming its mark out of the chart', async () => {
-   const { props, rerender } = await renderChart();
-   fireEvent.pointerEnter(screen.getByText('Fall of Jerusalem'));
-   expect(screen.getByRole('tooltip')).toBeVisible();
-   rerender(<MainChart {...props} window={[20, 45]} />);
-   expect(screen.queryByRole('tooltip')).toBeNull();
+it('dismisses the chapter card on zoom without unpinning it', async () => {
+   const { container, props, rerender } = await renderChart();
+   fireEvent.click(container.querySelector('[data-chapter="daniel-2"]')!);
+   const pins = ['daniel-2'];
+   rerender(<MainChart {...props} pins={pins} />);
+   expect(await screen.findByRole('dialog', { name: 'Daniel 2' })).toBeVisible();
+   rerender(<MainChart {...props} pins={pins} window={[20, 45]} />);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(props.onPin).toHaveBeenCalledTimes(1);
 });
 
 it.each([true, false])('lands fulfilment periods on their designated end of the bar (modern open: %s)', async open => {
@@ -273,7 +292,7 @@ it('moves, pins and releases the same year line from the keyboard', async () => 
    expect(flag()).toHaveTextContent('1918 B.C.E.');
    expect(isaac).toHaveStyle({ fontWeight: '700' });
    fireEvent.click(screen.getByRole('button', { name: 'Pin year' }));
-   const svg = screen.getByRole('img', { name: /written/ });
+   const svg = screen.getByRole('group', { name: /written/ });
    fireEvent.mouseMove(svg, { clientX: 30 });
    fireEvent.mouseLeave(svg);
    expect(flag()).toHaveTextContent('1918 B.C.E.');
@@ -315,7 +334,7 @@ it('preserves the flag label and axis tick fills', async () => {
    style.textContent = `:root { --ink: #123; --ink-2: #456; --ink-3: #789; --on-accent: #fff; }
       :where(text[fill="var(--on-accent)"]) { fill: var(--on-accent); }` + chartCss;
    container.append(style);
-   fireEvent.mouseMove(screen.getByRole('img', { name: /written/ }), { clientX: 350 });
+   fireEvent.mouseMove(screen.getByRole('group', { name: /written/ }), { clientX: 350 });
    const label = container.querySelector('.tl-year-flag text')!;
    expect(getComputedStyle(label).fill).toBe('rgb(255, 255, 255)');
    expect(getComputedStyle(container.querySelector('.main-tick:not(.main-tick--busy)')!).fill).toBe('rgb(119, 136, 153)');
@@ -394,14 +413,15 @@ function markCentre(container: HTMLElement, id: string): [number, number] {
 it('narrow: a tap near a chapter mark resolves to the marks within 22px, nearest first', async () => {
    const onChapters = vi.fn(), onClear = vi.fn();
    const { container, props } = await renderChart({ onChapters, onClear });
-   const svg = screen.getByRole('img', { name: /written/ });
+   const svg = screen.getByRole('group', { name: /written/ });
    const [x, y] = markCentre(container, 'genesis-12');
    // A slight miss beside an isolated mark still reaches it (instead of clearing the pins).
    fireEvent.click(svg, { detail: 1, clientX: x + TAP_RADIUS - 6, clientY: y });
    expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
    expect(onClear).not.toHaveBeenCalled();
    // A tap right on a mark goes through the same resolution.
-   fireEvent.click(container.querySelector('[data-chapter="genesis-12"]')!, { detail: 1, clientX: x, clientY: y });
+   fireEvent(container.querySelector('[data-chapter="genesis-12"]')!,
+      new PointerEvent('click', { bubbles: true, pointerType: 'touch', detail: 1, clientX: x, clientY: y }));
    expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
    expect(props.onPin).not.toHaveBeenCalled();
    // Far from every mark the tap clears, as before.
@@ -414,7 +434,7 @@ it('narrow: a tap near a chapter mark resolves to the marks within 22px, nearest
 it('maps a chapter tap through a scaled and offset drawing host', async () => {
    const onChapters = vi.fn(), onClear = vi.fn();
    const { container } = await renderChart({ onChapters, onClear });
-   const svg = screen.getByRole('img', { name: /written/ });
+   const svg = screen.getByRole('group', { name: /written/ });
    const [, , width, height] = svg.getAttribute('viewBox')!.split(' ').map(Number);
    const scale = 0.6, left = 73, top = 41;
    const box = { width: width * scale, height: height * scale, left, top } as DOMRect;
@@ -442,7 +462,7 @@ it('narrow: a tap between marks within 22px offers each of them, nearest first',
    }
    const [a, b] = best!;
    expect(Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1])).toBeLessThan(TAP_RADIUS);
-   fireEvent.click(screen.getByRole('img', { name: /written/ }), { detail: 1, clientX: a.at[0] * 0.75 + b.at[0] * 0.25, clientY: a.at[1] * 0.75 + b.at[1] * 0.25 });
+   fireEvent.click(screen.getByRole('group', { name: /written/ }), { detail: 1, clientX: a.at[0] * 0.75 + b.at[0] * 0.25, clientY: a.at[1] * 0.75 + b.at[1] * 0.25 });
    const ids: string[] = onChapters.mock.lastCall![0];
    expect(ids.slice(0, 2)).toEqual([a.id, b.id]);
    // Every other mark offered is within the radius too.
@@ -467,22 +487,25 @@ it('updates the focus overlay and leaves unrelated chapter marks untouched', asy
    observer.disconnect();
 });
 
-it('names the focus and pinned marks beside them and opens a chapter hover card only while hovering', async () => {
-   const { container } = await renderChart({ pins: ['daniel-2'] });
+it('keeps focus and hover previews, and opens a chapter card on Enter', async () => {
+   const { container, props, rerender } = await renderChart({ pins: ['daniel-2'] });
    expect(container.querySelector('[data-chapter-label="jeremiah-25"]')).toHaveTextContent('Jer 25');
    expect(container.querySelector('[data-chapter-label="daniel-2"]')).toHaveTextContent('Dan 2');
    const mark = container.querySelector('[data-chapter="jeremiah-25"]')!;
+   fireEvent.focus(mark);
    fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
-   const card = screen.getByRole('tooltip');
-   expect(card).toHaveTextContent('Jeremiah 25');
-   expect(card).toHaveTextContent(/written .*B\.C\.E\./);
-   expect(card).toHaveTextContent('Click to pin');
+   expect(screen.queryByRole('dialog')).toBeNull();
+   fireEvent.keyDown(mark, { key: 'Enter' });
+   expect(props.onPin).toHaveBeenCalledWith('jeremiah-25');
+   rerender(<MainChart {...props} pins={['daniel-2', 'jeremiah-25']} />);
+   const card = await screen.findByRole('dialog', { name: 'Jeremiah 25' });
    expect(card).toHaveTextContent('→');
-   fireEvent.pointerLeave(mark, { pointerType: 'mouse', clientX: 40, clientY: 40 });
-   expect(screen.queryByRole('tooltip')).toBeNull();
-   fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
-   fireEvent.click(mark);
-   expect(screen.queryByRole('tooltip')).toBeNull();
+   expect(card).not.toHaveTextContent('Click to pin');
+   fireEvent.pointerLeave(mark, { pointerType: 'mouse' });
+   expect(card).toBeVisible();
+   fireEvent.keyDown(mark, { key: 'Escape' });
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(props.onPin).toHaveBeenCalledTimes(1);
 });
 
 it('coarse pointer at 1,200px: a tap beside a chapter mark pins the nearest chapter (code I-6)', async () => {
@@ -493,7 +516,7 @@ it('coarse pointer at 1,200px: a tap beside a chapter mark pins the nearest chap
    try {
       const onClear = vi.fn();
       const { container, props } = await renderChart({ onClear });
-      const svg = screen.getByRole('img', { name: /written/ });
+      const svg = screen.getByRole('group', { name: /written/ });
       const [x, y] = markCentre(container, 'genesis-12');
       fireEvent.click(svg, { detail: 1, clientX: x + TAP_RADIUS - 6, clientY: y });
       expect(props.onPin).toHaveBeenLastCalledWith('genesis-12');
@@ -519,11 +542,18 @@ it('starts a fulfilment row’s text after its own span bar (code m-5)', async (
    expect(Number(text.getAttribute('x'))).toBeGreaterThanOrEqual(scale.x(-536)! + 9);
 });
 it('prints a world power’s short name in its band and keeps the full name for the card (M-10)', async () => {
-   const { container } = await renderChart({ window: [-660, -520] });
+   const { container, props, rerender } = await renderChart({ window: [-660, -520] });
    const band = container.querySelector('[data-group-band="babylonian-empire"]')!;
    expect(band).toHaveTextContent(/^Babylon$/);
    fireEvent.pointerEnter(band.closest('g')!, { pointerType: 'mouse' });
-   expect(screen.getByRole('tooltip')).toHaveTextContent(/Babylonian Empire/);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   fireEvent.click(band);
+   rerender(<MainChart {...props} target={{ kind: 'group', id: 'babylonian-empire' }} />);
+   const card = await screen.findByRole('dialog', { name: 'Babylonian Empire' });
+   expect(card).toHaveTextContent('Babylonian Empire');
+   fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+   expect(card).not.toBeInTheDocument();
+   expect(props.onTarget).toHaveBeenCalledTimes(1);
 });
 it('touch: hides the flag’s hint and head while the year chip covers them, and shows it again once the chart scrolls away (design r4-4)', async () => {
    vi.stubGlobal('matchMedia', (query: string) => ({
@@ -658,7 +688,7 @@ it('keeps the third row of world events clear of the Fulfilments lane name (desi
 });
 it('releases a pinned year with Escape', async () => {
    await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
-   const svg = screen.getByRole('img', { name: /written/ });
+   const svg = screen.getByRole('group', { name: /written/ });
    fireEvent.mouseMove(svg, { clientX: 330 });
    fireEvent.click(svg, { clientX: 330 });
    expect(screen.getByText('year pinned · click to release')).toBeInTheDocument();
@@ -669,7 +699,7 @@ it('narrow: with the year line on, a tap near a chapter still selects it and any
    const onChapters = vi.fn(), onClear = vi.fn();
    const { container } = await renderChart({ onChapters, onClear,
       options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
-   const svg = screen.getByRole('img', { name: /written/ });
+   const svg = screen.getByRole('group', { name: /written/ });
    const [x, y] = markCentre(container, 'genesis-12');
    fireEvent.click(svg, { detail: 1, clientX: x + TAP_RADIUS - 6, clientY: y });
    expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
@@ -843,7 +873,7 @@ it('closes a minimum-width zone and sends keyboard, toggle and drag widths in na
    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(992);
    const widths = { ...defaultWidths, modern: 44, gap: 20, future: 0 };
    const { props, rerender } = await renderChart({ widths });
-   const svg = screen.getByRole('img', { name: /written/ });
+   const svg = screen.getByRole('group', { name: /written/ });
    expect(svg.getAttribute('viewBox')).toMatch(/^0 0 992 /);
    const modern = screen.getByRole('separator', { name: /narrow or close: Modern/i });
    expect(modern).toHaveAttribute('aria-valuenow', '39');
@@ -874,6 +904,6 @@ it('pins the year under the mouse in a scaled 992-unit drawing', async () => {
    const host = container.querySelector('.main-drawing')!;
    vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(40, 0, 995, 800));
    const x = mainScale(props.store, props.window, layout.drawnZoneWidths(props.widths, 992), 992).x(-602)!;
-   fireEvent.click(screen.getByRole('img', { name: /written/ }), { clientX: 40 + x * 995 / 992 });
+   fireEvent.click(screen.getByRole('group', { name: /written/ }), { clientX: 40 + x * 995 / 992 });
    expect(screen.getByRole('slider', { name: 'Year line' })).toHaveValue('-602');
 });

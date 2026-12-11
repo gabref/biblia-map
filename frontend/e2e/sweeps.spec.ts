@@ -156,7 +156,7 @@ for (const width of [900, 1000, 1130]) {
       await page.unroute('**/generated/timeline/**');
       await page.setViewportSize({ width, height: 900 });
       await gotoReady(page, '/timeline');
-      const chart = page.locator('.main-drawing svg[role="img"]');
+      const chart = page.locator('.main-drawing svg[role="group"]');
       const rowCount = await chart.locator('.main-tick--busy').evaluateAll(labels => {
          const rows = new Set<string>();
          for (const label of labels) {
@@ -185,8 +185,8 @@ for (const width of [900, 1000]) {
 test('Main, Fan and Band redraw at a narrower box width without reloading', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    for (const [path, selectors] of [
-      ['/timeline', ['.main-drawing svg[role="img"]']],
-      ['/timeline/prophecies', ['.pf-drawing:not(.pf-band) svg[role="img"]', '.pf-band-well svg[role="img"]']],
+      ['/timeline', ['.main-drawing svg[role="group"]']],
+      ['/timeline/prophecies', ['.pf-drawing:not(.pf-band) svg[role="group"]', '.pf-band-well svg[role="group"]']],
    ] as const) {
       await page.setViewportSize({ width: 1920, height: 900 });
       await gotoReady(page, path);
@@ -383,20 +383,16 @@ test('Main keeps its selected event and stable plate clearance with pins after r
    const before = await laneY();
    const daniel = mark('daniel-2');
    await daniel.hover({ force: true });
-   const card = page.getByRole('tooltip');
-   await expect(card).toContainText('Daniel 2');
-   await expect.poll(async () => {
-      const box = (await card.boundingBox())!;
-      const plates = await chart.locator('.main-axis-plate[data-axis="1"] rect').evaluateAll(rects =>
-         rects.map(rect => rect.getBoundingClientRect().top));
-      return plates.length > 1 && box.y + box.height < Math.min(...plates);
-   }).toBe(true);
-   for (const id of ['daniel-2', 'jeremiah-25', 'ezekiel-1', 'haggai-1']) await mark(id).click({ force: true });
+   const card = page.locator('.tl-pop');
+   await expect(card).toHaveCount(0);
+   // Activate the marks directly so an open card cannot intercept the next pointer hit in the dense lane.
+   for (const id of ['daniel-2', 'jeremiah-25', 'ezekiel-1', 'haggai-1']) await mark(id).locator('..').press('Enter');
+   await page.keyboard.press('Escape');
    await expect(page.locator('.main-pins button')).toHaveCount(4);
    expect(await laneY()).toBe(before);
    await expect(chart.locator('g.main-hit > rect[stroke="var(--gilt)"]')).toHaveCount(1);
    await mark('jeremiah-21').hover({ force: true });
-   await expect(card).toContainText('Jeremiah 21');
+   await expect(card).toHaveCount(0);
    const stacks = await chart.evaluate(svg => {
       const rects = (axis: number) => [...svg.querySelectorAll(`.main-axis-plate[data-axis="${axis}"] rect`)].map(r => r.getBoundingClientRect());
       const [writing, landing] = [rects(0), rects(1)];
@@ -509,7 +505,7 @@ test('Regions keeps Egypt compact with the full wrapped name available', async (
    await page.setViewportSize({ width: 1130, height: 900 });
    await gotoReady(page, '/timeline/regions');
    await page.locator('.regions-axis').scrollIntoViewIfNeeded();
-   const egypt = page.getByRole('img', { name: /^Egypt ·/ });
+   const egypt = page.getByRole('group', { name: /^Egypt ·/ });
    await expect(egypt.locator('.regions-period title').filter({ hasText: 'Johanan (son of Kareah)' })).toHaveCount(1);
    const familyHeight = await egypt.evaluate(svg => Number(svg.getAttribute('viewBox')!.split(' ')[3]));
    expect(familyHeight).toBeLessThan(300);

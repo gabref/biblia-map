@@ -121,7 +121,7 @@ function PersonSources({ person, store, params }: Pick<Props, 'store' | 'params'
 export function PersonPanels(props: Props): React.ReactElement {
    const t = useT();
    const { person, store, event } = props;
-   return <><div className="regions-panels"><section className="regions-panel">
+   return <><div className="regions-panels"><section id="regions-selection-details" className="regions-panel tl-card-panel">
       {person ? <PersonDetail {...props} person={person} />
          : event ? <EntrySelection store={store} entry={event} params={props.params} id={event.row.id} onClose={() => props.select(null)} />
          : <><h2>{t('timeline.regions.person')}</h2><p>{props.message}</p></>}

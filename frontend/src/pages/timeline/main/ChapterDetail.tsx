@@ -3,11 +3,14 @@ import { AppLink } from '../../../routing/AppLink';
 import { chapterHref, researchHref, timelineHref } from '../../../routing/routes';
 import { jwFinderChapterHref } from '../../../routing/externalLinks';
 import { chapterColor } from '../../../timeline/format/colors';
-import type { When } from '../../../timeline/contract';
+import type { Chapter, When } from '../../../timeline/contract';
 import { whenAlternatives } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
+import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
+import { ChartCard, type CardAnchor } from '../../../timeline/ui/ChartCard';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
+import { SelectionPanel } from '../../../timeline/ui/SelectionPanel';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { SourceList } from '../../../timeline/ui/SourceList';
 import { SuggestCorrection } from '../../../timeline/ui/SuggestCorrection';
@@ -16,6 +19,21 @@ import { canonSection } from '../../insights/canon';
 import type { ChapterProps } from './ChapterHeader';
 import { rangeText } from './mainLayout';
 import { referenceText } from './whoSpeaks';
+
+export function MainMarkCard({ item, anchor, store, dialog, onClose }: {
+   item: { name: string; chapter?: Chapter; unverified?: boolean }; anchor: CardAnchor; store: TimelineStore;
+   dialog: React.RefObject<HTMLDivElement | null>; onClose(): void;
+}): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const lines = (item.chapter?.refersTo ?? []).map(r => {
+      const { direction, mode, named, name, date } = referenceText(r, store, locale);
+      // A target with no name ("Period") prints only its dates (design m-7).
+      return (direction ? direction + ' ' : '') + mode + ' · ' + (named ? name + ' · ' : '') + date;
+   });
+   if (item.unverified) lines.unshift(t('timeline.main.dateNotVerified'));
+   return <ChartCard {...{ anchor, dialog, onClose, lines }} name={item.name}
+      details={item.chapter ? 'main-chapter-details' : 'main-selection-details'} />;
+}
 
 function AlternativeDates({ when }: { when: When | null }): React.ReactElement {
    const t = useT(), locale = useLocale();
@@ -49,7 +67,7 @@ function ChapterFacts({ chapter, store, params }: Pick<ChapterProps, 'chapter' |
    </>;
 }
 
-export function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNext, datasetId }: ChapterProps & {
+function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNext, datasetId }: ChapterProps & {
    onPrev?: () => void; onNext?: () => void; datasetId: string;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
@@ -58,7 +76,7 @@ export function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNe
    const jw = jwFinderChapterHref(chapter.book, chapter.chapter, { lang: datasetLocale(datasetId) ?? locale, publicationSymbol: undefined });
    const articles = store.researchIndex()?.byEntry[chapter.id] ?? [];
    return <div className="main-details">
-      <section className="panel main-detail">
+      <section id="main-chapter-details" className="panel main-detail tl-card-panel">
          <p className="eyebrow">{t('timeline.main.focusEyebrow')}</p>
          <div className="main-row"><h2 className="main-detail-title">{chapterName(chapter.id, store, locale)}</h2>
             <span className="main-section"><i style={{ background: chapterColor(chapter.book) }} />{t(section.labelKey)}</span>
@@ -97,4 +115,13 @@ export function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNe
          {!prophecies.length && <AppLink href={timelineHref('prophecies', params)}>{t('timeline.main.openProphecies')}</AppLink>}
       </section>
    </div>;
+}
+
+export function MainDetails({ entry, onClose, onShowInChart, ...props }: React.ComponentProps<typeof ChapterDetail> & {
+   entry: EntryRef | null; onClose(): void; onShowInChart(chapterId: string): void;
+}): React.ReactElement {
+   return <>
+      {entry && <SelectionPanel store={props.store} params={props.params} {...{ entry, onClose, onShowInChart }} />}
+      <ChapterDetail {...props} />
+   </>;
 }

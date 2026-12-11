@@ -1,4 +1,3 @@
-import { flushSync } from 'react-dom';
 import { LocateFixed, Maximize, Minus, Plus } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { IconButton } from '../../../components/ui/Button';
@@ -23,7 +22,7 @@ function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number
 }
 
 interface Props {
-   layout: TreeLayout; selected: string; summary: string; select(id: string): void; toggleRun(pill: TreePill): void;
+   layout: TreeLayout; selected: string; summary: string; select(id: string, source?: 'stub'): void; toggleRun(pill: TreePill): void;
    /** The selected person's name, for the message shown when they have no node in this tree. */
    name: string;
    /** Receives the viewport element: the focus target when a sheet opened from the tree closes. */
@@ -87,8 +86,8 @@ function useNameMeasure(ref: React.RefObject<HTMLDivElement | null>): MeasureNam
       const context = document.createElement('canvas').getContext('2d');
       if (!context) return;
       const family = getComputedStyle(ref.current).fontFamily;
-      const redraw = () => setMeasure((): MeasureName => (text, px, bold) => {
-         context.font = `${bold ? 650 : 400} ${px}px ${family}`;
+      const redraw = () => setMeasure((): MeasureName => (text, px, bold, italic) => {
+         context.font = `${italic ? 'italic ' : ''}${bold ? 650 : 400} ${px}px ${family}`;
          const m = context.measureText(text);
          return { width: m.width, height: m.fontBoundingBoxAscent + m.fontBoundingBoxDescent || 0 };
       });
@@ -132,23 +131,17 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       return { k, x: limitOffset(x, size.w, layout.width * k), y: limitOffset(y, size.h, layout.height * k, OPEN_REACH) };
    }
    const layer = useRef<SVGGElement>(null);
-   const [expanded, setExpanded] = useState<{ from: PanZoomView; coverage: TreeCoverage } | null>(null);
-   const coverageRef = useRef<TreeCoverage>(treeCoverage(centred(1), size, 1));
    // The opening view is worked out once, on mount (review I-1): usePanZoom reads `initial` only then, and openView
    // tries many windows. Later openings go through the layout effect below.
    const [ initial ] = useState(() => clamp(opened(1)));
    const pan = usePanZoom({ min, programmaticMin: Math.min(min, fit), max, initial, clamp,
       draw(v) {
-         const next = treeCoverage(v, size, 0), current = coverageRef.current;
-         if (next.left < current.left || next.right > current.right || next.top < current.top || next.bottom > current.bottom) {
-            // Update only the visible set before the ref can paint uncovered space.
-            const coverage = treeCoverage(v, size, 1);
-            flushSync(() => setExpanded({ from: pan.view, coverage }));
-         }
+         // Keep the overscanned drawing fixed for the duration of a gesture. Reflow
+         // labels and routes once, when panZoom commits the new viewport.
          layer.current?.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.k})`);
+         if (layer.current && !layer.current.hasAttribute('data-tree-preview')) layer.current.setAttribute('data-tree-preview', '');
       } });
-   const coverage = expanded?.from === pan.view ? expanded.coverage : treeCoverage(pan.view, size, 1);
-   useLayoutEffect(() => { coverageRef.current = coverage; }, [coverage]);
+   useLayoutEffect(() => layer.current?.removeAttribute('data-tree-preview'), [pan.view]);
    function wholeTree() {
       pan.setView(centred(fit));
    }
@@ -161,12 +154,11 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       pan.setView(opened(pan.view.k));
    }, [selected, target.x, target.y, layout.width, layout.height, size, highlight]);
    const { x, y, k } = pan.view;
-   const viewport = treeCoverage(pan.view, size, 0);
    const measureName = useNameMeasure(ref);
-   const { labels, pills, pillHeight, font, declutter, links, visible, spouses, married, stubs, overflow } =
-      drawTree(layout, byId, target, locale, viewport, coverage, k, phone, measureName);
-   const [jumpGroup, setJumpGroup] = useState<string | null>(null);
-   useEffect(() => setJumpGroup(null), [selected]);
+   const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs, linkCounts } =
+      useMemo(() => drawTree(layout, byId, target, locale, treeCoverage({ x, y, k }, size, 0),
+         treeCoverage({ x, y, k }, size, 1), k, phone, measureName),
+      [layout, byId, target, locale, x, y, k, size, phone, measureName]);
    const closeBelow = new Set(layout.pills.filter(p => p.kind === 'close').map(p => p.child));
    // Delay the single click only where a double click has a second meaning.
    const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -177,6 +169,12 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       cancelClick();
       if (closeBelow.has(id) && !narrow) pending.current = setTimeout(() => select(id), 350);
       else select(id);
+   }
+   function clickStub(id: string) {
+      if (pan.dragged()) return;
+      cancelClick();
+      select(id, 'stub');
+      ref.current?.focus({ preventScroll: true });
    }
    function clickPill(p: TreePill) { if (!pan.dragged() && p.kind !== 'gap') toggleRun(p); }
    // Touch: a transparent 44px target behind each pill that opens or closes generations. It is drawn
@@ -197,11 +195,21 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       <div className="gen-well"><div className="gen-viewport" ref={bind} tabIndex={0} role="region" aria-label={t('timeline.genealogy.title')}
          style={boxHeight ? { maxHeight: boxHeight } : undefined}>
          <svg role="group" aria-label={summary} width="100%" height="100%">
-            <g ref={layer} data-tree-drawing="" transform={`translate(${x} ${y}) scale(${k})`}>
+            <g ref={layer} data-tree-drawing="" data-short-stubs={linkCounts.short}
+               data-medium-stubs={linkCounts.medium} data-long-stubs={linkCounts.long}
+               data-link-lines={linkCounts.lines} data-link-pills-only={linkCounts.pillsOnly} data-link-unshown={linkCounts.unshown} transform={`translate(${x} ${y}) scale(${k})`}>
                {links.map(link =>
                   <path key={link.id} className={cx('gen-link', link.lit && 'gen-lit')} d={link.d} strokeDasharray={link.dash}
                      data-routed={link.routed || undefined} data-track={link.id} data-from={link.from} data-to={link.to} />)}
                {spouses.map(pair => <path key={pair.id} className="gen-spouse" d={pair.d} data-from={pair.from} data-to={pair.to} />)}
+               {stubs.map(({ id, label, peer }) => {
+                  const height = tap ? hit : 24 / k, width = Math.max(height, label.right - label.left);
+                  const left = Math.max(-x / k, Math.min((label.left + label.right - width) / 2, (size.w - x) / k - width));
+                  const top = Math.max(-y / k, Math.min(label.y - height / 2, (size.h - y) / k - height));
+                  return <rect key={id} className="gen-stub-hit" aria-hidden="true"
+                     x={left} y={top} width={width} height={height}
+                     onClick={() => clickStub(peer.id)} />;
+               })}
                {tap && pills.map(({ p, w, left, y }) => p.kind !== 'gap' && <rect key={p.id} className="gen-pill-hit"
                   x={left + w / 2 - Math.max(w, hit) / 2} y={y - hit / 2} width={Math.max(w, hit)} height={hit} onClick={() => clickPill(p)} />)}
                {layout.nodes.map(n => {
@@ -227,23 +235,6 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      {label && <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central" fontSize={font}>{label.name}</text>}
                   </g>;
                })}
-               {stubs.map(({ id, d, label, lit, dash, jumps, node }) => {
-                  const go = () => jumps.length === 1 ? clickName(jumps[0].peer.id) : setJumpGroup(node.id);
-                  return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
-                     tabIndex={label.left >= viewport.left && label.right <= viewport.right &&
-                        label.top >= viewport.top && label.bottom <= viewport.bottom ? 0 : undefined}
-                     aria-label={jumps.length === 1 ? jumps[0].title : t('timeline.genealogy.linkedTo') + ' ' + jumps.length}
-                     onClick={() => { if (!pan.dragged()) go(); }} onKeyDown={e => {
-                        if (e.key !== 'Enter' && e.key !== ' ') return;
-                        e.preventDefault();
-                        if (!e.repeat) go();
-                     }}>
-                     <path className={cx('gen-link', lit && 'gen-lit')} d={d} strokeDasharray={dash}
-                        data-from={node.id} data-to={jumps.length === 1 ? jumps[0].peer.id : undefined} />
-                     <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={phone ? font : Math.max(8.5 / k, Math.min(font, 11))}>{label.name}</text>
-                  </g>;
-               })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
                   role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
                   tabIndex={p.kind !== 'gap' && left * k + x >= 0 && (left + w) * k + x <= size.w &&
@@ -257,6 +248,28 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
+               {stubs.map(({ id, d, label, lit, dash, peer, node, link, length }) => {
+                  const relation = link.from === peer.id ?
+                     (link.via === 'ancestor' ? 'ancestor' : peer.person.sex === 'female' ? 'mother' :
+                        peer.person.sex === 'male' ? 'father' : 'parent') :
+                     (link.via === 'ancestor' ? 'descendant' : 'child');
+                  const title = t(`timeline.genealogy.stub.${relation}`, {
+                     name: txt(node.person.name, locale), peer: txt(peer.person.name, locale),
+                  });
+                  return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
+                     tabIndex={-1} aria-label={title} data-length={length}
+                     onClick={() => clickStub(peer.id)} onKeyDown={e => {
+                        if (e.key !== 'Enter' && e.key !== ' ') return;
+                        e.preventDefault();
+                        if (!e.repeat) clickStub(peer.id);
+                     }}>
+                     <title>{title}</title>
+                     <path className={cx('gen-link', lit && 'gen-lit')} d={d} strokeDasharray={dash}
+                        data-from={node.id} data-to={peer.id} />
+                     <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
+                        fontSize={stubFont}>{label.name}</text>
+                  </g>;
+               })}
             </g>
          </svg>
       </div>
@@ -274,18 +287,6 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
          </div>
       </>}
       </div>
-      {jumpGroup && <div className="gen-jump-list">
-         {(stubs.find(stub => stub.node.id === jumpGroup && stub.jumps.length > 1)?.jumps ?? overflow.get(jumpGroup) ?? [])
-            .map(jump => <button key={jump.peer.id} type="button" onClick={() => clickName(jump.peer.id)}>{jump.name}</button>)}
-         <button type="button" onClick={() => setJumpGroup(null)}>{t('shell.close')}</button>
-      </div>}
-      {overflow.size > 0 && <details className="gen-jump-list">
-         <summary>{t('timeline.genealogy.linkedTo')}</summary>
-         {[...overflow].map(([id, peers]) => <div key={id}>
-            <span>{txt(byId.get(id)!.person.name, locale)}</span>
-            {peers.map(jump => <button key={jump.peer.id} type="button" onClick={() => clickName(jump.peer.id)}>{jump.name}</button>)}
-         </div>)}
-      </details>}
       <LegendDisclosure><div className="gen-legend">{legend.map(key => <span key={key}>
          <i aria-hidden="true" className={cx('gen-sample', (key === 'legal' || key === 'gapLegal') && 'gen-legal')}>
             {(key === 'gapBlood' || key === 'gapLegal') && <b>⋯</b>}</i>{t(`timeline.genealogy.legend.${key}`)}</span>)}</div></LegendDisclosure>

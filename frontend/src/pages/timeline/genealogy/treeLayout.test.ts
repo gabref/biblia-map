@@ -279,3 +279,32 @@ it('tells twin runs between the same two people apart (design re-review m-8)', (
       .toEqual(new Map([ [ 'a', { via: 'isaac' } ], [ 'b', { via: 'nahor' } ] ]));
    expect(twinRuns([ run('a', 'none', [ 'x' ]), { ...run('b', 'none', [ 'y' ]), child: 'esau' } ]).size).toBe(0);
 });
+
+it('draws named vertical stubs only when their text fits the viewport and no equivalent pill is drawn', () => {
+   const child = 'Child', parent = 'Parent';
+   const layout = treeLayout(pedigree({ [child]: [parent], [parent]: [] }), { ...options, selected: child });
+   const nodes = new Map(layout.nodes.map(n => [n.id, n]));
+   const b = nodes.get(child)!, a = nodes.get(parent)!;
+   // Put this relation over the row limit without adding intervening obstacles.
+   b.row = a.row + 5;
+   b.y = a.y + 5 * layout.rowH;
+   const box = { left: 0, right: layout.width, top: 0, bottom: b.y + 50 };
+   const draw = (viewport = box, k = 1) => drawTree(layout, nodes, b, 'en', viewport, box, k, false);
+   const { stubs, linkCounts } = draw();
+   expect(stubs.map(s => s.label.name).sort()).toEqual(['↑ Parent', '↓ Child']);
+   expect(stubs.find(s => s.node === b)?.label.bottom).toBeLessThan(b.y);
+   expect(stubs.find(s => s.node === a)?.label.top).toBeGreaterThan(a.y);
+   expect(linkCounts).toMatchObject({ short: 0, medium: 0, long: 1 });
+   expect(draw(box, 0.59).stubs).toHaveLength(0);
+   // The top dot is culled from the viewport but its stem could reach into it.
+   const clipped = { ...box, top: a.y + 23 };
+   const clippedStubs = draw(clipped).stubs;
+   expect(clippedStubs.some(stub => stub.node === a)).toBe(false);
+   expect(clippedStubs.some(stub => stub.node === b)).toBe(true);
+
+   layout.pills.push({ id: 'merged', kind: 'hidden', x: b.x, y: b.y - 14, child,
+      parent: 'Another parent', parents: ['Another parent', parent], label: '+1', w: 30, run: ['missing'], title: parent, dash: 'none' });
+   expect(draw().pills).toHaveLength(1);
+   expect(draw().stubs).toHaveLength(0);
+   expect(draw().linkCounts.pillsOnly).toBe(1);
+});

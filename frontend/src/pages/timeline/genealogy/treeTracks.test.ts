@@ -32,3 +32,28 @@ it('permits a link to touch the edge of its own pill without crossing the box', 
    expect(sharesTrack([point(0, 0), point(10, 0)], [point(5, 0), point(11, 0)])).toBe(true);
    expect(sharesTrack([point(0, 0), point(10, 0)], [point(5, 1), point(11, 1)])).toBe(false);
 });
+
+it("uses a small approach to an adjacent child's own name without crossing it", () => {
+   const a = node(1, 0), b = node(0, 1);
+   const name = { left: b.x + 11, right: b.x + 70, top: b.y - 7.5, bottom: b.y + 7.5 };
+   const clear = (s: Parameters<typeof hitsBox>[0]) => !hitsBox(s, name, 1);
+   expect(clear([a, b])).toBe(false);
+   const track = findTrack(a, b, clear)!;
+   expect(track).toHaveLength(3);
+   expect(track.at(-1)![0].x).toBeLessThan(name.left);
+   expect(track.every(clear)).toBe(true);
+});
+
+it('uses the gap between a name and a side pill to route an adjacent child link', () => {
+   const a = { ...node(0, 0), x: 84, y: 586 }, b = { ...node(1, 1), x: 193, y: 614 };
+   const obstacles = [
+      { left: 95, right: 122, top: 578, bottom: 594 }, // Isaac
+      { left: 95, right: 128, top: 606, bottom: 622 }, // Jacob
+      { left: 133, right: 183, top: 593, bottom: 607 }, // Side pill
+      { left: 133, right: 183, top: 621, bottom: 635 }, // Next row's pill
+   ];
+   const clear = (s: Parameters<typeof hitsBox>[0]) => obstacles.every(box => !hitsBox(s, box, 1));
+   const track = findTrack(a, b, clear)!;
+   expect(track.length).toBeGreaterThan(1);
+   expect(track.every(clear)).toBe(true);
+});

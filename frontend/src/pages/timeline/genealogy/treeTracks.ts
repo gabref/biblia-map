@@ -69,6 +69,9 @@ export class Bands<T> {
 
 export const inLinkRange = (a: TreeNode, b: TreeNode): boolean =>
    Math.abs(a.row - b.row) <= 4 && Math.abs(a.lane - b.lane) <= 3;
+export const linkLength = (a: TreeNode, b: TreeNode) =>
+   Math.abs(a.row - b.row) <= 2 && Math.abs(a.lane - b.lane) <= 1 ? 'short' :
+      inLinkRange(a, b) ? 'medium' : 'long';
 
 export interface TrackPill {
    box: Box;
@@ -94,15 +97,41 @@ export function findTrack(a: TreeNode, b: TreeNode, clear: (s: Segment, stop?: b
          // Two diagonal leads into a rail in the same row gap.
          const y = (a.y + end.y) / 2 + offset - 14;
          const way = Math.sign(end.x - a.x) || -1;
-         const reach = Math.min(20, Math.abs(end.x - a.x) / 3);
-         const route = reach > 0 && attempt([a, point(a.x + reach * way, y), point(end.x - reach * way, y), end]);
-         if (route) return route;
+         const limit = Math.abs(end.x - a.x) / 3;
+         if (limit > 0) {
+            // A short final lead fits between the child dot and the start of its name.
+            const reaches = [...new Set([9, 6, 3, 0, 20].map(reach => Math.min(reach, limit)))];
+            for (const to of reaches) for (const from of reaches) {
+               const route = attempt([a, point(a.x + from * way, y), point(end.x - to * way, y), end]);
+               if (route) return route;
+            }
+         }
          continue;
       }
       // Prefer the child's or parent's left gutter. The right of a dot is label territory.
       for (const gutter of [a.x, b.x].flatMap(x => [22, 30, 40].map(dx => x - dx))) {
          const route = attempt([a, point(gutter, y1), point(gutter, y2), end]);
          if (route) return route;
+      }
+   }
+   if (!pill && linkLength(a, b) === 'short' && a.row !== b.row) {
+      // If the row gaps differ in width, use independent approaches from both dots.
+      // Keep the search inside the two nearby lanes (plus a short outer gutter).
+      const approaches = (n: Point, toward: number) => [14, 11, 17, 8, 20, 5, 23, 3, 0, -3, -6, -11, -16].flatMap(dy =>
+         [0, -6, 6, -9, 9].filter(dx => dx || dy)
+            .map(dx => point(n.x + dx, n.y + toward * dy)).filter(p => clear([n, p])));
+      const from = approaches(a, sign), to = approaches(b, -sign);
+      const middle = (a.x + b.x) / 2;
+      const gutters = [...new Set([middle, a.x, b.x].flatMap(x => [-22, 22, -32, 32, -50, 50, 0, -5, 5, -8, 8, -12, 12].map(dx => x + dx)))];
+      for (const x of gutters) {
+         const head = from.map(p => [p, point(x, p.y)] as const).filter(s => s[0].x === x || clear(s));
+         if (!head.length) continue;
+         const tail = to.map(p => [point(x, p.y), p] as const).filter(s => s[1].x === x || clear(s));
+         for (const [p, u] of head) for (const [v, q] of tail) {
+            if (u.y !== v.y && !clear([u, v])) continue;
+            const route = attempt([a, p, u, v, q, b]);
+            if (route) return route;
+         }
       }
    }
 }
@@ -112,5 +141,6 @@ export const linkOrder = (a: TreeLink, b: TreeLink, nodes: ReadonlyMap<string, T
       const a = nodes.get(from)!, b = nodes.get(to)!;
       return Number(a.lane === b.lane && b.row - a.row === 1);
    };
-   return adjacent(b) - adjacent(a) || Number(b.lit) - Number(a.lit);
+   const short = ({ from, to }: TreeLink) => Number(linkLength(nodes.get(from)!, nodes.get(to)!) === 'short');
+   return adjacent(b) - adjacent(a) || short(b) - short(a) || Number(b.lit) - Number(a.lit);
 };

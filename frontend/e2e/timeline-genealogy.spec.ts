@@ -206,12 +206,44 @@ test('real data: a highlighted named stub picks the far person like their dot', 
    const stub = canvas.locator('.gen-stub.gen-lit').filter({
       has: page.locator('path[data-from="boaz"][data-to="rahab"]'),
    });
-   await expect(stub).toHaveAccessibleName('Rahab');
-   await expect(stub.locator('text')).toHaveText('Rahab ↗');
+   await expect(stub).toHaveAccessibleName('Mother of Boaz: Rahab');
+   await expect(stub.locator('title')).toHaveText('Mother of Boaz: Rahab');
+   await expect(stub.locator('text')).toHaveText('↗ Rahab');
+   await expect(stub).toHaveAttribute('tabindex', '-1');
+   await expect(stub.locator('text')).toHaveCSS('font-style', 'italic');
+   const targets = await canvas.locator('.gen-stub-hit').evaluateAll(nodes =>
+      nodes.map(el => el.getBoundingClientRect().height));
+   expect(Math.min(...targets)).toBeGreaterThanOrEqual((mobile ? 44 : 24) - 0.1);
    if (mobile) await stub.locator('text').tap();
    else await stub.press('Enter');
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'rahab');
    await expect(dotFor(canvas, 'Rahab').locator('..').locator('.gen-halo')).toBeAttached();
+   await expect(canvas).toBeFocused();
+});
+
+test('real data: eight opening views keep short links as lines, with no clipped stub text', async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   for (const id of ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah']) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + id);
+      const canvas = page.locator('.gen-viewport');
+      await expect(canvas.locator('.gen-halo')).toBeAttached();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(canvas.locator('.gen-stub[data-length="short"]'), id).toHaveCount(0);
+      expect(await canvas.evaluate(el => {
+         const box = el.querySelector('svg')!.getBoundingClientRect();
+         return [...el.querySelectorAll('.gen-stub')].filter(stub => {
+            const text = stub.querySelector('text')!, r = text.getBoundingClientRect();
+            return !/^[↑↓↗↖↙↘] \S/.test(text.textContent ?? '') || !stub.querySelector('title')?.textContent ||
+               r.left < box.left - .1 || r.right > box.right + .1 || r.top < box.top - .1 || r.bottom > box.bottom + .1;
+         }).map(stub => stub.textContent);
+      }), id).toEqual([]);
+      await expect(canvas.locator('.gen-jump-list')).toHaveCount(0);
+      if (id === 'jesus') {
+         await expect(canvas.locator('[data-track][data-from="joseph-husband-of-mary"][data-to="jesus"]')).toHaveAttribute('stroke-dasharray', /\d/);
+         await expect(canvas.locator('[data-track][data-from="mary-mother-of-jesus"][data-to="jesus"]')).toHaveCount(1);
+      }
+      if (id === 'abraham') await expect(canvas.locator('[data-track][data-from="sarah"][data-to="isaac"]')).toHaveCount(1);
+   }
 });
 
 test('real data: highlighted names remain disjoint through the zoom ladder and Whole tree', async ({ page }, testInfo) => {
@@ -232,11 +264,13 @@ test('real data: highlighted names remain disjoint through the zoom ladder and W
       });
       for (let step = 0; step < 7; step++) {
          expect(await measure(), id + ' step ' + step).toBe(0);
+         if (step >= 3) await expect(canvas.locator('.gen-stub')).toHaveCount(0);
          if (await zoomOut.isDisabled()) break;
          await zoomOut.click();
       }
       await page.getByRole('button', { name: 'Whole tree' }).click();
       expect(await measure(), id + ' Whole tree').toBe(0);
+      await expect(canvas.locator('.gen-stub')).toHaveCount(0);
    }
 });
 
@@ -252,4 +286,36 @@ test('real data: Whole tree keeps the two explicit lineage endpoints labelled', 
       await expect(label).toHaveText(name);
       await expectInside(canvas, label);
    }
+});
+
+test('real data: a pinch on the largest tree only transforms the live drawing until release', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=gaddiel');
+   await page.getByRole('button', { name: /filters/i }).click();
+   await page.getByRole('button', { name: 'All', exact: true }).click();
+   await page.getByRole('button', { name: 'Done', exact: true }).click();
+   await expect(page.locator('.gen-strip select option')).toHaveCount(1819);
+   const canvas = page.locator('.gen-viewport'), layer = canvas.locator('[data-tree-drawing]');
+   await scrollTreeSection(canvas, true);
+   await page.evaluate(() => document.fonts.ready);
+   const start = await layer.getAttribute('transform');
+   const geometry = () => layer.evaluate(el => [...el.children].map(node => node.outerHTML).join(''));
+   const original = await geometry();
+   const box = (await canvas.boundingBox())!;
+   const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + box.height / 2);
+   const touch = (distance: number) => [{ x: x - distance, y, id: 1 }, { x: x + distance, y, id: 2 }];
+   const cdp = await page.context().newCDPSession(page);
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: touch(120) });
+   for (const distance of [95, 70, 45, 20, 10]) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: touch(distance) });
+   }
+   await expect(layer).not.toHaveAttribute('transform', start!);
+   await expect(layer).toHaveAttribute('data-tree-preview', '');
+   expect(await geometry()).toBe(original);
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+   await expect(layer).not.toHaveAttribute('data-tree-preview');
+   expect(await geometry()).not.toBe(original);
+   await page.getByRole('button', { name: 'Whole tree' }).click();
+   await expect(canvas.locator('.gen-stub')).toHaveCount(0);
 });

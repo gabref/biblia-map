@@ -2,20 +2,24 @@ import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { Locale } from '../../../i18n';
 import type { TreeLayout, TreeLink, TreeNode } from './treeLayout';
-import { Bands, bounds, findTrack, hitsBox, linkOrder, overlaps, path, point, segments, sharesTrack,
+import { Bands, bounds, findTrack, hitsBox, linkLength, linkOrder, overlaps, path, point, segments, sharesTrack,
    type Box, type Point, type Segment } from './treeTracks';
 
-export type MeasureName = (text: string, px: number, bold: boolean) => { width: number; height: number };
+export type MeasureName = (text: string, px: number, bold: boolean, italic?: boolean) => { width: number; height: number };
 
 interface Label extends Box { name: string; x: number; y: number; anchor: 'start' | 'end' }
 interface Ink { lit: boolean; dash: string }
 interface Stroke extends Ink { id: string; d: string; from: string; to: string; routed?: boolean }
-interface Jump { peer: TreeNode; name: string; title: string; ink: Ink }
-interface Stub extends Ink { id: string; label: Label; jumps: Jump[]; d: string; node: TreeNode }
+interface Jump { peer: TreeNode; link: TreeLink }
+interface Stub extends Ink {
+   id: string; label: Label; d: string; node: TreeNode; peer: TreeNode; link: TreeLink;
+   length: ReturnType<typeof linkLength>;
+}
 
 export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode>, target: TreeNode, locale: Locale,
    viewport: Box, coverage: Box, k: number, phone: boolean, measure?: MeasureName) {
    const font = phone ? 11 / k : Math.max(11, 8.5 / k);
+   const stubFont = font * 0.85;
    const declutter = phone && layout.rowH * k < 13.2;
    const overview = !phone && k < 0.6;
    const pillHeight = declutter ? 14 : Math.min(16, Math.max(14, font + 2));
@@ -105,15 +109,25 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       if (d) links.push({ id: p.id, d, ...ink, from: p.parent, to: p.child });
       return [{ p, box, left: box.left, w, y: (box.top + box.bottom) / 2 }];
    });
+   // Leave the continuation side open when a highlighted relationship points
+   // across the tree to an offscreen person. The dot still gets its own name first.
+   const preferLeft = new Set<string>();
+   if (k >= 0.6) for (const link of layout.links) {
+      if (!link.lit) continue;
+      const a = index.get(link.from)!, b = index.get(link.to)!;
+      if (linkLength(a, b) !== 'long') continue;
+      const [left, right] = a.lane < b.lane ? [a, b] : [b, a];
+      if (left.lane < right.lane && seen(left) && !seen(right)) preferLeft.add(left.id);
+   }
    const labels = new Map<string, Label>();
-   function labelBox(name: string, x: number, y: number, anchor: Label['anchor'], bold: boolean, px = font): Label {
-      const measured = measure?.(name, px, bold);
+   function labelBox(name: string, x: number, y: number, anchor: Label['anchor'], bold: boolean, px = font, italic = false): Label {
+      const measured = measure?.(name, px, bold, italic);
       const w = (measured?.width ?? textWidth(name, px, bold ? 650 : 400)) + 1 / k;
       const half = Math.max(px * 0.65, (measured?.height ?? 0) / 2 + 0.5 / k);
       return { name, x, y, anchor, left: anchor === 'end' ? x - w : x, right: anchor === 'end' ? x : x + w,
          top: y - half, bottom: y + half };
    }
-   const freeName = (b: Label) => !names.some(b, 2 / k, () => true) && !markers.some(b, 1 / k, () => true) &&
+   const freeName = (b: Label, namePad = 2 / k) => !names.some(b, namePad, () => true) && !markers.some(b, 1 / k, () => true) &&
       !tracks.some(b, 1, s => hitsBox(s, b, 1));
    const lit = layout.nodes.filter(n => n.lit);
    const ends = layout.ends?.map(id => index.get(id)) ?? [
@@ -128,7 +142,8 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const bare = full.replace(/ \([^()]+\)$/, '');
       const variants = [...new Set([full, short || bare].filter(Boolean))];
       const dx = n === target ? Math.max(12, 12 / k) : 11;
-      const choices = (y: number) => [false, true].flatMap(left => variants.map(name =>
+      const sides = preferLeft.has(n.id) ? [true, false] : [false, true];
+      const choices = (y: number) => sides.flatMap(left => variants.map(name =>
          labelBox(name, n.x + (left ? -dx : dx), y, left ? 'end' : 'start', n.lit)));
       const free = (b: Label) => freeName(b) && !dots.some(b, 0, id => id !== n.id);
       const near = choices(n.y);
@@ -176,6 +191,16 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
             }
          }
       }
+      if (!label && seen(n) && k >= 0.6) {
+         // The row may be blocked on both sides by pills or neighbouring names.
+         // Keep the shortest label close to the dot and retry on either side.
+         const name = variants.at(-1)!;
+         for (const dy of [4, -4, 7, -7, 10, -10]) {
+            label = sides.map(left => labelBox(name, n.x + (left ? -dx : dx), n.y + dy,
+               left ? 'end' : 'start', n.lit)).find(b => inBox(b) && free(b));
+            if (label) break;
+         }
+      }
       if (!label && !seen(n)) label = near.find(b => inView(b) && free(b));
       if (!label) continue;
       labels.set(n.id, label);
@@ -187,26 +212,25 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       if (list) list.push(item);
       else pillForChild.set(item.p.child, [item]);
    }
+   const linkCounts = { lines: 0, pillsOnly: 0, short: 0, medium: 0, long: 0, unshown: 0 };
+   const undrawn = new Set<TreeLink>();
    const usedPills = new Set<string>();
    const painted = new Set<string>();
    const jumps = new Map<string, Map<string, Jump>>();
-   function jump(node: TreeNode, peer: TreeNode, ink: Ink) {
-      if (!visible.has(node.id)) return;
-      const title = txt(peer.person.name, locale);
-      const right = peer.x >= node.x, up = peer.row < node.row;
-      const name = `${txt(peer.person.short, locale) || title} ${up ? right ? '↗' : '↖' : right ? '↘' : '↙'}`;
+   function jump(node: TreeNode, peer: TreeNode, link: TreeLink) {
+      if (k < 0.6 || !visible.has(node.id)) return;
       const peers = jumps.get(node.id) ?? new Map<string, Jump>();
       const previous = peers.get(peer.id);
-      if (!previous || !previous.ink.lit && ink.lit) peers.set(peer.id, { peer, name, title, ink });
+      if (!previous || !previous.link.lit && link.lit) peers.set(peer.id, { peer, link });
       jumps.set(node.id, peers);
    }
    for (const link of [...layout.links].sort((a, b) => linkOrder(a, b, index))) {
       const a = index.get(link.from)!, b = index.get(link.to)!;
       if (!visible.has(a.id) && !visible.has(b.id) && !inView(bounds([a, b]))) continue;
-      const own = pillForChild.get(b.id)?.find(({ p }) => (p.parents ?? [p.parent]).includes(a.id) &&
-         (p.kind === 'close' || p.kind === 'gap' && link.via === 'ancestor' || p.kind === 'hidden' && link.hiddenCount > 0));
+      const matching = pillForChild.get(b.id)?.filter(({ p }) => (p.parents ?? [p.parent]).includes(a.id));
+      const own = matching?.find(({ p }) => (p.kind === 'close' || p.kind === 'gap' && link.via === 'ancestor' || p.kind === 'hidden' && link.hiddenCount > 0));
       // If the same endpoint pair and kind describe two runs merged in one
-      // pill, paint the relationship once. Both descriptions remain on the pill/list.
+      // pill, paint the relationship once. Both descriptions remain on the pill.
       const key = [a.id, b.id, link.kind, link.via, own?.p.id ?? link.hiddenCount].join('/');
       if (painted.has(key)) continue;
       painted.add(key);
@@ -214,10 +238,14 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const line = !own || !usedPills.has(own.p.id) && marker?.d ?
          findTrack(a, b, (s, stop) => clear(s, a.id, b.id, stop ? own?.p.id : undefined), marker) : undefined;
       if (line) {
+         linkCounts.lines++;
          if (own) usedPills.add(own.p.id);
          reserve(line);
          links.push({ ...link, id: `link/${links.length}`, d: path(line), routed: a.x !== b.x || line.length > 1 || !!own?.p.side });
+      } else if (matching?.length) {
+         linkCounts.pillsOnly++;
       } else {
+         undrawn.add(link);
          jump(a, b, link);
          jump(b, a, link);
       }
@@ -238,40 +266,47 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       }
    }
    const stubs: Stub[] = [];
-   function placeStub(n: TreeNode, jump: Jump, group: Jump[] = [jump], compact = false) {
-      const pixelFont = phone ? font : Math.max(8.5 / k, Math.min(font, 11));
-      const local = 24;
-      const prefer = n.x > jump.peer.x ? -1 : jump.peer.x > n.x ? 1 : -1;
-      const direction = Math.sign(jump.peer.y - n.y) || -1;
-      for (const dy of [0, 7 * direction, -7 * direction, 13 * direction, -13 * direction, 19 * direction, -19 * direction]) {
-         for (const side of [prefer, -prefer]) {
-            const tip = point(n.x + side * Math.sqrt(local ** 2 - dy ** 2), n.y + dy);
-            const label = labelBox(compact ? group.length === 1 ? jump.name.slice(-1) : `↗ ${group.length}` : jump.name,
-               tip.x + side * 3 / k, tip.y, side < 0 ? 'end' : 'start', jump.ink.lit, pixelFont);
-            const s = [n, tip] as const;
-            if ((seen(n) ? !inBox(label) : !inView(label)) || !freeName(label) ||
-               dots.some(label, 1 / k, () => true) || !clear(s, n.id)) continue;
-            reserve([s]);
-            names.add(label, label);
-            stubs.push({ id: n.id + '/' + jump.peer.id, label, d: path([s]), jumps: group, node: n, ...jump.ink });
-            return true;
+   const stubbed = new Set<TreeLink>();
+   const reservedNameSlots = new Bands<string>();
+   if (jumps.size) for (const n of layout.nodes) {
+      reservedNameSlots.add({ left: n.x + 8, right: n.x + 60, top: n.y - font / 2, bottom: n.y + font / 2 }, n.id);
+   }
+   function placeStub(n: TreeNode, { peer, link }: Jump) {
+      const dx = Math.sign(peer.lane - n.lane), dy = Math.sign(peer.row - n.row) || -1;
+      const arrow = dy < 0 ? dx < 0 ? '↖' : dx > 0 ? '↗' : '↑' : dx < 0 ? '↙' : dx > 0 ? '↘' : '↓';
+      const full = txt(peer.person.name, locale);
+      const short = txt(peer.person.short, locale) || full.replace(/ \([^()]+\)$/, '');
+      const offsets = dx ? [[Math.sqrt(527), 7], [Math.sqrt(407), 13], [Math.sqrt(215), 19],
+         [30, 7], [16, 10], [12, 14], [10, 21], [27, 16], [24, 21],
+         // Bend just past a pill above the dot before heading further up.
+         [27, 14, 18, 5], [30, 15, 21, 5], [33, 16, 24, 5]] : [[0, 16], [0, 22], [0, 24]];
+      for (const name of new Set([short || full, full])) {
+         if (!name) continue;
+         for (const [run, rise, bendX, bendY] of offsets) {
+            const tip = point(n.x + dx * run, n.y + dy * rise);
+            for (const side of dx ? [dx] : [1, -1]) {
+               const label = labelBox(`${arrow} ${name}`, tip.x + side * 3 / k, tip.y,
+                  side < 0 ? 'end' : 'start', link.lit, stubFont, true);
+               const stem = segments(bendX ? [n, point(n.x + dx * bendX, n.y + dy * bendY), tip] : [n, tip]);
+               if (!inBox(label) || !freeName(label, 0.25 / k) ||
+                  reservedNameSlots.some(label, 0, id => id !== n.id || !labels.has(id)) ||
+                  dots.some(label, 1 / k, () => true) || stem.some(s => !clear(s, n.id) || hitsBox(s, label, 1))) continue;
+               reserve(stem);
+               names.add(label, label);
+               stubs.push({ id: n.id + '/' + peer.id, label, d: path(stem), node: n, peer, link,
+                  lit: link.lit, dash: '3 2', length: linkLength(n, peer) });
+               stubbed.add(link);
+               return;
+            }
          }
       }
-      return false;
    }
-   const overflow = new Map<string, Jump[]>();
    const pending = [...jumps].flatMap(([id, peers]) => [...peers.values()].map(jump => ({ n: index.get(id)!, jump })));
-   pending.sort((a, b) => Number(b.jump.ink.lit) - Number(a.jump.ink.lit) ||
+   pending.sort((a, b) => Number(b.jump.link.lit) - Number(a.jump.link.lit) ||
       Number(b.n === target) - Number(a.n === target));
-   for (const { n, jump } of pending) {
-      if (placeStub(n, jump)) continue;
-      const rest = overflow.get(n.id) ?? [];
-      rest.push(jump);
-      overflow.set(n.id, rest);
-   }
-   for (const [id, group] of overflow) {
-      if (placeStub(index.get(id)!, group[0], group, true)) overflow.delete(id);
-   }
-   return { labels, pills: pills.filter(({ box }) => inView(box)), pillHeight, font, declutter,
-      links, married, spouses, visible, stubs, overflow };
+   for (const { n, jump } of pending) placeStub(n, jump);
+   for (const link of stubbed) linkCounts[linkLength(index.get(link.from)!, index.get(link.to)!)]++;
+   linkCounts.unshown = undrawn.size - stubbed.size;
+   return { labels, pills: pills.filter(({ box }) => inView(box)), pillHeight, font, stubFont, declutter,
+      links, married, spouses, visible, stubs, linkCounts };
 }

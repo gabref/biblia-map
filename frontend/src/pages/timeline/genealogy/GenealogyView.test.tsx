@@ -366,7 +366,7 @@ it('phone: every drawn name and pill count is 11px on screen; the overview declu
    renderView('sel=paul');
    const svg = await screen.findByRole('group', { name: /Paul/ });
    const k = () => Number(/scale\((\S+)\)/.exec(svg.querySelector('g')!.getAttribute('transform')!)![1]);
-   const sizes = () => [ ...svg.querySelectorAll('text') ].map(text => Number(text.getAttribute('font-size')) * k());
+   const sizes = () => [ ...svg.querySelectorAll('.gen-person text, .gen-pill text') ].map(text => Number(text.getAttribute('font-size')) * k());
    const zoomOut = screen.getByRole('button', { name: 'Zoom out' });
    let overview = false;
    for (let i = 0; i < 12; i++) {
@@ -400,7 +400,7 @@ it('phone: an overview pill stays on its child row when its count text is hidden
    expect(Number(rect.getAttribute('y')) + Number(rect.getAttribute('height')) / 2).toBe(586);
 });
 
-it('draws the live transform and mounts newly exposed nodes before the drag ends', () => {
+it('updates the live transform without rerouting and refreshes the coverage on release', () => {
    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
       return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 320, 240) : new DOMRect();
    });
@@ -418,10 +418,11 @@ it('draws the live transform and mounts newly exposed nodes before the drag ends
    fireEvent.pointerMove(window, { pointerId: 1, clientX: 130, clientY: 120 });
    expect(layer.getAttribute('transform')).not.toBe(start);
    fireEvent.pointerMove(window, { pointerId: 1, clientX: -590, clientY: 120 });
-   expect(within(layer as unknown as HTMLElement).getByText('Preview 1', { selector: 'title' })).toBeInTheDocument();
+   expect(within(layer as unknown as HTMLElement).queryByText('Preview 1', { selector: 'title' })).toBeNull();
    const preview = layer.getAttribute('transform');
    fireEvent.pointerUp(window, { pointerId: 1, clientX: -590, clientY: 120 });
    expect(layer.getAttribute('transform')).toBe(preview);
+   expect(within(layer as unknown as HTMLElement).getByText('Preview 1', { selector: 'title' })).toBeInTheDocument();
 });
 
 it('works out the opening view once, not again on a re-render (review I-1)', () => {
@@ -510,7 +511,7 @@ it('closes only the union of the merged pill activated from the canvas', async (
 it('draws reciprocal named stubs for a highlighted long link and uses the person selection action', () => {
    const node = (id: string, lane: number, x: number, row: number) => ({
       id, x, row, lane, y: 26 + row * 28, onTimeline: true, lit: true,
-      person: { ...people.people[0], name: { en: id }, short: { en: id } },
+      person: { ...people.people[0], name: { en: id }, short: { en: id }, sex: id === 'Rahab' ? 'female' as const : 'male' as const },
    });
    const nodes = [node('Rahab', 4, 570, 0), node('Boaz', 0, 130, 1)];
    const select = vi.fn();
@@ -524,7 +525,13 @@ it('draws reciprocal named stubs for a highlighted long link and uses the person
       const [x, y, a, b] = p.getAttribute('d')!.match(/-?[\d.]+/g)!.map(Number);
       expect(Math.hypot(a - x, b - y)).toBeCloseTo(24);
    }
-   fireEvent.keyDown(screen.getByRole('button', { name: 'Rahab' }), { key: 'Enter' });
-   fireEvent.click(screen.getByRole('button', { name: 'Boaz' }));
-   expect(select.mock.calls).toEqual([['Rahab'], ['Boaz']]);
+   fireEvent.keyDown(screen.getByRole('button', { name: 'Mother of Boaz: Rahab' }), { key: 'Enter' });
+   fireEvent.click(screen.getByRole('button', { name: 'Child of Rahab: Boaz' }));
+   expect(select.mock.calls).toEqual([['Rahab', 'stub'], ['Boaz', 'stub']]);
+   expect(screen.getByRole('region', { name: /^Family tree$/ })).toHaveFocus();
+   for (const stub of container.querySelectorAll('.gen-stub')) {
+      expect(stub).toHaveAttribute('tabindex', '-1');
+      expect(stub.querySelector('title')?.textContent).toBe(stub.getAttribute('aria-label'));
+      expect(stub.querySelector('text')?.textContent).toMatch(/^[↗↖↙↘] (Rahab|Boaz)$/);
+   }
 });

@@ -109,13 +109,16 @@ const results = [];
 for (const ref of process.argv.includes('--browser-only') ? [] : refs) {
    const treeLayout = await load(ref);
    const totals = { ref, layouts: 0, verticalLayouts: 0, verticalLinks: 0, anyLayouts: 0, anyLinks: 0 };
+   const routes = { lines: 0, pillsOnly: 0, short: 0, medium: 0, long: 0, unshown: 0 };
    for (const selected of selections) for (const level of [0, 1]) for (const highlight of ['anc', 'desc']) {
       const layout = treeLayout(people, { selected, level, highlight, line: null, open: new Set() });
       if (layout.links.some(link => link.d === undefined)) {
          const byId = new Map(layout.nodes.map(n => [n.id, n]));
          const box = { left: 0, right: layout.width, top: 0, bottom: layout.height };
          const drawing = drawTree(layout, byId, byId.get(selected), 'en', box, box, 1, false);
-         layout.links = drawing.links.concat(drawing.stubs.map(s => ({ d: s.d, from: s.node.id, to: s.jumps[0].peer.id })));
+         for (const key of Object.keys(routes)) routes[key] += drawing.linkCounts[key];
+         layout.links = drawing.links.concat(drawing.spouses,
+            drawing.stubs.map(s => ({ d: s.d, from: s.node.id, to: s.peer.id })));
       }
       const { vertical, any } = crossings(layout);
       totals.layouts++;
@@ -124,7 +127,9 @@ for (const ref of process.argv.includes('--browser-only') ? [] : refs) {
       totals.anyLayouts += Number(any > 0);
       totals.anyLinks += any;
    }
-   results.push(totals);
+   const stubbed = routes.short + routes.medium + routes.long;
+   const considered = stubbed + routes.lines + routes.pillsOnly + routes.unshown;
+   results.push(considered ? { ...totals, ...routes, considered, stubPct: +(100 * stubbed / considered).toFixed(2) } : totals);
 }
 if (results.length) console.table(results);
 if (results.some(r => r.ref === 'worktree' && (r.verticalLinks || r.anyLinks))) process.exitCode = 1;
@@ -137,7 +142,7 @@ const mobile = { ...devices['Pixel 7'], viewport: { width: 390, height: 844 }, s
 const featured = ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah'];
 const profiles = [
    ['desktop', desktop, 'en', 'light', featured],
-   ['phone', mobile, 'en', 'light', featured.slice(0, 5)],
+   ['phone', mobile, 'en', 'light', featured],
    ['desktop', desktop, 'en', 'dark', ['david', 'jesus']],
    ['desktop', desktop, 'it', 'light', ['david', 'jesus']],
    ['phone', mobile, 'it', 'dark', ['jesus']],
@@ -267,7 +272,21 @@ function inspectTree() {
    const drawn = links.map(link => ({ ...link, segments: link.segments.filter(s => cuts(s, view)) })).filter(link => link.segments.length);
    const routed = drawn.filter(link => link.routed);
    const side = [...layer.querySelectorAll('.gen-pill[data-side]')].filter(el => valid(clip(box(el.querySelector('rect')))));
+   const stubs = [...layer.querySelectorAll('.gen-stub')];
+   const openingDots = [...layer.querySelectorAll('.gen-person')].map(el => {
+      const dot = el.querySelector('circle:last-of-type');
+      return { el, x: dot?.cx.baseVal.value, y: dot?.cy.baseVal.value };
+   }).filter(({ x, y }) => x >= view.l && x <= view.r && y >= view.t && y <= view.b);
+   const unnamed = openingDots.filter(({ el }) => !el.querySelector('text'));
+   const routeCounts = Object.fromEntries(['shortStubs', 'mediumStubs', 'longStubs', 'linkLines', 'linkPillsOnly', 'linkUnshown']
+      .map(key => [key, Number(layer.dataset[key]) || 0]));
    return {
+      ...routeCounts,
+      clippedStubs: stubs.filter(el => {
+         const b = box(el.querySelector('text'));
+         return valid(clip(b)) && (b.l < view.l - .1 || b.r > view.r + .1 || b.t < view.t - .1 || b.b > view.b + .1);
+      }).length,
+      unnamed: unnamed.length,
       links: drawn.length, routed: routed.length, stubs: layer.querySelectorAll('.gen-stub').length,
       labelHits: drawn.filter(link => link.segments.some(seg => names.some(b => cuts(seg, b)))).length,
       pillHits: drawn.filter(link => link.segments.some(seg => pills.some(b => cuts(seg, b)))).length,
@@ -318,14 +337,24 @@ try {
                for (const zoom of ['opening', 'whole']) {
                   if (zoom === 'whole') await page.getByRole('button', { name: /Whole tree|Tutto l.albero/i }).click();
                   const counts = await page.evaluate(inspectTree);
+                  if (ref === 'worktree' && zoom === 'opening' && lang === 'en' && theme === 'light' &&
+                     url.startsWith('?sel=') && counts.shortStubs) process.exitCode = 1;
                   const key = form + ' ' + zoom;
                   const group = groups.get(key) ?? { ref, view: key, cases: 0 };
                   group.cases++;
                   for (const [metric, count] of Object.entries(counts)) group[metric] = (group[metric] ?? 0) + count;
                   groups.set(key, group);
                   if (process.env.TREE_CENSUS_VERBOSE || ref === 'worktree' &&
-                     (counts.labelHits || counts.pillHits || counts.overlaps || counts.shared || counts.detached)) {
-                     console.log(ref, form, lang, theme, url, zoom, counts);
+                     (counts.labelHits || counts.pillHits || counts.overlaps || counts.shared || counts.detached || counts.clippedStubs || counts.shortStubs)) {
+                     console.log(ref, form, lang, theme, url, zoom, JSON.stringify(counts));
+                     if (ref === 'worktree' && zoom === 'opening' && counts.unnamed && process.env.TREE_CENSUS_VERBOSE) {
+                        console.log('  unnamed:', (await page.locator('.gen-person').evaluateAll(nodes => nodes.flatMap(el => {
+                           const r = el.closest('svg').getBoundingClientRect(), dot = el.querySelector('circle:last-of-type');
+                           if (!dot || el.querySelector('text')) return [];
+                           const d = dot.getBoundingClientRect(), x = d.x + d.width / 2, y = d.y + d.height / 2;
+                           return x >= r.x && x <= r.right && y >= r.y && y <= r.bottom ? [el.querySelector('title').textContent] : [];
+                        }))).join(', '));
+                     }
                   }
                }
             }
@@ -340,4 +369,4 @@ try {
    await browser.close();
 }
 console.table(browserRows);
-if (browserRows.some(r => r.ref === 'worktree' && (r.labelHits || r.pillHits || r.overlaps || r.shared || r.detached))) process.exitCode = 1;
+if (browserRows.some(r => r.ref === 'worktree' && (r.labelHits || r.pillHits || r.overlaps || r.shared || r.detached || r.clippedStubs))) process.exitCode = 1;

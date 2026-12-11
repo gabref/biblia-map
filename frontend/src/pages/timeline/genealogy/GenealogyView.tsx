@@ -62,9 +62,9 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
    }, [people, selected, layout]);
    function select(id: string) { setViewParams({ sel: id, line: null }); }
    /** A tap on a person in the tree: when narrow it also opens the selection sheet (design §4.5). */
-   function pick(id: string) {
+   function pick(id: string, source?: 'stub') {
       select(id);
-      if (narrow) setSheet(true);
+      if (narrow && source !== 'stub') setSheet(true);
    }
    function toggleRun(pill: TreePill) {
       setOpen(previous => {

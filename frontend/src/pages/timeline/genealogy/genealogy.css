@@ -127,8 +127,8 @@
 }
 
 .gen-stub path { pointer-events: none; }
-.gen-stub text { fill: var(--ink-3); }
+.gen-stub text { fill: var(--ink-3); font-style: italic; }
 .gen-stub.gen-lit text { fill: var(--select); font-weight: 650; }
 .gen-stub:is(:hover, :focus-visible) text { text-decoration: underline; }
-.gen-jump-list { font-size: .83rem; }
-.gen-jump-list button { margin: 2px 4px; }
+.gen-stub-hit { fill: transparent; cursor: pointer; }
+[data-tree-preview] :is(.gen-stub, .gen-stub-hit) { visibility: hidden; }

@@ -626,25 +626,30 @@ it('narrow on touch: "About this view" uses touch wording, not the mouse', async
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
-it('narrow: each lane label’s hit area stays inside its own row, so neighbours never overlap', async () => {
-   mockMedia([ NARROW, '(max-width: 760px), (pointer: coarse)' ]);
+it('narrow: an open 28px lane caps its toggle at the row boundary', async () => {
+   mockMedia([ NARROW, '(pointer: coarse)' ]);
    try {
-      renderView('?win=-625..-610');
-      await screen.findByRole('img', { name: /^Babylonia/ });
+      // An empty parent still has a row because its child has an event. No off-window marks can make it taller.
+      const event = events.events.find(e => e.id === 'fall-of-jerusalem')!;
+      const parent = { ...core.regions[0], id: 'empty-parent', top: 'empty-parent', name: { en: 'Empty parent', it: 'Regione vuota' } };
+      const regions = [parent, ...core.regions.map(r => r.id === 'benjamin' ? { ...r, parent: parent.id, top: parent.id } : r)];
+      renderView('?win=-625..-580', undefined, { 'all/core.json': { ...core, regions, groups: [] },
+         'all/people.json': { people: [] }, 'all/events.json': { events: [{ ...event, regions: ['benjamin'] }] } });
+      await screen.findByRole('button', { name: 'Collapse Benjamin' });
+      const height = /^min\(var\(--tap-min\), (\d+)px\)$/;
+      const top = (label: HTMLElement) => parseFloat(label.style.marginTop) / 100 * 1110;
+      const shortest: HTMLElement[] = [];
       for (const family of document.querySelectorAll('.tl-lane-labels')) {
-         const labels = [ ...family.querySelectorAll<HTMLElement>('.regions-lane-label') ].map(el => ({
-            top: parseFloat(el.style.marginTop) / 100 * 1110 - 1,
-            rowHeight: parseFloat(el.style.getPropertyValue('--lane-row-h')),
-            collapsed: el.querySelector('button')?.getAttribute('aria-expanded') === 'false',
-         })).sort((a, b) => a.top - b.top);
-         for (const [ i, label ] of labels.entries()) {
-            const hit = Math.min(44, label.rowHeight);
-            expect(hit).toBeGreaterThan(0);
-            if (label.collapsed) expect(label.rowHeight).toBe(44);
-            if (labels[i + 1]) expect(label.top + hit).toBeLessThanOrEqual(labels[i + 1].top + 0.01);
+         const labels = [...family.querySelectorAll<HTMLElement>('.regions-lane-label')].sort((a, b) => top(a) - top(b));
+         for (const [i, label] of labels.entries()) {
+            const hit = label.style.getPropertyValue('--lane-hit-h');
+            expect(hit).toMatch(height);
+            const cap = Number(height.exec(hit)![1]);
+            if (cap === 28 && label.querySelector('[aria-expanded="true"]')) shortest.push(label);
+            if (labels[i + 1]) expect(top(label) + Math.min(44, cap)).toBeLessThanOrEqual(top(labels[i + 1]) + 0.01);
          }
       }
-      expect(document.querySelectorAll('.regions-lane-label').length).toBeGreaterThan(1);
+      expect(shortest.length).toBeGreaterThan(0);
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
@@ -769,16 +774,16 @@ it('keeps collapsed touch lanes 44px tall through a sampled pinch preview', asyn
    const host = await pinchHost(listeners);
    const open = screen.queryByRole('button', { name: 'Collapse Judah' });
    if (open) await act(async () => { fireEvent.click(open); });
-   const rowHeight = () => screen.getByRole('button', { name: 'Expand Judah' }).parentElement!.style.getPropertyValue('--lane-row-h');
+   const rowHeight = () => screen.getByRole('button', { name: 'Expand Judah' }).parentElement!.style.getPropertyValue('--lane-hit-h');
    const drawing = () => screen.getByRole('img', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
-   expect(rowHeight()).toBe('44px');
+   expect(rowHeight()).toBe('min(var(--tap-min), 44px)');
    const before = drawing();
 
    await previewPinch(host);
    // A matrix on the old track is not enough. The sampled geometry must have changed.
    expect(drawing()).not.toBe(before);
    expect(window.location.search).toContain(initialWindow);
-   expect(rowHeight()).toBe('44px');
+   expect(rowHeight()).toBe('min(var(--tap-min), 44px)');
    await act(async () => { touch(host, 'touchend', []); });
    expect(window.location.search).not.toContain(initialWindow);
 });

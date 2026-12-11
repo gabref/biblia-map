@@ -44,9 +44,10 @@ describe('ticks', () => {
       const s = createTimeScale({ ...zones, window: [ -660, -560 ] });
       const ticks = main(s.ticks(30, 'en'));
       expect(ticks.every(t => !t.minor)).toBe(true);
-      // The era label is wider: its neighbour gives way instead of the whole axis going to 20 years.
-      expect(ticks.map(t => t.label)).toEqual([ '660 B.C.E.', '', '640', '630', '620', '610', '600', '590', '580', '570' ]);
+      // The measured era label leaves room for its neighbour at this scale.
+      expect(ticks.map(t => t.label)).toEqual([ '660 B.C.E.', '650', '640', '630', '620', '610', '600', '590', '580', '570' ]);
       expect(step(ticks)).toEqual(new Set([ 10 ]));
+      expectRoom(ticks, 30);
       const withMinor = main(s.ticks(30, 'en', { minor: true }));
       const minors = withMinor.filter(t => t.minor).map(t => t.year).sort((a, b) => a - b);
       expect(minors.slice(0, 4)).toEqual([ -657, -655, -653, -651 ]);
@@ -128,7 +129,7 @@ describe('ticks', () => {
       expect(labelled(main(s.ticks(30, 'it', { eraOnEvery: true }))).map(t => t.label).slice(0, 3))
          .toEqual([ '660 a.E.V.', '640 a.E.V.', '620 a.E.V.' ]);
       // Cached apart from the default labels.
-      expect(labelled(main(s.ticks(30, 'it')))[1].label).toBe('640');
+      expect(labelled(main(s.ticks(30, 'it')))[1].label).toBe('650');
    });
    it('returns no tick at a NaN position (a window of one year)', () => {
       const ticks = createTimeScale({ ...zones, window: [ -606, -606 ] }).ticks(30, 'en', { minor: true });

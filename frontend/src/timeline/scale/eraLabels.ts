@@ -1,5 +1,6 @@
+import { textWidth } from './packing';
 import type { Locale } from '../../i18n';
-import { boxesOverlap, labelBox, tickLabel, TICK_FONT, TICK_LABEL_GAP, type Tick } from './ticks';
+import { boxesOverlap, labelBox, tickAnchor, tickLabel, TICK_FONT, TICK_LABEL_GAP, type Tick } from './ticks';
 
 /**
  * The era distance on a time axis (screen px), the one value for every view: the era is printed again on the first
@@ -186,4 +187,33 @@ export function namedEras(text: string, locale: Locale): { bce: boolean; ce: boo
    const word = (year: number) => tickLabel(year, locale, true).replace(/^1\s*/, '');
    const bce = word(0), ce = word(1);
    return { bce: text.includes(bce), ce: text.split(bce).join('').includes(ce) };
+}
+
+/** When two axes label the same year, make the suffix agree without moving plates or tick marks. */
+export function sharedEraLabels<T extends Tick>(axes: readonly [readonly T[], readonly T[]], { locale, start, end, gap, obstacles, obstacleGap }: {
+   locale: Locale; start: number; end: number; gap: number; obstacles: readonly (readonly [number, number][])[]; obstacleGap: number;
+}): [T[], T[]] {
+   const labels: [T[], T[]] = [[...axes[0]], [...axes[1]]];
+   for (const axis of [0, 1] as const) {
+      const own = labels[axis], other = labels[1 - axis];
+      const byYear = new Map(own.map((tick, i) => [tick.year, i]));
+      for (const [j, source] of other.entries()) {
+         if (source.zone !== 'main' || source.year > 0 || !source.label || source.label !== tickLabel(source.year, locale, true)) continue;
+         const i = byYear.get(source.year);
+         if (i === undefined || own[i].label !== tickLabel(source.year, locale, false)) continue;
+         const anchor = tickAnchor(own[i].x, textWidth(source.label, TICK_FONT, 500), start, end);
+         const named = { ...own[i], label: source.label, anchor };
+         const box = labelBox(named, TICK_FONT, 500);
+         const clear = !own.some((t, j) => i !== j && t.label && boxesOverlap(box, labelBox(t, TICK_FONT, 500), gap))
+            && !obstacles[axis].some(p => boxesOverlap(box, p, obstacleGap));
+         if (clear) own[i] = named;
+         // An optional mid-axis suffix can go bare on both. Never remove the opening or the boundary's era cue.
+         else if (other.some(t => t.zone === 'main' && t.year < source.year && namedEras(t.label, locale).bce)
+            && other.some(t => t.zone === 'main' && t.year > source.year && t.year <= 0 && t.label)
+            && !other.some(t => t.zone === 'main' && t.year > 0 && t.label && t.x - source.x < ERA_EVERY_PX)) {
+            other[j] = { ...source, label: own[i].label };
+         } else own[i] = { ...own[i], label: '', anchor: undefined };
+      }
+   }
+   return labels;
 }

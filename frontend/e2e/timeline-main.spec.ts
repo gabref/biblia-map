@@ -395,3 +395,46 @@ test('“+” zooms around the selected chapter: it stays selected and its year 
       expect(at.x + at.width).toBeLessThanOrEqual(box.x + box.width);
    }
 });
+
+test('1130px zoomed Main retains the chapter numbers from Main before the text-width change', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await page.setViewportSize({ width: 1130, height: 800 });
+   for (const [win, minimum] of [['-680..-580', 10], ['-1100..-500', 7]] as const) {
+      await gotoReady(page, '/timeline?win=' + win);
+      const numbers = page.locator('.main-drawing .main-number');
+      await expect.poll(() => numbers.count()).toBeGreaterThanOrEqual(minimum);
+   }
+});
+
+test('Main tick labels leave six visible units and agree on the era for shared years', async ({ page }, testInfo) => {
+   const phone = isMobileProject(testInfo);
+   await page.unroute('**/generated/timeline/**');
+   await page.setViewportSize(phone ? { width: 390, height: 844 } : { width: 1130, height: 800 });
+   for (const lang of ['en', 'it']) {
+      await gotoReady(page, '/timeline?lang=' + lang);
+      await page.evaluate(() => document.fonts.ready);
+      const { gap, conflicts } = await page.locator('.main-drawing .main-tick').evaluateAll(nodes => {
+         const rows = new Map<string, { left: number; right: number; text: string }[]>();
+         const textByYear = new Map<string, Set<string>>();
+         for (const n of nodes) {
+            const row = n.getAttribute('y')!, text = n.textContent!;
+            const {left, right} = n.getBoundingClientRect();
+            const ticks = rows.get(row) ?? [];
+            ticks.push({ left, right, text });
+            rows.set(row, ticks);
+            const key = n.getAttribute('x') + '/' + text.split(' ')[0];
+            const labels = textByYear.get(key) ?? new Set<string>();
+            labels.add(text);
+            textByYear.set(key, labels);
+         }
+         const gaps = [...rows.values()].flatMap(row => {
+            row.sort((a, b) => a.left - b.left);
+            return row.slice(1).map((t, i) => t.left - row[i].right);
+         });
+         return { gap: Math.min(...gaps), conflicts: [...textByYear.values()].filter(s => s.size > 1).map(s => [...s]) };
+      });
+      expect(gap).toBeGreaterThanOrEqual(6);
+      expect(conflicts).toEqual([]);
+   }
+});

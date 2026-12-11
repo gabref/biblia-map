@@ -107,6 +107,56 @@ test('the chart scrolls sideways at its natural width without scrolling the page
    expect(widths[0]).toBeLessThan(widths[1]);
 });
 
+test('390px phone: lane toggles fill up to 44px without reaching another row', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**'); // The small fixture has no child region lanes.
+   await page.setViewportSize({ width: 390, height: 844 });
+   await gotoReady(page, '/timeline/regions');
+   const showAll = page.getByRole('button', { name: 'Show all regions' });
+   if (await showAll.isVisible()) await showAll.click();
+   // Mount each family and compare real button boxes against the corresponding SVG row boundaries.
+   let short = 0;
+   for (const lane of await page.locator('.regions-lane').all()) {
+      await lane.scrollIntoViewIfNeeded();
+      const toggles = lane.locator('.regions-lane-label button');
+      await expect(toggles.first()).toBeVisible();
+      const boxes = await toggles.evaluateAll(nodes => nodes.map(node => {
+         const { top, bottom, height } = node.getBoundingClientRect();
+         const svg = node.closest('.tl-lane-labels')!.previousElementSibling as SVGSVGElement;
+         const drawing = svg.getBoundingClientRect();
+         const cap = parseFloat((node.parentElement!.style.getPropertyValue('--lane-hit-h').match(/([\d.]+)px/) ?? [])[1]);
+         return { top, bottom, height, cap, end: drawing.bottom };
+      }).sort((a, b) => a.top - b.top));
+      for (const [i, box] of boxes.entries()) {
+         if (box.cap < 44) short++;
+         expect(box.height).toBeCloseTo(Math.min(44, box.cap), 1);
+         expect(box.bottom).toBeLessThanOrEqual((boxes[i + 1]?.top ?? box.end) + 0.05);
+      }
+   }
+   expect(short).toBeGreaterThan(0);
+
+   const judah = page.locator('.regions-lane-child').getByRole('button', { name: /^Collapse Judah/ });
+   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+   await expect(judah).toHaveAttribute('aria-expanded', 'true');
+   await judah.focus();
+   await page.keyboard.press('Tab');
+   await page.keyboard.press('Shift+Tab');
+   await expect(judah).toBeFocused();
+   const ring = await judah.evaluate(button => {
+      const label = button.querySelector('.regions-lane-toggle-label')!;
+      return [getComputedStyle(button).outlineStyle, getComputedStyle(label).outlineStyle, label.getBoundingClientRect().height];
+   });
+   expect(ring).toEqual(['none', 'solid', 20]);
+   // The visible glyph and name occupy the first 20px. A real tap well below them must still collapse the lane.
+   await judah.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+   await judah.tap({ position: { x: 9, y: 35 } });
+   const collapsed = page.locator('.regions-lane-child').getByRole('button', { name: /^Expand Judah/ });
+   await expect(collapsed).toHaveAttribute('aria-expanded', 'false');
+   await collapsed.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+   await collapsed.tap({ position: { x: 9, y: 35 } });
+   await expect(judah).toHaveAttribute('aria-expanded', 'true');
+});
+
 test('phone: controls below the chart stay put when the lane drawings mount', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await page.addInitScript(() => {
@@ -139,7 +189,7 @@ test('on a phone a lane with people but no event or chapter in the window starts
    await gotoReady(page, '/timeline/regions?win=-625..-610');
    const toggle = page.getByRole('button', { name: 'Expand Babylonia' });
    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-   expect(await toggle.evaluate(el => getComputedStyle(el, '::after').height)).toBe('44px');
+   expect(await toggle.evaluate(el => getComputedStyle(el).height)).toBe('44px');
    await expect(page.getByRole('button', { name: 'Collapse Judah' })).toHaveAttribute('aria-expanded', 'true');
    await page.getByRole('button', { name: 'Show all regions' }).click();
    await expect(page.getByRole('button', { name: 'Collapse Babylonia' })).toHaveAttribute('aria-expanded', 'true');

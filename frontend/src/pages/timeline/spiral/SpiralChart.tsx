@@ -31,6 +31,25 @@ const zones = [
    { start: 1.03, end: 1.11, band: '--zone-modern' }, { start: 1.11, end: 1.17, band: '--zone-gap', dash: '1 4' },
 ].map(z => ({ ...z, guide: spiralArc(z.start, z.end), path: z.band && spiralArc(z.start, z.end, 4) }));
 
+// Use the very same polyline as the drawing. A narrow box can touch a segment even when its endpoints miss it.
+const spine = zones.flatMap(({ guide }) => {
+   const points = guide.split(/ [ML]/).map(p => p.replace(/^[ML]/, '').split(' ').map(Number));
+   return points.slice(1).map(([x1, y1], i) => {
+      const [x0, y0] = points[i];
+      return x0 <= x1 ? { x0, y0, x1, y1 } : { x0: x1, y0: y1, x1: x0, y1: y0 };
+   });
+});
+function crossesSpine(left: number, top: number, right: number, bottom: number): boolean {
+   return spine.some(({ x0, y0, x1, y1 }) => {
+      if (x1 < left || x0 > right) return false;
+      const slope = x0 === x1 ? 0 : (y1 - y0) / (x1 - x0);
+      const a = x0 === x1 ? y0 : y0 + slope * (Math.max(left, x0) - x0);
+      const b = x0 === x1 ? y1 : y0 + slope * (Math.min(right, x1) - x0);
+      return Math.max(a, b) >= top && Math.min(a, b) <= bottom;
+   });
+}
+const EVENT_LABEL_MAX = 120;
+
 /** Where the gap's length may go, nearest the prototype's spot (t 1.015, 28 out) first. */
 const GAP_LABEL_SPOTS: ReadonlyArray<[ number, number ]> = [ 1.015, 1.02, 1.01, 1.025, 1.005 ]
    .flatMap(t => [ 28, 40, 52, -14, -26 ].map(offset => [ t, offset ] as [ number, number ]));
@@ -45,14 +64,15 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    /** `year`: a year label on the spine (it gets a tick across the spine, review n-2); `bold`: the selected chapter's year. */
    const placed: Array<{ text: string; x: number; y: number; fill: string; year?: number; bold?: boolean }> = [];
    const em = font / 12;
-   const dots = [ ...layout.positions.values() ];
-   /** `clearOfDots`: the label may not cover a chapter dot either (the gap's length, PM ruling). */
-   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfDots = false, extra: { year?: number; bold?: boolean } = {}): boolean {
+   const marks = [...layout.positions.values(), ...(labels.has('events') ? layout.events.map(e => e.point) : [])];
+   // Free-standing labels yield to the spine and marks. Year labels intentionally annotate the spine itself.
+   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfMarks = false, extra: { year?: number; bold?: boolean } = {}): boolean {
       // The short set's labels are large in drawing units: their distance from the spine grows with them.
-      const [x, y] = spiralPoint(t, short && offset < 0 ? offset * em : offset), width = textWidth(text, font) * (extra.bold ? 1.08 : 1);
+      const [x, y] = spiralPoint(t, short && offset < 0 ? offset * em : offset), width = textWidth(text, font, extra.bold ? 700 : 400);
       const left = x - width / 2, top = y - 11 * em, height = 15 * em;
-      if (clearOfDots && dots.some(([ dx, dy ]) => dx > left - 4 && dx < left + width + 4 && dy > top - 4 && dy < top + height + 4)) return false;
-      if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, top, width, height, 2)) {
+      if (clearOfMarks && (crossesSpine(left - 3, top - 3, left + width + 3, top + height + 3)
+         || marks.some(([dx, dy]) => dx > left - 6 && dx < left + width + 6 && dy > top - 6 && dy < top + height + 6))) return false;
+      if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, top, width, height, 4)) {
          placed.push({ x, y, text, fill, ...extra });
          return true;
       }
@@ -66,7 +86,7 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       // Year labels that would sit under it inside the spine (607 beside 625): the selected one takes the first spot
       // clear of them, outside the spine if need be, so both show (design re-review N-3).
       const box = (at: number, offset: number, label: string, bold = false) => {
-         const [ x, y ] = spiralPoint(at, short && offset < 0 ? offset * em : offset), w = textWidth(label, font) * (bold ? 1.08 : 1);
+         const [ x, y ] = spiralPoint(at, short && offset < 0 ? offset * em : offset), w = textWidth(label, font, bold ? 700 : 400);
          return { left: x - w / 2 - 2, right: x + w / 2 + 2, top: y - 11 * em - 2, bottom: y + 4 * em + 2 };
       };
       const others = !labels.has('years') ? [] : (short ? layout.eras.flatMap(era => [ era.lo, era.hi ]) : spiralTickYears(ticks))
@@ -80,7 +100,8 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       if (!spots.some(offset => place(t, offset, text, 'var(--select)', false, extra))) {
          const [ x, y ] = spiralPoint(t, short ? -9 * em : -9);
          placed.push({ x, y, text, fill: 'var(--select)', ...extra });
-         boxes.fits(x - textWidth(text, font) / 2, y - 11 * em, textWidth(text, font) * 1.08, 15 * em, 0);
+         const width = textWidth(text, font, 700);
+         boxes.fits(x - width / 2, y - 11 * em, width, 15 * em, 0);
       }
    }
    // Today, in the selection colour (prototype "oggi"): placed first so it is always there.
@@ -98,16 +119,22 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    GAP_LABEL_SPOTS.some(([ t, offset ]) => place(t, offset, gap, 'var(--ink-2)', true));
    place(1.07, 30, translate(locale, 'timeline.zone.modern'));
    place(1.15, 30, translate(locale, 'timeline.zone.future'));
-   // A book's name beyond its dots, clear of every dot (design re-review m-10); else at its old spot.
+   // A book's name beyond its dots, or a nearby free position farther out.
    if (labels.has('books')) for (const { book, t, rim } of layout.books) {
       const name = bookName(book, locale) ?? String(book), color = bookTextColor(book);
-      if (!place(t, Math.max(35, (rim ?? 8) + 14), name, color, true)) place(t, 35, name, color);
+      const offset = Math.max(35, (rim ?? 8) + 14);
+      // The mark and spine guard is for free labels; a book keeps its old spot when no guarded one is free (design N-1).
+      if (![offset, offset + 8, offset + 16].some(at => place(t, at, name, color, true))) place(t, 35, name, color);
    }
    if (labels.has('events')) for (const { event, year } of layout.events) {
-      if (event.importance === 'major') place(layout.time(year), -12, txt(event.short ?? event.title, locale));
+      const text = txt(event.short ?? event.title, locale);
+      if (event.importance === 'major' && textWidth(text, font) <= EVENT_LABEL_MAX) {
+         [-12, -20, -28, -36].some(at => place(layout.time(year), at, text, 'var(--ink-2)', true));
+      }
    }
    if (labels.has('eras')) for (const era of layout.eras) {
-      place((layout.time(era.lo) + layout.time(era.hi)) / 2, -32, txt(era.event.short ?? era.event.title, locale));
+      const t = (layout.time(era.lo) + layout.time(era.hi)) / 2;
+      [-32, -40, -48].some(at => place(t, at, txt(era.event.short ?? era.event.title, locale), 'var(--ink-2)', true));
    }
    if (labels.has('years')) {
       spiralYearLabels(spiralTickYears(ticks).filter(year => year !== selected?.year), locale,
@@ -301,7 +328,9 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
             {edges.map((edge, i) => <path key={i} d={edge.d} opacity={edge.opacity} />)}</g>
       </g>)}</g>, [labels, layout, actions]);
    const eventLayer = useMemo(() => labels.has('events') && layout.events.map(({ event, point: [x, y] }) =>
-      <path key={event.id} d={`M${x},${y - 4}l4,4 -4,4 -4,-4z`} fill={paletteVar(event.color)} />), [labels, layout]);
+      // The title keeps the full name reachable when the label was left out (too long or no free spot).
+      <path key={event.id} d={`M${x},${y - 4}l4,4 -4,4 -4,-4z`} fill={paletteVar(event.color)}><title>{txt(event.title, locale)}</title></path>),
+      [labels, layout, locale]);
    const chapterLayer = useMemo(() => [...layout.paths].map(([color, d]) => <path key={color} data-chapter-marks="" d={d} fill={color} />), [layout]);
    useLayoutEffect(() => {
       const node = era && eraNodes.current.get(era.event.id);

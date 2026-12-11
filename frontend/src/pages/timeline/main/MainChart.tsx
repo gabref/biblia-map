@@ -12,6 +12,7 @@ import { txt } from '../../../timeline/format/text';
 import { blockNumberFonts, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
+import { sharedEraLabels } from '../../../timeline/scale/eraLabels';
 import { axisFill, labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
 import { includeWindowYear, WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, laneLabelStyle, useChartLaneLabel, useChartRoom, useChartScroll, useDrawnWidth, useKeepChartMark } from '../../../timeline/ui/ChartScroll';
@@ -29,7 +30,7 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { AXIS_FONT, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
+import { AXIS_FONT, AXIS_TICK_GAP, PLATE_GAP, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
    flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
    visible, type AxisTick, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
@@ -154,10 +155,12 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, labels, widths,
       </g>)}
    </g>;
 });
-/** Uppercase 11px with .06em tracking runs about .75em a letter; textWidth's .54em estimate is for lowercase. */
 /** The text halo of chart labels over marks and curves (as the book labels). */
 const halo = { paintOrder: 'stroke', stroke: 'var(--bg-sunken)', strokeWidth: 3, strokeLinejoin: 'round' } as const;
-const pillWidth = (label: string) => Math.ceil(label.length * 11 * 0.75) + 10;
+const pillWidth = (label: string) => {
+   const caps = label.toUpperCase();
+   return Math.ceil(textWidth(caps, 11, 700) + caps.length * 11 * 0.06) + 8;
+};
 function Pill({ y, children }: { y: number; children: string }): React.ReactElement {
    return <g className="main-pill-mark" pointerEvents="none"><rect x={24} y={y-10} width={pillWidth(children)} height={15} rx={2} fill="var(--bg-sunken)" opacity={0.9} />
       <text className="main-pill" x={28} y={y}>{children}</text></g>;
@@ -646,7 +649,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          from: (date: string) => translate(locale, 'timeline.main.from', { date }) };
       const layouts = ([0, 1] as const).map(axis => layoutAxis({ ticks: axisTicks[axis], items: selection.items[axis], scale, locale, words, plateRows,
          fill: { ...fillYears[axis], every: touch, preserveNotable: deferEra } }));
-      return { layouts, labels: [layouts[0].labels, layouts[1].labels] as const };
+      const [upper, lower] = layouts;
+      const labels = sharedEraLabels([upper.labels, lower.labels], { locale, start: scale.mainStart, end: scale.mainEnd,
+         gap: AXIS_TICK_GAP, obstacleGap: PLATE_GAP, obstacles: layouts.map(axis => axis.plates.filter(p => p.row === 0).map(plateBox)) });
+      return { layouts, labels };
    }, [axisTicks, selection, scale, locale, fillYears, touch, deferEra, plateRows]);
    const ticks = useMemo(() => [...axisYears.labels[0], ...axisYears.labels[1]], [axisYears]);
    /** Lit curves start under their chapter's writing-year plate (design I-2), not through it. */
@@ -726,8 +732,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const opacity = ch.refersTo === null ? (numbered ? 0.5 : 0.2) : (numbered ? 0.82 : 0.36);
          const font = numberFonts.get(ch.id) ?? null;
          const r = markRadius(mark, widerSquares), tightSquare = r * 2 > cell * 0.82;
-         // Keep two digits inside the face even when the browser's real advances exceed the packing estimate.
-         const tightNumber = tightSquare && ch.chapter >= 10;
+         // A small number accepted using the cell gutter still has to draw inside the square's face.
+         const numberWidth = font !== null && font < 11 && ch.writtenFrom !== 'book' && ch.chapter >= 10
+            && textWidth(String(ch.chapter), font, 700) > 2 * r - 0.4 ? 2 * r - 0.4 : undefined;
          return <g key={ch.id} data-chapter={ch.id} data-level="normal" className="main-hit"
             onPointerEnter={e => handlers.current.chapterHit(ch.id).onPointerEnter(e)}
             onPointerLeave={e => handlers.current.chapterHit(ch.id).onPointerLeave(e)}
@@ -739,8 +746,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                <rect data-main-pinch-dot="" x={x-r} y={y-r} width={r*2} height={r*2} fill={ch.writtenFrom === 'composed' ? 'none' : color}
                   stroke={color} strokeWidth={tightSquare ? 1.2 : numbered ? 1.6 : 1} opacity={opacity} />}
             {font !== null && <text className="main-number" x={x} y={y} textAnchor="middle" dominantBaseline="central"
-               textLength={tightNumber ? textWidth(String(ch.chapter), font) : undefined}
-               lengthAdjust={tightNumber ? 'spacing' : undefined} style={{ fontSize: font, fill: ch.writtenFrom === 'composed' ? 'var(--ink)' : 'var(--bg)' }}>{ch.chapter}</text>}
+               textLength={numberWidth} lengthAdjust={numberWidth === undefined ? undefined : 'spacingAndGlyphs'} style={{ fontSize: font, fill: ch.writtenFrom === 'composed' ? 'var(--ink)' : 'var(--bg)' }}>{ch.chapter}</text>}
          </g>;
       })}
    </g>, [marks, numberFonts, lanes, writingAxis, referredAxis, store, handlers, widerSquares]);
@@ -832,7 +838,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const live = liveEvents.has(event.id), lit = hot.has(event.id), isSelected = selected === event.id;
       const r = lit || live ? 4.2 : event.importance === 'major' ? 3.9 : 3.3;
       return <g key={event.id} {...lazyHit('event', event.id, name, formatDated(event.when, locale))}>
-         <rect x={x1 - 6} y={y-7} width={Math.max(14, x2-x1 + 12 + (label ? textWidth(name) + 3 : 0))} height={14}
+         <rect x={x1 - 6} y={y-7} width={Math.max(14, x2-x1 + 12 + (label ? textWidth(name, 11, live || lit ? 700 : 500) + 3 : 0))} height={14}
             fill={isSelected ? 'var(--select-soft)' : 'transparent'} stroke={isSelected ? 'var(--gilt)' : 'none'} rx={3} />
          {lit && <path data-main-pinch-glyph="" d={diamond(x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
          {x2 > x1 + 1 ? <rect x={x1} y={y-2.5} width={x2-x1} height={live ? 7 : 5} rx={2} fill={color} />
@@ -853,7 +859,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const y = offsets.people! + 30 + p.row*23, lit = peopleHot.has(p.person.id), live = livePeople.has(p.person.id);
          const color = lit ? 'var(--gilt)' : paletteVar(p.person.color), name = txt(p.person.name, locale);
          return <g key={p.person.id} {...lazyHit('person', p.person.id, name, formatDated({ from: p.person.born, to: p.person.died }, locale))}>
-            {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name)) + 8}
+            {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name, 11, live || lit ? 700 : 500)) + 8}
                height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
             <text x={p.x1} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{name}</text>
             <LifeBar {...p} x2={Math.max(p.x1+3,p.x2)} y={y} height={live ? 6 : 4} color={color} opacity={lit || live ? 1 : 0.62} />
@@ -960,9 +966,12 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   // A target with no name ("Period") prints no name, only where it went when that is off the axis (m-7).
                   const nameLabel = c.hiddenZone ? '→ ' + (named ? name : date) + ' ' + t('timeline.main.hidden')
                      : c.outside ? (c.outside === 'left' ? '← ' : '→ ') + (named ? name + ' · ' : '') + date + ' ' + t('timeline.main.outside') : named ? name : '';
-                  const dx = c.outside === 'left' ? scale.mainStart + 2 : Math.max(34, Math.min(W - textWidth(nameLabel) - 5, c.x2 + 5));
-                  const nameRow = showLanding && !eventY && nameLabel ? nameRows.place(dx, dx + textWidth(nameLabel), 2, 3) : -1;
-                  const middle = (c.x1 + c.x2)/2, modeWidth = textWidth(mode) + 12;
+                  // Landing and arrow labels draw at the inherited regular weight.
+                  const nameWidth = textWidth(nameLabel);
+                  const dx = c.outside === 'left' ? scale.mainStart + 2 : Math.max(34, Math.min(W - nameWidth - 5, c.x2 + 5));
+                  const nameRow = showLanding && !eventY && nameLabel ? nameRows.place(dx, dx + nameWidth, 2, 3) : -1;
+                  const modeLabel = c.forward ? mode+' '+direction : direction+' '+mode;
+                  const middle = (c.x1 + c.x2)/2, modeWidth = textWidth(modeLabel) + 12;
                   const [head, tail] = c.outside ? splitCurve(c.x1, y1, c.x2, referredAxis - 4, 12) : [null, null];
                   return <g key={c.chapter + '/' + i} pointerEvents="none">
                      {head ? <g data-main-outside={c.outside} stroke={c.color} fill="none" opacity={opacity} strokeWidth={c.width}>
@@ -970,7 +979,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                         : <path data-window-connector={c.x2 > scale.mainEnd ? "" : undefined} d={c.hiddenZone ? c.d ?? undefined : curve(c.x1, y1, c.x2, referredAxis - 4)} stroke={c.color} fill="none" opacity={opacity}
                         strokeWidth={c.width} strokeDasharray={c.dash} markerEnd={marker} />}
                      {isFocus && options.arrowLabels && Math.abs(c.x1-c.x2) > modeWidth && modeRows.place(middle-modeWidth/2, middle+modeWidth/2, 1) >= 0 &&
-                        <text x={middle} y={(writingAxis+referredAxis)/2} textAnchor="middle">{c.forward ? mode+' '+direction : direction+' '+mode}</text>}
+                        <text x={middle} y={(writingAxis+referredAxis)/2} textAnchor="middle">{modeLabel}</text>}
                      {eventY && <path d={`M${c.x2} ${referredAxis+3}V${eventY-7}`} stroke="var(--gilt)" strokeDasharray="1 3" />}
                      {nameRow >= 0 && <><path d={`M${c.x2} ${referredAxis}L${dx} ${offsets.names+nameRow*14-4}`} stroke={c.color} />
                         <text x={dx} y={offsets.names+nameRow*14}>{nameLabel}</text></>}

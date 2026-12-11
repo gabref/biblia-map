@@ -213,7 +213,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
             const { lane, strip, y, kings } = row;
             const left = lane.region.parent ? 34 : 22;
             // The short name, cut at the gutter (R2-10); the full name stays in the title and the lane's aria-label.
-            const name = txt(lane.region.name, locale), shown = fitText(txt(lane.region.short ?? lane.region.name, locale), GUTTER - left - 6);
+            const name = txt(lane.region.name, locale), shown = fitText(txt(lane.region.short ?? lane.region.name, locale), GUTTER - left - 6, 11, lane.region.parent ? 500 : 700);
             return <g key={lane.region.id}>
                <text className={cx('regions-lane-name', lane.region.parent && 'regions-lane-child')} x={left} y={y + 16}
                   fontWeight={lane.region.parent ? 500 : 700}>{shown !== name && <title>{name}</title>}{shown}</text>
@@ -293,7 +293,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                   // The selected bar is full ink and thicker, whatever its shape (R2-8).
                   const height = active ? 7 : shape === 'solid' ? 6 : shape === 'hollow' ? 4.8 : 1.8;
                   const x2 = Math.max(p.x1 + 3, p.x2), above = p.labelY < p.y;
-                  const labelEnd = p.label ? p.labelX + textWidth(p.label) : x2;
+                  const labelEnd = p.label ? p.labelX + textWidth(p.label, 11, active ? 700 : 500) : x2;
                   const hitTop = above ? p.labelY - 10 : p.y - 6;
                   return <g key={p.person.id + ':' + p.index} onClick={e => actions.current.pick(e, p.person.id)} className="regions-hit regions-period"
                      data-lo={p.bounds.lo} data-hi={p.bounds.hi} data-selected={active || undefined} style={{ '--bar': color } as React.CSSProperties}
@@ -343,11 +343,11 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
          const name = txt(lane.region.name, locale), short = txt(lane.region.short ?? lane.region.name, locale);
          // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden.
          return <div key={lane.region.id} className={cx('tl-lane-label regions-lane-label', lane.region.parent && 'regions-lane-child')}
-            // The hit area is the row's own band (44px, or the whole of a shorter row): it never reaches a neighbour (1.2).
-            style={{ ...laneLabelStyle(y + 1, viewWidth), '--lane-row-h': `${rowHeight}px` } as React.CSSProperties}>
+            // On touch the button starts on the row's top and keeps the small backing aligned with its SVG label.
+            style={{ ...laneLabelStyle(y + 1, viewWidth), '--lane-hit-h': `min(var(--tap-min), ${rowHeight}px)` } as React.CSSProperties}>
             <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
                onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}>
-               <ChevronRight aria-hidden="true" size={14} /><span aria-hidden="true">{short}</span>
+               <span className="regions-lane-toggle-label" aria-hidden="true"><ChevronRight size={14} />{short}</span>
             </button>
          </div>;
       })}</div> : rows.map(({ lane, strip, y, height: rowHeight }) => {

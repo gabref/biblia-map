@@ -1,10 +1,51 @@
-export function textWidth(text: string, px = 11): number { return text.length * px * 0.54; }
+// Chromium SVG advances at 100px in Instrument Sans Variable, in hundredths of an em.
+// Printable ASCII in code-point order, then the extra glyphs below. Interpolate variable weights in between.
+const EXTRA_GLYPHS = 'àèéìòùÀÈÉÌÒÙ’‘–—…·←→';
+const WIDTH_400 = [
+   20, 27, 38, 72, 61, 79, 76, 23, 41, 41, 41, 53, 26, 51, 26, 44, // space through /
+   67, 39, 55, 57, 60, 57, 60, 53, 58, 61, // 0–9
+   26, 26, 53, 53, 53, 57, 85, // : through @
+   73, 64, 74, 75, 64, 60, 77, 74, 25, 46, 69, 59, 91, 74, 79, 66, 79, 66, 61, 65, 71, 73, 109, 69, 68, 62, // A–Z
+   41, 44, 41, 53, 43, 35, // [ through backtick
+   53, 61, 53, 61, 56, 35, 61, 60, 24, 24, 54, 24, 92, 60, 58, 61, 61, 38, 47, 38, 59, 52, 77, 55, 52, 50, // a–z
+   41, 24, 41, 53, // { through ~
+   53, 56, 56, 24, 58, 59, 73, 64, 64, 25, 79, 71, 26, 26, 59, 89, 66, 10, 99, 99, // extra glyphs
+];
+const WIDTH_700 = [
+   19, 31, 48, 73, 65, 79, 77, 27, 46, 46, 44, 55, 29, 49, 29, 45, // space through /
+   68, 39, 56, 58, 62, 59, 62, 58, 61, 62, // 0–9
+   29, 29, 55, 55, 55, 59, 87, // : through @
+   74, 65, 75, 76, 63, 59, 76, 72, 25, 41, 72, 59, 89, 72, 80, 67, 82, 67, 65, 67, 70, 74, 109, 72, 71, 64, // A–Z
+   46, 45, 46, 55, 49, 35, // [ through backtick
+   57, 63, 56, 63, 57, 38, 63, 62, 27, 27, 57, 27, 95, 62, 60, 63, 63, 40, 50, 42, 61, 54, 82, 61, 54, 52, // a–z
+   46, 23, 46, 55, // { through ~
+   57, 57, 57, 27, 60, 61, 74, 63, 63, 25, 80, 70, 29, 29, 61, 91, 77, 17, 96, 96, // extra glyphs
+];
+// Period kerning around the letters in localized era abbreviations (B.C.E., C.E., a.E.V., E.V.).
+const BEFORE_PERIOD = 'BCEVa', AFTER_PERIOD = 'BCV';
+const PERIOD_LEFT = [4, 6, 4, 14, 4], PERIOD_RIGHT = [4, 7, 14];
+
+export function textWidth(text: string, px = 11, weight = 400): number {
+   const bold = Math.min(1, Math.max(0, (weight - 400) / 300));
+   let width = 0, previous = '';
+   for (const char of text) {
+      const code = char.charCodeAt(0), extra = code < 32 || code > 126 ? EXTRA_GLYPHS.indexOf(char) : -1;
+      const i = code >= 32 && code <= 126 ? code - 32 : extra >= 0 ? 95 + extra : -1;
+      const regular = WIDTH_400[i] ?? 60;
+      width += regular + ((WIDTH_700[i] ?? 60) - regular) * bold;
+      if (char === '.') width -= PERIOD_LEFT[previous ? BEFORE_PERIOD.indexOf(previous) : -1] ?? 0;
+      else if (previous === '.') width -= PERIOD_RIGHT[AFTER_PERIOD.indexOf(char)] ?? 0;
+      previous = char;
+   }
+   return width * px / 100;
+}
 
 export function createRowPacker() {
    const rows: Array<Array<[ number, number ]>> = [];
    return {
-      place(x1: number, x2: number, maxRows: number, pad = 0): number {
+      place(x1: number, x2: number, maxRows: number, pad = 0, allowRow?: (row: number) => boolean): number {
          for (let i = 0; i < maxRows; i++) {
+            if (allowRow && !allowRow(i)) continue;
             const row = rows[i] ??= [];
             if (row.every(([ a, b ]) => x2 + pad <= a || x1 >= b + pad)) {
                row.push([ x1, x2 ]);
@@ -74,10 +115,16 @@ export function groupedBeeswarm(xs: readonly number[], groups: readonly number[]
  * one digit, 14px for two, 21px for three), in half-pixel steps; null when even that does not fit.
  */
 export function chapterNumberFont(cell: number, chapter: number, book: boolean, widerSquares = false): number | null {
+   const twoDigits = chapter >= 10 && chapter < 100;
+   if (!book && twoDigits && cell < (widerSquares ? 13 : 14)) return null;
    const inner = cell * markFaceRatio(cell, widerSquares && !book) * (book ? 0.84 : 1);
    for (let size = Math.max(11, Math.min(12, cell * 0.58)); size >= MIN_NUMBER_FONT; size = size > 11 ? 11 : size - 0.5) {
-      // Under 11px the digits may fill the square edge to edge (two digits at 10px in a 14px cell).
-      if (size <= inner && textWidth(String(chapter), size) + (size >= 11 ? 2 : 0.4) <= inner) return size;
+      // At small sizes a square can spend some of its cell gutter on two digits. The drawing
+      // tightens the advances back to the face, so neighbouring numbers never touch.
+      if (!book && twoDigits && cell <= 14 && size > MIN_NUMBER_FONT) continue;
+      const tight = size === MIN_NUMBER_FONT && !book && twoDigits;
+      const width = tight ? cell - (cell === 13 ? 0 : 1) : inner - (size >= 11 ? 2 : 0.4);
+      if (size <= inner && textWidth(String(chapter), size, 700) <= width + 1e-6) return size;
    }
    return null;
 }

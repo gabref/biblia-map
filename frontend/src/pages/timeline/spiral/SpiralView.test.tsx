@@ -471,6 +471,22 @@ it('moves the gap\'s length off the chapter dots, along the gap (PM ruling)', ()
    expect(Math.abs(dot[0] - moved.x) > width / 2 + 4 || dot[1] < moved.y - 15 || dot[1] > moved.y + 8).toBe(true);
 });
 
+it('drops an event label that is too long or would cover marks in all its safe positions', () => {
+   const t = 0.1;
+   const source = events.events.find(e => e.id === 'fall-of-jerusalem')!;
+   const eventAt = (en: string) => ({ event: { ...source, short: { en, it: en } }, year: -606, point: spiralPoint(t) });
+   const layout = (dots: [number, number][], title: string) => ({
+      positions: new Map(dots.map((point, i) => [String(i), point])),
+      time: (yr: number) => yr === -606 ? t : 1.1, books: [], events: [eventAt(title)], eras: [],
+   }) as never;
+   const draw = (dots: [number, number][], label: string) => chartLabels(layout(dots, label), new Set(['events']), 'en', [], []);
+   expect(draw([], 'The Flood').some(l => l.text === 'The Flood')).toBe(true);
+   const covered = [-12, -20, -28, -36].map(offset => spiralPoint(t, offset));
+   expect(draw(covered, 'The Flood').some(l => l.text === 'The Flood')).toBe(false);
+   const long = 'Abraham crosses the Euphrates into Canaan';
+   expect(draw([], long).some(l => l.text === long)).toBe(false);
+});
+
 it('labels the selected chapter\'s year first, exact and bold in the selection colour (review I-1)', () => {
    const layout = { positions: new Map(), time: () => 0.5, books: [ { book: 1, t: 0.5 } ], events: [], eras: [] } as never;
    const tick = { x: 0, year: -606, label: '607', zone: 'main', kind: 'selected', anchor: 'middle' } as const;

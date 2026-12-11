@@ -187,7 +187,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       const clear = (b: typeof placed[number]) => placed.every(o => b.x + b.w + pad <= o.x || b.x >= o.x + o.w + pad
          || b.y + b.h + pad <= o.y || b.y >= o.y + o.h + pad);
       for (const n of order) {
-         const box = { x: n.x + 10, y: n.y - font * 0.6, w: textWidth(txt(n.person.name, locale), font), h: font * 1.2 };
+         const box = { x: n.x + 10, y: n.y - font * 0.6, w: textWidth(txt(n.person.name, locale), font, n.lit ? 650 : 400), h: font * 1.2 };
          const forced = n.id === selected || n === byRow[0] || n === byRow.at(-1);
          if (!forced && !clear(box)) continue;
          placed.push(box);
@@ -200,10 +200,10 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       const name = txt(n.person.name, locale);
       if (overview) return overviewNames.has(n.id) ? name : null;
       // Leave room for the neighbour's dot even at the minimum readable font size.
-      const capacity = Math.max(1, Math.floor((layout.colW - 25) / textWidth('M', font)));
+      const capacity = Math.max(1, Math.floor((layout.colW - 25) / textWidth('M', font, n.lit ? 650 : 400)));
       const label = name.length > capacity ? name.slice(0, capacity - 1) + '…' : name;
       // Too narrow a column for even two letters and the ellipsis: no label.
-      return !(declutter || (phone && capacity < 3)) && inView(n.x + 10, n.y - font, textWidth(label, font), font * 1.5) ? label : null;
+      return !(declutter || (phone && capacity < 3)) && inView(n.x + 10, n.y - font, textWidth(label, font, n.lit ? 650 : 400), font * 1.5) ? label : null;
    }
    const labels = new Map(layout.nodes.map(n => [ n.id, nodeLabel(n) ]));
    function pillWidth(p: TreePill) { return declutter ? p.w : Math.max(p.w, textWidth(p.label, font) + 8); }
@@ -215,7 +215,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    // Pills of one line packed left to right 4px apart, clear of the names and dots on that line (review I-10).
    const nameBoxes = layout.nodes.filter(n => visible.has(n.id)).map(n => {
       const label = labels.get(n.id);
-      return { left: n.x - 7, right: n.x + (label ? 10 + textWidth(label, font) : 7), top: n.y - font * 0.45, bottom: n.y + font * 0.45 };
+      return { left: n.x - 7, right: n.x + (label ? 10 + textWidth(label, font, n.lit ? 650 : 400) : 7), top: n.y - font * 0.45, bottom: n.y + font * 0.45 };
    });
    // A pill pushed more than 48px from its link is left out (the list and the link's title still have it): m-3.
    const packed = packPills(shown.map(({ p, w, left }) => ({ left, w, y: p.y })), nameBoxes, pillHeight, 4 / k, PILL_SHIFT / k);

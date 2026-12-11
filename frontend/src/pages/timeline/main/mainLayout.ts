@@ -6,6 +6,7 @@ import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, markFaceR
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, FILL_GAP, FILL_PITCH, HOLE_PX, labelBox, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type AxisFill, type FillYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
+import { yearFlagGeometry } from '../../../timeline/ui/YearFlag';
 import { txt } from '../../../timeline/format/text';
 import { translate, type Locale } from '../../../i18n';
 
@@ -212,7 +213,7 @@ export function packPeople(people: readonly Person[], scale: TimeScale, options:
       if (x1 === null || x2 === null) return [];
       const bornKnown = edgeKnown(person.born), diedKnown = edgeKnown(person.died);
       return [{ person, x1, x2, bornKnown, diedKnown, birth: life.lo, left: x1 - (bornKnown ? 0 : 20),
-         right: Math.max(x1 + textWidth(txt(person.name, options.locale ?? 'en')) + 2, Math.max(x1 + 3, x2) + (diedKnown ? 0 : 20)),
+         right: Math.max(x1 + textWidth(txt(person.name, options.locale ?? 'en'), 11, 700) + 2, Math.max(x1 + 3, x2) + (diedKnown ? 0 : 20)),
          priority: options.hot.has(person.id) ? 0 : person.importance === 'major' ? 1 : 2 }];
    });
    const first = createRowPacker(), second = createRowPacker();
@@ -306,7 +307,7 @@ export function eventRows(events: ReturnType<TimelineStore['events']>, scale: Ti
       return [{ event, ...(point === null ? span : { x1: point, x2: point }), name, priority: event.id === selected ? 0 : hot.has(event.id) ? 1 : event.importance === 'major' ? 2 : 3 }];
    });
    return items.sort((a, b) => a.priority - b.priority || a.x1 - b.x1).flatMap(item => {
-      const end = item.x2 + textWidth(item.name) + 10;
+      const end = item.x2 + textWidth(item.name, 11, 700) + 10;
       let row = packer.place(item.x1 - 5, end, maxRows, 4);
       const label = row >= 0;
       if (!label) row = packer.place(item.x1 - 5, item.x2 + 5, maxRows, 4);
@@ -332,7 +333,7 @@ export type LabelBoxes = ReturnType<typeof createLabelBoxes>;
 export function chapterLabels(lit: ReadonlyArray<{ mark: ChapterMark; focus: boolean }>, writingAxis: number,
    viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes(), all: readonly ChapterMark[] = [], widerSquares = false) {
    return lit.flatMap(({ mark, focus }) => {
-      const label = chapterShortName(mark.chapter, locale), width = textWidth(label, CHAPTER_LABEL_FONT);
+      const label = chapterShortName(mark.chapter, locale), width = textWidth(label, CHAPTER_LABEL_FONT, 650);
       const y = markY(mark, writingAxis), r = markRadius(mark, widerSquares);
       const crowded = lit.some(o => o.mark !== mark && o.mark.x > mark.x && o.mark.x - mark.x <= 60
          && Math.abs(markY(o.mark, writingAxis) - y) < 20);
@@ -375,15 +376,21 @@ export function bookLabels(marks: readonly ChapterMark[], zoomed: boolean, writi
    for (const c of clusters) for (const m of marks) {
       if (m.x + m.cell / 2 > c.left - 2 && m.x - m.cell / 2 < c.right + 2) c.top = Math.min(c.top, writingAxis - 10 - (m.row + 1) * m.cell);
    }
+   const names = createLabelBoxes();
    return clusters.sort((a, b) => b.count - a.count).flatMap(c => {
       if (!zoomed && c.count < 2) return [];
       const name = txt(store.book(c.book)?.name, locale), x = (c.left + c.right) / 2;
-      for (const lift of [0, 14]) for (const label of [name, BOOK_ALIASES[c.book - 1]?.[locale][1] ?? name]) {
+      for (const label of new Set([name, BOOK_ALIASES[c.book - 1]?.[locale][1] ?? name])) for (const lift of [0, 14]) {
          const width = textWidth(label);
          // Above every square under the name's whole width, not only under its own cluster (m-1).
          const top = marks.reduce((t, m) => m.x + m.cell / 2 > x - width / 2 - 2 && m.x - m.cell / 2 < x + width / 2 + 2
             ? Math.min(t, writingAxis - 10 - (m.row + 1) * m.cell) : t, c.top);
-         if (placed.fits(x - width / 2, top - 12 - lift, width, 13, 3)) return [{ book: c.book, label, x, y: top - 2 - lift }];
+         const left = x - width / 2, y = top - 12 - lift;
+         // Reserve four units on each side for other book names, without widening the keep-out around marks.
+         if (names.free(left - 4, y - 1, width + 8, 15) && placed.fits(left, y, width, 13, 3)) {
+            names.fits(left - 4, y - 1, width + 8, 15);
+            return [{ book: c.book, label, x, y: top - 2 - lift }];
+         }
       }
       return [];
    });
@@ -408,11 +415,7 @@ export function bandNames(bands: readonly Band[]): BandName[] {
 }
 /** The horizontal extent of the year flag's tab and caption (as `YearFlag` lays them out), or null without a flag. */
 export function flagExtent(x: number | null, label: string, caption: string, pinned: boolean, viewWidth: number): [number, number] | null {
-   if (x === null) return null;
-   const width = textWidth(label, 12) + (pinned ? 27 : 14);
-   const left = Math.max(0, Math.min(viewWidth - width, x - width / 2)), right = left + width + 5;
-   const captionWidth = textWidth(caption);
-   return right + captionWidth < viewWidth ? [left, right + captionWidth] : [left - 5 - captionWidth, left + width];
+   return x === null ? null : yearFlagGeometry(x, label, caption, pinned, viewWidth).extent;
 }
 /** Names under the year flag are dropped (the flag sits on the same row). Joined keys, so a memo sees a string. */
 export function namesUnderFlag(names: readonly BandName[], flag: [number, number] | null): string {
@@ -475,6 +478,8 @@ export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly F
 
 // ---------- Selected years on the two axes (M-4) ----------
 export const AXIS_FONT = 11;
+// A little headroom over the six visible units, including the heavier round labels.
+export const AXIS_TICK_GAP = 7;
 /** A selected label sits on a plate: 4px each side, 16px tall (design I-2), 4px between plates, rows 18px apart (n-2). */
 export const PLATE_PAD = 4, PLATE_HEIGHT = 16, PLATE_GAP = 4, PLATE_ROW_PX = 18;
 /**
@@ -522,12 +527,12 @@ export function rangeText(when: When | null, locale: Locale): string {
    return from + '–' + to;
 }
 /** Box of a plate: the label's box with its anchor, widened by the plate's padding. */
-export function plateBox(plate: Pick<Plate, 'x' | 'anchor' | 'text'>): [ number, number ] {
-   const [ lo, hi ] = labelBox({ x: plate.x, anchor: plate.anchor, label: plate.text }, AXIS_FONT);
+export function plateBox(plate: Pick<Plate, 'x' | 'anchor' | 'text' | 'weight'>): [ number, number ] {
+   const [ lo, hi ] = labelBox({ x: plate.x, anchor: plate.anchor, label: plate.text }, AXIS_FONT, plate.weight);
    return [ lo - PLATE_PAD, hi + PLATE_PAD ];
 }
 /** The span's label pieces, anchored at its landing (design I-5). */
-function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWords): Array<Pick<Plate, 'x' | 'anchor' | 'text'>> {
+function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWords, weight: number): Array<Pick<Plate, 'x' | 'anchor' | 'text'>> {
    const { lo, hi } = whenBounds(when);
    const at = (year: number | null) => year !== null && scale.visible(year, year) ? scale.x(year) : null;
    const x1 = at(lo), x2 = at(hi);
@@ -542,7 +547,7 @@ function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWor
       const from = isSpan(when) && when.from ? formatDated(when.from, locale) : formatYear(lo, locale);
       const to = isSpan(when) && when.to ? formatDated(when.to, locale) : formatYear(hi, locale);
       // Its two ends at its two ends only when both plates fit with a gap between them (code n-1).
-      const room = textWidth(from, AXIS_FONT) + textWidth(to, AXIS_FONT) + 12 + 4 * PLATE_PAD + PLATE_GAP;
+      const room = textWidth(from, AXIS_FONT, weight) + textWidth(to, AXIS_FONT, weight) + 12 + 4 * PLATE_PAD + PLATE_GAP;
       if (x2 - x1 <= SPAN_ENDS_PX || x2 - x1 < room) return [ { x: (x1 + x2) / 2, anchor: 'middle', text } ];
       return [ { x: x1 + 6, anchor: 'start', text: from }, { x: x2 - 6, anchor: 'end', text: to } ];
    }
@@ -570,6 +575,7 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill, plateRows
    const rows: Array<Array<{ box: [ number, number ]; plate: Plate }>> =
       Array.from({ length: plateRows }, () => []);
    const marks: AxisMark[] = [], bars: AxisBar[] = [];
+   const firstCe = ticks.find(tick => tick.zone === 'main' && tick.year > 0 && tick.label)?.x;
    const selectedTick = new Map(ticks.filter(tick => tick.kind === 'selected').map(tick => [ tick.year, tick ]));
    const seen = new Set<number>();
    // Single years in the items' order (focus first), each on the lowest row where its plate keeps PLATE_GAP to the others.
@@ -580,8 +586,10 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill, plateRows
       seen.add(item.year);
       marks.push({ key: 'y' + tick.year, x: tick.x, color: item.color });
       if (!tick.label) continue;
-      // Scroll mode: a selected year always names its era ("625 B.C.E."); the plate may be the only label in view.
-      const text = fill?.every && tick.label === tickLabel(tick.year, locale, false) ? tickLabel(tick.year, locale, true) : tick.label;
+      // A selected year needs its era in scroll mode or near the change of era, where a bare plate is ambiguous.
+      const nearBoundary = tick.year > -100 && tick.year <= 0 && firstCe !== undefined && firstCe - tick.x < ERA_EVERY_PX;
+      const needsEra = fill?.every || nearBoundary;
+      const text = needsEra && tick.label === tickLabel(tick.year, locale, false) ? tickLabel(tick.year, locale, true) : tick.label;
       const plate: Plate = { key: 'y' + tick.year, x: tick.x, anchor: tick.anchor ?? 'middle', text, row: 0,
          color: item.color, weight: item.weight, year: tick.year, chapter: item.chapter };
       const box = plateBox(plate);
@@ -607,7 +615,7 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill, plateRows
             marks.push({ key: item.key + '@' + year, x: scale.x(year)!, color: item.color });
             spanEnds.add(Math.round(year));
          }
-         pieces = spanPieces(item.when, scale, locale, words);
+         pieces = spanPieces(item.when, scale, locale, words, item.weight);
          inside = year => (lo === null || year >= Math.round(lo)) && (hi === null || year <= Math.round(hi));
       } else if (item.x !== undefined && item.text) {
          marks.push({ key: item.key, x: item.x, color: item.color });
@@ -617,7 +625,7 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill, plateRows
       // The same range at the same place (a reference and a fulfilment of one chapter) prints once.
       const printed = rows.flat();
       if (pieces.every(piece => printed.some(r => r.plate.text === piece.text && Math.abs(r.plate.x - piece.x) < 0.5))) continue;
-      const boxes = pieces.map(plateBox);
+      const boxes = pieces.map(piece => plateBox({ ...piece, weight: item.weight }));
       // A single year of the same chapter inside the span, under its label, gives its text up (its mark stays).
       for (let row = 0; row < plateRows; row++) rows[row] = rows[row].filter(r => !(r.plate.chapter === item.chapter
          && r.plate.year !== undefined && inside(r.plate.year) && boxes.some(b => boxesOverlap(b, r.box, 2))));
@@ -681,7 +689,7 @@ export function placeFill(labels: readonly AxisTick[], years: readonly FillYear[
    };
    // In a hole a label may also start or end at its year, 4px from its neighbours, where centred it has no room
    // (design r5-1: "250 B.C.E." between the "607–537 B.C.E." plate and "100 C.E.").
-   const anchors: Array<[ TickAnchor, number ]> = hole ? [ [ 'middle', FILL_GAP ], [ 'start', 4 ], [ 'end', 4 ] ] : [ [ 'middle', FILL_GAP ] ];
+   const anchors: Array<[ TickAnchor, number ]> = hole ? [ [ 'middle', FILL_GAP ], [ 'start', AXIS_TICK_GAP ], [ 'end', AXIS_TICK_GAP ] ] : [ [ 'middle', FILL_GAP ] ];
    for (const year of years) {
       if (skip.has(year.year)) continue;
       const at = out.findIndex(t => t.year === year.year);
@@ -711,7 +719,7 @@ export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce
    /** Where plates name B.C.E.: one between the last label and the first C.E. one already says it. */
    bcePlates?: readonly number[];
 }): AxisTick[] {
-   return placeEraLabels(sorted, { locale, preserveNotable, preferLate: preserveNotable || (!every && bcePlates.length > 0), font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined,
+   return placeEraLabels(sorted, { locale, preserveNotable, preferLate: preserveNotable || (!every && bcePlates.length > 0), font: AXIS_FONT, gap: AXIS_TICK_GAP, obstacleGap: PLATE_GAP, repeat: every ? ERA_EVERY_PX : undefined,
       obstacles: boxes, ceAt: ce, bceAt: bcePlates, host: MAIN_ERA_HOST });
 }
 /** Main's hooks on the shared era rule: only main-zone ticks, only the years the fill added give way, ticks() kept the era. */

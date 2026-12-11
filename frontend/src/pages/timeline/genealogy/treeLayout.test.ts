@@ -191,11 +191,16 @@ it('retains the spouse pair on a shared row even with an intervening person', ()
    family.set('obed', { ...child, parents: [parent, { ...parent, person: 'terah' }, child.parents[1]] });
    family.set('boaz', { ...people.get('boaz')!, spouses: ['mahlon'] });
    family.set('mahlon', { ...people.get('mahlon')!, spouses: ['boaz'] });
-   const { spouses, nodes } = treeLayout(family, options);
+   const layout = treeLayout(family, options);
+   const { spouses, nodes } = layout;
    expect(spouses).toHaveLength(1);
    const [a, b] = [spouses[0].a, spouses[0].b].map(id => nodes.find(n => n.id === id)!);
    expect(a.row).toBe(b.row);
    expect(b.lane - a.lane).toBe(2);
+   const index = new Map(nodes.map(n => [n.id, n]));
+   const frame = { top: 0, bottom: layout.height, left: 0, right: layout.width };
+   const drawn = drawTree(layout, index, index.get('obed')!, 'en', frame, frame, 1, false);
+   expect(drawn.spouses).toEqual([expect.objectContaining({ from: a.id, to: b.id, d: expect.stringMatching(/^M.+M/) })]);
 });
 
 it('lets the edge of a larger tree come in as far as the middle of the viewport, and centres a smaller one', () => {
@@ -286,16 +291,25 @@ it('draws named vertical stubs only when their text fits the viewport and no equ
    const nodes = new Map(layout.nodes.map(n => [n.id, n]));
    const b = nodes.get(child)!, a = nodes.get(parent)!;
    // Put this relation over the row limit without adding intervening obstacles.
+   a.x += 60;
+   b.x += 60;
    b.row = a.row + 5;
    b.y = a.y + 5 * layout.rowH;
    const box = { left: 0, right: layout.width, top: 0, bottom: b.y + 50 };
    const draw = (viewport = box, k = 1) => drawTree(layout, nodes, b, 'en', viewport, box, k, false);
-   const { stubs, linkCounts } = draw();
+   const { stubs } = draw();
    expect(stubs.map(s => s.label.name).sort()).toEqual(['↑ Parent', '↓ Child']);
    expect(stubs.find(s => s.node === b)?.label.bottom).toBeLessThan(b.y);
    expect(stubs.find(s => s.node === a)?.label.top).toBeGreaterThan(a.y);
-   expect(linkCounts).toMatchObject({ short: 0, medium: 0, long: 1 });
+   expect(stubs.every(s => s.length === 'long')).toBe(true);
+   expect(draw(box, 0.8).stubs).toHaveLength(0);
+   expect(draw(box, 0.8).links).toEqual([expect.objectContaining({ from: parent, to: child, faint: true })]);
    expect(draw(box, 0.59).stubs).toHaveLength(0);
+   expect(draw(box, 0.59).links).toEqual([expect.objectContaining({ from: parent, to: child })]);
+   const oneStubFits = drawTree(layout, nodes, b, 'en', box, box, 1, false, (name, px) =>
+      ({ width: name === '↓ Child' ? layout.width * 2 : name.length * px * 0.5, height: px }));
+   expect(oneStubFits.stubs).toHaveLength(0);
+   expect(oneStubFits.links).toEqual([expect.objectContaining({ from: parent, to: child, faint: true })]);
    // The top dot is culled from the viewport but its stem could reach into it.
    const clipped = { ...box, top: a.y + 23 };
    const clippedStubs = draw(clipped).stubs;
@@ -306,5 +320,5 @@ it('draws named vertical stubs only when their text fits the viewport and no equ
       parent: 'Another parent', parents: ['Another parent', parent], label: '+1', w: 30, run: ['missing'], title: parent, dash: 'none' });
    expect(draw().pills).toHaveLength(1);
    expect(draw().stubs).toHaveLength(0);
-   expect(draw().linkCounts.pillsOnly).toBe(1);
+   expect(draw().links.map(link => link.id)).toEqual(['merged']);
 });

@@ -1,8 +1,20 @@
 import { expect, it } from 'vitest';
 import type { TreeNode } from './treeLayout';
-import { findTrack, hitsBox, point, sharesTrack } from './treeTracks';
+import { findSiblingBus, findTrack, hitsBox, point, sharesTrack } from './treeTracks';
 
 const node = (lane: number, row: number): TreeNode => ({ ...point(80 + lane * 104, 26 + row * 28), lane, row } as TreeNode);
+
+it('uses one sibling rail for nearby and distant children, with a separate tap at each dot', () => {
+   const parent = node(0, 0), children = [node(0, 1), node(1, 1), node(8, 1)];
+   const bus = findSiblingBus(parent, children, () => true)!;
+   expect(bus.rail).toEqual([[parent, point(parent.x, 40)], [point(parent.x, 40), point(children[2].x + 9, 40)]]);
+   expect([...bus.taps.values()].map(tap => tap[0][1])).toEqual(children);
+   const obstacle = { left: children[1].x - 30, right: children[1].x - 10, top: 41, bottom: 52 };
+   const clear = (s: Parameters<typeof hitsBox>[0]) => !hitsBox(s, obstacle, 1);
+   const routed = findSiblingBus(parent, children, clear)!;
+   expect(routed.taps.size).toBe(3);
+   expect([...routed.rail, ...[...routed.taps.values()].flat()].every(clear)).toBe(true);
+});
 
 it('stubs links beyond either threshold even if a clear track exists', () => {
    const a = node(0, 0);

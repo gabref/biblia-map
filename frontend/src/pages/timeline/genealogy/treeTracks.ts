@@ -78,6 +78,38 @@ export interface TrackPill {
    entry: Point;
 }
 
+/** A single parent lead and rail, with a separate tap at each child. Pick the
+ * row-gap track that reaches the most siblings without using someone else's track. */
+export function findSiblingBus(parent: TreeNode, children: TreeNode[], clear: (s: Segment, child?: TreeNode) => boolean) {
+   let best: { rail: Segment[]; taps: Map<TreeNode, Segment[]> } | undefined;
+   const middle = (parent.y + children[0].y) / 2;
+   for (const offset of [0, -3, 3, -6, 6, -8, 8]) for (const lead of [0, 6, -6, 9, -9]) {
+      const y = middle + offset, root = point(parent.x + lead, y);
+      if (!clear([parent, root])) continue;
+      const taps = new Map<TreeNode, Segment[]>();
+      let left = root.x, right = root.x;
+      for (const child of children) {
+         // Approach from the right first: the side pill above a child is on its left.
+         for (const dx of [9, 6, 3, 0, -6, -9, 14, -14]) {
+            const tip = point(child.x + dx, y);
+            const extension = tip.x < left ? [point(left, y), tip] as const :
+               tip.x > right ? [point(right, y), tip] as const : undefined;
+            if (extension && !clear(extension)) continue;
+            const drop: Segment = [tip, child];
+            if (!clear(drop, child) || [...taps.values()].some(tap => tap.some(s => sharesTrack(s, drop)))) continue;
+            left = Math.min(left, tip.x);
+            right = Math.max(right, tip.x);
+            taps.set(child, [drop]);
+            break;
+         }
+      }
+      if (taps.size < 2 || taps.size <= (best?.taps.size ?? 0)) continue;
+      best = { rail: [[parent, root], ...segments([point(left, y), point(right, y)])], taps };
+      if (taps.size === children.length) return best;
+   }
+   return best;
+}
+
 /** Try the direct path, then distinct between-row approaches to gutters on the outside of names.
  * The caller reserves successful tracks and rejects any candidate touching an obstacle.
  */

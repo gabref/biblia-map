@@ -43,6 +43,7 @@ function crossings({ nodes, links, colW, rowH }) {
    let vertical = 0, any = 0;
    for (const link of links) {
       const from = byId.get(link.from), to = byId.get(link.to);
+      if (!from) continue;
       const hit = (x, y, a, b) => {
          for (let r = Math.ceil(rowOf(Math.min(y, b) - radius)); r <= rowOf(Math.max(y, b) + radius); r++) {
             for (let l = Math.ceil(laneOf(Math.min(x, a) - radius)); l <= laneOf(Math.max(x, a) + radius); l++) {
@@ -55,7 +56,7 @@ function crossings({ nodes, links, colW, rowH }) {
       const path = [...link.d.matchAll(/([MCVHL])([^MCVHL]*)/g)]
          .map(([, command, args]) => [command, args.trim().split(/[ ,]+/).map(Number)]);
       let x, y, crossed = false;
-      const straight = from.x === to.x && path.every(([command, points]) =>
+      const straight = from.x === to?.x && path.every(([command, points]) =>
          command === 'V' || command !== 'H' && points.every((v, i) => i % 2 !== 0 || Math.abs(v - from.x) < 0.001));
       const ys = path.flatMap(([command, points]) => command === 'V' ? points : points.filter((_, i) => i % 2 === 1));
       if (straight) {
@@ -109,15 +110,14 @@ const results = [];
 for (const ref of process.argv.includes('--browser-only') ? [] : refs) {
    const treeLayout = await load(ref);
    const totals = { ref, layouts: 0, verticalLayouts: 0, verticalLinks: 0, anyLayouts: 0, anyLinks: 0 };
-   const routes = { lines: 0, pillsOnly: 0, short: 0, medium: 0, long: 0, unshown: 0 };
    for (const selected of selections) for (const level of [0, 1]) for (const highlight of ['anc', 'desc']) {
       const layout = treeLayout(people, { selected, level, highlight, line: null, open: new Set() });
       if (layout.links.some(link => link.d === undefined)) {
          const byId = new Map(layout.nodes.map(n => [n.id, n]));
          const box = { left: 0, right: layout.width, top: 0, bottom: layout.height };
          const drawing = drawTree(layout, byId, byId.get(selected), 'en', box, box, 1, false);
-         for (const key of Object.keys(routes)) routes[key] += drawing.linkCounts[key];
-         layout.links = drawing.links.concat(drawing.spouses,
+         // Faint lines intentionally run beneath the dots, labels and pills.
+         layout.links = drawing.links.concat(drawing.spouses).filter(s => !s.faint).concat(
             drawing.stubs.map(s => ({ d: s.d, from: s.node.id, to: s.peer.id })));
       }
       const { vertical, any } = crossings(layout);
@@ -127,9 +127,7 @@ for (const ref of process.argv.includes('--browser-only') ? [] : refs) {
       totals.anyLayouts += Number(any > 0);
       totals.anyLinks += any;
    }
-   const stubbed = routes.short + routes.medium + routes.long;
-   const considered = stubbed + routes.lines + routes.pillsOnly + routes.unshown;
-   results.push(considered ? { ...totals, ...routes, considered, stubPct: +(100 * stubbed / considered).toFixed(2) } : totals);
+   results.push(totals);
 }
 if (results.length) console.table(results);
 if (results.some(r => r.ref === 'worktree' && (r.verticalLinks || r.anyLinks))) process.exitCode = 1;
@@ -209,7 +207,8 @@ async function revision(ref) {
 }
 
 function inspectTree() {
-   const svg = document.querySelector('.gen-viewport svg'), layer = svg.querySelector('[data-tree-drawing]') ?? svg.querySelector('g');
+   const viewport = document.querySelector('.gen-viewport');
+   const svg = viewport.querySelector('svg'), layer = svg.querySelector('[data-tree-drawing]') ?? svg.querySelector('g');
    const m = layer.getScreenCTM(), frame = svg.getBoundingClientRect();
    const rect = (l, t, r, b) => ({ l, t, r, b });
    const view = rect((frame.left - m.e) / m.a, (frame.top - m.f) / m.d, (frame.right - m.e) / m.a, (frame.bottom - m.f) / m.d);
@@ -221,9 +220,10 @@ function inspectTree() {
    };
    const names = [...layer.querySelectorAll('.gen-person text, .gen-stub text')].map(el => clip(box(el))).filter(valid);
    const pills = [...layer.querySelectorAll('.gen-pill rect')].map(el => clip(box(el))).filter(valid);
-   const links = [...layer.querySelectorAll('.gen-link, path.gen-spouse')].map(el => ({
+   const links = [...layer.querySelectorAll('.gen-link:not([data-preview-link]), path.gen-spouse')].map(el => ({
       el, segments: parse(el.getAttribute('d')),
       routed: el.hasAttribute('data-routed') || /[HV]/.test(el.getAttribute('d')),
+      faint: el.classList.contains('gen-faint'),
    }));
    function parse(d) {
       const lines = [];
@@ -269,7 +269,7 @@ function inspectTree() {
       const i = Math.abs(dx) >= Math.abs(dy) ? 0 : 1, first = i ? y : x, last = i ? b : a;
       return Math.min(Math.max(first, last), Math.max(p[i], q[i])) - Math.max(Math.min(first, last), Math.min(p[i], q[i])) > 1e-6;
    }
-   const drawn = links.map(link => ({ ...link, segments: link.segments.filter(s => cuts(s, view)) })).filter(link => link.segments.length);
+   const drawn = links.filter(link => !link.faint).map(link => ({ ...link, segments: link.segments.filter(s => cuts(s, view)) })).filter(link => link.segments.length);
    const routed = drawn.filter(link => link.routed);
    const side = [...layer.querySelectorAll('.gen-pill[data-side]')].filter(el => valid(clip(box(el.querySelector('rect')))));
    const stubs = [...layer.querySelectorAll('.gen-stub')];
@@ -278,14 +278,114 @@ function inspectTree() {
       return { el, x: dot?.cx.baseVal.value, y: dot?.cy.baseVal.value };
    }).filter(({ x, y }) => x >= view.l && x <= view.r && y >= view.t && y <= view.b);
    const unnamed = openingDots.filter(({ el }) => !el.querySelector('text'));
-   const routeCounts = Object.fromEntries(['shortStubs', 'mediumStubs', 'longStubs', 'linkLines', 'linkPillsOnly', 'linkUnshown']
-      .map(key => [key, Number(layer.dataset[key]) || 0]));
+   function inspectRelationships() {
+      // Old comparisons predate endpoint metadata. Audit only their geometry.
+      if (!layer.hasAttribute('data-selected') && !layer.hasAttribute('data-link-unshown')) return {};
+      // Audit against the actual layout, separately from the drawing pass. This
+      // works with the round-three SVG too, where missing links left no path.
+      let fiber = viewport[Object.keys(viewport).find(key => key.startsWith('__reactFiber$'))];
+      let layout;
+      for (; fiber; fiber = fiber.return) {
+         if (fiber.memoizedProps?.layout?.links) {
+            layout = fiber.memoizedProps.layout;
+            break;
+         }
+      }
+      if (!layout) throw new Error('Cannot read layout for relationship census');
+      const nodes = new Map(layout.nodes.map(n => [n.id, n]));
+      const inBox = id => {
+         const n = nodes.get(id);
+         return n && n.x >= view.l && n.x <= view.r && n.y >= view.t && n.y <= view.b;
+      };
+      const length = (a, b) => {
+         const rows = Math.abs(nodes.get(a).row - nodes.get(b).row), lanes = Math.abs(nodes.get(a).lane - nodes.get(b).lane);
+         return rows <= 2 && lanes <= 1 ? 'Short' : rows <= 4 && lanes <= 3 ? 'Medium' : 'Long';
+      };
+      const edge = (a, b) => a + '/' + b;
+      const unordered = (a, b) => a < b ? edge(a, b) : edge(b, a);
+      const lines = new Map(), marriages = new Map(), stubEnds = new Map(), markers = new Set();
+      const visibleRails = new Set(drawn.filter(({ el }) => el.dataset.track?.startsWith('bus/')).map(({ el }) => el.dataset.track));
+      for (const { el, faint, segments } of links) {
+         const { from, to, track, bus } = el.dataset;
+         if (!from || !to || !segments.some(s => cuts(s, view)) && !visibleRails.has(bus)) continue;
+         if (el.closest('.gen-stub')) {
+            const key = unordered(from, to), ends = stubEnds.get(key) ?? new Set();
+            ends.add(from);
+            stubEnds.set(key, ends);
+         } else if (el.matches('.gen-spouse')) {
+            marriages.set(unordered(from, to), faint ? 'marriageFaint' : 'marriageLine');
+         } else if (!track || track.startsWith('link/')) {
+            const key = edge(from, to);
+            if (!lines.has(key) || !faint) lines.set(key, faint ? 'faint' : 'line');
+         }
+      }
+      for (const [id, pill] of (layout.pills ?? []).map(p => [p.id, p])) {
+         const marker = layer.querySelector(`.gen-pill[data-marker="${CSS.escape(id)}"] rect`);
+         const stem = layer.querySelector(`[data-track="${CSS.escape(id)}"]`);
+         if (!marker || !stem) continue;
+         const b = box(marker);
+         if (b.l < view.l - .1 || b.t < view.t - .1 || b.r > view.r + .1 || b.b > view.b + .1) continue;
+         for (const from of pill.parents ?? [pill.parent]) markers.add(edge(from, pill.child));
+      }
+      const routeCounts = {};
+      for (const category of ['line', 'faint', 'pillOnly', 'stub', 'unshown', 'childrenMissingParent',
+         'marriageLine', 'marriageFaint', 'marriageUnshown', 'couplesWithoutLine', 'outsideStub', 'oneEndedStub', 'clippedStubs', 'tinyStubs']) {
+         routeCounts[category] = 0;
+         for (const suffix of ['Short', 'Medium', 'Long']) routeCounts[category + suffix] = 0;
+      }
+      const count = (category, a, b) => {
+         routeCounts[category]++;
+         routeCounts[category + length(a, b)]++;
+      };
+      const missing = new Set(), loose = new Set(), connected = new Set(), counted = new Set();
+      for (const { from, to } of layout.links) {
+         if (!inBox(from) && !inBox(to) || counted.has(edge(from, to))) continue;
+         counted.add(edge(from, to));
+         const ends = stubEnds.get(unordered(from, to));
+         const category = lines.get(edge(from, to)) ?? (markers.has(edge(from, to)) ? 'pillOnly' : ends ? 'stub' : 'unshown');
+         count(category, from, to);
+         if (inBox(to)) loose.add(to);
+         if (category !== 'unshown') {
+            // A parent-end-only stub does not tell a reader looking at the child who their parent is.
+            if (category === 'stub' ? ends.has(to) : category !== 'pillOnly' || inBox(to)) connected.add(to);
+         }
+         if (inBox(from) && inBox(to) && (category === 'unshown' || category === 'stub' && !ends.has(to))) {
+            const key = to + '/' + length(from, to);
+            if (!missing.has(key)) routeCounts['childrenMissingParent' + length(from, to)]++;
+            missing.add(key);
+         }
+      }
+      routeCounts.childrenMissingParent = new Set([...missing].map(key => key.slice(0, key.lastIndexOf('/')))).size;
+      const couples = new Set();
+      for (const n of layout.nodes) for (const id of n.person.spouses) {
+         if (!nodes.has(id) || n.id === id || !inBox(n.id) && !inBox(id)) continue;
+         const key = unordered(n.id, id);
+         if (couples.has(key)) continue;
+         couples.add(key);
+         const marriage = marriages.get(key);
+         count(marriage ?? 'marriageUnshown', n.id, id);
+         if (!marriage && inBox(n.id) && inBox(id)) count('couplesWithoutLine', n.id, id);
+      }
+      for (const [key, ends] of stubEnds) {
+         const [a, b] = key.split('/');
+         if (inBox(a) && inBox(b) && ends.size !== 2) count('oneEndedStub', a, b);
+      }
+      for (const stub of stubs) {
+         const { from, to } = stub.querySelector('path').dataset;
+         if (!nodes.has(from) || !nodes.has(to)) continue;
+         if (!inBox(from)) count('outsideStub', from, to);
+         const text = stub.querySelector('text'), b = box(text);
+         if (b.l < view.l - .1 || b.r > view.r + .1 || b.t < view.t - .1 || b.b > view.b + .1) count('clippedStubs', from, to);
+         if (Number(text.getAttribute('font-size')) * m.a < 9 - .01) count('tinyStubs', from, to);
+      }
+      return { ...routeCounts, looseChildren: [...loose].filter(id => !connected.has(id)).length };
+   }
    return {
-      ...routeCounts,
-      clippedStubs: stubs.filter(el => {
-         const b = box(el.querySelector('text'));
-         return valid(clip(b)) && (b.l < view.l - .1 || b.r > view.r + .1 || b.t < view.t - .1 || b.b > view.b + .1);
-      }).length,
+      ...inspectRelationships(),
+      faintPaths: links.filter(link => link.faint && link.segments.some(s => cuts(s, view))).length,
+      busRails: drawn.filter(({ el }) => el.dataset.track?.startsWith('bus/')).length,
+      highlightedNames: openingDots.filter(({ el }) => el.matches('.gen-lit') && el.querySelector('text')).length,
+      sideNames: openingDots.filter(({ el }) => !el.matches('.gen-lit') && el.querySelector('text')).length,
       unnamed: unnamed.length,
       links: drawn.length, routed: routed.length, stubs: layer.querySelectorAll('.gen-stub').length,
       labelHits: drawn.filter(link => link.segments.some(seg => names.some(b => cuts(seg, b)))).length,
@@ -304,6 +404,8 @@ function inspectTree() {
    };
 }
 
+const failures = ['labelHits', 'pillHits', 'overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
+   'childrenMissingParent', 'marriageUnshown', 'couplesWithoutLine', 'outsideStub', 'oneEndedStub', 'tinyStubs', 'looseChildren'];
 const browser = await chromium.launch();
 try {
    for (const ref of refs) {
@@ -334,18 +436,17 @@ try {
                   await document.fonts.ready;
                   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                });
-               for (const zoom of ['opening', 'whole']) {
-                  if (zoom === 'whole') await page.getByRole('button', { name: /Whole tree|Tutto l.albero/i }).click();
+               const checkView = async zoom => {
                   const counts = await page.evaluate(inspectTree);
                   if (ref === 'worktree' && zoom === 'opening' && lang === 'en' && theme === 'light' &&
-                     url.startsWith('?sel=') && counts.shortStubs) process.exitCode = 1;
-                  const key = form + ' ' + zoom;
+                     url.startsWith('?sel=') && counts.stubShort) process.exitCode = 1;
+                  const key = form + ' ' + (zoom.startsWith('zoom-') ? 'ladder' : zoom);
                   const group = groups.get(key) ?? { ref, view: key, cases: 0 };
                   group.cases++;
                   for (const [metric, count] of Object.entries(counts)) group[metric] = (group[metric] ?? 0) + count;
                   groups.set(key, group);
                   if (process.env.TREE_CENSUS_VERBOSE || ref === 'worktree' &&
-                     (counts.labelHits || counts.pillHits || counts.overlaps || counts.shared || counts.detached || counts.clippedStubs || counts.shortStubs)) {
+                     (failures.some(key => counts[key]) || counts.stubShort)) {
                      console.log(ref, form, lang, theme, url, zoom, JSON.stringify(counts));
                      if (ref === 'worktree' && zoom === 'opening' && counts.unnamed && process.env.TREE_CENSUS_VERBOSE) {
                         console.log('  unnamed:', (await page.locator('.gen-person').evaluateAll(nodes => nodes.flatMap(el => {
@@ -356,7 +457,17 @@ try {
                         }))).join(', '));
                      }
                   }
+               };
+               await checkView('opening');
+               if (lang === 'en' && theme === 'light' && ['?sel=david', '?sel=jesus'].includes(url)) {
+                  const zoomOut = page.getByRole('button', { name: 'Zoom out' });
+                  for (let step = 1; step <= 5 && await zoomOut.isEnabled(); step++) {
+                     await zoomOut.click();
+                     await checkView('zoom-' + (await page.locator('.gen-zoom').innerText()).trim());
+                  }
                }
+               await page.getByRole('button', { name: /Whole tree|Tutto l.albero/i }).click();
+               await checkView('whole');
             }
             await context.close();
          }
@@ -368,5 +479,11 @@ try {
 } finally {
    await browser.close();
 }
-console.table(browserRows);
-if (browserRows.some(r => r.ref === 'worktree' && (r.labelHits || r.pillHits || r.overlaps || r.shared || r.detached || r.clippedStubs))) process.exitCode = 1;
+console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, unshown, childrenMissingParent,
+   marriageLine, marriageFaint, marriageUnshown, couplesWithoutLine, ...row }) => ({
+   ref, view, cases, line, faint, pillOnly, stub, unshown, childrenMissingParent, marriageLine, marriageFaint,
+   marriageUnshown, couplesWithoutLine, geometryIssues: ['labelHits', 'pillHits', 'overlaps', 'shared', 'detached',
+      'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
+})));
+// The verbose census emits every representation/category and length count for each view.
+if (browserRows.some(row => row.ref === 'worktree' && failures.some(key => row[key]))) process.exitCode = 1;

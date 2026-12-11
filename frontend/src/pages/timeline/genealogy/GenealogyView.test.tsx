@@ -441,7 +441,7 @@ it('works out the opening view once, not again on a re-render (review I-1)', () 
    expect(vi.mocked(openView).mock.calls.length).toBe(calls);
 });
 
-it('the overview keeps the selected name and endpoints before trying others', () => {
+it('the overview keeps the selected and highlighted names, not side figures', () => {
    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
       return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 700, 500) : new DOMRect();
    });
@@ -453,7 +453,7 @@ it('the overview keeps the selected name and endpoints before trying others', ()
    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
    expect(parseInt(document.querySelector('.gen-zoom')!.textContent!)).toBeLessThan(60);
    const names = [ ...document.querySelectorAll('.gen-person text') ].map(text => text.textContent);
-   expect(names).toEqual([ 'Name a', 'Name b', 'Name d', 'Name off' ]);
+   expect(names).toEqual([ 'Name a', 'Name b', 'Name d' ]);
 });
 
 it('flips an endpoint label to clear the selected label without overlapping', () => {

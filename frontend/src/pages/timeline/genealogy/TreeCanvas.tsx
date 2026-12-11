@@ -155,7 +155,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    }, [selected, target.x, target.y, layout.width, layout.height, size, highlight]);
    const { x, y, k } = pan.view;
    const measureName = useNameMeasure(ref);
-   const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs, linkCounts } =
+   const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } =
       useMemo(() => drawTree(layout, byId, target, locale, treeCoverage({ x, y, k }, size, 0),
          treeCoverage({ x, y, k }, size, 1), k, phone, measureName),
       [layout, byId, target, locale, x, y, k, size, phone, measureName]);
@@ -195,13 +195,14 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       <div className="gen-well"><div className="gen-viewport" ref={bind} tabIndex={0} role="region" aria-label={t('timeline.genealogy.title')}
          style={boxHeight ? { maxHeight: boxHeight } : undefined}>
          <svg role="group" aria-label={summary} width="100%" height="100%">
-            <g ref={layer} data-tree-drawing="" data-short-stubs={linkCounts.short}
-               data-medium-stubs={linkCounts.medium} data-long-stubs={linkCounts.long}
-               data-link-lines={linkCounts.lines} data-link-pills-only={linkCounts.pillsOnly} data-link-unshown={linkCounts.unshown} transform={`translate(${x} ${y}) scale(${k})`}>
+            <g ref={layer} data-tree-drawing="" data-selected={selected} transform={`translate(${x} ${y}) scale(${k})`}>
                {links.map(link =>
-                  <path key={link.id} className={cx('gen-link', link.lit && 'gen-lit')} d={link.d} strokeDasharray={link.dash}
-                     data-routed={link.routed || undefined} data-track={link.id} data-from={link.from} data-to={link.to} />)}
-               {spouses.map(pair => <path key={pair.id} className="gen-spouse" d={pair.d} data-from={pair.from} data-to={pair.to} />)}
+                  <path key={link.id} className={cx('gen-link', link.lit && 'gen-lit', link.faint && 'gen-faint')} d={link.d} strokeDasharray={link.dash}
+                     data-preview-link={link.preview || undefined}
+                     data-routed={link.routed || undefined} data-track={link.id} data-bus={link.bus}
+                     data-from={link.from} data-to={link.to} />)}
+               {spouses.map(pair => <path key={pair.id} className={cx('gen-spouse', pair.faint && 'gen-faint', pair.lit && 'gen-lit')}
+                  d={pair.d} data-from={pair.from} data-to={pair.to} />)}
                {stubs.map(({ id, label, peer }) => {
                   const height = tap ? hit : 24 / k, width = Math.max(height, label.right - label.left);
                   const left = Math.max(-x / k, Math.min((label.left + label.right - width) / 2, (size.w - x) / k - width));
@@ -232,7 +233,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         <circle cx={n.x} cy={n.y} r={active ? 6 : 4.5} fill={hollow ? 'var(--bg-sunken)' : color}
                            stroke={hollow ? color : 'var(--bg-sunken)'} strokeWidth={hollow ? (active ? 2.8 : 1.8) : 1} />
                      </>}
-                     {label && <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central" fontSize={font}>{label.name}</text>}
+                     {label && <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
+                        fontSize={font} strokeWidth={3 / k}>{label.name}</text>}
                   </g>;
                })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
@@ -267,7 +269,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      <path className={cx('gen-link', lit && 'gen-lit')} d={d} strokeDasharray={dash}
                         data-from={node.id} data-to={peer.id} />
                      <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={stubFont}>{label.name}</text>
+                        fontSize={stubFont} strokeWidth={3 / k}>{label.name}</text>
                   </g>;
                })}
             </g>

@@ -368,8 +368,9 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    for (const a of list) {
       for (const id of a.person.spouses) {
          const b = nodes.get(id);
-         if (!b || b.lane <= a.lane || b.row !== a.row || b.lane - a.lane > 2) continue;
-         spouses.push({ a: a.id, b: b.id });
+         if (!b || a === b) continue;
+         const [left, right] = a.x < b.x || a.x === b.x && a.y < b.y ? [a, b] : [b, a];
+         if (a === left || !b.person.spouses.includes(a.id)) spouses.push({ a: left.id, b: right.id });
       }
    }
    return { width, height: 26 + maxRow * rowH + 30, rowH, colW, nodes: list, links, pills, runs, spouses, ends: line ? [line.from, line.to] : undefined };

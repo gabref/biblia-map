@@ -221,28 +221,48 @@ test('real data: a highlighted named stub picks the far person like their dot', 
    await expect(canvas).toBeFocused();
 });
 
-test('real data: eight opening views keep short links as lines, with no clipped stub text', async ({ page }) => {
+const openingTrees = ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah'] as const;
+for (const id of openingTrees) test(`real data: ${id} opens with short links as lines and legible, unclipped stubs`, async ({ page }) => {
    await page.unroute('**/generated/timeline/**');
-   for (const id of ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah']) {
-      await gotoReady(page, '/timeline/genealogy?sel=' + id);
-      const canvas = page.locator('.gen-viewport');
-      await expect(canvas.locator('.gen-halo')).toBeAttached();
-      await page.evaluate(() => document.fonts.ready);
-      await expect(canvas.locator('.gen-stub[data-length="short"]'), id).toHaveCount(0);
-      expect(await canvas.evaluate(el => {
-         const box = el.querySelector('svg')!.getBoundingClientRect();
-         return [...el.querySelectorAll('.gen-stub')].filter(stub => {
-            const text = stub.querySelector('text')!, r = text.getBoundingClientRect();
-            return !/^[↑↓↗↖↙↘] \S/.test(text.textContent ?? '') || !stub.querySelector('title')?.textContent ||
-               r.left < box.left - .1 || r.right > box.right + .1 || r.top < box.top - .1 || r.bottom > box.bottom + .1;
-         }).map(stub => stub.textContent);
-      }), id).toEqual([]);
-      await expect(canvas.locator('.gen-jump-list')).toHaveCount(0);
-      if (id === 'jesus') {
-         await expect(canvas.locator('[data-track][data-from="joseph-husband-of-mary"][data-to="jesus"]')).toHaveAttribute('stroke-dasharray', /\d/);
-         await expect(canvas.locator('[data-track][data-from="mary-mother-of-jesus"][data-to="jesus"]')).toHaveCount(1);
-      }
-      if (id === 'abraham') await expect(canvas.locator('[data-track][data-from="sarah"][data-to="isaac"]')).toHaveCount(1);
+   await page.goto('/timeline/genealogy?sel=' + id, { waitUntil: 'domcontentloaded' });
+   const canvas = page.locator('.gen-viewport');
+   const drawing = canvas.locator(`[data-tree-drawing][data-selected="${id}"]`);
+   // Wait for the loaded tree for this person, not a generic heading or network quiet.
+   await expect(drawing.locator('.gen-halo')).toBeAttached({ timeout: 20_000 });
+   await page.evaluate(() => document.fonts.ready);
+   await expect(drawing.locator('.gen-stub[data-length="short"]')).toHaveCount(0);
+   expect(await drawing.evaluate(el => {
+      const box = el.closest('svg')!.getBoundingClientRect();
+      const scale = (el as SVGGElement).getScreenCTM()!.a;
+      return [...el.querySelectorAll('.gen-stub')].filter(stub => {
+         const text = stub.querySelector('text')!, r = text.getBoundingClientRect();
+         return !/^[↑↓↗↖↙↘] \S/.test(text.textContent ?? '') || !stub.querySelector('title')?.textContent ||
+            Number(text.getAttribute('font-size')) * scale < 9 - .01 ||
+            r.left < box.left - .1 || r.right > box.right + .1 || r.top < box.top - .1 || r.bottom > box.bottom + .1;
+      }).map(stub => stub.textContent);
+   })).toEqual([]);
+   await expect(canvas.locator('.gen-jump-list')).toHaveCount(0);
+   if (id === 'jesus') {
+      await expect(drawing.locator('[data-track][data-from="joseph-husband-of-mary"][data-to="jesus"]:not(.gen-faint)'))
+         .toHaveAttribute('stroke-dasharray', /\d/);
+      await expect(drawing.locator('[data-track][data-from="mary-mother-of-jesus"][data-to="jesus"]:not(.gen-faint)')).toHaveCount(1);
+      await expect(drawing.locator('[data-track][data-from="mary-mother-of-jesus"][data-to="jude-brother-of-jesus"]:not([data-preview-link])'))
+         .toHaveCount(1);
+   }
+   if (id === 'abraham') {
+      await expect(drawing.locator('[data-track][data-from="sarah"][data-to="isaac"]:not(.gen-faint)')).toHaveCount(1);
+   }
+   if (id === 'jacob') {
+      expect(await drawing.locator('[data-bus][data-from="jacob"]').count()).toBeGreaterThanOrEqual(4);
+   }
+   if (id === 'david') {
+      // On the phone Amnon can be outside the frame, where a named stub also counts.
+      await expect(drawing.locator('path[data-from="david"][data-to="amnon-son-of-david"]:not([data-preview-link])'))
+         .toHaveCount(1);
+   }
+   if (id === 'ruth') {
+      await expect(drawing.locator('path.gen-spouse[data-from="boaz"][data-to="ruth"], path.gen-spouse[data-from="ruth"][data-to="boaz"]'))
+         .toHaveAttribute('d', /^M.+M/);
    }
 });
 

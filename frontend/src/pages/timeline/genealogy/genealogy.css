@@ -24,8 +24,13 @@
 .gen-link { fill: none; stroke: var(--ink-3); stroke-width: 1.15; opacity: .6; }
 .gen-link.gen-lit { stroke: var(--select); stroke-width: 2; opacity: 1; }
 .gen-spouse { stroke: var(--gilt); stroke-width: 1.2; fill: none; }
+.gen-faint { opacity: .24; vector-effect: non-scaling-stroke; stroke-width: 1; pointer-events: none; }
+.gen-faint.gen-lit { stroke: var(--select); opacity: .5; stroke-width: 1.2; }
 .gen-halo { stroke: var(--select); fill: var(--select-soft); }
 .gen-person, .gen-clickable { cursor: pointer; }
+.gen-viewport :is(.gen-person, .gen-stub) text {
+   stroke: var(--bg-sunken); paint-order: stroke; stroke-linejoin: round;
+}
 .gen-person text { fill: var(--ink-2); }
 .gen-person.gen-lit text { fill: var(--select); font-weight: 650; }
 .gen-pill rect { fill: var(--surface-raised); stroke: var(--ink-2); }
@@ -132,3 +137,4 @@
 .gen-stub:is(:hover, :focus-visible) text { text-decoration: underline; }
 .gen-stub-hit { fill: transparent; cursor: pointer; }
 [data-tree-preview] :is(.gen-stub, .gen-stub-hit) { visibility: hidden; }
+[data-tree-drawing]:not([data-tree-preview]) [data-preview-link] { display: none; }

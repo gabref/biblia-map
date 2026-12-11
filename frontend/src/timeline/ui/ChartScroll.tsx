@@ -236,8 +236,8 @@ function chartViewport(el: Element) {
 }
 
 /** Room for the drawing with its preceding strip aligned just below the shell's sticky top bar. */
-export function useChartRoom(chart: RefObject<ChartScrollApi | null>, enabled: boolean, width: number) {
-   const [room, setRoom] = useState(0);
+export function useChartRoom(chart: RefObject<ChartScrollApi | null>, enabled: boolean, width: number, fitThrough: number) {
+   const [viewport, setViewport] = useState({ room: 0, height: 0 });
    useLayoutEffect(() => {
       const el = chart.current?.scroller;
       const strip = el?.previousElementSibling?.querySelector('.tl-period');
@@ -245,7 +245,10 @@ export function useChartRoom(chart: RefObject<ChartScrollApi | null>, enabled: b
       const read = () => {
          const { top, bottom } = chartViewport(el);
          const overhead = el.getBoundingClientRect().top - strip.getBoundingClientRect().top;
-         setRoom(Math.floor((bottom - top - overhead) / (chart.current?.unitPx() || 1)));
+         // Leave half a CSS pixel for the rounding of the page scroll when the strip is aligned to the top.
+         const height = window.innerHeight;
+         const room = Math.floor((bottom - Math.max(0, height - fitThrough) - top - overhead - 0.5) / (chart.current?.unitPx() || 1));
+         setViewport(prev => prev.room === room && prev.height === height ? prev : { room, height });
       };
       read();
       let frame = 0;
@@ -257,8 +260,8 @@ export function useChartRoom(chart: RefObject<ChartScrollApi | null>, enabled: b
       for (const bar of shell?.querySelectorAll('.sidebar, .nav-list') ?? []) observer?.observe(bar);
       window.addEventListener('resize', schedule);
       return () => { observer?.disconnect(); window.removeEventListener('resize', schedule); cancelAnimationFrame(frame); };
-   }, [chart, enabled, width]);
-   return room;
+   }, [chart, enabled, width, fitThrough]);
+   return viewport;
 }
 
 /** A change of vertical geometry should not send a previously visible selected mark outside the screen. */

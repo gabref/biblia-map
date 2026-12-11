@@ -34,6 +34,16 @@ async function renderChart(overrides: Partial<MainChartProps> = {}, prepare?: (s
       onWindow: vi.fn(), onZone: vi.fn(), ...overrides };
    return { ...render(<MainChart {...props} />), props, requests };
 }
+it('gives the Fulfilments pill four units on the left and six beyond its rounded text width', async () => {
+   const { container } = await renderChart();
+   const label = [...container.querySelectorAll('.main-pill-mark text')].find(el => el.textContent === 'Fulfilments')!;
+   const rect = label.previousElementSibling!;
+   const left = Number(label.getAttribute('x')) - Number(rect.getAttribute('x'));
+   const caps = label.textContent!.toUpperCase();
+   const advance = Math.ceil(textWidth(caps, 11, 700) + caps.length * 11 * 0.06);
+   expect(left).toBe(4);
+   expect(Number(rect.getAttribute('width')) - left - advance).toBe(6);
+});
 it('draws seven dated chapters and sends independent pin and hover actions', async () => {
    const { container, props } = await renderChart();
    const marks = container.querySelectorAll('[data-chapter]');

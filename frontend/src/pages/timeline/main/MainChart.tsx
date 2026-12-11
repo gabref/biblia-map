@@ -159,7 +159,7 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, labels, widths,
 const halo = { paintOrder: 'stroke', stroke: 'var(--bg-sunken)', strokeWidth: 3, strokeLinejoin: 'round' } as const;
 const pillWidth = (label: string) => {
    const caps = label.toUpperCase();
-   return Math.ceil(textWidth(caps, 11, 700) + caps.length * 11 * 0.06) + 8;
+   return Math.ceil(textWidth(caps, 11, 700) + caps.length * 11 * 0.06) + 10;
 };
 function Pill({ y, children }: { y: number; children: string }): React.ReactElement {
    return <g className="main-pill-mark" pointerEvents="none"><rect x={24} y={y-10} width={pillWidth(children)} height={15} rx={2} fill="var(--bg-sunken)" opacity={0.9} />

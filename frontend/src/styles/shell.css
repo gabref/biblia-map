@@ -736,8 +736,9 @@
       }
    }
 
-   /* The shell switches to bottom tabs at 1100px, the in-page view switcher at 900px. */
-   @media (900px < width <= 1100px) {
+   /* The shell switches to bottom tabs at 1100px, the in-page view switcher below 900px: at exactly 900px the bar
+      keeps its view links, so one of the two always shows. */
+   @media (900px <= width <= 1100px) {
       .nav-sublist {
          display: block;
          grid-column: 1 / -1;
@@ -1209,7 +1210,7 @@
    }
 
    /* A wide landscape phone also shows the sub-list: it keeps its own row above the 48px icon row. */
-   @media (900px < width <= 1100px) and (orientation: landscape) and (max-height: 500px) {
+   @media (900px <= width <= 1100px) and (orientation: landscape) and (max-height: 500px) {
       :root:has(.app-shell .nav-sublist) {
          --tabbar-h: 6.75rem;
       }

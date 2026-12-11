@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
+import { textWidth } from '../../../timeline/scale/packing';
 import { chartLabels } from './SpiralChart';
 import { spiralPoint } from './spiralGeometry';
 import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data/loader';
@@ -485,6 +486,22 @@ it('drops an event label that is too long or would cover marks in all its safe p
    expect(draw(covered, 'The Flood').some(l => l.text === 'The Flood')).toBe(false);
    const long = 'Abraham crosses the Euphrates into Canaan';
    expect(draw([], long).some(l => l.text === long)).toBe(false);
+});
+
+it('gives adjacent book names eight units of clearance or staggers them onto separate lines', () => {
+   const font = 13;
+   const layout = {
+      positions: new Map(), time: () => 1.1, events: [], eras: [],
+      books: [{ book: 43, t: 0.9985, rim: 29 }, { book: 65, t: 1.0046, rim: 29 }],
+   } as never;
+   const labels = chartLabels(layout, new Set(['books']), 'en', [], [], font);
+   const john = labels.find(l => l.text === 'John');
+   const jude = labels.find(l => l.text === 'Jude');
+   expect(john).toBeDefined();
+   expect(jude).toBeDefined();
+   const gap = Math.abs(john!.x - jude!.x) - (textWidth('John', font) + textWidth('Jude', font)) / 2;
+   const separateLines = Math.abs(john!.y - jude!.y) >= 15 * font / 12;
+   expect(gap >= 8 || separateLines).toBe(true);
 });
 
 it('labels the selected chapter\'s year first, exact and bold in the selection colour (review I-1)', () => {

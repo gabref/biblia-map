@@ -234,7 +234,7 @@ async fn only_checklist_pages_enable_script_and_connections() {
       "<h1 id=\"guide-title\">Guida alla cronologia",
       "<strong>Bozza scritta da un agente IA: da verificare.</strong>",
       "<code class=\"guide-entry\">fall-of-babylon</code>",
-      "<code>sources</code>",
+      "<code class=\"guide-entry\">battle-of-carchemish</code>",
       "<ol start=\"15\">",
       "<strong>Persone dalle genealogie (stimatore).</strong>",
    ] {

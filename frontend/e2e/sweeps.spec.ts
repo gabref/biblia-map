@@ -514,3 +514,14 @@ test('Regions keeps Egypt compact with the full wrapped name available', async (
    const familyHeight = await egypt.evaluate(svg => Number(svg.getAttribute('viewBox')!.split(' ')[3]));
    expect(familyHeight).toBeLessThan(300);
 });
+
+// At exactly 900px the bar's view links and the in-page view switcher must not both be hidden (design M9 I3).
+for (const width of [ 899, 900, 901 ]) {
+   test(`timeline ${width}px: a way to change view is visible`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop-chromium', 'mouse widths');
+      await page.setViewportSize({ width, height: 720 });
+      await gotoReady(page, '/timeline');
+      const links = page.locator('.nav-sublist a:visible, .tl-view-switch:visible');
+      await expect.poll(() => links.count()).toBeGreaterThan(0);
+   });
+}

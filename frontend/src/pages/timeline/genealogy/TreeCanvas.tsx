@@ -216,7 +216,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                {links.map(link =>
                   <path key={link.id} className={cx('gen-link', link.lit && 'gen-lit', link.faint && 'gen-faint')} d={link.d} strokeDasharray={link.dash}
                      data-preview-link={link.preview || undefined}
-                     data-routed={link.routed || undefined} data-track={link.id} data-bus={link.bus}
+                     data-routed={link.routed || undefined} data-track={link.id}
                      data-from={link.from} data-to={link.to} />)}
                {spouses.map(pair => <path key={pair.id} className={cx('gen-spouse', pair.faint && 'gen-faint', pair.lit && 'gen-lit')}
                   d={pair.d} data-preview-link={pair.preview || undefined} data-from={pair.from} data-to={pair.to} />)}

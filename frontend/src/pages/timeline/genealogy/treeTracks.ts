@@ -6,19 +6,27 @@ export type Segment = readonly [Point, Point];
 export type Span = Segment | readonly [Point, Point, Point, Point];
 
 export const point = (x: number, y: number): Point => ({ x, y });
-export const bounds = ([a, b]: Span): Box => ({
-   left: Math.min(a.x, b.x), right: Math.max(a.x, b.x), top: Math.min(a.y, b.y), bottom: Math.max(a.y, b.y),
-});
+/** The box of a span. A cubic lies inside the box of its four points. */
+export function bounds(span: Span): Box {
+   const box = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
+   for (const { x, y } of span) {
+      box.left = Math.min(box.left, x);
+      box.right = Math.max(box.right, x);
+      box.top = Math.min(box.top, y);
+      box.bottom = Math.max(box.bottom, y);
+   }
+   return box;
+}
 export const overlaps = (a: Box, b: Box, pad = 0): boolean =>
    a.right + pad > b.left && b.right + pad > a.left && a.bottom + pad > b.top && b.bottom + pad > a.top;
 /** One S-bend with parallel tangents at the two straight runs. */
-export function bend(a: Point, b: Point, axis: 'y' | 'x' = 'y', weight = 0.5): Span {
+export function bend(a: Point, b: Point, axis: 'y' | 'x' = 'y'): Span {
    if (a.x === b.x || a.y === b.y) return [a, b];
-   const reach = (b[axis] - a[axis]) * weight;
+   const reach = (b[axis] - a[axis]) / 2;
    return [a, b, { ...a, [axis]: a[axis] + reach }, { ...b, [axis]: b[axis] - reach }];
 }
 
-/** A smooth transition where a vertical lead meets a horizontal rail (or vice versa). */
+/** A quarter turn from a vertical run into a horizontal one (or back): the overview name leaders. */
 export function turn(a: Point, b: Point, from: 'x' | 'y'): Span {
    if (a.x === b.x || a.y === b.y) return [a, b];
    return from === 'y' ? [a, b, point(a.x, (a.y + b.y) / 2), point((a.x + b.x) / 2, b.y)] :
@@ -45,7 +53,8 @@ export const path = (lines: readonly Span[]): string =>
    }).join('');
 
 const samples = new WeakMap<Span, Segment[]>();
-function chords(span: Span): readonly Segment[] {
+/** The straight chords a span is checked with: the span itself, or its sampled cubic. */
+export function chords(span: Span): readonly Segment[] {
    if (span.length === 2) return [span];
    const cached = samples.get(span);
    if (cached) return cached;
@@ -143,119 +152,46 @@ export const linkLength = (a: TreeNode, b: TreeNode) =>
    Math.abs(a.row - b.row) <= 2 && Math.abs(a.lane - b.lane) <= 1 ? 'short' :
       inLinkRange(a, b) ? 'medium' : 'long';
 
-export interface TrackPill {
-   box: Box;
-   entry: Point;
+/**
+ * The prototype's link (Genealogy.dc.html `bend`): straight down the parent's lane, one S-bend across a single
+ * generation gap, then straight down into the child. `gap` 0 bends just below the parent (the child's lane is free
+ * from there); the last gap is the prototype's `nearChild`, which ends in the child's dot. `head` drops straight below
+ * the parent before the bend, and `tail` reaches the child's lane that far above the child: room for the names beside
+ * the two dots, or for the dots next to them.
+ */
+export function linkBend(a: Point, b: Point, rowH: number, gap = 0, head = 0, tail = 0): Span[] {
+   if (a.x === b.x || b.y <= a.y) return [bend(a, b)];
+   const rows = Math.max(1, Math.round((b.y - a.y) / rowH)), g = Math.max(0, Math.min(gap, rows - 1));
+   let top = a.y + g * rowH + (g ? 2 : head);
+   let bottom = g === rows - 1 ? b.y - tail : a.y + (g + 1) * rowH - 4;
+   if (bottom - top < rowH / 2) [top, bottom] = [a.y, b.y];
+   const start = top > a.y ? point(a.x, top) : a, end = bottom < b.y ? point(b.x, bottom) : b;
+   return [...start !== a ? [[a, start] as const] : [], bend(start, end), ...end !== b ? [[end, b] as const] : []];
 }
 
-/** A single parent lead and rail, with a separate tap at each child. Pick the
- * row-gap track that reaches the most siblings without using someone else's track. */
-export function findSiblingBus(parent: TreeNode, children: TreeNode[], clear: (s: Span, child?: TreeNode) => boolean, refine = true) {
-   let best: { rail: Span[]; taps: Map<TreeNode, Span[]> } | undefined;
-   const middle = (parent.y + children[0].y) / 2;
-   const offsets = refine ? [0, -3, 3, -6, 6, -8, 8] : [0], leads = refine ? [0, 6, -6, 9, -9] : [0];
-   for (const offset of offsets) for (const lead of leads) {
-      const y = middle + offset, root = point(parent.x + lead, y);
-      const leadIn = turn(parent, root, 'y');
-      if (!clear(leadIn)) continue;
-      const taps = new Map<TreeNode, Span[]>();
-      let left = root.x, right = root.x;
-      for (const child of children) {
-         // Approach from the right first: the side pill above a child is on its left.
-         for (const dx of child.x === parent.x ? [0, 6, -6] : [9, 6, 3, 0, -6, -9, 14, -14]) {
-            const tip = point(child.x + dx, y);
-            const drop = turn(tip, child, 'x');
-            // Taps stay inside their child's lane, below the parent's lead.
-            if (!clear(drop, child)) continue;
-            const extension = tip.x < left ? [point(left, y), tip] as const :
-               tip.x > right ? [point(right, y), tip] as const : undefined;
-            if (extension && !clear(extension)) continue;
-            left = Math.min(left, tip.x);
-            right = Math.max(right, tip.x);
-            taps.set(child, [drop]);
-            break;
-         }
-      }
-      if (taps.size < 2 || taps.size <= (best?.taps.size ?? 0)) continue;
-      best = { rail: [leadIn, ...bends([point(left, y), point(right, y)])], taps };
-      if (taps.size === children.length) return best;
-   }
-   return best;
+/** The gaps a link may bend in, in order of preference: below the parent, above the child, then those between. */
+export function linkGaps(a: Point, b: Point, rowH: number): number[] {
+   const rows = Math.max(1, Math.round((b.y - a.y) / rowH));
+   return [...new Set([0, rows - 1, ...Array.from({ length: rows }, (_, i) => i)])];
 }
 
-/** A long link changes lanes in one row gap, with vertical runs on either end. */
-export function rowBend(a: Point, b: Point, rowH: number, at = (a.y + b.y) / 2): Span[] {
-   const dy = b.y - a.y;
-   if (a.x === b.x || Math.abs(dy) <= rowH) return bends([a, b]);
-   const start = Math.max(Math.min(a.y, b.y), Math.min(at - rowH / 2, Math.max(a.y, b.y) - rowH));
-   const [y1, y2] = dy > 0 ? [start, start + rowH] : [start + rowH, start];
-   return bends([a, point(a.x, y1), point(b.x, y2), b]);
-}
-
-/** Find space for the bend itself and its vertical approach to either dot. */
-export function findTrack(a: TreeNode, b: TreeNode, clear: (s: Span, stop?: boolean) => boolean, pill?: TrackPill): Span[] | undefined {
-   if (!inLinkRange(a, b)) return;
-   const end = pill?.entry ?? b;
-   const dy = end.y - a.y, sign = Math.sign(dy), height = Math.abs(dy);
-   const rowH = Math.abs(b.y - a.y) / (Math.abs(b.row - a.row) || 1) || 28;
-   const clearRoute = (route: Span[]) =>
-      route.length && route.every((s, i) => clear(s, !!pill && i === route.length - 1)) ? route : undefined;
-   if (dy === 0) return clearRoute(bends([a, end]));
-   const direct = clearRoute(rowBend(a, end, rowH * 0.92, a.y + sign * rowH / 2));
-   if (direct) return direct;
-   if (a.x !== end.x && height <= rowH * 1.25) {
-      // The names and side pills leave different amounts of room above and below each dot.
-      for (const weight of [0.5, 0.8]) for (const head of [0, 3, 6, 9, 12, 15, 18]) {
-         for (const tail of [0, 3, 6, 9, 12, 15, 18]) {
-            if (head + tail > height - 4 || !head && !tail && weight === 0.5) continue;
-            const start = head ? point(a.x, a.y + sign * head) : a;
-            const tip = tail ? point(end.x, end.y - sign * tail) : end;
-            const route = [...bends([a, start]), bend(start, tip, 'y', weight), ...bends([tip, end])];
-            const found = clearRoute(route);
-            if (found) return found;
-         }
+/**
+ * A marriage: two gold strokes 2px apart. `lift` arches them over the people between (the prototype lifts them by
+ * 0.62 of a row over an occupied cell, rising within `reach` of each dot); a negative lift arches below, and spouses
+ * in one lane bow out by `lift`.
+ */
+export function marriageLines(a: Point, b: Point, lift = 0, reach = Infinity): Span[] {
+   return [-2, 2].map((offset): Span => {
+      if (a.x === b.x) {
+         const start = point(a.x + offset, a.y), end = point(b.x + offset, b.y), bow = start.x + lift;
+         return [start, end, point(bow, a.y), point(bow, b.y)];
       }
-   } else if (a.x !== end.x) {
-      for (const at of [end.y - sign * rowH / 2, (a.y + end.y) / 2]) {
-         const found = clearRoute(rowBend(a, end, rowH * 0.86, at));
-         if (found) return found;
-      }
-   }
-   for (const offset of [14, 17, 11]) {
-      const y1 = a.y + sign * offset, y2 = end.y - sign * (pill ? 3 : offset);
-      if ((y2 - y1) * sign < 0) continue;
-      for (const gutter of [a.x, b.x].flatMap(x => [-22, -30, -40, 22, 30, 40].map(dx => x + dx))) {
-         const found = clearRoute(bends([a, point(gutter, y1), point(gutter, y2), end]));
-         if (found) return found;
-      }
-   }
-   if (!pill && linkLength(a, b) === 'short' && a.x !== b.x) {
-      // Nearby names and side pills can leave staggered gaps. Join the two
-      // gaps with a short horizontal-tangent bend in the gutter between them.
-      const way = Math.sign(b.x - a.x);
-      const approaches = (n: Point, side: number, toward: number) => [14, 11, 17, 8, 20, 5, 23, 3, -3, -6, -11, -16]
-         .flatMap(dy => [6, 9, 3].map(dx => point(n.x + side * dx, n.y + toward * dy)));
-      const heads = approaches(a, way, sign).map(p => turn(a, p, 'y')).filter(s => clear(s));
-      const tails = approaches(b, -way, -sign).map(p => turn(p, b, 'x')).filter(s => clear(s));
-      const middle = (a.x + b.x) / 2;
-      const gutters = [middle, a.x, b.x].flatMap(x => [0, -5, 5, -12, 12, -22, 22, -32, 32, -40, 40].map(dx => x + dx));
-      for (const x of gutters) for (const half of [6, 3]) {
-         const entry = x - way * half, exit = x + way * half;
-         const leads = heads.filter(([, p]) => (entry - p.x) * way > 0).flatMap(head => {
-            const s = [head[1], point(entry, head[1].y)] as const;
-            return clear(s) ? [{ head, s }] : [];
-         });
-         if (!leads.length) continue;
-         const drops = tails.filter(([q]) => (q.x - exit) * way > 0).flatMap(tail => {
-            const s = [point(exit, tail[0].y), tail[0]] as const;
-            return clear(s) ? [{ tail, s }] : [];
-         });
-         for (const lead of leads) for (const drop of drops) {
-            const join = bend(lead.s[1], drop.s[0], 'x');
-            if (clear(join)) return [lead.head, lead.s, join, drop.s, drop.tail];
-         }
-      }
-   }
+      const start = point(a.x, a.y + offset), end = point(b.x, b.y + offset);
+      if (!lift) return a.y === b.y ? [start, end] : bend(start, end);
+      const dx = Math.sign(b.x - a.x) * Math.min(Math.abs(b.x - a.x) * 0.35, reach);
+      const y = (lift > 0 ? Math.min(a.y, b.y) : Math.max(a.y, b.y)) - lift + offset;
+      return [start, end, point(a.x + dx, y), point(b.x - dx, y)];
+   });
 }
 
 export const linkOrder = (a: TreeLink, b: TreeLink, nodes: ReadonlyMap<string, TreeNode>): number => {

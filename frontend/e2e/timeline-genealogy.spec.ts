@@ -335,8 +335,27 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
    if (id === 'abraham') {
       await expect(drawing.locator('[data-track][data-from="sarah"][data-to="isaac"]:not(.gen-faint)')).toHaveCount(1);
    }
+   // Family links follow the design's bend: straight vertical runs and at most one S-curve between them,
+   // never a horizontal rail or a right angle. A lane change is always that curve.
+   expect(await drawing.evaluate(el => [...el.querySelectorAll('path.gen-link[data-track^="link/"]')].flatMap(path => {
+      const d = path.getAttribute('d')!;
+      let x = NaN, curves = 0, start = NaN;
+      for (const [, command, args] of d.matchAll(/([MLCHVQ])([^MLCHVQ]*)/g)) {
+         const v = args.trim().split(/[ ,]+/).map(Number);
+         if (command === 'M') [x, start] = [v[0], v[0]];
+         else if (command === 'L' && Math.abs(v[0] - x) < 0.01) continue;
+         else if (command === 'C') [curves, x] = [curves + 1, v[4]];
+         else return [d];
+      }
+      return curves > 1 || (Math.abs(x - start) > 0.01) !== (curves === 1) ? [d] : [];
+   }))).toEqual([]);
    if (id === 'jacob') {
-      expect(await drawing.locator('[data-bus][data-from="jacob"]').count()).toBeGreaterThanOrEqual(4);
+      // Sons fan out from their father, each with its own S-bend.
+      const sons = drawing.locator('path.gen-link[data-from="jacob"][data-track^="link/"]:not(.gen-faint)');
+      expect(await sons.count()).toBeGreaterThanOrEqual(3);
+      const jacob = dotFor(canvas, 'Jacob');
+      const at = `M${await jacob.getAttribute('cx')},${await jacob.getAttribute('cy')}`;
+      for (const d of await sons.evaluateAll(paths => paths.map(p => p.getAttribute('d')!))) expect(d).toMatch(new RegExp('^' + at + '[CL]'));
    }
    if (id === 'david') {
       // On the phone Amnon can be outside the frame, where a named stub also counts.

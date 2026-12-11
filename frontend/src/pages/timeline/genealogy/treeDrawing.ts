@@ -3,15 +3,15 @@ import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { Locale } from '../../../i18n';
 import type { TreeLayout, TreeLink, TreeNode } from './treeLayout';
-import { Bands, bends, bounds, findSiblingBus, findTrack, hitsBox, linkLength, linkOrder, overlaps, path, point, rowBend, sharesTrack, turn,
-   type Box, type Point, type Span } from './treeTracks';
+import { Bands, bends, bounds, chords, hitsBox, inLinkRange, linkBend, linkGaps, linkLength, linkOrder, marriageLines, overlaps, path, point,
+   sharesTrack, turn, type Box, type Point, type Span } from './treeTracks';
 
 export type MeasureName = (text: string, px: number, bold: boolean, italic?: boolean) => { width: number; height: number };
 
 interface Label extends Box { name: string; x: number; y: number; anchor: 'start' | 'end'; leader?: string }
 interface Ink { lit: boolean; dash: string }
 interface Stroke extends Ink {
-   id: string; d: string; from: string; to?: string; routed?: boolean; faint?: boolean; bus?: string; preview?: boolean;
+   id: string; d: string; from: string; to?: string; routed?: boolean; faint?: boolean; preview?: boolean;
 }
 interface Stub extends Ink {
    id: string; label: Label; d: string; node: TreeNode; peer: TreeNode; link?: TreeLink;
@@ -32,6 +32,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
    const pillHeight = declutter ? 14 : Math.min(16, Math.max(14, font + 2));
    const pillOffset = declutter ? layout.rowH / 2 :
       Math.max(layout.rowH / 2, pillHeight / 2 + font * 0.6 + 0.25);
+   const canStub = k >= 0.6 && stubFont * k >= 9;
    const inView = (b: Box) => overlaps(coverage, b);
    const inBox = (b: Box) => b.left >= viewport.left + 2 / k && b.right <= viewport.right - 2 / k &&
       b.top >= viewport.top && b.bottom <= viewport.bottom;
@@ -43,7 +44,10 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       visible.has(a) || visible.has(b)).sort((a, b) =>
       Number(b.a === target.id || b.b === target.id) - Number(a.a === target.id || a.b === target.id));
    const married = new Set(pairs.flatMap(pair => [pair.a, pair.b]));
-   const dots = new Bands<TreeNode>(), pillDots = new Bands<string>(), names = new Bands<Label>(), markers = new Bands<string>(), tracks = new Bands<Span>();
+   const dots = new Bands<TreeNode>(), pillDots = new Bands<string>(), names = new Bands<Label>(), markers = new Bands<string>();
+   // Every drawn span, for shared-track checks; then the ones names must avoid (pill stems, leaders, stubs) and the
+   // family lines, which a name avoids when it can and otherwise covers with its halo.
+   const tracks = new Bands<Span>(), fixed = new Bands<Span>(), lines = new Bands<Span>();
    const dotsByY = new Map<number, TreeNode[]>();
    // The full index also protects against dots just beyond the culled drawing.
    for (const n of layout.nodes) {
@@ -55,48 +59,41 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
    }
    const rows = [...dotsByY].sort(([a], [b]) => a - b);
    for (const [, dots] of rows) dots.sort((a, b) => a.x - b.x);
-   function clearsDots(s: Span, a: string, b?: string, area = bounds(s)) {
+   function clearsDots(s: Span, a: string, b?: string) {
       const radius = 10.25;
-      // A rail in a row gap skips the dot search entirely. A tap only
-      // inspects the part of its next row alongside the curve.
-      for (let i = firstRow(rows, area.top - radius); i < rows.length && rows[i][0] <= area.bottom + radius; i++) {
-         const [, row] = rows[i];
-         for (let j = firstDot(row, area.left - radius); j < row.length && row[j].x <= area.right + radius; j++) {
-            const n = row[j];
-            if (n.id !== a && n.id !== b && hitsBox(s, dotBox(n, radius))) return false;
+      // Each chord inspects only the dots alongside it, so a long bend stays cheap.
+      for (const chord of chords(s)) {
+         const area = bounds(chord);
+         for (let i = firstRow(rows, area.top - radius); i < rows.length && rows[i][0] <= area.bottom + radius; i++) {
+            const [, row] = rows[i];
+            for (let j = firstDot(row, area.left - radius); j < row.length && row[j].x <= area.right + radius; j++) {
+               const n = row[j];
+               if (n.id !== a && n.id !== b && hitsBox(chord, dotBox(n, radius))) return false;
+            }
          }
       }
       return true;
    }
    const clear = (s: Span, a: string, b?: string, pill?: string) => {
       const area = bounds(s);
-      return clearsDots(s, a, b, area) &&
+      return clearsDots(s, a, b) &&
          !names.some(area, 1, (_, box) => hitsBox(s, box, 1)) &&
          !markers.some(area, 1, (id, box) => hitsBox(s, box, id === pill ? 0 : 1)) &&
          !tracks.some(area, 1, other => sharesTrack(s, other));
    };
-   const reserve = (lines: Span[]) => lines.forEach(s => tracks.add(bounds(s), s));
+   const reserve = (route: Span[], kind = fixed) => route.forEach(s => {
+      const box = bounds(s);
+      tracks.add(box, s);
+      kind.add(box, s);
+   });
    const links: Stroke[] = [], spouses: Stroke[] = [];
    const pillPlacements = new Map<string, { box: Box; entry: Point; d: string }>();
    const incoming = new Map<string, TreeLink[]>();
-   const familyRows = new Map<string, Set<string>>();
-   const familyKey = (link: TreeLink) => {
-      const a = index.get(link.from)!, b = index.get(link.to)!;
-      return link.via === 'parent' && link.hiddenCount === 0 && b.row === a.row + 1
-         ? [a.id, b.row, link.kind, link.lit].join('/') : undefined;
-   };
    for (const link of layout.links) {
       const list = incoming.get(link.to);
       if (list) list.push(link);
       else incoming.set(link.to, [link]);
-      const key = familyKey(link);
-      if (key) {
-         const children = familyRows.get(key) ?? new Set<string>();
-         children.add(link.to);
-         familyRows.set(key, children);
-      }
    }
-   const busRows = new Set([...familyRows.values()].filter(children => children.size >= 3).flatMap(children => [...children]));
    const pills = overview ? [] : layout.pills.flatMap(p => {
       const child = index.get(p.child)!;
       // Preserve the established anchors, including the chain of side markers. When wider
@@ -120,9 +117,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
             }
          }
       }
-      // Leave a gap just above the dots for a busy sibling row's rail.
-      const busLift = p.side && busRows.has(p.child) ? Math.min(0, pillOffset - pillHeight / 2 - 12) : 0;
-      let place = placement(0, busLift) ?? placement(0, 0);
+      let place = placement(0, 0);
       // A finite set of nearby row gaps first, then an outward horizontal scan.
       for (let step = 1; !place && step <= 16; step++) {
          for (const direction of p.side ? [-1, 1] : [1, -1]) {
@@ -151,12 +146,111 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       if (d) links.push({ id: p.id, d, ...ink, from: p.parent, to: p.child });
       return [{ p, box, left: box.left, w, y: (box.top + box.bottom) / 2 }];
    });
+   const pillForChild = new Map<string, typeof pills>();
+   for (const item of pills) {
+      const list = pillForChild.get(item.p.child);
+      if (list) list.push(item);
+      else pillForChild.set(item.p.child, [item]);
+   }
+   // Marriages (prototype rule): on one row and at most two lanes apart, a double gold line, arched over a person
+   // between them. Any other couple gets named stubs, or a faint arc, once the names are placed.
+   const cells = new Set(layout.nodes.map(n => n.row + ':' + n.lane));
+   const marriageFallbacks: Array<{ from: TreeNode; to: TreeNode; stroke: Omit<Stroke, 'd'> }> = [];
+   for (const { a, b } of pairs) {
+      const from = index.get(a)!, to = index.get(b)!, lanes = Math.abs(to.lane - from.lane);
+      const stroke = { id: a + '/' + b, from: a, to: b, lit: from.lit && to.lit, dash: '' };
+      if (from.row !== to.row || lanes > 2) {
+         marriageFallbacks.push({ from, to, stroke });
+         continue;
+      }
+      const over = lanes === 2 && cells.has(from.row + ':' + (Math.min(from.lane, to.lane) + 1));
+      const route = marriageLines(from, to, over ? layout.rowH * 0.62 : 0, layout.colW * 0.35);
+      reserve(route, lines);
+      spouses.push({ ...stroke, d: path(route) });
+   }
+
+   // Parent links (prototype `bend`): straight down the parent's lane, one S-bend across one generation gap, straight
+   // down into the child. The gap is the only choice: below the parent first (where a branch's own lane starts), then
+   // above the child. No route ever detours around a name or a pill; a link that would cross another person's dot or
+   // run along another line is shown by its pill or by named stubs instead.
+   const undrawn: TreeLink[] = [];
+   const edgeRoutes = new Map<TreeLink, Span[]>();
+   const usedPills = new Set<string>();
+   const painted = new Set<string>();
+   function cost(route: Span[], a: string, b: string) {
+      let total = 0;
+      for (const s of route) {
+         if (!clearsDots(s, a, b)) total += 1000;
+         // Below a pixel per generation shared runs and pills cannot be told apart.
+         if (subpixelRows) continue;
+         const area = bounds(s);
+         if (tracks.some(area, 1, other => sharesTrack(s, other))) total += 100;
+         if (markers.some(area, 1, (_, box) => hitsBox(s, box, 1))) total += 1;
+      }
+      return total;
+   }
+   for (const link of [...layout.links].sort((a, b) => linkOrder(a, b, index))) {
+      const a = index.get(link.from)!, b = index.get(link.to)!;
+      if (!visible.has(a.id) && !visible.has(b.id) && !inView(bounds([a, b]))) continue;
+      const matching = pillForChild.get(b.id)?.filter(({ p }) => (p.parents ?? [p.parent]).includes(a.id) &&
+         (p.kind !== 'gap' || link.via === 'ancestor'));
+      const own = matching?.find(({ p }) => p.kind !== 'hidden' || link.hiddenCount > 0);
+      const marker = own && pillPlacements.get(own.p.id);
+      // A detached or out-of-box marker alone cannot stand in for a visible relationship.
+      const hasPill = matching?.some(({ p, box }) => inBox(box) && !!pillPlacements.get(p.id)?.d);
+      const key = [a.id, b.id, link.kind, link.via, own?.p.id ?? link.hiddenCount].join('/');
+      if (painted.has(key)) continue;
+      painted.add(key);
+      // A pill in the child's lane sits on the link: the line runs into its top, its stem on into the child.
+      // A side pill keeps its own stem and names the far parent itself; only a short or highlighted link also
+      // runs dot to dot beside it (no long line across the tree for each hidden run).
+      // (A child in the box whose pill is cut off by its edge gets a named stub instead.)
+      const inline = own && !own.p.side && marker?.d && (inBox(marker.box) || !seen(b)) ? own.p.id : undefined;
+      if (inline && usedPills.has(inline)) {
+         if (!hasPill) undrawn.push(link);
+         continue;
+      }
+      if (hasPill && !inline && !link.lit && linkLength(a, b) !== 'short') continue;
+      // A long link gets named stubs (or its pill stands for it).
+      if (!inLinkRange(a, b)) {
+         if (!hasPill) undrawn.push(link);
+         continue;
+      }
+      const end = inline ? marker!.entry : b;
+      let best: Span[] | undefined, low = Infinity;
+      // Names sit to the right of the dots. A bend into the next lane first leaves them room: it drops below a parent
+      // before turning right, and reaches the child's lane above a child it comes to from the right. A wider bend
+      // keeps the whole gap (or it would flatten into a rail), and takes that room only to pass a neighbour's dot.
+      const right = end.x > a.x, room = font * 0.65 + 2 / k, near: Array<[number, number]> = [[right ? room : 0, right ? 0 : room], [0, 0]];
+      const rooms = subpixelRows ? [[0, 0]] : Math.abs(end.x - a.x) <= layout.colW * 1.01 ? near :
+         [[0, 0], [room, 0], [0, room], [room, room]];
+      search: for (const gap of subpixelRows ? [0] : linkGaps(a, end, layout.rowH)) for (const [head, tail] of rooms) {
+         const route = linkBend(a, end, layout.rowH, gap, head, tail), score = cost(route, a.id, b.id);
+         if (score < low) [best, low] = [route, score];
+         if (!low) break search;
+      }
+      if (low >= 100) {
+         if (!hasPill) undrawn.push(link);
+         continue;
+      }
+      // A link to someone outside the box gets named stubs too; where they do not fit, this bend is drawn.
+      if (!inline && canStub && seen(a) !== seen(b)) {
+         edgeRoutes.set(link, best!);
+         for (const s of best!) tracks.add(bounds(s), s);
+         if (!hasPill) undrawn.push(link);
+         continue;
+      }
+      if (inline) usedPills.add(inline);
+      reserve(best!, lines);
+      links.push({ ...inline ? link : { ...link, dash: directDash(link) }, id: `link/${links.length}`, d: path(best!),
+         routed: a.x !== end.x || !!inline });
+   }
    // Leave the continuation side open when a highlighted relationship points
    // across the tree to an offscreen person. The dot still gets its own name first.
    const preferLeft = new Set<string>(), preferRight = new Set<string>();
    for (const { a, b } of pairs) {
       const left = index.get(a)!, right = index.get(b)!;
-      if (left.row !== right.row || right.lane - left.lane !== 1) continue;
+      if (left.row !== right.row || right.lane - left.lane < 1 || right.lane - left.lane > 2) continue;
       if (!preferRight.has(a)) preferLeft.add(a);
       if (!preferLeft.has(b)) preferRight.add(b);
    }
@@ -181,8 +275,13 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       return { name, x, y, anchor, left: anchor === 'end' ? x - w : x - 1 / k, right: anchor === 'end' ? x + 1 / k : x + w,
          top: y - half, bottom: y + half };
    }
-   const freeName = (b: Label, namePad = 2 / k) => !names.some(b, namePad, () => true) && !markers.some(b, 1 / k, () => true) &&
-      !tracks.some(b, 1, s => hitsBox(s, b, 1));
+   // A name stays off the family lines while it can (k ≥ 0.6); after that its halo covers them. Between two rows of
+   // pills it may touch their edges: its box is the full line height, taller than the glyphs.
+   let overLines = k < 0.6, touchPills = false;
+   const pillGap = (b: Box): Box => touchPills ? { ...b, top: b.top + 1.5 / k, bottom: b.bottom - 1.5 / k } : b;
+   const freeName = (b: Label, namePad = 2 / k) => !names.some(b, namePad, () => true) &&
+      !markers.some(pillGap(b), touchPills ? 0 : 1 / k, () => true) &&
+      !fixed.some(b, 1, s => hitsBox(s, b, 1)) && (overLines || !lines.some(b, 1, s => hitsBox(s, b, 1)));
    const lit = layout.nodes.filter(n => n.lit);
    const ends = layout.ends?.map(id => index.get(id)) ?? [
       lit.reduce<TreeNode | undefined>((a, n) => !a || n.row < a.row ? n : a, undefined),
@@ -270,7 +369,15 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const free = (b: Label, sideGutter = k >= 0.6) =>
          freeName(b, (k < 0.6 ? 0.75 : 2) / k) && !dots.some(b, 0, other => other !== n) && ownsName(n, b, sideGutter);
       const near = choices(n.y);
+      overLines = k < 0.6;
       let label = near.find(b => inBox(b) && free(b));
+      if (!overLines) {
+         overLines = true;
+         label ??= near.find(b => inBox(b) && free(b));
+         touchPills = true;
+         label ??= near.find(b => inBox(b) && free(b));
+         touchPills = false;
+      }
       if (!label && search && k < 0.6 && isSeen) {
          // Stagger overview names into the side gutter on the same row. This
          // keeps their dot association even when generations are very close.
@@ -342,134 +449,9 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       labels.set(n.id, label);
       names.add(label, label);
    }
-   const pillForChild = new Map<string, typeof pills>();
-   for (const item of pills) {
-      const list = pillForChild.get(item.p.child);
-      if (list) list.push(item);
-      else pillForChild.set(item.p.child, [item]);
-   }
-   // Reserve marriages before the parent tracks, especially the selected couple.
-   const marriageFallbacks: Array<{ from: TreeNode; to: TreeNode; stroke: Stroke }> = [];
-   for (const { a, b } of pairs) {
-      const from = index.get(a)!, to = index.get(b)!;
-      const dx = to.x - from.x, dy = to.y - from.y, length = Math.hypot(dx, dy);
-      const marriage = (lead: number, bow: number) => [-2, 2].map(offset => {
-         const x = -offset * dy / length, y = offset * dx / length;
-         const start = point(from.x + x, from.y + y), end = point(to.x + x, to.y + y);
-         if (dy) return rowBend(start, end, layout.rowH * 0.92);
-         return bends(lead ? [start, point(from.x + lead, start.y + bow), point(to.x - lead, end.y + bow), end] : [start, end], 'x');
-      });
-      const direct = marriage(0, 0);
-      const candidates = [direct, ...dy === 0 ?
-         [[15, -12], [15, 12], [20, -17], [20, 17], [30, -14], [30, 14]].map(([lead, bow]) => marriage(lead, bow)) : []];
-      const route = to.lane - from.lane <= 2 && candidates.find(lines => lines.every(line => line.every(s => clear(s, a, b))));
-      const stroke = { id: a + '/' + b, from: a, to: b, lit: from.lit && to.lit, dash: '' };
-      if (route) {
-         route.forEach(reserve);
-         spouses.push({ ...stroke, d: route.map(path).join('') });
-         continue;
-      }
-      // Faint ink may pass behind names and pills, but not through a third dot.
-      // Across rows, the mid-row and mid-lane gutters form a dot-free detour.
-      const lifted = candidates.find(lines => lines.every(line => line.every(s => clearsDots(s, a, b)))) ??
-         [-2, 2].map(offset => {
-            const sign = Math.sign(dy), gutter = from.x + (dx ? 1 : seen(point(from.x + layout.colW / 2, from.y)) ? 1 : -1) *
-               (layout.colW / 2 + offset);
-            const x1 = from.x + offset, x2 = to.x + offset;
-            const half = layout.rowH / 2;
-            const start = point(x1, from.y), end = point(x2, to.y);
-            if (dx) {
-               // Cross the wide part in the middle of a row gap, before
-               // turning into the dot's lane. A wide bend into the dot itself
-               // would approach its neighbours on the same row too closely.
-               const y = to.y - sign * half + offset;
-               const across = point(gutter, y), tip = point(x2 - layout.colW / 3, y);
-               const departure = point(x1 + layout.colW / 3, from.y + sign * half);
-               const lift = point(departure.x, y - sign * 4);
-               const head = Math.abs(dy) <= layout.rowH ? [turn(start, across, 'y')] :
-                  [...bends([start, departure, lift]), turn(lift, across, 'y')];
-               return [...head, ...bends([across, tip]), turn(tip, end, 'x')];
-            }
-            return bends([start, point(gutter, from.y + sign * half), point(gutter, to.y - sign * half), end]);
-         });
-      marriageFallbacks.push({ from, to, stroke: { ...stroke, d: lifted.map(path).join(''), faint: true } });
-   }
-
-   const undrawn: TreeLink[] = [];
-   const usedPills = new Set<string>();
-   const painted = new Set<string>();
-   const busLinks = new Set<TreeLink>();
-   const candidates = [...layout.links].sort((a, b) => linkOrder(a, b, index)).flatMap(link => {
-      const a = index.get(link.from)!, b = index.get(link.to)!;
-      if (!visible.has(a.id) && !visible.has(b.id) && !inView(bounds([a, b]))) return [];
-      const matching = pillForChild.get(b.id)?.filter(({ p }) => (p.parents ?? [p.parent]).includes(a.id) &&
-         (p.kind !== 'gap' || link.via === 'ancestor'));
-      const own = matching?.find(({ p }) => p.kind !== 'hidden' || link.hiddenCount > 0);
-      const marker = own && pillPlacements.get(own.p.id);
-      // A detached or out-of-box marker alone cannot stand in for a visible relationship.
-      const hasPill = matching?.some(({ p, box }) => inBox(box) && !!pillPlacements.get(p.id)?.d);
-      // A close control may represent a revealed parent from another lane. It
-      // does not prevent finding a separate route to the child's own dot.
-      const viaPill = marker?.d && inBox(marker.box) ? { marker, id: own!.p.id } : undefined;
-      const key = [a.id, b.id, link.kind, link.via, own?.p.id ?? link.hiddenCount].join('/');
-      if (painted.has(key)) return [];
-      painted.add(key);
-      return [{ link, a, b, viaPill, hasPill }];
-   });
-   const siblings = new Map<string, typeof candidates>();
-   for (const pair of candidates) {
-      const key = familyKey(pair.link);
-      if (!key || pair.viaPill) continue;
-      const group = siblings.get(key);
-      if (group) group.push(pair);
-      else siblings.set(key, [pair]);
-   }
-   function drawLink(link: TreeLink, lines: Span[], routed: boolean, bus?: string) {
-      reserve(lines);
-      links.push({ ...link, id: `link/${links.length}`, d: path(lines), routed, bus });
-   }
-   for (const group of siblings.values()) {
-      if (group.length < 2) continue;
-      const { a, link } = group[0];
-      const children = [...new Set(group.map(({ b }) => b))];
-      if (children.length < 2) continue;
-      const bus = findSiblingBus(a, children, (s, child) => clear(s, a.id, child?.id), !subpixelRows);
-      if (!bus) continue;
-      reserve(bus.rail);
-      // Paint the common lead and rail once, so opacity and dash do not stack.
-      const id = `bus/${links.length}`;
-      links.push({ from: a.id, lit: link.lit, dash: link.dash, id, d: path(bus.rail), routed: true });
-      const drawn = new Set<TreeNode>();
-      for (const { b, link } of group) {
-         const tap = bus.taps.get(b);
-         if (!tap) continue;
-         if (!drawn.has(b)) drawLink(link, tap, true, id);
-         drawn.add(b);
-         busLinks.add(link);
-      }
-   }
-   for (const { link, a, b, viaPill, hasPill } of candidates) {
-      if (busLinks.has(link)) continue;
-      let route: Span[] | undefined;
-      if (viaPill && !usedPills.has(viaPill.id)) {
-         route = findTrack(a, b, (s, stop) => clear(s, a.id, b.id, stop ? viaPill.id : undefined), viaPill.marker);
-         if (route) usedPills.add(viaPill.id);
-      }
-      if (!route && !viaPill) {
-         const clearLink = (s: Span) => clear(s, a.id, b.id);
-         // At sub-pixel row spacing, extra routing candidates cannot add visible clearance.
-         if (!subpixelRows) route = findTrack(a, b, clearLink);
-         if (!route && k < 0.6) {
-            const direct = rowBend(a, b, layout.rowH * 0.92);
-            if (direct.length && direct.every(clearLink)) route = direct;
-         }
-      }
-      if (route) drawLink(viaPill ? link : { ...link, dash: directDash(link) }, route, a.x !== b.x || route.length > 1 || !!viaPill);
-      else if (!hasPill) undrawn.push(link);
-   }
+   overLines = k < 0.6;
    const stubs: Stub[] = [];
    const reservedNameSlots = new Bands<string>();
-   const canStub = k >= 0.6 && stubFont * k >= 9;
    const offscreenPeers = new Map<string, Set<string>>();
    const offscreenOrigin = new Map<TreeLink, string>();
    if (canStub) for (const link of undrawn) {
@@ -562,19 +544,46 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const aSeen = seen(a), bSeen = seen(b), length = linkLength(a, b);
       const id = a.id + '/' + b.id;
       if (stubPairs.has(id)) return;
-      const faint = { ...link, id: `link/${links.length}`, dash: directDash(link), d: path(rowBend(a, b, layout.rowH * 0.92)), faint: true };
+      // Faint ink may pass behind names and pills; it takes the gap that misses other people's dots when one does.
+      const options = linkGaps(a, b, layout.rowH).slice(0, 2).map(gap => linkBend(a, b, layout.rowH, gap));
+      // Below a pixel per generation the choice cannot be seen.
+      const route = edgeRoutes.get(link) ??
+         (subpixelRows ? options[0] : options.find(lines => lines.every(s => clearsDots(s, a.id, b.id))) ?? options[0]);
+      const faint = { ...link, id: `link/${links.length}`, dash: directDash(link), d: path(route), faint: true };
       const stubbed = canStub && (aSeen !== bSeen || length === 'long') && drawStubs(a, b, link.lit, link);
       if (stubbed) stubPairs.add(id);
-      // Stale stub text is hidden during a drag or pinch. Keep the link visible.
-      links.push(stubbed ? { ...faint, preview: true } : faint);
+      else if (edgeRoutes.has(link)) {
+         links.push({ ...faint, faint: undefined, routed: a.x !== b.x });
+         return;
+      }
+      // Stale stub text is hidden during a drag or pinch. Keep the link visible. A long link between two people
+      // outside the box tells nothing about either: it shows only while the tree is dragged.
+      links.push(stubbed || !aSeen && !bSeen && length === 'long' ? { ...faint, preview: true } : faint);
    }
    undrawn.filter(atTarget).forEach(drawParentFallback);
    for (const { from, to, stroke } of marriageFallbacks) {
-      const stubbed = canStub && (seen(from) !== seen(to) || to.lane - from.lane > 2) &&
-         drawStubs(from, to, stroke.lit);
-      spouses.push(stubbed ? { ...stroke, preview: true } : stroke);
+      const stubbed = canStub && drawStubs(from, to, stroke.lit);
+      // A faint arc that clears every other person's dot: along the row gap above or below, or bowed to one side.
+      // Far apart across rows, the last resort turns through the gaps between rows and lanes.
+      const lifts = from.x === to.x ? [0.45, -0.45, 0.8, -0.8].map(f => f * layout.colW) :
+         [...from.row === to.row ? [] : [0], ...[0.62, -0.62, 1.1, -1.1].map(f => f * layout.rowH)];
+      const options = lifts.map(lift => marriageLines(from, to, lift, layout.colW * 0.35));
+      const route = subpixelRows ? options[0] : options.find(lines => lines.every(s => clearsDots(s, from.id, to.id))) ??
+         [-2, 2].flatMap(offset => {
+            const dx = to.x - from.x, dy = to.y - from.y, sign = Math.sign(dy) || -1, half = layout.rowH / 2;
+            const gutter = from.x + (dx ? 1 : seen(point(from.x + layout.colW / 2, from.y)) ? 1 : -1) * (layout.colW / 2 + offset);
+            const start = point(from.x + offset, from.y), end = point(to.x + offset, to.y);
+            if (!dx) return bends([start, point(gutter, from.y + sign * half), point(gutter, to.y - sign * half), end]);
+            const y = to.y - sign * half + offset, across = point(gutter, y), tip = point(end.x - layout.colW / 3, y);
+            const departure = point(start.x + layout.colW / 3, from.y + sign * half), rise = point(departure.x, y - sign * 4);
+            const head = Math.abs(dy) <= layout.rowH ? [turn(start, across, 'y')] : [...bends([start, departure, rise]), turn(rise, across, 'y')];
+            return [...head, ...bends([across, tip]), turn(tip, end, 'x')];
+         });
+      spouses.push({ ...stroke, d: path(route), faint: true, preview: stubbed || undefined });
    }
    undrawn.filter(link => !atTarget(link)).forEach(drawParentFallback);
+   // The highlighted line is painted over the others where they cross.
+   links.sort((a, b) => Number(a.lit) - Number(b.lit));
    return { labels, pills, pillHeight, font, stubFont, declutter,
       links, married, spouses, visible, stubs };
 }

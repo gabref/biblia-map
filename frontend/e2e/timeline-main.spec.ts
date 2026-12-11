@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { year } from '../src/timeline/__fixtures__/all/core';
+import { events } from '../src/timeline/__fixtures__/all/events';
 import { gotoReady, isMobileProject } from './support';
 import { checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
@@ -79,16 +81,15 @@ test('positions, pins and releases a year with the keyboard (the year line is on
    await expect(isaac).toHaveCSS('font-weight', '500');
 });
 
-test('desktop: hovering a chapter names it, and its years appear on both axes', async ({ page }, testInfo) => {
+test('desktop: hovering a chapter previews its axes without opening a card', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await gotoReady(page, '/timeline');
    const mark = page.locator('[data-main-pinch-marks] [data-chapter="daniel-2"]');
    await mark.scrollIntoViewIfNeeded();
    const box = (await mark.boundingBox())!;
    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-   const card = page.getByRole('tooltip');
-   await expect(card).toContainText('Daniel 2');
-   await expect(card).toContainText('Click to pin');
+   const card = page.locator('.tl-pop');
+   await expect(card).toHaveCount(0);
    await expect(page.locator('[data-chapter-label="daniel-2"]').first()).toHaveText('Dan 2');
    // Its exact writing year is a selected tick of the writing axis.
    await expect(page.locator('.main-axis-plate', { hasText: /^604( B\.C\.E\.)?$/ }).first()).toBeVisible();
@@ -96,7 +97,7 @@ test('desktop: hovering a chapter names it, and its years appear on both axes', 
    await expect(card).toHaveCount(0);
 });
 for (const [id, name, url] of [['daniel-2', 'Daniel 2', '/timeline'], ['jeremiah-52', 'Jeremiah 52', '/timeline?win=-620..-560']] as const) {
-test(`desktop: ${name} hovered for 1.5 s keeps its card and does not move (no flicker, I-1)`, async ({ page }, testInfo) => {
+test(`desktop: ${name} hovered for 1.5 s opens no card and does not move (no flicker, I-1)`, async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await gotoReady(page, url);
    const mark = page.locator(`[data-main-pinch-marks] [data-chapter="${id}"]`);
@@ -105,21 +106,99 @@ test(`desktop: ${name} hovered for 1.5 s keeps its card and does not move (no fl
    const before = { header: (await header.boundingBox())!.height, chart: (await chart.boundingBox())!.height };
    const box = (await mark.boundingBox())!;
    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-   const card = page.getByRole('tooltip');
-   await expect(card).toContainText(name);
+   const card = page.locator('.tl-pop');
+   await expect(card).toHaveCount(0);
    // Neither the header above the chart nor the chart itself changes height with the focus.
    expect((await header.boundingBox())!.height).toBe(before.header);
    expect((await chart.boundingBox())!.height).toBe(before.chart);
    const ys: number[] = [];
    for (let i = 0; i < 6; i++) {
       ys.push((await mark.boundingBox())!.y);
-      await expect(card).toHaveCount(1);
+      await expect(card).toHaveCount(0);
       await page.waitForTimeout(250);
    }
    expect(new Set(ys.map(y => Math.round(y))).size).toBe(1);
    expect(Math.abs(ys[0] - box.y)).toBeLessThan(1);
 });
 }
+
+test('desktop: a pinned chapter uses the header link instead of a card or a mark tab stop', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline?pin=daniel-2');
+   const chart = page.getByRole('img', { name: /written/ });
+   await expect(chart.locator('[tabindex="0"]:not([role="separator"]), [role="button"]')).toHaveCount(0);
+   const chapter = chart.locator('[data-main-pinch-marks] [data-chapter="genesis-12"]');
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   // Dispatch to the mark itself. Tiny overview glyphs can move under a stationary pointer as the preview repacks.
+   await chapter.dispatchEvent('click');
+   await expect(page).toHaveURL(url => (url.searchParams.get('pin') ?? '').includes('genesis-12'));
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   const pins = page.locator('.main-chapter-header .main-pins');
+   const link = pins.getByRole('link', { name: 'Details below ↓' });
+   // There is one link, after every pin chip, even while the heading previews another chapter.
+   await expect(pins.locator(':scope > :last-child')).toHaveText('Details below ↓');
+   await chart.locator('[data-main-pinch-marks] [data-chapter="jeremiah-52"]').dispatchEvent('pointerover',
+      { pointerType: 'mouse', clientX: 100, clientY: 100 });
+   await expect(page.locator('.main-chapter-heading strong')).toHaveText('Jeremiah 52');
+   await expect(page.getByRole('link', { name: 'Details below ↓' })).toHaveCount(1);
+   await link.click();
+   await expect(page.locator('#main-chapter-details h2')).toBeFocused();
+});
+
+test('desktop: a chapter click wins over a preview under the stationary pointer', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const marks = page.locator('[data-main-pinch-marks]');
+   const clicked = marks.locator('[data-chapter="jeremiah-25"]');
+   const neighbour = marks.locator('[data-chapter="jeremiah-52"]');
+   const heading = page.locator('.main-chapter-heading strong');
+   const point = { pointerType: 'mouse', clientX: 100, clientY: 100 };
+   await neighbour.dispatchEvent('pointerover', point);
+   await expect(heading).toHaveText('Jeremiah 52');
+   await clicked.dispatchEvent('click', { ...point, detail: 1 });
+   await expect(heading).toHaveText('Jeremiah 25');
+   // The chart can fire pointer entry again as the selection changes what's under the pointer.
+   await neighbour.dispatchEvent('pointerover', point);
+   await expect(heading).toHaveText('Jeremiah 25');
+   await neighbour.dispatchEvent('pointermove', { ...point, clientX: 105 });
+   await expect(heading).toHaveText('Jeremiah 52');
+});
+
+test('desktop: selecting an unlabelled event prints the full title without a card', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   const base = events.events.find(event => event.id === 'fall-of-babylon')!;
+   const crowded = Array.from({ length: 4 }, (_, i) => ({
+      ...base, id: `crowded-event-${i}`, when: year(i === 3 ? -608 : -600),
+      importance: i === 3 ? 'normal' : 'major',
+      title: { en: `World event ${i} with a title long enough to compete for space`, it: `Evento mondiale ${i} con un titolo lungo` },
+   }));
+   await page.route(/\/all\/events\.json(?:\?|$)/, route => route.fulfill({ json: { events: [...events.events, ...crowded] } }));
+   await gotoReady(page, '/timeline?win=-700..-500');
+   const mark = page.locator('[data-event="crowded-event-3"]');
+   await expect(mark).toBeVisible();
+   await expect(mark.locator('text')).toHaveCount(0);
+   await mark.click();
+   await expect(mark.locator('text')).toHaveText(crowded[3].title.en);
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+});
+
+test('desktop: a long Babylon band opens its full-name card at the click', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline?win=-680..-500');
+   const band = page.locator('[data-group-band="babylonian-empire"]');
+   await expect(band).toHaveText('Babylon');
+   const rect = band.locator('..').locator('rect');
+   await rect.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
+   const box = (await rect.boundingBox())!;
+   expect(box.width).toBeGreaterThan(200);
+   const x = box.x + box.width * 0.3;
+   await page.mouse.click(x, box.y + box.height / 2);
+   const card = page.getByRole('dialog', { name: 'Babylonian Empire' });
+   await expect(card).toBeVisible();
+   const c = (await card.boundingBox())!, b = (await rect.boundingBox())!;
+   expect(Math.abs(c.x + c.width / 2 - x)).toBeLessThan(12);
+   expect(c.y >= b.y + b.height || c.y + c.height <= b.y).toBe(true);
+});
 
 test('phone: the year readout stays on screen with the lower axis in view, and a drag on it moves the year (I-4)', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));

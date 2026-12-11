@@ -15,7 +15,7 @@ for (const chart of ['fan', 'band'] as const) {
       await well.getByRole('button', { name: 'Zoom in', exact: true }).click();
       const label = well.locator('.tl-zoom-label'), beforeZoom = await label.innerText();
       const beforeUrl = page.url();
-      await well.getByRole('img').hover();
+      await well.locator('svg[role="img"]').hover();
       const before = await page.evaluate(() => window.scrollY);
       // The band is at the foot of the page, so scroll toward the top there.
       await page.mouse.wheel(0, chart === 'fan' ? 350 : -350);
@@ -49,7 +49,7 @@ test('on a phone the fan scrolls sideways and a tapped fulfilment opens the sele
    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
    const sheet = page.getByRole('dialog');
    await expect(sheet.getByRole('link', { name: /in BibliaMap/ })).toBeVisible();
-   await expect(page.getByRole('tooltip')).toHaveCount(0);
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
    await sheet.getByRole('button', { name: /Close/ }).click();
    await expect(scroller).toBeFocused();
    // Link rows (the prophecy's "Open" and "Go to" rows): 44px targets whose boxes do not overlap (1.2).
@@ -67,11 +67,39 @@ test('on a phone the fan scrolls sideways and a tapped fulfilment opens the sele
    }
 });
 
-test('a chapter in the canonical band selects its prophecy', async ({ page }) => {
+test('a chapter in the canonical band selects its prophecy without a hover card', async ({ page }, testInfo) => {
    const band = page.getByRole('img', { name: /chapters in canonical order/ });
-   await band.locator('[data-chapter="daniel-2"] rect').click();
+   const mark = band.locator('[data-chapter="daniel-2"] rect');
+   if (!isMobileProject(testInfo)) {
+      await mark.hover();
+      await expect(page.locator('.tl-pop')).toHaveCount(0);
+      await mark.click();
+      const card = page.getByRole('dialog', { name: 'Daniel 2' });
+      await expect(card).toContainText('The statue dream');
+      await card.getByRole('link', { name: 'Details above ↑' }).click();
+      await expect(page.locator('#prophecy-selection-details h2')).toBeFocused();
+      await expect(card).toHaveCount(0);
+   } else {
+      await mark.tap();
+      await expect(page.locator('.tl-pop')).toHaveCount(0);
+      await expect(band.locator('[tabindex="0"], [role="button"]')).toHaveCount(0);
+   }
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'statue-dream');
    await expect(page.getByRole('heading', { name: 'The statue dream' })).toBeVisible();
+});
+
+test('fan landings and origins select without a card', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   const well = page.getByRole('region', { name: 'Fan of one prophecy' });
+   const mark = well.locator('[data-landing="seventy-years-desolation"]');
+   await mark.hover();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await mark.click();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await expect(page.locator('.pf-detail [aria-pressed="true"]')).toHaveCount(1);
+   await well.locator('[data-origin] > path').first().click();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await expect(well.locator('svg[role="img"] [tabindex="0"]:not([role="separator"])')).toHaveCount(0);
 });
 
 test('the Fan clips the moving time axis and leaves the modern zone label in place', async ({ page }) => {

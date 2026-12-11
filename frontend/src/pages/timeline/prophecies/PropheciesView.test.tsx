@@ -93,9 +93,9 @@ it('isolates and releases a fulfilment from either the chain or the fan', async 
    const chart = screen.getByRole('img', { name: /The statue dream/ });
    const mark = chart.querySelector('[data-landing="statue-1914"]')!;
    fireEvent.pointerEnter(mark);
-   expect(screen.getByRole('tooltip')).toHaveTextContent('1914 C.E.');
+   expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.click(mark);
-   expect(screen.queryByRole('tooltip')).toBeNull();
+   expect(screen.queryByRole('dialog')).toBeNull();
    expect(card).toHaveAttribute('aria-pressed', 'false');
 });
 
@@ -135,11 +135,16 @@ it('loads writer names and research at idle, and cycles the prophecies of a band
       expect(requests).not.toContain('all/research/index.json');
       const mark = document.querySelector('[data-chapter="jeremiah-25"]')!;
       fireEvent.pointerEnter(mark);
+      expect(screen.queryByRole('dialog')).toBeNull();
+      await waitFor(() => expect(runIdle).toBeTypeOf('function'));
       act(() => runIdle({ didTimeout: false, timeRemaining: () => 10 }));
-      await waitFor(() => expect(within(screen.getByRole('tooltip')).getByText('Jeremiah', { exact: true })).toBeVisible());
       fireEvent.click(mark);
       expect(location.search).toContain('sel=seventy-years');
-      expect(screen.queryByRole('tooltip')).toBeNull();
+      const card = screen.getByRole('dialog', { name: 'Jeremiah 25' });
+      await waitFor(() => expect(within(card).getByText('Jeremiah', { exact: true })).toBeVisible());
+      fireEvent.click(within(card).getByRole('button', { name: 'Close' }));
+      expect(card).not.toBeInTheDocument();
+      expect(location.search).toContain('sel=seventy-years');
       fireEvent.click(mark);
       expect(location.search).toContain('sel=second');
    } finally { cleanup(); vi.unstubAllGlobals(); }
@@ -210,23 +215,41 @@ it('restores the selected prophecy when switching from verified only to the comp
    expect(screen.getByRole('button', { name: /Complete/ })).toHaveAttribute('aria-pressed', 'true');
 });
 
-it('resolves a minor event on hover and reuses its file on later hovers', async () => {
+it('a fan landing isolates the fulfilment without repeating the heading in a card', async () => {
    const p = prophecies.prophecies[0];
    const requests = renderView('', { 'all/prophecies.json': { prophecies: [
       { ...p, fulfilments: [{ ...p.fulfilments[0], event: 'jehoiachin-released' }] },
    ] } });
    const chart = await screen.findByRole('img', { name: /Seventy years/ });
    const mark = chart.querySelector('[data-landing="seventy-years-desolation"]')!;
+   fireEvent.pointerEnter(mark);
+   expect(screen.queryByRole('dialog')).toBeNull();
    expect(requests).not.toContain('all/events-minor.json');
-   for (let i = 0; i < 2; i++) {
-      fireEvent.pointerEnter(mark);
-      expect(await within(screen.getByRole('tooltip')).findByText('Jehoiachin released')).toBeVisible();
-      fireEvent.pointerLeave(mark);
-   }
-   expect(requests.filter(path => path === 'all/events-minor.json')).toHaveLength(1);
+   fireEvent.click(mark);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(document.querySelector('[data-landing="seventy-years-desolation"]')?.closest('g[opacity]')).toHaveAttribute('opacity', '1');
 });
 
-it('resolves all minor writers on hover and reuses their file on later hovers', async () => {
+it('does not open a fan card when the landing label already names the prophecy', async () => {
+   const p = prophecies.prophecies[0];
+   renderView('', { 'all/prophecies.json': { prophecies: [
+      { ...p, fulfilments: [{ ...p.fulfilments[0], label: p.title }] },
+   ] } });
+   const chart = await screen.findByRole('img', { name: /Seventy years/ });
+   fireEvent.click(chart.querySelector('[data-landing="seventy-years-desolation"]')!);
+   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('does not open a canon card for a chapter without writers or prophecies', async () => {
+   renderView();
+   const band = await screen.findByRole('region', { name: 'When each chapter was written' });
+   const mark = band.querySelector('[data-chapter="matthew-24"]')!;
+   fireEvent.pointerEnter(mark);
+   fireEvent.click(mark);
+   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('resolves all minor writers on activation and reuses their file when reopened', async () => {
    const requests = renderView('', { 'all/chapters.json': { chapters: chapters.chapters.map(ch =>
       ch.id === 'jeremiah-25' ? { ...ch, writers: ['terah', 'boaz'] } : ch) } });
    const band = await screen.findByRole('region', { name: 'When each chapter was written' });
@@ -234,8 +257,15 @@ it('resolves all minor writers on hover and reuses their file on later hovers', 
    expect(requests).not.toContain('all/people-minor.json');
    for (let i = 0; i < 2; i++) {
       fireEvent.pointerEnter(mark);
-      expect(await within(screen.getByRole('tooltip')).findByText('Terah, Boaz')).toBeVisible();
-      fireEvent.pointerLeave(mark);
+      expect(screen.queryByRole('dialog')).toBeNull();
+      fireEvent.click(mark);
+      const card = screen.getByRole('dialog', { name: 'Jeremiah 25' });
+      expect(await within(card).findByText('Terah, Boaz')).toBeVisible();
+      fireEvent.keyDown(mark, { key: 'Escape' });
+      expect(card).not.toBeInTheDocument();
+      fireEvent.click(mark);
+      expect(screen.queryByRole('dialog')).toBeNull();
+      fireEvent.click(band.querySelector('[data-chapter="matthew-24"]')!);
    }
    expect(requests.filter(path => path === 'all/people-minor.json')).toHaveLength(1);
 });
@@ -248,8 +278,8 @@ it('keeps the cached writer visible while a minor co-writer loads and after the 
    let rejectMinor!: (error: Error) => void;
    vi.mocked(fetch).mockImplementationOnce(() => new Promise((_resolve, reject) => { rejectMinor = reject; }));
 
-   fireEvent.pointerEnter(band.querySelector('[data-chapter="jeremiah-25"]')!);
-   const card = within(screen.getByRole('tooltip'));
+   fireEvent.click(band.querySelector('[data-chapter="jeremiah-25"]')!);
+   const card = within(screen.getByRole('dialog', { name: 'Jeremiah 25' }));
    expect.soft(card.queryByText('Jeremiah, terah')).toBeVisible();
    await waitFor(() => expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/all/people-minor.json'), undefined));
    await act(async () => rejectMinor(new Error('Minor writers unavailable')));
@@ -358,22 +388,21 @@ it('narrow: moves the filters into the sheet and renders each zoom bar under its
    } finally { vi.unstubAllGlobals(); }
 });
 
-it('narrow: a tap on a fulfilment isolates it and opens the selection sheet with its chapter link', async () => {
+it('narrow: a mouse click on a fulfilment isolates it and opens the selection sheet with its chapter link', async () => {
    mockNarrow();
    try {
       renderView('?sel=statue-dream');
       const chart = await screen.findByRole('img', { name: /The statue dream/ });
-      // A real tap, at the lone glyph's centre: that landing, no list.
-      const glyph = chart.querySelector('[data-landing="statue-1914"] circle')!;
-      fireEvent.click(chart.querySelector('[data-landing="statue-1914"]')!,
-         { detail: 1, clientX: Number(glyph.getAttribute('cx')), clientY: Number(glyph.getAttribute('cy')) });
+      const landing = chart.querySelector('[data-landing="statue-1914"]')!;
+      fireEvent.pointerDown(landing, { pointerType: 'mouse' });
+      fireEvent.click(landing);
       const sheet = await screen.findByRole('dialog', { name: 'The statue dream' });
       expect(await within(sheet).findByText('Fulfilment', { selector: '.eyebrow' })).toBeVisible();
       expect(within(sheet).getByRole('link', { name: /in BibliaMap/ })).toBeVisible();
       expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'true');
       // Closing and tapping again keeps it selected rather than releasing it.
       fireEvent.click(within(sheet).getByRole('button', { name: /Close/ }));
-      fireEvent.click(chart.querySelector('[data-landing="statue-1914"]')!);
+      fireEvent(chart.querySelector('[data-landing="statue-1914"]')!, new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
       expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'true');
    } finally { vi.unstubAllGlobals(); }
 });
@@ -437,8 +466,9 @@ it.each([1, 0.5])('narrow: landings within 22 screen px open a list (host scale 
       const [ a, b ] = glyphs;
       expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeLessThanOrEqual(22);
       // Tapping the earlier glyph's centre: both are within 22px, so the list asks.
-      fireEvent.click(chart.querySelector(`[data-landing="${b.id}"]`)!,
-         { detail: 1, clientX: left + a.x * scale, clientY: top + a.y * scale });
+      const target = chart.querySelector(`[data-landing="${b.id}"]`)!;
+      fireEvent.pointerDown(target, { pointerType: 'touch' });
+      fireEvent.click(target, { detail: 1, clientX: left + a.x * scale, clientY: top + a.y * scale });
       const count = glyphs.filter(g => Math.hypot(g.x - a.x, g.y - a.y) * scale <= 22).length;
       const list = await screen.findByRole('dialog', { name: `${count} entries here` });
       fireEvent.click(within(list).getAllByRole('button').find(el => el.closest('.tl-selection-list'))!);
@@ -476,4 +506,33 @@ it('changes Fan zone filters in natural units below the natural drawing width', 
    rerender(<FanChart {...props} filters={{ ...DEFAULT_FILTERS, modern: 0 }} />);
    fireEvent.keyDown(screen.getByRole('separator', { name: /Modern.*closed/i }), { key: 'Enter' });
    expect(onFilters).toHaveBeenLastCalledWith(DEFAULT_FILTERS);
+});
+
+it('convergence origin and landing select the Fan without opening a card', async () => {
+   for (const mark of ['[data-origin]', '[data-landing]']) {
+      renderView('?mode=conv&year=1914');
+      const chart = await screen.findByRole('img', { name: /Converge on/ });
+      fireEvent.click(chart.querySelector(mark)!);
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(location.search).not.toContain('mode=conv');
+      cleanup();
+   }
+});
+
+it('the narrow canon band still selects in place, showing a card for mouse but not touch', async () => {
+   mockNarrow();
+   try {
+      renderView();
+      const band = await screen.findByRole('region', { name: 'When each chapter was written' });
+      const daniel = band.querySelector('[data-chapter="daniel-2"]')!;
+      fireEvent.pointerDown(daniel, { pointerType: 'touch' });
+      fireEvent.click(daniel);
+      expect(location.search).toContain('sel=statue-dream');
+      expect(screen.queryByRole('dialog')).toBeNull();
+      const jeremiah = band.querySelector('[data-chapter="jeremiah-25"]')!;
+      fireEvent.pointerDown(jeremiah, { pointerType: 'mouse' });
+      fireEvent.click(jeremiah);
+      expect(location.search).toContain('sel=seventy-years');
+      expect(within(screen.getByRole('dialog', { name: 'Jeremiah 25' })).getByRole('link', { name: 'Details above ↑' })).toBeVisible();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
 });

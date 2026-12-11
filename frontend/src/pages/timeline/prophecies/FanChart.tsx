@@ -17,7 +17,6 @@ import { notableFromCounts, tickAnchor, TICK_FONT } from '../../../timeline/scal
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll, useDrawnWidth } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
-import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
@@ -35,7 +34,6 @@ import { Glyph } from './ProphecyList';
 import type { ProphecyFilters } from './prophecyFilters';
 import { axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
 
-type HoverItem = Hit | { prophecy: Prophecy; fulfilment: null };
 /** Screen px around a tap that count as touching a landing glyph: half of a 44px target (design 1.2). */
 const TAP_RADIUS = 22;
 
@@ -144,20 +142,13 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const byId = useMemo(() => new Map(marks.map(m => [m.fulfilment.id, m])), [marks]);
    const origins = useMemo(() => new Set(mode === 'fan' && prophecy ? [prophecy] : hits.map(h => h.prophecy)), [mode, prophecy, hits]);
    const visible = useRef<((range: ChartWindow | null) => void) | null>(null);
-   const hover = useHoverCard<HoverItem>();
    const resizing = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: W, window: committed, bounds,
-      pinchPreview, onWindow: changeWindow, canPan: () => !resizing.current, onStart: hover.leave }, scroll);
+      pinchPreview, onWindow: changeWindow, canPan: () => !resizing.current }, scroll);
    useTimeChartWheel(drawing, (factor, fraction) => {
-      hover.leave();
       const pixel = Math.max(scale.mainStart, Math.min(scale.mainEnd, fraction * W));
       changeWindow(zoomWindow(win, factor, scale.invert(pixel) ?? undefined, bounds));
    });
-   function enter(e: React.PointerEvent<SVGElement>, hit: HoverItem) {
-      if (e.buttons) return;
-      const box = drawing.current!.getBoundingClientRect();
-      hover.enter(hit, e.clientX - box.left, e.clientY - box.top, e.pointerType);
-   }
    // Narrow: a tap on a mark also opens the selection sheet (design 4.5); coincident landings open a list first.
    const [sheet, setSheet] = useState<{ ids: string[]; picked: string | null } | null>(null);
    const picked = useResolvedEntry(store, sheet?.picked ?? null);
@@ -208,9 +199,6 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const title = mode === 'fan' && prophecy ? txt(prophecy.title, locale) : t('timeline.prophecies.convergeTitle', { year: yearLabel });
    const summary = t('timeline.prophecies.takeaway', { name: title, bible: counts.main, ...counts });
    const windowLabel = win ? dateText({ lo: win[0], hi: win[1], q: 'between', p: 'year' }, locale) : t('timeline.period.all');
-   const hovered = hover.card?.item;
-   const hoveredFulfilment = hovered?.fulfilment;
-   const event = useResolvedEntry(store, hoveredFulfilment?.event ?? null).entry;
    const targetX = mode === 'conv' ? marks.find(m => m.x !== null)?.x : null;
    const today = scale.x(new Date().getFullYear());
    // The buttons zoom around the selected prophecy (its origin and landings), not the middle of the axis (I-6).
@@ -261,8 +249,10 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
          </g>}
       </g>;
    }
-   const actions = useCommittedRef({ enter, leave: hover.leave, selectOrigin(p: Prophecy) {
-      hover.click(); onSelect(p); pick(p.id);
+   const actions = useCommittedRef({ selectOrigin(p: Prophecy) {
+      if (gesture.dragged()) return;
+      onSelect(p);
+      pick(p.id);
    } });
    const staticLayer = useMemo(() => {
       const originLabels = createLabelBoxes();
@@ -271,13 +261,12 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
             const y = whenMid(p.spoken), x = y === null ? null : scale.x(y);
             if (x === null || !scale.inMain(x)) return null;
             const label = chapterName(p.chapters[0], store, locale);
+            const drawn = label && originLabels.fits(x + 9, FAN.Y_ORIGIN - 16, textWidth(label), 14) ? label : '';
             return <g key={p.id} data-origin={p.id} transform={`translate(${x} ${FAN.Y_ORIGIN})`}
-               onPointerEnter={e => actions.current.enter(e, { prophecy: p, fulfilment: null })} onPointerLeave={() => actions.current.leave()}
-               onClick={() => { actions.current.selectOrigin(p); }}>
+               onClick={() => actions.current.selectOrigin(p)}>
                {tapHit && <circle r="22" fill="transparent" />}
                <path d="M0 -7L7 0 0 7 -7 0Z" fill="var(--gilt)" />
-               {label && originLabels.fits(x + 9, FAN.Y_ORIGIN - 16, textWidth(label), 14) &&
-                  <text x={9} y={-7}>{label}</text>}
+               {drawn && <text x={9} y={-7}>{drawn}</text>}
                </g>;
             })}
       </g>;
@@ -322,7 +311,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       {!narrow && <>{zoomBar}<small>{t(coarse ? 'timeline.prophecies.hovNoteTouch' : 'timeline.prophecies.hovNote')}</small></>}
       <FanPeriodStrip sink={visible} segments={segments} window={win} onWindow={changeWindow} />
       <ChartScroll ref={chart.api} width={W} label={title} scale={scale} window={win ?? bounds} onVisible={range => visible.current?.(range)} hostProps={{
-         className: 'pf-drawing', onPointerLeave: hover.leave,
+         className: 'pf-drawing',
          onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); },
          onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
       }}>
@@ -347,12 +336,11 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                   return <g key={f.id} color={color} opacity={isolated && isolated !== f.id ? 0.15 : 1}>
                      {m.path && <path data-window-connector={m.x != null && m.x > scale.mainEnd ? "" : undefined} d={m.path} fill="none" stroke="currentColor" strokeWidth={style.width} strokeDasharray={style.dash} />}
                      {m.folded && mode === 'fan' && m.x !== null && <Glyph kind={f.kind} x={m.x} y={m.y} />}
-                     {m.glyphX !== null && <g data-landing={f.id} onPointerEnter={e => enter(e, m)} onPointerLeave={hover.leave}
-                        onClick={e => {
-                           hover.click();
+                     {m.glyphX !== null && <g data-landing={f.id} onClick={e => {
+                           if (gesture.dragged()) return;
                            const near = landingsNear(e, m);
-                           if (near.length === 1) pickLanding(near[0]);
-                           else setSheet({ ids: near.map(n => n.fulfilment.id), picked: null });
+                           if (near.length > 1) { setSheet({ ids: near.map(n => n.fulfilment.id), picked: null }); return; }
+                           pickLanding(near[0]);
                         }}>
                         <circle cx={m.glyphX} cy={m.y} r={tapHit ? 22 : 9} fill="transparent" /><Glyph kind={f.kind} x={m.glyphX} y={m.y} />
                         {f.beforeWriting && mode === 'fan' && <text x={m.glyphX} y={m.y - 12} textAnchor={m.glyphX < 140 ? 'start' : 'end'}>{t('timeline.prophecies.beforeWriting')}</text>}
@@ -398,13 +386,6 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                   .map(h => ({ ...h, max: h.max * W / FAN.W, def: h.def * W / FAN.W, snap: h.snap * W / FAN.W }))}
                onChange={(zone, n) => onFilters({ ...filters, [zone]: Math.round(n * FAN.W / W) })} />
          </svg>
-         {hover.card && hovered && <HoverCard {...hover.card} viewWidth={drawing.current!.clientWidth} viewHeight={drawing.current!.clientHeight}>
-            {hoveredFulfilment ? <>
-               <strong>{event && event.kind === 'event' ? txt(event.row.title, locale) : fulfilmentName(hoveredFulfilment, store, locale)}</strong>
-               <span>{fulfilmentDate(hoveredFulfilment, locale)}</span><span>{txt(hovered.prophecy.title, locale)}</span>
-            </> : <><strong>{txt(hovered.prophecy.title, locale)}</strong><span>{dateText(hovered.prophecy.spoken, locale)}</span></>}
-            <small>{t('timeline.prophecies.hovNote')}</small>
-         </HoverCard>}
       </ChartScroll>
       {narrow && zoomBar}
       <ChartTable caption={summary} columns={[

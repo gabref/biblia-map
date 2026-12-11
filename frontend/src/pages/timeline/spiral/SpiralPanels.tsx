@@ -163,7 +163,7 @@ export function ChapterPanel({ chapter, store, params, pinned, sheet = false }: 
    const state = refersState(chapter, store.set, chapter.unverifiedLinks);
    const jw = jwFinderChapterHref(chapter.book, chapter.chapter, { lang: locale, publicationSymbol: undefined });
    const research = store.researchIndex()?.byEntry[chapter.id] ?? [];
-   return <section className={sheet ? 'spiral-chapter spiral-chapter--sheet' : 'spiral-panel spiral-chapter'}>
+   return <section id={sheet ? undefined : 'spiral-chapter-details'} className={sheet ? 'spiral-chapter spiral-chapter--sheet' : 'spiral-panel spiral-chapter tl-card-panel'}>
       <div className="spiral-panel-head"><p className="eyebrow">{t('timeline.spiral.chapter')}</p>{buttons}</div>
       <div className="tl-entry-heading" style={{ borderColor: chapterColor(chapter.book) }}>
          {!sheet && <h2>{title}</h2>}<ReviewMark review={chapter.review} />

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { core } from '../src/timeline/__fixtures__/all/core';
+import { core, span } from '../src/timeline/__fixtures__/all/core';
 import { events } from '../src/timeline/__fixtures__/all/events';
+import { people } from '../src/timeline/__fixtures__/all/people';
 import { gotoReady, isMobileProject } from './support';
 import { checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
@@ -233,7 +234,7 @@ test('tapping two same-date diamonds lists both, and each opens its own details'
    await page.touchscreen.tap(center.x, center.y);
    const sheet = page.getByRole('dialog', { name: '2 entries here' });
    await expect(sheet).toBeVisible();
-   await expect(page.getByRole('tooltip')).toHaveCount(0);
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
    for (const name of [first.title.en, second.title.en]) {
       await sheet.getByRole('button', { name: new RegExp('^' + name) }).click();
       await expect(page.getByRole('dialog').getByRole('heading', { name })).toBeVisible();
@@ -246,13 +247,105 @@ test('tapping two same-date diamonds lists both, and each opens its own details'
    await expect(page.getByRole('button', { name: second.title.en, exact: true })).toBeFocused();
 });
 
-test('a mouse click on a diamond keeps the details card on desktop', async ({ page }, testInfo) => {
+test('a full event title does not get a card for its review mark', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
+   const event = events.events.find(event => event.id === 'fall-of-jerusalem')!;
    await gotoReady(page, '/timeline/regions?win=-700..-500');
-   const name = events.events.find(event => event.id === 'fall-of-jerusalem')!.title.en;
-   await page.getByRole('button', { name, exact: true }).click();
-   await expect(page.getByRole('tooltip').getByText(name, { exact: true })).toBeVisible();
-   await expect(page.getByRole('dialog')).toHaveCount(0);
+   const mark = page.getByRole('button', { name: event.title.en, exact: true });
+   await mark.hover();
+   await mark.focus();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await mark.press('Enter');
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === event.id);
+   await expect(page.locator('#regions-selection-details h2')).toHaveText(event.title.en);
+});
+
+function crowdedReigns() {
+   const king = people.people.find(person => person.id === 'nebuchadnezzar')!;
+   return Array.from({ length: 6 }, (_, i) => ({
+      ...king, id: `king-${i}`, scope: 'bible', short: null, name: { en: `King number ${i} whose reign is too short to fit a very long descriptive name` },
+      periods: [{ ...king.periods[0], regions: ['judah'], of: 'kingdom-of-judah', when: span(-700 + 4 * i, -697 + 4 * i) }],
+   }));
+}
+
+test('an unlabelled reign card shows its name and X keeps the person selected', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   const kings = crowdedReigns();
+   await page.route(/\/all\/people\.json(?:\?|$)/, route => route.fulfill({ json: { people: kings } }));
+   await gotoReady(page, '/timeline/regions?win=-740..-660');
+   const mark = page.locator('.regions-king[data-person]:not(:has(> text))').first();
+   await expect(mark).toBeVisible();
+   const id = (await mark.getAttribute('data-person'))!;
+   const selected = kings.find(king => king.id === id)!;
+   const name = selected.name.en;
+   const bar = mark.locator('.regions-bar');
+   await bar.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+   await bar.hover();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await bar.click();
+   const card = page.getByRole('dialog', { name });
+   await expect(card).toContainText('reigned');
+   const b = (await bar.boundingBox())!, c = (await card.boundingBox())!;
+   expect(c.x + c.width <= b.x || c.x >= b.x + b.width || c.y + c.height <= b.y || c.y >= b.y + b.height).toBe(true);
+   await card.getByRole('button', { name: 'Close' }).click();
+   await expect(card).toHaveCount(0);
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === selected.id);
+   await bar.click();
+   await expect(card).toHaveCount(0);
+   await gotoReady(page, '/timeline/regions?win=-740..-660');
+   await bar.click();
+   await expect(card).toBeVisible();
+   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+   await expect(card).toHaveCount(0);
+});
+
+test('one Details below click reaches the default Regions panel even if the lanes grow', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   const kings = crowdedReigns();
+   await page.route(/\/all\/people\.json(?:\?|$)/, route => route.fulfill({ json: { people: kings } }));
+   await gotoReady(page, '/timeline/regions');
+   const mark = page.locator('.regions-king[data-person]:not(:has(> text))').first();
+   await expect(mark).toBeVisible();
+   const id = await mark.getAttribute('data-person');
+   const name = kings.find(king => king.id === id)!.name.en;
+   await mark.locator('.regions-bar').click();
+   const link = page.getByRole('dialog', { name }).getByRole('link', { name: 'Details below ↓' });
+   const panel = page.locator('#regions-selection-details');
+   await expect(link).toBeVisible();
+   // Simulate mounting lower virtual lanes after scrollIntoView has picked its initial destination.
+   await panel.evaluate(el => {
+      document.addEventListener('scroll', () => {
+         const spacer = document.createElement('div');
+         spacer.style.height = '850px';
+         spacer.dataset.testLanesGrew = '';
+         el.parentElement!.before(spacer);
+      }, { once: true });
+   });
+   await link.click();
+   await expect(page.locator('[data-test-lanes-grew]')).toBeAttached();
+   const heading = panel.getByRole('heading', { name });
+   await expect(heading).toBeFocused();
+   await expect(heading).toBeInViewport({ ratio: 1 });
+});
+
+test('chapter dots and compressed strips do not open cards', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-642..-606');
+   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const dot = lane.locator('.regions-chapter[data-chapter="jeremiah-25"]');
+   await dot.hover();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await dot.click();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'jeremiah');
+   await page.getByRole('button', { name: 'Collapse Judah' }).click();
+   const strip = lane.locator('g[data-strip="judah"] > rect').first();
+   await strip.hover();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await strip.click();
+   await expect(page.getByRole('button', { name: 'Collapse Judah' })).toBeVisible();
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
 });
 
 test('panning a lane keeps its gutter label and year flag out of the moving drawing', async ({ page }) => {
@@ -286,7 +379,9 @@ test('on a phone a tap on a chapter dot names the chapter in the sheet, with a w
    test.skip(!isMobileProject(testInfo));
    await gotoReady(page, '/timeline/regions?win=-642..-606');
    const lane = page.getByRole('img', { name: /^Judah ·/ });
-   await lane.getByText('25', { exact: true }).first().dispatchEvent('click');
+   const dot = lane.locator('.regions-chapter[data-chapter="jeremiah-25"]');
+   await dot.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+   await dot.tap();
    const sheet = page.getByRole('dialog', { name: 'Chapter' });
    await expect(sheet.getByRole('heading', { name: 'Jeremiah 25' })).toBeVisible();
    await sheet.getByRole('button', { name: 'Writer: Jeremiah' }).click();

@@ -41,7 +41,7 @@ function ChainPanel({ prophecy, store, params, isolated, onToggle }: {
    const chapter = ch?.kind === 'chapter' ? ch.row : null;
    const name = chapter && chapterName(chapter.id, store, locale);
    const jw = chapter && jwFinderChapterHref(chapter.book, chapter.chapter, { lang: params.lang ?? locale, publicationSymbol: undefined });
-   return <section className="pf-panel pf-detail" aria-label={t('timeline.prophecies.chain')}>
+   return <section id="prophecy-selection-details" className="pf-panel pf-detail tl-card-panel" aria-label={t('timeline.prophecies.chain')}>
       <h2>{t('timeline.prophecies.chain')}</h2>
       <p className="caption">{index >= 0 ? t('timeline.prophecies.chainNoteSel', { n: index + 1 }) : t('timeline.prophecies.chainNote')}</p>
       <ol className="pf-chain">{prophecy.fulfilments.map(f => {
@@ -88,7 +88,7 @@ function ConvergencePanel({ hits, store, year, select }: {
       bookNumber: b.book, name: txt(b.name, locale),
    }))), [store, locale]);
    const title = t('timeline.prophecies.convergeTitle', { year: year === null ? '—' : axisYear(year, locale) });
-   return <section className="pf-panel pf-detail" aria-label={title}>
+   return <section id="prophecy-selection-details" className="pf-panel pf-detail tl-card-panel" aria-label={title}>
       <h2>{title}</h2><p>{t('timeline.prophecies.convCount', { count: hits.length })}</p>
       {!hits.length && <p>{t('timeline.prophecies.convEmpty')}</p>}
       {hits.map(({ prophecy: p, fulfilment: f }) => {

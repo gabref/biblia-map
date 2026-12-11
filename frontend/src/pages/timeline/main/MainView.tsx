@@ -12,7 +12,6 @@ import { formatDated, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName } from '../../../timeline/format/entries';
 import { clampWindow, WINDOW_BOUNDS, zoomWindow } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
-import { SelectionPanel } from '../../../timeline/ui/SelectionPanel';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
@@ -30,7 +29,7 @@ import { formatTarget, parseTarget, type Target } from './whoSpeaks';
  * The panels under the chart are their own chunk (route chunk budget, design pass round 5), requested as soon as this
  * view loads, in parallel with its data (design r5-3); a failed download shows a Retry in their place.
  */
-const ChapterDetail = retryableLazy(() => import('./ChapterDetail').then(m => ({ default: m.ChapterDetail })), { eager: true });
+const MainDetails = retryableLazy(() => import('./ChapterDetail').then(m => ({ default: m.MainDetails })), { eager: true });
 /** Where the panels will be, while their chunk loads: the page does not grow under the reader (design r5-3). */
 function DetailsSkeleton(): React.ReactElement {
    return <div className="main-details" data-main-details-skeleton="" aria-hidden="true">
@@ -190,18 +189,12 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
          <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id} resting={resting?.id}
             below={narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />} regionRef={region} zoomSink={zoomSink}
             onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
-            onPin={id => {
-               // Narrow, a tap on a mark opens its selection sheet (4.5): a pinned chapter's sheet opens again and
-               // only the pin chip (or the sheet) unpins it.
-               if (!narrow) togglePin(id);
-               else pickChapter(id);
-            }}
+            onPin={narrow ? id => pickChapter(id) : togglePin}
             onChapters={narrow ? ids => ids.length === 1 ? pickChapter(ids[0]) : setSheet({ ids, picked: null }) : undefined}
             onTarget={next => {
-               if (narrow && next && 'id' in next && formatTarget(next) !== formatTarget(target)) setSheet(single(next.id));
+               if (narrow && next && 'id' in next) setSheet(single(next.id));
                changeTarget(next);
             }}
-            onReselect={narrow ? id => setSheet(single(id)) : undefined}
             onClear={() => { setHover(null); setViewParams({ pin: null, sel: null }); }} />
          <Disclosure label={t('timeline.main.pick')} onIntent={Picker.preload}>
             <ChunkBoundary inline><Suspense fallback={<p className="main-picker-loading" role="status">{t('shell.loading')}</p>}>
@@ -209,9 +202,9 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
             </Suspense></ChunkBoundary>
          </Disclosure>
       </section>
-      {entry && <SelectionPanel store={store} entry={entry} params={params} onClose={() => changeTarget(null)} onShowInChart={focusChapter} />}
       <ChunkBoundary inline><Suspense fallback={<DetailsSkeleton />}>
-         <ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={prev} onNext={next} />
+         <MainDetails chapter={focus} {...{ store, prophecies, params, datasetId, entry }} onPrev={prev} onNext={next}
+            onClose={() => changeTarget(null)} onShowInChart={focusChapter} />
       </Suspense></ChunkBoundary>
       {narrow && <MainSelectionSheet store={store} sheet={sheet} params={params} returnFocus={region} onClose={() => setSheet(null)}
          onPick={id => pickChapter(id, sheet?.ids)} onBack={() => sheet && setSheet({ ...sheet, picked: null })}

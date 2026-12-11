@@ -17,6 +17,30 @@ test('plain wheel over the spiral scrolls the page', async ({ page }, testInfo) 
    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
 });
 
+test('a chapter preview stays card-free until clicked and Escape retains the pin', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/spiral?pin=daniel-2');
+   const drawing = page.getByRole('img', { name: /Time spiral/ });
+   await expect(drawing.locator('[tabindex="0"], [role="button"]')).toHaveCount(0);
+   const ring = drawing.locator('circle[r="6"][stroke="var(--select)"]').first();
+   const coords = await ring.evaluate(node => ({ x: Number(node.getAttribute('cx')), y: Number(node.getAttribute('cy')) }));
+   await page.getByRole('button', { name: 'Unpin Daniel 2' }).click();
+   await drawing.scrollIntoViewIfNeeded();
+   const point = await drawing.evaluate((node: SVGSVGElement, { x, y }) =>
+      new DOMPoint(x, y).matrixTransform(node.getScreenCTM()!).toJSON(), coords);
+   await page.mouse.move(point.x, point.y);
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+   await page.mouse.click(point.x, point.y);
+   const card = page.getByRole('dialog', { name: 'Daniel 2' });
+   await expect(card).toContainText('The statue dream');
+   await page.keyboard.press('Escape');
+   await expect(card).toHaveCount(0);
+   await expect(drawing).toBeFocused();
+   await expect(page).toHaveURL(url => url.searchParams.get('pin') === 'daniel-2');
+   await page.mouse.click(point.x, point.y);
+   await expect(card).toHaveCount(0);
+});
+
 test('the era list is reachable by Tab and Enter selects an era', async ({ page }, testInfo) => {
    // On a phone the labels live in the filters sheet: the legend toggle comes right before the eras.
    await (isMobileProject(testInfo)

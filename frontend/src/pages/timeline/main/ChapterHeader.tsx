@@ -8,6 +8,7 @@ import { formatRange } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import type { TimeScale } from '../../../timeline/scale/timeScale';
+import { ChartDetailsLink } from '../../../timeline/ui/ChartCard';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { markVisible, pinColors, rangeText } from './mainLayout';
@@ -40,7 +41,7 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
       {!narrow && <span>{chapter.written ? t('timeline.main.writtenOn', { date: rangeText(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>}
       {!narrow && chapter.refersTo?.map((r, i) => {
          const ref = referenceText(r, store, locale);
-         // A target with no name ("Period") shows only its dates, as on the card (design n-4).
+         // A target with no name ("Period") shows only its dates (design n-4).
          return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.named && <>{ref.name} </>}<small>{ref.date}</small></span>;
       })}
       {!narrow && state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
@@ -54,7 +55,7 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
          return <span key={id} className="main-reference"><i style={{ background: pinColors[i] }} />{name}
             {dates && <small className="main-pin-dates">{dates}</small>}
             <button type="button" className="main-mini" aria-label={t('timeline.main.unpin', { name })} onClick={() => onUnpin(id)}>×</button></span>;
-      })}</div>}
+      })}<ChartDetailsLink panelId="main-chapter-details" /></div>}
    </header>;
 }
 export function WhoSpeaksBar({ store, target, scale, windowed, book, onClear, onChapter }: {

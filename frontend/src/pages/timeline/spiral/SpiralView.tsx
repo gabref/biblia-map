@@ -104,7 +104,7 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
          <p>{t('timeline.notShown')}</p>}
       <div className="spiral-overview">
          {emptyChart ? <div className="spiral-well"><TimelineEmpty /></div> :
-            <SpiralChart {...{ store, layout, labels, era, chapter, summary, pinnedPerson, viewport }} onHover={setHovered}
+            <SpiralChart {...{ store, layout, labels, era, chapter, summary, pinnedChapter, pinnedPerson, viewport }} onHover={setHovered}
                onPerson={setPinnedPerson} onPick={narrow ? (kind, id) => setSheet({ kind, id }) : undefined} regionLabel={narrow ? t('timeline.spiral.title') : undefined} />}
          <aside className="spiral-side">
             <TimelineFilters count={filterCount(labels, pinnedPerson, store.set)}>{labelsPanel}</TimelineFilters>

@@ -383,20 +383,15 @@ test('Main keeps its selected event and stable plate clearance with pins after r
    const before = await laneY();
    const daniel = mark('daniel-2');
    await daniel.hover({ force: true });
-   const card = page.getByRole('tooltip');
-   await expect(card).toContainText('Daniel 2');
-   await expect.poll(async () => {
-      const box = (await card.boundingBox())!;
-      const plates = await chart.locator('.main-axis-plate[data-axis="1"] rect').evaluateAll(rects =>
-         rects.map(rect => rect.getBoundingClientRect().top));
-      return plates.length > 1 && box.y + box.height < Math.min(...plates);
-   }).toBe(true);
-   for (const id of ['daniel-2', 'jeremiah-25', 'ezekiel-1', 'haggai-1']) await mark(id).click({ force: true });
+   const card = page.locator('.tl-pop');
+   await expect(card).toHaveCount(0);
+   // This geometry sweep activates the dense marks directly. The marks are not keyboard targets.
+   for (const id of ['daniel-2', 'jeremiah-25', 'ezekiel-1', 'haggai-1']) await mark(id).dispatchEvent('click');
    await expect(page.locator('.main-pins button')).toHaveCount(4);
    expect(await laneY()).toBe(before);
    await expect(chart.locator('g.main-hit > rect[stroke="var(--gilt)"]')).toHaveCount(1);
    await mark('jeremiah-21').hover({ force: true });
-   await expect(card).toContainText('Jeremiah 21');
+   await expect(card).toHaveCount(0);
    const stacks = await chart.evaluate(svg => {
       const rects = (axis: number) => [...svg.querySelectorAll(`.main-axis-plate[data-axis="${axis}"] rect`)].map(r => r.getBoundingClientRect());
       const [writing, landing] = [rects(0), rects(1)];

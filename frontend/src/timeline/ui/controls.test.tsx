@@ -4,7 +4,7 @@ import { act, fireEvent, render, renderHook, screen } from '@testing-library/rea
 import { gripReach, PeriodStrip } from './PeriodStrip';
 import { Disclosure } from './Disclosure';
 import { ZoneHandles, useZoneWidths } from './ZoneHandles';
-import { useHoverCard } from './HoverCard';
+import { markAnchor, useChartCard } from './ChartCard';
 import { useYearLine } from './yearLine';
 import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout } from './YearFlag';
 import { ChartTable } from './ChartTable';
@@ -171,10 +171,13 @@ it('reports a hover or focus on a disclosure before it opens, to warm up its con
    expect(onIntent).toHaveBeenCalledTimes(2);
    expect(screen.queryByText('list')).toBeNull();
 });
-it('closes the hover card on click', () => {
-   const { result } = renderHook(() => useHoverCard<string>());
-   act(() => result.current.enter('a', 1, 2)); expect(result.current.card).not.toBeNull();
-   act(() => result.current.click()); expect(result.current.card).toBeNull();
+it('closes the chart card without changing its anchor', () => {
+   const { result } = renderHook(() => useChartCard<string>(null, () => true));
+   const anchor = markAnchor(document.createElement('button'));
+   act(() => result.current.open('a', anchor));
+   expect(result.current.card).toMatchObject({ item: 'a', anchor });
+   act(() => result.current.close());
+   expect(result.current.card).toBeNull();
 });
 
 it('restores zone widths and reserves the main minimum', () => {

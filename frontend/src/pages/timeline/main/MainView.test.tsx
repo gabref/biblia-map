@@ -34,7 +34,7 @@ it('restores a pin and target and keeps the chapter and prophecy list closed unt
    expect(list).toHaveAttribute('aria-expanded', 'false');
    expect(screen.getByText('2 chapters · 1 prophecy')).toBeVisible();
    await act(async () => { fireEvent.click(list); });
-   const chapter = await screen.findByRole('button', { name: 'Jeremiah 52' });
+   const chapter = await within(list.closest('.main-who')!).findByRole('button', { name: 'Jeremiah 52' });
    await act(async () => { fireEvent.click(chapter); });
    expect(header()).toHaveTextContent('Jeremiah 52');
 });
@@ -288,7 +288,7 @@ it('narrow: the controls move to the filters sheet and the zoom bar sits under t
    expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeInTheDocument();
 });
 
-it('narrow: a tap on a mark opens the selection sheet and closing it returns focus to the chart', async () => {
+it('narrow: a mouse click on a mark opens the selection sheet and closing it returns focus to the chart', async () => {
    mockNarrow();
    renderView('/timeline');
    await screen.findByRole('img', { name: /written/ });
@@ -313,12 +313,12 @@ it('narrow: a tap on a pinned chapter reopens its sheet and keeps the pin; the p
    await screen.findByRole('img', { name: /written/ });
    const mark = () => container.querySelector('[data-chapter="genesis-12"]')!;
    const pins = () => new URLSearchParams(location.search).get('pin');
-   fireEvent.click(mark());
+   fireEvent(mark(), new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
    expect(pins()).toBe('genesis-12');
    const sheet = await screen.findByRole('dialog', { name: 'Genesis 12' });
    fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
    expect(screen.queryByRole('dialog', { name: 'Genesis 12' })).toBeNull();
-   fireEvent.click(mark());
+   fireEvent(mark(), new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
    expect(await screen.findByRole('dialog', { name: 'Genesis 12' })).toBeVisible();
    expect(pins()).toBe('genesis-12');
    fireEvent.click(within(screen.getByRole('dialog', { name: 'Genesis 12' })).getByRole('button', { name: 'Close' }));
@@ -380,4 +380,22 @@ it('prints only the dates of a reference with no name in the header chip and the
    const refs = [...container.querySelectorAll('.main-detail-ref')].map(el => el.textContent ?? '');
    expect(refs.some(text => /2 B\.C\.E\.–70 C\.E\./.test(text))).toBe(true);
    expect(refs.join(' ')).not.toMatch(/Period/);
+});
+
+it('puts the details link on the pinned header, updating its labels on language change without a remount', async () => {
+   const { loadLocale, setLocale } = await import('../../../i18n');
+   await loadLocale('it');
+   const { container } = renderView('/timeline?pin=jeremiah-25');
+   const svg = await screen.findByRole('img', { name: /Jeremiah 25/ });
+   const header = container.querySelector<HTMLElement>('.main-chapter-header')!;
+   expect(within(header).getByRole('link', { name: 'Details below ↓' })).toBeVisible();
+   try {
+      act(() => setLocale('it'));
+      const link = await within(header).findByRole('link', { name: 'Dettagli sotto ↓' });
+      expect(within(header).getByText('Geremia 25', { selector: 'strong' })).toBeVisible();
+      expect(screen.getByRole('img', { name: /Geremia 25/ })).toBe(svg);
+      fireEvent.click(link);
+      expect(container.querySelector('#main-chapter-details h2')).toHaveFocus();
+      expect(screen.queryByRole('dialog')).toBeNull();
+   } finally { act(() => setLocale('en')); }
 });

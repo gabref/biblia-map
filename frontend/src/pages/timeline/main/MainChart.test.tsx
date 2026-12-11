@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { readyStore, mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
@@ -86,24 +86,40 @@ it('selects and deselects an event and picks years or future on the axis', async
    fireEvent.click(container.querySelector('[data-axis-hit]')!, { clientX: 1100 });
    expect(props.onTarget).toHaveBeenLastCalledWith({ kind: 'future' });
 });
-it('shows a dated hover card only until leave or click', async () => {
-   await renderChart();
+it('does not open a card for an event whose full name is drawn', async () => {
+   const { props, rerender } = await renderChart();
    const event = screen.getByText('Fall of Jerusalem');
    fireEvent.pointerEnter(event);
-   expect(screen.getByRole('tooltip')).toHaveTextContent('607 B.C.E.');
-   fireEvent.pointerLeave(event);
-   expect(screen.queryByRole('tooltip')).toBeNull();
-   fireEvent.pointerEnter(event);
+   expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.click(event);
-   expect(screen.queryByRole('tooltip')).toBeNull();
+   expect(props.onTarget).toHaveBeenCalledWith({ kind: 'event', id: 'fall-of-jerusalem' });
+   rerender(<MainChart {...props} target={{ kind: 'event', id: 'fall-of-jerusalem' }} />);
+   expect(screen.queryByRole('dialog')).toBeNull();
 });
 it('ignores a touch "hover": no card and no chapter focus before the tap', async () => {
    const { container, props } = await renderChart();
    fireEvent.pointerEnter(screen.getByText('Fall of Jerusalem'), { pointerType: 'touch' });
-   expect(screen.queryByRole('tooltip')).toBeNull();
+   expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.pointerEnter(container.querySelector('[data-chapter]')!, { pointerType: 'touch' });
    expect(props.onHover).not.toHaveBeenCalled();
 });
+it('does not open a chapter card even for an unverified writing date', async () => {
+   const { container, props, rerender } = await renderChart({}, store => {
+      const get = store.get.bind(store);
+      vi.spyOn(store, 'get').mockImplementation(id => {
+         const entry = get(id);
+         return id === 'revelation-1' && entry?.kind === 'chapter'
+            ? { ...entry, row: { ...entry.row, written: { ...year(96), confidence: 'unverified' } } } : entry;
+      });
+   });
+   const mark = container.querySelector('[data-chapter="revelation-1"]')!;
+   fireEvent.pointerEnter(mark);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   fireEvent.click(mark);
+   rerender(<MainChart {...props} pins={['revelation-1']} />);
+   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
 it('labels a focused curve ending in a closed zone', async () => {
    await renderChart({ focus: 'daniel-2', widths: { ...defaultWidths, future: 0 } });
    expect(screen.getAllByText(/\(hidden\)$/).length).toBeGreaterThan(0);
@@ -183,14 +199,6 @@ it('scrolls on a plain wheel, zooms with Ctrl, and keeps a pinned year until rel
    fireEvent.click(svg, { clientX: 330 });
    expect(screen.queryByText('year pinned · click to release')).toBeNull();
    expect(onClear).not.toHaveBeenCalled();
-});
-
-it('dismisses the hover card when zooming its mark out of the chart', async () => {
-   const { props, rerender } = await renderChart();
-   fireEvent.pointerEnter(screen.getByText('Fall of Jerusalem'));
-   expect(screen.getByRole('tooltip')).toBeVisible();
-   rerender(<MainChart {...props} window={[20, 45]} />);
-   expect(screen.queryByRole('tooltip')).toBeNull();
 });
 
 it.each([true, false])('lands fulfilment periods on their designated end of the bar (modern open: %s)', async open => {
@@ -401,13 +409,15 @@ it('narrow: a tap near a chapter mark resolves to the marks within 22px, nearest
    expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
    expect(onClear).not.toHaveBeenCalled();
    // A tap right on a mark goes through the same resolution.
-   fireEvent.click(container.querySelector('[data-chapter="genesis-12"]')!, { detail: 1, clientX: x, clientY: y });
+   const mark = container.querySelector('[data-chapter="genesis-12"]')!;
+   fireEvent.pointerDown(mark, { pointerType: 'touch' });
+   fireEvent.click(mark, { detail: 1, clientX: x, clientY: y });
    expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
    expect(props.onPin).not.toHaveBeenCalled();
    // Far from every mark the tap clears, as before.
    fireEvent.click(svg, { detail: 1, clientX: x, clientY: y + 120 });
    expect(onClear).toHaveBeenCalledTimes(1);
-   // Keyboard activation (no position) pins the mark itself.
+   // A subsequent mouse click picks the exact mark.
    fireEvent.click(container.querySelector('[data-chapter="genesis-12"]')!);
    expect(props.onPin).toHaveBeenLastCalledWith('genesis-12');
 });
@@ -467,22 +477,20 @@ it('updates the focus overlay and leaves unrelated chapter marks untouched', asy
    observer.disconnect();
 });
 
-it('names the focus and pinned marks beside them and opens a chapter hover card only while hovering', async () => {
-   const { container } = await renderChart({ pins: ['daniel-2'] });
+it('preserves chapter previews and pointer pinning without a card or a new keyboard stop', async () => {
+   const { container, props } = await renderChart({ pins: ['daniel-2'] });
    expect(container.querySelector('[data-chapter-label="jeremiah-25"]')).toHaveTextContent('Jer 25');
    expect(container.querySelector('[data-chapter-label="daniel-2"]')).toHaveTextContent('Dan 2');
+   const svg = screen.getByRole('img', { name: /written/ });
+   expect(svg.querySelector('[tabindex="0"]:not([role="separator"]), [role="button"]')).toBeNull();
    const mark = container.querySelector('[data-chapter="jeremiah-25"]')!;
    fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
-   const card = screen.getByRole('tooltip');
-   expect(card).toHaveTextContent('Jeremiah 25');
-   expect(card).toHaveTextContent(/written .*B\.C\.E\./);
-   expect(card).toHaveTextContent('Click to pin');
-   expect(card).toHaveTextContent('→');
-   fireEvent.pointerLeave(mark, { pointerType: 'mouse', clientX: 40, clientY: 40 });
-   expect(screen.queryByRole('tooltip')).toBeNull();
-   fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
+   expect(props.onHover).toHaveBeenLastCalledWith('jeremiah-25');
+   fireEvent.keyDown(mark, { key: 'Enter' });
+   expect(props.onPin).not.toHaveBeenCalled();
    fireEvent.click(mark);
-   expect(screen.queryByRole('tooltip')).toBeNull();
+   expect(props.onPin).toHaveBeenCalledExactlyOnceWith('jeremiah-25');
+   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
 it('coarse pointer at 1,200px: a tap beside a chapter mark pins the nearest chapter (code I-6)', async () => {
@@ -519,11 +527,20 @@ it('starts a fulfilment row’s text after its own span bar (code m-5)', async (
    expect(Number(text.getAttribute('x'))).toBeGreaterThanOrEqual(scale.x(-536)! + 9);
 });
 it('prints a world power’s short name in its band and keeps the full name for the card (M-10)', async () => {
-   const { container } = await renderChart({ window: [-660, -520] });
+   const { container, props, rerender } = await renderChart({ window: [-660, -520] });
    const band = container.querySelector('[data-group-band="babylonian-empire"]')!;
    expect(band).toHaveTextContent(/^Babylon$/);
    fireEvent.pointerEnter(band.closest('g')!, { pointerType: 'mouse' });
-   expect(screen.getByRole('tooltip')).toHaveTextContent(/Babylonian Empire/);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   act(() => {
+      fireEvent.click(band);
+      rerender(<MainChart {...props} target={{ kind: 'group', id: 'babylonian-empire' }} />);
+   });
+   const card = await screen.findByRole('dialog', { name: 'Babylonian Empire' });
+   expect(card).toHaveTextContent('Babylonian Empire');
+   fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+   expect(card).not.toBeInTheDocument();
+   expect(props.onTarget).toHaveBeenCalledTimes(1);
 });
 it('touch: hides the flag’s hint and head while the year chip covers them, and shows it again once the chart scrolls away (design r4-4)', async () => {
    vi.stubGlobal('matchMedia', (query: string) => ({

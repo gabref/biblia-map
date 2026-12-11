@@ -104,3 +104,5 @@
 @media (max-width: 760px), (pointer: coarse) {
    :is(.spiral-panel, .spiral-chapter) .tl-seg button { min-width: var(--tap-min); }
 }
+
+/* The batched dots share one keyboard target, whose ring is only visible while navigating them. */

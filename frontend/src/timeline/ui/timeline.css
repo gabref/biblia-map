@@ -31,10 +31,21 @@
 .tl-table { border-collapse: collapse; width: 100%; text-align: start; }
 .tl-table :is(td, th) { height: 32px; padding-inline: 8px; border-bottom: 1px solid var(--line); }
 .tl-pop {
-   position: fixed; z-index: var(--z-tooltip); pointer-events: none; max-width: min(320px, calc(100vw - 16px)); background: var(--surface-raised);
-   color: var(--ink); padding: 12px; border-radius: 10px; box-shadow: var(--shadow-2); overflow-wrap: anywhere;
+   position: fixed; z-index: var(--z-tooltip); width: max-content; max-width: min(320px, calc(100vw - 16px)); background: var(--surface-raised);
+   color: var(--ink); padding: 12px 40px 12px 12px; border-radius: 10px; box-shadow: var(--shadow-2); overflow-wrap: anywhere;
 }
-.tl-pop-anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.tl-pop-close {
+   position: absolute; top: 4px; right: 4px; display: grid; place-items: center;
+   width: 24px; height: 24px; border-radius: 4px;
+}
+.tl-pop-close > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; }
+.tl-pop-close:hover > span { background: var(--surface-hover); }
+.tl-pop-details { display: block; margin-top: 4px; text-decoration: underline; }
+.tl-card-panel { scroll-margin-top: calc(var(--topbar-h) + 12px); }
+@media (pointer: coarse) {
+   .tl-pop { padding-right: 56px; }
+   .tl-pop-close { top: 0; right: 0; width: 44px; height: 44px; }
+}
 .tl-legend { gap: 6px 12px; font-size: var(--text-sm); }
 .tl-legend span, .tl-review-mark { display: inline-flex; align-items: center; gap: 4px; }
 .tl-legend i { width: 8px; height: 8px; }

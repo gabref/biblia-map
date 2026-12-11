@@ -360,7 +360,7 @@ it('a tablet or touch laptop (coarse pointer, wider than a phone) gets the phone
    expect(container.querySelector('.gen-viewbar')).toBeNull();
 });
 
-it('phone: every drawn name and pill label is 11px on screen; an overview keeps only highlighted names', async () => {
+it('phone: every drawn name and pill count is 11px on screen; the overview declutters pill counts', async () => {
    mockPhone();
    mockTimelineFetch();
    renderView('sel=paul');
@@ -373,7 +373,7 @@ it('phone: every drawn name and pill label is 11px on screen; an overview keeps 
       const drawn = sizes();
       for (const size of drawn) expect(size).toBeCloseTo(11, 6);
       if (28 * k() < 11 * 1.2) {
-         expect(svg.querySelectorAll('.gen-person:not(.gen-lit) text, .gen-pill text')).toHaveLength(0);
+         expect(svg.querySelectorAll('.gen-pill text')).toHaveLength(0);
          expect(svg.querySelectorAll('.gen-person.gen-lit text').length).toBeGreaterThan(1);
          overview = true;
       }
@@ -440,7 +440,7 @@ it('works out the opening view once, not again on a re-render (review I-1)', () 
    expect(vi.mocked(openView).mock.calls.length).toBe(calls);
 });
 
-it('the overview keeps every highlighted name and leaves out unlit names (design re-review m-9)', () => {
+it('the overview keeps the selected name and endpoints before trying others', () => {
    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
       return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 700, 500) : new DOMRect();
    });
@@ -452,16 +452,16 @@ it('the overview keeps every highlighted name and leaves out unlit names (design
    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
    expect(parseInt(document.querySelector('.gen-zoom')!.textContent!)).toBeLessThan(60);
    const names = [ ...document.querySelectorAll('.gen-person text') ].map(text => text.textContent);
-   expect(names).toEqual([ 'Name a', 'Name b', 'Name c', 'Name d' ]);
+   expect(names).toEqual([ 'Name a', 'Name b', 'Name d', 'Name off' ]);
 });
 
-it('keeps clear of a forced overview name even when it overlaps another forced one (round 5 re-review m-r5-2)', () => {
+it('flips an endpoint label to clear the selected label without overlapping', () => {
    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
       return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 700, 500) : new DOMRect();
    });
    const node = (id: string, row: number, y: number) => ({ id, person: { ...people.people[0], name: { en: 'Name ' + id } }, row, lane: 0,
       x: 100, y, onTimeline: true, lit: true });
-   // Main's m-9 fixture: D is selected and last, A first. B overlaps A, but is now forced too.
+   // D is selected and last, A first. The default right-hand label for A would overlap D.
    const nodes = [ node('a', 0, 610), node('b', 1, 625), node('d', 3, 600) ];
    render(<TreeCanvas layout={{ width: 800, height: 2000, colW: 150, rowH: 30, nodes, links: [], pills: [], runs: [], spouses: [] }}
       selected="d" name="Name d" summary="Overview" select={vi.fn()} toggleRun={vi.fn()} />);
@@ -473,12 +473,12 @@ it('keeps clear of a forced overview name even when it overlaps another forced o
    expect(screen.getByText('Name a', { selector: 'text' })).toHaveAttribute('text-anchor', 'end');
 });
 
-it('tries the highlighted short name, then right-aligns it on the left when both right labels collide', () => {
+it('tries short names for unhighlighted dots and flips to the left when needed', () => {
    const node = (id: string, x: number, y: number, lit: boolean) => ({
       id, x, y, row: y / 28, lane: x / 104, lit, onTimeline: true,
       person: { ...people.people[0], name: { en: 'Alexander (with a long name)' }, short: { en: id } },
    });
-   const nodes = [node('Alex', 100, 28, true), node('a-dot', 170, 28, false),
+   const nodes = [node('Alex', 100, 28, false), node('a-dot', 170, 28, false),
       node('Lex', 100, 56, true), node('b-dot', 125, 56, false), node('selected', 100, 84, true)];
    render(<TreeCanvas layout={{ width: 800, height: 140, colW: 104, rowH: 28, nodes, links: [], pills: [], runs: [], spouses: [] }}
       selected="selected" name="Selected" summary="Short names" select={vi.fn()} toggleRun={vi.fn()} />);
@@ -505,4 +505,26 @@ it('closes only the union of the merged pill activated from the canvas', async (
    fireEvent.click(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }));
    for (const id of ['First', 'Second']) expect(chart.queryByText(id, { selector: 'title' })).toBeNull();
    expect(chart.getByText('OtherRun', { selector: 'title' })).toBeInTheDocument();
+});
+
+it('draws reciprocal named stubs for a highlighted long link and uses the person selection action', () => {
+   const node = (id: string, lane: number, x: number, row: number) => ({
+      id, x, row, lane, y: 26 + row * 28, onTimeline: true, lit: true,
+      person: { ...people.people[0], name: { en: id }, short: { en: id } },
+   });
+   const nodes = [node('Rahab', 4, 570, 0), node('Boaz', 0, 130, 1)];
+   const select = vi.fn();
+   const { container } = render(<TreeCanvas layout={{ width: 800, height: 140, colW: 110, rowH: 28, nodes,
+      links: [{ from: 'Rahab', to: 'Boaz', kind: 'legal', via: 'parent', hiddenCount: 0, dash: '3 2', lit: true }],
+      pills: [], runs: [], spouses: [] }} selected="Boaz" name="Boaz" summary="Named stubs" select={select} toggleRun={vi.fn()} />);
+   const paths = [...container.querySelectorAll('.gen-stub.gen-lit path')];
+   expect(paths).toHaveLength(2);
+   for (const p of paths) {
+      expect(p).toHaveAttribute('stroke-dasharray', '3 2');
+      const [x, y, a, b] = p.getAttribute('d')!.match(/-?[\d.]+/g)!.map(Number);
+      expect(Math.hypot(a - x, b - y)).toBeCloseTo(24);
+   }
+   fireEvent.keyDown(screen.getByRole('button', { name: 'Rahab' }), { key: 'Enter' });
+   fireEvent.click(screen.getByRole('button', { name: 'Boaz' }));
+   expect(select.mock.calls).toEqual([['Rahab'], ['Boaz']]);
 });

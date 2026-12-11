@@ -8,7 +8,7 @@ export interface TreeNode {
    id: string; person: Person; row: number; lane: number; x: number; y: number; onTimeline: boolean; lit: boolean;
 }
 export interface TreeLink {
-   from: string; to: string; kind: DescentKind; via: 'parent' | 'ancestor'; d: string; dash: string; lit: boolean; hiddenCount: number; detour?: boolean;
+   from: string; to: string; kind: DescentKind; via: 'parent' | 'ancestor'; dash: string; lit: boolean; hiddenCount: number;
 }
 export interface TreePill {
    id: string; x: number; y: number; w: number; label: string; kind: 'gap' | 'hidden' | 'close'; run: string[];
@@ -16,12 +16,15 @@ export interface TreePill {
    title: string; listText?: string;
    /** The people the run lies between: `parent` above it, `child` below. */
    child: string; parent: string; dash: string; side?: boolean; after?: TreePill;
+   /** Parents represented by this canvas marker (including the revealed parent for a close control). */
+   parents?: string[];
 }
 export interface TreeLayout {
    width: number; height: number; rowH: number; colW: number; nodes: TreeNode[]; links: TreeLink[]; pills: TreePill[];
+   ends?: readonly [string, string];
    /** Individual list entries, before grouping the canvas controls by child. */
    runs: TreePill[];
-   spouses: Array<{ a: string; b: string; d: string }>;
+   spouses: Array<{ a: string; b: string }>;
 }
 interface Options {
    selected: string; level: Level; highlight: Highlight; line: Lineage | null; open: ReadonlySet<string>; locale?: Locale;
@@ -183,7 +186,6 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
       children.set(id, own);
    }
    const reserved = new Map<number, Set<number>>();
-   const occupied = new Map<number, Set<number>>();
    const placed = new Set<string>();
    function place(start: string, preferred: number) {
       const pending = [{ id: start, preferred }];
@@ -207,8 +209,6 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
          for (const node of chain) {
             placed.add(node.id);
             node.lane = lane;
-            const lanes = occupied.get(node.row) ?? new Set<number>();
-            occupied.set(node.row, lanes.add(lane));
             (children.get(node.id) ?? []).slice(1).forEach(({ to }, i) => branches.push({ id: to, preferred: lane + i + 1 }));
          }
          pending.push(...branches.reverse());
@@ -237,48 +237,6 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
    const lanes = [...new Set([...nodes.values()].map(n => n.lane))].sort((a, b) => a - b);
    const compact = new Map(lanes.map((lane, i) => [lane, i]));
    for (const n of nodes.values()) n.lane = compact.get(n.lane)!;
-   for (const [row, cells] of occupied) occupied.set(row, new Set([...cells].map(lane => compact.get(lane)!)));
-   return occupied;
-}
-
-// Descent curves use a vertical tangent at both ends. Test their x range through
-// each occupied row's dot/ring band, including the rows at the ends of the link.
-const clearance = 11;
-function descent(a: TreeNode, b: TreeNode, occupied: Map<number, Set<number>>, inset: number, colW: number, rowH: number) {
-   const top = a.y <= b.y ? a : b, bottom = top === a ? b : a;
-   const mid = (a.y + b.y) / 2;
-   function xAt(y: number) {
-      if (y <= top.y) return top.x;
-      if (y >= bottom.y) return bottom.x;
-      const v = (y - top.y) / (bottom.y - top.y);
-      if (a.x === b.x) return a.x;
-      let lo = 0, hi = 1;
-      for (let i = 0; i < 16; i++) {
-         const t = (lo + hi) / 2;
-         if (t * (1.5 + t * (t - 1.5)) < v) lo = t;
-         else hi = t;
-      }
-      const t = (lo + hi) / 2;
-      return top.x + (bottom.x - top.x) * t * t * (3 - 2 * t);
-   }
-   for (let row = top.row; row <= bottom.row; row++) {
-      const lanes = occupied.get(row);
-      if (!lanes) continue;
-      const y = top.y + (row - top.row) * rowH;
-      const x1 = xAt(y - clearance), x2 = xAt(y + clearance);
-      const first = Math.ceil((Math.min(x1, x2) - inset - clearance) / colW);
-      const last = Math.floor((Math.max(x1, x2) - inset + clearance) / colW);
-      for (let lane = first; lane <= last; lane++) {
-         if (!lanes.has(lane) || (row === a.row && lane === a.lane) || (row === b.row && lane === b.lane)) continue;
-         // Use the space between dots and rows. Keep the route just beside a
-         // same-lane segment so the trunk still reads as a single vertical line.
-         const step = (Math.sign(b.y - a.y) || -1) * rowH / 2;
-         const gutter = a.x + (b.x < a.x ? -18 : 18);
-         const departure = a.y + step, arrival = a.y === b.y ? departure : b.y - step;
-         return { detour: true, d: `M${a.x},${a.y}V${departure}H${gutter}V${arrival}H${b.x}V${b.y}` };
-      }
-   }
-   return { d: `M${a.x},${a.y}C${a.x},${mid},${b.x},${mid},${b.x},${b.y}` };
 }
 
 export function treeLayout(people: People, options: Options): TreeLayout {
@@ -306,7 +264,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
          .every((id, i) => line!.path[position + i + 1] === id);
    }
    generations(nodes, up, down);
-   const occupied = assignLanes(people, nodes, options, up, down, onLine);
+   assignLanes(people, nodes, options, up, down, onLine);
    const list = [...nodes.values()];
    const lanes = Math.max(0, ...list.map(n => n.lane)) + 1;
    const maxRow = Math.max(0, ...list.map(n => n.row));
@@ -319,7 +277,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       const title = kind === 'hidden' ? translate(locale, 'timeline.genealogy.hidden', { count }) : label;
       return { kind, run: edge.run, child: edge.to, parent: edge.from, label, title, w: kind === 'hidden' ? 32 : 24,
          x: 0, y: 26 + child.row * rowH - yOffset, id: [kind, edge.from, edge.to, runs.length].join('/'),
-         dash: edge.kind === 'legal' ? '3 2' : 'none' };
+         dash: edge.kind === 'legal' ? '3 2' : 'none', parents: [kind === 'close' ? edge.run[0] : edge.from] };
    }
    const gaps = new Map<string, TreePill>();
    for (const edge of edges) {
@@ -356,7 +314,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       const counts = [...unique.values()].map(p => p.label).join(' / ');
       const label = counts.length <= 9 ? counts : `${first.kind === 'close' ? '−' : '+'}${run.length}…`;
       return { ...first, label, title: group.map(p => p.title).join(' / '),
-         w: Math.max(first.w, label.length * 6 + 8), run,
+         w: Math.max(first.w, label.length * 6 + 8), run, parents: group.flatMap(p => p.parents ?? [p.parent]),
          dash: group.every(p => p.dash !== 'none') ? first.dash : 'none' };
    }
    const byChild = new Map<string, TreePill[]>();
@@ -404,7 +362,6 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    for (const edge of edges) {
       const a = nodes.get(edge.from)!, b = nodes.get(edge.to)!;
       links.push({ from: a.id, to: b.id, via: edge.via, kind: edge.kind, hiddenCount: edge.run.length,
-         ...descent(a, b, occupied, inset, colW, rowH),
          dash: edge.kind === 'legal' ? '3 2' : 'none', lit: line ? onLine(edge) : a.lit && b.lit });
    }
    const spouses: TreeLayout['spouses'] = [];
@@ -412,16 +369,10 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       for (const id of a.person.spouses) {
          const b = nodes.get(id);
          if (!b || b.lane <= a.lane || b.row !== a.row || b.lane - a.lane > 2) continue;
-         const between = b.lane - a.lane === 2 && occupied.get(a.row)?.has(a.lane + 1);
-         const d = [-2, 2].map(off => {
-            const y = a.y + off;
-            const end = between ? `Q${(a.x + b.x) / 2} ${y - rowH} ${b.x} ${y}` : `H${b.x}`;
-            return `M${a.x} ${y} ${end}`;
-         }).join(' ');
-         spouses.push({ a: a.id, b: b.id, d });
+         spouses.push({ a: a.id, b: b.id });
       }
    }
-   return { width, height: 26 + maxRow * rowH + 30, rowH, colW, nodes: list, links, pills, runs, spouses };
+   return { width, height: 26 + maxRow * rowH + 30, rowH, colW, nodes: list, links, pills, runs, spouses, ends: line ? [line.from, line.to] : undefined };
 }
 
 export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }): { fit: number; min: number; max: number } {
@@ -533,35 +484,6 @@ export function twinRuns(pills: readonly Pick<TreePill, 'id' | 'parent' | 'child
       }
    }
    return out;
-}
-
-interface PillBox { left: number; w: number; y: number; fixed?: boolean }
-/**
- * Place fixed child anchors first. Auxiliary markers may move right to make room.
- * When a marker cannot fit close to its link at this zoom, the list still exposes the run.
- */
-export function packPills(pills: readonly PillBox[], names: ReadonlyArray<{ left: number; right: number; top: number; bottom: number }>,
-   height: number, gap = 4, maxShift = Infinity): Array<number | null> {
-   const order = pills.map((_, i) => i).sort((a, b) => Number(!!pills[b].fixed) - Number(!!pills[a].fixed) || pills[a].left - pills[b].left);
-   const placed: Array<{ left: number; right: number; top: number; bottom: number }> = [];
-   const lefts: Array<number | null> = pills.map(p => p.left);
-   for (const i of order) {
-      const { w, y } = pills[i], top = y - height / 2, bottom = y + height / 2;
-      const obstacles = [ ...placed.map(box => ({ ...box, pad: gap })),
-         ...names.map(box => ({ ...box, pad: pills[i].fixed ? 0 : gap })) ].filter(box => box.bottom > top && box.top < bottom);
-      let left = pills[i].left;
-      for (let moved = true, guard = 0; moved && guard < 50; guard++) {
-         moved = false;
-         for (const box of obstacles) if (box.right + box.pad > left && box.left - box.pad < left + w) {
-            left = box.right + box.pad;
-            moved = true;
-         }
-      }
-      if (left - pills[i].left > (pills[i].fixed ? 0 : maxShift)) { lefts[i] = null; continue; }
-      lefts[i] = left;
-      placed.push({ left, right: left + w, top, bottom });
-   }
-   return lefts;
 }
 
 /**

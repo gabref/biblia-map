@@ -195,3 +195,61 @@ test('real data: highlighted labels, same-lane runs and side pills read correctl
       if (selected === 'jesus') expect(labels.some(node => node.title !== node.label)).toBe(true);
    }
 });
+
+test('real data: a highlighted named stub picks the far person like their dot', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=david');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   const mobile = isMobileProject(testInfo);
+   await scrollTreeSection(canvas, mobile);
+   const stub = canvas.locator('.gen-stub.gen-lit').filter({
+      has: page.locator('path[data-from="boaz"][data-to="rahab"]'),
+   });
+   await expect(stub).toHaveAccessibleName('Rahab');
+   await expect(stub.locator('text')).toHaveText('Rahab ↗');
+   if (mobile) await stub.locator('text').tap();
+   else await stub.press('Enter');
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'rahab');
+   await expect(dotFor(canvas, 'Rahab').locator('..').locator('.gen-halo')).toBeAttached();
+});
+
+test('real data: highlighted names remain disjoint through the zoom ladder and Whole tree', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   for (const id of ['david', 'jesus']) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + id);
+      const canvas = page.locator('.gen-viewport');
+      await expect(canvas.locator('.gen-halo')).toBeAttached();
+      await scrollTreeSection(canvas, isMobileProject(testInfo));
+      const zoomOut = page.getByRole('button', { name: 'Zoom out' });
+      const measure = () => canvas.evaluate(el => {
+         const box = el.getBoundingClientRect();
+         const names = [...el.querySelectorAll('.gen-person text, .gen-stub text')].map(n => n.getBoundingClientRect())
+            .filter(r => r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom);
+         return names.reduce((count, a, i) => count + names.slice(i + 1).filter(b =>
+            Math.min(a.right, b.right, box.right) > Math.max(a.left, b.left, box.left) &&
+            Math.min(a.bottom, b.bottom, box.bottom) > Math.max(a.top, b.top, box.top)).length, 0);
+      });
+      for (let step = 0; step < 7; step++) {
+         expect(await measure(), id + ' step ' + step).toBe(0);
+         if (await zoomOut.isDisabled()) break;
+         await zoomOut.click();
+      }
+      await page.getByRole('button', { name: 'Whole tree' }).click();
+      expect(await measure(), id + ' Whole tree').toBe(0);
+   }
+});
+
+test('real data: Whole tree keeps the two explicit lineage endpoints labelled', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await page.goto('/timeline/genealogy?line=adam-to-jacob', { waitUntil: 'domcontentloaded' });
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, isMobileProject(testInfo));
+   await page.getByRole('button', { name: 'Whole tree' }).click();
+   for (const name of ['Adam', 'Jacob']) {
+      const label = dotFor(canvas, name).locator('..').locator('text');
+      await expect(label).toHaveText(name);
+      await expectInside(canvas, label);
+   }
+});

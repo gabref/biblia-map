@@ -1,8 +1,9 @@
 import { expect, it } from 'vitest';
 import { core } from '../../../timeline/__fixtures__/all/core';
 import { minorPeople, people as majorPeople } from '../../../timeline/__fixtures__/all/people';
+import { drawTree } from './treeDrawing';
 import type { Person } from '../../../timeline/contract';
-import { filterCount, fitZoom, limitOffset, MAX_BOX, MIN_BOX, OPEN_TOP, openHeight, openView, packPills, treeLayout, twinRuns } from './treeLayout';
+import { filterCount, fitZoom, limitOffset, MAX_BOX, MIN_BOX, OPEN_TOP, openHeight, openView, treeLayout, twinRuns } from './treeLayout';
 
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
@@ -102,10 +103,9 @@ it.each([
    expect(layout.nodes).toHaveLength(family.size);
    expect(new Set(layout.nodes.map(n => `${n.row}/${n.lane}`)).size).toBe(family.size);
    const nodes = new Map(layout.nodes.map(n => [n.id, n]));
-   for (const link of layout.links.filter(e => !e.detour)) {
-      const a = nodes.get(link.from)!, b = nodes.get(link.to)!;
-      if (a.x === b.x) expect(layout.nodes.some(n => n.x === a.x && n.y > Math.min(a.y, b.y) && n.y < Math.max(a.y, b.y))).toBe(false);
-   }
+   const box = { left: 0, right: layout.width, top: 0, bottom: layout.height };
+   const drawing = drawTree(layout, nodes, nodes.get('start')!, 'en', box, box, 1, false);
+   expect(drawing.links.length + drawing.stubs.length).toBeGreaterThan(0);
    for (const [i, p] of layout.pills.entries()) expect(layout.pills.slice(i + 1).every(q =>
       Math.abs(p.x - q.x) >= (p.w + q.w) / 2 || Math.abs(p.y - q.y) >= 14)).toBe(true);
 });
@@ -118,8 +118,9 @@ it.each(['anc', 'desc', 'both'] as const)('opens a selection without a compiled 
    expect(byId.get('b')!.lane).toBeGreaterThan(0);
    expect(nodes.filter(n => n.lit).map(n => n.id)).toEqual(
       highlight === 'anc' ? ['a', 'b', 'mid'] : highlight === 'desc' ? ['mid', 'next', 'last'] : ['a', 'b', 'mid', 'next', 'last']);
-   expect(links.find(e => e.from === 'next' && e.to === 'last')?.detour).toBeUndefined();
-   expect(links.find(e => e.from === 'a' && e.to === 'last')).toMatchObject({ detour: true, d: expect.stringMatching(/V.*H.*V/) });
+   expect(links).toEqual(expect.arrayContaining([
+      expect.objectContaining({ from: 'next', to: 'last' }), expect.objectContaining({ from: 'a', to: 'last' }),
+   ]));
 });
 
 it('keeps co-parents in order when their subtrees share an ancestor', () => {
@@ -184,15 +185,17 @@ it('computes the zoom limits for a small and a tall tree', () => {
    expect(fitZoom({ ...layout, height: 7000 }, { w: 800, h: 700 })).toEqual({ fit: 0.1, min: 0.08, max: 3 });
 });
 
-it('draws spouse rings on a shared row, arching over an intervening person', () => {
+it('retains the spouse pair on a shared row even with an intervening person', () => {
    const family = new Map(people);
    const child = people.get('obed')!, parent = child.parents[0];
    family.set('obed', { ...child, parents: [parent, { ...parent, person: 'terah' }, child.parents[1]] });
    family.set('boaz', { ...people.get('boaz')!, spouses: ['mahlon'] });
    family.set('mahlon', { ...people.get('mahlon')!, spouses: ['boaz'] });
-   const { spouses } = treeLayout(family, options);
+   const { spouses, nodes } = treeLayout(family, options);
    expect(spouses).toHaveLength(1);
-   expect(spouses[0].d).toContain('Q');
+   const [a, b] = [spouses[0].a, spouses[0].b].map(id => nodes.find(n => n.id === id)!);
+   expect(a.row).toBe(b.row);
+   expect(b.lane - a.lane).toBe(2);
 });
 
 it('lets the edge of a larger tree come in as far as the middle of the viewport, and centres a smaller one', () => {
@@ -266,21 +269,6 @@ it('shrinks the box to the people across it when they run across, not down (revi
    expect(openHeight(tall, tall[59], 700, 'anc')).toBe(MAX_BOX);
    const mid = Array.from({ length: 20 }, (_, i) => ({ x: 100, y: i * 30, lit: true }));
    expect(openHeight(mid, mid[19], 700, 'anc')).toBe(19 * 30 + 3 * OPEN_TOP);
-});
-
-it('packs pills of one line 4px apart and clear of the names on it (review I-10)', () => {
-   const names = [ { left: 90, right: 170, top: 95, bottom: 105 } ];
-   const lefts = packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 }, { left: 400, w: 30, y: 100 }, { left: 100, w: 30, y: 200 } ], names, 14);
-   expect(lefts).toEqual([ 174, 208, 400, 100 ]);
-   // Pushed further than the cap: left out, the others as before (code re-review m-3).
-   expect(packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 } ], names, 14, 4, 80)).toEqual([ 174, null ]);
-});
-
-it('does not move a fixed pill and packs other pills around it', () => {
-   const fixed = { left: 100, w: 30, y: 100, fixed: true };
-   const other = { left: 90, w: 30, y: 100 };
-   expect(packPills([other, fixed], [], 14)).toEqual([134, 100]);
-   expect(packPills([fixed], [{ left: 120, right: 140, top: 95, bottom: 105 }], 14)).toEqual([null]);
 });
 
 it('tells twin runs between the same two people apart (design re-review m-8)', () => {

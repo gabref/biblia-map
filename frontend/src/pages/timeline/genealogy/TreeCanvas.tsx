@@ -8,12 +8,13 @@ import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
-import { textWidth } from '../../../timeline/scale/packing';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { LegendDisclosure } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
-import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, packPills, type Highlight, type TreeLayout, type TreeNode, type TreePill } from './treeLayout';
+import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, type Highlight, type TreeLayout, type TreePill } from './treeLayout';
+
+import { drawTree, type MeasureName } from './treeDrawing';
 
 interface TreeCoverage { left: number; right: number; top: number; bottom: number }
 function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): TreeCoverage {
@@ -37,12 +38,8 @@ const legend = ['blood', 'legal', 'gapBlood', 'gapLegal'] as const;
  * takes every touch would trap the page's scroll on a tablet (design 1.2, 5.11).
  */
 const PHONE = '(max-width: 760px), (pointer: coarse)';
-/** The phone tree's label size on screen, at every zoom (design 1.3). */
-const PHONE_FONT = 11;
 /** Phones and touch: the pills that open or close generations get a 44px target. */
 const TAP = '(max-width: 760px), (pointer: coarse)';
-/** Below this zoom (desktop) the tree is an overview: no pills, only the highlighted names, whole (review m-9). */
-const OVERVIEW = 0.6;
 function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): React.ReactElement {
    const t = useT(), locale = useLocale();
    const rows = useMemo(() => {
@@ -79,6 +76,27 @@ export function TreeCanvas(props: Props): React.ReactElement {
    return <div className="gen-well gen-empty">
       <EmptyState title={t('timeline.genealogy.notInTree', { name: props.name })} />
    </div>;
+}
+
+/** SVG text uses the same variable font as the canvas measurer. Re-run after
+ * localized faces load so the label boxes never keep fallback-font widths. */
+function useNameMeasure(ref: React.RefObject<HTMLDivElement | null>): MeasureName | undefined {
+   const [measure, setMeasure] = useState<MeasureName>();
+   useLayoutEffect(() => {
+      if (!ref.current || typeof CanvasRenderingContext2D === 'undefined') return;
+      const context = document.createElement('canvas').getContext('2d');
+      if (!context) return;
+      const family = getComputedStyle(ref.current).fontFamily;
+      const redraw = () => setMeasure((): MeasureName => (text, px, bold) => {
+         context.font = `${bold ? 650 : 400} ${px}px ${family}`;
+         const m = context.measureText(text);
+         return { width: m.width, height: m.fontBoundingBoxAscent + m.fontBoundingBoxDescent || 0 };
+      });
+      redraw();
+      document.fonts?.addEventListener('loadingdone', redraw);
+      return () => document.fonts?.removeEventListener('loadingdone', redraw);
+   }, [ref]);
+   return measure;
 }
 
 function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, highlight = 'anc' }: Props): React.ReactElement {
@@ -143,18 +161,12 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       pan.setView(opened(pan.view.k));
    }, [selected, target.x, target.y, layout.width, layout.height, size, highlight]);
    const { x, y, k } = pan.view;
-   function inView(left: number, top: number, w: number, h: number) {
-      return left + w >= coverage.left && left <= coverage.right &&
-         top + h >= coverage.top && top <= coverage.bottom;
-   }
-   const visible = new Set(layout.nodes.filter(n => inView(n.x - 8, n.y - 8, 16, 16)).map(n => n.id));
-   function visibleEdge(from: string, to: string, detour = false) {
-      const a = byId.get(from), b = byId.get(to), pad = detour ? layout.rowH : 0;
-      return a && b && inView(Math.min(a.x, b.x) - pad, Math.min(a.y, b.y) - pad,
-         Math.abs(a.x - b.x) + 2 * pad, Math.abs(a.y - b.y) + 2 * pad);
-   }
-   const spouses = layout.spouses.filter(pair => visibleEdge(pair.a, pair.b));
-   const married = new Set(spouses.flatMap(pair => [pair.a, pair.b]));
+   const viewport = treeCoverage(pan.view, size, 0);
+   const measureName = useNameMeasure(ref);
+   const { labels, pills, pillHeight, font, declutter, links, visible, spouses, married, stubs, overflow } =
+      drawTree(layout, byId, target, locale, viewport, coverage, k, phone, measureName);
+   const [jumpGroup, setJumpGroup] = useState<string | null>(null);
+   useEffect(() => setJumpGroup(null), [selected]);
    const closeBelow = new Set(layout.pills.filter(p => p.kind === 'close').map(p => p.child));
    // Delay the single click only where a double click has a second meaning.
    const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -165,86 +177,6 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       cancelClick();
       if (closeBelow.has(id) && !narrow) pending.current = setTimeout(() => select(id), 350);
       else select(id);
-   }
-   // Give selected and highlighted names first choice of space at every zoom.
-   const font = phone ? PHONE_FONT / k : Math.max(11, 8.5 / k);
-   const declutter = phone && layout.rowH * k < PHONE_FONT * 1.2;
-   const overview = !phone && k < OVERVIEW;
-   const pillHeight = declutter ? 14 : Math.max(14, font + 2);
-   const pillOffset = declutter ? layout.rowH / 2 :
-      Math.max(layout.rowH / 2, pillHeight / 2 + font * 0.6 + 0.25);
-   const pillBoxes = new Map<string, { left: number; top: number; right: number; bottom: number }>();
-   const shown = overview ? [] : layout.pills.flatMap(p => {
-      const w = declutter ? p.w : Math.max(p.w, textWidth(p.label, font) + 8);
-      const child = byId.get(p.child)!;
-      const left = p.side ? Math.min(child.x - 10, (p.after ? pillBoxes.get(p.after.id)!.left : Infinity) - 4) - w
-         : child.x - w / 2;
-      const y = p.y + layout.rowH / 2 - pillOffset, top = y - pillHeight / 2;
-      const box = { left, top, right: left + w, bottom: top + pillHeight };
-      pillBoxes.set(p.id, box);
-      const crossesNextLane = p.side && child.lane > 0 && left <= child.x - layout.colW + 4;
-      return !crossesNextLane && inView(left, top, w, pillHeight) ? [{ p, box, left, w, y }] : [];
-   });
-   const packed = packPills(shown.map(({ w, y, left }) => ({ left, w, y, fixed: true })), [], pillHeight);
-   let pills = shown.filter((_, i) => packed[i] !== null);
-   type Box = { left: number; top: number; right: number; bottom: number };
-   const overlaps = (a: Box, b: Box, pad = 0) => a.right + pad > b.left && b.right + pad > a.left &&
-      a.bottom + pad > b.top && b.bottom + pad > a.top;
-   function labelBox(n: TreeNode, name: string, left = false, edge?: number) {
-      const dx = n.id === selected ? Math.max(12, 12 / k) : 10;
-      const x = edge ?? n.x + (left ? -dx : dx), w = textWidth(name, font, n.lit ? 650 : 400);
-      return { name, x, left: left ? x - w : x, right: left ? x : x + w,
-         top: n.y - font * 0.6, bottom: n.y + font * 0.6, anchor: left ? 'end' : 'start' } as const;
-   }
-   const labels = new Map<string, ReturnType<typeof labelBox>>();
-   const placedLabels: Box[] = [];
-   const lit = layout.nodes.filter(n => n.lit);
-   const first = lit.reduce<TreeNode | undefined>((a, n) => !a || n.row < a.row ? n : a, undefined);
-   const last = lit.reduce<TreeNode | undefined>((a, n) => !a || n.row > a.row ? n : a, undefined);
-   const dots: Box[] = [];
-   for (const n of layout.nodes) {
-      if (!visible.has(n.id)) continue;
-      const rx = n.id === selected ? 10 : married.has(n.id) ? 8 : 5;
-      const ry = n.id !== selected && married.has(n.id) ? 6 : rx;
-      dots.push({ left: n.x - rx, right: n.x + rx, top: n.y - ry, bottom: n.y + ry });
-   }
-   const unlit = overview || declutter ? [] : layout.nodes.filter(n => !n.lit);
-   for (const n of new Set([target, first, last, ...lit, ...unlit])) {
-      if (!n) continue;
-      const forced = n === target || n.lit;
-      const name = txt(n.person.name, locale), short = txt(n.person.short, locale);
-      const choices = [labelBox(n, name)];
-      if (forced) {
-         if (short && short !== name) choices.push(labelBox(n, short));
-         choices.push(labelBox(n, short || name, true));
-         // Some people have no compiled short name. If neither full label fits,
-         // retain the name without its parenthetical qualifier, still in the title.
-         const bare = name.replace(/ \([^()]+\)$/, '');
-         if (!short && bare !== name) choices.push(labelBox(n, bare), labelBox(n, bare, true));
-      }
-      const inCoverage = choices.filter(b => inView(b.left, b.top, b.right - b.left, b.bottom - b.top));
-      if (!inCoverage.length && !(forced && visible.has(n.id))) continue;
-      const clearNames = (b: Box) => !placedLabels.some(label => overlaps(b, label, 2 / k));
-      const clear = (b: Box) => !dots.some(dot => overlaps(b, dot, 1 / k)) && clearNames(b);
-      const available = inCoverage.filter(clear);
-      const avoidsPills = (b: Box) => !pills.some(p => overlaps(b, p.box));
-      const withoutPills = available.filter(avoidsPills);
-      const inBox = (b: Box) => b.left * k + x >= 2 && b.right * k + x <= size.w - 2;
-      // At intermediate zooms the rows may be too close for a fixed pill and its
-      // upper name. Let that name start just beyond the pill instead of dropping either.
-      const nudged = forced && !withoutPills.some(inBox) ? inCoverage.flatMap(b => {
-         const blocking = pills.filter(p => overlaps(b, p.box) && p.p.child !== n.id &&
-            Math.abs(byId.get(p.p.child)!.x - n.x) < layout.colW / 2);
-         return blocking.map(({ box }) => labelBox(n, b.name, b.anchor === 'end',
-            b.anchor === 'end' ? box.left - 2 / k : box.right + 2 / k));
-      }).find(b => inBox(b) && clear(b) && avoidsPills(b)) : undefined;
-      const label = (forced ? withoutPills.find(inBox) : undefined) ?? nudged ?? withoutPills[0] ??
-         (forced ? available.find(inBox) ?? available[0] ?? choices.find(b => inBox(b) && clearNames(b)) ??
-            choices.find(inBox) ?? choices[0] : undefined);
-      if (!label) continue;
-      labels.set(n.id, label);
-      placedLabels.push(label);
-      if (forced) pills = pills.filter(p => !overlaps(label, p.box));
    }
    function clickPill(p: TreePill) { if (!pan.dragged() && p.kind !== 'gap') toggleRun(p); }
    // Touch: a transparent 44px target behind each pill that opens or closes generations. It is drawn
@@ -266,9 +198,10 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
          style={boxHeight ? { maxHeight: boxHeight } : undefined}>
          <svg role="group" aria-label={summary} width="100%" height="100%">
             <g ref={layer} data-tree-drawing="" transform={`translate(${x} ${y}) scale(${k})`}>
-               {layout.links.map((link, i) => visibleEdge(link.from, link.to, link.detour) &&
-                  <path key={i} className={cx('gen-link', link.lit && 'gen-lit')} d={link.d} strokeDasharray={link.dash} />)}
-               {spouses.map(pair => <path key={pair.a + '/' + pair.b} className="gen-spouse" d={pair.d} />)}
+               {links.map(link =>
+                  <path key={link.id} className={cx('gen-link', link.lit && 'gen-lit')} d={link.d} strokeDasharray={link.dash}
+                     data-routed={link.routed || undefined} data-track={link.id} data-from={link.from} data-to={link.to} />)}
+               {spouses.map(pair => <path key={pair.id} className="gen-spouse" d={pair.d} data-from={pair.from} data-to={pair.to} />)}
                {tap && pills.map(({ p, w, left, y }) => p.kind !== 'gap' && <rect key={p.id} className="gen-pill-hit"
                   x={left + w / 2 - Math.max(w, hit) / 2} y={y - hit / 2} width={Math.max(w, hit)} height={hit} onClick={() => clickPill(p)} />)}
                {layout.nodes.map(n => {
@@ -291,10 +224,27 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         <circle cx={n.x} cy={n.y} r={active ? 6 : 4.5} fill={hollow ? 'var(--bg-sunken)' : color}
                            stroke={hollow ? color : 'var(--bg-sunken)'} strokeWidth={hollow ? (active ? 2.8 : 1.8) : 1} />
                      </>}
-                     {label && <text x={label.x} y={n.y} textAnchor={label.anchor} dominantBaseline="central" fontSize={font}>{label.name}</text>}
+                     {label && <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central" fontSize={font}>{label.name}</text>}
                   </g>;
                })}
-               {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')}
+               {stubs.map(({ id, d, label, lit, dash, jumps, node }) => {
+                  const go = () => jumps.length === 1 ? clickName(jumps[0].peer.id) : setJumpGroup(node.id);
+                  return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
+                     tabIndex={label.left >= viewport.left && label.right <= viewport.right &&
+                        label.top >= viewport.top && label.bottom <= viewport.bottom ? 0 : undefined}
+                     aria-label={jumps.length === 1 ? jumps[0].title : t('timeline.genealogy.linkedTo') + ' ' + jumps.length}
+                     onClick={() => { if (!pan.dragged()) go(); }} onKeyDown={e => {
+                        if (e.key !== 'Enter' && e.key !== ' ') return;
+                        e.preventDefault();
+                        if (!e.repeat) go();
+                     }}>
+                     <path className={cx('gen-link', lit && 'gen-lit')} d={d} strokeDasharray={dash}
+                        data-from={node.id} data-to={jumps.length === 1 ? jumps[0].peer.id : undefined} />
+                     <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
+                        fontSize={phone ? font : Math.max(8.5 / k, Math.min(font, 11))}>{label.name}</text>
+                  </g>;
+               })}
+               {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
                   role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
                   tabIndex={p.kind !== 'gap' && left * k + x >= 0 && (left + w) * k + x <= size.w &&
                      y * k + pan.view.y >= 0 && y * k + pan.view.y <= size.h ? 0 : undefined}
@@ -324,6 +274,18 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
          </div>
       </>}
       </div>
+      {jumpGroup && <div className="gen-jump-list">
+         {(stubs.find(stub => stub.node.id === jumpGroup && stub.jumps.length > 1)?.jumps ?? overflow.get(jumpGroup) ?? [])
+            .map(jump => <button key={jump.peer.id} type="button" onClick={() => clickName(jump.peer.id)}>{jump.name}</button>)}
+         <button type="button" onClick={() => setJumpGroup(null)}>{t('shell.close')}</button>
+      </div>}
+      {overflow.size > 0 && <details className="gen-jump-list">
+         <summary>{t('timeline.genealogy.linkedTo')}</summary>
+         {[...overflow].map(([id, peers]) => <div key={id}>
+            <span>{txt(byId.get(id)!.person.name, locale)}</span>
+            {peers.map(jump => <button key={jump.peer.id} type="button" onClick={() => clickName(jump.peer.id)}>{jump.name}</button>)}
+         </div>)}
+      </details>}
       <LegendDisclosure><div className="gen-legend">{legend.map(key => <span key={key}>
          <i aria-hidden="true" className={cx('gen-sample', (key === 'legal' || key === 'gapLegal') && 'gen-legal')}>
             {(key === 'gapBlood' || key === 'gapLegal') && <b>⋯</b>}</i>{t(`timeline.genealogy.legend.${key}`)}</span>)}</div></LegendDisclosure>

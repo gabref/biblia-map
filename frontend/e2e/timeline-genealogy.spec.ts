@@ -94,3 +94,26 @@ test('phone: a short touch drag on a name pans the tree and does not select it',
    await expect(page.getByRole('dialog', { name: 'Abraham' })).toBeHidden();
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'paul');
 });
+
+test('real data: the selected trunk stays vertical and merged pills stay on their child rows', async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   for (const [selected, trunk, child, pillLabel] of [
+      ['david', ['David', 'Solomon', 'Rehoboam'], 'Jesse', '+1 / +1'],
+      ['jesus', ['Zerubbabel', 'Mary', 'Jesus'], 'Zerubbabel', '+1 / +1'],
+   ] as const) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + selected);
+      const canvas = page.getByRole('region', { name: 'Family tree', exact: true });
+      const dot = (name: string) => canvas.locator('.gen-person').filter({
+         has: page.locator('title').filter({ hasText: new RegExp('^' + name + '$') }),
+      }).locator('circle').last();
+      const xs = await Promise.all(trunk.map(name => dot(name).getAttribute('cx')));
+      expect(new Set(xs).size).toBe(1);
+      const x = await dot(child).getAttribute('cx'), y = Number(await dot(child).getAttribute('cy'));
+      const pill = canvas.locator('.gen-pill text', { hasText: pillLabel }).and(canvas.locator('[x="' + x + '"][y="' + (y - 14) + '"]'));
+      await expect(pill).toHaveText(pillLabel);
+      await canvas.locator('.gen-halo').scrollIntoViewIfNeeded();
+      await expect(canvas.locator('.gen-halo')).toBeInViewport();
+      expect(await canvas.locator('.gen-person').evaluateAll(nodes => nodes.every(node =>
+         !node.querySelector('text') || node.querySelector('text')!.textContent === node.querySelector('title')!.textContent))).toBe(true);
+   }
+});

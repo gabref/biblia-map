@@ -120,6 +120,26 @@ it('focuses and scrolls to the selection heading without an outside click', () =
    document.dispatchEvent(new Event('scrollend'));
 });
 
+it.each(['wheel', 'touchstart', 'keydown'] as const)('a reader %s after the jump cancels the correction (no snap back)', type => {
+   Object.defineProperty(document, 'scrollingElement', { configurable: true, value: document.documentElement });
+   try {
+      vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(4000);
+      render(<Chart />);
+      const panel = document.getElementById('selected')!;
+      const rect = vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 900, 200));
+      const scroll = panel.scrollIntoView = vi.fn();
+      fireEvent.click(screen.getByRole('button', { name: 'Mark' }));
+      fireEvent.click(screen.getByRole('link', { name: 'Details below ↓' }));
+      expect(scroll).toHaveBeenCalledTimes(1);
+      window.dispatchEvent(new Event(type));
+      rect.mockReturnValue(new DOMRect(0, 900, 900, 200));
+      document.dispatchEvent(new Event('scrollend'));
+      expect(scroll).toHaveBeenCalledTimes(1);
+   } finally {
+      Reflect.deleteProperty(document, 'scrollingElement');
+   }
+});
+
 it.each(['scrollend', 'timeout'] as const)('corrects a moved selection panel only once via %s', mode => {
    vi.useFakeTimers();
    const proto = Object.getPrototypeOf(document);

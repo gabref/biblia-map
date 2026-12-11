@@ -61,6 +61,7 @@ export function useChartCard<T>(view: unknown, isCurrent: (item: T) => boolean) 
 }
 
 let cancelDetailsScroll: (() => void) | undefined;
+const USER_SCROLL = [ 'wheel', 'touchstart', 'keydown', 'pointerdown' ] as const;
 
 function settleDetailsScroll(panel: HTMLElement) {
    cancelDetailsScroll?.();
@@ -70,6 +71,7 @@ function settleDetailsScroll(panel: HTMLElement) {
       clearTimeout(timer);
       document.removeEventListener('scrollend', settle);
       document.removeEventListener('scroll', waitForStill);
+      for (const type of USER_SCROLL) window.removeEventListener(type, cleanup, true);
       cancelDetailsScroll = undefined;
    }
    function settle() {
@@ -89,6 +91,8 @@ function settleDetailsScroll(panel: HTMLElement) {
    }
    // A card closes immediately after the jump, so the one-shot check outlives the link.
    cancelDetailsScroll = cleanup;
+   // The reader taking over the scroll ends the check: their scroll must never snap back to the panel.
+   for (const type of USER_SCROLL) window.addEventListener(type, cleanup, { capture: true, passive: true });
    if (nativeEnd) {
       document.addEventListener('scrollend', settle);
       // No scrollend fires if the page didn't move.

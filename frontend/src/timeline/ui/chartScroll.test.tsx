@@ -3,7 +3,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, render, renderHook, screen } from '@testing-library/react';
 import { setLocale, useT } from '../../i18n';
 import { ChartScroll, useChartLaneLabel, drawnWidth, useChartScroll, useDrawnWidth, type ChartScrollApi, type ChartScrollScale } from './ChartScroll';
-
+import { useLiveWindow } from './liveWindow';
+import { PeriodStrip } from './PeriodStrip';
 import { usePinchWindow, useWindowGesture } from './useWindowGesture';
 
 const W = 1000;
@@ -31,6 +32,52 @@ const frame = () => act(() => new Promise<void>(resolve => requestAnimationFrame
 
 beforeEach(() => mediaQuery(true));
 afterEach(() => vi.unstubAllGlobals());
+
+it.each(['mouse', 'pen', 'touch'])('previews %s pan samples in the strip without rendering or committing the chart', async pointerType => {
+   mediaQuery(false);
+   const onWindow = vi.fn();
+   const renderChart = vi.fn();
+   function Chart() {
+      renderChart();
+      const chart = useChartScroll();
+      const liveWindow = useLiveWindow();
+      const win: [number, number] = [200, 600];
+      const scale = linear(win);
+      useWindowGesture(chart, { scale, width: W, window: win, bounds: [0, 1000], liveWindow, onWindow }, false);
+      return <>
+         <PeriodStrip window={win} liveWindow={liveWindow} onWindow={onWindow}
+            segments={[{ lo: 0, hi: 1000, title: 'Period', label: 'Period', gap: false }]} />
+         <ChartScroll ref={chart.api} width={W} label="Chart" scale={scale} window={win}><svg /></ChartScroll>
+      </>;
+   }
+   const { container } = render(<Chart />);
+   const host = container.querySelector<HTMLElement>('.tl-chart-host')!;
+   size(host, { rect: new DOMRect(0, 0, W, 400) });
+   const startGrip = container.querySelector('.tl-period-grip[data-edge="start"]');
+   const pointer = (target: EventTarget, type: string, clientX: number) => target.dispatchEvent(
+      new PointerEvent(type, { bubbles: true, button: 0, pointerId: 1, pointerType, clientX }));
+
+   act(() => {
+      pointer(host, 'pointerdown', 100);
+      pointer(window, 'pointermove', 200);
+      pointer(window, 'pointermove', 300);
+   });
+   expect(host).toHaveAttribute('data-window-drag');
+   expect(startGrip).toHaveAttribute('aria-valuenow', '200');
+   await frame();
+   expect(startGrip).toHaveAttribute('aria-valuenow', '100');
+   expect(renderChart).toHaveBeenCalledTimes(1);
+   expect(onWindow).not.toHaveBeenCalled();
+
+   act(() => {
+      pointer(window, 'pointermove', 340);
+      pointer(window, 'pointerup', 340);
+   });
+   expect(onWindow).toHaveBeenCalledExactlyOnceWith([80, 480], 'pan');
+   await frame();
+   // This harness holds the committed prop fixed. No queued preview survives release.
+   expect(startGrip).toHaveAttribute('aria-valuenow', '200');
+});
 
 it('is a focusable, named scroll region at natural width when narrow, and a plain wrapper from 900px', () => {
    const { unmount } = render(<ChartScroll width={W} label="Main chart" scale={linear([ 0, 800 ])} window={[ 0, 800 ]}><svg /></ChartScroll>);
@@ -73,22 +120,29 @@ it('anchor(year, offset) puts the year at the offset: scrollLeft = x(year) * hos
    expect(scroller.scrollLeft).toBe(500 * 2 - 150);
 });
 
-it('keeps the year under the fingers through a pinch zoom', () => {
+it('keeps the year under the fingers and previews the pinch in the strip before committing', () => {
    const zooms: [ number, number ][] = [];
+   const onCommit = vi.fn();
    function Chart() {
       const chart = useChartScroll();
+      const liveWindow = useLiveWindow();
       const [ win, setWin ] = useState<[ number, number ]>([ 0, 800 ]);
       const pinchPreview = usePinchWindow(win);
       const preview = pinchPreview.window ?? win;
       const scale = linear(preview);
-      useWindowGesture(chart, { scale, width: W, window: win, bounds: [0, 1000], pinchPreview, onWindow: next => {
+      useWindowGesture(chart, { scale, width: W, window: win, bounds: [0, 1000], liveWindow, pinchPreview, onWindow: next => {
+         onCommit(next);
          if (next) setWin(next);
       }, zoomRange(_from, factor, year) {
          zooms.push([ factor, year ]);
          const half = (win[1] - win[0]) / factor / 2;
          return [ year - half, year + half ];
       } }, true);
-      return <ChartScroll ref={chart.api} width={W} label="Chart" scale={scale} window={preview}><svg /></ChartScroll>;
+      return <>
+         <PeriodStrip window={win} liveWindow={liveWindow} onWindow={onCommit}
+            segments={[{ lo: 0, hi: 1000, title: 'Period', label: 'Period', gap: false }]} />
+         <ChartScroll ref={chart.api} width={W} label="Chart" scale={scale} window={preview}><svg /></ChartScroll>
+      </>;
    }
    render(<Chart />);
    const scroller = document.querySelector<HTMLElement>('.tl-chart-scroll')!, host = scroller.firstElementChild as HTMLElement;
@@ -106,7 +160,12 @@ it('keeps the year under the fingers through a pinch zoom', () => {
    expect(zooms).toEqual([ [ 2, 250 ] ]);
    expect(host).not.toHaveAttribute('data-window-drag'); // Pinch repaints at its real scale.
    expect(scroller.scrollLeft).toBe(linear([50, 450]).x(250)! - 150);
+   const startGrip = document.querySelector('.tl-period-grip[data-edge="start"]');
+   expect(startGrip).toHaveAttribute('aria-valuenow', '50');
+   expect(onCommit).not.toHaveBeenCalled();
    touch('touchend', [ 50 ]);
+   expect(onCommit).toHaveBeenCalledExactlyOnceWith([50, 450]);
+   expect(startGrip).toHaveAttribute('aria-valuenow', '50');
    const year = 250, offset = 150;
    const after = linear([ 50, 450 ]);
    expect(scroller.scrollLeft).toBe(after.x(year)! - offset);

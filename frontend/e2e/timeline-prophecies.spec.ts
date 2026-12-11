@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { gotoReady, isMobileProject } from './support';
-import { checkTimelineDrag } from './timelineDrag';
+import { checkLivePeriodPan, checkPeriodWheel, checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
 
 test.beforeEach(async ({ page }) => {
@@ -77,8 +77,14 @@ test('a chapter in the canonical band selects its prophecy', async ({ page }) =>
 test('the Fan clips the moving time axis and leaves the modern zone label in place', async ({ page }) => {
    await gotoReady(page, '/timeline/prophecies?win=-900..-500');
    const host = page.locator('.pf-fan .pf-drawing');
-   await checkTimelineDrag(page, host, host.locator('svg text').filter({ hasText: /^Modern/ }).first());
+   await checkLivePeriodPan(page, host, host.locator('svg text').filter({ hasText: /^Modern/ }).first(), 160);
    await expect(page).toHaveURL(url => url.searchParams.get('win') !== '-900..-500');
+});
+
+test('horizontal wheel scrolling updates the fan period strip’s visible band', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/prophecies?win=-900..-500');
+   await checkPeriodWheel(page, page.locator('.pf-fan .pf-drawing'));
 });
 
 test('the Canon Band date gutter stays still during a clipped pan', async ({ page }) => {

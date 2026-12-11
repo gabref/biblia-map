@@ -21,6 +21,7 @@
 }
 .main-well > .tl-period { margin-top: 10px; }
 .main-drawing { position: relative; min-width: 0; }
+.tl-chart-scroll:not([data-scroll]) > .main-drawing { touch-action: pan-y; }
 .main-drawing > svg { width: 100%; height: auto; display: block; color: var(--ink); user-select: none; }
 .main-drawing text { font-size: 11px; }
 .main-drawing text:where(:not([fill])) { fill: var(--ink); }

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { core } from '../src/timeline/__fixtures__/all/core';
 import { events } from '../src/timeline/__fixtures__/all/events';
 import { gotoReady, isMobileProject } from './support';
-import { checkTimelineDrag } from './timelineDrag';
+import { checkLivePeriodPan, checkPeriodWheel } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
 
 test.beforeEach(async ({ page }) => {
@@ -261,12 +261,18 @@ test('panning a lane keeps its gutter label and year flag out of the moving draw
    // The year axis sits outside the drawing (sticky, R2-3) and mirrors the pan of the drawing.
    const flag = page.locator('.regions-axis .tl-year-flag');
    await expect(flag.locator('xpath=ancestor::*[@data-window-track]')).toHaveCount(0);
-   await checkTimelineDrag(page, host, host.locator('.regions-lane-name').first(), 210, 75, async transform => {
+   await checkLivePeriodPan(page, host, host.locator('.regions-lane-name').first(), 160, 75, async transform => {
       const ticks = page.locator('.regions-axis [data-window-track]');
       await expect(ticks.locator('text').first()).toHaveCount(1);
       await expect(ticks).toHaveCSS('transform', transform);
    });
    await expect(page).toHaveURL(url => url.searchParams.get('win') !== '-900..-500');
+});
+
+test('horizontal wheel scrolling updates the period strip’s visible band', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-900..-500');
+   await checkPeriodWheel(page, page.locator('.regions-chart'));
 });
 
 test('a 100-year window has several round year labels (R-1)', async ({ page }) => {

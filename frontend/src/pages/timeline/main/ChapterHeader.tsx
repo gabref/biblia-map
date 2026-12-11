@@ -44,7 +44,6 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
          // A target with no name ("Period") shows only its dates (design n-4).
          return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.named && <>{ref.name} </>}<small>{ref.date}</small></span>;
       })}
-      {pins.length > 0 && <ChartDetailsLink panelId="main-chapter-details" />}
       {!narrow && state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
          : state === 'notVerified' ? 'timeline.confidence.unverified' : 'timeline.main.notResearched')}</span>}
       {!narrow && prophecies.map(p => <AppLink key={p.id} className="main-reference main-gold" href={timelineHref('prophecies', params, [['sel', p.id]])}>
@@ -56,7 +55,7 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
          return <span key={id} className="main-reference"><i style={{ background: pinColors[i] }} />{name}
             {dates && <small className="main-pin-dates">{dates}</small>}
             <button type="button" className="main-mini" aria-label={t('timeline.main.unpin', { name })} onClick={() => onUnpin(id)}>×</button></span>;
-      })}</div>}
+      })}<ChartDetailsLink panelId="main-chapter-details" /></div>}
    </header>;
 }
 export function WhoSpeaksBar({ store, target, scale, windowed, book, onClear, onChapter }: {

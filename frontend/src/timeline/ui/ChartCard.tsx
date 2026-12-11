@@ -3,10 +3,15 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useT } from '../../i18n';
 import { useCommittedRef } from './useCommittedRef';
 
-export type CardAnchor = { element: Element; rect(): DOMRect; trigger: Element };
+export type CardAnchor = { element: Element; rect(): DOMRect; trigger: Element; clickFraction?: number };
 
-export function markAnchor(element: Element, trigger = element): CardAnchor {
-   return { element, trigger, rect: () => element.getBoundingClientRect() };
+export function markAnchor(element: Element, trigger = element, clientX?: number): CardAnchor {
+   const anchor: CardAnchor = { element, trigger, rect: () => element.getBoundingClientRect() };
+   if (clientX === undefined) return anchor;
+   const box = anchor.rect();
+   // Keep the click's position along the mark even when the viewport moves or resizes.
+   if (box.width) anchor.clickFraction = Math.max(0, Math.min(1, (clientX - box.left) / box.width));
+   return anchor;
 }
 
 /** A batched SVG path draws many marks. Project only this mark's local bounds. */
@@ -55,6 +60,46 @@ export function useChartCard<T>(view: unknown, isCurrent: (item: T) => boolean) 
    return { card, dialog, open, close };
 }
 
+let cancelDetailsScroll: (() => void) | undefined;
+
+function settleDetailsScroll(panel: HTMLElement) {
+   cancelDetailsScroll?.();
+   let timer: ReturnType<typeof setTimeout>;
+   const nativeEnd = 'onscrollend' in document;
+   function cleanup() {
+      clearTimeout(timer);
+      document.removeEventListener('scrollend', settle);
+      document.removeEventListener('scroll', waitForStill);
+      cancelDetailsScroll = undefined;
+   }
+   function settle() {
+      cleanup();
+      const scroller = document.scrollingElement;
+      if (!panel.isConnected || !scroller) return;
+      const margin = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0;
+      const padding = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
+      const top = window.scrollY;
+      const target = Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight,
+         top + panel.getBoundingClientRect().top - margin - padding));
+      if (Math.abs(target - top) > 1) panel.scrollIntoView?.({ block: 'start' });
+   }
+   function waitForStill() {
+      clearTimeout(timer);
+      timer = setTimeout(settle, 120);
+   }
+   // A card closes immediately after the jump, so the one-shot check outlives the link.
+   cancelDetailsScroll = cleanup;
+   if (nativeEnd) {
+      document.addEventListener('scrollend', settle);
+      // No scrollend fires if the page didn't move.
+      timer = setTimeout(cleanup, 1000);
+   } else {
+      document.addEventListener('scroll', waitForStill);
+      waitForStill();
+   }
+   panel.scrollIntoView?.({ block: 'start' });
+}
+
 export function ChartDetailsLink({ panelId, above, onJump }: { panelId: string; above?: boolean; onJump?(): void }) {
    const t = useT();
    return <a className="tl-pop-details" href={'#' + panelId} onClick={e => {
@@ -64,7 +109,7 @@ export function ChartDetailsLink({ panelId, above, onJump }: { panelId: string; 
       e.preventDefault();
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
-      panel.scrollIntoView?.({ block: 'start' });
+      settleDetailsScroll(panel);
       onJump?.();
    }}>{t(above ? 'timeline.card.detailsAbove' : 'timeline.card.details')}</a>;
 }
@@ -106,12 +151,16 @@ export function ChartCard({ anchor, name, dialog, onClose, details, detailsAbove
          return;
       }
       const gap = 8, minY = floor + gap, maxY = bottom - height - gap, maxX = viewport - width - gap;
-      const x = Math.max(gap, Math.min(mark.left, maxX)), y = Math.max(minY, Math.min(mark.top, maxY));
+      const clickX = mark.width > 200 && anchor.clickFraction !== undefined
+         ? Math.max(visible.left, Math.min(mark.left + mark.width * anchor.clickFraction, visible.right)) : null;
+      const x = Math.max(gap, Math.min(clickX === null ? mark.left : clickX - width / 2, maxX));
+      const y = Math.max(minY, Math.min(mark.top, maxY));
+      const sides = [[Math.max(gap, mark.right + gap), y], [Math.min(maxX, mark.left - gap - width), y]];
       const candidates = [
-         [Math.max(gap, mark.right + gap), y],
-         [Math.min(maxX, mark.left - gap - width), y],
+         ...(clickX === null ? sides : []),
          [x, Math.max(minY, mark.bottom + gap)],
          [x, Math.min(maxY, mark.top - gap - height)],
+         ...(clickX === null ? [] : sides),
       ];
       const position = candidates.find(([left, top]) => left >= gap && left <= maxX && top >= minY && top <= maxY);
       if (!position) { onClose(); return; }

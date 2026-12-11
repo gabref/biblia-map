@@ -117,4 +117,43 @@ it('focuses and scrolls to the selection heading without an outside click', () =
    fireEvent.click(screen.getByRole('link', { name: 'Details below ↓' }));
    expect(screen.getByRole('heading', { name: 'Selection' })).toHaveFocus();
    expect(scroll).toHaveBeenCalledWith({ block: 'start' });
+   document.dispatchEvent(new Event('scrollend'));
+});
+
+it.each(['scrollend', 'timeout'] as const)('corrects a moved selection panel only once via %s', mode => {
+   vi.useFakeTimers();
+   const proto = Object.getPrototypeOf(document);
+   const scrollEndProp = Object.getOwnPropertyDescriptor(proto, 'onscrollend')!;
+   if (mode === 'timeout') Reflect.deleteProperty(proto, 'onscrollend');
+   Object.defineProperty(document, 'scrollingElement', { configurable: true, value: document.documentElement });
+   try {
+      vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(4000);
+      render(<Chart />);
+      const panel = document.getElementById('selected')!;
+      panel.style.scrollMarginTop = '72px';
+      const rect = vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 72, 900, 200));
+      const scroll = panel.scrollIntoView = vi.fn();
+      fireEvent.click(screen.getByRole('button', { name: 'Mark' }));
+      fireEvent.click(screen.getByRole('link', { name: 'Details below ↓' }));
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(scroll).toHaveBeenCalledTimes(1);
+      rect.mockReturnValue(new DOMRect(0, 922, 900, 200));
+      if (mode === 'scrollend') document.dispatchEvent(new Event('scrollend'));
+      else {
+         vi.advanceTimersByTime(100);
+         document.dispatchEvent(new Event('scroll'));
+         vi.advanceTimersByTime(100);
+         expect(scroll).toHaveBeenCalledTimes(1);
+         vi.advanceTimersByTime(120);
+      }
+      expect(scroll).toHaveBeenCalledTimes(2);
+      document.dispatchEvent(new Event('scrollend'));
+      document.dispatchEvent(new Event('scroll'));
+      vi.runOnlyPendingTimers();
+      expect(scroll).toHaveBeenCalledTimes(2);
+   } finally {
+      Object.defineProperty(proto, 'onscrollend', scrollEndProp);
+      Reflect.deleteProperty(document, 'scrollingElement');
+      vi.useRealTimers();
+   }
 });

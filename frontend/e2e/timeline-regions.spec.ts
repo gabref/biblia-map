@@ -261,13 +261,17 @@ test('a full event title does not get a card for its review mark', async ({ page
    await expect(page.locator('#regions-selection-details h2')).toHaveText(event.title.en);
 });
 
-test('an unlabelled reign card shows its name and X keeps the person selected', async ({ page }, testInfo) => {
-   test.skip(isMobileProject(testInfo));
+function crowdedReigns() {
    const king = people.people.find(person => person.id === 'nebuchadnezzar')!;
-   const kings = Array.from({ length: 6 }, (_, i) => ({
+   return Array.from({ length: 6 }, (_, i) => ({
       ...king, id: `king-${i}`, scope: 'bible', short: null, name: { en: `King number ${i} whose reign is too short to fit a very long descriptive name` },
       periods: [{ ...king.periods[0], regions: ['judah'], of: 'kingdom-of-judah', when: span(-700 + 4 * i, -697 + 4 * i) }],
    }));
+}
+
+test('an unlabelled reign card shows its name and X keeps the person selected', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   const kings = crowdedReigns();
    await page.route(/\/all\/people\.json(?:\?|$)/, route => route.fulfill({ json: { people: kings } }));
    await gotoReady(page, '/timeline/regions?win=-740..-660');
    const mark = page.locator('.regions-king[data-person]:not(:has(> text))').first();
@@ -294,6 +298,35 @@ test('an unlabelled reign card shows its name and X keeps the person selected', 
    await expect(card).toBeVisible();
    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
    await expect(card).toHaveCount(0);
+});
+
+test('one Details below click reaches the default Regions panel even if the lanes grow', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   const kings = crowdedReigns();
+   await page.route(/\/all\/people\.json(?:\?|$)/, route => route.fulfill({ json: { people: kings } }));
+   await gotoReady(page, '/timeline/regions');
+   const mark = page.locator('.regions-king[data-person]:not(:has(> text))').first();
+   await expect(mark).toBeVisible();
+   const id = await mark.getAttribute('data-person');
+   const name = kings.find(king => king.id === id)!.name.en;
+   await mark.locator('.regions-bar').click();
+   const link = page.getByRole('dialog', { name }).getByRole('link', { name: 'Details below ↓' });
+   const panel = page.locator('#regions-selection-details');
+   await expect(link).toBeVisible();
+   // Simulate mounting lower virtual lanes after scrollIntoView has picked its initial destination.
+   await panel.evaluate(el => {
+      document.addEventListener('scroll', () => {
+         const spacer = document.createElement('div');
+         spacer.style.height = '850px';
+         spacer.dataset.testLanesGrew = '';
+         el.parentElement!.before(spacer);
+      }, { once: true });
+   });
+   await link.click();
+   await expect(page.locator('[data-test-lanes-grew]')).toBeAttached();
+   const heading = panel.getByRole('heading', { name });
+   await expect(heading).toBeFocused();
+   await expect(heading).toBeInViewport({ ratio: 1 });
 });
 
 test('chapter dots and compressed strips do not open cards', async ({ page }, testInfo) => {

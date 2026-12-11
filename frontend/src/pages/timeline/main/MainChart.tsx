@@ -294,6 +294,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    /** Where the pointer was when the hovered chapter was entered (design n-6). */
    /** Where the pointer entered the hovered chapter, in chart coordinates (design n-6, review n-4). */
    const hoverAt = useRef<{ key: string; x: number; y: number } | null>(null);
+   const pinnedAt = useRef<{ x: number; y: number } | null>(null);
    /** The readout chip's drag, removed on unmount mid-drag (code n-2). */
    const chipDrag = useRef<(() => void) | null>(null);
    useEffect(() => () => chipDrag.current?.(), []);
@@ -457,11 +458,21 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       if (isTouchClick(e)) {
          const near = resolve ? chaptersNear(e) : null;
          tapChapters(near?.length ? near : [key]);
-      } else props.onPin(key);
+      } else {
+         // Moving marks can fire a new pointerenter after the click, under the same stationary pointer.
+         pinnedAt.current = e.detail ? { x: e.clientX, y: e.clientY } : null;
+         hoverAt.current = null;
+         props.onPin(key);
+      }
    }
    function chapterHover(key: string | null, e: React.PointerEvent<SVGElement>) {
       // Keep a still pointer's mark while a dense stack repacks. Scrolling moves the pointer relative to the SVG.
       if (e.pointerType === 'touch' || e.buttons || dragging()) return;
+      const pin = pinnedAt.current;
+      if (pin) {
+         if (!key || (Math.abs(e.clientX - pin.x) < 1 && Math.abs(e.clientY - pin.y) < 1)) return;
+         pinnedAt.current = null;
+      }
       const box = e.currentTarget.ownerSVGElement?.getBoundingClientRect();
       const x = e.clientX - (box?.left ?? 0), y = e.clientY - (box?.top ?? 0);
       const old = hoverAt.current;
@@ -646,6 +657,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       return { className: 'main-hit',
          onClick: (e: React.MouseEvent<SVGElement>) => handlers.current.chapterClick(key, e, resolve),
          onPointerEnter: (e: React.PointerEvent<SVGElement>) => handlers.current.chapterHover(key, e),
+         // The mark may have already entered while the pointer was still at the click position.
+         onPointerMove: (e: React.PointerEvent<SVGElement>) => { if (pinnedAt.current) handlers.current.chapterHover(key, e); },
          onPointerLeave: (e: React.PointerEvent<SVGElement>) => handlers.current.chapterHover(null, e) };
    }
    const curves = useMemo(() => lanes.has('writing') ? chapters.flatMap(ch => chapterCurves(ch, scale, {
@@ -805,7 +818,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const { event, x1, x2, name, label } = item, color = paletteVar(event.color);
       const live = liveEvents.has(event.id), lit = hot.has(event.id), isSelected = selected === event.id;
       const r = lit || live ? 4.2 : event.importance === 'major' ? 3.9 : 3.3;
-      return <g key={event.id} {...entryHit('event', event.id, name, !label)}>
+      // The selected event packs first with its full label, even when it had no label before the click.
+      return <g key={event.id} data-event={event.id} {...entryHit('event', event.id)}>
          <rect x={x1 - 6} y={y-7} width={Math.max(14, x2-x1 + 12 + (label ? textWidth(name, 11, live || lit ? 700 : 500) + 3 : 0))} height={14}
             fill={isSelected ? 'var(--select-soft)' : 'transparent'} stroke={isSelected ? 'var(--gilt)' : 'none'} rx={3} />
          {lit && <path data-main-pinch-glyph="" d={diamond(x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
@@ -814,13 +828,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          {label && <text x={x2+8} y={y+4} style={{ fill: `color-mix(in oklab, ${color} 48%, var(--ink))`, fontWeight: live || lit ? 700 : 500 }}>{name}</text>}
       </g>;
    }
-   function entryHit(kind: 'event' | 'person' | 'group', id: string, name: string, hidden: boolean) {
+   function entryHit(kind: 'event' | 'person' | 'group', id: string, cardName?: string) {
       return { className: 'main-hit', onClick: (e: React.MouseEvent<SVGElement>) => {
          e.stopPropagation();
          const actions = handlers.current;
          const tap = actions.isTouchClick(e);
-         if (actions.pick({ kind, id }, tap) && !tap && !actions.narrow && hidden) {
-            actions.openCard({ id, name }, markAnchor(e.currentTarget));
+         if (actions.pick({ kind, id }, tap) && !tap && !actions.narrow && cardName) {
+            actions.openCard({ id, name: cardName }, markAnchor(e.currentTarget, e.currentTarget, e.detail ? e.clientX : undefined));
          }
       } };
    }
@@ -830,7 +844,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       {people.map(p => {
          const y = offsets.people! + 30 + p.row*23, lit = peopleHot.has(p.person.id), live = livePeople.has(p.person.id);
          const color = lit ? 'var(--gilt)' : paletteVar(p.person.color), name = txt(p.person.name, locale);
-         return <g key={p.person.id} {...entryHit('person', p.person.id, name, false)}>
+         return <g key={p.person.id} {...entryHit('person', p.person.id)}>
             {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name, 11, live || lit ? 700 : 500)) + 8}
                height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
             <text x={p.x1} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{name}</text>
@@ -842,7 +856,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const name = txt(group.name, locale), label = txt(group.short ?? group.name, locale), color = paletteVar(group.color), y = offsets.world! + 12;
          const max = Math.floor((x2-x1-4)/6);
          const drawn = label.length <= max ? label : max > 0 ? label.slice(0,max-1)+'…' : '';
-         return <g key={group.id} {...entryHit('group', group.id, name, name !== drawn)}>
+         return <g key={group.id} {...entryHit('group', group.id, name !== drawn ? name : undefined)}>
             <rect x={x1} y={y} width={Math.max(2,x2-x1)} height={16} fill={color} fillOpacity={0.26}
                stroke={selected === group.id ? 'var(--select)' : color} /><text data-group-band={group.id} x={x1+2} y={y+12}>{drawn}</text>
          </g>;
@@ -896,7 +910,11 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          onVisible={range => visibleSink.current?.(range)} hostProps={{ className: 'main-drawing',
             // A zone handle or the year flag's handle drags itself, not the window.
             onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle, .' + YEAR_FLAG_HIT_CLASS); },
-            onMouseLeave: () => { line.onLeave(); if (hoverAt.current) { hoverAt.current = null; props.onHover(null); } } }}>
+            onMouseLeave: () => {
+               pinnedAt.current = null;
+               line.onLeave();
+               if (hoverAt.current) { hoverAt.current = null; props.onHover(null); }
+            } }}>
          <svg viewBox={`0 0 ${W} ${height}`} data-short-plates={plateRows === 3 || undefined} role="img" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
             {...pointer} onMouseMove={e => {
                if (!options.yearLine || touch || e.buttons || dragging()) return;

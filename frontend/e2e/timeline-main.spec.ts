@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { year } from '../src/timeline/__fixtures__/all/core';
+import { events } from '../src/timeline/__fixtures__/all/events';
 import { gotoReady, isMobileProject } from './support';
 import { checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
@@ -131,9 +133,71 @@ test('desktop: a pinned chapter uses the header link instead of a card or a mark
    await chapter.dispatchEvent('click');
    await expect(page).toHaveURL(url => (url.searchParams.get('pin') ?? '').includes('genesis-12'));
    await expect(page.locator('.tl-pop')).toHaveCount(0);
-   const link = page.locator('.main-chapter-header').getByRole('link', { name: 'Details below ↓' });
+   const pins = page.locator('.main-chapter-header .main-pins');
+   const link = pins.getByRole('link', { name: 'Details below ↓' });
+   // There is one link, after every pin chip, even while the heading previews another chapter.
+   await expect(pins.locator(':scope > :last-child')).toHaveText('Details below ↓');
+   await chart.locator('[data-main-pinch-marks] [data-chapter="jeremiah-52"]').dispatchEvent('pointerover',
+      { pointerType: 'mouse', clientX: 100, clientY: 100 });
+   await expect(page.locator('.main-chapter-heading strong')).toHaveText('Jeremiah 52');
+   await expect(page.getByRole('link', { name: 'Details below ↓' })).toHaveCount(1);
    await link.click();
    await expect(page.locator('#main-chapter-details h2')).toBeFocused();
+});
+
+test('desktop: a chapter click wins over a preview under the stationary pointer', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const marks = page.locator('[data-main-pinch-marks]');
+   const clicked = marks.locator('[data-chapter="jeremiah-25"]');
+   const neighbour = marks.locator('[data-chapter="jeremiah-52"]');
+   const heading = page.locator('.main-chapter-heading strong');
+   const point = { pointerType: 'mouse', clientX: 100, clientY: 100 };
+   await neighbour.dispatchEvent('pointerover', point);
+   await expect(heading).toHaveText('Jeremiah 52');
+   await clicked.dispatchEvent('click', { ...point, detail: 1 });
+   await expect(heading).toHaveText('Jeremiah 25');
+   // The chart can fire pointer entry again as the selection changes what's under the pointer.
+   await neighbour.dispatchEvent('pointerover', point);
+   await expect(heading).toHaveText('Jeremiah 25');
+   await neighbour.dispatchEvent('pointermove', { ...point, clientX: 105 });
+   await expect(heading).toHaveText('Jeremiah 52');
+});
+
+test('desktop: selecting an unlabelled event prints the full title without a card', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   const base = events.events.find(event => event.id === 'fall-of-babylon')!;
+   const crowded = Array.from({ length: 4 }, (_, i) => ({
+      ...base, id: `crowded-event-${i}`, when: year(i === 3 ? -608 : -600),
+      importance: i === 3 ? 'normal' : 'major',
+      title: { en: `World event ${i} with a title long enough to compete for space`, it: `Evento mondiale ${i} con un titolo lungo` },
+   }));
+   await page.route(/\/all\/events\.json(?:\?|$)/, route => route.fulfill({ json: { events: [...events.events, ...crowded] } }));
+   await gotoReady(page, '/timeline?win=-700..-500');
+   const mark = page.locator('[data-event="crowded-event-3"]');
+   await expect(mark).toBeVisible();
+   await expect(mark.locator('text')).toHaveCount(0);
+   await mark.click();
+   await expect(mark.locator('text')).toHaveText(crowded[3].title.en);
+   await expect(page.locator('.tl-pop')).toHaveCount(0);
+});
+
+test('desktop: a long Babylon band opens its full-name card at the click', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline?win=-680..-500');
+   const band = page.locator('[data-group-band="babylonian-empire"]');
+   await expect(band).toHaveText('Babylon');
+   const rect = band.locator('..').locator('rect');
+   await rect.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
+   const box = (await rect.boundingBox())!;
+   expect(box.width).toBeGreaterThan(200);
+   const x = box.x + box.width * 0.3;
+   await page.mouse.click(x, box.y + box.height / 2);
+   const card = page.getByRole('dialog', { name: 'Babylonian Empire' });
+   await expect(card).toBeVisible();
+   const c = (await card.boundingBox())!, b = (await rect.boundingBox())!;
+   expect(Math.abs(c.x + c.width / 2 - x)).toBeLessThan(12);
+   expect(c.y >= b.y + b.height || c.y + c.height <= b.y).toBe(true);
 });
 
 test('phone: the year readout stays on screen with the lower axis in view, and a drag on it moves the year (I-4)', async ({ page }, testInfo) => {

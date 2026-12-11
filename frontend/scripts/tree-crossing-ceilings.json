@@ -1,0 +1,258 @@
+{
+ "desktop en light ?sel=david opening": {
+  "labelHits": 8,
+  "pillHits": 10
+ },
+ "desktop en light ?sel=david zoom-80%": {
+  "labelHits": 11,
+  "pillHits": 13
+ },
+ "desktop en light ?sel=david zoom-64%": {
+  "labelHits": 20,
+  "pillHits": 14
+ },
+ "desktop en light ?sel=david zoom-51%": {
+  "labelHits": 12,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=david zoom-41%": {
+  "labelHits": 13,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=david zoom-33%": {
+  "labelHits": 17,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=david whole": {
+  "labelHits": 4,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=jesus opening": {
+  "labelHits": 9,
+  "pillHits": 9
+ },
+ "desktop en light ?sel=jesus zoom-80%": {
+  "labelHits": 15,
+  "pillHits": 14
+ },
+ "desktop en light ?sel=jesus zoom-64%": {
+  "labelHits": 16,
+  "pillHits": 15
+ },
+ "desktop en light ?sel=jesus zoom-51%": {
+  "labelHits": 35,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=jesus zoom-41%": {
+  "labelHits": 33,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=jesus zoom-33%": {
+  "labelHits": 34,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=jesus whole": {
+  "labelHits": 5,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=abraham opening": {
+  "labelHits": 9,
+  "pillHits": 9
+ },
+ "desktop en light ?sel=abraham whole": {
+  "labelHits": 5,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=jacob opening": {
+  "labelHits": 7,
+  "pillHits": 10
+ },
+ "desktop en light ?sel=jacob whole": {
+  "labelHits": 6,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=ruth opening": {
+  "labelHits": 6,
+  "pillHits": 6
+ },
+ "desktop en light ?sel=ruth whole": {
+  "labelHits": 1,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=moses opening": {
+  "labelHits": 8,
+  "pillHits": 8
+ },
+ "desktop en light ?sel=moses whole": {
+  "labelHits": 5,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=paul opening": {
+  "labelHits": 0,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=paul whole": {
+  "labelHits": 0,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=noah opening": {
+  "labelHits": 1,
+  "pillHits": 0
+ },
+ "desktop en light ?sel=noah whole": {
+  "labelHits": 0,
+  "pillHits": 0
+ },
+ "desktop en light ?line=adam-to-jacob opening": {
+  "labelHits": 9,
+  "pillHits": 10
+ },
+ "desktop en light ?line=adam-to-jacob whole": {
+  "labelHits": 7,
+  "pillHits": 0
+ },
+ "phone en light ?sel=david opening": {
+  "labelHits": 11,
+  "pillHits": 9
+ },
+ "phone en light ?sel=david zoom-80%": {
+  "labelHits": 9,
+  "pillHits": 9
+ },
+ "phone en light ?sel=david zoom-64%": {
+  "labelHits": 8,
+  "pillHits": 11
+ },
+ "phone en light ?sel=david zoom-51%": {
+  "labelHits": 2,
+  "pillHits": 21
+ },
+ "phone en light ?sel=david zoom-41%": {
+  "labelHits": 4,
+  "pillHits": 14
+ },
+ "phone en light ?sel=david zoom-33%": {
+  "labelHits": 0,
+  "pillHits": 14
+ },
+ "phone en light ?sel=david whole": {
+  "labelHits": 0,
+  "pillHits": 14
+ },
+ "phone en light ?sel=jesus opening": {
+  "labelHits": 4,
+  "pillHits": 1
+ },
+ "phone en light ?sel=jesus zoom-80%": {
+  "labelHits": 11,
+  "pillHits": 1
+ },
+ "phone en light ?sel=jesus zoom-64%": {
+  "labelHits": 7,
+  "pillHits": 2
+ },
+ "phone en light ?sel=jesus zoom-51%": {
+  "labelHits": 23,
+  "pillHits": 17
+ },
+ "phone en light ?sel=jesus zoom-41%": {
+  "labelHits": 15,
+  "pillHits": 14
+ },
+ "phone en light ?sel=jesus zoom-33%": {
+  "labelHits": 1,
+  "pillHits": 14
+ },
+ "phone en light ?sel=jesus whole": {
+  "labelHits": 0,
+  "pillHits": 14
+ },
+ "phone en light ?sel=abraham opening": {
+  "labelHits": 8,
+  "pillHits": 7
+ },
+ "phone en light ?sel=abraham whole": {
+  "labelHits": 0,
+  "pillHits": 14
+ },
+ "phone en light ?sel=jacob opening": {
+  "labelHits": 11,
+  "pillHits": 8
+ },
+ "phone en light ?sel=jacob whole": {
+  "labelHits": 0,
+  "pillHits": 14
+ },
+ "phone en light ?sel=ruth opening": {
+  "labelHits": 4,
+  "pillHits": 2
+ },
+ "phone en light ?sel=ruth whole": {
+  "labelHits": 0,
+  "pillHits": 15
+ },
+ "phone en light ?sel=moses opening": {
+  "labelHits": 8,
+  "pillHits": 7
+ },
+ "phone en light ?sel=moses whole": {
+  "labelHits": 0,
+  "pillHits": 12
+ },
+ "phone en light ?sel=paul opening": {
+  "labelHits": 0,
+  "pillHits": 0
+ },
+ "phone en light ?sel=paul whole": {
+  "labelHits": 0,
+  "pillHits": 14
+ },
+ "phone en light ?sel=noah opening": {
+  "labelHits": 0,
+  "pillHits": 0
+ },
+ "phone en light ?sel=noah whole": {
+  "labelHits": 0,
+  "pillHits": 14
+ },
+ "desktop en dark ?sel=david opening": {
+  "labelHits": 8,
+  "pillHits": 10
+ },
+ "desktop en dark ?sel=david whole": {
+  "labelHits": 4,
+  "pillHits": 0
+ },
+ "desktop en dark ?sel=jesus opening": {
+  "labelHits": 9,
+  "pillHits": 9
+ },
+ "desktop en dark ?sel=jesus whole": {
+  "labelHits": 5,
+  "pillHits": 0
+ },
+ "desktop it light ?sel=david opening": {
+  "labelHits": 7,
+  "pillHits": 10
+ },
+ "desktop it light ?sel=david whole": {
+  "labelHits": 5,
+  "pillHits": 0
+ },
+ "desktop it light ?sel=jesus opening": {
+  "labelHits": 6,
+  "pillHits": 8
+ },
+ "desktop it light ?sel=jesus whole": {
+  "labelHits": 5,
+  "pillHits": 0
+ },
+ "phone it dark ?sel=jesus opening": {
+  "labelHits": 4,
+  "pillHits": 1
+ },
+ "phone it dark ?sel=jesus whole": {
+  "labelHits": 0,
+  "pillHits": 14
+ }
+}

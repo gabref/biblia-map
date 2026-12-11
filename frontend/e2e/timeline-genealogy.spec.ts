@@ -349,6 +349,41 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       }
       return curves > 1 || (Math.abs(x - start) > 0.01) !== (curves === 1) ? [d] : [];
    }))).toEqual([]);
+   // No family line runs out of the box but into the next generation just past its edge (a straight run down one
+   // lane, or a bend where a crowded edge leaves no room for a stub): a relative further out is named by a stub
+   // (or its pill), and the line between them shows only while the tree is dragged. (Where not even a shared stub
+   // fits, a faint line is the last resort; the census counts those as offscreenFaint.)
+   expect(await drawing.evaluate(el => {
+      const box = el.closest('svg')!.getBoundingClientRect();
+      const xs = [...new Set([...el.querySelectorAll('.gen-person circle:last-of-type')].map(c => Number(c.getAttribute('cx'))))]
+         .sort((a, b) => a - b);
+      const colW = Math.min(...xs.slice(1).map((x, i) => x - xs[i]));
+      return [...el.querySelectorAll('path.gen-link[data-track^="link/"]:not([data-preview-link]):not(.gen-faint)')].flatMap(path => {
+         const length = (path as SVGPathElement).getTotalLength(), m = (path as SVGPathElement).getScreenCTM()!;
+         const [start, end] = [0, length].map(at => (path as SVGPathElement).getPointAtLength(at));
+         if (Math.abs(start.y - end.y) <= 28.5 && Math.abs(start.x - end.x) <= 2.05 * colW) return [];
+         // Lines between two people outside the box are drawn ahead of a drag and are off-screen.
+         const outside = [start, end].map(p => {
+            const x = m.a * p.x + m.e, y = m.d * p.y + m.f;
+            return x < box.left - .5 || x > box.right + .5 || y < box.top - .5 || y > box.bottom + .5;
+         });
+         return outside[0] !== outside[1] ? [`${path.getAttribute('data-from')} → ${path.getAttribute('data-to')}`] : [];
+      });
+   })).toEqual([]);
+   // A partner's own marriage line never runs through their name.
+   expect(await drawing.evaluate(el => [...el.querySelectorAll('path.gen-spouse:not(.gen-faint)')].flatMap(path => {
+      const line = path as SVGPathElement, length = line.getTotalLength();
+      return [path.getAttribute('data-from'), path.getAttribute('data-to')].flatMap(id => {
+         const text = [...el.querySelectorAll('.gen-person')].find(p => p.getAttribute('data-person') === id)?.querySelector('text');
+         if (!text) return [];
+         const b = text.getBBox();
+         for (let at = 0; at <= length; at += 1) {
+            const p = line.getPointAtLength(at);
+            if (p.x > b.x + 1 && p.x < b.x + b.width - 1 && p.y > b.y + 1 && p.y < b.y + b.height - 1) return [text.textContent];
+         }
+         return [];
+      });
+   }))).toEqual([]);
    if (id === 'jacob') {
       // Sons fan out from their father, each with its own S-bend.
       const sons = drawing.locator('path.gen-link[data-from="jacob"][data-track^="link/"]:not(.gen-faint)');
@@ -430,8 +465,11 @@ test('real data: David’s Whole tree keeps the nearby highlighted branches name
    await expect(canvas.locator('.gen-halo')).toBeAttached();
    await scrollTreeSection(canvas, isMobileProject(testInfo));
    await page.getByRole('button', { name: 'Whole tree' }).click();
+   // At the phone's 6% the rows of Ruth and Jesse sit under 2 px apart with the mothers' lanes on that side, and
+   // Jesse (David's father) takes the one place for a name there.
    for (const [title, name] of [
-      ['David', 'David'], ['Abraham', 'Abraham'], ['Judah', 'Judah'], ['Ruth', 'Ruth'], ['Jesse', 'Jesse'],
+      ['David', 'David'], ['Abraham', 'Abraham'], ['Judah', 'Judah'], ...isMobileProject(testInfo) ? [] : [['Ruth', 'Ruth']],
+      ['Jesse', 'Jesse'],
    ]) {
       const label = dotFor(canvas, title).locator('..').locator('text');
       await expect(label).toHaveText(name);

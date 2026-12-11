@@ -25,6 +25,8 @@
 .gen-link.gen-lit { stroke: var(--select); stroke-width: 2; opacity: 1; }
 .gen-spouse { stroke: var(--gilt); stroke-width: 1.2; fill: none; }
 .gen-faint { opacity: .24; vector-effect: non-scaling-stroke; stroke-width: 1; pointer-events: none; }
+/* Whole tree: a straight hairline from a dot to a name that found no room beside it. */
+.gen-name-leader { fill: none; stroke: var(--ink-3); stroke-width: 0.6; opacity: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
 .gen-link.gen-faint.gen-lit { stroke: var(--select); opacity: .5; stroke-width: 1.2; }
 .gen-spouse.gen-faint.gen-lit { opacity: 1; stroke-width: 1.2; }
 .gen-halo { stroke: var(--select); fill: var(--select-soft); }
@@ -133,7 +135,6 @@
 }
 
 .gen-stub path { pointer-events: none; }
-.gen-name-leader { fill: none; stroke: var(--ink-3); stroke-width: 0.75; vector-effect: non-scaling-stroke; pointer-events: none; }
 .gen-stub text { fill: var(--ink-3); font-style: italic; }
 .gen-stub.gen-lit text { fill: var(--select); font-weight: 650; }
 .gen-stub:is(:hover, :focus-visible) text { text-decoration: underline; }

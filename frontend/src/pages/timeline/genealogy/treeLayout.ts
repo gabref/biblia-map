@@ -187,7 +187,10 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
    }
    const reserved = new Map<number, Set<number>>();
    const placed = new Set<string>();
-   function place(start: string, preferred: number) {
+   // Branches take the nearest free lane on the right first, a co-parent who joins a placed child from the side on
+   // the left first: the names beside the dots are on the right, so a mother's bend then reaches her child's dot
+   // from the side away from the child's name (prototype; kings' names stay right of the trunk).
+   function place(start: string, preferred: number, leftFirst = false) {
       const pending = [{ id: start, preferred }];
       while (pending.length) {
          const { id, preferred } = pending.pop()!;
@@ -203,8 +206,9 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
          const rows = Array.from({ length: last - first + 1 }, (_, i) => first + i);
          const free = (lane: number) => rows.every(row => !reserved.get(row)?.has(lane));
          let lane = preferred;
+         const way = leftFirst && id === start ? -1 : 1;
          for (let distance = 1; !free(lane); distance++) {
-            lane = free(preferred + distance) ? preferred + distance : preferred - distance;
+            lane = free(preferred + way * distance) ? preferred + way * distance : preferred - way * distance;
          }
          for (const row of rows) {
             const lanes = reserved.get(row) ?? new Set<number>();
@@ -230,7 +234,7 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
             if (!parent || nodes.get(parent.from)!.row >= ancestor.row) break;
             ancestor = nodes.get(parent.from)!;
          }
-         place(ancestor.id, node.lane);
+         place(ancestor.id, node.lane, ancestor.row === node.row - 1);
       }
    }
    for (const node of nodes.values()) if (!primary.has(node.id)) {

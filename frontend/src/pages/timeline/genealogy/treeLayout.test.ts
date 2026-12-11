@@ -114,8 +114,10 @@ it.each(['anc', 'desc', 'both'] as const)('opens a selection without a compiled 
    const family = pedigree({ a: [], b: [], mid: ['a', 'b'], next: ['mid'], last: ['next', 'a'] });
    const { nodes, links } = treeLayout(family, { ...options, selected: 'mid', highlight });
    const byId = new Map(nodes.map(n => [n.id, n]));
-   expect(['a', 'mid', 'next', 'last'].map(id => byId.get(id)!.lane)).toEqual([0, 0, 0, 0]);
-   expect(byId.get('b')!.lane).toBeGreaterThan(0);
+   const trunk = byId.get('a')!.lane;
+   expect(['a', 'mid', 'next', 'last'].map(id => byId.get(id)!.lane)).toEqual([trunk, trunk, trunk, trunk]);
+   // The co-parent joins from the left, away from the names on the right of the trunk.
+   expect(byId.get('b')!.lane).toBeLessThan(trunk);
    expect(nodes.filter(n => n.lit).map(n => n.id)).toEqual(
       highlight === 'anc' ? ['a', 'b', 'mid'] : highlight === 'desc' ? ['mid', 'next', 'last'] : ['a', 'b', 'mid', 'next', 'last']);
    expect(links).toEqual(expect.arrayContaining([
@@ -135,7 +137,7 @@ it('lays out generations with a child in the main parent lane', () => {
    expect(layout.rowH).toBe(28);
    expect(layout.width).toBeGreaterThanOrEqual(Math.max(800, ...layout.nodes.map(n => n.x)));
    expect(node('obed').row).toBe(node('boaz').row + 1);
-   expect(node('boaz').lane).toBeLessThan(node('mahlon').lane);
+   expect(node('boaz').lane).not.toBe(node('mahlon').lane);
    expect(node('boaz').lane).toBe(node('obed').lane);
    expect(node('obed').y).toBe(26 + node('obed').row * layout.rowH);
    expect(node('paul').onTimeline).toBe(true);

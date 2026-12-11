@@ -26,13 +26,6 @@ export function bend(a: Point, b: Point, axis: 'y' | 'x' = 'y'): Span {
    return [a, b, { ...a, [axis]: a[axis] + reach }, { ...b, [axis]: b[axis] - reach }];
 }
 
-/** A quarter turn from a vertical run into a horizontal one (or back): the overview name leaders. */
-export function turn(a: Point, b: Point, from: 'x' | 'y'): Span {
-   if (a.x === b.x || a.y === b.y) return [a, b];
-   return from === 'y' ? [a, b, point(a.x, (a.y + b.y) / 2), point((a.x + b.x) / 2, b.y)] :
-      [a, b, point((a.x + b.x) / 2, a.y), point(b.x, (a.y + b.y) / 2)];
-}
-
 export function bends(points: readonly Point[], axis: 'y' | 'x' = 'y'): Span[] {
    const route: Span[] = [];
    let a = points[0];
@@ -191,6 +184,28 @@ export function marriageLines(a: Point, b: Point, lift = 0, reach = Infinity): S
       const dx = Math.sign(b.x - a.x) * Math.min(Math.abs(b.x - a.x) * 0.35, reach);
       const y = (lift > 0 ? Math.min(a.y, b.y) : Math.max(a.y, b.y)) - lift + offset;
       return [start, end, point(a.x + dx, y), point(b.x - dx, y)];
+   });
+}
+
+/**
+ * A far marriage, as a faint fallback: each stroke rises from its dot within half a lane to the middle of the row
+ * gap (`side` −1 above, 1 below), runs along it and comes down within half a lane of the other dot, so it passes no
+ * one's dot on either row. To another row it turns down the gap between two lanes beside the other dot first, and
+ * comes into it from that row's gap.
+ */
+export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side: number): Span[] {
+   const dir = Math.sign(b.x - a.x) || 1, down = Math.sign(b.y - a.y);
+   return [-2, 2].flatMap(offset => {
+      const start = point(a.x, a.y + offset), end = point(b.x, b.y + offset), y = a.y + side * rowH / 2 + offset;
+      const rise = point(a.x + dir * colW / 2, y);
+      if (!down) {
+         const fall = point(b.x - dir * colW / 2, y);
+         return [bend(start, rise, 'x'), [rise, fall] as const, bend(fall, end, 'x')];
+      }
+      // The two strokes keep their sides through both turns.
+      const x = b.x - dir * colW / 2 - dir * down * offset;
+      const corner = point(x, y), foot = point(x, b.y - down * rowH / 2 + offset);
+      return [bend(start, rise, 'x'), [rise, corner] as const, [corner, foot] as const, bend(foot, end, 'x')];
    });
 }
 

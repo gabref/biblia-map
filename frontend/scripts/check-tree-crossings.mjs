@@ -311,6 +311,7 @@ function inspectTree() {
       }
       if (!layout) throw new Error('Cannot read layout for relationship census');
       const nodes = new Map(layout.nodes.map(n => [n.id, n]));
+      const idAt = new Map(layout.nodes.map(n => [n.x + ',' + n.y, n.id]));
       const selected = nodes.get(layer.dataset.selected);
       const left = n => n.x < selected.x;
       const right = n => n.x > selected.x;
@@ -352,7 +353,7 @@ function inspectTree() {
          const stem = byTrack.get(id)?.segments;
          return marker && stem?.length && nearEdge(p, marker) && nearEdge(starts(stem), marker) && endsAtDot(stem, child);
       };
-      let badEndpoints = 0, marriageDotHits = 0, offscreenFaint = 0, longOffscreenFaint = 0;
+      let badEndpoints = 0, marriageDotHits = 0, offscreenFaint = 0, longOffscreenFaint = 0, solidDotHits = 0, faintDotHits = 0;
       for (const { el, segments, faint } of paths) {
          const { from, to, track } = el.dataset;
          const fromDot = nodes.get(from), toDot = nodes.get(to);
@@ -379,6 +380,16 @@ function inspectTree() {
                !endsAtDot(segments, to) && !(tip && [...byPill].some(([id, { pill }]) => pill.child === to &&
                   (pill.parents ?? [pill.parent]).includes(from) && atPill(tip, id, to)))) badEndpoints++;
          } else if (layer.hasAttribute('data-selected')) badEndpoints++;
+         if (!spouse && fromDot) {
+            // A family line never runs through another person's dot. Faint fallbacks take the gap over the fewest
+            // dots, and are counted; a link shown only while dragging is not.
+            const peers = new Set([from, to, ...(el.dataset.peers?.split(' ') ?? [])]);
+            const hits = dots.some(dot => !peers.has(idAt.get(dot.x + ',' + dot.y)) && segments.some(s => onSegment(s, dot, 4.5)));
+            if (hits && !el.hasAttribute('data-preview-link')) {
+               if (faint) faintDotHits++;
+               else solidDotHits++;
+            }
+         }
          if (faint && !el.hasAttribute('data-preview-link') && fromDot && toDot && inBox(from) !== inBox(to)) {
             offscreenFaint++;
             if (Math.hypot(fromDot.x - toDot.x, fromDot.y - toDot.y) * m.a > 400) longOffscreenFaint++;
@@ -389,9 +400,12 @@ function inspectTree() {
          if (!from || !to || !segments.some(s => cuts(s, view))) continue;
          if (el.closest('.gen-stub')) {
             const map = el.matches('.gen-spouse') ? marriageEnds : stubEnds;
-            const key = unordered(from, to), ends = map.get(key) ?? new Set();
-            ends.add(from);
-            map.set(key, ends);
+            // A grouped stub names several relatives the same way.
+            for (const peer of el.dataset.peers?.split(' ') ?? [to]) {
+               const key = unordered(from, peer), ends = map.get(key) ?? new Set();
+               ends.add(from);
+               map.set(key, ends);
+            }
          } else if (el.matches('.gen-spouse')) {
             marriages.set(unordered(from, to), faint ? 'marriageFaint' : 'marriageLine');
          } else if (!track || track.startsWith('link/')) {
@@ -460,7 +474,16 @@ function inspectTree() {
          if (b.l < view.l - .1 || b.r > view.r + .1 || b.t < view.t - .1 || b.b > view.b + .1) count('clippedStubs', from, to);
          if (Number(text.getAttribute('font-size')) * m.a < 9 - .01) count('tinyStubs', from, to);
       }
-      return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint,
+      // Whole tree: the highlighted names read top to bottom in generation order.
+      const named = openingDots.filter(({ el }) => el.matches('.gen-lit') && el.querySelector('text')).map(dot => ({
+         y: dot.el.querySelector('text').y.baseVal.getItem(0).value, row: nodes.get(idAt.get(dot.x + ',' + dot.y))?.row }));
+      const nameOrder = named.reduce((sum, a) => sum + named.filter(b => a.row < b.row && a.y > b.y + .01).length, 0);
+      const leaders = [...layer.querySelectorAll('.gen-name-leader')].map(el => parse(el.getAttribute('d'))[0]);
+      const side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+      const leaderCrossings = leaders.reduce((sum, [a, b], i) => sum + leaders.slice(i + 1).filter(([c, e]) =>
+         side(a, b, c) * side(a, b, e) < 0 && side(c, e, a) * side(c, e, b) < 0).length, 0);
+      return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
+         nameOrder, leaderCrossings,
          ...(selected && {
             leftNodes: layout.nodes.filter(left).length,
             rightNodes: layout.nodes.filter(right).length,
@@ -494,10 +517,14 @@ function inspectTree() {
 }
 
 // Links may pass under a name or a pill where the layout leaves no other way (labels keep their halo): those
-// crossings are counted and reported, not failed. Everything below fails the census.
+// crossings are counted and may not rise above the ceilings below (a ratchet: lower them when a change improves
+// a view; TREE_CENSUS_CEILINGS=1 prints today's counts). Everything in `failures` fails the census.
+const ceilings = JSON.parse(readFileSync(new URL('./tree-crossing-ceilings.json', import.meta.url), 'utf8'));
+const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
-   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames'];
+   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings',
+   'noLeftBranch', 'labelHitsOverCeiling', 'pillHitsOverCeiling'];
 const browser = await chromium.launch();
 try {
    for (const ref of refs) {
@@ -530,6 +557,13 @@ try {
                });
                const checkView = async zoom => {
                   const counts = await page.evaluate(inspectTree);
+                  // Both sides of the trunk carry branches in the two largest trees.
+                  counts.noLeftBranch = Number(form === 'desktop' && zoom === 'opening' && ['?sel=david', '?sel=jesus'].includes(url) &&
+                     counts.visibleLeftNodes === 0);
+                  const name = [form, lang, theme, url, zoom].join(' '), ceiling = ceilings[name];
+                  if (ref === 'worktree') measured[name] = { labelHits: counts.labelHits, pillHits: counts.pillHits };
+                  counts.labelHitsOverCeiling = Math.max(0, counts.labelHits - (ceiling?.labelHits ?? Infinity));
+                  counts.pillHitsOverCeiling = Math.max(0, counts.pillHits - (ceiling?.pillHits ?? Infinity));
                   const key = form + ' ' + (zoom.startsWith('zoom-') ? 'ladder' : zoom);
                   const group = groups.get(key) ?? { ref, view: key, cases: 0 };
                   group.cases++;
@@ -576,6 +610,9 @@ console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, 
    marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, labelHits, pillHits,
    geometryIssues: ['overlaps', 'shared', 'detached',
       'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
+   solidDotHits: row.solidDotHits, faintDotHits: row.faintDotHits, nameOrder: row.nameOrder, leaderCrossings: row.leaderCrossings,
+   noLeftBranch: row.noLeftBranch, overCeiling: (row.labelHitsOverCeiling ?? 0) + (row.pillHitsOverCeiling ?? 0),
 })));
+if (process.env.TREE_CENSUS_CEILINGS) console.log(JSON.stringify(measured, null, 1));
 // The verbose census emits every representation/category and length count for each view.
 if (browserRows.some(row => row.ref === 'worktree' && failures.some(key => row[key]))) process.exitCode = 1;

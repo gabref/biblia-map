@@ -174,8 +174,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const measureName = useNameMeasure(ref);
    const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } =
       useMemo(() => drawTree(layout, byId, target, locale, treeCoverage({ x, y, k }, size, 0),
-         treeCoverage({ x, y, k }, size, 1), k, phone, measureName),
-      [layout, byId, target, locale, x, y, k, size, phone, measureName]);
+         treeCoverage({ x, y, k }, size, 1), k, phone, measureName, count => t('timeline.genealogy.stub.more', { count })),
+      [layout, byId, target, locale, x, y, k, size, phone, measureName, t]);
    const closeBelow = new Set(layout.pills.filter(p => p.kind === 'close').map(p => p.child));
    // Delay the single click only where a double click has a second meaning.
    const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -236,7 +236,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   if (!visible.has(n.id) && !label) return null;
                   const color = n.onTimeline ? paletteVar(n.person.color) : 'var(--ink-3)';
                   const hollow = n.person.sex === 'female';
-                  return <g key={n.id} className={cx('gen-person', n.lit && 'gen-lit')} onClick={() => clickName(n.id)}
+                  return <g key={n.id} className={cx('gen-person', n.lit && 'gen-lit')} data-person={n.id} onClick={() => clickName(n.id)}
                      onDoubleClick={() => {
                         if (!closeBelow.has(n.id) || pan.dragged()) return;
                         cancelClick();
@@ -271,7 +271,33 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
-               {stubs.map(({ id, d, label, lit, dash, peer, node, link, length }) => {
+               {stubs.map(({ id, d, label, lit, dash, peer, node, link, length, group }) => {
+                  if (group) {
+                     // One stub for several relatives the same way: each name selects its own person.
+                     const children = group.peers.every(p => layout.links.some(l => l.from === node.id && l.to === p.id));
+                     const parents = group.peers.every(p => layout.links.some(l => l.to === node.id && l.from === p.id));
+                     const title = t(`timeline.genealogy.stub.${children ? 'children' : parents ? 'parents' : 'relatives'}`, {
+                        name: txt(node.person.name, locale), peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
+                     });
+                     return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
+                        tabIndex={-1} aria-label={title} data-length={length}
+                        onClick={() => clickStub(peer.id)} onKeyDown={e => {
+                           if (e.key !== 'Enter' && e.key !== ' ') return;
+                           e.preventDefault();
+                           if (!e.repeat) clickStub(peer.id);
+                        }}>
+                        <title>{title}</title>
+                        <path className={cx('gen-link', lit && 'gen-lit')} d={d} strokeDasharray={dash}
+                           data-from={node.id} data-to={peer.id} data-peers={group.peers.map(p => p.id).join(' ')} />
+                        <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
+                           fontSize={stubFont} strokeWidth={3 / k}>
+                           {group.parts.map((part, i) => <tspan key={i} onClick={e => {
+                              e.stopPropagation();
+                              clickStub(part.peer.id);
+                           }}>{part.text}</tspan>)}
+                        </text>
+                     </g>;
+                  }
                   const gap = link && (link.via === 'ancestor' || link.hiddenCount > 0);
                   const legal = link?.kind === 'legal' && !gap;
                   const relation = !link ? 'spouse' : link.from === peer.id ?

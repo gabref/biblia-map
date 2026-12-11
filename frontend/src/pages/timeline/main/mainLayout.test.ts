@@ -314,6 +314,20 @@ it('puts a book name above every mark in its columns, also another book’s mark
       }
    }
 });
+it('tries a short book name when its full name crowds a neighbouring cluster', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const chapter = store.chapters()[0];
+   const marks = [
+      { chapter: { ...chapter, book: 24 }, x: 300, row: 0, cell: 8 },
+      { chapter: { ...chapter, book: 24 }, x: 301, row: 0, cell: 8 },
+      { chapter: { ...chapter, book: 27 }, x: 344, row: 0, cell: 8 },
+   ];
+   const [first, second] = bookLabels(marks, true, 236, store, 'en');
+   expect(first.label).toBe('Jeremiah');
+   expect(second.label).toBe('Dan');
+   expect(second.y).toBe(first.y);
+   expect(second.x - first.x - (textWidth(first.label) + textWidth(second.label)) / 2).toBeGreaterThanOrEqual(8);
+});
 it('counts the chapters written and the landings on each year of the two axes', async () => {
    const store = await readyStore('all', FIRST_FILES.main);
    const counts = axisCounts(store.chapters(), store.prophecies().flatMap(p => p.fulfilments));

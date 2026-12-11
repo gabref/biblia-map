@@ -349,6 +349,8 @@ it('draws chapter numbers at 10px or more (design r4-2), one size per block, and
    expect(chapterNumberFont(16, 5, false)).toBe(11);
    expect(chapterNumberFont(13, 12, false)).toBeNull();
    expect(chapterNumberFont(14, 12, false)).toBe(MIN_NUMBER_FONT);
+   expect(chapterNumberFont(14, 44, false)).toBe(MIN_NUMBER_FONT);
+   expect(chapterNumberFont(14, 144, false)).toBeNull();
    expect(chapterNumberFont(13, 25, false, true)).toBe(MIN_NUMBER_FONT);
    expect(chapterNumberFont(13, 5, true, true)).toBeNull(); // Circular book marks are unchanged.
    // Psalm 137 in a 16px square (design r4-5): no number.
@@ -357,6 +359,8 @@ it('draws chapter numbers at 10px or more (design r4-2), one size per block, and
    expect(chapterNumberFont(16, 150, false)).toBeNull();
    // Daniel 1-12 in one 16px block (design n-3): all numbered, at one size; a block with a number that cannot fit has none.
    const block = (n: number, cell = 16) => Array.from({ length: n }, (_, i) => ({ chapter: { id: 'dan-' + (i + 1), book: 27, chapter: i + 1 }, x: 100 + Math.floor(i / 3) * cell, cell }));
+   const proverbs = block(7, 13).map((mark, i) => ({ ...mark, chapter: { id: 'pr-' + (i + 25), book: 20, chapter: i + 25 } }));
+   expect([...blockNumberFonts(proverbs, true).values()]).toEqual(Array(7).fill(MIN_NUMBER_FONT));
    const mouseFonts = blockNumberFonts(block(12, 13), true);
    expect([...new Set(mouseFonts.values())]).toEqual([MIN_NUMBER_FONT]);
    const fonts = blockNumberFonts(block(12));

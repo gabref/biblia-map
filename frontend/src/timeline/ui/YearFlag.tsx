@@ -21,6 +21,18 @@ export const YEAR_FLAG_HIT_CLASS = 'tl-year-flag-hit';
 export const YEAR_FLAG_HIT = 44;
 /** A press on the flag that moves less than this is a tap (it reaches the chart as a click), not a drag. */
 export const YEAR_FLAG_SLOP = 4;
+const FLAG_FONT = 12;
+const flagInset = (pinned: boolean) => pinned ? 19 : 6;
+/** Shared by the flag and the reserved extent in Main. */
+export function yearFlagGeometry(x: number, label: string, caption: string, pinned: boolean, viewWidth: number) {
+   const width = textWidth(label, FLAG_FONT, 700) + flagInset(pinned) + 6;
+   const left = Math.max(0, Math.min(viewWidth - width, x - width / 2));
+   const right = left + width + 5;
+   const captionWidth = textWidth(caption);
+   const fits = right + captionWidth < viewWidth;
+   return { width, left, captionX: fits ? right : left - 5, fits,
+      extent: (fits ? [left, right + captionWidth] : [left - 5 - captionWidth, left + width]) as [number, number] };
+}
 
 /**
  * The year line with its flag. With `onDrag` the flag gets a 44 px handle and a drag reports the pointer's clientX, so a
@@ -32,18 +44,15 @@ export function YearFlag({ x, year, pinned, viewWidth, height, top, onDrag }: {
 }): React.ReactElement {
    const label = formatYear(year, useLocale());
    const caption = useYearFlagCaption(pinned);
-   const width = textWidth(label, 12, 700) + (pinned ? 27 : 14);
-   const left = Math.max(0, Math.min(viewWidth - width, x - width / 2));
-   const right = left + width + 5;
-   const fits = right + textWidth(caption) < viewWidth;
+   const {width, left, captionX, fits} = yearFlagGeometry(x, label, caption, pinned, viewWidth);
    const { mark, on } = yearMarkColors(pinned);
    const hitWidth = Math.max(YEAR_FLAG_HIT, width);
    return <g className="tl-year-flag" pointerEvents="none" transform={top === undefined ? undefined : `translate(0 ${top})`}>
       <line x1={x} x2={x} y1={0} y2={height} stroke={mark} strokeWidth={pinned ? 1.8 : 1.2} strokeDasharray={pinned ? undefined : '4 3'} />
       <rect x={left} y={0} width={width} height={18} rx={4} fill={mark} />
       {pinned && <Pin x={left + 4} y={3} size={12} color={on} />}
-      <text x={left + (pinned ? 19 : 6)} y={13} fontSize={12} fontWeight={700} fill={on}>{label}</text>
-      <text x={fits ? right : left - 5} y={13} textAnchor={fits ? 'start' : 'end'} className="tl-chart-label">{caption}</text>
+      <text x={left + flagInset(pinned)} y={13} style={{ fontSize: FLAG_FONT }} fontWeight={700} fill={on}>{label}</text>
+      <text x={captionX} y={13} textAnchor={fits ? 'start' : 'end'} className="tl-chart-label">{caption}</text>
       {onDrag && <FlagHandle x={left + width / 2 - hitWidth / 2} width={hitWidth} onDrag={onDrag} />}
    </g>;
 }

@@ -496,6 +496,14 @@ describe('chapter dots and book labels (R2-2, R2-9)', () => {
       expect(labels[0]).toMatchObject({ book: 24, name: 'Jeremiah · 52' });
       expect(labels.some(l => l.book === 11)).toBe(false);
    });
+   it('shortens a neighbouring book name to leave eight units, then omits one with no room', () => {
+      const scale = scaleFor([-1011, -426]);
+      const points = [[24, 300, 7], [23, 343, 6], [25, 343, 5]].flatMap(([book, x, n]) =>
+         Array.from({ length: n }, (_, i) => ({ chapter: ch(book, i + 1), x })));
+      const labels = bookLabels(points, scale, big, 0, 'en');
+      expect(labels.map(l => l.name)).toEqual(['Jeremiah', 'Isa']);
+      expect(labels[1].x - labels[0].x - (textWidth(labels[0].name) + textWidth(labels[1].name)) / 2).toBeGreaterThanOrEqual(8);
+   });
    it('gives a book written in two places two labels, the short form for small clusters of small dots', () => {
       const scale = scaleFor([ -1011, -426 ]);
       const points = [ { chapter: ch(24, 1), x: 300 }, { chapter: ch(24, 2), x: 310 }, { chapter: ch(24, 3), x: 800 } ];

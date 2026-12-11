@@ -344,10 +344,10 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
          // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden.
          return <div key={lane.region.id} className={cx('tl-lane-label regions-lane-label', lane.region.parent && 'regions-lane-child')}
             // On touch the button starts on the row's top and keeps the small backing aligned with its SVG label.
-            style={{ ...laneLabelStyle(y + 1, viewWidth), '--lane-row-h': `${rowHeight}px` } as React.CSSProperties}>
+            style={{ ...laneLabelStyle(y + 1, viewWidth), '--lane-hit-h': `min(var(--tap-min), ${rowHeight}px)` } as React.CSSProperties}>
             <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
                onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}>
-               <ChevronRight aria-hidden="true" size={14} /><span aria-hidden="true">{short}</span>
+               <span className="regions-lane-toggle-label" aria-hidden="true"><ChevronRight size={14} />{short}</span>
             </button>
          </div>;
       })}</div> : rows.map(({ lane, strip, y, height: rowHeight }) => {

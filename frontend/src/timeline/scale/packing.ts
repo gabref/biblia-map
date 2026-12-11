@@ -43,8 +43,9 @@ export function textWidth(text: string, px = 11, weight = 400): number {
 export function createRowPacker() {
    const rows: Array<Array<[ number, number ]>> = [];
    return {
-      place(x1: number, x2: number, maxRows: number, pad = 0): number {
+      place(x1: number, x2: number, maxRows: number, pad = 0, allowRow?: (row: number) => boolean): number {
          for (let i = 0; i < maxRows; i++) {
+            if (allowRow && !allowRow(i)) continue;
             const row = rows[i] ??= [];
             if (row.every(([ a, b ]) => x2 + pad <= a || x1 >= b + pad)) {
                row.push([ x1, x2 ]);
@@ -114,10 +115,16 @@ export function groupedBeeswarm(xs: readonly number[], groups: readonly number[]
  * one digit, 14px for two, 21px for three), in half-pixel steps; null when even that does not fit.
  */
 export function chapterNumberFont(cell: number, chapter: number, book: boolean, widerSquares = false): number | null {
+   const twoDigits = chapter >= 10 && chapter < 100;
+   if (!book && twoDigits && cell < (widerSquares ? 13 : 14)) return null;
    const inner = cell * markFaceRatio(cell, widerSquares && !book) * (book ? 0.84 : 1);
    for (let size = Math.max(11, Math.min(12, cell * 0.58)); size >= MIN_NUMBER_FONT; size = size > 11 ? 11 : size - 0.5) {
-      // Under 11px the digits may fill the square edge to edge (two digits at 10px in a 14px cell).
-      if (size <= inner && textWidth(String(chapter), size, 700) + (size >= 11 ? 2 : 0.4) <= inner) return size;
+      // At small sizes a square can spend some of its cell gutter on two digits. The drawing
+      // tightens the advances back to the face, so neighbouring numbers never touch.
+      if (!book && twoDigits && cell <= 14 && size > MIN_NUMBER_FONT) continue;
+      const tight = size === MIN_NUMBER_FONT && !book && twoDigits;
+      const width = tight ? cell - (cell === 13 ? 0 : 1) : inner - (size >= 11 ? 2 : 0.4);
+      if (size <= inner && textWidth(String(chapter), size, 700) <= width + 1e-6) return size;
    }
    return null;
 }

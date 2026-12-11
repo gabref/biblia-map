@@ -130,25 +130,26 @@
 .regions-lane-label { font-weight: 700; }
 .regions-lane-label.regions-lane-child { font-weight: 500; }
 .regions-lane-label button {
-   position: relative; display: inline-flex; align-items: center; gap: 2px; min-height: 20px; padding: 0; border: 0;
+   position: relative; display: inline-flex; align-items: start; padding: 0; border: 0;
    background: transparent; color: inherit; font: inherit; cursor: pointer; pointer-events: auto;
 }
-/* The label stays small (clear of a collapsed lane's summary line); its hit area fills its own row from the row's top,
-   44px or the whole of a shorter row (`--lane-row-h`, RegionLane), so neighbouring rows never share a point (1.2). */
 .regions-lane-label button::after {
-   content: ""; position: absolute; top: -1px; inset-inline: calc(var(--space-1) * -1); height: min(var(--tap-min), var(--lane-row-h));
+   content: ""; position: absolute; top: -1px; inset-inline: calc(var(--space-1) * -1); height: var(--lane-hit-h);
+}
+.regions-lane-toggle-label { display: inline-flex; align-items: center; gap: 2px; min-height: 20px; }
+/* The focus ring tracks the name and chevron, not the transparent part of the button. */
+.regions-lane-label button:focus-visible { outline: none; }
+.regions-lane-label button:focus-visible .regions-lane-toggle-label {
+   outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius-xs);
 }
 .regions-lane-label button svg { flex: none; transition: transform var(--dur-fast) var(--ease-standard); }
 .regions-lane-label button[aria-expanded="true"] svg { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .regions-lane-label button svg { transition: none; } }
 
-/* Tap targets (1.2): keep the sticky label's backing and icon in place, but make the button's
-   own box 44px tall from the row's top. Only its transparent part extends below the backing. */
+/* Fill the row from its top, up to 44px. The backing follows the compact label rather than the hit box. */
 @media (max-width: 760px), (pointer: coarse) {
-   .regions-lane-label { height: 21.5px; } /* 20px button plus the original inline baseline descent. */
-   .regions-lane-label button {
-      top: -1px; min-height: var(--tap-min); padding-block: 1px calc(var(--tap-min) - 21px);
-   }
+   .regions-lane-label { height: calc(max(20px, 1.5em) + .136em); }
+   .regions-lane-label button { top: -1px; height: var(--lane-hit-h); padding-top: 1px; }
    .regions-lane-label button::after { inset-block: 0; height: auto; }
    .regions-event-hit { min-width: var(--tap-min); min-height: var(--tap-min); }
    .regions-event-hit--centred { transform: translate(-50%, -50%); }

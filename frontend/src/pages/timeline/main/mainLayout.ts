@@ -6,6 +6,7 @@ import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, markFaceR
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, FILL_GAP, FILL_PITCH, HOLE_PX, labelBox, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type AxisFill, type FillYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
+import { yearFlagGeometry } from '../../../timeline/ui/YearFlag';
 import { txt } from '../../../timeline/format/text';
 import { translate, type Locale } from '../../../i18n';
 
@@ -375,15 +376,21 @@ export function bookLabels(marks: readonly ChapterMark[], zoomed: boolean, writi
    for (const c of clusters) for (const m of marks) {
       if (m.x + m.cell / 2 > c.left - 2 && m.x - m.cell / 2 < c.right + 2) c.top = Math.min(c.top, writingAxis - 10 - (m.row + 1) * m.cell);
    }
+   const names = createLabelBoxes();
    return clusters.sort((a, b) => b.count - a.count).flatMap(c => {
       if (!zoomed && c.count < 2) return [];
       const name = txt(store.book(c.book)?.name, locale), x = (c.left + c.right) / 2;
-      for (const lift of [0, 14]) for (const label of [name, BOOK_ALIASES[c.book - 1]?.[locale][1] ?? name]) {
+      for (const label of new Set([name, BOOK_ALIASES[c.book - 1]?.[locale][1] ?? name])) for (const lift of [0, 14]) {
          const width = textWidth(label);
          // Above every square under the name's whole width, not only under its own cluster (m-1).
          const top = marks.reduce((t, m) => m.x + m.cell / 2 > x - width / 2 - 2 && m.x - m.cell / 2 < x + width / 2 + 2
             ? Math.min(t, writingAxis - 10 - (m.row + 1) * m.cell) : t, c.top);
-         if (placed.fits(x - width / 2, top - 12 - lift, width, 13, 3)) return [{ book: c.book, label, x, y: top - 2 - lift }];
+         const left = x - width / 2, y = top - 12 - lift;
+         // Reserve four units on each side for other book names, without widening the keep-out around marks.
+         if (names.free(left - 4, y - 1, width + 8, 15) && placed.fits(left, y, width, 13, 3)) {
+            names.fits(left - 4, y - 1, width + 8, 15);
+            return [{ book: c.book, label, x, y: top - 2 - lift }];
+         }
       }
       return [];
    });
@@ -408,11 +415,7 @@ export function bandNames(bands: readonly Band[]): BandName[] {
 }
 /** The horizontal extent of the year flag's tab and caption (as `YearFlag` lays them out), or null without a flag. */
 export function flagExtent(x: number | null, label: string, caption: string, pinned: boolean, viewWidth: number): [number, number] | null {
-   if (x === null) return null;
-   const width = textWidth(label, 12, 700) + (pinned ? 27 : 14);
-   const left = Math.max(0, Math.min(viewWidth - width, x - width / 2)), right = left + width + 5;
-   const captionWidth = textWidth(caption);
-   return right + captionWidth < viewWidth ? [left, right + captionWidth] : [left - 5 - captionWidth, left + width];
+   return x === null ? null : yearFlagGeometry(x, label, caption, pinned, viewWidth).extent;
 }
 /** Names under the year flag are dropped (the flag sits on the same row). Joined keys, so a memo sees a string. */
 export function namesUnderFlag(names: readonly BandName[], flag: [number, number] | null): string {
@@ -475,6 +478,8 @@ export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly F
 
 // ---------- Selected years on the two axes (M-4) ----------
 export const AXIS_FONT = 11;
+// A little headroom over the six visible units, including the heavier round labels.
+export const AXIS_TICK_GAP = 7;
 /** A selected label sits on a plate: 4px each side, 16px tall (design I-2), 4px between plates, rows 18px apart (n-2). */
 export const PLATE_PAD = 4, PLATE_HEIGHT = 16, PLATE_GAP = 4, PLATE_ROW_PX = 18;
 /**
@@ -684,7 +689,7 @@ export function placeFill(labels: readonly AxisTick[], years: readonly FillYear[
    };
    // In a hole a label may also start or end at its year, 4px from its neighbours, where centred it has no room
    // (design r5-1: "250 B.C.E." between the "607–537 B.C.E." plate and "100 C.E.").
-   const anchors: Array<[ TickAnchor, number ]> = hole ? [ [ 'middle', FILL_GAP ], [ 'start', 4 ], [ 'end', 4 ] ] : [ [ 'middle', FILL_GAP ] ];
+   const anchors: Array<[ TickAnchor, number ]> = hole ? [ [ 'middle', FILL_GAP ], [ 'start', AXIS_TICK_GAP ], [ 'end', AXIS_TICK_GAP ] ] : [ [ 'middle', FILL_GAP ] ];
    for (const year of years) {
       if (skip.has(year.year)) continue;
       const at = out.findIndex(t => t.year === year.year);
@@ -714,7 +719,7 @@ export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce
    /** Where plates name B.C.E.: one between the last label and the first C.E. one already says it. */
    bcePlates?: readonly number[];
 }): AxisTick[] {
-   return placeEraLabels(sorted, { locale, preserveNotable, preferLate: preserveNotable || (!every && bcePlates.length > 0), font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined,
+   return placeEraLabels(sorted, { locale, preserveNotable, preferLate: preserveNotable || (!every && bcePlates.length > 0), font: AXIS_FONT, gap: AXIS_TICK_GAP, obstacleGap: PLATE_GAP, repeat: every ? ERA_EVERY_PX : undefined,
       obstacles: boxes, ceAt: ce, bceAt: bcePlates, host: MAIN_ERA_HOST });
 }
 /** Main's hooks on the shared era rule: only main-zone ticks, only the years the fill added give way, ticks() kept the era. */

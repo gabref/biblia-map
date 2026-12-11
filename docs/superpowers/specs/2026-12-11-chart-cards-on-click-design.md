@@ -32,18 +32,20 @@ selection stays.
 
 | Chart, mark | Card after click shows | Card when |
 |---|---|---|
-| Main, chapter | the "refers to" lines (direction, mode, target, date) and, when the date is not verified, that note | the chapter has refers-to lines or an unverified date |
+| Main, chapter | none: the header strip above the chart already shows the pinned chapter, its date and what it refers to; the strip gets the "Details below ↓" link instead (review 2026-12-11) | never |
 | Main, event/person/group | the full name when the chart prints a short name or no name (e.g. world-power band) | the drawn label differs from the full name or is not drawn |
 | Spiral, chapter | writer, prophecies, review mark, unverified-links note | writer or prophecies exist |
 | Spiral, person | name and dates | the person's label is not drawn at this zoom |
 | Prophecies, canon band chapter | writers, the chapter's prophecy titles, review mark, unverified note | always has writers or prophecies |
-| Prophecies, fan origin/landing | prophecy title when the landing label shows only the event; nothing else | the label drawn does not include it |
+| Prophecies, fan origin/landing | none: the title is the fan's heading (review 2026-12-11) | never |
 | Regions, chapter dot | none (the click selects the writer and the panel shows it) | never |
 | Regions, unlabelled bar/period | name, role, date | the name is not drawn on the bar |
 | Regions, compressed strip cell | none (the click expands the lane) | never |
-| Regions, event diamond | the full title when the drawn label is cut or missing, review mark, unverified note | label cut/missing, or unverified links |
+| Regions, event diamond | the full title when the drawn label is cut or missing, with the review mark and unverified note | label cut or missing |
 
-The review mark and unverified-links note alone count as content (they are not on the chart).
+The review mark and unverified-links note go with a card's other content but never open a card alone.
+After X the card comes back only by selecting the mark again (clicking another mark, or clearing and re-selecting).
+The link text follows where the panel is: "Details below ↓" or "Details above ↑" (canon band).
 
 ## Outside the timeline (looked at, kept)
 
@@ -64,3 +66,16 @@ The review mark and unverified-links note alone count as content (they are not o
   assert no card on hover, a card after click where the table says so, none where it says never,
   and that X/Escape close it with the selection kept.
 - Size budget unchanged; i18n in en/it/pt.
+
+## Review round (2026-12-11, PM rulings)
+
+- No new tab stops: chart SVGs keep `role="img"` and main's keyboard model (Regions event buttons, the
+  controls); a card opens from Enter only where main's marks were already focusable.
+- Touch is recognised from the `pointerdown` pointer type, not the click event.
+- The card is placed beside its mark's bounds (flipped to fit), never over the mark, and closes when
+  the mark leaves the viewport or unmounts.
+- Escape/outside-click listeners exist only while a card is open; Escape is handled in the bubbling
+  phase and skips events already handled; X and Escape return focus to the mark when it is focusable,
+  otherwise to the chart.
+- Unlabelled Regions group bars do not become selectable: their click shows the card only.
+- Narrow screens with a mouse open the selection sheet as before.

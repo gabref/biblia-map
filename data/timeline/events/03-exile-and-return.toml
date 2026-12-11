@@ -26,6 +26,8 @@ place = "babylon"
 people = ["cyrus", "daniel", "belshazzar", "nabonidus", "darius-mede-king-over"]
 refs = ["Dan 5:28-31", "Isa 45:1"]
 tags = ["anchor"]
+sources = ["Dan 5:30-31", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Nabonidus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003156" }]
+notes = "539 BCE is the pivotal date linking Bible and secular history: it-1 “Chronology” says it can be reached through Ptolemy’s canon and other sources, including cuneiform tablets that give Cyrus nine years over Babylon; it-2 “Nabonidus” describes the fall of Babylon to Cyrus (Nabonidus Chronicle) as the accepted date."
 
 [[events]]
 id = "return-from-exile"

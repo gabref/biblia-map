@@ -8,7 +8,7 @@ Si parte dal punto fisso e si va verso l'esterno; non passare al passo dopo senz
 
 1. **539 a.E.V., caduta di Babilonia (punto fisso).** Accettata da pubblicazioni e storici (it-1 «Cronologia»; w11 1/10, vedi [articolo 607/587](../../data/research/jerusalem-607-or-587/it.md)); Dan 5:30-31.
    Voci: `fall-of-babylon`, `cyrus`.
-   Aperto: `fall-of-babylon` non ha `sources` nei dati; aggiungere it-1 «Cronologia».
+   Fonti nei dati: Dan 5:30-31, it-1 «Cronologia», it-2 «Nabonedo».
 
 2. **537 a.E.V., ritorno dall'esilio.** Primo anno di Ciro (Esdra 1:1), a destinazione nel 7º mese (Esdra 3:1). Fonte: it-1 «Esdra, libro di» ([wol](https://wol.jw.org/en/wol/d/r1/lp-e/1200001476)).
    Voci: `return-from-exile`, `cyrus-decree`.
@@ -56,7 +56,7 @@ Si parte dal punto fisso e si va verso l'esterno; non passare al passo dopo senz
 
 12. **625 a.E.V., Carchemis.** 4º anno di Ioiachim (Ger 46:2), 1º di Nabucodonosor (Ger 25:1); 625 è il suo anno di ascesa (it-1 «Cronologia»; 607 + 18). Dipende dal 607 (passo 3).
     Voci: `battle-of-carchemish`, `josiah-killed-at-megiddo` (629).
-    Aperto: `battle-of-carchemish` non ha `sources` nei dati; aggiungere Geremia e it-2 «Neco» ([wol](https://wol.jw.org/en/wol/d/r1/lp-e/1200003203)).
+    Fonti nei dati: Ger 46:2, it-1 «Carchemis», it-2 «Nabucodonosor», it-1 «Cronologia»; data secolare 605 come alternativa (Livius, ABC 5). it-2 «Neco» non è stato aperto.
 
 13. **632 a.E.V., caduta di Ninive.** Fonte: it-2 «Ninive», it-1 «Assiria»; articolo [632 o 612](../../data/research/nineveh-632-or-612/it.md).
     Voci: `fall-of-nineveh`, `nabopolassar-becomes-king`.

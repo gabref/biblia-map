@@ -186,11 +186,12 @@ notes = "The article dates his reign 659-629 BCE and gives no separate year for 
 [[events]]
 id = "battle-of-carchemish"
 title = { en = "Nebuchadnezzar defeats Egypt at Carchemish", it = "Nabucodonosor sconfigge l’Egitto a Carchemis" }
-when = "625 BCE"
+when = { year = "625 BCE", alternatives = [{ year = "605 BCE", chronology = "secular", confidence = "medium", sources = [{ cite = "Livius, ABC 5 (Jerusalem Chronicle)", url = "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/" }], notes = "Secular date: the Livius page on the Babylonian chronicle ABC 5 places the crown prince Nebuchadnezzar’s victory over the Egyptian army at Carchemish in 605/604 BCE, with his accession in September 605. Why the publications hold 625: it-1 “Chronology” counts Nebuchadnezzar’s accession year from 625 BCE because Jerusalem’s fall is dated 607 BCE (the 19th year of his actual rule), the same 20-year difference as for 617 and 597." }] }
 place = "carchemish"
 people = ["nebuchadnezzar", "necho"]
 refs = ["Jer 46:2"]
-notes = "4th year of Jehoiakim (Jer 46:2), 1st year of Nebuchadnezzar (Jer 25:1)."
+sources = ["Jer 46:2", { cite = "it-1 “Carchemish”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000889" }, { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "4th year of Jehoiakim (Jer 46:2), 1st year of Nebuchadnezzar (Jer 25:1). it-1 “Carchemish” dates the battle to 625 BCE, a victory over Pharaoh Necho, and says Jer 46:2 is paralleled by the Babylonian Chronicles (B.M. 21946)."
 
 [[events]]
 id = "jehoiachin-exiled"

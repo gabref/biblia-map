@@ -25,7 +25,8 @@
 .gen-link.gen-lit { stroke: var(--select); stroke-width: 2; opacity: 1; }
 .gen-spouse { stroke: var(--gilt); stroke-width: 1.2; fill: none; }
 .gen-faint { opacity: .24; vector-effect: non-scaling-stroke; stroke-width: 1; pointer-events: none; }
-.gen-faint.gen-lit { stroke: var(--select); opacity: .5; stroke-width: 1.2; }
+.gen-link.gen-faint.gen-lit { stroke: var(--select); opacity: .5; stroke-width: 1.2; }
+.gen-spouse.gen-faint.gen-lit { opacity: 1; stroke-width: 1.2; }
 .gen-halo { stroke: var(--select); fill: var(--select-soft); }
 .gen-person, .gen-clickable { cursor: pointer; }
 .gen-viewport :is(.gen-person, .gen-stub) text {

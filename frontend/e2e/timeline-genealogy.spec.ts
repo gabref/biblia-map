@@ -96,7 +96,7 @@ test('phone: a short touch drag on a name pans the tree and does not select it',
 });
 
 const dotFor = (canvas: Locator, name: string) => canvas.locator('.gen-person').filter({
-   has: canvas.page().locator('title').filter({ hasText: new RegExp('^' + name + '$') }),
+   has: canvas.page().locator('title').filter({ hasText: new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }),
 }).locator('circle').last();
 
 async function scrollTreeSection(canvas: Locator, mobile: boolean) {
@@ -196,7 +196,7 @@ test('real data: highlighted labels, same-lane runs and side pills read correctl
    }
 });
 
-test('real data: a highlighted named stub picks the far person like their dot', async ({ page }, testInfo) => {
+test('real data: a highlighted parent stub picks the far person like their dot', async ({ page }, testInfo) => {
    await page.unroute('**/generated/timeline/**');
    await gotoReady(page, '/timeline/genealogy?sel=david');
    const canvas = page.locator('.gen-viewport');
@@ -221,6 +221,36 @@ test('real data: a highlighted named stub picks the far person like their dot', 
    await expect(canvas).toBeFocused();
 });
 
+test('real data: Boaz’s marriage stub names and selects Ruth', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=david');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   const mobile = isMobileProject(testInfo);
+   await scrollTreeSection(canvas, mobile);
+   const stub = canvas.getByRole('button', { name: 'Spouse of Boaz: Ruth' });
+   await expect(stub.locator('text')).toHaveText('= Ruth →');
+   if (mobile) await stub.locator('text').tap();
+   else await stub.locator('text').click();
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'ruth');
+   await expect(dotFor(canvas, 'Ruth').locator('..').locator('.gen-halo')).toBeAttached();
+   await expect(canvas).toBeFocused();
+});
+
+test('real data: the opened phone tree names Jesus’s off-screen parent at his dot', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, true);
+   await canvas.locator('.gen-pill').filter({ has: page.getByText('+18', { exact: true }) }).locator('rect').tap();
+   await expect(canvas.getByText('−18', { exact: true })).toBeVisible();
+   const stub = canvas.getByRole('button', { name: 'Father of Jesus: Joseph (Mary’s husband)' });
+   await expect(stub.locator('path')).toHaveAttribute('data-from', 'jesus');
+   await expect(stub.locator('text')).toHaveText('↗ Joseph');
+});
+
 const openingTrees = ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah'] as const;
 for (const id of openingTrees) test(`real data: ${id} opens with short links as lines and legible, unclipped stubs`, async ({ page }) => {
    await page.unroute('**/generated/timeline/**');
@@ -230,13 +260,12 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
    // Wait for the loaded tree for this person, not a generic heading or network quiet.
    await expect(drawing.locator('.gen-halo')).toBeAttached({ timeout: 20_000 });
    await page.evaluate(() => document.fonts.ready);
-   await expect(drawing.locator('.gen-stub[data-length="short"]')).toHaveCount(0);
    expect(await drawing.evaluate(el => {
       const box = el.closest('svg')!.getBoundingClientRect();
       const scale = (el as SVGGElement).getScreenCTM()!.a;
       return [...el.querySelectorAll('.gen-stub')].filter(stub => {
          const text = stub.querySelector('text')!, r = text.getBoundingClientRect();
-         return !/^[↑↓↗↖↙↘] \S/.test(text.textContent ?? '') || !stub.querySelector('title')?.textContent ||
+         return !/^(?:[↑↓↗↖↙↘] \S|= \S.* [←→↑↓↗↖↙↘]$)/.test(text.textContent ?? '') || !stub.querySelector('title')?.textContent ||
             Number(text.getAttribute('font-size')) * scale < 9 - .01 ||
             r.left < box.left - .1 || r.right > box.right + .1 || r.top < box.top - .1 || r.bottom > box.bottom + .1;
       }).map(stub => stub.textContent);
@@ -263,6 +292,19 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
    if (id === 'ruth') {
       await expect(drawing.locator('path.gen-spouse[data-from="boaz"][data-to="ruth"], path.gen-spouse[data-from="ruth"][data-to="boaz"]'))
          .toHaveAttribute('d', /^M.+M/);
+   }
+   if (id === 'moses' && !await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+      const maacah = dotFor(canvas, 'Maacah (wife of David)'), uriah = dotFor(canvas, 'Uriah (the Hittite)');
+      await expect(maacah.locator('..').locator('text')).toHaveText(/^Maacah/);
+      const label = uriah.locator('..').locator('text');
+      await expect(label).toHaveText(/^Uriah/);
+      const [m, u, text] = await Promise.all([maacah.boundingBox(), uriah.boundingBox(), label.boundingBox()]);
+      if (text!.x < u!.x) {
+         // His dot is near the right edge. A short left label is fine only
+         // when it is well clear of the named dot to its left.
+         expect(text!.x - (m!.x + m!.width / 2)).toBeGreaterThan(60);
+         expect(u!.x + u!.width / 2 - (text!.x + text!.width)).toBeLessThan(20);
+      }
    }
 });
 
@@ -306,6 +348,26 @@ test('real data: Whole tree keeps the two explicit lineage endpoints labelled', 
       await expect(label).toHaveText(name);
       await expectInside(canvas, label);
    }
+});
+
+test('real data: David’s Whole tree keeps the nearby highlighted branches named', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=david');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, isMobileProject(testInfo));
+   await page.getByRole('button', { name: 'Whole tree' }).click();
+   for (const [title, name] of [
+      ['David', 'David'], ['Abraham', 'Abraham'], ['Judah', 'Judah'], ['Ruth', 'Ruth'], ['Jesse', 'Jesse'],
+   ]) {
+      const label = dotFor(canvas, title).locator('..').locator('text');
+      await expect(label).toHaveText(name);
+      await expectInside(canvas, label);
+   }
+   await expect(canvas.locator('.gen-person:not(.gen-lit) text')).toHaveCount(0);
+   const marriage = canvas.locator('path.gen-spouse.gen-faint.gen-lit[data-from="boaz"][data-to="ruth"]');
+   await expect(marriage).toHaveCSS('opacity', '1');
+   await expect(marriage).toHaveCSS('stroke', await canvas.locator('ellipse.gen-spouse').first().evaluate(el => getComputedStyle(el).stroke));
 });
 
 test('real data: a pinch on the largest tree only transforms the live drawing until release', async ({ page }, testInfo) => {

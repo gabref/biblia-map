@@ -1366,6 +1366,7 @@ export const it: Messages = {
    'timeline.genealogy.stub.child': 'Figlio o figlia di {name}: {peer}',
    'timeline.genealogy.stub.ancestor': 'Antenato di {name}: {peer}',
    'timeline.genealogy.stub.descendant': 'Discendente di {name}: {peer}',
+   'timeline.genealogy.stub.spouse': 'Coniuge di {name}: {peer}',
    'timeline.genealogy.linkedTo': 'Collegato a',
    'timeline.genealogy.linkKind': 'Tipo di legame',
    'timeline.genealogy.secular': 'Cronologia secolare',

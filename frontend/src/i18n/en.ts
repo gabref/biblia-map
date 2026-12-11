@@ -1372,6 +1372,7 @@ export const en = {
    'timeline.genealogy.stub.child': 'Child of {name}: {peer}',
    'timeline.genealogy.stub.ancestor': 'Ancestor of {name}: {peer}',
    'timeline.genealogy.stub.descendant': 'Descendant of {name}: {peer}',
+   'timeline.genealogy.stub.spouse': 'Spouse of {name}: {peer}',
    'timeline.genealogy.linkedTo': 'Linked to',
    'timeline.genealogy.linkKind': 'Kind of link',
    'timeline.genealogy.secular': 'Secular chronology',

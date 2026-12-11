@@ -117,6 +117,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       return () => { observer?.disconnect(); window.removeEventListener('resize', measure); };
    }, []);
    const { fit, min, max } = fitZoom(layout, size);
+   // Keep a screen-space gutter for left-facing names in a compact overview.
+   const wholeFit = fit < 0.6 ? Math.min(fit, (size.w - Math.min(144, size.w * 0.37)) / layout.width) : fit;
    // A short opening band: the box shrinks to it (desktop; the phone tree has its own short box), review I-9.
    const boxHeight = useMemo(() => phone ? undefined : openHeight(layout.nodes, layout.nodes.find(n => n.id === selected)!, size.w, highlight),
       [phone, layout, selected, size.w, highlight]);
@@ -128,13 +130,16 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    /** Opening a person: centred across, the generations above them from the top of the box (not its middle). */
    function opened(k: number): PanZoomView { return openView(layout.nodes, target, size, k, highlight); }
    function clamp({ x, y, k }: PanZoomView): PanZoomView {
-      return { k, x: limitOffset(x, size.w, layout.width * k), y: limitOffset(y, size.h, layout.height * k, OPEN_REACH) };
+      const centredX = limitOffset(x, size.w, layout.width * k);
+      // On a phone, put most of the fit gutter on the trunk side of the tree.
+      const overviewX = phone && wholeFit < fit && k <= wholeFit ? Math.max(centredX, size.w - layout.width * k - 20) : centredX;
+      return { k, x: overviewX, y: limitOffset(y, size.h, layout.height * k, OPEN_REACH) };
    }
    const layer = useRef<SVGGElement>(null);
    // The opening view is worked out once, on mount (review I-1): usePanZoom reads `initial` only then, and openView
    // tries many windows. Later openings go through the layout effect below.
    const [ initial ] = useState(() => clamp(opened(1)));
-   const pan = usePanZoom({ min, programmaticMin: Math.min(min, fit), max, initial, clamp,
+   const pan = usePanZoom({ min, programmaticMin: Math.min(min, wholeFit), max, initial, clamp,
       draw(v) {
          // Keep the overscanned drawing fixed for the duration of a gesture. Reflow
          // labels and routes once, when panZoom commits the new viewport.
@@ -143,7 +148,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       } });
    useLayoutEffect(() => layer.current?.removeAttribute('data-tree-preview'), [pan.view]);
    function wholeTree() {
-      pan.setView(centred(fit));
+      pan.setView(centred(wholeFit));
    }
    const bind = useCallback((el: HTMLDivElement | null) => {
       ref.current = el;
@@ -202,7 +207,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      data-routed={link.routed || undefined} data-track={link.id} data-bus={link.bus}
                      data-from={link.from} data-to={link.to} />)}
                {spouses.map(pair => <path key={pair.id} className={cx('gen-spouse', pair.faint && 'gen-faint', pair.lit && 'gen-lit')}
-                  d={pair.d} data-from={pair.from} data-to={pair.to} />)}
+                  d={pair.d} data-preview-link={pair.preview || undefined} data-from={pair.from} data-to={pair.to} />)}
                {stubs.map(({ id, label, peer }) => {
                   const height = tap ? hit : 24 / k, width = Math.max(height, label.right - label.left);
                   const left = Math.max(-x / k, Math.min((label.left + label.right - width) / 2, (size.w - x) / k - width));
@@ -251,7 +256,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
                {stubs.map(({ id, d, label, lit, dash, peer, node, link, length }) => {
-                  const relation = link.from === peer.id ?
+                  const relation = !link ? 'spouse' : link.from === peer.id ?
                      (link.via === 'ancestor' ? 'ancestor' : peer.person.sex === 'female' ? 'mother' :
                         peer.person.sex === 'male' ? 'father' : 'parent') :
                      (link.via === 'ancestor' ? 'descendant' : 'child');
@@ -266,7 +271,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         if (!e.repeat) clickStub(peer.id);
                      }}>
                      <title>{title}</title>
-                     <path className={cx('gen-link', lit && 'gen-lit')} d={d} strokeDasharray={dash}
+                     <path className={cx(link ? 'gen-link' : 'gen-spouse', lit && 'gen-lit')} d={d} strokeDasharray={dash}
                         data-from={node.id} data-to={peer.id} />
                      <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
                         fontSize={stubFont} strokeWidth={3 / k}>{label.name}</text>

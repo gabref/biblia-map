@@ -25,6 +25,8 @@ export interface TreeLayout {
    /** Individual list entries, before grouping the canvas controls by child. */
    runs: TreePill[];
    spouses: Array<{ a: string; b: string }>;
+   /** Everyone loaded, so the drawing can ask who descends from whom past the people shown. */
+   people?: People;
 }
 interface Options {
    selected: string; level: Level; highlight: Highlight; line: Lineage | null; open: ReadonlySet<string>; locale?: Locale;
@@ -382,7 +384,8 @@ export function treeLayout(people: People, options: Options): TreeLayout {
          if (a === left || !b.person.spouses.includes(a.id)) spouses.push({ a: left.id, b: right.id });
       }
    }
-   return { width, height: 26 + maxRow * rowH + 30, rowH, colW, nodes: list, links, pills, runs, spouses, ends: line ? [line.from, line.to] : undefined };
+   return { width, height: 26 + maxRow * rowH + 30, rowH, colW, nodes: list, links, pills, runs, spouses,
+      ends: line ? [line.from, line.to] : undefined, people };
 }
 
 export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }): { fit: number; min: number; max: number } {

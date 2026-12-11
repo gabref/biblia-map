@@ -31,6 +31,7 @@ interface Props {
    highlight?: Highlight;
 }
 const legend = ['blood', 'legal', 'gapBlood', 'gapLegal'] as const;
+const singular = { children: 'child', parents: 'parent', descendants: 'descendant', ancestors: 'ancestor' } as const;
 /** Phones: the tools sit inside the viewport and the bar above it goes (design §5.11). */
 /**
  * The phone tree (a short viewport with floating tools) on phones and on every touch screen: a 960px-high viewport that
@@ -274,7 +275,11 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                {stubs.map(({ id, d, label, lit, dash, peer, node, link, length, group }) => {
                   if (group) {
                      // One stub for several relatives of one kind the same way: each name selects its own person.
-                     const title = t(`timeline.genealogy.stub.${group.kind}`, {
+                     // One person takes the singular title ("Parent of Levi: Jacob").
+                     const one = group.peers.length === 1;
+                     const title = one ? t(`timeline.genealogy.stub.${singular[group.kind]}`, {
+                        name: txt(node.person.name, locale), peer: txt(group.peers[0].person.name, locale),
+                     }) : t(`timeline.genealogy.stub.${group.kind}`, {
                         name: txt(node.person.name, locale), peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
                      });
                      return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}

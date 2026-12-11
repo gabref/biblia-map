@@ -8,7 +8,7 @@
  "desktop en light ?sel=david zoom-80%": {
   "labelHits": 11,
   "pillHits": 13,
-  "offscreenFaint": 12,
+  "offscreenFaint": 13,
   "faintDotHits": 1
  },
  "desktop en light ?sel=david zoom-64%": {
@@ -50,7 +50,7 @@
  "desktop en light ?sel=jesus zoom-80%": {
   "labelHits": 15,
   "pillHits": 14,
-  "offscreenFaint": 12,
+  "offscreenFaint": 13,
   "faintDotHits": 1
  },
  "desktop en light ?sel=jesus zoom-64%": {
@@ -129,7 +129,7 @@
   "labelHits": 4,
   "pillHits": 0,
   "offscreenFaint": 0,
-  "faintDotHits": 1
+  "faintDotHits": 2
  },
  "desktop en light ?sel=paul opening": {
   "labelHits": 0,
@@ -182,25 +182,25 @@
  "phone en light ?sel=david zoom-64%": {
   "labelHits": 8,
   "pillHits": 11,
-  "offscreenFaint": 8,
+  "offscreenFaint": 9,
   "faintDotHits": 0
  },
  "phone en light ?sel=david zoom-51%": {
   "labelHits": 2,
   "pillHits": 21,
-  "offscreenFaint": 13,
+  "offscreenFaint": 14,
   "faintDotHits": 1
  },
  "phone en light ?sel=david zoom-41%": {
   "labelHits": 4,
   "pillHits": 14,
-  "offscreenFaint": 10,
+  "offscreenFaint": 11,
   "faintDotHits": 1
  },
  "phone en light ?sel=david zoom-33%": {
   "labelHits": 0,
   "pillHits": 14,
-  "offscreenFaint": 7,
+  "offscreenFaint": 8,
   "faintDotHits": 1
  },
  "phone en light ?sel=david whole": {
@@ -230,19 +230,19 @@
  "phone en light ?sel=jesus zoom-51%": {
   "labelHits": 20,
   "pillHits": 17,
-  "offscreenFaint": 8,
+  "offscreenFaint": 9,
   "faintDotHits": 1
  },
  "phone en light ?sel=jesus zoom-41%": {
   "labelHits": 17,
   "pillHits": 14,
-  "offscreenFaint": 12,
+  "offscreenFaint": 13,
   "faintDotHits": 1
  },
  "phone en light ?sel=jesus zoom-33%": {
   "labelHits": 0,
   "pillHits": 14,
-  "offscreenFaint": 7,
+  "offscreenFaint": 8,
   "faintDotHits": 1
  },
  "phone en light ?sel=jesus whole": {
@@ -278,7 +278,7 @@
  "phone en light ?sel=ruth opening": {
   "labelHits": 2,
   "pillHits": 2,
-  "offscreenFaint": 3,
+  "offscreenFaint": 1,
   "faintDotHits": 1
  },
  "phone en light ?sel=ruth whole": {
@@ -290,8 +290,8 @@
  "phone en light ?sel=moses opening": {
   "labelHits": 8,
   "pillHits": 7,
-  "offscreenFaint": 6,
-  "faintDotHits": 1
+  "offscreenFaint": 5,
+  "faintDotHits": 0
  },
  "phone en light ?sel=moses whole": {
   "labelHits": 0,

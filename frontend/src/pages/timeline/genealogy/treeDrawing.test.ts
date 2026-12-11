@@ -3,8 +3,9 @@ import { expect, it } from 'vitest';
 import mainPeople from '../../../../public/generated/timeline/all/people.json';
 import minorPeople from '../../../../public/generated/timeline/all/people-minor.json';
 import type { Person } from '../../../timeline/contract';
-import { drawTree } from './treeDrawing';
-import { fitZoom, limitOffset, OPEN_REACH, treeLayout } from './treeLayout';
+import type { Box } from './treeTracks';
+import { descendsFrom, drawTree } from './treeDrawing';
+import { fitZoom, limitOffset, OPEN_REACH, treeLayout, type TreeNode } from './treeLayout';
 
 type CpuTime = { user: number; system: number };
 const { process: runtime } = globalThis as unknown as {
@@ -35,4 +36,43 @@ it('draws Adam’s whole tree with all descendants within the overview budget', 
    expect(elapsed, `Adam / All / Descendants: ${elapsed.toFixed(1)} ms CPU`).toBeLessThan(runtime.env.CI ? 450 : 150);
    expect(result.labels.has(target.id)).toBe(true);
    expect(result.labels.has('jesus')).toBe(true); // The far end of this highlighted tree.
+});
+
+const everyone = new Map(([...mainPeople.people, ...minorPeople.people] as Person[]).map(person => [person.id, person]));
+// Draw at 100 % with the box's top-left corner at (left, top), placed by one of the people shown.
+function drawAround(selected: string, level: 0 | 1 | 2, place: (byId: Map<string, TreeNode>) => Box, pills = true) {
+   const full = treeLayout(everyone, { selected, level, highlight: 'anc', line: null, open: new Set() });
+   const layout = pills ? full : { ...full, pills: [], runs: [] };
+   const byId = new Map(layout.nodes.map(n => [n.id, n]));
+   const viewport = place(byId), w = viewport.right - viewport.left, h = viewport.bottom - viewport.top;
+   const coverage = { left: viewport.left - w, right: viewport.right + w, top: viewport.top - h, bottom: viewport.bottom + h };
+   return drawTree(layout, byId, byId.get(selected)!, 'en', viewport, coverage, 1, false);
+}
+// The stubs that name someone, from either end.
+const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
+   stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));
+
+it('keeps a grandmother’s link when the parent shown does not descend from her (Timothy ← Lois)', () => {
+   expect(descendsFrom(everyone, 'eunice', 'lois')).toBe(false);
+   // Timothy and Eunice in the box, Lois one lane to the left of it, with no pill to stand for the link (as when
+   // the pill is cut off by the box's edge).
+   const result = drawAround('timothy', 2, byId => {
+      const timothy = byId.get('timothy')!;
+      expect(byId.get('lois')!.x).toBeLessThan(timothy.x - 40);
+      return { left: timothy.x - 40, right: timothy.x + 440, top: 0, bottom: 260 };
+   }, false);
+   expect(result.links.some(l => l.from === 'lois' && l.to === 'timothy' && !l.preview) ||
+      naming(result.stubs, 'lois').some(s => s.node.id === 'timothy')).toBe(true);
+});
+
+it('drops a remote ancestor’s link that a nearer parent descending from him shows (Terah → Jacob’s sons)', () => {
+   expect(descendsFrom(everyone, 'jacob', 'terah')).toBe(true);
+   // Terah's and Jacob's rows in the box, Jacob's sons just below it.
+   const result = drawAround('david', 1, byId => {
+      const terah = byId.get('terah')!, jacob = byId.get('jacob')!, issachar = byId.get('issachar')!;
+      expect(issachar.y).toBeGreaterThan(jacob.y + 20);
+      return { left: terah.x - 240, right: terah.x + 240, top: terah.y - 20, bottom: jacob.y + 20 };
+   });
+   expect(naming(result.stubs, 'issachar').length).toBeGreaterThan(0);
+   expect(naming(result.stubs, 'issachar').filter(s => s.node.id === 'terah' || s.peer.id === 'terah')).toEqual([]);
 });

@@ -17,6 +17,9 @@ const people = new Map(['people', 'people-minor'].flatMap(file =>
    JSON.parse(readFileSync(new URL(`../public/generated/timeline/all/${file}.json`, import.meta.url))).people
       .map(person => [person.id, person])));
 const selections = [...people.keys()].filter((_, i) => i % 7 === 0);
+// Who each person's recorded parents and remote ancestors are, for the census's own descent check.
+const parentsOf = Object.fromEntries([...people].map(([id, person]) =>
+   [id, [...person.parents ?? [], ...person.ancestors ?? []].map(link => link.person)]));
 
 async function load(ref) {
    const ts = ref === 'worktree' ? readFileSync(new URL('../' + source, import.meta.url), 'utf8') :
@@ -210,7 +213,7 @@ async function revision(ref) {
    }
 }
 
-function inspectTree() {
+function inspectTree(parentsOf) {
    const viewport = document.querySelector('.gen-viewport');
    const svg = viewport.querySelector('svg'), layer = svg.querySelector('[data-tree-drawing]') ?? svg.querySelector('g');
    const m = layer.getScreenCTM(), frame = svg.getBoundingClientRect();
@@ -437,15 +440,25 @@ function inspectTree() {
       const missing = new Set(), loose = new Set(), connected = new Set(), counted = new Set();
       const categoryOf = ({ from, to }) => lines.get(edge(from, to)) ??
          (markers.has(edge(from, to)) ? 'pillOnly' : stubEnds.get(unordered(from, to)) ? 'stub' : 'unshown');
-      // As in drawTree: a remote ancestor's dashed link at the box's edge is covered when a nearer parent of the same
-      // person is shown (Terah's link to Jacob's sons, when Jacob's is drawn or named).
+      // A remote ancestor's dashed link at the box's edge is covered when a nearer parent of the same person is shown
+      // and that parent descends from the ancestor (Terah's link to Jacob's sons, when Jacob's is drawn or named; not
+      // Lois's to Timothy through Eunice, whose parents are unrecorded). Descent is worked out here from the
+      // compiled people files the census reads, not taken from the drawing code.
+      const descends = (id, ancestor) => {
+         const queue = [id], met = new Set(queue);
+         for (let i = 0; i < queue.length && i < 5000; i++) for (const parent of parentsOf[queue[i]] ?? []) {
+            if (parent === ancestor) return true;
+            if (!met.has(parent)) { met.add(parent); queue.push(parent); }
+         }
+         return false;
+      };
       const skips = link => link.via === 'ancestor' || link.hiddenCount > 0;
       const rank = link => [-nodes.get(link.from).row, Number(skips(link)),
          Math.abs(nodes.get(link.from).lane - nodes.get(link.to).lane)];
       const before = (x, y) => { const i = x.findIndex((v, j) => v !== y[j]); return i >= 0 && x[i] < y[i]; };
       const covered = link => skips(link) &&
          layout.links.some(m => m !== link && m.to === link.to && nodes.has(m.from) && (inBox(m.from) || inBox(m.to)) &&
-            before(rank(m), rank(link)) && categoryOf(m) !== 'unshown');
+            before(rank(m), rank(link)) && categoryOf(m) !== 'unshown' && descends(m.from, link.from));
       for (const link of layout.links) {
          const { from, to } = link;
          if (!inBox(from) && !inBox(to) || counted.has(edge(from, to))) continue;
@@ -574,7 +587,7 @@ try {
                   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                });
                const checkView = async zoom => {
-                  const counts = await page.evaluate(inspectTree);
+                  const counts = await page.evaluate(inspectTree, parentsOf);
                   // Both sides of the trunk carry branches in the two largest trees.
                   counts.noLeftBranch = Number(form === 'desktop' && zoom === 'opening' && ['?sel=david', '?sel=jesus'].includes(url) &&
                      counts.visibleLeftNodes === 0);

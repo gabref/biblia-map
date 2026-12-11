@@ -325,11 +325,28 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       }).map(stub => stub.textContent);
    })).toEqual([]);
    await expect(canvas.locator('.gen-jump-list')).toHaveCount(0);
-   // A grouped stub names one kind of relative: "Children of" / "Parents of" only for direct children or parents
-   // (a link past hidden generations says Descendants / Ancestors), and always at least one name.
-   const parents = new Map((await page.evaluate(async () => (await Promise.all(['people', 'people-minor'].map(file =>
+   // A grouped stub names one kind of relative: "Children of" / "Parents of" only for direct children or parents,
+   // "Descendants of" / "Ancestors of" (a link past hidden generations) only for people really in that line, and
+   // always at least one name. One person takes the singular title.
+   type Raw = { id: string; parents: { person: string }[]; ancestors?: { person: string }[] };
+   const people = new Map((await page.evaluate(async () => (await Promise.all(['people', 'people-minor'].map(file =>
       fetch(`/generated/timeline/all/${file}.json`).then(r => r.json())))).flatMap(data => data.people
-      .map((p: { id: string; parents: { person: string }[] }) => [p.id, p.parents.map(r => r.person)])))) as [string, string[]][]);
+      .map((p: Raw) => [p.id, [p.parents.map(r => r.person), (p.ancestors ?? []).map(r => r.person)]])))) as
+      [string, [string[], string[]]][]);
+   const directParent = (child: string, parent: string) => !!people.get(child)?.[0].includes(parent);
+   const descends = (child: string, ancestor: string) => {
+      const queue = [child], met = new Set(queue);
+      for (let i = 0; i < queue.length; i++) for (const up of people.get(queue[i])?.flat() ?? []) {
+         if (up === ancestor) return true;
+         if (!met.has(up)) { met.add(up); queue.push(up); }
+      }
+      return false;
+   };
+   const checks: Array<[RegExp, (from: string, peer: string) => boolean]> = [
+      [/^Children of /, (from, peer) => directParent(peer, from)], [/^Parents of /, (from, peer) => directParent(from, peer)],
+      [/^Child of /, (from, peer) => directParent(peer, from)], [/^Parent of /, (from, peer) => directParent(from, peer)],
+      [/^Descendants? of /, (from, peer) => descends(peer, from)], [/^Ancestors? of /, (from, peer) => descends(from, peer)],
+   ];
    expect(await drawing.evaluate(el => [...el.querySelectorAll('.gen-stub')].map(stub => {
       const path = stub.querySelector('path')!;
       return [stub.querySelector('title')?.textContent ?? '', stub.querySelector('text')?.textContent ?? '',
@@ -338,9 +355,9 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       if (/^\S+ …$/.test(text)) return [text];
       if (!peers) return [];
       const ids = peers.split(' ');
-      const wrong = /^Children of/.test(title) ? ids.some(peer => !parents.get(peer)?.includes(from)) :
-         /^Parents of/.test(title) ? ids.some(peer => !parents.get(from)?.includes(peer)) : false;
-      return wrong ? [title] : [];
+      if (ids.length === 1 && /^(Children|Parents|Descendants|Ancestors) of /.test(title)) return ['plural for one: ' + title];
+      const check = checks.find(([pattern]) => pattern.test(title))?.[1];
+      return !check || ids.some(peer => !check(from, peer)) ? [title] : [];
    }))).toEqual([]);
    if (id === 'jesus') {
       await expect(drawing.locator('[data-track][data-from="joseph-husband-of-mary"][data-to="jesus"]:not(.gen-faint)'))

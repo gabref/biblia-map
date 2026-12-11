@@ -30,7 +30,9 @@ const fixture = {
 // The Rust router tests separately cover DB writes, authentication, CSP and the page wrapper.
 async function install(page: Page, checklists = fixture) {
    const read = (file: string) => readFile(new URL(file, source), 'utf8');
-   const [ html, js, css ] = await Promise.all([ read('research.html'), read('research.js'), read('admin.css') ]);
+   const [ html, js, css, checklist ] = await Promise.all([
+      read('research.html'), read('research.js'), read('admin.css'), read('checklist.js'),
+   ]);
    const ids = new Set([ 'sarah', 'unknown', 'article:note' ]);
    const forgotten: string[][] = [];
    const names: string[] = [];
@@ -40,11 +42,12 @@ async function install(page: Page, checklists = fixture) {
       contentType: 'text/html; charset=utf-8',
       headers: { 'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; base-uri 'none'" },
       body: `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
-         <link rel="stylesheet" href="/api/admin/admin.css"><script defer src="${admin}.js"></script>
+         <link rel="stylesheet" href="/api/admin/admin.css"><script type="module" src="${admin}.js"></script>
          <main id="research" data-csrf="test-csrf" data-by="${by}" class="page page--list">${html}</main>`,
    }));
    await page.route('**/api/admin/admin.css', route => route.fulfill({ contentType: 'text/css', body: css }));
    await page.route(`**${admin}.js`, route => route.fulfill({ contentType: 'text/javascript; charset=utf-8', body: js }));
+   await page.route('**/api/admin/checklist.js', route => route.fulfill({ contentType: 'text/javascript', body: checklist }));
    await page.route('**/generated/timeline/checklists.json*', route => route.fulfill({ json: checklists }));
    await page.route(`**${admin}/**`, async route => {
       const req = route.request();
@@ -90,7 +93,7 @@ test('joins ticks, deduplicates entries, forgets shipped ticks and exports saved
    await expect(sarah).toBeChecked();
    await expect(sarah).toBeDisabled();
    await expect(sarah).toHaveCSS('border-top-style', 'dashed');
-   await expect(page.getByRole('listitem').filter({ has: sarah })).toContainText('Checked in data');
+   await expect(page.getByRole('listitem').filter({ has: sarah }).locator('.chip--published')).toHaveText('Checked in data');
    await expect(page.getByRole('checkbox', { name: 'Still missing' })).toBeDisabled();
    await expect(page.getByText(/Genesis 1:1–2/).first()).toBeVisible();
    const literal = page.getByRole('listitem').filter({ hasText: htmlName });
@@ -101,6 +104,7 @@ test('joins ticks, deduplicates entries, forgets shipped ticks and exports saved
    await mark.focus();
    await mark.press('Space');
    await expect(mark).toBeFocused();
+   await expect(page.getByRole('listitem').filter({ has: mark }).locator('.chip--accepted')).toHaveText('Ticked');
    await expect(page.getByRole('checkbox', { name: 'Abel (second row)' })).toBeChecked();
    await expect(people).toContainText('2 / 2');
    await expect(total).toContainText('3 / 3');

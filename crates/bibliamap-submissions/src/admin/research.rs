@@ -2,7 +2,7 @@
 
 use axum::Json;
 use axum::extract::{FromRequestParts, State};
-use axum::http::{HeaderValue, StatusCode, header, request::Parts};
+use axum::http::{StatusCode, header, request::Parts};
 use axum::response::{IntoResponse, Response};
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
@@ -13,7 +13,7 @@ use crate::{http::AppState, trust::log_admin_event};
 const RESEARCH_HTML: &str = include_str!("research.html");
 const RESEARCH_JS: &str = include_str!("research.js");
 
-fn valid_id(id: &str) -> bool {
+pub(super) fn valid_id(id: &str) -> bool {
    let slug = id.strip_prefix("article:").unwrap_or(id).as_bytes();
    let alnum = |b: u8| b.is_ascii_lowercase() || b.is_ascii_digit();
    matches!(slug, [first, rest @ ..] if alnum(*first)
@@ -65,30 +65,15 @@ pub(super) async fn page(State(state): State<AppState>, session: AdminSession) -
       html::escape(&session.csrf),
       html::escape(&by),
    );
-   let mut res = html::page_with_head(
-      "Research checklist",
-      "<script src=\"/api/admin/research.js\" defer></script>\n",
-      &body,
-   );
-   res.headers_mut().insert(
-      header::CONTENT_SECURITY_POLICY,
-      HeaderValue::from_str(&format!(
-         "{}; script-src 'self'; connect-src 'self'",
-         html::CSP
-      ))
-      .expect("static research CSP"),
-   );
-   res.headers_mut()
-      .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-   res
+   html::checklist_page("Research checklist", "research", &body)
 }
 
 pub(super) async fn script() -> Response {
-   (
-      [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
-      RESEARCH_JS,
-   )
-      .into_response()
+   html::javascript(RESEARCH_JS)
+}
+
+pub(super) async fn checklist_script() -> Response {
+   html::javascript(include_str!("checklist.js"))
 }
 
 #[derive(Serialize)]

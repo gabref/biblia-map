@@ -5,6 +5,8 @@ description: Use when the user pastes Bible-timeline research notes to add to Bi
 
 # Timeline ingest: research notes → `data/timeline/` TOML
 
+Read the [chronology guide](../../../docs/timeline/chronology-guide.md) for the order of work.
+
 The owner studies for months and pastes findings in free form. Your job is to file each finding
 in the right TOML entry, exactly as far as the notes support it, and to report what you did. You
 are a careful clerk, not a researcher: **never add a date, place or name the notes do not give**,

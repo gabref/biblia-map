@@ -2,6 +2,8 @@
 
 pub mod auth;
 mod detail;
+mod guide;
+mod guide_markdown;
 pub mod html;
 mod labels;
 pub mod pages;
@@ -44,9 +46,12 @@ pub fn router(state: AppState) -> Router<AppState> {
       .route("/trusted-sites/remove", post(pages::trusted_site_remove))
       .route("/research", get(research::page))
       .route("/research.js", get(research::script))
+      .route("/checklist.js", get(research::checklist_script))
       .route("/research/marks", get(research::marks).post(research::mark))
       .route("/research/forget", post(research::forget))
       .route("/research/by", post(research::by))
+      .route("/guide", get(guide::page))
+      .route("/guide.js", get(guide::script))
       .route("/admin.css", get(html::stylesheet))
       .route("/login", get(auth::login_page).post(auth::login_submit))
       .route("/logout", post(auth::logout))

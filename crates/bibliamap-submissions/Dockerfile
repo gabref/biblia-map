@@ -10,6 +10,7 @@ RUN rustup show
 
 COPY Cargo.toml Cargo.lock rustfmt.toml ./
 COPY crates ./crates
+COPY docs/timeline/chronology-guide.md ./docs/timeline/
 RUN cargo build --release --locked -p bibliamap-submissions
 RUN mkdir /data
 

@@ -185,9 +185,16 @@ async fn rejects_bad_ids_names_and_csrf_without_mutating() {
 }
 
 #[tokio::test]
-async fn only_the_research_html_enables_script_and_connections() {
+async fn only_checklist_pages_enable_script_and_connections() {
    let app = TestApp::new();
-   for path in [PAGE, MARKS, "/api/admin/research.js"] {
+   for path in [
+      PAGE,
+      MARKS,
+      "/api/admin/research.js",
+      "/api/admin/guide",
+      "/api/admin/guide.js",
+      "/api/admin/checklist.js",
+   ] {
       let response = app.get(path).await;
       assert_eq!(response.status, 303, "{path}");
       assert!(
@@ -209,10 +216,46 @@ async fn only_the_research_html_enables_script_and_connections() {
    );
    let html = page.text();
    assert!(html.contains(&format!("id=\"research\" data-csrf=\"{csrf}\"")));
-   assert!(html.contains("<script src=\"/api/admin/research.js\" defer></script>"));
+   assert!(html.contains("<script type=\"module\" src=\"/api/admin/research.js\"></script>"));
    assert!(html.contains("href=\"/api/admin/research\" aria-current=\"page\">Research"));
    assert!(!html.contains("<script>") && !html.contains("style="));
-   for path in ["/api/admin/credits", "/api/admin/research.js", MARKS] {
+   let guide = get(&app, "/api/admin/guide", &cookie).await;
+   assert_eq!(guide.status, 200);
+   assert_eq!(
+      guide.headers["content-security-policy"],
+      page.headers["content-security-policy"]
+   );
+   assert_eq!(guide.headers["cache-control"], "no-store");
+   let guide = guide.text();
+   for part in [
+      "<script type=\"module\" src=\"/api/admin/guide.js\"></script>",
+      "href=\"/api/admin/research\">Research</a><a href=\"/api/admin/guide\" aria-current=\"page\">Guide",
+      "<article id=\"guide\" lang=\"it\"",
+      "<h1 id=\"guide-title\">Guida alla cronologia",
+      "<strong>Bozza scritta da un agente IA: da verificare.</strong>",
+      "<code class=\"guide-entry\">fall-of-babylon</code>",
+      "<code>sources</code>",
+      "<ol start=\"15\">",
+      "<strong>Persone dalle genealogie (stimatore).</strong>",
+   ] {
+      assert!(guide.contains(part), "missing {part}");
+   }
+   assert_eq!(guide.matches("class=\"guide-entries\"").count(), 17);
+   for section in ['A', 'B', 'C', 'D'] {
+      assert!(guide.contains(&format!(
+         "href=\"#guide-section-{section}\">Sezione {section}</a>"
+      )));
+      assert!(guide.contains(&format!(
+         "<h2 id=\"guide-section-{section}\" tabindex=\"-1\">"
+      )));
+   }
+   for path in [
+      "/api/admin/credits",
+      "/api/admin/research.js",
+      "/api/admin/guide.js",
+      "/api/admin/checklist.js",
+      MARKS,
+   ] {
       let response = get(&app, path, &cookie).await;
       assert_eq!(response.status, 200);
       assert_eq!(response.headers["content-security-policy"], csp);

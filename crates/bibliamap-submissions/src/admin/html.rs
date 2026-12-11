@@ -50,6 +50,34 @@ pub(crate) fn page_with_head(title: &str, head: &str, body: &str) -> Response {
    res
 }
 
+/// Only pages that load the checklist module can run scripts and make same-origin requests.
+pub(crate) fn checklist_page(title: &str, script: &str, body: &str) -> Response {
+   let mut res = page_with_head(
+      title,
+      &format!(
+         "<script type=\"module\" src=\"/api/admin/{}.js\"></script>\n",
+         escape(script)
+      ),
+      body,
+   );
+   res.headers_mut().insert(
+      header::CONTENT_SECURITY_POLICY,
+      HeaderValue::from_str(&format!("{CSP}; script-src 'self'; connect-src 'self'"))
+         .expect("static checklist CSP"),
+   );
+   res.headers_mut()
+      .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+   res
+}
+
+pub(crate) fn javascript(source: &'static str) -> Response {
+   (
+      [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+      source,
+   )
+      .into_response()
+}
+
 /// The BibliaMap mark as inline markup (no `style` attribute, no loaded resource).
 const BRAND_MARK: &str = r##"<svg class="brand-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#0d1015"/><rect x="8" y="8" width="496" height="496" rx="104" stroke="#e9ebef" stroke-opacity=".16" stroke-width="16"/><path d="M168 92A150 74 0 0 1 168 240A186 90 0 0 1 168 420" stroke="#8faef5" stroke-width="56" stroke-linejoin="round"/><path d="M160 64V448" stroke="#e9ebef" stroke-width="64"/><rect x="96" y="208" width="128" height="64" rx="8" fill="#e2b44c"/></svg>"##;
 
@@ -135,6 +163,7 @@ pub enum Section {
    Submissions,
    Credits,
    Research,
+   Guide,
    TrustedSites,
 }
 
@@ -153,13 +182,14 @@ pub fn admin_bar(csrf: &str, email: &str, current: Section) -> String {
       "<a class=\"skip\" href=\"#main\">Skip to content</a>\n\
        <header class=\"bar\">\n\
        <a class=\"brand\" href=\"/api/admin/\">{BRAND_MARK}<span class=\"brand-name\">BibliaMap</span> <span class=\"brand-tag\">admin</span></a>\n\
-       <nav class=\"bar-nav\" aria-label=\"Sections\">{}{}{}{}</nav>\n\
+       <nav class=\"bar-nav\" aria-label=\"Sections\">{}{}{}{}{}</nav>\n\
        <p class=\"bar-user\"><span class=\"bar-user-label\">Signed in as</span> <span class=\"bar-email\">{}</span></p>\n\
        <form class=\"bar-out\" method=\"post\" action=\"/api/admin/logout\">{}<button type=\"submit\" class=\"btn btn--ghost\">Log out</button></form>\n\
        </header>",
       link(Section::Submissions, "/api/admin/", "Submissions"),
       link(Section::Credits, "/api/admin/credits", "Credits"),
       link(Section::Research, "/api/admin/research", "Research"),
+      link(Section::Guide, "/api/admin/guide", "Guide"),
       link(
          Section::TrustedSites,
          "/api/admin/trusted-sites",

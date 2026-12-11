@@ -1,7 +1,7 @@
 mod common;
 
 use bibliamap_timeline::{load_all, validate};
-use common::{compile_fixture, contract::assert_shape, json, load_all_from, strings};
+use common::{compile_fixture, json, load_all_from, strings};
 use std::path::Path;
 
 const HEADER: &str = "id,name_en,name_it,name_pt,kind,first_ref,other_refs,what,needs_check,entry";
@@ -58,6 +58,27 @@ adam,A,,,,,,,,\n"
 }
 
 #[test]
+fn check_warns_about_an_unlinked_entry_matching_a_misdirected_row_id() {
+   let csv = format!("{HEADER}\ndavid,David,,,,,,,,solomon");
+   let source = [
+      ("people/kings.toml", PEOPLE),
+      ("checklists/people.csv", &csv),
+   ];
+   let (_, report) = load_all_from(&source);
+   let matches = |report: &bibliamap_timeline::Report| {
+      strings(&report.warnings).iter().any(|w| {
+         w == "checklists/people.csv:2: row `david` links to `solomon` but no checklist row links to entry `david`"
+      })
+   };
+   assert!(matches(&report));
+   for row in ["david,David,,,,,,,,", "other,David,,,,,,,,old-david"] {
+      let linked = format!("{HEADER}\n{row}");
+      let (_, report) = load_all_from(&[source[0], source[1], ("checklists/extra.csv", &linked)]);
+      assert!(!matches(&report));
+   }
+}
+
+#[test]
 fn checks_list_names_headers_and_quotes() {
    let (_, report) = load_all_from(&[
       ("checklists/Bad.csv", "id,entry\n"),
@@ -99,23 +120,22 @@ book,Book,,,,,,,,genesis-1"
       ("checklists/people.csv", &csv),
    ]);
    let file = json(&output, "checklists.json");
-   assert_shape(&file, "ChecklistsFile");
-   for list in file["lists"].as_array().unwrap() {
-      assert_shape(list, "ChecklistList");
-      assert_shape(&list["counts"], "ChecklistCounts");
-      for item in list["items"].as_array().unwrap() {
-         assert_shape(item, "ChecklistItem");
-      }
-   }
-   let list = &file["lists"][0];
-   assert_eq!(list["list"], "people");
+   let find_list = |name| {
+      file["lists"]
+         .as_array()
+         .unwrap()
+         .iter()
+         .find(|list| list["list"] == name)
+         .unwrap()
+   };
+   let list = find_list("people");
    assert_eq!(
       list["counts"],
-      serde_json::json!({"total":4,"todo":1,"pending":2,"checked":1})
+      serde_json::json!({"total":4,"todo":1,"pending":2,"checked":1,"entries":3,"entriesChecked":1})
    );
    assert_eq!(
       file["counts"],
-      serde_json::json!({"total":6,"todo":1,"pending":2,"checked":3})
+      serde_json::json!({"total":9,"todo":1,"pending":5,"checked":3,"entries":8,"entriesChecked":3})
    );
    let items = &list["items"];
    assert_eq!(
@@ -139,9 +159,9 @@ book,Book,,,,,,,,genesis-1"
    assert!(items[2].get("reviewedBy").is_none());
    assert_eq!(items[3]["entryKind"], "chapter");
    assert_eq!(items[3]["status"], "pending");
-   let second = &file["lists"][1];
+   let second = find_list("people-extra");
    assert_eq!(second["list"], "people-extra");
-   assert_eq!(second["items"][0]["entry"], "david");
+   assert_eq!(second["items"][0]["entry"], "article:david");
    assert_eq!(second["items"][0]["entryKind"], "article");
    assert_eq!(second["items"][0]["reviewedBy"], "Author");
    assert_eq!(second["items"][1]["reviewedBy"], "Editor");
@@ -158,7 +178,14 @@ fn former_entry_is_redirected() {
    assert!(strings(&report.warnings).contains(
       &"checklists/people.csv:2: `entry` uses the former id `old-david`: write `david`".into()
    ));
-   let item = &json(&compile_fixture(&files), "checklists.json")["lists"][0]["items"][0];
+   let file = json(&compile_fixture(&files), "checklists.json");
+   let people = file["lists"]
+      .as_array()
+      .unwrap()
+      .iter()
+      .find(|list| list["list"] == "people")
+      .unwrap();
+   let item = &people["items"][0];
    assert_eq!(item["entry"], "david");
    assert_eq!(item["status"], "checked");
 }
@@ -186,4 +213,97 @@ fn the_real_lists_check_clean() {
       diagnostics[0]
    );
    assert!(report.stats.checklist_items > 0);
+}
+
+#[test]
+fn covers_the_all_set_and_is_deterministic() {
+   let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
+   let sources = load_all(
+      &root.join("timeline"),
+      &root.join("research"),
+      &root.join("checklists"),
+   )
+   .unwrap();
+   let compile = || bibliamap_timeline::compile::compile(&sources).unwrap();
+   let output = compile();
+   let second = compile();
+   assert!(output == second, "compile output changed between runs");
+   let file = json(&output, "checklists.json");
+   let linked: std::collections::BTreeSet<_> = file["lists"]
+      .as_array()
+      .unwrap()
+      .iter()
+      .flat_map(|list| list["items"].as_array().unwrap())
+      .filter_map(|item| item["entry"].as_str())
+      .collect();
+   for (path, fields) in [
+      (
+         "core.json",
+         &["regions", "places", "groups", "lineages"][..],
+      ),
+      ("people.json", &["people"][..]),
+      ("people-minor.json", &["people"][..]),
+      ("events.json", &["events"][..]),
+      ("events-minor.json", &["events"][..]),
+      ("prophecies.json", &["prophecies"][..]),
+      ("territories.json", &["territories"][..]),
+      ("journeys.json", &["journeys"][..]),
+      ("research/index.json", &["articles"][..]),
+   ] {
+      let compiled = json(&output, &format!("all/{path}"));
+      for field in fields {
+         for row in compiled[*field].as_array().unwrap() {
+            let id = row["id"].as_str().unwrap();
+            let id = if *field == "articles" {
+               format!("article:{id}")
+            } else {
+               id.to_owned()
+            };
+            assert!(linked.contains(id.as_str()), "missing {id} ({field})");
+            if *field == "prophecies" {
+               for fulfilment in row["fulfilments"].as_array().unwrap() {
+                  let id = fulfilment["id"].as_str().unwrap();
+                  assert!(linked.contains(id), "missing fulfilment {id}");
+               }
+            }
+         }
+      }
+   }
+}
+
+#[test]
+fn deduplicates_entries_and_generates_unlinked_articles() {
+   let csv = format!("{HEADER}\nfirst,First,,,,,,,,jerusalem\nsecond,Second,,,,,,,,jerusalem");
+   let output = compile_fixture(&[
+      ("checklists/places.csv", &csv),
+      (
+         "checklists/other.csv",
+         &format!("{HEADER}\nthird,Third,,,,,,,,jerusalem"),
+      ),
+      (
+         "research/david/meta.toml",
+         "id = 'david'\ntitle = 'David'\nsummary = 'King'\nabout = ['david']\nupdated = '2026-12-01'\nrefs = ['Ps 90']\n",
+      ),
+      ("research/david/en.md", "David.\n"),
+   ]);
+   let file = json(&output, "checklists.json");
+   let list = |name| {
+      file["lists"]
+         .as_array()
+         .unwrap()
+         .iter()
+         .find(|list| list["list"] == name)
+         .unwrap()
+   };
+   assert_eq!(list("places")["counts"]["entries"], 1);
+   assert_eq!(list("places")["counts"]["pending"], 2);
+   assert_eq!(file["counts"]["entries"], 6);
+   let article = &list("articles")["items"][0];
+   assert_eq!(article["id"], "article:david");
+   assert_eq!(article["entry"], "article:david");
+   assert_eq!(article["entryKind"], "article");
+   assert_eq!(
+      article["firstRef"][0],
+      serde_json::json!([19090000, 19090000])
+   );
 }

@@ -266,23 +266,60 @@ for (const [width, height] of [[1130, 720], [1280, 720], [1366, 768]]) {
       const chart = page.locator('.main-drawing > svg');
       const period = page.locator('.main-well .tl-period');
       await expect(chart.locator('.main-axis-year')).toHaveCount(2);
-      await period.evaluate(el => el.scrollIntoView({ block: 'start' }));
+      await period.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
       await expect.poll(() => chart.locator('.main-pill-mark').last().evaluate(pill => pill.getBoundingClientRect().bottom))
          .toBeLessThanOrEqual(height);
-      // The final rows may scroll at the minimum height, but the four-row stacks have room before any pins are added.
-      await expect.poll(() => chart.evaluate(svg => svg.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height + 56);
+      await expect.poll(() => chart.evaluate(svg => svg.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height);
       await expect(chart.getByText(/^Bible events · \d+ of \d+$/)).toBeAttached();
+      await expect(chart.getByText(/^People · \d+ of \d+$/)).toBeAttached();
       await expect(chart).toHaveAccessibleName(/Some entries are hidden.*picker or zoom in/);
       const text = await smallChartText(page, '.main-drawing text:not(.main-number)', 11);
       expect(text.small).toEqual([]);
       if (width === 1280) {
-         const compactHeight = (await chart.boundingBox())!.height;
-         await page.setViewportSize({ width, height: 800 });
-         await expect.poll(async () => (await chart.boundingBox())!.height).toBeGreaterThan(compactHeight + 20);
+         let previous = (await chart.boundingBox())!.height;
+         for (let h = 700; h <= 1000; h += 20) {
+            await page.setViewportSize({ width, height: h });
+            // Wait for the resize listener and the React commit it schedules.
+            const current = await chart.evaluate(async svg => {
+               for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+               return svg.getBoundingClientRect().height;
+            });
+            if (h > 700) {
+               expect(current, `chart height at ${h}px`).toBeGreaterThanOrEqual(previous);
+               expect(current - previous, `chart growth at ${h}px`).toBeLessThanOrEqual(80);
+            }
+            previous = current;
+         }
+         expect(previous).toBeGreaterThan(900);
       }
-      // Keep the taller layout on the same laptop when the window has room.
-      await page.setViewportSize({ width, height: 900 });
-      await expect.poll(async () => (await chart.boundingBox())!.height).toBeGreaterThan(900);
+   });
+}
+
+test('Main shows both localized hidden-entry counts at 1280×720', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await page.setViewportSize({ width: 1280, height: 720 });
+   await gotoReady(page, '/timeline?lang=it');
+   const chart = page.locator('.main-drawing > svg');
+   for (const lane of ['Eventi biblici', 'Personaggi']) {
+      const label = chart.getByText(new RegExp(`^${lane} · [0-9]+ di [0-9]+$`));
+      await expect(label).toBeAttached();
+      const [shown, total] = (await label.textContent())!.match(/\d+/g)!.map(Number);
+      expect(shown).toBeGreaterThan(0);
+      expect(shown).toBeLessThan(total);
+   }
+});
+
+for (const [width, height] of [[1280, 900], [1440, 900], [1920, 950], [1920, 1080]]) {
+   test(`Main shows the full Bible events and People lanes at ${width}×${height}`, async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo));
+      await page.unroute('**/generated/timeline/**');
+      await page.setViewportSize({ width, height });
+      await gotoReady(page, '/timeline');
+      const chart = page.locator('.main-drawing > svg');
+      for (const lane of ['Bible events', 'People']) await expect(chart.getByText(lane, { exact: true })).toBeAttached();
+      await expect(chart.getByText(/^(Bible events|People) · [0-9]+ of /)).toHaveCount(0);
+      await expect(chart).not.toHaveAttribute('data-short-plates');
    });
 }
 
@@ -309,10 +346,31 @@ test('Main restores natural chapter geometry on a short screen when zoomed', asy
    await expect(chart).not.toHaveAccessibleName(/Some entries are hidden/);
 });
 
+for (const [width, minimum] of [[900, 1], [1130, 6]] as const) {
+   test(`Main numbers the 600-year chapter blocks that fit at ${width}px`, async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo));
+      await page.unroute('**/generated/timeline/**');
+      await page.setViewportSize({ width, height: 720 });
+      await gotoReady(page, '/timeline?win=-1100..-500');
+      const numbers = page.locator('.main-drawing .main-number');
+      await expect.poll(() => numbers.count()).toBeGreaterThanOrEqual(minimum);
+      const small = await smallChartText(page, '.main-drawing .main-number', 10);
+      expect(small.small).toEqual([]);
+      const spill = await numbers.evaluateAll(labels => labels.filter(label => {
+         const box = label.getBoundingClientRect();
+         const cell = label.parentElement!.querySelector(':scope > rect')!.getBoundingClientRect();
+         // The cell includes the face and its stroke. Keep the text extent inside that non-overlapping footprint.
+         return box.left < cell.left - 0.15 || box.right > cell.right + 0.15
+            || box.top < cell.top - 0.15 || box.bottom > cell.bottom + 0.15;
+      }).map(label => label.textContent));
+      expect(spill).toEqual([]);
+   });
+}
+
 test('Main keeps its selected event and stable plate clearance with pins after resizing to 720px', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await page.unroute('**/generated/timeline/**');
-   await page.setViewportSize({ width: 1280, height: 900 });
+   await page.setViewportSize({ width: 1280, height: 1100 });
    await gotoReady(page, '/timeline?sel=passover-instituted');
    const chart = page.locator('.main-drawing > svg');
    const mark = (id: string) => chart.locator(`[data-main-pinch-marks] [data-chapter="${id}"] > rect`).first();
@@ -347,7 +405,8 @@ test('Main keeps its selected event and stable plate clearance with pins after r
          gap: Math.min(...landing.map(r => r.top)) - Math.max(...writing.map(r => r.bottom)),
       };
    });
-   expect(stacks.rows).toEqual([4, 4]);
+   expect(stacks.rows).toEqual([3, 3]);
+   await expect(page.locator('.main-pin-dates').filter({ hasText: /613–c\. 591 B\.C\.E\./ })).toBeVisible();
    expect(stacks.gap).toBeGreaterThanOrEqual(4);
    const pinned = mark('haggai-1');
    await pinned.scrollIntoViewIfNeeded();

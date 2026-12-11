@@ -347,15 +347,18 @@ it('names a focused landing under the axis when only the event diamond fits', as
 it('draws chapter numbers at 10px or more (design r4-2), one size per block, and only where they fit inside the mark', async () => {
    expect(chapterNumberFont(13, 5, false)).toBe(10.5);
    expect(chapterNumberFont(16, 5, false)).toBe(11);
-   expect(chapterNumberFont(13, 12, false)).toBe(10.5);
-   expect(chapterNumberFont(13, 88, false)).toBeNull();
-   expect(chapterNumberFont(14, 10, false)).toBe(MIN_NUMBER_FONT);
+   expect(chapterNumberFont(13, 12, false)).toBeNull();
+   expect(chapterNumberFont(14, 12, false)).toBe(MIN_NUMBER_FONT);
+   expect(chapterNumberFont(13, 25, false, true)).toBe(MIN_NUMBER_FONT);
+   expect(chapterNumberFont(13, 5, true, true)).toBeNull(); // Circular book marks are unchanged.
    // Psalm 137 in a 16px square (design r4-5): no number.
    expect(chapterNumberFont(16, 137, false)).toBeNull();
    expect(chapterNumberFont(20, 25, false)).toBe(11.6);
    expect(chapterNumberFont(16, 150, false)).toBeNull();
    // Daniel 1-12 in one 16px block (design n-3): all numbered, at one size; a block with a number that cannot fit has none.
    const block = (n: number, cell = 16) => Array.from({ length: n }, (_, i) => ({ chapter: { id: 'dan-' + (i + 1), book: 27, chapter: i + 1 }, x: 100 + Math.floor(i / 3) * cell, cell }));
+   const mouseFonts = blockNumberFonts(block(12, 13), true);
+   expect([...new Set(mouseFonts.values())]).toEqual([MIN_NUMBER_FONT]);
    const fonts = blockNumberFonts(block(12));
    expect(new Set(fonts.values()).size).toBe(1);
    expect([...fonts.values()][0]).toBeGreaterThanOrEqual(MIN_NUMBER_FONT);

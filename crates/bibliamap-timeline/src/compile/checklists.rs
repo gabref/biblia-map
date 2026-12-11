@@ -5,74 +5,112 @@ use crate::{
       ChecklistCounts, ChecklistEntryKind, ChecklistItem, ChecklistList, ChecklistStatus,
       ChecklistsFile, LangText, Review,
    },
-   index::Resolved,
+   index::{EntryKind, Resolved},
    raw::ScalarList,
 };
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
-type Reviews = BTreeMap<String, (Review, Option<String>)>;
+type ReviewState = (Review, Option<String>);
+
+struct Candidate {
+   review: ReviewState,
+   list: &'static str,
+   first_ref: Vec<crate::compiled::VerseRange>,
+}
+
+fn first_ref(ctx: &Context, refs: &ScalarList) -> Vec<crate::compiled::VerseRange> {
+   ctx.refs(&ScalarList(refs.0.iter().take(1).cloned().collect()))
+}
 
 /// Keep article keys prefixed because an article and a timeline entry can share an id.
-fn reviews(ctx: &Context) -> Reviews {
-   let mut reviews = BTreeMap::new();
+fn candidates(ctx: &Context) -> BTreeMap<String, Candidate> {
+   let mut candidates = BTreeMap::new();
    macro_rules! collect_entries {
-      ($field:ident) => {
+      ($ctx:ident, $field:ident, $list:literal $(, $refs:ident)?) => {
          for file in &ctx.parsed.$field {
             let defaults = (&file.data.defaults).into();
             for entry in &file.data.$field {
-               reviews.insert(
+               candidates.insert(
                   entry.id.get_ref().clone(),
-                  ctx.effective_review(&[entry.into(), defaults]),
+                  Candidate {
+                     review: ctx.effective_review(&[entry.into(), defaults]),
+                     list: $list,
+                     first_ref: collect_entries!(@refs $ctx, entry $(, $refs)?),
+                  },
                );
             }
          }
       };
+      (@refs $ctx:ident, $entry:ident, $refs:ident) => { first_ref($ctx, &$entry.$refs) };
+      (@refs $ctx:ident, $entry:ident) => { Vec::new() };
    }
-   collect_entries!(regions);
-   collect_entries!(places);
-   collect_entries!(groups);
-   collect_entries!(territories);
-   collect_entries!(people);
-   collect_entries!(lineages);
-   collect_entries!(events);
-   collect_entries!(journeys);
+   collect_entries!(ctx, regions, "regions");
+   collect_entries!(ctx, places, "places", refs);
+   collect_entries!(ctx, groups, "groups", refs);
+   collect_entries!(ctx, territories, "territories");
+   collect_entries!(ctx, people, "people", refs);
+   collect_entries!(ctx, lineages, "lineages", refs);
+   collect_entries!(ctx, events, "events", refs);
+   collect_entries!(ctx, journeys, "journeys", refs);
    for file in &ctx.parsed.prophecies {
       let defaults = (&file.data.defaults).into();
       for prophecy in &file.data.prophecies {
          let parent = prophecy.into();
-         reviews.insert(
+         candidates.insert(
             prophecy.id.get_ref().clone(),
-            ctx.effective_review(&[parent, defaults]),
+            Candidate {
+               review: ctx.effective_review(&[parent, defaults]),
+               list: "prophecies",
+               first_ref: first_ref(ctx, &prophecy.refs),
+            },
          );
          for f in &prophecy.fulfilments {
-            reviews.insert(
+            candidates.insert(
                f.id.get_ref().clone(),
-               ctx.effective_review(&[f.into(), parent, defaults]),
+               Candidate {
+                  review: ctx.effective_review(&[f.into(), parent, defaults]),
+                  list: "fulfilments",
+                  first_ref: first_ref(ctx, &f.refs),
+               },
             );
          }
       }
    }
-   for chapter in cascade::chapters(ctx) {
-      reviews.insert(chapter.id, ctx.effective_review(&chapter.meta));
-   }
    for file in &ctx.parsed.articles {
       let article = &file.data;
-      reviews.insert(
+      candidates.insert(
          format!("article:{}", article.id.get_ref()),
-         (
-            article.review.unwrap_or_default(),
-            article.reviewed_by.clone(),
-         ),
+         Candidate {
+            review: (
+               article.review.unwrap_or_default(),
+               article.reviewed_by.clone(),
+            ),
+            list: "articles",
+            first_ref: first_ref(ctx, &article.refs),
+         },
       );
    }
-   reviews
+   candidates
 }
 
 fn optional(cell: String) -> Option<String> {
    (!cell.is_empty()).then_some(cell)
 }
 
-fn item(ctx: &Context, reviews: &Reviews, row: Row) -> ChecklistItem {
+fn status(review: Option<&ReviewState>) -> (ChecklistStatus, Option<String>) {
+   match review {
+      Some((Review::Checked, by)) => (ChecklistStatus::Checked, by.clone()),
+      Some((Review::Pending, _)) => (ChecklistStatus::Pending, None),
+      None => (ChecklistStatus::Todo, None),
+   }
+}
+
+fn item(
+   ctx: &Context,
+   candidates: &BTreeMap<String, Candidate>,
+   chapters: &BTreeMap<String, ReviewState>,
+   row: Row,
+) -> ChecklistItem {
    let target = if row.entry.is_empty() {
       &row.id
    } else {
@@ -80,25 +118,25 @@ fn item(ctx: &Context, reviews: &Reviews, row: Row) -> ChecklistItem {
    };
    let (entry, entry_kind, review) = match ctx.index.resolve_ref(target) {
       Resolved::Entry { id, kind, .. } => {
-         let review = &reviews[&id];
+         let review = if kind == EntryKind::Chapter {
+            &chapters[&id]
+         } else {
+            &candidates[&id].review
+         };
          (
             Some(id),
             Some(ChecklistEntryKind::Entry(kind)),
             Some(review),
          )
       }
-      Resolved::Article { id } => (
-         Some(id),
+      Resolved::Article { .. } => (
+         Some(target.clone()),
          Some(ChecklistEntryKind::Article),
-         Some(&reviews[target]),
+         Some(&candidates[target].review),
       ),
       _ => (None, None, None),
    };
-   let (status, reviewed_by) = match review {
-      Some((Review::Checked, by)) => (ChecklistStatus::Checked, by.clone()),
-      Some((Review::Pending, _)) => (ChecklistStatus::Pending, None),
-      None => (ChecklistStatus::Todo, None),
-   };
+   let (status, reviewed_by) = status(review);
    let first_ref = optional(row.first_ref).into_iter().collect();
    ChecklistItem {
       id: row.id,
@@ -119,41 +157,88 @@ fn item(ctx: &Context, reviews: &Reviews, row: Row) -> ChecklistItem {
    }
 }
 
-impl ChecklistCounts {
-   fn count(&mut self, status: ChecklistStatus) {
-      self.total += 1;
-      match status {
-         ChecklistStatus::Todo => self.todo += 1,
-         ChecklistStatus::Pending => self.pending += 1,
-         ChecklistStatus::Checked => self.checked += 1,
+fn counts<'a>(items: impl IntoIterator<Item = &'a ChecklistItem>) -> ChecklistCounts {
+   let mut counts = ChecklistCounts::default();
+   let mut entries = BTreeSet::new();
+   let mut checked = BTreeSet::new();
+   for item in items {
+      counts.total += 1;
+      match item.status {
+         ChecklistStatus::Todo => counts.todo += 1,
+         ChecklistStatus::Pending => counts.pending += 1,
+         ChecklistStatus::Checked => counts.checked += 1,
+      }
+      if let Some(id) = &item.entry {
+         entries.insert(id);
+         if item.status == ChecklistStatus::Checked {
+            checked.insert(id);
+         }
       }
    }
+   counts.entries = entries.len();
+   counts.entries_checked = checked.len();
+   counts
 }
 
 pub(super) fn checklists(ctx: &Context) -> ChecklistsFile {
-   let mut output = ChecklistsFile::default();
-   if ctx.parsed.checklists.is_empty() {
-      return output;
-   }
-   let reviews = reviews(ctx);
+   let candidates = candidates(ctx);
+   // Chapters can be linked by a CSV row, but are derived rather than authored entries.
+   let chapters = cascade::chapters(ctx)
+      .into_iter()
+      .map(|chapter| (chapter.id, ctx.effective_review(&chapter.meta)))
+      .collect();
+   let mut lists = BTreeMap::<_, Vec<_>>::new();
+   let mut linked = BTreeSet::new();
    for (path, text) in &ctx.parsed.checklists {
       let (rows, errors) = csv::rows(text);
       debug_assert!(errors.is_empty(), "validated checklist");
-      let items: Vec<_> = rows
-         .into_iter()
-         .map(|row| item(ctx, &reviews, row))
-         .collect();
-      let mut counts = ChecklistCounts::default();
-      for item in &items {
-         counts.count(item.status);
-         output.counts.count(item.status);
+      let items = lists.entry(csv::list_name(path).to_owned()).or_default();
+      for row in rows {
+         let item = item(ctx, &candidates, &chapters, row);
+         linked.extend(item.entry.iter().cloned());
+         items.push(item);
       }
-      output.lists.push(ChecklistList {
-         list: csv::list_name(path).to_owned(),
-         counts,
-         items,
-      });
    }
-   output.lists.sort_by(|a, b| a.list.cmp(&b.list));
-   output
+   for (id, candidate) in candidates {
+      if linked.contains(&id) {
+         continue;
+      }
+      let (name, entry_kind) = if let Some(slug) = id.strip_prefix("article:") {
+         (
+            ctx.index.article(slug).unwrap().title.clone(),
+            ChecklistEntryKind::Article,
+         )
+      } else {
+         let info = ctx.index.entry(&id).unwrap();
+         (info.name.clone(), ChecklistEntryKind::Entry(info.kind))
+      };
+      let (status, reviewed_by) = status(Some(&candidate.review));
+      lists
+         .entry(candidate.list.to_owned())
+         .or_default()
+         .push(ChecklistItem {
+            id: id.clone(),
+            name,
+            kind: None,
+            first_ref: candidate.first_ref,
+            other_refs: Vec::new(),
+            what: None,
+            needs_check: false,
+            entry: Some(id),
+            entry_kind: Some(entry_kind),
+            status,
+            reviewed_by,
+         });
+   }
+   ChecklistsFile {
+      counts: counts(lists.values().flatten()),
+      lists: lists
+         .into_iter()
+         .map(|(list, items)| ChecklistList {
+            list,
+            counts: counts(&items),
+            items,
+         })
+         .collect(),
+   }
 }

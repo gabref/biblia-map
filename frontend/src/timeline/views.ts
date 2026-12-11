@@ -1,15 +1,14 @@
 import type { RouteParams } from '../routing/routes';
 
 export type TimelineViewId = 'main' | 'regions' | 'map' | 'genealogy' | 'spiral' | 'prophecies';
-export type TimelinePageId = TimelineViewId | 'review';
 export interface TimelineViewProps {
    params: RouteParams;
    datasetId: string;
 }
 
 export const TIMELINE_VIEWS: readonly TimelineViewId[] = [ 'main', 'regions', 'map', 'genealogy', 'spiral', 'prophecies' ];
-export const VIEW_SEGMENT: Record<TimelinePageId, string> = {
-   main: '', regions: 'regions', map: 'map', genealogy: 'genealogy', spiral: 'spiral', prophecies: 'prophecies', review: 'review',
+export const VIEW_SEGMENT: Record<TimelineViewId, string> = {
+   main: '', regions: 'regions', map: 'map', genealogy: 'genealogy', spiral: 'spiral', prophecies: 'prophecies',
 };
 
 export type SetFile = 'core.json' | 'chapters.json' | 'events.json' | 'events-minor.json' | 'people.json'

@@ -48,8 +48,11 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
       {!narrow && prophecies.map(p => <AppLink key={p.id} className="main-reference main-gold" href={timelineHref('prophecies', params, [['sel', p.id]])}>
          ◇ {t('timeline.main.prophecyChip')} · {txt(p.title, locale)} · {t('timeline.main.fulfilmentsCount', { count: p.fulfilments.length })}</AppLink>)}
       {!!pins.length && <div className="main-pins"><small>{t('timeline.main.pinned')}</small>{pins.map((id, i) => {
-         const name = chapterName(id, store, locale);
+         const name = chapterName(id, store, locale), entry = store.get(id);
+         const dates = entry?.kind === 'chapter' ? [...new Set((entry.row.refersTo ?? [])
+            .filter(r => r.at).map(r => rangeText(r.at, locale)))].join(' · ') : '';
          return <span key={id} className="main-reference"><i style={{ background: pinColors[i] }} />{name}
+            {dates && <small className="main-pin-dates">{dates}</small>}
             <button type="button" className="main-mini" aria-label={t('timeline.main.unpin', { name })} onClick={() => onUnpin(id)}>×</button></span>;
       })}</div>}
    </header>;

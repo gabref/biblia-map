@@ -6,7 +6,7 @@ import { useT } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
 import { researchHref, useRoute } from '../../routing/routes';
 import type { SetId } from '../contract';
-import type { TimelinePageId } from '../views';
+import type { TimelineViewId } from '../views';
 import { ManifestSetSwitch } from './SetSwitch';
 import { TimelineFiltersContext, useTimelineNarrow } from './TimelineFilters';
 import { TimelineViewSwitcher } from './TimelineViewSwitcher';
@@ -19,11 +19,11 @@ import './timeline.css';
  * view's `TimelineFilters` puts its "Filters" button (the set switch moves into that sheet);
  * a link to the research pages closes the page.
  */
-export function TimelineLayout({ view, title, description, about, actions, showSetSwitch = true, children }: {
-   view: TimelinePageId | 'research'; title: string; description: string;
+export function TimelineLayout({ view, title, description, about, actions, children }: {
+   view: TimelineViewId | 'research'; title: string; description: string;
    /** Hint texts shown with the description in "About this view" when narrow (strings or nodes). */
    about?: React.ReactNode;
-   actions?: React.ReactNode; showSetSwitch?: boolean; children: React.ReactNode;
+   actions?: React.ReactNode; children: React.ReactNode;
 }): React.ReactElement {
    const t = useT();
    const { params } = useRoute('shell');
@@ -43,12 +43,12 @@ export function TimelineLayout({ view, title, description, about, actions, showS
          {narrow && <div id={aboutId} className="tl-about" hidden={!aboutOpen}>
             {aboutOpen && <><p>{description}</p>{typeof about === 'string' ? <p>{about}</p> : about}</>}
          </div>}
-         {narrow ? view !== 'review' && <div className="tl-control-row">
+         {narrow ? <div className="tl-control-row">
             <TimelineViewSwitcher params={params} active={view} />
             <div className="tl-filters-slot" ref={setSlot} />
          </div> : <>
-            {showSetSwitch && <ManifestSetSwitch set={set} />}
-            {view !== 'review' && <TimelineViewSwitcher params={params} active={view} />}
+            <ManifestSetSwitch set={set} />
+            <TimelineViewSwitcher params={params} active={view} />
          </>}
          {children}
          {narrow && view !== 'research' && <AppLink className="tl-research-link" href={researchHref(undefined, params)}>

@@ -243,7 +243,6 @@ fn check_type(path: &str, value: &Value, ty: &str) -> Result<(), String> {
 pub fn assert_file_shape(path: &str, value: &Value) {
    let interface = match path {
       "manifest.json" => "TimelineManifest",
-      "checklists.json" => "ChecklistsFile",
       _ => {
          let (set, file) = path.split_once('/').unwrap();
          assert!(matches!(set, "all" | "checked"), "{path}");

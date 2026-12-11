@@ -334,25 +334,47 @@ it('counts the chapters written and the landings on each year of the two axes', 
    expect(low.length + prophetic.length).toBeGreaterThan(0);
 });
 
-it('fits the compact drawing using shorter lanes and chapter stacks, not smaller text', () => {
+it('fits short windows and blends from the 800px geometry to the natural height', () => {
    const lanes = new Set(['writing', 'events', 'people', 'world', 'prophecies'] as const);
-   const compact = laneOffsets(lanes, 5, 670);
-   expect(compact).toMatchObject({ field: 80, rows: 3, offsets: { writingAxis: 156, referredAxis: 305, height: 720 } });
-   expect(laneOffsets(lanes, 5, 745)).toMatchObject({ field: 105, rows: 3 });
-   expect(laneOffsets(lanes, 5, 760)).toMatchObject({ field: 82, rows: 4 });
-   expect(laneOffsets(lanes, 5, 999)).toMatchObject({ field: 132, rows: 6 });
-   expect(laneOffsets(lanes, 5)).toMatchObject({ field: 132, rows: 6 });
-   const cell = chapterCell(Array(130).fill(400), false, 24, undefined, undefined, 80);
+   const compact = laneOffsets(lanes, 5, { room: 600, height: 720 });
+   expect(compact).toMatchObject({ compact: true, field: 80, rows: 3, offsets: { writingAxis: 156, referredAxis: 269, height: 665 } });
+   const tall = laneOffsets(lanes, 5);
+   const fit = (height: number) => laneOffsets(lanes, 5, { room: 745, height });
+   const short = fit(800), halfway = fit(850);
+   expect(short.offsets.height).toBe(745);
+   expect(halfway.field).toBeCloseTo((short.field + tall.field) / 2);
+   for (const axis of ['writingAxis', 'referredAxis'] as const) {
+      expect(halfway.offsets[axis]).toBeCloseTo((short.offsets[axis] + tall.offsets[axis]) / 2);
+   }
+   expect(fit(900)).toEqual(tall);
+   expect(laneOffsets(lanes, 5, { room: 400, height: 950 })).toEqual(tall);
+   const seen = new Set<number>();
+   let previous = short.offsets.height;
+   for (let height = 800; height <= 900; height++) {
+      const current = fit(height);
+      expect(current.offsets.height - previous).toBeGreaterThanOrEqual(0);
+      expect(current.offsets.height - previous).toBeLessThanOrEqual(3);
+      seen.add(current.rows);
+      previous = current.offsets.height;
+   }
+   expect([...seen]).toEqual([3, 4, 5, 6]);
+   const cell = chapterCell(Array(130).fill(400), false, 24, undefined, undefined, compact.field);
    expect(Math.max(...cell.rows.map(r => r.row))).toBe(15);
    expect(cell.cell).toBe(5);
 });
 
-it('keeps four writing plates clear of four landing plates even when they share the same x', () => {
+it('keeps full writing and landing plate stacks clear even when all plates share the same x', async () => {
    const lanes = new Set(['writing', 'events', 'people', 'world', 'prophecies'] as const);
-   for (const room of [0, 670, 745, 760, 999, undefined]) {
-      const { offsets: { writingAxis, referredAxis } } = laneOffsets(lanes, 5, room);
-      const deepestWritingBottom = axisPlateY(0, writingAxis, SELECTED_ROWS - 1) - 12 + PLATE_HEIGHT;
-      const highestLandingTop = axisPlateY(1, referredAxis, SELECTED_ROWS - 1) - 12;
+   const scale = mainScale(await readyStore('all', FIRST_FILES.main), null, widths);
+   const items = Array.from({ length: 5 }, (_, i) => ({ key: String(i), chapter: String(i), x: 400, text: 'Place ' + i, color: 'red', weight: 700 }));
+   for (const room of [0, 665, 745, 795, 796, 810, 958, 959, undefined]) {
+      const { plateRows, offsets: { writingAxis, referredAxis } } = laneOffsets(lanes, 5, room === undefined ? undefined : { room, height: 800 });
+      expect(plateRows).toBe(room !== undefined && room < 796 ? 3 : SELECTED_ROWS);
+      const { plates, marks } = layoutAxis({ ticks: [], items, scale, locale: 'en', plateRows, words: { until: String, from: String } });
+      expect(plates.map(p => p.row)).toEqual(Array.from({ length: plateRows }, (_, i) => i));
+      expect(marks).toHaveLength(items.length);
+      const deepestWritingBottom = Math.max(...plates.map(p => axisPlateY(0, writingAxis, p.row) - 12 + PLATE_HEIGHT));
+      const highestLandingTop = Math.min(...plates.map(p => axisPlateY(1, referredAxis, p.row) - 12));
       expect(highestLandingTop - deepestWritingBottom).toBeGreaterThanOrEqual(PLATE_GAP);
    }
 });

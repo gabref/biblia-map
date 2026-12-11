@@ -76,8 +76,8 @@ fn a_small_dataset_compiles_to_every_file() {
       hash16(&output["checklists.json"])
    );
    assert_eq!(
-      output["checklists.json"],
-      br#"{"lists":[],"counts":{"total":0,"todo":0,"pending":0,"checked":0}}"#
+      json(&output, "checklists.json")["counts"],
+      serde_json::json!({"total":5,"todo":0,"pending":5,"checked":0,"entries":5,"entriesChecked":0})
    );
 }
 

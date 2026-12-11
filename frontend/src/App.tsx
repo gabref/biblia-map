@@ -436,7 +436,7 @@ export function App(): React.ReactElement {
 
    const routeNav: NavId | null =
       !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study'
-         || route.name === 'research' || route.name === 'contribute' || (route.name === 'timeline' && route.view !== 'review'))
+         || route.name === 'research' || route.name === 'contribute' || route.name === 'timeline')
          ? route.name
          : !isStyleguide && (route.name === 'researchSubmit' || route.name === 'researchStatus' || route.name === 'researchPrivacy')
             ? 'research'
@@ -553,7 +553,7 @@ export function App(): React.ReactElement {
                               </span>
                            ) : null}
                         </AppLink>
-                        {item.id === 'timeline' && route.name === 'timeline' && route.view !== 'review' && (
+                        {item.id === 'timeline' && route.name === 'timeline' && (
                            <>
                               <TimelineSubnav active={route.view} params={linkParams} />
                               {railOn && RailViewsFlyout ? <RailViewsFlyout active={route.view} params={linkParams} /> : null}

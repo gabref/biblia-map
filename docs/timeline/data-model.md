@@ -1214,9 +1214,10 @@ to the current id and raises a warning when used in the `entry` cell.
 
 The compiler derives status from the full (`all`) dataset. An item without a matching entry
 is `todo`. A linked item takes the effective `pending` or `checked` review of its entry,
-chapter or article. A checked item includes the reviewer when recorded. The review page reads
-`checklists.json`, which preserves CSV order within each list and gives status totals per
-list and across all lists.
+chapter or article. A checked item includes the reviewer when recorded. The compiler preserves
+CSV order and appends generated rows, sorted by ID, for entries and articles not linked from a
+CSV. The [Research admin](research-checklist.md) reads `checklists.json`, including row totals
+and counts of distinct linked entries per list and across all lists.
 
 ## 5. Validation
 
@@ -1339,9 +1340,10 @@ is still in the earlier version-2 shape (one file); the contract lists the diffe
 
 The compiler writes a manifest, two sets of timeline files, and a shared `checklists.json`.
 `all/` includes every entry. `checked/` includes reviewed entries and keeps every region, book
-and chapter so readers can navigate the same structure. The owner applies a downloaded marks
-file with `cargo run -q -p bibliamap-timeline --offline -- mark-checked <review-marks.json>`,
-then checks and compiles the updated sources.
+and chapter so readers can navigate the same structure. In the [Research admin workflow](research-checklist.md),
+the owner downloads saved ticks and applies them with
+`cargo run -q -p bibliamap-timeline --offline -- mark-checked <review-marks.json>`, then runs
+`check --strict` and `compile`, commits the updates, and deploys. Agents do not apply marks.
 
 ### The extended axis: modern era and future
 

@@ -273,10 +273,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                </g>)}
                {stubs.map(({ id, d, label, lit, dash, peer, node, link, length, group }) => {
                   if (group) {
-                     // One stub for several relatives the same way: each name selects its own person.
-                     const children = group.peers.every(p => layout.links.some(l => l.from === node.id && l.to === p.id));
-                     const parents = group.peers.every(p => layout.links.some(l => l.to === node.id && l.from === p.id));
-                     const title = t(`timeline.genealogy.stub.${children ? 'children' : parents ? 'parents' : 'relatives'}`, {
+                     // One stub for several relatives of one kind the same way: each name selects its own person.
+                     const title = t(`timeline.genealogy.stub.${group.kind}`, {
                         name: txt(node.person.name, locale), peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
                      });
                      return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}

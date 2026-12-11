@@ -1,5 +1,8 @@
 // Run from frontend with Node 24+: node scripts/check-tree-crossings.mjs [main bf6c4bfb worktree]
 // Compare historical layout code against the same compiled data without checking out another branch.
+// Ceilings (scripts/tree-crossing-ceilings.json) are exact per-view ratchets. After a change that lowers a count,
+// re-baseline: TREE_CENSUS_CEILINGS=1 node scripts/check-tree-crossings.mjs worktree prints today's JSON; paste it in
+// whole. Never raise a ceiling to make a run pass without saying why in the commit. Every worktree view needs a key.
 import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -422,7 +425,7 @@ function inspectTree() {
          for (const from of pill.parents ?? [pill.parent]) markers.add(edge(from, pill.child));
       }
       const routeCounts = {};
-      for (const category of ['line', 'faint', 'pillOnly', 'stub', 'unshown', 'childrenMissingParent',
+      for (const category of ['line', 'faint', 'pillOnly', 'stub', 'covered', 'unshown', 'childrenMissingParent',
          'marriageLine', 'marriageFaint', 'marriageStub', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'clippedStubs', 'tinyStubs']) {
          routeCounts[category] = 0;
          for (const suffix of ['Short', 'Medium', 'Long']) routeCounts[category + suffix] = 0;
@@ -432,14 +435,27 @@ function inspectTree() {
          routeCounts[category + length(a, b)]++;
       };
       const missing = new Set(), loose = new Set(), connected = new Set(), counted = new Set();
-      for (const { from, to } of layout.links) {
+      const categoryOf = ({ from, to }) => lines.get(edge(from, to)) ??
+         (markers.has(edge(from, to)) ? 'pillOnly' : stubEnds.get(unordered(from, to)) ? 'stub' : 'unshown');
+      // As in drawTree: a remote ancestor's dashed link at the box's edge is covered when a nearer parent of the same
+      // person is shown (Terah's link to Jacob's sons, when Jacob's is drawn or named).
+      const skips = link => link.via === 'ancestor' || link.hiddenCount > 0;
+      const rank = link => [-nodes.get(link.from).row, Number(skips(link)),
+         Math.abs(nodes.get(link.from).lane - nodes.get(link.to).lane)];
+      const before = (x, y) => { const i = x.findIndex((v, j) => v !== y[j]); return i >= 0 && x[i] < y[i]; };
+      const covered = link => skips(link) &&
+         layout.links.some(m => m !== link && m.to === link.to && nodes.has(m.from) && (inBox(m.from) || inBox(m.to)) &&
+            before(rank(m), rank(link)) && categoryOf(m) !== 'unshown');
+      for (const link of layout.links) {
+         const { from, to } = link;
          if (!inBox(from) && !inBox(to) || counted.has(edge(from, to))) continue;
          counted.add(edge(from, to));
          const ends = stubEnds.get(unordered(from, to));
-         const category = lines.get(edge(from, to)) ?? (markers.has(edge(from, to)) ? 'pillOnly' : ends ? 'stub' : 'unshown');
+         let category = categoryOf(link);
+         if (category === 'unshown' && covered(link)) category = 'covered';
          count(category, from, to);
          if (inBox(to)) loose.add(to);
-         if (category !== 'unshown') {
+         if (category !== 'unshown' && category !== 'covered') {
             // A parent-end-only stub does not tell a reader looking at the child who their parent is.
             if (category === 'stub' ? ends.has(to) : category !== 'pillOnly' || inBox(to)) connected.add(to);
          }
@@ -516,15 +532,17 @@ function inspectTree() {
    };
 }
 
-// Links may pass under a name or a pill where the layout leaves no other way (labels keep their halo): those
-// crossings are counted and may not rise above the ceilings below (a ratchet: lower them when a change improves
-// a view; TREE_CENSUS_CEILINGS=1 prints today's counts). Everything in `failures` fails the census.
+// Links may pass under a name or a pill where the layout leaves no other way (labels keep their halo); a dashed
+// link may run out of the box or past a dot. Those counts may not rise above the ceilings below (a ratchet: lower
+// them when a change improves a view; TREE_CENSUS_CEILINGS=1 prints today's counts). A view with no ceiling fails.
+// Everything in `failures` fails the census.
 const ceilings = JSON.parse(readFileSync(new URL('./tree-crossing-ceilings.json', import.meta.url), 'utf8'));
+const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits'];
 const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
    'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings',
-   'noLeftBranch', 'labelHitsOverCeiling', 'pillHitsOverCeiling'];
+   'nameOrder', 'noLeftBranch', 'missingCeiling', ...ratchets.map(key => key + 'OverCeiling')];
 const browser = await chromium.launch();
 try {
    for (const ref of refs) {
@@ -561,9 +579,12 @@ try {
                   counts.noLeftBranch = Number(form === 'desktop' && zoom === 'opening' && ['?sel=david', '?sel=jesus'].includes(url) &&
                      counts.visibleLeftNodes === 0);
                   const name = [form, lang, theme, url, zoom].join(' '), ceiling = ceilings[name];
-                  if (ref === 'worktree') measured[name] = { labelHits: counts.labelHits, pillHits: counts.pillHits };
-                  counts.labelHitsOverCeiling = Math.max(0, counts.labelHits - (ceiling?.labelHits ?? Infinity));
-                  counts.pillHitsOverCeiling = Math.max(0, counts.pillHits - (ceiling?.pillHits ?? Infinity));
+                  if (ref === 'worktree') measured[name] = Object.fromEntries(ratchets.map(key => [key, counts[key]]));
+                  // Other refs are compared, not gated.
+                  counts.missingCeiling = Number(ref === 'worktree' && ratchets.some(key => typeof ceiling?.[key] !== 'number'));
+                  for (const key of ratchets) counts[key + 'OverCeiling'] = ref === 'worktree' ?
+                     Math.max(0, counts[key] - (ceiling?.[key] ?? 0)) : 0;
+                  if (counts.missingCeiling) console.log('no ceiling for', JSON.stringify(name));
                   const key = form + ' ' + (zoom.startsWith('zoom-') ? 'ladder' : zoom);
                   const group = groups.get(key) ?? { ref, view: key, cases: 0 };
                   group.cases++;
@@ -605,13 +626,14 @@ try {
 }
 console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, unshown, childrenMissingParent,
    marriageLine, marriageFaint, marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints,
-   labelHits, pillHits, ...row }) => ({
-   ref, view, cases, line, faint, pillOnly, stub, unshown, childrenMissingParent, marriageLine, marriageFaint,
+   labelHits, pillHits, offscreenFaint, faintDotHits, ...row }) => ({
+   ref, view, cases, line, faint, pillOnly, stub, covered: row.covered, unshown, childrenMissingParent, marriageLine, marriageFaint,
    marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, labelHits, pillHits,
-   geometryIssues: ['overlaps', 'shared', 'detached',
+   offscreenFaint, faintDotHits, geometryIssues: ['overlaps', 'shared', 'detached',
       'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
-   solidDotHits: row.solidDotHits, faintDotHits: row.faintDotHits, nameOrder: row.nameOrder, leaderCrossings: row.leaderCrossings,
-   noLeftBranch: row.noLeftBranch, overCeiling: (row.labelHitsOverCeiling ?? 0) + (row.pillHitsOverCeiling ?? 0),
+   solidDotHits: row.solidDotHits, nameOrder: row.nameOrder, leaderCrossings: row.leaderCrossings,
+   noLeftBranch: row.noLeftBranch, missingCeiling: row.missingCeiling,
+   overCeiling: ratchets.reduce((sum, key) => sum + (row[key + 'OverCeiling'] ?? 0), 0),
 })));
 if (process.env.TREE_CENSUS_CEILINGS) console.log(JSON.stringify(measured, null, 1));
 // The verbose census emits every representation/category and length count for each view.

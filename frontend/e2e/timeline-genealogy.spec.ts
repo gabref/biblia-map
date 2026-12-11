@@ -325,6 +325,23 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       }).map(stub => stub.textContent);
    })).toEqual([]);
    await expect(canvas.locator('.gen-jump-list')).toHaveCount(0);
+   // A grouped stub names one kind of relative: "Children of" / "Parents of" only for direct children or parents
+   // (a link past hidden generations says Descendants / Ancestors), and always at least one name.
+   const parents = new Map((await page.evaluate(async () => (await Promise.all(['people', 'people-minor'].map(file =>
+      fetch(`/generated/timeline/all/${file}.json`).then(r => r.json())))).flatMap(data => data.people
+      .map((p: { id: string; parents: { person: string }[] }) => [p.id, p.parents.map(r => r.person)])))) as [string, string[]][]);
+   expect(await drawing.evaluate(el => [...el.querySelectorAll('.gen-stub')].map(stub => {
+      const path = stub.querySelector('path')!;
+      return [stub.querySelector('title')?.textContent ?? '', stub.querySelector('text')?.textContent ?? '',
+         path.getAttribute('data-from')!, path.getAttribute('data-peers')] as const;
+   })).then(stubs => stubs.flatMap(([title, text, from, peers]) => {
+      if (/^\S+ …$/.test(text)) return [text];
+      if (!peers) return [];
+      const ids = peers.split(' ');
+      const wrong = /^Children of/.test(title) ? ids.some(peer => !parents.get(peer)?.includes(from)) :
+         /^Parents of/.test(title) ? ids.some(peer => !parents.get(from)?.includes(peer)) : false;
+      return wrong ? [title] : [];
+   }))).toEqual([]);
    if (id === 'jesus') {
       await expect(drawing.locator('[data-track][data-from="joseph-husband-of-mary"][data-to="jesus"]:not(.gen-faint)'))
          .toHaveAttribute('stroke-dasharray', /\d/);
@@ -405,8 +422,18 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       const maacah = dotFor(canvas, 'Maacah (wife of David)'), uriah = dotFor(canvas, 'Uriah (the Hittite)');
       await expect(maacah.locator('..').locator('text')).toHaveText(/^Maacah/);
       const label = uriah.locator('..').locator('text');
+      // His dot is just past the right edge: a name less than half inside the box is not drawn, and Bath-sheba's
+      // marriage stub names him instead.
+      const [m, u] = await Promise.all([maacah.boundingBox(), uriah.boundingBox()]);
+      const box = (await canvas.locator('svg').boundingBox())!;
+      if (u!.x > box.x + box.width) {
+         await expect(label).toHaveCount(0);
+         await expect(canvas.getByRole('button', { name: 'Spouse of Bath-sheba: Uriah (the Hittite)' }).locator('text'))
+            .toHaveText('= Uriah →');
+         return;
+      }
       await expect(label).toHaveText(/^Uriah/);
-      const [m, u, text] = await Promise.all([maacah.boundingBox(), uriah.boundingBox(), label.boundingBox()]);
+      const text = await label.boundingBox();
       if (text!.x < u!.x) {
          // His dot is near the right edge. A short left label is fine only
          // when it is well clear of the named dot to its left.
@@ -458,6 +485,65 @@ test('real data: Whole tree keeps the two explicit lineage endpoints labelled', 
    }
 });
 
+test('real data: Jesus’s Whole tree names his line from Abraham through David', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo), 'The census covers the phone; the line is named in one column on desktop.');
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, false);
+   await page.getByRole('button', { name: 'Whole tree' }).click();
+   // The selected person's own line names before the mothers and side branches.
+   for (const name of ['Abraham', 'Jacob', 'Judah', 'David', 'Jesus']) {
+      const label = dotFor(canvas, name).locator('..').locator('text');
+      await expect(label).toHaveText(name);
+      await expectInside(canvas, label);
+   }
+});
+
+test('real data: Ruth’s phone tree draws no solid line out of the box or through a name', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo), 'The 390 × 844 phone opening.');
+   await page.setViewportSize({ width: 390, height: 844 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=ruth');
+   const canvas = page.locator('.gen-viewport');
+   const drawing = canvas.locator('[data-tree-drawing][data-selected="ruth"]');
+   await expect(drawing.locator('.gen-halo')).toBeAttached({ timeout: 20_000 });
+   await scrollTreeSection(canvas, true);
+   await page.evaluate(() => document.fonts.ready);
+   expect(await drawing.evaluate(el => {
+      const box = el.closest('svg')!.getBoundingClientRect();
+      const solid = [...el.querySelectorAll(['gen-link', 'gen-spouse']
+         .map(kind => `path.${kind}:not(.gen-faint):not([data-preview-link])`).join(', '))]
+         .filter(path => !path.closest('.gen-stub')) as SVGPathElement[];
+      const names = [...el.querySelectorAll('.gen-person text')].map(text => [text, (text as SVGTextElement).getBBox()] as const);
+      return solid.flatMap(path => {
+         const length = path.getTotalLength(), m = path.getScreenCTM()!, problems: string[] = [];
+         const name = `${path.getAttribute('data-from')} → ${path.getAttribute('data-to')}`;
+         if (path.matches('.gen-spouse')) {
+            // A marriage with one partner out of the box is a stub pair ("= Maacah ←"), not a gold line leaving it.
+            const outside = [0, length].map(at => {
+               const p = path.getPointAtLength(at), x = m.a * p.x + m.e, y = m.d * p.y + m.f;
+               return x < box.left - .5 || x > box.right + .5 || y < box.top - .5 || y > box.bottom + .5;
+            });
+            if (outside[0] !== outside[1]) problems.push('out of box: ' + name);
+         }
+         const ends = [path.getAttribute('data-from'), path.getAttribute('data-to')];
+         for (const [text, b] of names) {
+            if (ends.includes(text.closest('.gen-person')!.getAttribute('data-person'))) continue;
+            for (let at = 0; at <= length; at += 1) {
+               const p = path.getPointAtLength(at);
+               if (p.x > b.x + 1 && p.x < b.x + b.width - 1 && p.y > b.y + 1 && p.y < b.y + b.height - 1) {
+                  problems.push(`${name} through ${text.textContent}`);
+                  break;
+               }
+            }
+         }
+         return problems;
+      });
+   })).toEqual([]);
+});
+
 test('real data: David’s Whole tree keeps the nearby highlighted branches named', async ({ page }, testInfo) => {
    await page.unroute('**/generated/timeline/**');
    await gotoReady(page, '/timeline/genealogy?sel=david');
@@ -465,11 +551,8 @@ test('real data: David’s Whole tree keeps the nearby highlighted branches name
    await expect(canvas.locator('.gen-halo')).toBeAttached();
    await scrollTreeSection(canvas, isMobileProject(testInfo));
    await page.getByRole('button', { name: 'Whole tree' }).click();
-   // At the phone's 6% the rows of Ruth and Jesse sit under 2 px apart with the mothers' lanes on that side, and
-   // Jesse (David's father) takes the one place for a name there.
    for (const [title, name] of [
-      ['David', 'David'], ['Abraham', 'Abraham'], ['Judah', 'Judah'], ...isMobileProject(testInfo) ? [] : [['Ruth', 'Ruth']],
-      ['Jesse', 'Jesse'],
+      ['David', 'David'], ['Abraham', 'Abraham'], ['Judah', 'Judah'], ['Ruth', 'Ruth'], ['Jesse', 'Jesse'],
    ]) {
       const label = dotFor(canvas, title).locator('..').locator('text');
       await expect(label).toHaveText(name);

@@ -18,7 +18,7 @@
 .gen-viewbar .caption { flex: 1 1 220px; }
 .gen-zoom { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
 .gen-well { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-sunken); }
-.gen-viewport { height: clamp(380px, calc(100dvh - 28px), 960px); overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
+.gen-viewport { height: min(872px, calc(100dvh - 9rem)); overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
 .gen-viewport:active { cursor: grabbing; }
 .gen-viewport svg { display: block; overflow: hidden; }
 .gen-link { fill: none; stroke: var(--ink-3); stroke-width: 1.15; opacity: .6; }
@@ -29,6 +29,7 @@
 .gen-person text { fill: var(--ink-2); }
 .gen-person.gen-lit text { fill: var(--select); font-weight: 650; }
 .gen-pill rect { fill: var(--surface-raised); stroke: var(--ink-2); }
+.gen-pill:focus-visible rect { stroke: var(--select); stroke-width: 2; }
 .gen-viewport .gen-pill text { stroke: none; fill: var(--ink); }
 .gen-legend { gap: 8px 18px; }
 .gen-legend > span { display: inline-flex; align-items: center; gap: 8px; font-size: .83rem; }
@@ -83,6 +84,11 @@
 .gen-run-empty { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
 .tl-filters-body .gen-cases { display: grid; gap: var(--space-3); }
 .tl-filters-body .gen-count { justify-self: start; margin: 0; font-size: var(--text-sm); }
+
+/* The narrow desktop shell has both a sticky header and a fixed tab bar. */
+@media (max-width: 1100px) {
+   .gen-viewport { height: min(872px, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - env(safe-area-inset-bottom) - 7rem)); }
+}
 
 /* ---------- Phones (design §5.11) ---------- */
 @media (max-width: 760px) {

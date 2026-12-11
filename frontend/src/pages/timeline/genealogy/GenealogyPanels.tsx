@@ -16,7 +16,7 @@ import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
-import { twinRuns, type Highlight, type Level, type TreePill } from './treeLayout';
+import type { Highlight, Level, TreePill } from './treeLayout';
 
 type People = ReadonlyMap<string, Person>;
 
@@ -31,17 +31,7 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
    const [more, setMore] = useState(false);
    const legal = useMemo(() => [...people.values()].filter(p =>
       [...p.parents, ...p.ancestors].some(link => link.kind === 'legal')), [people]);
-   // "Jacob → Achan · 3": the two people a run lies between tell apart runs that start at the same person (review m-8).
-   // Twin rows between the same two people say what differs: the kind of descent, else the first person hidden
-   // (design re-review m-8).
-   const shownRuns = pills.filter(p => p.kind !== 'gap'), twins = twinRuns(shownRuns);
-   const runs = shownRuns.map(p => {
-      const between = `${txt(people.get(p.parent)!.name, locale)} → ${txt(people.get(p.child)!.name, locale)}`, twin = twins.get(p.id);
-      const via = twin && 'via' in twin ? people.get(twin.via) : undefined;
-      const which = !twin ? '' : 'kind' in twin ? ' · ' + t(`timeline.genealogy.kind.${twin.kind}`)
-         : via ? ' · ' + t('timeline.genealogy.via', { name: txt(via.name, locale) }) : '';
-      return { pill: p, text: `${between} · ${p.kind === 'hidden' ? p.run.length : p.label}${which}`, label: `${between} · ${p.title}${which}` };
-   });
+   const runs = pills.map(pill => ({ pill, text: pill.listText ?? pill.title, label: pill.title }));
    const closeOpened = open.size > 0 && <button type="button" onClick={onCloseOpened}>{t('timeline.genealogy.closeOpened')}</button>;
    // Closed by default on every screen (G-1): the list grows with the data and would push the tree down the page.
    const hidden = runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: runs.length })}>

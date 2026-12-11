@@ -138,7 +138,9 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       // The mark and spine guard is for free labels; a book keeps its old spot when no guarded one is free (design N-1).
       if (place(t, 35, name, color, false, {}, packing)) continue;
       // Stagger a label farther out only if an otherwise valid spot was too close to another book.
-      if (packing.needsSpace) [offset + 24, offset + 32, offset + 40].some(placeBook);
+      if (packing.needsSpace && [offset + 24, offset + 32, offset + 40].some(placeBook)) continue;
+      // Last resort, the old placement: a book name is never dropped for the wider book gap alone.
+      place(t, 35, name, color);
    }
    if (labels.has('events')) for (const { event, year } of layout.events) {
       const text = txt(event.short ?? event.title, locale);

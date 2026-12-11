@@ -25,6 +25,8 @@ export interface TreeLayout {
    /** Individual list entries, before grouping the canvas controls by child. */
    runs: TreePill[];
    spouses: Array<{ a: string; b: string }>;
+   /** Everyone loaded, so the drawing can ask who descends from whom past the people shown. */
+   people?: People;
 }
 interface Options {
    selected: string; level: Level; highlight: Highlight; line: Lineage | null; open: ReadonlySet<string>; locale?: Locale;
@@ -187,7 +189,10 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
    }
    const reserved = new Map<number, Set<number>>();
    const placed = new Set<string>();
-   function place(start: string, preferred: number) {
+   // Branches take the nearest free lane on the right first, a co-parent who joins a placed child from the side on
+   // the left first: the names beside the dots are on the right, so a mother's bend then reaches her child's dot
+   // from the side away from the child's name (prototype; kings' names stay right of the trunk).
+   function place(start: string, preferred: number, leftFirst = false) {
       const pending = [{ id: start, preferred }];
       while (pending.length) {
          const { id, preferred } = pending.pop()!;
@@ -196,11 +201,17 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
          for (let next: string | undefined = id; next !== undefined && !placed.has(next); next = children.get(next)?.[0]?.to) {
             chain.push(nodes.get(next)!);
          }
-         const first = chain[0].row, last = chain.at(-1)!.row;
-         let lane = preferred;
+         const parent = primary.get(id);
+         const first = parent && placed.has(parent.from) ? Math.min(chain[0].row, nodes.get(parent.from)!.row + 1) : chain[0].row;
+         const last = chain.at(-1)!.row;
          // Reserve the entire trunk, including skipped rows, so a branch never breaks its vertical link.
          const rows = Array.from({ length: last - first + 1 }, (_, i) => first + i);
-         while (rows.some(row => reserved.get(row)?.has(lane))) lane++;
+         const free = (lane: number) => rows.every(row => !reserved.get(row)?.has(lane));
+         let lane = preferred;
+         const way = leftFirst && id === start ? -1 : 1;
+         for (let distance = 1; !free(lane); distance++) {
+            lane = free(preferred + way * distance) ? preferred + way * distance : preferred - way * distance;
+         }
          for (const row of rows) {
             const lanes = reserved.get(row) ?? new Set<number>();
             reserved.set(row, lanes.add(lane));
@@ -209,7 +220,7 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
          for (const node of chain) {
             placed.add(node.id);
             node.lane = lane;
-            (children.get(node.id) ?? []).slice(1).forEach(({ to }, i) => branches.push({ id: to, preferred: lane + i + 1 }));
+            (children.get(node.id) ?? []).slice(1).forEach(({ to }) => branches.push({ id: to, preferred: lane }));
          }
          pending.push(...branches.reverse());
       }
@@ -225,12 +236,12 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
             if (!parent || nodes.get(parent.from)!.row >= ancestor.row) break;
             ancestor = nodes.get(parent.from)!;
          }
-         place(ancestor.id, node.lane + 1);
+         place(ancestor.id, node.lane, ancestor.row === node.row - 1);
       }
    }
    for (const node of nodes.values()) if (!primary.has(node.id)) {
       const spouse = node.person.spouses.find(id => placed.has(id));
-      place(node.id, spouse === undefined ? 0 : nodes.get(spouse)!.lane + 1);
+      place(node.id, spouse === undefined ? 0 : nodes.get(spouse)!.lane);
    }
    // A cycle or incomplete component still gets individually selectable dots.
    for (const node of nodes.values()) place(node.id, 0);
@@ -373,7 +384,8 @@ export function treeLayout(people: People, options: Options): TreeLayout {
          if (a === left || !b.person.spouses.includes(a.id)) spouses.push({ a: left.id, b: right.id });
       }
    }
-   return { width, height: 26 + maxRow * rowH + 30, rowH, colW, nodes: list, links, pills, runs, spouses, ends: line ? [line.from, line.to] : undefined };
+   return { width, height: 26 + maxRow * rowH + 30, rowH, colW, nodes: list, links, pills, runs, spouses,
+      ends: line ? [line.from, line.to] : undefined, people };
 }
 
 export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }): { fit: number; min: number; max: number } {

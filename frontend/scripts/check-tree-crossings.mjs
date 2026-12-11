@@ -1,5 +1,8 @@
 // Run from frontend with Node 24+: node scripts/check-tree-crossings.mjs [main bf6c4bfb worktree]
 // Compare historical layout code against the same compiled data without checking out another branch.
+// Ceilings (scripts/tree-crossing-ceilings.json) are exact per-view ratchets. After a change that lowers a count,
+// re-baseline: TREE_CENSUS_CEILINGS=1 node scripts/check-tree-crossings.mjs worktree prints today's JSON; paste it in
+// whole. Never raise a ceiling to make a run pass without saying why in the commit. Every worktree view needs a key.
 import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -14,6 +17,9 @@ const people = new Map(['people', 'people-minor'].flatMap(file =>
    JSON.parse(readFileSync(new URL(`../public/generated/timeline/all/${file}.json`, import.meta.url))).people
       .map(person => [person.id, person])));
 const selections = [...people.keys()].filter((_, i) => i % 7 === 0);
+// Who each person's recorded parents and remote ancestors are, for the census's own descent check.
+const parentsOf = Object.fromEntries([...people].map(([id, person]) =>
+   [id, [...person.parents ?? [], ...person.ancestors ?? []].map(link => link.person)]));
 
 async function load(ref) {
    const ts = ref === 'worktree' ? readFileSync(new URL('../' + source, import.meta.url), 'utf8') :
@@ -69,7 +75,7 @@ function crossings({ nodes, links, colW, rowH }) {
          if (command === 'M') [x, y] = v;
          else if (command === 'C') {
             const [a, b, c, d, e, f] = v;
-            const steps = Math.max(4, Math.ceil((Math.abs(x - e) + Math.abs(y - f)) / 6));
+            const steps = Math.max(6, Math.ceil((Math.abs(x - e) + Math.abs(y - f)) / 4));
             let px = x, py = y;
             for (let i = 1; i <= steps && !crossed; i++) {
                const t = i / steps, u = 1 - t;
@@ -102,6 +108,7 @@ const tracksSource = new URL('../src/pages/timeline/genealogy/treeTracks.ts', im
 const tracksURL = 'data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(readFileSync(tracksSource, 'utf8')));
 const { drawTree } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(
    readFileSync(drawingSource, 'utf8')
+      .replace("'d3-array'", JSON.stringify(import.meta.resolve('d3-array')))
       .replace("'./treeTracks'", JSON.stringify(tracksURL))
       .replace("'../../../timeline/format/text'", JSON.stringify(new URL('src/timeline/format/text.ts', folder).href))
       .replace("'../../../timeline/scale/packing'", JSON.stringify(new URL('src/timeline/scale/packing.ts', folder).href))
@@ -206,7 +213,7 @@ async function revision(ref) {
    }
 }
 
-function inspectTree() {
+function inspectTree(parentsOf) {
    const viewport = document.querySelector('.gen-viewport');
    const svg = viewport.querySelector('svg'), layer = svg.querySelector('[data-tree-drawing]') ?? svg.querySelector('g');
    const m = layer.getScreenCTM(), frame = svg.getBoundingClientRect();
@@ -284,6 +291,14 @@ function inspectTree() {
       const text = dot.el.querySelector('text');
       if (!text || !valid(clip(box(text)))) return false;
       const b = box(text), baseline = text.y.baseVal.getItem(0).value, own = nameDistance(dot, b, baseline);
+      const leader = dot.el.querySelector('.gen-name-leader');
+      if (leader) {
+         const segments = parse(leader.getAttribute('d')), start = segments[0]?.[0], end = segments.at(-1)?.[1];
+         const anchor = text.x.baseVal.getItem(0).value;
+         const tip = anchor + (text.getAttribute('text-anchor') === 'end' ? 3 : -3) / m.a;
+         return !start || !end || Math.hypot(start[0] - dot.x, start[1] - dot.y) > 0.1 ||
+            Math.hypot(end[0] - tip, end[1] - baseline) > 0.1 || segments.some(s => names.some(name => cuts(s, name)));
+      }
       return dots.some(other => other !== dot && nameDistance(other, b, baseline) < own - .1 / m.a);
    }).length;
    const unnamed = openingDots.filter(({ el }) => !el.querySelector('text'));
@@ -302,6 +317,10 @@ function inspectTree() {
       }
       if (!layout) throw new Error('Cannot read layout for relationship census');
       const nodes = new Map(layout.nodes.map(n => [n.id, n]));
+      const idAt = new Map(layout.nodes.map(n => [n.x + ',' + n.y, n.id]));
+      const selected = nodes.get(layer.dataset.selected);
+      const left = n => n.x < selected.x;
+      const right = n => n.x > selected.x;
       const inBox = id => {
          const n = nodes.get(id);
          return n && n.x >= view.l && n.x <= view.r && n.y >= view.t && n.y <= view.b;
@@ -340,9 +359,9 @@ function inspectTree() {
          const stem = byTrack.get(id)?.segments;
          return marker && stem?.length && nearEdge(p, marker) && nearEdge(starts(stem), marker) && endsAtDot(stem, child);
       };
-      let badEndpoints = 0, marriageDotHits = 0, offscreenFaint = 0, longOffscreenFaint = 0;
+      let badEndpoints = 0, marriageDotHits = 0, offscreenFaint = 0, longOffscreenFaint = 0, solidDotHits = 0, faintDotHits = 0;
       for (const { el, segments, faint } of paths) {
-         const { from, to, track, bus } = el.dataset;
+         const { from, to, track } = el.dataset;
          const fromDot = nodes.get(from), toDot = nodes.get(to);
          const stub = el.closest('.gen-stub'), spouse = el.matches('.gen-spouse');
          const subpaths = el.getAttribute('d').split(/(?=M)/).filter(Boolean).map(parse);
@@ -358,15 +377,6 @@ function inspectTree() {
             const x = Number(text.getAttribute('x')), y = Number(text.getAttribute('y'));
             if (!toDot || subpaths.length !== 1 || !startsAtDot(segments, from) ||
                !near(tip, { x: x + (text.getAttribute('text-anchor') === 'end' ? 3 : -3) / m.a, y })) badEndpoints++;
-         } else if (track?.startsWith('bus/')) {
-            const lead = subpaths[0], rail = subpaths[1];
-            const root = endsAt(lead);
-            if (!startsAtDot(lead, from) || subpaths.length !== 2 || !root ||
-               !rail?.some(s => onSegment(s, { x: root[0], y: root[1] }, .1))) badEndpoints++;
-         } else if (bus) {
-            const rail = byTrack.get(bus), tip = starts(segments);
-            if (subpaths.length !== 1 || rail?.el.dataset.from !== from || !tip || !endsAtDot(segments, to) ||
-               !rail?.segments.some(s => onSegment(s, { x: tip[0], y: tip[1] }, .1))) badEndpoints++;
          } else if (byPill.has(track)) {
             if (subpaths.length !== 1 || !starts(segments) || to !== byPill.get(track).pill.child ||
                !atPill(starts(segments), track, to)) badEndpoints++;
@@ -376,20 +386,32 @@ function inspectTree() {
                !endsAtDot(segments, to) && !(tip && [...byPill].some(([id, { pill }]) => pill.child === to &&
                   (pill.parents ?? [pill.parent]).includes(from) && atPill(tip, id, to)))) badEndpoints++;
          } else if (layer.hasAttribute('data-selected')) badEndpoints++;
+         if (!spouse && fromDot) {
+            // A family line never runs through another person's dot. Faint fallbacks take the gap over the fewest
+            // dots, and are counted; a link shown only while dragging is not.
+            const peers = new Set([from, to, ...(el.dataset.peers?.split(' ') ?? [])]);
+            const hits = dots.some(dot => !peers.has(idAt.get(dot.x + ',' + dot.y)) && segments.some(s => onSegment(s, dot, 4.5)));
+            if (hits && !el.hasAttribute('data-preview-link')) {
+               if (faint) faintDotHits++;
+               else solidDotHits++;
+            }
+         }
          if (faint && !el.hasAttribute('data-preview-link') && fromDot && toDot && inBox(from) !== inBox(to)) {
             offscreenFaint++;
             if (Math.hypot(fromDot.x - toDot.x, fromDot.y - toDot.y) * m.a > 400) longOffscreenFaint++;
          }
       }
-      const visibleRails = new Set(drawn.filter(({ el }) => el.dataset.track?.startsWith('bus/')).map(({ el }) => el.dataset.track));
       for (const { el, faint, segments } of links) {
-         const { from, to, track, bus } = el.dataset;
-         if (!from || !to || !segments.some(s => cuts(s, view)) && !visibleRails.has(bus)) continue;
+         const { from, to, track } = el.dataset;
+         if (!from || !to || !segments.some(s => cuts(s, view))) continue;
          if (el.closest('.gen-stub')) {
             const map = el.matches('.gen-spouse') ? marriageEnds : stubEnds;
-            const key = unordered(from, to), ends = map.get(key) ?? new Set();
-            ends.add(from);
-            map.set(key, ends);
+            // A grouped stub names several relatives the same way.
+            for (const peer of el.dataset.peers?.split(' ') ?? [to]) {
+               const key = unordered(from, peer), ends = map.get(key) ?? new Set();
+               ends.add(from);
+               map.set(key, ends);
+            }
          } else if (el.matches('.gen-spouse')) {
             marriages.set(unordered(from, to), faint ? 'marriageFaint' : 'marriageLine');
          } else if (!track || track.startsWith('link/')) {
@@ -406,7 +428,7 @@ function inspectTree() {
          for (const from of pill.parents ?? [pill.parent]) markers.add(edge(from, pill.child));
       }
       const routeCounts = {};
-      for (const category of ['line', 'faint', 'pillOnly', 'stub', 'unshown', 'childrenMissingParent',
+      for (const category of ['line', 'faint', 'pillOnly', 'stub', 'covered', 'unshown', 'childrenMissingParent',
          'marriageLine', 'marriageFaint', 'marriageStub', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'clippedStubs', 'tinyStubs']) {
          routeCounts[category] = 0;
          for (const suffix of ['Short', 'Medium', 'Long']) routeCounts[category + suffix] = 0;
@@ -416,14 +438,37 @@ function inspectTree() {
          routeCounts[category + length(a, b)]++;
       };
       const missing = new Set(), loose = new Set(), connected = new Set(), counted = new Set();
-      for (const { from, to } of layout.links) {
+      const categoryOf = ({ from, to }) => lines.get(edge(from, to)) ??
+         (markers.has(edge(from, to)) ? 'pillOnly' : stubEnds.get(unordered(from, to)) ? 'stub' : 'unshown');
+      // A remote ancestor's dashed link at the box's edge is covered when a nearer parent of the same person is shown
+      // and that parent descends from the ancestor (Terah's link to Jacob's sons, when Jacob's is drawn or named; not
+      // Lois's to Timothy through Eunice, whose parents are unrecorded). Descent is worked out here from the
+      // compiled people files the census reads, not taken from the drawing code.
+      const descends = (id, ancestor) => {
+         const queue = [id], met = new Set(queue);
+         for (let i = 0; i < queue.length && i < 5000; i++) for (const parent of parentsOf[queue[i]] ?? []) {
+            if (parent === ancestor) return true;
+            if (!met.has(parent)) { met.add(parent); queue.push(parent); }
+         }
+         return false;
+      };
+      const skips = link => link.via === 'ancestor' || link.hiddenCount > 0;
+      const rank = link => [-nodes.get(link.from).row, Number(skips(link)),
+         Math.abs(nodes.get(link.from).lane - nodes.get(link.to).lane)];
+      const before = (x, y) => { const i = x.findIndex((v, j) => v !== y[j]); return i >= 0 && x[i] < y[i]; };
+      const covered = link => skips(link) &&
+         layout.links.some(m => m !== link && m.to === link.to && nodes.has(m.from) && (inBox(m.from) || inBox(m.to)) &&
+            before(rank(m), rank(link)) && categoryOf(m) !== 'unshown' && descends(m.from, link.from));
+      for (const link of layout.links) {
+         const { from, to } = link;
          if (!inBox(from) && !inBox(to) || counted.has(edge(from, to))) continue;
          counted.add(edge(from, to));
          const ends = stubEnds.get(unordered(from, to));
-         const category = lines.get(edge(from, to)) ?? (markers.has(edge(from, to)) ? 'pillOnly' : ends ? 'stub' : 'unshown');
+         let category = categoryOf(link);
+         if (category === 'unshown' && covered(link)) category = 'covered';
          count(category, from, to);
          if (inBox(to)) loose.add(to);
-         if (category !== 'unshown') {
+         if (category !== 'unshown' && category !== 'covered') {
             // A parent-end-only stub does not tell a reader looking at the child who their parent is.
             if (category === 'stub' ? ends.has(to) : category !== 'pillOnly' || inBox(to)) connected.add(to);
          }
@@ -458,14 +503,28 @@ function inspectTree() {
          if (b.l < view.l - .1 || b.r > view.r + .1 || b.t < view.t - .1 || b.b > view.b + .1) count('clippedStubs', from, to);
          if (Number(text.getAttribute('font-size')) * m.a < 9 - .01) count('tinyStubs', from, to);
       }
-      return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint,
+      // Whole tree: the highlighted names read top to bottom in generation order.
+      const named = openingDots.filter(({ el }) => el.matches('.gen-lit') && el.querySelector('text')).map(dot => ({
+         y: dot.el.querySelector('text').y.baseVal.getItem(0).value, row: nodes.get(idAt.get(dot.x + ',' + dot.y))?.row }));
+      const nameOrder = named.reduce((sum, a) => sum + named.filter(b => a.row < b.row && a.y > b.y + .01).length, 0);
+      const leaders = [...layer.querySelectorAll('.gen-name-leader')].map(el => parse(el.getAttribute('d'))[0]);
+      const side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+      const leaderCrossings = leaders.reduce((sum, [a, b], i) => sum + leaders.slice(i + 1).filter(([c, e]) =>
+         side(a, b, c) * side(a, b, e) < 0 && side(c, e, a) * side(c, e, b) < 0).length, 0);
+      return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
+         nameOrder, leaderCrossings,
+         ...(selected && {
+            leftNodes: layout.nodes.filter(left).length,
+            rightNodes: layout.nodes.filter(right).length,
+            visibleLeftNodes: openingDots.filter(left).length,
+            visibleRightNodes: openingDots.filter(right).length,
+         }),
          looseChildren: [...loose].filter(id => !connected.has(id)).length };
    }
    return {
       ...inspectRelationships(),
       misownedNames,
       faintPaths: links.filter(link => link.faint && link.segments.some(s => cuts(s, view))).length,
-      busRails: drawn.filter(({ el }) => el.dataset.track?.startsWith('bus/')).length,
       highlightedNames: openingDots.filter(({ el }) => el.matches('.gen-lit') && el.querySelector('text')).length,
       sideNames: openingDots.filter(({ el }) => !el.matches('.gen-lit') && el.querySelector('text')).length,
       unnamed: unnamed.length,
@@ -486,9 +545,17 @@ function inspectTree() {
    };
 }
 
-const failures = ['labelHits', 'pillHits', 'overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
+// Links may pass under a name or a pill where the layout leaves no other way (labels keep their halo); a dashed
+// link may run out of the box or past a dot. Those counts may not rise above the ceilings below (a ratchet: lower
+// them when a change improves a view; TREE_CENSUS_CEILINGS=1 prints today's counts). A view with no ceiling fails.
+// Everything in `failures` fails the census.
+const ceilings = JSON.parse(readFileSync(new URL('./tree-crossing-ceilings.json', import.meta.url), 'utf8'));
+const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits'];
+const measured = {};
+const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
-   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames'];
+   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings',
+   'nameOrder', 'noLeftBranch', 'missingCeiling', ...ratchets.map(key => key + 'OverCeiling')];
 const browser = await chromium.launch();
 try {
    for (const ref of refs) {
@@ -520,7 +587,17 @@ try {
                   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                });
                const checkView = async zoom => {
-                  const counts = await page.evaluate(inspectTree);
+                  const counts = await page.evaluate(inspectTree, parentsOf);
+                  // Both sides of the trunk carry branches in the two largest trees.
+                  counts.noLeftBranch = Number(form === 'desktop' && zoom === 'opening' && ['?sel=david', '?sel=jesus'].includes(url) &&
+                     counts.visibleLeftNodes === 0);
+                  const name = [form, lang, theme, url, zoom].join(' '), ceiling = ceilings[name];
+                  if (ref === 'worktree') measured[name] = Object.fromEntries(ratchets.map(key => [key, counts[key]]));
+                  // Other refs are compared, not gated.
+                  counts.missingCeiling = Number(ref === 'worktree' && ratchets.some(key => typeof ceiling?.[key] !== 'number'));
+                  for (const key of ratchets) counts[key + 'OverCeiling'] = ref === 'worktree' ?
+                     Math.max(0, counts[key] - (ceiling?.[key] ?? 0)) : 0;
+                  if (counts.missingCeiling) console.log('no ceiling for', JSON.stringify(name));
                   const key = form + ' ' + (zoom.startsWith('zoom-') ? 'ladder' : zoom);
                   const group = groups.get(key) ?? { ref, view: key, cases: 0 };
                   group.cases++;
@@ -561,11 +638,16 @@ try {
    await browser.close();
 }
 console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, unshown, childrenMissingParent,
-   marriageLine, marriageFaint, marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, ...row }) => ({
-   ref, view, cases, line, faint, pillOnly, stub, unshown, childrenMissingParent, marriageLine, marriageFaint,
-   marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints,
-   geometryIssues: ['labelHits', 'pillHits', 'overlaps', 'shared', 'detached',
+   marriageLine, marriageFaint, marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints,
+   labelHits, pillHits, offscreenFaint, faintDotHits, ...row }) => ({
+   ref, view, cases, line, faint, pillOnly, stub, covered: row.covered, unshown, childrenMissingParent, marriageLine, marriageFaint,
+   marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, labelHits, pillHits,
+   offscreenFaint, faintDotHits, geometryIssues: ['overlaps', 'shared', 'detached',
       'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
+   solidDotHits: row.solidDotHits, nameOrder: row.nameOrder, leaderCrossings: row.leaderCrossings,
+   noLeftBranch: row.noLeftBranch, missingCeiling: row.missingCeiling,
+   overCeiling: ratchets.reduce((sum, key) => sum + (row[key + 'OverCeiling'] ?? 0), 0),
 })));
+if (process.env.TREE_CENSUS_CEILINGS) console.log(JSON.stringify(measured, null, 1));
 // The verbose census emits every representation/category and length count for each view.
 if (browserRows.some(row => row.ref === 'worktree' && failures.some(key => row[key]))) process.exitCode = 1;

@@ -31,6 +31,7 @@ interface Props {
    highlight?: Highlight;
 }
 const legend = ['blood', 'legal', 'gapBlood', 'gapLegal'] as const;
+const singular = { children: 'child', parents: 'parent', descendants: 'descendant', ancestors: 'ancestor' } as const;
 /** Phones: the tools sit inside the viewport and the bar above it goes (design §5.11). */
 /**
  * The phone tree (a short viewport with floating tools) on phones and on every touch screen: a 960px-high viewport that
@@ -174,8 +175,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const measureName = useNameMeasure(ref);
    const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } =
       useMemo(() => drawTree(layout, byId, target, locale, treeCoverage({ x, y, k }, size, 0),
-         treeCoverage({ x, y, k }, size, 1), k, phone, measureName),
-      [layout, byId, target, locale, x, y, k, size, phone, measureName]);
+         treeCoverage({ x, y, k }, size, 1), k, phone, measureName, count => t('timeline.genealogy.stub.more', { count })),
+      [layout, byId, target, locale, x, y, k, size, phone, measureName, t]);
    const closeBelow = new Set(layout.pills.filter(p => p.kind === 'close').map(p => p.child));
    // Delay the single click only where a double click has a second meaning.
    const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -216,7 +217,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                {links.map(link =>
                   <path key={link.id} className={cx('gen-link', link.lit && 'gen-lit', link.faint && 'gen-faint')} d={link.d} strokeDasharray={link.dash}
                      data-preview-link={link.preview || undefined}
-                     data-routed={link.routed || undefined} data-track={link.id} data-bus={link.bus}
+                     data-routed={link.routed || undefined} data-track={link.id}
                      data-from={link.from} data-to={link.to} />)}
                {spouses.map(pair => <path key={pair.id} className={cx('gen-spouse', pair.faint && 'gen-faint', pair.lit && 'gen-lit')}
                   d={pair.d} data-preview-link={pair.preview || undefined} data-from={pair.from} data-to={pair.to} />)}
@@ -236,13 +237,14 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   if (!visible.has(n.id) && !label) return null;
                   const color = n.onTimeline ? paletteVar(n.person.color) : 'var(--ink-3)';
                   const hollow = n.person.sex === 'female';
-                  return <g key={n.id} className={cx('gen-person', n.lit && 'gen-lit')} onClick={() => clickName(n.id)}
+                  return <g key={n.id} className={cx('gen-person', n.lit && 'gen-lit')} data-person={n.id} onClick={() => clickName(n.id)}
                      onDoubleClick={() => {
                         if (!closeBelow.has(n.id) || pan.dragged()) return;
                         cancelClick();
                         for (const p of layout.pills) if (p.kind === 'close' && p.child === n.id) toggleRun(p);
                      }}>
                      <title>{name}</title>
+                     {label?.leader && <path className="gen-name-leader" d={label.leader} aria-hidden="true" />}
                      {visible.has(n.id) && <>
                         {active && <circle cx={n.x} cy={n.y} r={10} className="gen-halo" />}
                         {/* The ring stays wide enough for the spouse links without touching row markers. */}
@@ -270,7 +272,35 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
-               {stubs.map(({ id, d, label, lit, dash, peer, node, link, length }) => {
+               {stubs.map(({ id, d, label, lit, dash, peer, node, link, length, group }) => {
+                  if (group) {
+                     // One stub for several relatives of one kind the same way: each name selects its own person.
+                     // One person takes the singular title ("Parent of Levi: Jacob").
+                     const one = group.peers.length === 1;
+                     const title = one ? t(`timeline.genealogy.stub.${singular[group.kind]}`, {
+                        name: txt(node.person.name, locale), peer: txt(group.peers[0].person.name, locale),
+                     }) : t(`timeline.genealogy.stub.${group.kind}`, {
+                        name: txt(node.person.name, locale), peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
+                     });
+                     return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
+                        tabIndex={-1} aria-label={title} data-length={length}
+                        onClick={() => clickStub(peer.id)} onKeyDown={e => {
+                           if (e.key !== 'Enter' && e.key !== ' ') return;
+                           e.preventDefault();
+                           if (!e.repeat) clickStub(peer.id);
+                        }}>
+                        <title>{title}</title>
+                        <path className={cx('gen-link', lit && 'gen-lit')} d={d} strokeDasharray={dash}
+                           data-from={node.id} data-to={peer.id} data-peers={group.peers.map(p => p.id).join(' ')} />
+                        <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
+                           fontSize={stubFont} strokeWidth={3 / k}>
+                           {group.parts.map((part, i) => <tspan key={i} onClick={e => {
+                              e.stopPropagation();
+                              clickStub(part.peer.id);
+                           }}>{part.text}</tspan>)}
+                        </text>
+                     </g>;
+                  }
                   const gap = link && (link.via === 'ancestor' || link.hiddenCount > 0);
                   const legal = link?.kind === 'legal' && !gap;
                   const relation = !link ? 'spouse' : link.from === peer.id ?

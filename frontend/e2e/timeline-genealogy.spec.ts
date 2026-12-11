@@ -163,6 +163,16 @@ test('real data: highlighted labels, same-lane runs and side pills read correctl
       }
       const xs = await Promise.all(trunk.map(async name => Number(await dotFor(canvas, name).getAttribute('cx'))));
       expect(new Set(xs).size).toBe(1);
+      const halo = (await canvas.locator('.gen-halo').boundingBox())!;
+      const frame = (await canvas.boundingBox())!;
+      const sides = await canvas.locator('.gen-person circle:last-of-type').evaluateAll((dots, { frame, trunkX }) => {
+         const centers = dots.map(dot => {
+            const box = dot.getBoundingClientRect();
+            return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+         }).filter(dot => dot.x > frame.x && dot.x < frame.x + frame.width && dot.y > frame.y && dot.y < frame.y + frame.height);
+         return [centers.some(dot => dot.x < trunkX - 1), centers.some(dot => dot.x > trunkX + 1)];
+      }, { frame, trunkX: halo.x + halo.width / 2 });
+      expect(sides).toEqual([true, true]);
       const x = Number(await dotFor(canvas, child).getAttribute('cx'));
       const y = Number(await dotFor(canvas, child).getAttribute('cy'));
       const pill = canvas.getByRole('button', { name: pillName });
@@ -208,7 +218,7 @@ test('real data: a highlighted parent stub picks the far person like their dot',
    });
    await expect(stub).toHaveAccessibleName('Mother of Boaz: Rahab');
    await expect(stub.locator('title')).toHaveText('Mother of Boaz: Rahab');
-   await expect(stub.locator('text')).toHaveText('↗ Rahab');
+   await expect(stub.locator('text')).toHaveText('↖ Rahab');
    await expect(stub).toHaveAttribute('tabindex', '-1');
    await expect(stub.locator('text')).toHaveCSS('font-style', 'italic');
    const targets = await canvas.locator('.gen-stub-hit').evaluateAll(nodes =>
@@ -229,7 +239,7 @@ test('real data: Boaz’s marriage stub names and selects Ruth', async ({ page }
    const mobile = isMobileProject(testInfo);
    await scrollTreeSection(canvas, mobile);
    const stub = canvas.getByRole('button', { name: 'Spouse of Boaz: Ruth' });
-   await expect(stub.locator('text')).toHaveText('= Ruth →');
+   await expect(stub.locator('text')).toHaveText('= Ruth ←');
    if (mobile) await stub.locator('text').tap();
    else await stub.locator('text').click();
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'ruth');
@@ -315,6 +325,40 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       }).map(stub => stub.textContent);
    })).toEqual([]);
    await expect(canvas.locator('.gen-jump-list')).toHaveCount(0);
+   // A grouped stub names one kind of relative: "Children of" / "Parents of" only for direct children or parents,
+   // "Descendants of" / "Ancestors of" (a link past hidden generations) only for people really in that line, and
+   // always at least one name. One person takes the singular title.
+   type Raw = { id: string; parents: { person: string }[]; ancestors?: { person: string }[] };
+   const people = new Map((await page.evaluate(async () => (await Promise.all(['people', 'people-minor'].map(file =>
+      fetch(`/generated/timeline/all/${file}.json`).then(r => r.json())))).flatMap(data => data.people
+      .map((p: Raw) => [p.id, [p.parents.map(r => r.person), (p.ancestors ?? []).map(r => r.person)]])))) as
+      [string, [string[], string[]]][]);
+   const directParent = (child: string, parent: string) => !!people.get(child)?.[0].includes(parent);
+   const descends = (child: string, ancestor: string) => {
+      const queue = [child], met = new Set(queue);
+      for (let i = 0; i < queue.length; i++) for (const up of people.get(queue[i])?.flat() ?? []) {
+         if (up === ancestor) return true;
+         if (!met.has(up)) { met.add(up); queue.push(up); }
+      }
+      return false;
+   };
+   const checks: Array<[RegExp, (from: string, peer: string) => boolean]> = [
+      [/^Children of /, (from, peer) => directParent(peer, from)], [/^Parents of /, (from, peer) => directParent(from, peer)],
+      [/^Child of /, (from, peer) => directParent(peer, from)], [/^Parent of /, (from, peer) => directParent(from, peer)],
+      [/^Descendants? of /, (from, peer) => descends(peer, from)], [/^Ancestors? of /, (from, peer) => descends(from, peer)],
+   ];
+   expect(await drawing.evaluate(el => [...el.querySelectorAll('.gen-stub')].map(stub => {
+      const path = stub.querySelector('path')!;
+      return [stub.querySelector('title')?.textContent ?? '', stub.querySelector('text')?.textContent ?? '',
+         path.getAttribute('data-from')!, path.getAttribute('data-peers')] as const;
+   })).then(stubs => stubs.flatMap(([title, text, from, peers]) => {
+      if (/^\S+ …$/.test(text)) return [text];
+      if (!peers) return [];
+      const ids = peers.split(' ');
+      if (ids.length === 1 && /^(Children|Parents|Descendants|Ancestors) of /.test(title)) return ['plural for one: ' + title];
+      const check = checks.find(([pattern]) => pattern.test(title))?.[1];
+      return !check || ids.some(peer => !check(from, peer)) ? [title] : [];
+   }))).toEqual([]);
    if (id === 'jesus') {
       await expect(drawing.locator('[data-track][data-from="joseph-husband-of-mary"][data-to="jesus"]:not(.gen-faint)'))
          .toHaveAttribute('stroke-dasharray', /\d/);
@@ -325,8 +369,62 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
    if (id === 'abraham') {
       await expect(drawing.locator('[data-track][data-from="sarah"][data-to="isaac"]:not(.gen-faint)')).toHaveCount(1);
    }
+   // Family links follow the design's bend: straight vertical runs and at most one S-curve between them,
+   // never a horizontal rail or a right angle. A lane change is always that curve.
+   expect(await drawing.evaluate(el => [...el.querySelectorAll('path.gen-link[data-track^="link/"]')].flatMap(path => {
+      const d = path.getAttribute('d')!;
+      let x = NaN, curves = 0, start = NaN;
+      for (const [, command, args] of d.matchAll(/([MLCHVQ])([^MLCHVQ]*)/g)) {
+         const v = args.trim().split(/[ ,]+/).map(Number);
+         if (command === 'M') [x, start] = [v[0], v[0]];
+         else if (command === 'L' && Math.abs(v[0] - x) < 0.01) continue;
+         else if (command === 'C') [curves, x] = [curves + 1, v[4]];
+         else return [d];
+      }
+      return curves > 1 || (Math.abs(x - start) > 0.01) !== (curves === 1) ? [d] : [];
+   }))).toEqual([]);
+   // No family line runs out of the box but into the next generation just past its edge (a straight run down one
+   // lane, or a bend where a crowded edge leaves no room for a stub): a relative further out is named by a stub
+   // (or its pill), and the line between them shows only while the tree is dragged. (Where not even a shared stub
+   // fits, a faint line is the last resort; the census counts those as offscreenFaint.)
+   expect(await drawing.evaluate(el => {
+      const box = el.closest('svg')!.getBoundingClientRect();
+      const xs = [...new Set([...el.querySelectorAll('.gen-person circle:last-of-type')].map(c => Number(c.getAttribute('cx'))))]
+         .sort((a, b) => a - b);
+      const colW = Math.min(...xs.slice(1).map((x, i) => x - xs[i]));
+      return [...el.querySelectorAll('path.gen-link[data-track^="link/"]:not([data-preview-link]):not(.gen-faint)')].flatMap(path => {
+         const length = (path as SVGPathElement).getTotalLength(), m = (path as SVGPathElement).getScreenCTM()!;
+         const [start, end] = [0, length].map(at => (path as SVGPathElement).getPointAtLength(at));
+         if (Math.abs(start.y - end.y) <= 28.5 && Math.abs(start.x - end.x) <= 2.05 * colW) return [];
+         // Lines between two people outside the box are drawn ahead of a drag and are off-screen.
+         const outside = [start, end].map(p => {
+            const x = m.a * p.x + m.e, y = m.d * p.y + m.f;
+            return x < box.left - .5 || x > box.right + .5 || y < box.top - .5 || y > box.bottom + .5;
+         });
+         return outside[0] !== outside[1] ? [`${path.getAttribute('data-from')} → ${path.getAttribute('data-to')}`] : [];
+      });
+   })).toEqual([]);
+   // A partner's own marriage line never runs through their name.
+   expect(await drawing.evaluate(el => [...el.querySelectorAll('path.gen-spouse:not(.gen-faint)')].flatMap(path => {
+      const line = path as SVGPathElement, length = line.getTotalLength();
+      return [path.getAttribute('data-from'), path.getAttribute('data-to')].flatMap(id => {
+         const text = [...el.querySelectorAll('.gen-person')].find(p => p.getAttribute('data-person') === id)?.querySelector('text');
+         if (!text) return [];
+         const b = text.getBBox();
+         for (let at = 0; at <= length; at += 1) {
+            const p = line.getPointAtLength(at);
+            if (p.x > b.x + 1 && p.x < b.x + b.width - 1 && p.y > b.y + 1 && p.y < b.y + b.height - 1) return [text.textContent];
+         }
+         return [];
+      });
+   }))).toEqual([]);
    if (id === 'jacob') {
-      expect(await drawing.locator('[data-bus][data-from="jacob"]').count()).toBeGreaterThanOrEqual(4);
+      // Sons fan out from their father, each with its own S-bend.
+      const sons = drawing.locator('path.gen-link[data-from="jacob"][data-track^="link/"]:not(.gen-faint)');
+      expect(await sons.count()).toBeGreaterThanOrEqual(3);
+      const jacob = dotFor(canvas, 'Jacob');
+      const at = `M${await jacob.getAttribute('cx')},${await jacob.getAttribute('cy')}`;
+      for (const d of await sons.evaluateAll(paths => paths.map(p => p.getAttribute('d')!))) expect(d).toMatch(new RegExp('^' + at + '[CL]'));
    }
    if (id === 'david') {
       // On the phone Amnon can be outside the frame, where a named stub also counts.
@@ -341,8 +439,18 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       const maacah = dotFor(canvas, 'Maacah (wife of David)'), uriah = dotFor(canvas, 'Uriah (the Hittite)');
       await expect(maacah.locator('..').locator('text')).toHaveText(/^Maacah/);
       const label = uriah.locator('..').locator('text');
+      // His dot is just past the right edge: a name less than half inside the box is not drawn, and Bath-sheba's
+      // marriage stub names him instead.
+      const [m, u] = await Promise.all([maacah.boundingBox(), uriah.boundingBox()]);
+      const box = (await canvas.locator('svg').boundingBox())!;
+      if (u!.x > box.x + box.width) {
+         await expect(label).toHaveCount(0);
+         await expect(canvas.getByRole('button', { name: 'Spouse of Bath-sheba: Uriah (the Hittite)' }).locator('text'))
+            .toHaveText('= Uriah →');
+         return;
+      }
       await expect(label).toHaveText(/^Uriah/);
-      const [m, u, text] = await Promise.all([maacah.boundingBox(), uriah.boundingBox(), label.boundingBox()]);
+      const text = await label.boundingBox();
       if (text!.x < u!.x) {
          // His dot is near the right edge. A short left label is fine only
          // when it is well clear of the named dot to its left.
@@ -394,6 +502,65 @@ test('real data: Whole tree keeps the two explicit lineage endpoints labelled', 
    }
 });
 
+test('real data: Jesus’s Whole tree names his line from Abraham through David', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo), 'The census covers the phone; the line is named in one column on desktop.');
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, false);
+   await page.getByRole('button', { name: 'Whole tree' }).click();
+   // The selected person's own line names before the mothers and side branches.
+   for (const name of ['Abraham', 'Jacob', 'Judah', 'David', 'Jesus']) {
+      const label = dotFor(canvas, name).locator('..').locator('text');
+      await expect(label).toHaveText(name);
+      await expectInside(canvas, label);
+   }
+});
+
+test('real data: Ruth’s phone tree draws no solid line out of the box or through a name', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo), 'The 390 × 844 phone opening.');
+   await page.setViewportSize({ width: 390, height: 844 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=ruth');
+   const canvas = page.locator('.gen-viewport');
+   const drawing = canvas.locator('[data-tree-drawing][data-selected="ruth"]');
+   await expect(drawing.locator('.gen-halo')).toBeAttached({ timeout: 20_000 });
+   await scrollTreeSection(canvas, true);
+   await page.evaluate(() => document.fonts.ready);
+   expect(await drawing.evaluate(el => {
+      const box = el.closest('svg')!.getBoundingClientRect();
+      const solid = [...el.querySelectorAll(['gen-link', 'gen-spouse']
+         .map(kind => `path.${kind}:not(.gen-faint):not([data-preview-link])`).join(', '))]
+         .filter(path => !path.closest('.gen-stub')) as SVGPathElement[];
+      const names = [...el.querySelectorAll('.gen-person text')].map(text => [text, (text as SVGTextElement).getBBox()] as const);
+      return solid.flatMap(path => {
+         const length = path.getTotalLength(), m = path.getScreenCTM()!, problems: string[] = [];
+         const name = `${path.getAttribute('data-from')} → ${path.getAttribute('data-to')}`;
+         if (path.matches('.gen-spouse')) {
+            // A marriage with one partner out of the box is a stub pair ("= Maacah ←"), not a gold line leaving it.
+            const outside = [0, length].map(at => {
+               const p = path.getPointAtLength(at), x = m.a * p.x + m.e, y = m.d * p.y + m.f;
+               return x < box.left - .5 || x > box.right + .5 || y < box.top - .5 || y > box.bottom + .5;
+            });
+            if (outside[0] !== outside[1]) problems.push('out of box: ' + name);
+         }
+         const ends = [path.getAttribute('data-from'), path.getAttribute('data-to')];
+         for (const [text, b] of names) {
+            if (ends.includes(text.closest('.gen-person')!.getAttribute('data-person'))) continue;
+            for (let at = 0; at <= length; at += 1) {
+               const p = path.getPointAtLength(at);
+               if (p.x > b.x + 1 && p.x < b.x + b.width - 1 && p.y > b.y + 1 && p.y < b.y + b.height - 1) {
+                  problems.push(`${name} through ${text.textContent}`);
+                  break;
+               }
+            }
+         }
+         return problems;
+      });
+   })).toEqual([]);
+});
+
 test('real data: David’s Whole tree keeps the nearby highlighted branches named', async ({ page }, testInfo) => {
    await page.unroute('**/generated/timeline/**');
    await gotoReady(page, '/timeline/genealogy?sel=david');
@@ -409,7 +576,7 @@ test('real data: David’s Whole tree keeps the nearby highlighted branches name
       await expectInside(canvas, label);
    }
    await expect(canvas.locator('.gen-person:not(.gen-lit) text')).toHaveCount(0);
-   const marriage = canvas.locator('path.gen-spouse.gen-faint.gen-lit[data-from="boaz"][data-to="ruth"]');
+   const marriage = canvas.locator('path.gen-spouse.gen-faint.gen-lit[data-from="ruth"][data-to="boaz"]');
    await expect(marriage).toHaveCSS('opacity', '1');
    await expect(marriage).toHaveCSS('stroke', await canvas.locator('ellipse.gen-spouse').first().evaluate(el => getComputedStyle(el).stroke));
 });

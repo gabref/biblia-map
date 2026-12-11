@@ -49,6 +49,9 @@ function crossesSpine(left: number, top: number, right: number, bottom: number):
    });
 }
 const EVENT_LABEL_MAX = 120;
+const LABEL_GAP = 4;
+const BOOK_GAP = 8;
+const BOOK_INSET = (BOOK_GAP - LABEL_GAP) / 2;
 
 /** Where the gap's length may go, nearest the prototype's spot (t 1.015, 28 out) first. */
 const GAP_LABEL_SPOTS: ReadonlyArray<[ number, number ]> = [ 1.015, 1.02, 1.01, 1.025, 1.005 ]
@@ -60,23 +63,29 @@ const GAP_LABEL_SPOTS: ReadonlyArray<[ number, number ]> = [ 1.015, 1.02, 1.01, 
  */
 export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, ticks: readonly Tick[], font = 12, short = false) {
    const boxes = createLabelBoxes();
+   const bookBoxes = createLabelBoxes();
    for (const { label: [x, y] } of chords) boxes.fits(x - 9, y - 9, 18, 18);
    /** `year`: a year label on the spine (it gets a tick across the spine, review n-2); `bold`: the selected chapter's year. */
    const placed: Array<{ text: string; x: number; y: number; fill: string; year?: number; bold?: boolean }> = [];
    const em = font / 12;
    const marks = [...layout.positions.values(), ...(labels.has('events') ? layout.events.map(e => e.point) : [])];
    // Free-standing labels yield to the spine and marks. Year labels intentionally annotate the spine itself.
-   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfMarks = false, extra: { year?: number; bold?: boolean } = {}): boolean {
+   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfMarks = false, extra: { year?: number; bold?: boolean } = {}, book?: { needsSpace: boolean }): boolean {
       // The short set's labels are large in drawing units: their distance from the spine grows with them.
       const [x, y] = spiralPoint(t, short && offset < 0 ? offset * em : offset), width = textWidth(text, font, extra.bold ? 700 : 400);
       const left = x - width / 2, top = y - 11 * em, height = 15 * em;
       if (clearOfMarks && (crossesSpine(left - 3, top - 3, left + width + 3, top + height + 3)
          || marks.some(([dx, dy]) => dx > left - 6 && dx < left + width + 6 && dy > top - 6 && dy < top + height + 6))) return false;
-      if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, top, width, height, 4)) {
-         placed.push({ x, y, text, fill, ...extra });
-         return true;
+      if (left <= 28 || left + width >= SPIRAL.W - 28 || y <= 32 || y >= SPIRAL.H - 32) return false;
+      // Widen book boxes only horizontally, so vertically staggered names still fit.
+      if (book && !bookBoxes.free(left - BOOK_INSET, top, width + BOOK_INSET * 2, height, LABEL_GAP)) {
+         book.needsSpace ||= boxes.free(left, top, width, height, LABEL_GAP);
+         return false;
       }
-      return false;
+      if (!boxes.fits(left, top, width, height, LABEL_GAP)) return false;
+      if (book) bookBoxes.fits(left - BOOK_INSET, top, width + BOOK_INSET * 2, height, LABEL_GAP);
+      placed.push({ x, y, text, fill, ...extra });
+      return true;
    }
    // The selected chapter's year (review I-1): first, exact, bold in the selection colour; book and era labels give
    // way. Inside the spine, else outside, else at its spot whatever it covers: it is always labelled.
@@ -123,8 +132,15 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    if (labels.has('books')) for (const { book, t, rim } of layout.books) {
       const name = bookName(book, locale) ?? String(book), color = bookTextColor(book);
       const offset = Math.max(35, (rim ?? 8) + 14);
+      const packing = { needsSpace: false };
+      const placeBook = (at: number) => place(t, at, name, color, true, {}, packing);
+      if ([offset, offset + 8, offset + 16].some(placeBook)) continue;
       // The mark and spine guard is for free labels; a book keeps its old spot when no guarded one is free (design N-1).
-      if (![offset, offset + 8, offset + 16].some(at => place(t, at, name, color, true))) place(t, 35, name, color);
+      if (place(t, 35, name, color, false, {}, packing)) continue;
+      // Stagger a label farther out only if an otherwise valid spot was too close to another book.
+      if (packing.needsSpace && [offset + 24, offset + 32, offset + 40].some(placeBook)) continue;
+      // Last resort, the old placement: a book name is never dropped for the wider book gap alone.
+      place(t, 35, name, color);
    }
    if (labels.has('events')) for (const { event, year } of layout.events) {
       const text = txt(event.short ?? event.title, locale);

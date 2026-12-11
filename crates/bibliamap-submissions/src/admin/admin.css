@@ -2230,19 +2230,6 @@ a .url {
    list-style: none;
 }
 
-/* Leave room below the card to align a short exact-match result near the top. */
-#research:has(.research-rows--exact)::after {
-   content: "";
-   display: block;
-   min-block-size: calc(100dvh - 4rem);
-}
-
-@media (min-width: 48rem) {
-   #research:has(.research-rows--exact)::after {
-      min-block-size: calc(100dvh - 9rem);
-   }
-}
-
 .research-row {
    display: grid;
    grid-template-columns: auto minmax(0, auto) minmax(0, 1fr) auto;

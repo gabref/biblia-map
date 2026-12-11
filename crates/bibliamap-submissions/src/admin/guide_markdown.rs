@@ -324,7 +324,7 @@ mod tests {
    fn odd_inputs_only_emit_supported_tags_and_safe_links() {
       let cases = [
          ("[x](https://example.test/with\ttab)", None),
-         ("[x](https://example.test/with\nnewline)", None),
+         ("[x](https://example.test/with\rcarriage-return)", None),
          ("[x](https://example.test/with\u{7f}control)", None),
          ("[x](vbscript:msgbox(1))", None),
          (

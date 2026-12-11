@@ -168,7 +168,6 @@ function renderRows(append = false) {
    const visible = matches.slice(0, limit);
    if (append) rows.append(...visible.slice(rows.childElementCount).map(({ item, index }) => row(item, index)));
    else rows.replaceChildren(...visible.map(({ item, index }) => row(item, index)));
-   rows.classList.toggle('research-rows--exact', exactEntry !== null && visible.length > 0);
    get('count').textContent = `${count(matches.length)} rows`;
    const counts = list?.counts;
    get('list-note').textContent = counts
@@ -190,6 +189,7 @@ function landOnEntry() {
    const filters = get('search').closest('.research-filters');
    const stickyHeight = getComputedStyle(filters).position === 'sticky' ? filters.offsetHeight : 0;
    const top = row.getBoundingClientRect().top - stickyHeight - 16;
+   // The browser stops at the natural page end if the row can't align below the filters.
    window.scrollBy({ top, behavior: 'instant' });
    (box ?? row).focus({ preventScroll: true });
 }

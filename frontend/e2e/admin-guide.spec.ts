@@ -113,33 +113,38 @@ test('opens Research on the selected list and scrolls to and focuses the exact r
    await expect(page.getByRole('combobox', { name: 'List', exact: true })).toHaveValue('events');
    const rows = page.getByRole('list', { name: 'Entries' }).getByRole('listitem');
    const landed = rows.first();
-   const expectLandingPosition = async () => {
+   const expectLandingPosition = async (needsScroll: boolean) => {
       await expect(landed).toBeInViewport({ ratio: 1 });
-      const gapFromTop = () => landed.evaluate(el => {
+      const { gap, overflow, scroll } = await landed.evaluate(el => {
          const filters = document.querySelector('.research-filters')!;
          const sticky = getComputedStyle(filters).position === 'sticky';
          const edge = sticky ? filters.getBoundingClientRect().bottom : 0;
-         return el.getBoundingClientRect().top - edge;
+         const scroller = document.scrollingElement!;
+         return { gap: el.getBoundingClientRect().top - edge, overflow: scroller.scrollHeight - scroller.clientHeight, scroll: scroller.scrollTop };
       });
-      await expect(async () => {
-         const gap = await gapFromTop();
-         expect(gap).toBeGreaterThanOrEqual(0);
-         expect(gap).toBeLessThanOrEqual(24);
-      }).toPass({ timeout: 7_500 });
+      expect(gap).toBeGreaterThanOrEqual(0);
+      if (needsScroll) {
+         expect(scroll).toBeGreaterThan(0);
+         expect(Math.abs(overflow - scroll)).toBeLessThanOrEqual(1);
+      } else {
+         // The fixture fits without extra scroll space to pin the row to the top.
+         expect(overflow).toBe(0);
+      }
       await expect(page.locator('#research-tick-announcement')).toBeEmpty();
    };
    await expect(rows).toHaveCount(1);
    await expect(landed).toContainText('Fall of Babylon');
    await expect(landed.locator('.research-detail')).toContainText('fall-of-babylon');
    await expect(landed).toBeFocused();
-   await expectLandingPosition();
+   await expectLandingPosition(false);
 
    await page.goBack();
+   await page.setViewportSize({ width: page.viewportSize()!.width, height: 480 });
    await page.getByRole('link', { name: 'cyrus', exact: true }).first().click();
    await expect(rows).toHaveCount(1);
    await expect(landed).not.toContainText('Cyrus decree');
    await expect(landed.getByRole('checkbox', { name: 'Cyrus' })).toBeFocused();
-   await expectLandingPosition();
+   await expectLandingPosition(true);
    await search.fill('Cyr');
    await expect(rows).toHaveCount(2);
    await expect(rows.first().locator('.research-detail')).not.toContainText('cyrus');

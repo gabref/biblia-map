@@ -15,6 +15,7 @@ import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeli
 import { ChartScroll, drawnWidth, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartCard, useChartCard, type CardAnchor } from '../../../timeline/ui/ChartCard';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
+import { useLiveWindow, type LiveWindow } from '../../../timeline/ui/liveWindow';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet } from '../../../timeline/ui/SelectionSheet';
 import { TimelineFilters, useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
@@ -51,6 +52,7 @@ type Sheet = { kind: 'person' } | { kind: 'chapter'; id: string } | { kind: 'eve
 /** The strip re-renders on its own as the chart scrolls, so the lanes do not re-render with it. */
 function RegionsStrip({ visible: register, yearSource, yearKey, yearMark, ...props }: {
    visible: RefObject<((range: WindowRange | null) => void) | null>;
+   liveWindow: LiveWindow;
    segments: PeriodSegment[]; window: WindowRange | null; allRange: WindowRange; onWindow(next: WindowRange | null): void; yearMark: number; yearSource: RegionYearSource; yearKey: string;
 }): React.ReactElement {
    const [ visible, setVisible ] = useState<WindowRange | null>(null);
@@ -227,6 +229,7 @@ function RegionsAxis({ scale, ticks, header, year: fallback, pinned, hasLanes, y
 interface DrawingProps {
    chart: ReturnType<typeof useChartScroll>;
    window: WindowRange | null;
+   liveWindow: LiveWindow;
    bounds: WindowRange;
    scale: TimeScale;
    makeScale(window: WindowRange | null): TimeScale;
@@ -267,7 +270,7 @@ interface DrawingProps {
 }
 
 /** A sampled pinch redraws only the drawing, not the surrounding controls, table or panels. */
-function RegionsDrawing({ chart, window: committed, scale: committedScale, makeScale, layoutPreview,
+function RegionsDrawing({ chart, window: committed, liveWindow, scale: committedScale, makeScale, layoutPreview,
    families: committedFamilies, bounds, store, span, narrow, pageNarrow, touch, chartWidth, viewWidth, year, pinned, yearSource, yearKey,
    selectedId, revealId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect: select, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header, zoomSink }: DrawingProps) {
    const t = useT(), locale = useLocale();
@@ -317,7 +320,7 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       }
    }, [open, selectionAtClick]);
    const canPan = useRef(false);
-   const gesture = useWindowGesture(chart, { scale, width: viewWidth, window: committed, bounds, pinchPreview,
+   const gesture = useWindowGesture(chart, { scale, width: viewWidth, window: committed, bounds, liveWindow, pinchPreview,
       onWindow: changeWindow, onStart: closeCard, canPan: () => canPan.current, fullWindow: bounds, zoomFromFull: false, zoomRange }, narrow);
    /**
     * The zoom buttons (final audit I-1): around the year flag if it is on screen, else the middle of what is on screen;
@@ -512,6 +515,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    }
 
    const chart = useChartScroll();
+   const liveWindow = useLiveWindow();
    const drawing = chart.host, well = useRef<HTMLDivElement>(null);
    const geometry = useMemo(() => ({ chartWidth, viewWidth, touch, header }), [chartWidth, viewWidth, touch, header]);
    // Phones open the busiest lanes within a height budget; recomputed only when the window, the data or the filters change.
@@ -645,8 +649,8 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          <ErrorState key={i} title={t('timeline.error.title')} error={state.error} onRetry={state.retry} />)}
       <section className="regions-well" aria-label={t('timeline.regions.title')}>
          <div ref={well}>
-            <RegionsStrip visible={visible} segments={segments} window={win} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
-            <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
+            <RegionsStrip visible={visible} segments={segments} window={win} liveWindow={liveWindow} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
+            <RegionsDrawing window={win} liveWindow={liveWindow} scale={committedScale} onVisible={range => visible.current?.(range)}
                {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, revealId: id, span, narrow: scroll, pageNarrow: narrow, touch, chartWidth, viewWidth, year,
                   pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header, zoomSink }} />
          </div>

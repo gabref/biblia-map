@@ -20,6 +20,7 @@ import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { ChartCard, markAnchor, useChartCard, useChartPointer } from '../../../timeline/ui/ChartCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
+import { useLiveWindow } from '../../../timeline/ui/liveWindow';
 import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodStrip';
 import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout, useYearFlagCaption } from '../../../timeline/ui/YearFlag';
@@ -291,6 +292,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const zoneFactor = mainZoneFactor(W);
    const widths = useMemo(() => drawnZoneWidths(props.widths, W), [props.widths, W]);
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
+   const liveWindow = useLiveWindow();
    /** Where the pointer was when the hovered chapter was entered (design n-6). */
    /** Where the pointer entered the hovered chapter, in chart coordinates (design n-6, review n-4). */
    const hoverAt = useRef<{ key: string; x: number; y: number } | null>(null);
@@ -400,7 +402,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const pinchModule = useRef<typeof import('./mainPinch') | null>(null);
    useEffect(() => { import('./mainPinch').then(m => { pinchModule.current = m; }, () => undefined); }, []);
    // Keep the laid-out chart in place during the pinch. Only release builds the exact window.
-   const gesture = useWindowGesture(chart, { scale, width: W, window, bounds: WINDOW_BOUNDS,
+   const gesture = useWindowGesture(chart, { scale, width: W, window, bounds: WINDOW_BOUNDS, liveWindow,
       onStart: () => { closeCard(); pinchDrawing.current = null; },
       onPinchFrame(ratio, shift) {
          const canvas = pinchCanvas.current, root = markRoot.current, el = host.current;
@@ -869,7 +871,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       {[peopleFile, eventsFile].map((file, i) => file.status === 'error' && <ErrorState key={i} title={t('timeline.error.title')} error={file.error} onRetry={file.retry} />)}
       {options.yearLine && <YearLineControls {...{ line, scale, store, window, touch }} />}
       <div className="main-period-head">
-      <VisibleStrip sink={visibleSink} segments={segments} window={window} onWindow={props.onWindow} yearMark={year} />
+      <VisibleStrip sink={visibleSink} segments={segments} window={window} liveWindow={liveWindow} onWindow={props.onWindow} yearMark={year} />
       {/* Touch (design I-4): the year sticks to the top of the screen under the period strip, also with the lower axis
           in view; a sideways drag on it moves the year as the flag does. */}
       {touch && options.yearLine && <div className="main-year-row">

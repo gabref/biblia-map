@@ -2,6 +2,7 @@ import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useSt
 import { MIN_WINDOW, panWindow, zoomAnchor, zoomWindow, zoomWindowAt, type AnchorScale } from '../scale/windows';
 import { useDragPan, usePinchZoom } from './wheel';
 import type { ChartScrollApi, ChartScrollScale } from './ChartScroll';
+import type { LiveWindow } from './liveWindow';
 
 type Range = [number, number];
 
@@ -114,8 +115,9 @@ function clearDrawing(host: HTMLElement, localMatrix: boolean) {
 
 export function useWindowGesture(
    chart: { api: RefObject<ChartScrollApi | null>; host: RefObject<HTMLElement | null> },
-   { scale, width, window, bounds, pinchPreview, onPinchFrame, onPinchEnd, onWindow, canPan, onStart, fullWindow, zoomFromFull = true, zoomRange, panRange, minSpan = MIN_WINDOW }: {
+   { scale, width, window, bounds, liveWindow, pinchPreview, onPinchFrame, onPinchEnd, onWindow, canPan, onStart, fullWindow, zoomFromFull = true, zoomRange, panRange, minSpan = MIN_WINDOW }: {
       scale: ChartScrollScale; width: number; window: Range | null; bounds: readonly [number, number];
+      liveWindow?: LiveWindow;
       /** Omit sampled redraws for an affine preview that commits only on release. */
       pinchPreview?: Pick<ReturnType<typeof usePinchWindow>, 'show' | 'clear'>;
       onPinchFrame?(ratio: number, shift: number): void;
@@ -144,7 +146,10 @@ export function useWindowGesture(
       if (previewFrame.current !== null) cancelAnimationFrame(previewFrame.current);
       previewFrame.current = null;
    };
-   useEffect(() => cancelPreviewFrame, []);
+   useEffect(() => () => {
+      cancelPreviewFrame();
+      liveWindow?.set(undefined);
+   }, [liveWindow]);
 
    function drawPinch() {
       const host = chart.host.current, at = pinchState.current;
@@ -175,6 +180,7 @@ export function useWindowGesture(
          for (const track of tracks) if (track.style.transform !== transform) track.style.transform = transform;
          for (const connector of connectors) if (connector.style.transform !== inverse) connector.style.transform = inverse;
       }
+      liveWindow?.set(pending.current);
    }
 
    function draw(next: Range) {
@@ -187,6 +193,10 @@ export function useWindowGesture(
          host.setAttribute('data-window-drag', '');
       }
       host.style.setProperty('--window-shift', `${delta / width * 100}%`);
+      if (liveWindow && previewFrame.current === null) previewFrame.current = requestAnimationFrame(() => {
+         previewFrame.current = null;
+         liveWindow.set(pending.current);
+      });
    }
    function finish(at?: { value: number; offset: number }) {
       const next = pending.current;
@@ -195,9 +205,11 @@ export function useWindowGesture(
       if (host) clearDrawing(host, !!onPinchFrame);
       cancelPreviewFrame();
       pinchNodes.current = null;
-      if (next === undefined || sameRange(next, window)) return;
-      anchor.current = at ? { ...at, window: next } : null;
-      onWindow(next, at ? 'zoom' : 'pan');
+      if (next !== undefined && !sameRange(next, window)) {
+         anchor.current = at ? { ...at, window: next } : null;
+         onWindow(next, at ? 'zoom' : 'pan');
+      }
+      liveWindow?.set(undefined);
    }
    /**
     * A zoom button (final audit I-1): commit `next` and, on a phone, scroll so `at.value` stays `at.offset` px from the

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../i18n';
@@ -6,12 +6,14 @@ import { prefersReducedMotion } from '../../lib/motion';
 import { formatRange, formatYear } from '../format/dates';
 import { layoutSegments, segmentWindow, type PeriodSegment } from '../scale/periods';
 import { clampWindow, MIN_WINDOW, panWindow, WINDOW_BOUNDS, windowLabel } from '../scale/windows';
+import type { LiveWindow } from './liveWindow';
 import './periodStrip.css';
 
 type WindowRange = [ number, number ];
 type Part = 'start' | 'end' | 'window';
 export interface PeriodStripProps {
    segments: readonly PeriodSegment[]; window: WindowRange | null;
+   liveWindow?: LiveWindow;
    onWindow(window: WindowRange | null): void; yearMark?: number | null; label?: string;
    /** The part of the window the chart shows (ChartScroll's visible range); drawn as a band when narrower than the window. */
    visible?: WindowRange | null;
@@ -27,7 +29,12 @@ export function gripReach(windowPx: number): number {
    return Math.max(0, Math.min(27, (windowPx - 16) / 2));
 }
 
-export function PeriodStrip({ segments, window: selected, onWindow, yearMark, label, visible, allRange }: PeriodStripProps): React.ReactElement {
+const noPreview = () => undefined;
+const noSubscription = () => () => {};
+
+export function PeriodStrip({ segments, window: committed, liveWindow, onWindow, yearMark, label, visible, allRange }: PeriodStripProps): React.ReactElement {
+   const preview = useSyncExternalStore(liveWindow?.subscribe ?? noSubscription, liveWindow?.getSnapshot ?? noPreview, noPreview);
+   const selected = preview === undefined ? committed : preview;
    const t = useT(), locale = useLocale();
    const coarse = useMediaQuery('(pointer: coarse)');
    const box = useRef<HTMLDivElement>(null);

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { year } from '../src/timeline/__fixtures__/all/core';
 import { events } from '../src/timeline/__fixtures__/all/events';
 import { gotoReady, isMobileProject } from './support';
-import { checkTimelineDrag } from './timelineDrag';
+import { checkLivePeriodPan, checkPeriodWheel } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
 
 test.beforeEach(async ({ page }) => serveTimelineFixture(page));
@@ -359,8 +359,41 @@ test('mouse pan clips moving marks, keeps lane pills fixed and writes the window
    const initialWindow = '-900..-500';
    await gotoReady(page, '/timeline?win=' + initialWindow);
    const host = page.locator('.main-drawing');
-   await checkTimelineDrag(page, host, host.locator('.main-pill-mark').first(), 185, 110);
+   await checkLivePeriodPan(page, host, host.locator('.main-pill-mark').first(), 160, 110);
    await expect(page).toHaveURL(url => url.searchParams.get('win') !== initialWindow);
+});
+
+test('horizontal wheel scrolling updates the period strip’s visible band', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline?win=-900..-500');
+   await checkPeriodWheel(page, page.locator('.main-drawing'));
+});
+
+test.describe('wide touch chart', () => {
+   test.use({ hasTouch: true });
+
+   test('a one-finger drag previews the window before release', async ({ page, context }, testInfo) => {
+      test.skip(isMobileProject(testInfo));
+      const initialWindow = '-900..-500';
+      await gotoReady(page, '/timeline?win=' + initialWindow);
+      const host = page.locator('.main-drawing');
+      await host.scrollIntoViewIfNeeded();
+      const box = (await host.boundingBox())!;
+      const x = Math.round(box.x + 180), y = Math.round(Math.max(box.y, 0) + 115);
+      const strip = page.locator('.tl-period-window');
+      const left = await strip.evaluate(el => el.style.left);
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      try {
+         for (let dx = 40; dx <= 200; dx += 40) {
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx, y }] });
+         }
+         await expect(host).toHaveAttribute('data-window-drag', '');
+         await expect.poll(() => strip.evaluate(el => el.style.left)).not.toBe(left);
+         await expect(page).toHaveURL(url => url.searchParams.get('win') === initialWindow);
+      } finally { await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+      await expect(page).toHaveURL(url => url.searchParams.get('win') !== initialWindow);
+   });
 });
 
 test('a live pinch moves dates without stretching glyphs and lays out once on release', async ({ page }) => {
@@ -386,6 +419,7 @@ test('a live pinch moves dates without stretching glyphs and lays out once on re
       const tick = el.querySelector('[data-window-track] .main-tick')!;
       const svgRect = el.getBoundingClientRect();
       const x = svgRect.left + svgRect.width * 0.3;
+      const strip = document.querySelector<HTMLElement>('.tl-period-window')!;
       const snapshot = () => ({
          tick: getComputedStyle(tick).visibility,
          pill: pill.getBoundingClientRect().x,
@@ -396,6 +430,7 @@ test('a live pinch moves dates without stretching glyphs and lays out once on re
          canvasArea: canvas.width * canvas.height,
          svgVisible: getComputedStyle(marks).display !== 'none',
          window: new URLSearchParams(location.search).get('win'),
+         stripWidth: strip.style.width,
       });
       const dots = Array.from(marks.querySelectorAll<SVGGraphicsElement>('[data-main-pinch-dot]')).map(dot => {
          const box = dot.getBBox();
@@ -434,6 +469,7 @@ test('a live pinch moves dates without stretching glyphs and lays out once on re
    expect(geometry.during.sameNode).toBe(true);
    expect(geometry.during.markCount).toBe(geometry.start.markCount);
    expect(geometry.during.window).toBe(initialWindow);
+   expect(geometry.during.stripWidth).not.toBe(geometry.start.stripWidth);
    await expect(host).not.toHaveAttribute('data-window-pinch');
    await expect(host).not.toHaveAttribute('data-main-canvas-pinch');
    await expect(page).toHaveURL(url => url.searchParams.get('win') !== initialWindow);

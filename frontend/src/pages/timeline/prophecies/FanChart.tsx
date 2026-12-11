@@ -11,13 +11,14 @@ import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { chapterColor } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { verseRangeLabel } from '../../../timeline/format/verses';
-import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
+import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import { createTimeScale, MAIN_BOUNDS, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickAnchor, TICK_FONT } from '../../../timeline/scale/ticks';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll, useDrawnWidth } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
-import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
+import { useLiveWindow } from '../../../timeline/ui/liveWindow';
+import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodStrip';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
 import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
@@ -68,16 +69,15 @@ interface Props {
    notable?: readonly NotableYear[];
 }
 
-function FanPeriodStrip({ sink, segments, window, onWindow }: {
+function FanPeriodStrip({ sink, ...props }: Omit<PeriodStripProps, 'visible'> & {
    sink: RefObject<((range: ChartWindow | null) => void) | null>;
-   segments: PeriodSegment[]; window: ChartWindow | null; onWindow(next: ChartWindow | null): void;
 }) {
    const [visible, setVisible] = useState<ChartWindow | null>(null);
    useLayoutEffect(() => {
       sink.current = setVisible;
       return () => { sink.current = null; };
    }, [sink]);
-   return <PeriodStrip {...{ segments, window, onWindow, visible }} />;
+   return <PeriodStrip {...props} visible={visible} />;
 }
 
 export function FanChart({ store, params, prophecy, mode, year, years, hits, isolated, onHit, onSelect, filters, onFilters, controls, notable }: Props): React.ReactElement {
@@ -95,6 +95,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const pinchPreview = usePinchWindow(committed), win = pinchPreview.window;
    const changeWindow = (w: ChartWindow | null) => setViewParams({ win: formatWindow(w && clampWindow(...w, bounds)) });
    const chart = useChartScroll();
+   const liveWindow = useLiveWindow();
    const drawing = chart.host;
    const svg = useRef<SVGSVGElement>(null);
    /**
@@ -143,7 +144,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const origins = useMemo(() => new Set(mode === 'fan' && prophecy ? [prophecy] : hits.map(h => h.prophecy)), [mode, prophecy, hits]);
    const visible = useRef<((range: ChartWindow | null) => void) | null>(null);
    const resizing = useRef(false);
-   const gesture = useWindowGesture(chart, { scale, width: W, window: committed, bounds,
+   const gesture = useWindowGesture(chart, { scale, width: W, window: committed, bounds, liveWindow,
       pinchPreview, onWindow: changeWindow, canPan: () => !resizing.current }, scroll);
    useTimeChartWheel(drawing, (factor, fraction) => {
       const pixel = Math.max(scale.mainStart, Math.min(scale.mainEnd, fraction * W));
@@ -309,7 +310,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
          {years.map(y => <button key={y} aria-pressed={y === year} onClick={() => setViewParams({ year: String(y) })}>
             {axisYear(y, locale)}</button>)}<small>{t('timeline.prophecies.convNote')}</small></div>}
       {!narrow && <>{zoomBar}<small>{t(coarse ? 'timeline.prophecies.hovNoteTouch' : 'timeline.prophecies.hovNote')}</small></>}
-      <FanPeriodStrip sink={visible} segments={segments} window={win} onWindow={changeWindow} />
+      <FanPeriodStrip sink={visible} segments={segments} window={committed} liveWindow={liveWindow} onWindow={changeWindow} />
       <ChartScroll ref={chart.api} width={W} label={title} scale={scale} window={win ?? bounds} onVisible={range => visible.current?.(range)} hostProps={{
          className: 'pf-drawing',
          onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); },

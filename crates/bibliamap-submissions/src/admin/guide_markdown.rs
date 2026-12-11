@@ -36,6 +36,19 @@ fn safe_href(href: &str) -> Option<String> {
    }
 }
 
+fn link_target(target: &str) -> Option<(&str, &str)> {
+   let mut depth = 0;
+   for (i, byte) in target.bytes().enumerate() {
+      match byte {
+         b'(' => depth += 1,
+         b')' if depth == 0 => return Some((&target[..i], &target[i + 1..])),
+         b')' => depth -= 1,
+         _ => {}
+      }
+   }
+   None
+}
+
 fn inlines(out: &mut String, mut text: &str, entries: bool) {
    while !text.is_empty() {
       if text.starts_with('`') {
@@ -61,12 +74,27 @@ fn inlines(out: &mut String, mut text: &str, entries: bool) {
       if let Some(link) = text.strip_prefix('[').or_else(|| text.strip_prefix("!["))
          && let Some((label, target)) = link.split_once("](")
          && !label.contains(['[', ']'])
-         && let Some((href, rest)) = target.split_once(')')
+         && let Some((href, rest)) = link_target(target)
       {
          if !text.starts_with('!')
             && let Some(href) = safe_href(href)
          {
-            write!(out, "<a href=\"{}\">{}</a>", escape(&href), escape(label)).unwrap();
+            let external = href.starts_with("https://") || href.starts_with("http://");
+            let (attrs, suffix) = if external {
+               (
+                  " target=\"_blank\" rel=\"noopener noreferrer\"",
+                  "<span aria-hidden=\"true\"> ↗</span><span class=\"visually-hidden\"> (si apre in una nuova scheda)</span>",
+               )
+            } else {
+               ("", "")
+            };
+            write!(
+               out,
+               "<a href=\"{}\"{attrs}>{}{suffix}</a>",
+               escape(&href),
+               escape(label)
+            )
+            .unwrap();
          } else {
             out.push_str(&escape(&text[..text.len() - rest.len()]));
          }
@@ -74,7 +102,7 @@ fn inlines(out: &mut String, mut text: &str, entries: bool) {
          continue;
       }
 
-      if let Some(marker) = ["**", "*", "__", "_"]
+      if let Some(marker) = ["**", "*"]
          .into_iter()
          .find(|marker| text.starts_with(marker))
          && let Some((label, rest)) = text[marker.len()..].split_once(marker)
@@ -89,7 +117,7 @@ fn inlines(out: &mut String, mut text: &str, entries: bool) {
       // Find the next ASCII delimiter after the first (possibly multibyte) character.
       let first = text.chars().next().unwrap().len_utf8();
       let end = text[first..]
-         .find(['`', '[', '!', '*', '_'])
+         .find(['`', '[', '!', '*'])
          .map_or(text.len(), |i| first + i);
       out.push_str(&escape(&text[..end]));
       text = &text[end..];
@@ -123,6 +151,14 @@ fn heading(line: &str) -> Option<(usize, &str)> {
    Some((level, line[level..].strip_prefix(' ')?))
 }
 
+fn section_key(level: usize, text: &str) -> Option<char> {
+   let (key, _) = text.split_once(". ")?;
+   match (level, key.as_bytes()) {
+      (2, [key @ b'A'..=b'D']) => Some(char::from(*key)),
+      _ => None,
+   }
+}
+
 fn block_start(line: &str) -> bool {
    line.trim().is_empty()
       || heading(line).is_some()
@@ -134,18 +170,33 @@ pub(super) fn render(source: &str) -> String {
    let mut out = String::new();
    let mut lines = source.lines().peekable();
    let mut title = false;
+   let mut jumps = source
+      .lines()
+      .filter_map(|line| {
+         let (level, text) = heading(line)?;
+         section_key(level, text)
+      })
+      .peekable();
    while let Some(line) = lines.next() {
       if line.trim().is_empty() {
          continue;
       }
       if let Some((level, text)) = heading(line) {
-         let attr = if level == 1 && !title {
+         if let Some(key) = section_key(level, text) {
+            if jumps.peek().is_some() {
+               out.push_str("<nav class=\"guide-jumps\" aria-label=\"Sezioni della guida\">");
+               for key in jumps.by_ref() {
+                  write!(out, "<a href=\"#guide-section-{key}\">Sezione {key}</a>").unwrap();
+               }
+               out.push_str("</nav>\n");
+            }
+            write!(out, "<h2 id=\"guide-section-{key}\" tabindex=\"-1\">").unwrap();
+         } else if level == 1 && !title {
             title = true;
-            " id=\"guide-title\""
+            out.push_str("<h1 id=\"guide-title\">");
          } else {
-            ""
-         };
-         write!(out, "<h{level}{attr}>").unwrap();
+            write!(out, "<h{level}>").unwrap();
+         }
          inlines(&mut out, text, false);
          writeln!(out, "</h{level}>").unwrap();
       } else if let Some((kind, start, mut item)) = list_item(line) {
@@ -155,9 +206,10 @@ pub(super) fn render(source: &str) -> String {
          }
          let mut indent = line.len() - item.len();
          loop {
-            out.push_str("<li>\n");
-            // The first line is the step heading. Indented source lines are its details.
+            out.push_str("<li>\n<p>");
+            // The lead includes the step title and its first bit of prose.
             inlines(&mut out, item, false);
+            out.push_str("</p>\n");
             while let Some(text) = lines.peek().and_then(|next| {
                let text = next.trim_start_matches(' ');
                (next.len() - text.len() >= indent && !text.is_empty()).then_some(text)
@@ -169,7 +221,7 @@ pub(super) fn render(source: &str) -> String {
                } else {
                   ""
                };
-               write!(out, "\n<p{class}>").unwrap();
+               write!(out, "<p{class}>").unwrap();
                inlines(&mut out, text, entries);
                out.push_str("</p>\n");
             }
@@ -229,7 +281,7 @@ mod tests {
       for part in [
          "<h1 id=\"guide-title\">Guida</h1>",
          "<p>È un <em>test</em> e <strong>forte</strong>.</p>",
-         "<ul>\n<li>\nPrima</li>\n<li>\nSeconda</li>\n</ul>",
+         "<ul>\n<li>\n<p>Prima</p>\n</li>\n<li>\n<p>Seconda</p>\n</li>\n</ul>",
          "<ol start=\"10\">",
          "<code class=\"guide-entry\">item</code>",
          "<code class=\"guide-entry\">article:note</code>",
@@ -253,5 +305,84 @@ mod tests {
       assert!(html.contains("&lt;script&gt;alert(1)&lt;/script&gt;"));
       assert!(html.contains("<code>&lt;&amp;&gt;</code>"));
       assert!(html.contains("![image](https://example.test/x)"));
+   }
+
+   #[test]
+   fn keeps_identifiers_literal_and_balances_link_destinations() {
+      let html = render(
+         "estimate_genealogy_py and snake_case_name (__literal__). \
+          [Wiki](https://en.wikipedia.org/wiki/Foo_(bar_(baz))). [local](/guide#example)",
+      );
+      assert!(html.contains("estimate_genealogy_py and snake_case_name (__literal__)."));
+      assert!(html.contains(
+         "href=\"https://en.wikipedia.org/wiki/Foo_(bar_(baz))\" target=\"_blank\" rel=\"noopener noreferrer\""
+      ));
+      assert!(html.contains("</a>. <a href=\"/guide#example\">local</a>"));
+   }
+
+   #[test]
+   fn odd_inputs_only_emit_supported_tags_and_safe_links() {
+      let cases = [
+         ("[x](https://example.test/with\ttab)", None),
+         ("[x](https://example.test/with\nnewline)", None),
+         ("[x](https://example.test/with\u{7f}control)", None),
+         ("[x](vbscript:msgbox(1))", None),
+         (
+            "[x](HTTPS://example.test/upper)",
+            Some("https://example.test/upper"),
+         ),
+         ("[x](/local)", Some("/local")),
+         ("[x](#local)", Some("#local")),
+         ("[x](?local)", Some("?local")),
+         ("unclosed `à<& [étape *å", None),
+         (
+            "####### Too many\n99999999999. x\n[x](https://example.test/(unfinished)",
+            None,
+         ),
+      ];
+      let allowed = [
+         "p",
+         "ol",
+         "ul",
+         "li",
+         "h1",
+         "h2",
+         "h3",
+         "h4",
+         "h5",
+         "h6",
+         "blockquote",
+         "a",
+         "code",
+         "em",
+         "strong",
+         "span",
+         "nav",
+      ];
+      for (input, expected) in cases {
+         let html = render(input);
+         for tag in html.split('<').skip(1) {
+            let name = tag
+               .trim_start_matches('/')
+               .split([' ', '>'])
+               .next()
+               .unwrap();
+            assert!(allowed.contains(&name), "{input:?}: {html}");
+         }
+         let destinations: Vec<_> = html
+            .match_indices("href=\"")
+            .map(|(i, _)| html[i + 6..].split('"').next().unwrap())
+            .collect();
+         for href in &destinations {
+            assert!(
+               href.starts_with("https://")
+                  || href.starts_with("http://")
+                  || (href.starts_with('/') && !href.starts_with("//"))
+                  || href.starts_with(['#', '?']),
+               "{input:?}: {href}"
+            );
+         }
+         assert!(destinations.into_iter().eq(expected), "{input:?}: {html}");
+      }
    }
 }

@@ -93,7 +93,7 @@ test('joins ticks, deduplicates entries, forgets shipped ticks and exports saved
    await expect(sarah).toBeChecked();
    await expect(sarah).toBeDisabled();
    await expect(sarah).toHaveCSS('border-top-style', 'dashed');
-   await expect(page.getByRole('listitem').filter({ has: sarah })).toContainText('Checked in data');
+   await expect(page.getByRole('listitem').filter({ has: sarah }).locator('.chip--published')).toHaveText('Checked in data');
    await expect(page.getByRole('checkbox', { name: 'Still missing' })).toBeDisabled();
    await expect(page.getByText(/Genesis 1:1–2/).first()).toBeVisible();
    const literal = page.getByRole('listitem').filter({ hasText: htmlName });
@@ -104,6 +104,7 @@ test('joins ticks, deduplicates entries, forgets shipped ticks and exports saved
    await mark.focus();
    await mark.press('Space');
    await expect(mark).toBeFocused();
+   await expect(page.getByRole('listitem').filter({ has: mark }).locator('.chip--accepted')).toHaveText('Ticked');
    await expect(page.getByRole('checkbox', { name: 'Abel (second row)' })).toBeChecked();
    await expect(people).toContainText('2 / 2');
    await expect(total).toContainText('3 / 3');

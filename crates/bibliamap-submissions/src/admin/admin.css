@@ -1891,8 +1891,16 @@ a .url {
       gap: 0;
    }
 
+   .bar-nav {
+      flex-wrap: wrap;
+   }
+
    .bar-nav a {
-      padding-inline: var(--space-2);
+      padding-inline: var(--space-1);
+   }
+
+   .bar-nav a[aria-current="page"]::after {
+      inset-inline: var(--space-1);
    }
 }
 
@@ -2222,6 +2230,19 @@ a .url {
    list-style: none;
 }
 
+/* Leave room below the card to align a short exact-match result near the top. */
+#research:has(.research-rows--exact)::after {
+   content: "";
+   display: block;
+   min-block-size: calc(100dvh - 4rem);
+}
+
+@media (min-width: 48rem) {
+   #research:has(.research-rows--exact)::after {
+      min-block-size: calc(100dvh - 9rem);
+   }
+}
+
 .research-row {
    display: grid;
    grid-template-columns: auto minmax(0, auto) minmax(0, 1fr) auto;
@@ -2409,19 +2430,31 @@ a .url {
 }
 
 #guide h2 {
-   margin-block: var(--space-6) var(--space-3);
+   margin-block: var(--space-8) var(--space-3);
 }
 
 #guide p {
+   max-inline-size: 72ch;
    margin-block: var(--space-2);
 }
 
 #guide blockquote {
+   max-inline-size: calc(72ch + 2 * var(--space-3) + var(--adm-rule));
    margin: var(--space-4) 0;
    padding: var(--space-1) var(--space-3);
    background: var(--surface);
    border-inline-start: var(--adm-rule) solid var(--gilt);
    border-radius: var(--radius-sm);
+}
+
+.guide-jumps {
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--space-1) var(--space-4);
+}
+
+.guide-total {
+   font-weight: 650;
 }
 
 #guide :is(ol, ul) {
@@ -2444,6 +2477,25 @@ a .url {
    border-radius: var(--radius-md);
 }
 
+#guide li > p:first-child {
+   margin-block-start: 0;
+}
+
+.guide-entry-group {
+   display: inline-flex;
+   align-items: baseline;
+   gap: var(--space-1);
+   max-inline-size: 100%;
+}
+
+.guide-entry-group a {
+   min-inline-size: 0;
+}
+
+.guide-entry-group .guide-chip {
+   flex: none;
+}
+
 #guide .guide-chip {
    min-height: 1.25rem;
    padding-inline: var(--space-1);
@@ -2455,4 +2507,8 @@ a .url {
    color: var(--ink-2);
    font-size: var(--text-sm);
    font-weight: 650;
+}
+
+#guide .guide-progress--complete {
+   color: var(--success);
 }

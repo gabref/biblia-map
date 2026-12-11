@@ -1,11 +1,8 @@
-import { effectiveStatus, element, endpoint, loadChecklist } from './checklist.js';
+import { effectiveStatus, element, endpoint, loadChecklist, statusChips } from './checklist.js';
 
-const chips = {
-   checked: ['Checked in data', 'chip--published'],
-   ticked: ['Ticked', 'chip--in_review'],
-   pending: ['To verify', 'chip--warn'],
-   unknown: ['Unknown', 'chip--plain'],
-};
+const isVerified = status => status === 'checked' || status === 'ticked';
+const progress = (verified, total, className) =>
+   element('p', `${verified}/${total} voci verificate`, className);
 
 async function annotate() {
    try {
@@ -22,28 +19,46 @@ async function annotate() {
          }
       }
 
-      for (const step of document.querySelectorAll('#guide ol > li')) {
-         const seen = new Set();
-         const verified = new Set();
+      const guide = document.getElementById('guide');
+      const all = new Map();
+      for (const step of guide.querySelectorAll('ol > li')) {
+         const seen = new Map();
          for (const code of step.querySelectorAll('.guide-entry')) {
             const id = code.textContent;
             const entry = entries.get(id);
             const status = effectiveStatus(entry?.status ?? 'unknown', ticks.has(id));
-            seen.add(id);
-            if (status === 'checked' || status === 'ticked') verified.add(id);
+            seen.set(id, status);
+            all.set(id, status);
 
             const query = new URLSearchParams({ entry: id });
             if (entry) query.set('list', entry.list);
             const link = element('a');
             link.href = `${endpoint}?${query}`;
-            code.before(link);
+            const group = element('span', undefined, 'guide-entry-group');
+            code.before(group);
             link.append(code);
-            const [label, style] = chips[status];
-            link.after(' ', element('span', label, `chip guide-chip ${style}`));
+            const [label, style] = statusChips[status];
+            const chip = element('span', label, `chip guide-chip ${style}`);
+            chip.lang = 'en';
+            group.append(link, chip);
          }
          if (seen.size) {
-            step.append(element('p', `${verified.size}/${seen.size} voci verificate`, 'guide-progress'));
+            const verified = [...seen.values()].filter(isVerified).length;
+            const count = progress(verified, seen.size, 'guide-progress');
+            if (verified === seen.size) {
+               count.classList.add('guide-progress--complete');
+               const check = element('span', '✓ ');
+               check.setAttribute('aria-hidden', 'true');
+               count.prepend(check);
+            }
+            step.append(count);
          }
+      }
+      if (all.size) {
+         const count = progress([...all.values()].filter(isVerified).length, all.size, 'guide-total');
+         const jumps = guide.querySelector('.guide-jumps');
+         if (jumps) jumps.before(count);
+         else guide.append(count);
       }
    } catch {
       document.getElementById('guide-status').textContent =

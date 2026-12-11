@@ -1,11 +1,8 @@
-import { effectiveStatus as checklistStatus, element, endpoint, json, loadChecklist } from './checklist.js';
+import { effectiveStatus as checklistStatus, element, endpoint, json, loadChecklist, statusChips } from './checklist.js';
 
 const root = document.getElementById('research');
 const get = id => document.getElementById(`research-${id}`);
 const pageSize = 200;
-const statusLabels = {
-   ticked: 'Ticked', checked: 'Checked in data', todo: 'To research',
-};
 // Book numbers in the compiled VerseRange encoding are the standard 1-based Bible book numbers.
 const books = ('Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|'
    + '1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|'
@@ -136,6 +133,7 @@ function row(item, index) {
    name.htmlFor = box.id;
    name.title = item.name.en;
    const details = [];
+   if (exactEntry !== null && item.entry === exactEntry) details.push(item.entry);
    if (item.firstRef.length) details.push(item.firstRef.map(reference).join('; '));
    if (item.what) details.push(item.what);
    const detail = element('span', details.join(' · '), 'hint research-detail');
@@ -147,7 +145,8 @@ function row(item, index) {
    }
    const badges = element('div', undefined, 'research-badges');
    if (status !== 'pending') {
-      badges.append(element('span', statusLabels[status], `chip chip--${status === 'ticked' ? 'accepted' : 'plain'}`));
+      const [label, style] = statusChips[status];
+      badges.append(element('span', label, `chip ${style}`));
    }
    if (item.needsCheck) badges.append(element('span', 'Needs check', 'chip chip--warn'));
    li.append(toggle, name, detail, badges);
@@ -169,6 +168,7 @@ function renderRows(append = false) {
    const visible = matches.slice(0, limit);
    if (append) rows.append(...visible.slice(rows.childElementCount).map(({ item, index }) => row(item, index)));
    else rows.replaceChildren(...visible.map(({ item, index }) => row(item, index)));
+   rows.classList.toggle('research-rows--exact', exactEntry !== null && visible.length > 0);
    get('count').textContent = `${count(matches.length)} rows`;
    const counts = list?.counts;
    get('list-note').textContent = counts
@@ -180,6 +180,18 @@ function renderRows(append = false) {
    if (focused && !append) (document.getElementById(focused) ?? range).focus({ preventScroll: true });
    shownIds = new Set(visible.map(({ item }) => item.entry));
    renderTickError();
+}
+
+function landOnEntry() {
+   const row = rows.firstElementChild;
+   if (exactEntry === null || row?.dataset.entry !== exactEntry) return;
+   const box = row.querySelector('input:not(:disabled)');
+   if (!box) row.tabIndex = -1;
+   const filters = get('search').closest('.research-filters');
+   const stickyHeight = getComputedStyle(filters).position === 'sticky' ? filters.offsetHeight : 0;
+   const top = row.getBoundingClientRect().top - stickyHeight - 16;
+   window.scrollBy({ top, behavior: 'instant' });
+   (box ?? row).focus({ preventScroll: true });
 }
 
 function renderTickError() {
@@ -368,13 +380,15 @@ async function load() {
       const initialList = params.get('list');
       if (lists.has(initialList)) listSelect.value = initialList;
       else if (lists.has('people')) listSelect.value = 'people';
-      exactEntry = params.get('entry');
+      exactEntry = params.get('entry') || null;
       if (exactEntry !== null) search.value = exactEntry;
       renderSummary();
       renderRows();
       updateDownload();
       renderUnknown();
+      get('loading').hidden = true;
       content.hidden = false;
+      landOnEntry();
       const shipped = [...ticks].filter(id => inData.has(id));
       if (shipped.length) {
          try {

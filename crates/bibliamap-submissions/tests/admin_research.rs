@@ -241,6 +241,14 @@ async fn only_checklist_pages_enable_script_and_connections() {
       assert!(guide.contains(part), "missing {part}");
    }
    assert_eq!(guide.matches("class=\"guide-entries\"").count(), 17);
+   for section in ['A', 'B', 'C', 'D'] {
+      assert!(guide.contains(&format!(
+         "href=\"#guide-section-{section}\">Sezione {section}</a>"
+      )));
+      assert!(guide.contains(&format!(
+         "<h2 id=\"guide-section-{section}\" tabindex=\"-1\">"
+      )));
+   }
    for path in [
       "/api/admin/credits",
       "/api/admin/research.js",

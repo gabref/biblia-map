@@ -1,4 +1,11 @@
 export const endpoint = '/api/admin/research';
+export const statusChips = {
+   checked: ['Checked in data', 'chip--published'],
+   ticked: ['Ticked', 'chip--accepted'],
+   pending: ['To verify', 'chip--plain'],
+   todo: ['To research', 'chip--plain'],
+   unknown: ['Unknown', 'chip--plain'],
+};
 
 export function element(tag, label, className) {
    const node = document.createElement(tag);

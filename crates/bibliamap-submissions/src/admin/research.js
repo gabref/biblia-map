@@ -37,6 +37,8 @@ const inData = new Set();
 const removing = new Set();
 const saving = new Map(); // entry -> pre-request tick, for rollback and stable filtering
 const failures = new Map();
+const rowItems = new WeakMap();
+let shownIds = new Set();
 
 function element(tag, label, className) {
    const node = document.createElement(tag);
@@ -127,6 +129,8 @@ function reference([from, to]) {
 function row(item, index) {
    const status = effectiveStatus(item);
    const li = element('li', undefined, 'research-row');
+   if (item.entry) li.dataset.entry = item.entry;
+   rowItems.set(li, { item, index });
    const toggle = element('label', undefined, 'research-toggle');
    const box = element('input');
    box.id = `research-row-${index}`;
@@ -187,9 +191,42 @@ function renderRows(append = false) {
    next.hidden = visible.length >= matches.length;
    get('empty').hidden = matches.length > 0;
    if (focused && !append) (document.getElementById(focused) ?? range).focus({ preventScroll: true });
-   const visibleIds = new Set(visible.map(({ item }) => item.entry));
-   message('tick-error', [...failures].filter(([id]) => !visibleIds.has(id))
-      .map(([, text]) => text).join(' '));
+   shownIds = new Set(visible.map(({ item }) => item.entry));
+   renderTickError();
+}
+
+function renderTickError() {
+   const texts = [...failures].filter(([id]) => !shownIds.has(id)).map(([, text]) => text);
+   const node = get('tick-error');
+   node.hidden = texts.length === 0;
+   if (!texts.length) {
+      node.replaceChildren();
+      return;
+   }
+   const dismiss = element('button', 'Dismiss', 'btn');
+   dismiss.type = 'button';
+   dismiss.setAttribute('aria-label', 'Dismiss tick error');
+   dismiss.addEventListener('click', () => {
+      for (const id of [...failures.keys()]) if (!shownIds.has(id)) failures.delete(id);
+      renderTickError();
+      range.focus({ preventScroll: true });
+   });
+   node.replaceChildren(element('span', texts.join(' ')), dismiss);
+}
+
+function refreshEntry(id) {
+   if (statusFilter.value) {
+      renderRows();
+      return;
+   }
+   for (const li of [...rows.querySelectorAll('[data-entry]')]) {
+      if (li.dataset.entry !== id) continue;
+      const { item, index } = rowItems.get(li);
+      const focused = li.contains(document.activeElement) ? document.activeElement.id : '';
+      li.replaceWith(row(item, index));
+      if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+   }
+   renderTickError();
 }
 
 function pendingTicks(ids) {
@@ -225,7 +262,6 @@ function renderUnknown() {
             renderUnknown();
             if (restoreFocus) (get('unknown').hidden ? reviewer : get('unknown-title')).focus({ preventScroll: true });
          } catch {
-            removing.delete(id);
             message('unknown-error', `Could not remove the unknown tick for ${id}. Try again.`);
             renderUnknown();
          } finally {
@@ -251,7 +287,7 @@ async function saveTick(item, on) {
    setTick(id, on);
    updateDownload();
    renderSummary();
-   renderRows();
+   refreshEntry(id);
    try {
       await post('marks', { id, on });
    } catch {
@@ -262,7 +298,7 @@ async function saveTick(item, on) {
       saving.delete(id);
       updateDownload();
       renderSummary();
-      renderRows();
+      refreshEntry(id);
    }
 }
 

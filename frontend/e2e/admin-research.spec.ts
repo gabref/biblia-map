@@ -167,8 +167,14 @@ test('appends rows across filtered results, keeps filters reachable and clears a
    await expect(range).toHaveText('200 of 2,900 rows shown');
    const first = await rows.first().elementHandle();
    await rows.nth(150).scrollIntoViewIfNeeded();
-   await expect.poll(() => page.locator('.research-filters').evaluate(el => el.getBoundingClientRect().top))
-      .toBeCloseTo(0);
+   // The filter bar sticks on wide screens; on phones it scrolls away so it does not take a quarter of the screen.
+   const phone = (page.viewportSize()?.width ?? 0) < 768;
+   await expect.poll(() => page.locator('.research-filters').evaluate(el => getComputedStyle(el).position))
+      .toBe(phone ? 'static' : 'sticky');
+   if (!phone) {
+      await expect.poll(() => page.locator('.research-filters').evaluate(el => el.getBoundingClientRect().top))
+         .toBeCloseTo(0);
+   }
    await showMore.click();
    await expect(rows).toHaveCount(400);
    await expect(range).toHaveText('400 of 2,900 rows shown');

@@ -2349,6 +2349,51 @@ a .url {
    }
 }
 
+:root:has(#research) {
+   scroll-padding-top: 12rem;
+}
+
+#research-tick-error {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--space-2);
+}
+
+@media (max-width: 47.99rem) {
+   :root:has(#research) {
+      scroll-padding-top: 1rem;
+   }
+
+   .research-filters {
+      position: static;
+   }
+
+   .research-row {
+      scroll-margin-top: 0;
+   }
+}
+
+@media (max-width: 37rem) {
+   .research-summary {
+      table-layout: fixed;
+   }
+
+   .research-summary th {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+   }
+
+   .research-summary :is(th, td):nth-child(2) {
+      width: 6.5rem;
+   }
+
+   .research-summary :is(th, td):last-child {
+      width: 3.25rem;
+   }
+}
+
 #research [hidden] {
    display: none;
 }

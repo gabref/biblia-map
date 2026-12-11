@@ -1362,6 +1362,7 @@ export const it: Messages = {
    'timeline.genealogy.generation': 'Generazione',
    'timeline.genealogy.stub.mother': 'Madre di {name}: {peer}',
    'timeline.genealogy.stub.father': 'Padre di {name}: {peer}',
+   'timeline.genealogy.stub.legalFather': 'Padre legale di {name}: {peer}',
    'timeline.genealogy.stub.parent': 'Genitore di {name}: {peer}',
    'timeline.genealogy.stub.child': 'Figlio o figlia di {name}: {peer}',
    'timeline.genealogy.stub.ancestor': 'Antenato di {name}: {peer}',

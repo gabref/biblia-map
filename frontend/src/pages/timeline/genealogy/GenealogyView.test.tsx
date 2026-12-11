@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { setLocale } from '../../../i18n';
 import { core, year } from '../../../timeline/__fixtures__/all/core';
 import { people } from '../../../timeline/__fixtures__/all/people';
 import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
@@ -502,6 +503,7 @@ it('closes only the union of the merged pill activated from the canvas', async (
    const merged = chart.getByRole('button', { name: /Root → Child.*via First.*via Second/ });
    expect(merged.querySelector('title')?.textContent).toBe(merged.getAttribute('aria-label'));
    fireEvent.keyDown(merged, { key: 'Enter' });
+   expect(screen.getByRole('region', { name: 'Family tree' })).toHaveFocus();
    fireEvent.click(chart.getByRole('button', { name: /Root → Cousin.*hidden generation/ }));
    for (const id of ['First', 'Second', 'OtherRun']) expect(chart.getByText(id, { selector: 'title' })).toBeInTheDocument();
    fireEvent.click(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }));
@@ -509,15 +511,19 @@ it('closes only the union of the merged pill activated from the canvas', async (
    expect(chart.getByText('OtherRun', { selector: 'title' })).toBeInTheDocument();
 });
 
-it('draws reciprocal named stubs for a highlighted long link and uses the person selection action', () => {
-   const node = (id: string, lane: number, x: number, row: number) => ({
+function stubNode(id: string, lane: number, x: number, row: number, italian = id) {
+   return {
       id, x, row, lane, y: 26 + row * 28, onTimeline: true, lit: true,
-      person: { ...people.people[0], name: { en: id }, short: { en: id }, sex: id === 'Rahab' ? 'female' as const : 'male' as const },
-   });
-   const nodes = [node('Rahab', 4, 570, 0), node('Boaz', 0, 130, 1)];
+      person: { ...people.people[0], name: { en: id, it: italian }, short: { en: id, it: italian },
+         sex: id === 'Rahab' ? 'female' as const : 'male' as const },
+   };
+}
+
+it('draws reciprocal named stubs for a highlighted long link and uses the person selection action', () => {
+   const nodes = [stubNode('Rahab', 4, 570, 0), stubNode('Boaz', 0, 130, 1)];
    const select = vi.fn();
    const { container } = render(<TreeCanvas layout={{ width: 800, height: 140, colW: 110, rowH: 28, nodes,
-      links: [{ from: 'Rahab', to: 'Boaz', kind: 'legal', via: 'parent', hiddenCount: 0, dash: '3 2', lit: true }],
+      links: [{ from: 'Rahab', to: 'Boaz', kind: 'blood', via: 'parent', hiddenCount: 0, dash: 'none', lit: true }],
       pills: [], runs: [], spouses: [] }} selected="Boaz" name="Boaz" summary="Named stubs" select={select} toggleRun={vi.fn()} />);
    const paths = [...container.querySelectorAll('.gen-stub.gen-lit path')];
    expect(paths).toHaveLength(2);
@@ -534,5 +540,27 @@ it('draws reciprocal named stubs for a highlighted long link and uses the person
       expect(stub).toHaveAttribute('tabindex', '-1');
       expect(stub.querySelector('title')?.textContent).toBe(stub.getAttribute('aria-label'));
       expect(stub.querySelector('text')?.textContent).toMatch(/^[↗↖↙↘] (Rahab|Boaz)$/);
+   }
+});
+
+it.each([
+   ['en', 'Terah', 'Reuben', 4, 'blood', ['Ancestor of Reuben: Terah', 'Descendant of Terah: Reuben']],
+   ['en', 'Joseph', 'Jesus', 0, 'legal', ['Legal father of Jesus: Joseph', 'Child of Joseph: Jesus · By law']],
+   ['it', 'Joseph', 'Jesus', 0, 'legal', ['Padre legale di Gesù: Giuseppe', 'Figlio o figlia di Giuseppe: Gesù · Per legge']],
+] as const)('uses %s wording for the relationship between %s and %s', (locale, from, to, hiddenCount, kind, titles) => {
+   const nodes = [stubNode(from, 4, 570, 0, from === 'Joseph' ? 'Giuseppe' : from),
+      stubNode(to, 0, 130, 1, to === 'Jesus' ? 'Gesù' : to)];
+   setLocale(locale);
+   try {
+      render(<TreeCanvas layout={{ width: 800, height: 140, colW: 110, rowH: 28, nodes,
+         links: [{ from, to, kind, via: 'parent', hiddenCount, dash: 'none', lit: true }],
+         pills: [], runs: [], spouses: [] }} selected={to} name={to} summary="Named stubs" select={vi.fn()} toggleRun={vi.fn()} />);
+      for (const title of titles) {
+         const stub = screen.getByRole('button', { name: title });
+         expect(stub.querySelector('title')?.textContent).toBe(title);
+      }
+   } finally {
+      cleanup();
+      setLocale('en');
    }
 });

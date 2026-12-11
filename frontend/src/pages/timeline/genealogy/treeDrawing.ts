@@ -195,9 +195,15 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const margin = (k < 0.6 ? 0.005 : 0.04) / k;
       return !dots.some(b, nearest + margin, other => other !== n && nameDistance(b, other) < nearest + margin);
    }
+   let overviewMisses = 0;
+   const overviewDeadline = k < 0.6 ? performance.now() + 25 : Infinity;
    for (const n of order) {
       if (!n || !inView(dotBox(n, layout.colW, layout.rowH))) continue;
-      if (k < 0.6 && !n.lit && !priority.has(n)) continue;
+      const essential = priority.has(n), isSeen = seen(n);
+      if (k < 0.6 && !n.lit && !essential) continue;
+      // Keep trying each name on its own row after the extra search runs out
+      // of time or hits a run of misses. Priority names get the full search.
+      const search = k >= 0.6 || essential || overviewMisses < 40 && performance.now() < overviewDeadline;
       const full = txt(n.person.name, locale), short = txt(n.person.short, locale);
       const bare = full.replace(/ \([^()]+\)$/, '');
       const variants = [...new Set([full, short || bare].filter(Boolean))];
@@ -208,7 +214,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const free = (b: Label) => freeName(b, (k < 0.6 ? 0.75 : 2) / k) && !dots.some(b, 0, other => other !== n) && ownsName(n, b);
       const near = choices(n.y);
       let label = near.find(b => inBox(b) && free(b));
-      if (!label && k < 0.6 && seen(n)) {
+      if (!label && search && k < 0.6 && isSeen) {
          // Stagger overview names into the side gutter on the same row. This
          // keeps their dot association even when generations are very close.
          for (let gap = 4; gap <= 112 && !label; gap += 2) {
@@ -216,8 +222,8 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
                .find(b => inBox(b) && free(b));
          }
       }
-      if (!label && seen(n)) {
-         // Let a priority name slide around a pill or around the viewport edge.
+      if (!label && search && isSeen) {
+         // Let a name slide around a pill or around the viewport edge.
          // Every fallback still uses the same collision checks.
          const nudged = near.flatMap(b => {
             const offsets: number[] = [];
@@ -229,7 +235,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
          });
          label = nudged.find(b => Math.abs(b.x - n.x) < layout.colW / 2 && inBox(b) && free(b));
       }
-      if (!label && (priority.has(n) || n.lit) && seen(n)) {
+      if (!label && search && (essential || n.lit) && isSeen) {
          const moved = near.map(b => {
             const left = Math.max(viewport.left + 2 / k, Math.min(b.left, viewport.right - 2 / k - (b.right - b.left)));
             return labelBox(b.name, b.x + left - b.left, b.y, b.anchor, n.lit);
@@ -242,7 +248,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
                if (label) break;
             }
          }
-         if (!label && (priority.has(n) || k < 0.6 && n.lit)) {
+         if (!label && essential) {
             // At fit scale several rows can sit inside a single screen-space name.
             // Look beyond the immediate dot band for the selection and the line ends.
             const name = variants.at(-1)!;
@@ -259,7 +265,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
             }
          }
       }
-      if (!label && seen(n) && k >= 0.6) {
+      if (!label && isSeen && k >= 0.6) {
          // The row may be blocked on both sides by pills or neighbouring names.
          // Keep the shortest label close to the dot and retry on either side.
          const name = variants.at(-1)!;
@@ -269,7 +275,8 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
             if (label) break;
          }
       }
-      if (!label && !seen(n)) label = near.find(b => inView(b) && free(b));
+      if (!label && !isSeen) label = near.find(b => inView(b) && free(b));
+      if (k < 0.6 && !essential && isSeen && search) overviewMisses = label ? 0 : overviewMisses + 1;
       if (!label) continue;
       labels.set(n.id, label);
       names.add(label, label);

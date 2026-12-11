@@ -246,9 +246,53 @@ test('real data: the opened phone tree names Jesus’s off-screen parent at his 
    await scrollTreeSection(canvas, true);
    await canvas.locator('.gen-pill').filter({ has: page.getByText('+18', { exact: true }) }).locator('rect').tap();
    await expect(canvas.getByText('−18', { exact: true })).toBeVisible();
-   const stub = canvas.getByRole('button', { name: 'Father of Jesus: Joseph (Mary’s husband)' });
+   const stub = canvas.getByRole('button', { name: 'Legal father of Jesus: Joseph (Mary’s husband)' });
    await expect(stub.locator('path')).toHaveAttribute('data-from', 'jesus');
    await expect(stub.locator('text')).toHaveText('↗ Joseph');
+});
+
+for (const [id, person, openText, closeText] of [
+   ['jacob', 'Benjamin', '+4 / +5', '−4 / −5'],
+   ['jesus', 'Mary', '+18', '−18'],
+] as const) test(`real data: ${id} stays fixed when the ${person} pill opens and closes`, async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=' + id);
+   const canvas = page.locator('.gen-viewport'), halo = canvas.locator('.gen-halo');
+   await expect(halo).toBeAttached();
+   await page.evaluate(() => document.fonts.ready);
+   await scrollTreeSection(canvas, false);
+   const pill = (text: string) => canvas.getByRole('button', { name: new RegExp(`→ ${person} ·`) })
+      .filter({ has: page.getByText(text, { exact: true }) });
+   const haloRect = () => halo.evaluate(el => {
+      const { left, top } = el.getBoundingClientRect();
+      return { left, top };
+   });
+   const start = await haloRect();
+   const startingHeight = (await canvas.boundingBox())!.height;
+   async function expectFixed() {
+      // Let the ResizeObserver commit the viewport-height change before measuring the halo.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const at = await haloRect();
+      expect(Math.abs(at.left - start.left)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(at.top - start.top)).toBeLessThanOrEqual(0.5);
+   }
+   await pill(openText).locator('rect').click();
+   const close = pill(closeText);
+   await expect(close).toBeAttached();
+   if (id === 'jacob') expect((await canvas.boundingBox())!.height).toBeGreaterThan(startingHeight);
+   await expectFixed();
+   if (id === 'jacob') {
+      // Benjamin’s close control moves outside the box. Activate the same pill without panning,
+      // so the test can measure the effect of closing it alone.
+      await close.dispatchEvent('click');
+   } else {
+      await close.press('Space');
+      await expect(canvas).toBeFocused();
+   }
+   await expect(pill(openText)).toBeAttached();
+   if (id === 'jacob') expect((await canvas.boundingBox())!.height).toBe(startingHeight);
+   await expectFixed();
 });
 
 const openingTrees = ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah'] as const;

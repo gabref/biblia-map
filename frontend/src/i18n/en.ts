@@ -1368,6 +1368,7 @@ export const en = {
    'timeline.genealogy.generation': 'Generation',
    'timeline.genealogy.stub.mother': 'Mother of {name}: {peer}',
    'timeline.genealogy.stub.father': 'Father of {name}: {peer}',
+   'timeline.genealogy.stub.legalFather': 'Legal father of {name}: {peer}',
    'timeline.genealogy.stub.parent': 'Parent of {name}: {peer}',
    'timeline.genealogy.stub.child': 'Child of {name}: {peer}',
    'timeline.genealogy.stub.ancestor': 'Ancestor of {name}: {peer}',

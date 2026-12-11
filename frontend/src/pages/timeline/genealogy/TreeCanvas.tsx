@@ -39,6 +39,7 @@ const legend = ['blood', 'legal', 'gapBlood', 'gapLegal'] as const;
 const PHONE = '(max-width: 760px), (pointer: coarse)';
 /** Phones and touch: the pills that open or close generations get a 44px target. */
 const TAP = '(max-width: 760px), (pointer: coarse)';
+const initialSize = { w: 800, h: 700 };
 function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): React.ReactElement {
    const t = useT(), locale = useLocale();
    const rows = useMemo(() => {
@@ -104,11 +105,13 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    // Narrow, a tap on a name opens the selection sheet at once: a second tap would land on its scrim.
    const narrow = useTimelineNarrow();
    const ref = useRef<HTMLDivElement | null>(null);
-   const [size, setSize] = useState({ w: 800, h: 700 });
+   const [measuredSize, setSize] = useState<typeof initialSize>();
+   const size = measuredSize ?? initialSize;
    useLayoutEffect(() => {
       function measure() {
          const box = ref.current!.getBoundingClientRect();
-         if (box.width && box.height) setSize(s => s.w === box.width && s.h === box.height ? s : { w: box.width, h: box.height });
+         setSize(s => box.width && box.height ?
+            (s?.w === box.width && s.h === box.height ? s : { w: box.width, h: box.height }) : s ?? initialSize);
       }
       measure();
       const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
@@ -136,10 +139,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       return { k, x: overviewX, y: limitOffset(y, size.h, layout.height * k, OPEN_REACH) };
    }
    const layer = useRef<SVGGElement>(null);
-   // The opening view is worked out once, on mount (review I-1): usePanZoom reads `initial` only then, and openView
-   // tries many windows. Later openings go through the layout effect below.
-   const [ initial ] = useState(() => clamp(opened(1)));
-   const pan = usePanZoom({ min, programmaticMin: Math.min(min, wholeFit), max, initial, clamp,
+   const pan = usePanZoom({ min, programmaticMin: Math.min(min, wholeFit), max, initial: { x: 0, y: 0, k: 1 }, clamp,
       draw(v) {
          // Keep the overscanned drawing fixed for the duration of a gesture. Reflow
          // labels and routes once, when panZoom commits the new viewport.
@@ -155,9 +155,21 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       if (viewportRef) viewportRef.current = el;
       pan.bind(el);
    }, [pan.bind, viewportRef]);
+   const previousTarget = useRef<{ selected: string; highlight: Highlight; x: number; y: number }>(null);
    useLayoutEffect(() => {
-      pan.setView(opened(pan.view.k));
-   }, [selected, target.x, target.y, layout.width, layout.height, size, highlight]);
+      if (!measuredSize) return;
+      const { x, y, k } = pan.live.current;
+      const previous = previousTarget.current;
+      if (previous?.selected === selected && previous.highlight === highlight) {
+         // Use the last laid-out dot and the live transform, including any pan
+         // or zoom since that layout. Keep its screen position as the box resizes.
+         const sx = previous.x * k + x, sy = previous.y * k + y;
+         pan.setView({ k, x: sx - target.x * k, y: sy - target.y * k });
+      } else {
+         pan.setView(opened(k));
+      }
+      previousTarget.current = { selected, highlight, x: target.x, y: target.y };
+   }, [selected, target.x, target.y, layout.width, layout.height, measuredSize, highlight]);
    const { x, y, k } = pan.view;
    const measureName = useNameMeasure(ref);
    const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } =
@@ -249,20 +261,25 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   onClick={() => clickPill(p)} onKeyDown={event => {
                      if (p.kind === 'gap' || (event.key !== 'Enter' && event.key !== ' ')) return;
                      event.preventDefault();
-                     if (!event.repeat) toggleRun(p);
+                     if (!event.repeat) {
+                        toggleRun(p);
+                        ref.current?.focus({ preventScroll: true });
+                     }
                   }}>
                   <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : p.title}</title>
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
                {stubs.map(({ id, d, label, lit, dash, peer, node, link, length }) => {
+                  const gap = link && (link.via === 'ancestor' || link.hiddenCount > 0);
+                  const legal = link?.kind === 'legal' && !gap;
                   const relation = !link ? 'spouse' : link.from === peer.id ?
-                     (link.via === 'ancestor' ? 'ancestor' : peer.person.sex === 'female' ? 'mother' :
-                        peer.person.sex === 'male' ? 'father' : 'parent') :
-                     (link.via === 'ancestor' ? 'descendant' : 'child');
+                     (gap ? 'ancestor' : peer.person.sex === 'female' ? 'mother' :
+                        peer.person.sex === 'male' ? (legal ? 'legalFather' : 'father') : 'parent') :
+                     (gap ? 'descendant' : 'child');
                   const title = t(`timeline.genealogy.stub.${relation}`, {
                      name: txt(node.person.name, locale), peer: txt(peer.person.name, locale),
-                  });
+                  }) + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '');
                   return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                      tabIndex={-1} aria-label={title} data-length={length}
                      onClick={() => clickStub(peer.id)} onKeyDown={e => {

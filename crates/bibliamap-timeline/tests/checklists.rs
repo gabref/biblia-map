@@ -58,6 +58,27 @@ adam,A,,,,,,,,\n"
 }
 
 #[test]
+fn check_warns_about_an_unlinked_entry_matching_a_misdirected_row_id() {
+   let csv = format!("{HEADER}\ndavid,David,,,,,,,,solomon");
+   let source = [
+      ("people/kings.toml", PEOPLE),
+      ("checklists/people.csv", &csv),
+   ];
+   let (_, report) = load_all_from(&source);
+   let matches = |report: &bibliamap_timeline::Report| {
+      strings(&report.warnings).iter().any(|w| {
+         w == "checklists/people.csv:2: row `david` links to `solomon` but no checklist row links to entry `david`"
+      })
+   };
+   assert!(matches(&report));
+   for row in ["david,David,,,,,,,,", "other,David,,,,,,,,old-david"] {
+      let linked = format!("{HEADER}\n{row}");
+      let (_, report) = load_all_from(&[source[0], source[1], ("checklists/extra.csv", &linked)]);
+      assert!(!matches(&report));
+   }
+}
+
+#[test]
 fn checks_list_names_headers_and_quotes() {
    let (_, report) = load_all_from(&[
       ("checklists/Bad.csv", "id,entry\n"),

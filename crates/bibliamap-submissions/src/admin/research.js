@@ -5,7 +5,7 @@ const get = id => document.getElementById(`research-${id}`);
 const endpoint = '/api/admin/research';
 const pageSize = 200;
 const statusLabels = {
-   pending: 'To verify', ticked: 'Ticked', checked: 'Checked in data', todo: 'To research',
+   ticked: 'Ticked', checked: 'Checked in data', todo: 'To research',
 };
 // Book numbers in the compiled VerseRange encoding are the standard 1-based Bible book numbers.
 const books = ('Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|'
@@ -23,18 +23,18 @@ const statusFilter = get('status');
 const needsCheck = get('needs-check');
 const range = get('range');
 const rows = get('rows');
-const previous = get('prev');
 const next = get('next');
 const reviewer = get('by');
 const download = get('download');
 let savedBy = root.dataset.by;
-let page = 0;
+let limit = pageSize;
 let data;
 let ticks;
 let exporting = false;
 const lists = new Map();
 const pending = new Set();
 const inData = new Set();
+const removing = new Set();
 const saving = new Map(); // entry -> pre-request tick, for rollback and stable filtering
 const failures = new Map();
 
@@ -61,6 +61,14 @@ async function post(action, body) {
    if (response.status !== 204) throw new Error('Save failed');
 }
 
+function message(id, text = '') {
+   const node = get(id);
+   node.textContent = text;
+   node.hidden = !text;
+}
+
+const count = n => n.toLocaleString('en');
+
 function title(list) {
    return list[0].toUpperCase() + list.slice(1).replaceAll('-', ' ');
 }
@@ -68,18 +76,29 @@ function title(list) {
 function summaryRow(label, counts, pendingIds) {
    let verified = counts.entriesChecked;
    for (const id of pendingIds) if (ticks.has(id)) verified++;
-   const percent = counts.entries ? 100 * verified / counts.entries : 0;
    const tr = element('tr');
    const name = element('th', label);
    name.scope = 'row';
-   if (counts.todo) name.append(element('span', `${counts.todo} still to research`, 'hint research-todo'));
-   const progress = element('progress');
-   progress.max = 100;
-   progress.value = percent;
-   progress.setAttribute('aria-label', `${label} verified`);
+   if (counts.todo) {
+      const todo = element('span', `${count(counts.todo)} `, 'hint research-todo');
+      todo.append(element('span', 'still ', 'research-todo-still'), 'to research');
+      name.append(' ', todo);
+   }
    const meter = element('td', undefined, 'research-meter');
-   meter.append(progress, element('span', `${percent.toFixed(1)}%`));
-   tr.append(name, element('td', `${verified} / ${counts.entries}`), meter);
+   let percentage = '—';
+   if (counts.entries) {
+      const percent = 100 * verified / counts.entries;
+      const progress = element('progress');
+      progress.max = 100;
+      progress.value = percent;
+      progress.hidden = !verified;
+      progress.setAttribute('aria-label', `${label} verified`);
+      meter.append(progress);
+      if (!verified) meter.classList.add('research-meter--zero');
+      percentage = percent > 0 && percent < 0.05 ? '<0.1%' : `${percent.toFixed(1)}%`;
+   }
+   const verifiedText = counts.entries ? `${count(verified)} / ${count(counts.entries)}` : '—';
+   tr.append(name, element('td', verifiedText), meter, element('td', percentage));
    return tr;
 }
 
@@ -108,58 +127,114 @@ function reference([from, to]) {
 function row(item, index) {
    const status = effectiveStatus(item);
    const li = element('li', undefined, 'research-row');
-   const label = element('label', undefined, 'research-check');
+   const toggle = element('label', undefined, 'research-toggle');
    const box = element('input');
    box.id = `research-row-${index}`;
    box.type = 'checkbox';
    box.checked = status === 'ticked' || status === 'checked';
    box.disabled = item.status !== 'pending' || !item.entry;
+   box.setAttribute('aria-label', item.name.en);
+   li.classList.toggle('research-row--locked', box.disabled);
    if (saving.has(item.entry)) box.setAttribute('aria-disabled', 'true');
    box.addEventListener('change', () => {
       if (saving.has(item.entry)) box.checked = ticks.has(item.entry);
       else void saveTick(item, box.checked);
    });
-   label.append(box, element('span', item.name.en));
-   const meta = element('div', undefined, 'research-row-meta');
-   const detail = element('div', undefined, 'research-row-detail');
-   if (item.firstRef.length) detail.append(element('span', item.firstRef.map(reference).join('; ')));
-   if (item.what) detail.append(element('span', item.what));
-   if (item.entry) detail.append(element('code', item.entry));
-   meta.append(element('span', statusLabels[status], 'research-status'));
-   if (item.needsCheck) meta.append(element('span', 'Needs check', 'hint'));
-   li.append(label, detail, meta);
+   toggle.append(box);
+   const name = element('label', item.name.en, 'research-name');
+   name.htmlFor = box.id;
+   name.title = item.name.en;
+   const details = [];
+   if (item.firstRef.length) details.push(item.firstRef.map(reference).join('; '));
+   if (item.what) details.push(item.what);
+   const detail = element('span', details.join(' · '), 'hint research-detail');
+   if (details.length) {
+      detail.title = detail.textContent;
+      const dot = element('span', '· ', 'research-detail-separator');
+      dot.setAttribute('aria-hidden', 'true');
+      detail.prepend(dot);
+   }
+   const badges = element('div', undefined, 'research-badges');
+   if (status !== 'pending') {
+      badges.append(element('span', statusLabels[status], `chip chip--${status === 'ticked' ? 'accepted' : 'plain'}`));
+   }
+   if (item.needsCheck) badges.append(element('span', 'Needs check', 'chip chip--warn'));
+   li.append(toggle, name, detail, badges);
    if (failures.has(item.entry)) {
-      const error = element('span', failures.get(item.entry), 'research-error');
-      error.setAttribute('role', 'alert');
+      const error = element('span', failures.get(item.entry), 'banner banner--error');
       li.append(error);
    }
    return li;
 }
 
-function renderRows() {
+function renderRows(append = false) {
    const focused = rows.contains(document.activeElement) ? document.activeElement.id : '';
    const query = search.value.trim().toLowerCase();
-   const matches = (lists.get(listSelect.value)?.items ?? []).filter(({ item, searchText }) =>
+   const list = lists.get(listSelect.value);
+   const matches = (list?.items ?? []).filter(({ item, searchText }) =>
       (!needsCheck.checked || item.needsCheck)
       && (!statusFilter.value || effectiveStatus(item, true) === statusFilter.value)
       && searchText.includes(query));
-   page = Math.min(page, Math.max(0, Math.ceil(matches.length / pageSize) - 1));
-   const start = page * pageSize;
-   const visible = matches.slice(start, start + pageSize);
-   rows.replaceChildren(...visible.map(({ item, index }) => row(item, index)));
-   range.textContent = matches.length
-      ? `Showing ${start + 1}–${start + visible.length} of ${matches.length}`
-      : 'No entries match these filters.';
-   previous.hidden = page === 0;
-   next.hidden = start + pageSize >= matches.length;
-   if (focused) (document.getElementById(focused) ?? range).focus({ preventScroll: true });
+   const visible = matches.slice(0, limit);
+   if (append) rows.append(...visible.slice(rows.childElementCount).map(({ item, index }) => row(item, index)));
+   else rows.replaceChildren(...visible.map(({ item, index }) => row(item, index)));
+   get('count').textContent = `${count(matches.length)} rows`;
+   const counts = list?.counts;
+   get('list-note').textContent = counts
+      ? `${count(counts.entries)} distinct entries in this list · ${count(counts.todo)} rows still to research`
+      : '';
+   range.textContent = `${count(visible.length)} of ${count(matches.length)} rows shown`;
+   next.hidden = visible.length >= matches.length;
+   get('empty').hidden = matches.length > 0;
+   if (focused && !append) (document.getElementById(focused) ?? range).focus({ preventScroll: true });
    const visibleIds = new Set(visible.map(({ item }) => item.entry));
-   get('tick-error').textContent = [...failures].filter(([id]) => !visibleIds.has(id))
-      .map(([, message]) => message).join(' ');
+   message('tick-error', [...failures].filter(([id]) => !visibleIds.has(id))
+      .map(([, text]) => text).join(' '));
+}
+
+function pendingTicks(ids) {
+   return [...ids].filter(id => pending.has(id)).sort();
 }
 
 function updateDownload() {
-   download.disabled = saving.size > 0 || exporting;
+   const n = pendingTicks(ticks).length;
+   download.textContent = n ? `Download ${count(n)} ${n === 1 ? 'tick' : 'ticks'}` : 'Download ticks';
+   download.disabled = n === 0 || saving.size > 0 || exporting;
+   message('download-note', n ? '' : 'No ticks to download yet.');
+}
+
+function renderUnknown() {
+   const unknown = [...ticks].filter(id => !pending.has(id) && !inData.has(id)).sort();
+   get('unknown').hidden = unknown.length === 0;
+   get('unknown-title').textContent = `Unknown ticks (${count(unknown.length)})`;
+   get('unknown-ids').replaceChildren(...unknown.map(id => {
+      const item = element('li');
+      const remove = element('button', 'Remove', 'btn');
+      remove.type = 'button';
+      if (removing.has(id)) remove.setAttribute('aria-disabled', 'true');
+      remove.setAttribute('aria-label', `Remove unknown tick ${id}`);
+      remove.addEventListener('click', async () => {
+         if (removing.has(id)) return;
+         removing.add(id);
+         remove.setAttribute('aria-disabled', 'true');
+         message('unknown-error');
+         try {
+            await post('forget', { ids: [id] });
+            ticks.delete(id);
+            const restoreFocus = document.activeElement === remove || document.activeElement === document.body;
+            renderUnknown();
+            if (restoreFocus) (get('unknown').hidden ? reviewer : get('unknown-title')).focus({ preventScroll: true });
+         } catch {
+            removing.delete(id);
+            message('unknown-error', `Could not remove the unknown tick for ${id}. Try again.`);
+            renderUnknown();
+         } finally {
+            removing.delete(id);
+         }
+      });
+      item.append(element('code', id), remove);
+      return item;
+   }));
 }
 
 function setTick(id, on) {
@@ -172,6 +247,7 @@ async function saveTick(item, on) {
    const before = ticks.has(id);
    saving.set(id, before);
    failures.delete(id);
+   get('tick-announcement').textContent = '';
    setTick(id, on);
    updateDownload();
    renderSummary();
@@ -181,6 +257,7 @@ async function saveTick(item, on) {
    } catch {
       setTick(id, before);
       failures.set(id, `Could not save the tick for ${item.name.en}. Try again or reload to sign in.`);
+      get('tick-announcement').textContent = failures.get(id);
    } finally {
       saving.delete(id);
       updateDownload();
@@ -197,25 +274,37 @@ function today() {
 
 async function exportTicks(event) {
    event.preventDefault();
-   if (saving.size || exporting) return;
+   if (download.disabled) return;
    const by = reviewer.value.trim();
-   const error = get('export-error');
-   if (!by || [...by].length > 80) {
-      error.textContent = 'Enter a reviewer name of 1–80 characters.';
+   message('export-ok');
+   message('export-error');
+   let invalid = '';
+   if (/[\p{Cc}\p{Bidi_Control}]/u.test(reviewer.value)) {
+      invalid = 'Use a reviewer name without control or bidirectional formatting characters.';
+   } else if (!by || [...by].length > 80) {
+      invalid = 'Enter a reviewer name of 1–80 characters.';
+   }
+   if (invalid) reviewer.setAttribute('aria-invalid', 'true');
+   else reviewer.removeAttribute('aria-invalid');
+   if (invalid) {
+      message('export-error', invalid);
       reviewer.focus();
       return;
    }
-   error.textContent = '';
    exporting = true;
    updateDownload();
    try {
       const { ids } = await json(`${endpoint}/marks`);
+      const checked = pendingTicks(new Set(ids));
+      if (!checked.length) {
+         message('export-error', 'No pending ticks on the server. Reload to refresh the checklist.');
+         return;
+      }
       if (by !== savedBy) {
          await post('by', { by });
          savedBy = by;
       }
       reviewer.value = by;
-      const checked = [...new Set(ids.filter(id => pending.has(id)))].sort();
       const marks = { format: 'bibliamap-review-marks', version: 1, by, date: today(), checked, unchecked: [] };
       const url = URL.createObjectURL(new Blob([JSON.stringify(marks, null, 2) + '\n'], {
          type: 'application/json',
@@ -225,8 +314,9 @@ async function exportTicks(event) {
       link.download = 'review-marks.json';
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      message('export-ok', `Downloaded review-marks.json with ${count(checked.length)} ${checked.length === 1 ? 'tick' : 'ticks'}.`);
    } catch {
-      error.textContent = 'Could not download ticks. Try again or reload to sign in.';
+      message('export-error', 'Could not download ticks. Try again or reload to sign in.');
    } finally {
       exporting = false;
       updateDownload();
@@ -252,11 +342,13 @@ async function load() {
             } else if (item.entry && item.status === 'checked') inData.add(item.entry);
             return { item, index, searchText: `${item.name.en} ${item.entry ?? ''} ${item.id}`.toLowerCase() };
          });
-         lists.set(list.list, { items, pending: pendingIds });
+         lists.set(list.list, { items, counts: list.counts, pending: pendingIds });
       }
       if (lists.has('people')) listSelect.value = 'people';
       renderSummary();
       renderRows();
+      updateDownload();
+      renderUnknown();
       content.hidden = false;
       const shipped = [...ticks].filter(id => inData.has(id));
       if (shipped.length) {
@@ -264,24 +356,20 @@ async function load() {
             await post('forget', { ids: shipped });
             for (const id of shipped) ticks.delete(id);
          } catch {
-            get('error').textContent = 'Could not clear ticks already checked in the data. Reload to try again.';
+            message('error', 'Could not clear ticks already checked in the data. Reload to try again.');
          }
       }
    } catch {
-      get('error').textContent = 'Could not load the research checklist. Try reloading or signing in again.';
+      message('error', 'Could not load the research checklist. Try reloading or signing in again.');
    } finally {
       get('loading').hidden = true;
    }
 }
 
 function resetPage() {
-   page = 0;
+   limit = pageSize;
    renderRows();
-}
-function movePage(delta) {
-   page += delta;
-   renderRows();
-   range.focus();
+   if (get('entries').getBoundingClientRect().bottom < 0) get('entries').scrollIntoView();
 }
 
 reviewer.value = savedBy;
@@ -289,7 +377,17 @@ listSelect.addEventListener('change', resetPage);
 statusFilter.addEventListener('change', resetPage);
 needsCheck.addEventListener('change', resetPage);
 search.addEventListener('input', resetPage);
-previous.addEventListener('click', () => movePage(-1));
-next.addEventListener('click', () => movePage(1));
+get('clear').addEventListener('click', () => {
+   search.value = '';
+   statusFilter.value = '';
+   needsCheck.checked = false;
+   resetPage();
+   search.focus();
+});
+next.addEventListener('click', () => {
+   limit += pageSize;
+   renderRows(true);
+   range.focus({ preventScroll: true });
+});
 get('export').addEventListener('submit', exportTicks);
 void load();

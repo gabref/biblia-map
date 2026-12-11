@@ -1,6 +1,6 @@
 # Research checklist
 
-The project owner verifies entries in the English-language [Research admin](/api/admin/research).
+The project owner verifies entries in the Research admin at `/api/admin/research` on the production host.
 It uses the same sign-in as Submissions and Credits. Only the owner ticks or unticks entries.
 A tick is saved on the server and is visible from another device after signing in. It does not
 change the source data until the owner applies an export.
@@ -32,6 +32,8 @@ rows separately as “N still to research.”
 1. Tick entries in the Research admin and choose **Download ticks**. Enter the reviewer name
    you want recorded. The admin remembers it for next time and never substitutes your sign-in
    email. The download is `review-marks.json` and includes only ticks for entries still pending.
+   Ticks whose IDs are missing from the data are listed under **Unknown ticks**, where the owner
+   can remove them.
 2. As the owner, apply the downloaded file at the repository root, then validate and rebuild.
 
    ```sh

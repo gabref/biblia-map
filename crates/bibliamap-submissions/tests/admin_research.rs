@@ -111,7 +111,17 @@ async fn rejects_bad_ids_names_and_csrf_without_mutating() {
          "{id}"
       );
    }
-   for body in [json!({"by":"  "}), json!({"by":"é".repeat(81)})] {
+   for body in [
+      json!({"by":"  "}),
+      json!({"by":"é".repeat(81)}),
+      json!({"by":"Row\nName"}),
+      json!({"by":"\tOwner"}),
+      json!({"by":"A\0B"}),
+      json!({"by":"A\u{0085}B"}),
+      json!({"by":"A\u{061c}B"}),
+      json!({"by":"A\u{202e}B"}),
+      json!({"by":"A\u{2067}B"}),
+   ] {
       assert_eq!(
          post(
             &app,

@@ -4,9 +4,11 @@ use crate::{
    checklist::csv,
    index::{Index, Resolved},
 };
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub(super) fn check_checklists(checker: &mut Checker, parsed: &Parsed, index: &Index) {
+   let mut linked = BTreeSet::new();
+   let mut mismatches = Vec::new();
    for (path, text) in &parsed.checklists {
       let name = csv::list_name(path);
       if !is_kebab_case(name) {
@@ -49,8 +51,21 @@ pub(super) fn check_checklists(checker: &mut Checker, parsed: &Parsed, index: &I
             checker.error(at, "`needs_check` is `yes` or empty");
          }
          let entry = &row.entry;
+         let target = if entry.is_empty() { id } else { entry };
+         let resolved = index.resolve_ref(target);
+         let linked_id = match &resolved {
+            Resolved::Entry { id, .. } => Some(id.as_str()),
+            Resolved::Article { .. } => Some(target),
+            _ => None,
+         };
+         if let Some(linked_id) = linked_id {
+            linked.insert(linked_id.to_owned());
+            if linked_id != id && index.entry(id).is_some() {
+               mismatches.push((at, row.id.clone(), linked_id.to_owned()));
+            }
+         }
          if !entry.is_empty() {
-            match index.resolve_ref(entry) {
+            match resolved {
                Resolved::Entry {
                   id,
                   former: Some(old),
@@ -69,6 +84,14 @@ pub(super) fn check_checklists(checker: &mut Checker, parsed: &Parsed, index: &I
                _ => {}
             }
          }
+      }
+   }
+   for (at, id, target) in mismatches {
+      if !linked.contains(&id) {
+         checker.warn(
+            at,
+            format!("row `{id}` links to `{target}` but no checklist row links to entry `{id}`"),
+         );
       }
    }
 }

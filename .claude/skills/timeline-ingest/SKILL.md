@@ -16,7 +16,8 @@ disagree, the validator and that page win.
 
 Follow the [research rules](../../../docs/timeline/research-rules.md) for evidence, confidence
 and human review. Keep new entries pending. An agent never writes `review = "checked"` or
-signs `reviewedBy`. Only the owner or a reviewer the owner names marks an entry checked.
+signs `reviewedBy`. Only the owner ticks entries in the Research admin. Only `mark-checked`,
+run on the owner's export, writes `review = "checked"` or `reviewedBy`.
 Before adding an entry, inspect the file's `[defaults]`. For a new fulfilment, also inspect
 the parent prophecy, whose review fields take precedence over the file defaults. If the new
 entry would inherit `checked`, leave it unwritten and report the conflict to the owner.

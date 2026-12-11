@@ -1,44 +1,75 @@
-<h1 id="main" tabindex="-1">Research checklist</h1>
-<p class="page-sub">Tick verified entries here, then download the ticks to apply them to the data.</p>
+<header class="page-head">
+   <h1 id="main" tabindex="-1">Research checklist</h1>
+   <p class="page-sub">Tick verified entries, then export them.</p>
+</header>
 <noscript><p>JavaScript is required to load the checklist and save ticks.</p></noscript>
 <p id="research-loading" role="status">Loading research checklist…</p>
-<p id="research-error" class="research-error" role="alert"></p>
+<p id="research-error" class="banner banner--error" role="alert" hidden></p>
 <div id="research-content" hidden>
-   <section aria-labelledby="research-progress">
-      <h2 id="research-progress">Verification progress</h2>
+   <section class="card research-overview" aria-labelledby="research-progress">
+      <h2 id="research-progress" class="section-title">Verification progress</h2>
       <table class="research-summary" aria-labelledby="research-progress">
-         <thead><tr><th scope="col">List</th><th scope="col">Verified</th><th scope="col">Progress</th></tr></thead>
+         <thead><tr><th scope="col">Kind</th><th scope="col">Verified</th><th scope="col">Progress</th><th scope="col">%</th></tr></thead>
          <tbody id="research-summary"></tbody>
          <tfoot id="research-total"></tfoot>
       </table>
-      <form id="research-export" class="research-controls">
-         <label>Reviewer name <input id="research-by" type="text" required autocomplete="name"></label>
-         <button id="research-download" class="btn btn--primary" type="submit">Download ticks</button>
-         <p id="research-export-error" class="research-error" role="alert"></p>
-      </form>
+      <div class="research-export-panel">
+         <form id="research-export" aria-labelledby="research-export-title" novalidate>
+            <h3 id="research-export-title">Export</h3>
+            <div class="research-controls research-export-controls">
+               <div class="field">
+                  <label for="research-by">Reviewer name</label>
+                  <input id="research-by" type="text" required autocomplete="name" aria-describedby="research-export-error">
+               </div>
+               <button id="research-download" class="btn btn--primary" type="submit" disabled aria-describedby="research-download-note">Download ticks</button>
+            </div>
+            <p id="research-download-note" class="hint">No ticks to download yet.</p>
+            <p id="research-export-error" class="banner banner--error" role="alert" hidden></p>
+            <p id="research-export-ok" class="banner banner--ok" role="status" hidden></p>
+         </form>
+         <details id="research-unknown" class="research-unknown" hidden>
+            <summary id="research-unknown-title"></summary>
+            <ul id="research-unknown-ids"></ul>
+            <p id="research-unknown-error" class="banner banner--error" role="alert" hidden></p>
+         </details>
+      </div>
    </section>
-   <section aria-labelledby="research-entries">
-      <h2 id="research-entries">Entries</h2>
-      <div class="research-controls">
-         <label>List <select id="research-list"></select></label>
-         <label>Search by name or ID <input id="research-search" type="text"></label>
-         <label>Status
-            <select id="research-status">
-               <option value="">All statuses</option>
-               <option value="pending">To verify</option>
-               <option value="ticked">Ticked</option>
-               <option value="checked">Checked in data</option>
-               <option value="todo">To research</option>
-            </select>
-         </label>
-         <label class="research-check"><input id="research-needs-check" type="checkbox"> Needs check only</label>
+   <section class="card research-entries" aria-labelledby="research-entries">
+      <h2 class="section-title"><span id="research-entries">Entries</span><span id="research-count" class="count"></span></h2>
+      <p id="research-list-note" class="hint"></p>
+      <div class="research-filters">
+         <p id="research-tick-announcement" class="visually-hidden" role="status"></p>
+         <div class="research-controls">
+            <div class="field">
+               <label for="research-list">List</label>
+               <select id="research-list"></select>
+            </div>
+            <div class="field research-search">
+               <label for="research-search">Search by name or ID</label>
+               <input id="research-search" type="text">
+            </div>
+            <div class="field">
+               <label for="research-status">Status</label>
+               <select id="research-status">
+                  <option value="">All statuses</option>
+                  <option value="pending">To verify</option>
+                  <option value="ticked">Ticked</option>
+                  <option value="checked">Checked in data</option>
+                  <option value="todo">To research</option>
+               </select>
+            </div>
+            <label class="research-check label"><input id="research-needs-check" type="checkbox"> Needs check only</label>
+         </div>
+         <div class="research-paging">
+            <p id="research-range" class="hint" role="status" tabindex="-1"></p>
+            <button id="research-next" class="btn" type="button" aria-controls="research-rows" hidden>Show more</button>
+         </div>
+         <p id="research-tick-error" class="banner banner--error" role="alert" hidden></p>
       </div>
-      <p id="research-range" role="status" tabindex="-1"></p>
       <ul role="list" id="research-rows" class="research-rows" aria-labelledby="research-entries"></ul>
-      <div class="research-controls">
-         <button id="research-prev" class="btn" type="button" hidden>Previous</button>
-         <button id="research-next" class="btn" type="button" hidden>Show more</button>
+      <div id="research-empty" class="empty" hidden>
+         <p class="empty-title">No entries match these filters.</p>
+         <button id="research-clear" class="btn" type="button">Clear filters</button>
       </div>
-      <p id="research-tick-error" class="research-error" role="alert"></p>
    </section>
 </div>

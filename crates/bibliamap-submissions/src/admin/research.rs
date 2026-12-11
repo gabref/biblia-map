@@ -60,7 +60,7 @@ pub(super) async fn page(State(state): State<AppState>, session: AdminSession) -
       Err(err) => return db_error(err),
    };
    let body = format!(
-      "{}\n<main id=\"research\" data-csrf=\"{}\" data-by=\"{}\" class=\"page\">\n{RESEARCH_HTML}\n</main>",
+      "{}\n<main id=\"research\" data-csrf=\"{}\" data-by=\"{}\" class=\"page page--list\">\n{RESEARCH_HTML}\n</main>",
       html::admin_bar(&session.csrf, &session.email, html::Section::Research),
       html::escape(&session.csrf),
       html::escape(&by),
@@ -196,10 +196,17 @@ pub(super) struct By {
 }
 
 pub(super) async fn by(State(state): State<AppState>, _: Csrf, Json(body): Json<By>) -> Response {
-   let by = body.by.trim().to_owned();
-   if !(1..=80).contains(&by.chars().count()) {
+   let by = body.by.trim();
+   // Match the browser's Cc and Bidi_Control checks before trimming.
+   if !(1..=80).contains(&by.chars().count())
+      || body.by.chars().any(|c| {
+         c.is_control()
+            || matches!(c, '\u{061c}' | '\u{200e}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
+      })
+   {
       return StatusCode::BAD_REQUEST.into_response();
    }
+   let by = by.to_owned();
    let now = state.clock.now();
    finish(
       state

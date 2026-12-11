@@ -96,7 +96,7 @@ it.each([
    const { requests } = mockTimelineFetch({ fail });
    render(<View datasetId="nwt" params={{}} />);
    if (file === 'research/index.json') {
-      await screen.findByRole('group', { name: /^Judah/ });
+      await screen.findByRole('img', { name: /^Judah/ });
       await waitFor(() => expect(idle.scheduled).toBe(true));
       await act(async () => { idle.flush(); });
    }

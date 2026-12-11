@@ -41,6 +41,7 @@
 
 /* Hovering a chapter changes the focus: the header keeps one height so the chart never moves under the pointer (I-1). */
 .main-chapter-header { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.main-chapter-header > .tl-pop-details { margin-top: 0; }
 .main-chapter-header:not([data-compact]) { min-height: 106px; align-content: start; }
 .main-chapter-heading { min-height: 40px; padding-inline-start: 10px; border-inline-start: 4px solid var(--select); }
 .main-chapter-heading > .eyebrow { display: block; }
@@ -74,7 +75,7 @@
 .main-chapter-header[data-compact] .main-chapter-heading > strong { font-size: var(--text-xl); }
 .main-chapter-written { display: block; color: var(--ink-2); font-size: var(--text-sm); }
 .main-chapter-steps { display: flex; gap: var(--space-2); }
-.main-chapter-header[data-compact] .main-pins { grid-column: 1 / -1; margin-inline-start: 0; }
+.main-chapter-header[data-compact] :is(.main-pins, .tl-pop-details) { grid-column: 1 / -1; margin-inline-start: 0; }
 .main-chapter-steps .main-mini:disabled { opacity: .5; cursor: default; }
 /* Lane names in scroll mode: the sticky HTML labels take the place of the SVG pills, in the same style. */
 .main-drawing .tl-lane-label { text-transform: uppercase; letter-spacing: .06em; }

@@ -9,7 +9,7 @@ for (const surface of ['chart', 'period strip'] as const) {
    test(`plain wheel over the ${surface} scrolls the page and keeps the full window`, async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo));
       await gotoReady(page, '/timeline');
-      const target = surface === 'chart' ? page.getByRole('group', { name: /written/ })
+      const target = surface === 'chart' ? page.getByRole('img', { name: /written/ })
          : page.getByRole('group', { name: /Period shown/ });
       await target.hover();
       const before = await page.evaluate(() => window.scrollY);
@@ -22,7 +22,7 @@ for (const surface of ['chart', 'period strip'] as const) {
 test('Ctrl + wheel zooms around the pointer', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await gotoReady(page, '/timeline');
-   await page.getByRole('group', { name: /written/ }).hover();
+   await page.getByRole('img', { name: /written/ }).hover();
    await page.keyboard.down('Control');
    try { await page.mouse.wheel(0, -200); } finally { await page.keyboard.up('Control'); }
    await expect(page).toHaveURL(url => /^-?\d+\.\.-?\d+$/.test(url.searchParams.get('win') ?? ''));
@@ -30,7 +30,7 @@ test('Ctrl + wheel zooms around the pointer', async ({ page }, testInfo) => {
 test('the period strip sits directly above the chart', async ({ page }) => {
    await gotoReady(page, '/timeline');
    const strip = await page.getByRole('group', { name: /Period shown/ }).boundingBox();
-   const chart = await page.getByRole('group', { name: /written/ }).boundingBox();
+   const chart = await page.getByRole('img', { name: /written/ }).boundingBox();
    expect(strip).not.toBeNull();
    expect(chart).not.toBeNull();
    const gap = chart!.y - (strip!.y + strip!.height);
@@ -120,27 +120,19 @@ test(`desktop: ${name} hovered for 1.5 s opens no card and does not move (no fli
 });
 }
 
-test('desktop: the chapter card closes by X or outside click without clearing pins', async ({ page }, testInfo) => {
+test('desktop: a pinned chapter uses the header link instead of a card or a mark tab stop', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
-   await gotoReady(page, '/timeline');
-   const mark = (id: string) => page.locator(`[data-main-pinch-marks] [data-chapter="${id}"]`);
-   await mark('daniel-2').focus();
+   await gotoReady(page, '/timeline?pin=daniel-2');
+   const chart = page.getByRole('img', { name: /written/ });
+   await expect(chart.locator('[tabindex="0"]:not([role="separator"]), [role="button"]')).toHaveCount(0);
+   const chapter = chart.locator('[data-main-pinch-marks] [data-chapter="genesis-12"]');
    await expect(page.locator('.tl-pop')).toHaveCount(0);
-   await mark('daniel-2').press('Enter');
-   const card = page.getByRole('dialog', { name: 'Daniel 2' });
-   await expect(card).toBeVisible();
-   await expect(mark('daniel-2')).toBeFocused();
-   await card.getByRole('button', { name: 'Close' }).click();
-   await expect(card).toHaveCount(0);
-   await expect(page).toHaveURL(url => url.searchParams.get('pin') === 'daniel-2');
-   await mark('jeremiah-25').press('Enter');
-   await expect(page.getByRole('dialog', { name: 'Jeremiah 25' })).toBeVisible();
-   // An empty-chart click dismisses the card, not the chart's pins.
-   await page.locator('.main-drawing > svg').click({ position: { x: 8, y: 80 } });
+   // Dispatch to the mark itself. Tiny overview glyphs can move under a stationary pointer as the preview repacks.
+   await chapter.dispatchEvent('click');
+   await expect(page).toHaveURL(url => (url.searchParams.get('pin') ?? '').includes('genesis-12'));
    await expect(page.locator('.tl-pop')).toHaveCount(0);
-   await expect(page.locator('.main-pins button')).toHaveCount(2);
-   await mark('jeremiah-52').press('Enter');
-   await page.getByRole('dialog', { name: 'Jeremiah 52' }).getByRole('link', { name: 'Details below ↓' }).click();
+   const link = page.locator('.main-chapter-header').getByRole('link', { name: 'Details below ↓' });
+   await link.click();
    await expect(page.locator('#main-chapter-details h2')).toBeFocused();
 });
 
@@ -149,7 +141,7 @@ test('phone: the year readout stays on screen with the lower axis in view, and a
    await gotoReady(page, '/timeline');
    const readout = page.locator('[data-main-year-chip] .tl-year-readout');
    await expect(readout).toContainText('625 B.C.E.');
-   const svg = page.getByRole('group', { name: /written/ });
+   const svg = page.getByRole('img', { name: /written/ });
    const top = (await svg.boundingBox())!;
    // The referred axis is about 45% down the chart: bring it to the middle of the screen.
    await page.evaluate(y => window.scrollBy(0, y), top.y + top.height * 0.45 - 300);
@@ -178,7 +170,7 @@ test('phone: the year line is set on load at the selected chapter, and a tap on 
    const region = page.getByRole('region', { name: /scroll sideways/ });
    await expect.poll(async () => { const a = await region.evaluate(el => el.scrollLeft); await page.waitForTimeout(150); return a === await region.evaluate(el => el.scrollLeft); }).toBe(true);
    // Low in the chart (the world lane), away from every chapter mark: scroll that part into view first.
-   const svg = page.getByRole('group', { name: /written/ });
+   const svg = page.getByRole('img', { name: /written/ });
    const top = (await svg.boundingBox())!;
    await page.evaluate(y => window.scrollBy(0, y), top.y + top.height - 400);
    // A tap during a (smooth) scroll only stops the scroll: wait until the page is still.

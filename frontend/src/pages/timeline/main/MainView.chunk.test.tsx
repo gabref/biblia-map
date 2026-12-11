@@ -24,6 +24,6 @@ it('keeps the chart when the panels under it fail to load, and offers a retry th
    expect(alert).toHaveTextContent('Couldn’t load this part.');
    expect(alert).toHaveClass('chunk-error--inline');
    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
-   expect(screen.getByRole('group', { name: /written/ })).toBeInTheDocument();
+   expect(screen.getByRole('img', { name: /written/ })).toBeInTheDocument();
    expect(container.querySelector('.main-chapter-header')).toHaveTextContent('Jeremiah 25');
 });

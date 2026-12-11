@@ -81,7 +81,7 @@ it('shows a region\'s short name in the gutter, the chips and the contemporaries
    const regions = core.regions.map(r => r.id === 'judah' ? { ...r, short: { en: 'Jud', it: 'Gd' } } : r);
    renderView('?year=-600&win=-700..-500', undefined, { 'all/core.json': { ...core, regions } });
    const container = document.body;
-   expect(await screen.findByRole('group', { name: /^Judah ·/ })).toBeInTheDocument();
+   expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
    const gutter = [ ...container.querySelectorAll('text.regions-lane-name') ].find(node => node.querySelector('title')?.textContent === 'Judah')!;
    expect(gutter.lastChild!.textContent).toBe('Jud');
    const chip = screen.getByRole('button', { name: 'Judah' });
@@ -135,7 +135,7 @@ it('hides empty lanes and offers a table for the visible periods', async () => {
 
 it('loads only the first files before selection or zoom', async () => {
    const requests = renderView();
-   await screen.findByRole('group', { name: /^Judah/ });
+   await screen.findByRole('img', { name: /^Judah/ });
    expect([...requests].sort()).toEqual([ 'manifest.json', ...[ 'core', 'people', 'events', 'chapters' ].map(f => 'all/' + f + '.json') ].sort());
 });
 
@@ -164,11 +164,11 @@ it('keeps only lanes inside the observation margin mounted', async () => {
       const [el, callback] = [...observers][0];
       const intersect = (isIntersecting: boolean) => act(() => callback(
          [ { target: el, isIntersecting } as IntersectionObserverEntry ], {} as IntersectionObserver));
-      expect(within(el as HTMLElement).queryByRole('group')).toBeNull();
+      expect(within(el as HTMLElement).queryByRole('img')).toBeNull();
       intersect(true);
-      expect(within(el as HTMLElement).getByRole('group')).toBeInTheDocument();
+      expect(within(el as HTMLElement).getByRole('img')).toBeInTheDocument();
       intersect(false);
-      expect(within(el as HTMLElement).queryByRole('group')).toBeNull();
+      expect(within(el as HTMLElement).queryByRole('img')).toBeNull();
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
@@ -176,14 +176,14 @@ it.each([ 'core.json', 'research/index.json' ])('recovers the Regions chart afte
    const path = 'all/' + file, fail = [path];
    const requests = renderView('', fail);
    if (file === 'research/index.json') {
-      await screen.findByRole('group', { name: /^Judah/ });
+      await screen.findByRole('img', { name: /^Judah/ });
       await waitFor(() => expect(idle.scheduled).toBe(true));
       await act(async () => { idle.flush(); });
    }
    expect(await screen.findByRole('alert')).toHaveTextContent(path);
    fail.pop();
    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-   await screen.findByRole('group', { name: /^Judah/ });
+   await screen.findByRole('img', { name: /^Judah/ });
    await waitFor(() => expect(requests.filter(p => p === path)).toHaveLength(2));
    expect(screen.queryByRole('alert')).toBeNull();
 });
@@ -204,7 +204,7 @@ it('keeps one lane type and one top-level region enabled', async () => {
 
 it('selects a chapter’s writer on click without opening a card', async () => {
    renderView('?win=-642..-606');
-   const lane = await screen.findByRole('group', { name: /^Judah/ });
+   const lane = await screen.findByRole('img', { name: /^Judah/ });
    const dot = within(lane).getByText('25', { selector: 'text' });
    fireEvent.pointerEnter(dot);
    expect(screen.queryByRole('dialog')).toBeNull();
@@ -248,7 +248,7 @@ it('opens a link covering the entire extended axis and retains its modern year',
 it('allows a plain wheel and zooms at the pointer on Ctrl or Command wheel', async () => {
    const listeners = watchNativeListeners();
    renderView();
-   const lane = await screen.findByRole('group', { name: /^Judah/ });
+   const lane = await screen.findByRole('img', { name: /^Judah/ });
    // Desktop listens on the well. Zoom can replace the lane SVGs, but not this host.
    const well = lane.closest('.regions-well')!.firstElementChild!;
    await waitForNativeListener(listeners, well, 'wheel');
@@ -280,7 +280,7 @@ it('writes a king’s short name in his kingdom’s row, the full name in the ti
    const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
    const period = { ...king.periods[0], regions: [ 'judah' ], of: 'kingdom-of-judah' };
    renderView('', undefined, { 'all/people.json': { people: [ { ...king, short: { en: 'Nebby', it: 'Nebby' }, scope: 'bible', periods: [period] } ] } });
-   const lane = await screen.findByRole('group', { name: /^Judah ·/ });
+   const lane = await screen.findByRole('img', { name: /^Judah ·/ });
    const mark = lane.querySelector('g.regions-king')!;
    expect(mark.querySelector('text')).toHaveTextContent(/^Nebby$/);
    expect(mark.querySelector('title')).toHaveTextContent(/^Nebuchadnezzar/);
@@ -302,7 +302,7 @@ it('labels a secular reign and its alternative in the king tooltip, period list 
    renderView('?sel=nebuchadnezzar', undefined, {
       'all/people.json': { people: [{ ...king, periods: [reign] }] },
    });
-   const lane = await screen.findByRole('group', { name: /^Judah/ });
+   const lane = await screen.findByRole('img', { name: /^Judah/ });
    const title = within(lane).getByText(/^Nebuchadnezzar ·/, { selector: 'title' });
    const period = within(screen.getByRole('article')).getByText('reigned', { selector: 'li span' }).closest('li')!;
    fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
@@ -357,12 +357,12 @@ it('lists every person whatever the window, loading the minor people when idle (
 
 it('a failed idle load of the minor people shows the inline error above a working chart, with retry', async () => {
    renderView('', [ 'all/people-minor.json' ]);
-   expect(await screen.findByRole('group', { name: /^Judah ·/ })).toBeInTheDocument();
+   expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
    await waitFor(() => expect(idle.scheduled).toBe(true));
    await act(async () => { idle.flush(); });
    expect(await screen.findByRole('button', { name: /retry|try again/i })).toBeVisible();
    // The chart and its controls are still there.
-   expect(screen.getByRole('group', { name: /^Judah ·/ })).toBeInTheDocument();
+   expect(screen.getByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
    expect(screen.getByRole('heading', { name: /^All people/ })).toBeVisible();
 });
 
@@ -384,7 +384,7 @@ it('gives each person row two roles at most, "World history" for a world figure,
 
 it('desktop: a click on an event selects it and opens its passages in the first panel, with Close (R2-24)', async () => {
    renderView('?win=-700..-500');
-   const marker = await screen.findByRole('button', { name: 'Fall of Babylon' });
+   const marker = await screen.findByRole('button', { name: /^Fall of Babylon/ });
    fireEvent.click(marker);
    expect(window.location.search).toContain('sel=fall-of-babylon');
    expect(await screen.findByRole('heading', { name: /Fall of Babylon/, level: 2 })).toBeVisible();
@@ -405,20 +405,20 @@ it('shows unknown and approximate life dates alongside the activity sparkline', 
 it('shows the pending mark and removed-link count in All people and keyboard-accessible event details', async () => {
    const daniel = people.people.find(p => p.id === 'daniel')!;
    const event = events.events.find(e => e.id === 'fall-of-babylon')!;
-   renderView('', undefined, {
+   renderView('?win=-560..-535', undefined, {
       'all/people.json': { people: [{ ...daniel, unverifiedLinks: 2 }] },
-      'all/events.json': { events: [{ ...event, unverifiedLinks: 1 }] },
+      'all/events.json': { events: [{ ...event, title: { en: 'Fall of Babylon ' + 'with a very long event title '.repeat(24) }, unverifiedLinks: 1 }] },
    });
    const list = await screen.findByRole('list', { name: /All people/ });
-   const row = within(list).getByRole('listitem');
+   const row = within(list).getByRole('button', { name: /^Daniel/ }).closest('[role=listitem]');
    expect(row).toHaveTextContent('to be verified');
    expect(row).toHaveTextContent('2 links not yet verified');
-   const marker = screen.getByRole('button', { name: 'Fall of Babylon' });
+   const marker = screen.getByRole('button', { name: /^Fall of Babylon/ });
    act(() => marker.focus());
    fireEvent.pointerEnter(marker);
    expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.click(marker);
-   const detail = screen.getByRole('dialog', { name: 'Fall of Babylon' });
+   const detail = screen.getByRole('dialog', { name: /^Fall of Babylon/ });
    expect(detail).not.toHaveTextContent('539 B.C.E.');
    expect(detail).toHaveTextContent('to be verified');
    expect(detail).toHaveTextContent('1 link not yet verified');
@@ -442,7 +442,7 @@ it('a bar whose name did not fit opens the card on click, without a native title
    const kings = [ 0, 1, 2, 3, 4, 5 ].map(i => ({ ...king, id: `king-${i}`, name: { en: `King Number ${i}`, it: `Re numero ${i}` }, scope: 'bible',
       periods: [ { ...king.periods[0], regions: [ 'judah' ], of: 'kingdom-of-judah', when: span(-700 + i * 4, -697 + i * 4) } ] }));
    renderView('', undefined, { 'all/people.json': { people: kings } });
-   await screen.findByRole('group', { name: /^Judah ·/ });
+   await screen.findByRole('img', { name: /^Judah ·/ });
    const bars = [ ...document.querySelectorAll('g.regions-period, g.regions-king') ];
    const bare = bars.find(bar => ![...bar.children].some(child => child.matches('text, title')))!;
    expect(bare).toBeTruthy();
@@ -451,12 +451,14 @@ it('a bar whose name did not fit opens the card on click, without a native title
    expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.click(bare);
    expect(window.location.search).toContain('sel=king-');
-   const card = await screen.findByRole('dialog');
+   const card = screen.getByRole('dialog');
    expect(card.querySelector('strong')!.textContent).not.toBe('');
    expect(card).toHaveTextContent(/B\.C\.E\.|C\.E\./);
    fireEvent.click(within(card).getByRole('button', { name: 'Close' }));
    expect(card).not.toBeInTheDocument();
    expect(window.location.search).toContain('sel=king-');
+   fireEvent.click(bare);
+   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
 it('on touch the contemporaries header says how to set the year, not that it follows the pointer (design M-5)', async () => {
@@ -484,7 +486,7 @@ it('narrow: the controls move to the filters sheet and the zoom bar sits under t
    mockMedia([ NARROW ]);
    try {
       renderView('?win=-700..-500');
-      await screen.findByRole('group', { name: /^Judah/ });
+      await screen.findByRole('img', { name: /^Judah/ });
       expect(screen.queryByRole('group', { name: 'Lanes' })).toBeNull();
       const zoomIn = screen.getByRole('button', { name: 'Zoom in' });
       const chart = screen.getByRole('region', { name: /^Regions and people: scroll sideways/ });
@@ -560,7 +562,7 @@ it('lays the chart out at the host width, which is the natural 1110 in scroll mo
       get(this: Element) { return this.classList.contains('tl-chart-host') ? 1110 : 313; } });
    try {
       renderView('?win=-700..-500');
-      const lane = await screen.findByRole('group', { name: /^Babylonia/ });
+      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
       const height = Number(lane.getAttribute('viewBox')!.split(' ')[3]);
       const hit = screen.getByRole('button', { name: 'Fall of Babylon' });
       expect(parseFloat(hit.style.height)).toBeCloseTo(13 / height * 100, 3);
@@ -585,7 +587,7 @@ it('narrow: a tap on a chapter dot opens the chapter in the sheet, with a row th
    mockMedia([ NARROW, '(pointer: coarse)' ]);
    try {
       renderView('?win=-642..-606');
-      const lane = await screen.findByRole('group', { name: /^Judah/ });
+      const lane = await screen.findByRole('img', { name: /^Judah/ });
       fireEvent(within(lane).getByText('25', { selector: 'text' }), new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
       expect(window.location.search).not.toContain('sel=');
       const sheet = await screen.findByRole('dialog', { name: 'Chapter' });
@@ -612,12 +614,12 @@ it('keeps the selected person’s exact years and the flag caption on separate r
    }
 });
 
-it('narrow: a tap on a person bar selects them and opens the sheet', async () => {
+it('narrow: a mouse click on a person bar selects them and opens the sheet', async () => {
    mockMedia([ NARROW ]);
    try {
       renderView('?win=-700..-500');
-      const lane = await screen.findByRole('group', { name: /^Babylonia/ });
-      fireEvent(within(lane).getByText(/^Daniel ·/, { selector: 'title' }).parentElement!, new PointerEvent('click', { bubbles: true, pointerType: 'touch' }));
+      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
+      fireEvent.click(within(lane).getByText(/^Daniel ·/, { selector: 'title' }).parentElement!);
       expect(window.location.search).toContain('sel=daniel');
       const sheet = await screen.findByRole('dialog', { name: 'Person' });
       expect(await within(sheet).findByRole('heading', { name: 'Daniel' })).toBeVisible();
@@ -667,24 +669,26 @@ it('narrow: a tap resolves by distance to the diamonds; coincident diamonds open
       const first = events.events.find(event => event.id === 'fall-of-babylon')!;
       const second = { ...first, id: 'second-event', title: { en: 'Second event', it: 'Secondo evento' } };
       renderView('?win=-700..-500', undefined, { 'all/events.json': { events: [ ...events.events, second ] } });
-      const lane = await screen.findByRole('group', { name: /^Babylonia/ });
+      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
       // jsdom lays the lane out at 0×0, so the drawing maps 1:1 to client px.
       const [ x, y ] = /^M([\d.]+) ([\d.]+)/.exec(within(lane).getAllByText('Fall of Babylon')[0].parentElement!.querySelector('path')!.getAttribute('d')!)!
          .slice(1).map(Number);
       const hit = screen.getByRole('button', { name: 'Fall of Babylon' });
       // Unlabelled on touch: centred on its diamond.
-      fireEvent(hit, new PointerEvent('click', { bubbles: true, pointerType: 'touch', detail: 1, clientX: x + 4, clientY: y + 3.4 }));
+      fireEvent.pointerDown(hit, { pointerType: 'touch' });
+      fireEvent.click(hit, { detail: 1, clientX: x + 4, clientY: y + 3.4 });
       expect(await screen.findByRole('dialog', { name: '2 entries here' })).toBeVisible();
       fireEvent.click(screen.getByRole('button', { name: 'Close' }));
       // The same button, tapped far from both diamonds: only its own event.
-      fireEvent(hit, new PointerEvent('click', { bubbles: true, pointerType: 'touch', detail: 1, clientX: x + 60, clientY: y + 3.4 }));
+      fireEvent.pointerDown(hit, { pointerType: 'touch' });
+      fireEvent.click(hit, { detail: 1, clientX: x + 60, clientY: y + 3.4 });
       expect(await screen.findByRole('dialog', { name: 'Event' })).toBeVisible();
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
 it('shows a live pointer year and persists it once on leaving the chart', async () => {
    renderView('?year=-600&win=-800..-400');
-   const svg = await screen.findByRole('group', { name: /^Judah/ });
+   const svg = await screen.findByRole('img', { name: /^Judah/ });
    const host = svg.closest('.regions-chart')!;
    vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 300));
    fireEvent.pointerMove(host, { pointerType: 'mouse', clientX: 623 });
@@ -699,7 +703,7 @@ it('shows a live pointer year and persists it once on leaving the chart', async 
 it('a compressed lane expands on click without showing a card (R2-11)', async () => {
    renderView('?win=-700..-500');
    fireEvent.click(await screen.findByRole('button', { name: 'Collapse Judah' }));
-   const lane = await screen.findByRole('group', { name: /^Judah/ });
+   const lane = await screen.findByRole('img', { name: /^Judah/ });
    vi.spyOn(lane, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 40));
    const strip = lane.querySelector('g.regions-hit > rect[fill="transparent"]')!;
    fireEvent.pointerMove(strip, { pointerType: 'mouse', clientX: 152, clientY: 20 });
@@ -711,15 +715,19 @@ it('a compressed lane expands on click without showing a card (R2-11)', async ()
 
 it('narrow: the flag has no caption, the year is read at the left edge, and dragging the flag pins a new year (R2-4)', async () => {
    mockMedia([ NARROW, '(pointer: coarse)' ]);
+   const listeners = vi.spyOn(SVGElement.prototype, 'addEventListener');
    try {
       renderView('?year=-600&win=-800..-400');
-      const svg = await screen.findByRole('group', { name: /^Judah/ });
+      const svg = await screen.findByRole('img', { name: /^Judah/ });
       const host = svg.closest('.regions-chart')!;
       vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 300));
       const axis = document.querySelector('.regions-axis')!;
       expect(axis).toHaveAttribute('data-bare');
       expect(axis.querySelector('.tl-year-readout')).toHaveTextContent(`Year · ${formatYear(-600, 'en')}`);
       const hit = axis.querySelector('.tl-year-flag-hit')!;
+      // A rendered handle is not yet a drag target until its native passive effect attaches.
+      await waitFor(() => expect(listeners.mock.calls.some(([event], i) =>
+         event === 'pointerdown' && listeners.mock.contexts[i] === hit)).toBe(true));
       fireEvent.pointerDown(hit, { clientX: 623, button: 0, pointerId: 1 });
       fireEvent.pointerMove(hit, { clientX: 860, pointerId: 1 });
       fireEvent.pointerUp(hit, { clientX: 860, pointerId: 1 });
@@ -737,7 +745,7 @@ function touch(host: Element, type: string, xs: number[]) {
 }
 
 async function pinchHost(listeners: ReturnType<typeof watchNativeListeners>) {
-   const chart = await screen.findByRole('group', { name: /^Judah/ });
+   const chart = await screen.findByRole('img', { name: /^Judah/ });
    const host = chart.closest('.regions-chart')!;
    vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 400));
    await waitForNativeListener(listeners, host, 'touchmove');
@@ -762,7 +770,7 @@ it('previews a pinch in the drawing without rerendering controls or changing the
    const rows = () => [...screen.getByRole('table').querySelectorAll('tr')].map(row => row.textContent);
    const originalRows = rows();
    const renders = regionShellRender.mock.calls.length;
-   const drawing = () => screen.getByRole('group', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
+   const drawing = () => screen.getByRole('img', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
    const before = drawing();
 
    await previewPinch(host);
@@ -783,7 +791,7 @@ it('keeps collapsed touch lanes 44px tall through a sampled pinch preview', asyn
    const open = screen.queryByRole('button', { name: 'Collapse Judah' });
    if (open) await act(async () => { fireEvent.click(open); });
    const rowHeight = () => screen.getByRole('button', { name: 'Expand Judah' }).parentElement!.style.getPropertyValue('--lane-hit-h');
-   const drawing = () => screen.getByRole('group', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
+   const drawing = () => screen.getByRole('img', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
    expect(rowHeight()).toBe('min(var(--tap-min), 44px)');
    const before = drawing();
 
@@ -794,4 +802,38 @@ it('keeps collapsed touch lanes 44px tall through a sampled pinch preview', asyn
    expect(rowHeight()).toBe('min(var(--tap-min), 44px)');
    await act(async () => { touch(host, 'touchend', []); });
    expect(window.location.search).not.toContain(initialWindow);
+});
+
+it('selects a fully drawn event without a card even when review and unverified links are present', async () => {
+   const event = events.events.find(e => e.id === 'fall-of-babylon')!;
+   renderView('?win=-560..-535', undefined, {
+      'all/events.json': { events: [{ ...event, review: 'pending', unverifiedLinks: 1 }] },
+   });
+   const mark = await screen.findByRole('button', { name: 'Fall of Babylon' });
+   expect(document.querySelector('[data-event-diamond="fall-of-babylon"] + text')).toHaveTextContent('Fall of Babylon');
+   expect(mark.tabIndex).toBe(0);
+   fireEvent.click(mark);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(await screen.findByRole('heading', { name: 'Fall of Babylon' })).toBeVisible();
+   expect(window.location.search).toContain('sel=fall-of-babylon');
+});
+
+it.each([false, true])('shows an unlabelled group card without replacing a selection or adding a tab stop (narrow: %s)', async narrow => {
+   if (narrow) mockMedia([NARROW]);
+   const group = core.groups.find(g => g.id === 'kingdom-of-judah')!;
+   renderView('?sel=daniel&win=-700..-500', undefined, {
+      'all/core.json': { ...core, groups: core.groups.map(g => g === group
+         ? { ...g, short: null, when: span(-650, -649) } : g) },
+   });
+   const lane = await screen.findByRole('img', { name: /^Judah ·/ });
+   const bar = lane.querySelector('[data-group="kingdom-of-judah"]')!;
+   expect(bar).not.toHaveAttribute('tabindex');
+   expect(bar.querySelector('text')).toBeNull();
+   fireEvent.click(bar);
+   const card = screen.getByRole('dialog', { name: 'Kingdom of Judah' });
+   expect(card).toHaveTextContent('Kingdom of Judah');
+   expect(within(card).queryByRole('link')).toBeNull();
+   expect(window.location.search).toContain('sel=daniel');
+   fireEvent.click(within(card).getByRole('button', { name: 'Close' }));
+   expect(lane).toHaveFocus();
 });

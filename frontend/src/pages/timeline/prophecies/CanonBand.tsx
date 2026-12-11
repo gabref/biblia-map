@@ -13,7 +13,7 @@ import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { zoomAnchor, type AnchorScale } from '../../../timeline/scale/windows';
 import { ChartScroll, laneLabelStyle, useChartScroll, useDrawnWidth, type ChartScrollScale } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
-import { ChartCard, isTouchClick, markAnchor, markButton, useChartCard } from '../../../timeline/ui/ChartCard';
+import { ChartCard, markAnchor, useChartCard, useChartPointer } from '../../../timeline/ui/ChartCard';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
@@ -56,14 +56,17 @@ export function CanonBand({ store, selected, onSelect }: {
    const start = Math.round(drawn[0]), end = start + span;
    const window: ChartWindow = [start, end];
    const chart = useChartScroll();
-   const drawing = chart.host, cards = useChartCard<{ chapter: Chapter; selected: string | null; link: boolean }>();
+   const drawing = chart.host;
+   const { isTouchClick, ...pointer } = useChartPointer();
+   const cards = useChartCard<{ chapter: Chapter; selected: string | null; link: boolean }>(position,
+      item => item.selected === selected);
    /**
     * The drawing's width in viewBox units: BAND.W, or the box's own width where that is narrower (font-aware layout), so
     * the 11-unit text prints at 11 px or more; the band (`bw`) gives up the difference, the gutter keeps its width.
     */
    const { width: W } = useDrawnWidth(() => chart.api.current?.scroller ?? null, BAND.W);
    const bw = bandWidth(W);
-   const lastClick = useRef<{ chapter: string; prophecy: string } | null>(null);
+   const lastClick = useRef<{ chapter: string; prophecy: string | null } | null>(null);
    function move(a: number, size: number) {
       cards.close();
       const left = Math.max(0, Math.min(count - size, a));
@@ -130,21 +133,21 @@ export function CanonBand({ store, selected, onSelect }: {
    const firstChapter = visible[0], last = visible.at(-1);
    const label = full || !firstChapter || !last ? t('timeline.prophecies.bandAll') :
       chapterName(firstChapter.id, store, locale) + '–' + (firstChapter.book === last.book ? last.chapter : chapterName(last.id, store, locale));
-   function selectChapter(ch: Chapter, point: [number, number], e: React.MouseEvent<SVGElement>) {
+   function selectChapter(ch: Chapter, e: React.MouseEvent<SVGElement>) {
       if (gesture.dragged()) return;
       const previous = lastClick.current;
-      const i = previous?.chapter === ch.id && previous.prophecy === selected ? ch.prophecies.indexOf(selected) + 1 : 0;
+      const same = previous?.chapter === ch.id && previous.prophecy === selected;
+      const i = same && selected ? ch.prophecies.indexOf(selected) + 1 : 0;
       const next = store.get(ch.prophecies[i % ch.prophecies.length]);
       const prophecy = next?.kind === 'prophecy' ? next.row : null;
-      if (prophecy) {
-         lastClick.current = { chapter: ch.id, prophecy: prophecy.id };
-         onSelect(prophecy);
-      }
-      if (!isTouchClick(e) && (ch.writers.length || ch.writersLabel || ch.prophecies.length)) {
-         cards.open({ chapter: ch, selected: prophecy?.id ?? selected, link: !!prophecy }, markAnchor(e.currentTarget, point));
+      const nextSelection = prophecy?.id ?? selected;
+      lastClick.current = { chapter: ch.id, prophecy: nextSelection };
+      if (prophecy) onSelect(prophecy);
+      if (!isTouchClick(e) && (!same || nextSelection !== selected) && (ch.writers.length || ch.writersLabel || ch.prophecies.length)) {
+         cards.open({ chapter: ch, selected: nextSelection, link: !!prophecy }, markAnchor(e.currentTarget));
       }
    }
-   const card = cards.card?.item.selected === selected ? cards.card : null;
+   const { card } = cards;
    const chapter = card?.item.chapter;
    const title = t('timeline.prophecies.bandTitle');
    const tableRows = useMemo(() => visible.map(ch => ({
@@ -183,7 +186,7 @@ export function CanonBand({ store, selected, onSelect }: {
             const color = chapterColor(ch.book);
             return <g key={ch.id} data-chapter={ch.id} className={ch.prophecies.length ? 'pf-pick' : undefined}
                ref={el => { if (el) markNodes.current.set(ch.id, el); else markNodes.current.delete(ch.id); }}
-               {...markButton(chapterName(ch.id, store, locale), e => actions.current(ch, point, e))}>
+               onClick={e => actions.current(ch, e)}>
                <rect x={x} y={BAND.BY} width={Math.max(0.5, width - 1)} height={BAND.BH} fill={color} />
                {width > textWidth(String(ch.chapter)) + 6 && <text className="pf-ch-number" x={x + width / 2}
                   y={BAND.BY + 17} textAnchor="middle">{ch.chapter}</text>}
@@ -211,7 +214,7 @@ export function CanonBand({ store, selected, onSelect }: {
       {!narrow && <>{zoomBar}<small>{t(coarse ? 'timeline.prophecies.bandNoteTouch' : 'timeline.prophecies.bandNote')}</small></>}
       <ChartScroll ref={chart.api} width={W} label={title} scale={scale} window={window}
          hostProps={{ className: 'pf-drawing pf-band' }}>
-         <svg viewBox={`0 0 ${W} ${BAND.H}`} role="group" aria-label={summary}>
+         <svg viewBox={`0 0 ${W} ${BAND.H}`} role="img" aria-label={summary} {...pointer}>
             <g pointerEvents="none">
          {dateLabels.map(tick => <g key={tick.year} data-kind={tick.kind}>
             {/* A range (a "between" date, or selected years a line apart) is a light band, never one exact year. */}
@@ -236,7 +239,7 @@ export function CanonBand({ store, selected, onSelect }: {
          <div className="tl-lane-labels">{dateLabels.map(tick => <span key={tick.year} className="tl-lane-label" aria-hidden="true"
             style={laneLabelStyle(BAND.FY + (tick.labelY ?? tick.x) - 8, W)}>{gutterText(tick)}</span>)}</div>
          {card && chapter && <ChartCard anchor={card.anchor} name={chapterName(chapter.id, store, locale)}
-            dialog={cards.dialog} onClose={cards.dismiss} details={card.item.link ? 'prophecy-selection-details' : undefined}>
+            dialog={cards.dialog} onClose={cards.close} detailsAbove details={card.item.link ? 'prophecy-selection-details' : undefined}>
             <strong>{chapterName(chapter.id, store, locale)}</strong>
             <span>{chapter.writers.length ? chapter.writers.map((id, i) => <Fragment key={id}>
                {i > 0 && ', '}<WriterName id={id} store={store} />

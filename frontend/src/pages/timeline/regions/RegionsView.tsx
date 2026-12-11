@@ -13,7 +13,7 @@ import { TICK_ROW_PX } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, drawnWidth, useChartScroll } from '../../../timeline/ui/ChartScroll';
-import { ChartCard, useChartCard } from '../../../timeline/ui/ChartCard';
+import { ChartCard, useChartCard, type CardAnchor } from '../../../timeline/ui/ChartCard';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet } from '../../../timeline/ui/SelectionSheet';
@@ -237,6 +237,7 @@ interface DrawingProps {
    /** The `sel` of the URL, whatever its kind: the phone chart scrolls it into view (design review I-5). */
    revealId: string | null;
    span: number;
+   pageNarrow: boolean;
    narrow: boolean;
    touch: boolean;
    chartWidth: number;
@@ -252,7 +253,7 @@ interface DrawingProps {
    commitYear(year?: number): void;
    setPinned(pinned: boolean): void;
    onVisible(range: WindowRange | null): void;
-   onSelect(id: string, tap?: boolean): void;
+   onSelect(id: string): void;
    onToggle(id: string): void;
    onEvents(ids: string[]): void;
    onChapter(id: string): void;
@@ -267,13 +268,13 @@ interface DrawingProps {
 
 /** A sampled pinch redraws only the drawing, not the surrounding controls, table or panels. */
 function RegionsDrawing({ chart, window: committed, scale: committedScale, makeScale, layoutPreview,
-   families: committedFamilies, bounds, store, span, narrow, touch, chartWidth, viewWidth, year, pinned, yearSource, yearKey,
+   families: committedFamilies, bounds, store, span, narrow, pageNarrow, touch, chartWidth, viewWidth, year, pinned, yearSource, yearKey,
    selectedId, revealId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect: select, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header, zoomSink }: DrawingProps) {
    const t = useT(), locale = useLocale();
    // A phone shows a part of the drawing: on load and when the selection changes from outside the chart (a list, the
    // URL), it scrolls the selected mark, else the year flag, into the middle. A mark tapped in the chart stays put.
    const picked = useRef<string | null>(null);
-   const onSelect = useCallback((id: string, tap?: boolean) => { picked.current = id; select(id, tap); }, [select]);
+   const onSelect = useCallback((id: string) => { picked.current = id; select(id); }, [select]);
    const revealX = useRef<number | null>(null);
    revealX.current = (revealId ? entryMarkX(committedFamilies, revealId) : null) ?? (revealId ? null : committedScale.x(year));
    const revealed = useRef(false);
@@ -304,10 +305,17 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       return regionTicks(scale, locale, axis, axisDrawing)
          .map(tick => tick.row && tick.row > rows ? { ...tick, row: rows } : tick);
    }, [scale, committedScale, committedTicks, locale, axis, axisDrawing, header]);
-   const cards = useChartCard<RegionCard>();
-   const { open: openCard, close: closeCard } = cards;
-   useEffect(closeCard, [closeCard, committed?.[0], committed?.[1]]);
-   const card = cards.card?.item.id === revealId ? cards.card : null;
+   // Compare the opened view with the current one. A mount effect can flush after an early click
+   // and erase a card even though the window never changed.
+   const cards = useChartCard<RegionCard & { selection: string | null }>(formatWindow(committed),
+      item => (!pageNarrow || !!item.cardOnly) && item.selection === revealId);
+   const { open, close: closeCard, card } = cards;
+   const selectionAtClick = useCommittedRef(revealId);
+   const openCard = useCallback((item: RegionCard, anchor: CardAnchor) => {
+      if (item.cardOnly || item.id !== selectionAtClick.current) {
+         open({ ...item, selection: item.cardOnly ? selectionAtClick.current : item.id }, anchor);
+      }
+   }, [open, selectionAtClick]);
    const canPan = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: viewWidth, window: committed, bounds, pinchPreview,
       onWindow: changeWindow, onStart: closeCard, canPan: () => canPan.current, fullWindow: bounds, zoomFromFull: false, zoomRange }, narrow);
@@ -334,9 +342,9 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       const touchesSelection = selectedId && (family.connections.some(c => c.person.id === selectedId) ||
          family.rows.some(row => row.chapters.some(({ chapter }) => chapter.writers.includes(selectedId))
             || row.kings.some(k => k.person.id === selectedId) || row.periods.some(p => p.person.id === selectedId)));
-      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks, yearSource, yearKey, year, viewWidth }}
+      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, pageNarrow, touch, onSelect, onToggle, onEvents, onChapter, ticks, yearSource, yearKey, year, viewWidth }}
          openCard={openCard} selected={touchesSelection ? selectedId : null} />;
-   }), [families, store, scale, span, selectedId, openCard, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks, yearSource, yearKey, year, viewWidth]);
+   }), [families, store, scale, span, selectedId, openCard, narrow, pageNarrow, touch, onSelect, onToggle, onEvents, onChapter, ticks, yearSource, yearKey, year, viewWidth]);
    // The flag can be dragged on phones, touch screens and when the year is pinned (R2-4); on desktop in follow mode its
    // handle would sit under the pointer. A drag pins the year; the URL follows once the drag rests.
    const dragCommit = useRef(0);
@@ -399,8 +407,8 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
          </svg>}
          <RegionsCursor {...{ scale, year, pinned, chartWidth, viewWidth, yearSource, yearKey }} />
       </div>
-      {card && <ChartCard anchor={card.anchor} name={card.item.name} dialog={cards.dialog} onClose={cards.dismiss}
-         details="regions-selection-details">{card.item.body}</ChartCard>}
+      {card && <ChartCard anchor={card.anchor} name={card.item.name} dialog={cards.dialog} onClose={closeCard}
+         details={card.item.cardOnly ? undefined : 'regions-selection-details'}>{card.item.body}</ChartCard>}
    </ChartScroll>
    </>;
 }
@@ -614,15 +622,15 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       zoomWindow(from ?? full, factor, clampYear(value, range), bounds);
    function select(id: string | null) { setViewParams({ sel: id }); }
    // A mark in the chart: the inline panel fills in; when narrow the selection sheet opens over the chart (4.5).
-   function selectMark(id: string, tap?: boolean) {
+   function selectMark(id: string) {
       select(id);
-      if (narrow && tap) setSheet({ kind: 'person' });
+      if (narrow) setSheet({ kind: 'person' });
    }
    const visible = useRef<((range: WindowRange | null) => void) | null>(null);
    const returnFocus = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return chart.api.current?.scroller ?? null; } }), [chart.api]);
    const setCollapsed = (next: ReadonlySet<string>) => { setManual(next); setManualKey(windowKey); };
    const actions = useCommittedRef({ selectMark, setCollapsed, collapsed });
-   const onSelect = useCallback((id: string, tap?: boolean) => actions.current.selectMark(id, tap), [actions]);
+   const onSelect = useCallback((id: string) => actions.current.selectMark(id), [actions]);
    const onToggle = useCallback((id: string) => actions.current.setCollapsed(toggle(actions.current.collapsed, id)), [actions]);
    const onEvents = useCallback((ids: string[]) => setSheet({ kind: 'events', ids, picked: ids.length === 1 ? ids[0] : null }), []);
    const onChapter = useCallback((chapter: string) => setSheet({ kind: 'chapter', id: chapter }), []);
@@ -639,7 +647,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          <div ref={well}>
             <RegionsStrip visible={visible} segments={segments} window={win} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
             <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
-               {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, revealId: id, span, narrow: scroll, touch, chartWidth, viewWidth, year,
+               {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, revealId: id, span, narrow: scroll, pageNarrow: narrow, touch, chartWidth, viewWidth, year,
                   pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header, zoomSink }} />
          </div>
          {narrow && <div className="regions-under">
@@ -662,7 +670,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
                { key: 'region', label: t('timeline.kind.region') }, { key: 'from', label: t('timeline.regions.from') }, { key: 'to', label: t('timeline.regions.to') },
                { key: 'alternatives', label: t('timeline.entry.altDating') } ]} />
       </section>
-      <PersonPanels store={store} params={params} person={selected} event={selection.entry?.kind === 'event' || selection.entry?.kind === 'group' ? selection.entry : null} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} touch={touch} select={select} step={step}
+      <PersonPanels store={store} params={params} person={selected} event={selection.entry?.kind === 'event' ? selection.entry : null} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} touch={touch} select={select} step={step}
          message={t(!id ? 'timeline.regions.pickPerson' : selection.status === 'loading' ? 'timeline.loading' : 'timeline.notShown')} />
       <SelectionSheet open={!!sheet} onClose={() => setSheet(null)} returnFocus={returnFocus}
          title={!sheet || sheet.kind === 'person' ? t('timeline.kind.person') : sheet.kind === 'chapter' ? t('timeline.kind.chapter')

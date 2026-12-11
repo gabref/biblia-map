@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { clearTimelineCache } from '../data/loader';
 import { readyStore } from '../__fixtures__/testing';
-import { isTouchClick } from './ChartCard';
+import { useChartPointer } from './ChartCard';
 import { SelectionPanel } from './SelectionPanel';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from './SelectionSheet';
 
@@ -92,10 +92,15 @@ it('focuses returnFocus when the sheet closes', () => {
 
 it('distinguishes a touch selection from mouse, pen or keyboard activation', () => {
    const tap = vi.fn();
-   render(<button onClick={e => tap(isTouchClick(e))}>Mark</button>);
+   function Mark() {
+      const { isTouchClick, ...pointer } = useChartPointer();
+      return <button {...pointer} onClick={e => tap(isTouchClick(e))}>Mark</button>;
+   }
+   render(<Mark />);
    const mark = screen.getByRole('button', { name: 'Mark' });
    for (const pointerType of ['touch', 'mouse', 'pen', '']) {
-      fireEvent(mark, new PointerEvent('click', { bubbles: true, pointerType }));
+      if (pointerType) fireEvent.pointerDown(mark, { pointerType });
+      fireEvent.click(mark);
    }
    expect(tap.mock.calls).toEqual([[true], [false], [false], [false]]);
 });

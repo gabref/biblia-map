@@ -131,9 +131,9 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
    }
    function toggle(id: string) { setIsolated(active === id ? null : id); }
    // Narrow: a tap on a fulfilment selects it and opens the sheet, so it isolates rather than toggles.
-   function hit(h: Hit, tap?: boolean) {
+   function hit(h: Hit) {
       if (mode === 'conv') select(h.prophecy);
-      else if (narrow && tap) setIsolated(h.fulfilment.id);
+      else if (narrow) setIsolated(h.fulfilment.id);
       else toggle(h.fulfilment.id);
    }
    const zoneToggles = <ZoneToggles filters={filters} onFilters={setFilters} />;

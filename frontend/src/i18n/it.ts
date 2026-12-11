@@ -801,6 +801,7 @@ export const it: Messages = {
    'timeline.view.main.title': 'Scritto → riferito a',
    'timeline.card.close': 'Chiudi',
    'timeline.card.details': 'Dettagli sotto ↓',
+   'timeline.card.detailsAbove': 'Dettagli sopra ↑',
    'timeline.view.main.description': 'In alto quando fu scritto ogni capitolo; in basso il tempo di cui parla, con i nomi degli eventi subito sotto la linea. Passa sopra un capitolo, oppure clicca un evento o un anno per vedere chi ne parla.',
    'timeline.view.main.descriptionTouch': 'In alto quando fu scritto ogni capitolo; in basso il tempo di cui parla, con i nomi degli eventi subito sotto la linea. Tocca un capitolo, un evento o un anno per vedere chi ne parla.',
    'timeline.view.regions.title': 'Regioni e personaggi',

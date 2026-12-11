@@ -9,7 +9,7 @@ import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/forma
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
-import { ChartCard, isTouchClick, markAnchor, markButton, useChartCard } from '../../../timeline/ui/ChartCard';
+import { batchedMarkAnchor, ChartCard, markAnchor, useChartCard, useChartPointer } from '../../../timeline/ui/ChartCard';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
@@ -210,7 +210,13 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    // The pan-and-zoom layer: phones and touch tablets. Desktop keeps the Ctrl/⌘ + wheel spiral scale.
    const layer = useMediaQuery(SPIRAL_TOUCH) || phone;
    const [zoom, setZoom] = useState(1);
-   const cards = useChartCard<Hit>();
+   const { isTouchClick, ...pointer } = useChartPointer();
+   // Loading the prophecy titles rebuilds the layout but must not dismiss the card that requested them.
+   const positions = useCommittedRef(layout.positions);
+   const cardView = useMemo(() => ({ store, labels, zoom }), [store, labels, zoom]);
+   const cards = useChartCard<Hit>(cardView, item => 'chapter' in item
+      ? !onPick && item.id === pinnedChapter?.id && layout.positions.has(item.id)
+      : item.id === pinnedPerson);
    const { close: closeCard } = cards;
    const chapterTransform = useRef<SVGGElement>(null);
    const [hoveredPerson, setHoveredPerson] = useState<Person | null>(null);
@@ -253,9 +259,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    const resetPan = useEffectEvent(() => pan.setView(START));
    // Leaving the phone and touch layouts (rotation, a wider window) drops the pan and zoom: desktop has none.
    useEffect(() => { if (!layer) resetPan(); }, [layer]);
-   useEffect(closeCard, [closeCard, store, labels, view, zoom]);
-   const card = cards.card && ('chapter' in cards.card.item ? cards.card.item.id === pinnedChapter?.id :
-      cards.card.item.id === pinnedPerson) ? cards.card : null;
+   const { card } = cards;
    useEffect(() => {
       // The batched dots do not need the prophecy file. An open card does, so it can name the prophecies.
       if (card && 'chapter' in card.item && card.item.prophecies.length) {
@@ -303,13 +307,14 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
       setHoveredPerson(item && 'born' in item ? item : null);
    }
 
-   function selectChapter(mark: Chapter, tap: boolean, trigger?: SVGElement) {
+   function selectChapter(mark: Chapter, tap: boolean) {
       setViewParams({ pin: mark.id });
-      if (tap) onPick?.('chapter', mark.id);
+      onPick?.('chapter', mark.id);
       onHover(undefined);
       const point = layout.positions.get(mark.id);
-      if (!tap && point && (mark.writers.length || mark.writersLabel || mark.prophecies.length)) {
-         cards.open(mark, markAnchor(trigger ?? chapterTransform.current!, point));
+      if (!tap && !onPick && mark.id !== pinnedChapter?.id && point && chapterTransform.current &&
+         (mark.writers.length || mark.writersLabel || mark.prophecies.length)) {
+         cards.open(mark, batchedMarkAnchor(chapterTransform.current, () => positions.current.get(mark.id), 3));
       }
    }
    function selectPerson(person: Person, e: React.MouseEvent<SVGElement>) {
@@ -319,10 +324,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
       onPerson(active ? null : person.id);
       hover(null);
       if (!active && !isTouchClick(e)) {
-         // People are drawn as arcs without text labels. Use an actual point on the arc, not its bounding-box centre.
-         const path = e.currentTarget.querySelector('path');
-         const middle = path?.getPointAtLength?.(path.getTotalLength() / 2);
-         cards.open(person, middle ? markAnchor(e.currentTarget, [middle.x, middle.y]) : markAnchor(e.currentTarget));
+         cards.open(person, markAnchor(e.currentTarget));
       }
    }
 
@@ -351,12 +353,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    // On a phone the full labels wait for 2x and for 11px on screen (design 1.3); until then the short set and the table.
    // usePanZoom works in element pixels; the layer's transform is in viewBox units.
    const unit = box.w ? SPIRAL.W / box.w : 1;
-   const actions = useCommittedRef({ hover, selectPerson, hit });
-   // The dots share paths for performance. One roving keyboard target reaches them without adding a node per chapter.
-   const keyboardChapters = useMemo(() => [...layout.positions.keys()], [layout]);
-   const [keyboardId, setKeyboardId] = useState<string>();
-   const keyboardChapter = store.get(keyboardId ?? pinnedChapter?.id ?? keyboardChapters[0]);
-   const keyboardPoint = keyboardChapter?.kind === 'chapter' && layout.positions.get(keyboardChapter.row.id);
+   const actions = useCommittedRef({ hover, selectPerson, hit, isTouchClick });
    const eraNodes = useRef(new Map<string, SVGPathElement>());
    const personNodes = useRef(new Map<string, SVGGElement>());
    const eraLayer = useMemo(() => <g>
@@ -369,12 +366,12 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    const peopleLayer = useMemo(() => labels.has('people') && <g>{layout.arcs.map(({ person, d, edges }) =>
       <g key={person.id} data-person={person.id} data-pinned={false} fill="none" stroke="var(--spiral-person-stroke, var(--ink-2))"
          ref={el => { if (el) personNodes.current.set(person.id, el); else personNodes.current.delete(person.id); }}
-         {...markButton(txt(person.name, locale), e => {
+         onClick={e => {
             const svg = e.currentTarget.ownerSVGElement;
             // Where a chapter lies on the arc, a pointer still picks the chapter first.
-            if (e.detail && svg && actions.current.hit(svg, e.clientX, e.clientY, (e.nativeEvent as PointerEvent).pointerType)) return;
+            if (e.detail && svg && actions.current.hit(svg, e.clientX, e.clientY, actions.current.isTouchClick(e) ? 'touch' : undefined)) return;
             actions.current.selectPerson(person, e);
-         })}
+         }}
          onPointerEnter={e => { if (e.pointerType !== 'touch') actions.current.hover(person); }}
          onPointerLeave={() => actions.current.hover(null)}>
          <path d={d} stroke="transparent" strokeWidth={7} pointerEvents="stroke" />
@@ -431,7 +428,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
       <div className="spiral-drawing" ref={setDrawing} data-zoomed={layer && view.k > 1 ? '' : undefined}
          style={layer ? { touchAction: view.k > 1 ? 'none' : 'pan-y' } : undefined}
          {...focusable && { tabIndex: 0, role: 'region', 'aria-label': regionLabel }}>
-         <svg viewBox={`0 0 ${SPIRAL.W} ${SPIRAL.H}`} role="group" aria-label={summary}
+         <svg viewBox={`0 0 ${SPIRAL.W} ${SPIRAL.H}`} role="img" aria-label={summary} {...pointer}
             style={font !== 12 ? { '--spiral-font': `${font}px` } as React.CSSProperties : undefined}
             onPointerMove={e => {
                if (e.pointerType === 'touch' || (layer && (e.buttons || pan.dragging()))) return;
@@ -447,7 +444,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
                   const id = (e.target as Element).closest('[data-era]')?.getAttribute('data-era');
                   if (id) {
                      setViewParams({ era: id });
-                     if (tap) onPick?.('era', id);
+                     onPick?.('era', id);
                   }
                   hover(null);
                }
@@ -474,22 +471,6 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
                         {showText && <text x={label[0]} y={label[1] + 4} textAnchor="middle" fill="var(--ink)">{n}</text>}
                      </g>)}
                   </g>
-                  {keyboardPoint && keyboardChapter?.kind === 'chapter' && (() => {
-                     const mark = keyboardChapter.row;
-                     const button = markButton(chapterName(mark.id, store, locale), e => {
-                        e.stopPropagation();
-                        selectChapter(mark, false, e.currentTarget);
-                     });
-                     return <circle cx={keyboardPoint[0]} cy={keyboardPoint[1]} r={6} className="spiral-keyboard-mark"
-                        fill="none" pointerEvents="none" {...button} onKeyDown={e => {
-                           const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 :
-                              e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : 0;
-                           if (!step) { button.onKeyDown(e); return; }
-                           e.preventDefault();
-                           const i = keyboardChapters.indexOf(mark.id);
-                           setKeyboardId(keyboardChapters[(i + step + keyboardChapters.length) % keyboardChapters.length]);
-                        }} />;
-                  })()}
                </g>
             </g>
          </svg>
@@ -503,7 +484,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
                onClick={() => { pan.setView(START); setZoom(1); }}><RotateCcw size={20} aria-hidden="true" /></IconButton>
          </div>}
          {card && ('chapter' in card.item
-            ? <ChartCard anchor={card.anchor} name={chapterName(card.item.id, store, locale)} dialog={cards.dialog} onClose={cards.dismiss}
+            ? <ChartCard anchor={card.anchor} name={chapterName(card.item.id, store, locale)} dialog={cards.dialog} onClose={closeCard}
                details="spiral-chapter-details">
                <strong>{chapterName(card.item.id, store, locale)}</strong>
                {(card.item.writers.length > 0 || card.item.writersLabel) &&
@@ -511,7 +492,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
                {card.item.prophecies.map((id, i) => <div key={id}>{prophecyName(id, i, store, locale)}</div>)}
                <ReviewMark review={card.item.review} /><UnverifiedLinksNote count={card.item.unverifiedLinks} />
             </ChartCard>
-            : <ChartCard anchor={card.anchor} name={txt(card.item.name, locale)} dialog={cards.dialog} onClose={cards.dismiss}>
+            : <ChartCard anchor={card.anchor} name={txt(card.item.name, locale)} dialog={cards.dialog} onClose={closeCard}>
                <strong>{txt(card.item.name, locale)}</strong><div>{personDates(card.item, locale)}</div>
             </ChartCard>)}
       </div>

@@ -8,6 +8,7 @@ import { formatRange } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import type { TimeScale } from '../../../timeline/scale/timeScale';
+import { ChartDetailsLink } from '../../../timeline/ui/ChartCard';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { markVisible, pinColors, rangeText } from './mainLayout';
@@ -40,9 +41,10 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
       {!narrow && <span>{chapter.written ? t('timeline.main.writtenOn', { date: rangeText(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>}
       {!narrow && chapter.refersTo?.map((r, i) => {
          const ref = referenceText(r, store, locale);
-         // A target with no name ("Period") shows only its dates, as on the card (design n-4).
+         // A target with no name ("Period") shows only its dates (design n-4).
          return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.named && <>{ref.name} </>}<small>{ref.date}</small></span>;
       })}
+      {pins.length > 0 && <ChartDetailsLink panelId="main-chapter-details" />}
       {!narrow && state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
          : state === 'notVerified' ? 'timeline.confidence.unverified' : 'timeline.main.notResearched')}</span>}
       {!narrow && prophecies.map(p => <AppLink key={p.id} className="main-reference main-gold" href={timelineHref('prophecies', params, [['sel', p.id]])}>

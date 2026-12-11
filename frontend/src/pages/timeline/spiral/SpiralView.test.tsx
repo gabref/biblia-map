@@ -44,7 +44,7 @@ it('shows a person’s name and dated activity only after click and keeps their 
    const chip = await screen.findByRole('button', { name: 'People' });
    expect(chip).toHaveAttribute('aria-pressed', 'false');
    fireEvent.click(chip);
-   const person = screen.getByRole('group', { name: /^Time spiral ·/ }).querySelector('[data-person="daniel"]')!;
+   const person = screen.getByRole('img', { name: /^Time spiral ·/ }).querySelector('[data-person="daniel"]')!;
    expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.pointerEnter(person);
    expect(screen.queryByRole('dialog')).toBeNull();
@@ -58,9 +58,21 @@ it('shows a person’s name and dated activity only after click and keeps their 
    expect(person).toHaveAttribute('data-pinned', 'false');
 });
 
+it('narrow: a mouse click on a person arc still shows its card, without a new sheet', async () => {
+   phone();
+   renderView();
+   fireEvent.click(await screen.findByRole('button', { name: 'Filters' }));
+   const filters = await screen.findByRole('dialog', { name: 'Filters' });
+   fireEvent.click(within(filters).getByRole('button', { name: 'People' }));
+   fireEvent.click(within(filters).getByRole('button', { name: 'Close' }));
+   const person = screen.getByRole('img', { name: /^Time spiral ·/ }).querySelector('[data-person="daniel"]')!;
+   fireEvent.click(person);
+   expect(screen.getByRole('dialog', { name: 'Daniel' })).toHaveClass('tl-pop');
+});
+
 it('requests only the first files, even for an unavailable minor pin', async () => {
    const requests = renderView('?pin=obed');
-   await screen.findByRole('group', { name: /^Time spiral ·/ });
+   await screen.findByRole('img', { name: /^Time spiral ·/ });
    expect(await screen.findByText('Not shown in this view.')).toBeVisible();
    expect([...requests].sort()).toEqual([ 'manifest.json', ...[ 'core','chapters','people','events' ].map(f => 'all/' + f + '.json') ].sort());
 });
@@ -89,7 +101,7 @@ it('keeps the pinned panel and table beside an empty chart when all checked chap
       'checked/people.json': { people: [] },
    });
    expect(await screen.findByText('Nothing verified here yet')).toBeVisible();
-   expect(screen.queryByRole('group', { name: /^Time spiral ·/ })).toBeNull();
+   expect(screen.queryByRole('img', { name: /^Time spiral ·/ })).toBeNull();
    expect(screen.getByRole('heading', { name: 'Jeremiah 25' })).toBeVisible();
    fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
    const table = within(screen.getByRole('table'));
@@ -111,7 +123,7 @@ it('includes review status and removed links in the chapter rows and era buttons
 
 it('hits batched chapter marks in a scaled SVG and keeps a pinned chapter ahead of hover', async () => {
    renderView('?pin=matthew-24');
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue(new DOMRect(80, 120, 430, 400));
    // The focus ring gives the precise position of a mark in the 860 × 800 viewBox.
    const ring = svg.querySelector('circle[stroke="var(--select)"]')!;
@@ -141,16 +153,16 @@ it('batches a dense book into one path and chooses the era containing the most c
    const sample = chapters.chapters.find(c => c.id === 'daniel-2')!;
    const dense = Array.from({ length: 1189 }, (_, i) => ({ ...sample, id: 'dense-' + i, chapter: i + 1 }));
    renderView('', { 'all/chapters.json': { chapters: dense } });
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    expect(svg.querySelectorAll('[data-chapter-marks]')).toHaveLength(1);
    expect(svg.querySelector('[data-chapter-marks]')!.getAttribute('d')?.match(/M/g)).toHaveLength(1189);
    expect(screen.getByRole('button', { name: /^Exile/ })).toHaveAttribute('aria-pressed', 'true');
-   expect(svg.querySelectorAll('[tabindex]')).toHaveLength(1);
+   expect(svg.querySelectorAll('[tabindex]')).toHaveLength(0);
 });
 
 it('clears tagged fulfilment marks on chapter change without a prophecy cache', async () => {
    const requests = renderView('?pin=jeremiah-25');
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    expect(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(1);
    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
    expect(await screen.findByRole('heading', { name: 'Jeremiah 52' })).toBeVisible();
@@ -165,7 +177,7 @@ it('shows only the highlighted chapter’s cached fulfilments and clears them on
    const alreadyLoaded = requests.length;
    window.history.replaceState(null, '', '/timeline/spiral?pin=daniel-2');
    render(<SpiralView datasetId="nwt" params={{}} />);
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    expect(screen.getByRole('link', { name: 'The statue dream' })).toHaveAttribute('href', '/timeline/prophecies?sel=statue-dream');
    expect.soft(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(4);
    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
@@ -183,7 +195,7 @@ it('fits orders eight and nine inside the future band and leaves the final slot 
    await store.load(['prophecies.json']);
    window.history.replaceState(null, '', '/timeline/spiral?pin=daniel-2');
    render(<SpiralView datasetId="nwt" params={{}} />);
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    const paths = [...svg.querySelectorAll('[data-fulfilment-mark]')].map(mark => mark.getAttribute('d'));
    const expected = [9, 7, 8].map(slot => {
       const t = 1.11 + 0.06 * (slot + 0.7) / (9 + 1.4);
@@ -194,7 +206,7 @@ it('fits orders eight and nine inside the future band and leaves the final slot 
 
 it('places round year labels where the main spiral has room, the era on the first only (S-1)', async () => {
    renderView();
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    const years = [ ...svg.querySelectorAll('text') ].map(text => text.textContent!).filter(text => /^\d+( B\.C\.E\.| C\.E\.)?$/.test(text));
    // The era on the first B.C.E. label, and on one-digit years ("2 B.C.E.", never a bare "2" by a chord number, m-7).
    expect(years.filter(text => text.endsWith('B.C.E.') && !/^\d B\.C\.E\.$/.test(text))).toHaveLength(1);
@@ -215,7 +227,7 @@ it('keeps reference numbers distinct when several rows land on the same future s
    const sample = chapters.chapters.find(c => c.id === 'daniel-2')!;
    const target = sample.refersTo![0];
    renderView('?pin=daniel-2', { 'all/chapters.json': { chapters: [{ ...sample, refersTo: [target, target] }] } });
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    // The chord numbers sit on their circles; a bare year label can read "2" too.
    const numbers = [ ...svg.querySelectorAll('circle[r="7"] + text') ];
    const points = ['1', '2'].map(n => {
@@ -251,10 +263,10 @@ function pointer(type: string, target: EventTarget, id: number, x: number, y: nu
    target.dispatchEvent(new PointerEvent(type, { bubbles: true, button: 0, pointerId: id, pointerType: kind, clientX: x, clientY: y }));
 }
 
-it('on a phone, finds the same chapter at 1x and at 2x after a pan, and opens it in the sheet', async () => {
+it('on a narrow screen, opens the chapter sheet by mouse and can pick the same chapter after touch pan and zoom', async () => {
    phone();
    renderView('?pin=matthew-24');
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    const layer = svg.querySelector('[data-pan-zoom]')!;
    const ring = svg.querySelector('circle[stroke="var(--select)"]')!;
    const [ cx, cy ] = [ Number(ring.getAttribute('cx')), Number(ring.getAttribute('cy')) ];
@@ -271,7 +283,7 @@ it('on a phone, finds the same chapter at 1x and at 2x after a pan, and opens it
    const start = onScreen();
    expect(start.k).toBe(1);
    fireEvent.click(screen.getByRole('button', { name: /Unpin Matthew 24/ }));
-   fireEvent(svg, new PointerEvent('click', { ...start, bubbles: true, pointerType: 'touch' }));
+   fireEvent.click(svg, start);
    expect(window.location.search).toContain('pin=matthew-24');
    expect(screen.getByRole('dialog', { name: 'Matthew 24' })).toHaveClass('ui-sheet');
    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
@@ -328,7 +340,7 @@ it('on a phone, merges the era list and panel into an accordion and caps its lis
 
 it('leaves plain wheel scrolling to the page and zooms only with a modifier', async () => {
    renderView();
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    const group = svg.querySelector('[data-pan-zoom] > g')!;
    const initial = group.getAttribute('transform');
    expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 100 })).toBe(true);
@@ -346,7 +358,7 @@ it('on a tablet (narrow, not a phone), caps the era lists and grows the labels s
    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(660);
    const exiles = Array.from({ length: 11 }, (_, i) => ({ ...people.people.find(p => p.id === 'daniel')!, id: 'exile-' + i }));
    renderView('?era=era-exile', { 'all/people.json': { people: exiles } });
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    // 11px on screen at 710 / 860 is 13.3 drawing units: rounded up to 14.
    await waitFor(() => expect(svg.style.getPropertyValue('--spiral-font')).toBe('14px'));
    const alive = (await screen.findByRole('heading', { name: 'Who was alive' })).parentElement!;
@@ -369,7 +381,7 @@ it('on a phone, a pinch moves with its midpoint from 1x: the content first under
    phone();
    const listeners = watchNativeListeners();
    renderView();
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    const layer = svg.querySelector('[data-pan-zoom]')!;
    const drawing = svg.parentElement!;
    await waitForNativeListener(listeners, drawing, 'pointerdown');
@@ -395,7 +407,7 @@ it('on a landscape phone the labels are sized from the measured drawing: none un
    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(242);
    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(80, 120, 260, 242));
    renderView();
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    const font = () => parseFloat(svg.style.getPropertyValue('--spiral-font') || '12');
    const k = () => Number(svg.querySelector('[data-pan-zoom]')!.getAttribute('transform')!.match(/scale\((\S+)\)/)![1]);
    const zoomIn = screen.getByRole('button', { name: 'Zoom in' });
@@ -420,7 +432,7 @@ it('on a touch tablet (under 1100px, coarse) the spiral pinches and zooms with i
    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(640);
    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(595);
    renderView();
-   const svg = await screen.findByRole('group', { name: /^Time spiral ·/ });
+   const svg = await screen.findByRole('img', { name: /^Time spiral ·/ });
    expect(svg.parentElement).toHaveStyle({ touchAction: 'pan-y' });
    expect(svg.querySelectorAll('text').length).toBeGreaterThan(0);
    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));

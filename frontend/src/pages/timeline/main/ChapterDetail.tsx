@@ -8,7 +8,6 @@ import { whenAlternatives } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
-import { ChartCard, type CardAnchor } from '../../../timeline/ui/ChartCard';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { SelectionPanel } from '../../../timeline/ui/SelectionPanel';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
@@ -19,21 +18,6 @@ import { canonSection } from '../../insights/canon';
 import type { ChapterProps } from './ChapterHeader';
 import { rangeText } from './mainLayout';
 import { referenceText } from './whoSpeaks';
-
-export function MainMarkCard({ item, anchor, store, dialog, onClose }: {
-   item: { name: string; chapter?: Chapter; unverified?: boolean }; anchor: CardAnchor; store: TimelineStore;
-   dialog: React.RefObject<HTMLDivElement | null>; onClose(): void;
-}): React.ReactElement {
-   const t = useT(), locale = useLocale();
-   const lines = (item.chapter?.refersTo ?? []).map(r => {
-      const { direction, mode, named, name, date } = referenceText(r, store, locale);
-      // A target with no name ("Period") prints only its dates (design m-7).
-      return (direction ? direction + ' ' : '') + mode + ' · ' + (named ? name + ' · ' : '') + date;
-   });
-   if (item.unverified) lines.unshift(t('timeline.main.dateNotVerified'));
-   return <ChartCard {...{ anchor, dialog, onClose, lines }} name={item.name}
-      details={item.chapter ? 'main-chapter-details' : 'main-selection-details'} />;
-}
 
 function AlternativeDates({ when }: { when: When | null }): React.ReactElement {
    const t = useT(), locale = useLocale();

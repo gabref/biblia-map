@@ -172,10 +172,10 @@ it('reports a hover or focus on a disclosure before it opens, to warm up its con
    expect(screen.queryByText('list')).toBeNull();
 });
 it('closes the chart card without changing its anchor', () => {
-   const { result } = renderHook(() => useChartCard<string>());
+   const { result } = renderHook(() => useChartCard<string>(null, () => true));
    const anchor = markAnchor(document.createElement('button'));
    act(() => result.current.open('a', anchor));
-   expect(result.current.card).toEqual({ item: 'a', anchor });
+   expect(result.current.card).toMatchObject({ item: 'a', anchor });
    act(() => result.current.close());
    expect(result.current.card).toBeNull();
 });

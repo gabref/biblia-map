@@ -6,12 +6,11 @@ import { useLocale, useT } from '../../../i18n';
 import type { Chapter } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/format/colors';
-import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { laneLabelStyle } from '../../../timeline/ui/ChartScroll';
-import { isTouchClick, markAnchor, markButton, type CardAnchor } from '../../../timeline/ui/ChartCard';
+import { markAnchor, useChartPointer, type CardAnchor } from '../../../timeline/ui/ChartCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
@@ -20,15 +19,17 @@ import { regionDate } from './regionDates';
 import { barShape, chapterDotSize, fadesEnd, fadesStart, fitText, GUTTER, stripIntensity, type FamilyLayout, type PeriodMark } from './regionsLayout';
 import type { RegionYearSource } from './regionYear';
 
-export type RegionCard = { id: string; name: string; body: React.ReactNode };
+export type RegionCard = { id: string; name: string; body: React.ReactNode; cardOnly?: boolean };
 
 interface Props {
    family: FamilyLayout; scale: TimeScale; store: TimelineStore; span: number;
    /** The drawing's width in viewBox units: VIEW_WIDTH, or the box's own width where that is narrower (font-aware layout). */
    viewWidth: number;
-   selected: string | null; openCard(item: RegionCard, anchor: CardAnchor): void; onSelect(id: string, tap?: boolean): void; onToggle(id: string): void;
+   selected: string | null; openCard(item: RegionCard, anchor: CardAnchor): void; onSelect(id: string): void; onToggle(id: string): void;
    /** Scroll mode (under 900px): lane names and their toggles are sticky HTML labels, event taps open the sheet. */
    narrow: boolean;
+   /** Whether clicking a person opens the page’s selection sheet, independently of chart scroll mode. */
+   pageNarrow: boolean;
    touch: boolean;
    /** Event marks picked by a tap (narrow, or a touch at any width): one, or every event whose hit area holds the tap. */
    onEvents(ids: string[]): void;
@@ -86,14 +87,14 @@ export const RegionLane = memo(function RegionLane(props: Props): React.ReactEle
    </div>;
 });
 
-function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect, onToggle, narrow, touch, onEvents, onChapter, ticks: axisTicks,
+function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect, onToggle, narrow, pageNarrow, touch, onEvents, onChapter, ticks: axisTicks,
    yearSource, yearKey, year, viewWidth }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const ref = useRef<HTMLDivElement>(null);
    const { height, rows } = family;
    const region = txt(family.region.name, locale);
    const dots = chapterDotSize(span);
-   const pressed = useRef<string | null>(null);
+   const { isTouchClick, ...pointer } = useChartPointer();
    /**
     * The events a tap touches, by distance to their diamonds (design 1.2): every event whose hit area holds the tap or
     * whose diamond is within TAP_RADIUS px. Two or more diamonds that close open the list; otherwise the nearest wins.
@@ -124,15 +125,14 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
          return group?.kind === 'group' ? [ t('timeline.regions.kingsOf', { name: txt(group.row.short ?? group.row.name, locale) }) ] : [];
       });
    }
-   function pick(e: MouseEvent<SVGElement>, id?: string, mark?: PeriodMark) {
+   function pick(e: MouseEvent<SVGElement>, id?: string, mark?: PeriodMark, tap = isTouchClick(e)) {
       e.stopPropagation();
       if (!id) return;
-      const tap = isTouchClick(e);
-      onSelect(id, tap);
-      if (!tap && mark && !mark.label) {
+      if (!pageNarrow && !tap && mark && !mark.label) {
          openCard({ id, name: txt(mark.person.name, locale), body: <BarCard mark={mark} /> },
-            markAnchor(e.currentTarget, [(mark.x1 + mark.x2) / 2, mark.y]));
+            markAnchor(e.currentTarget.querySelector('.regions-bar') ?? e.currentTarget));
       }
+      onSelect(id);
    }
    // A tap names the chapter in the sheet; the writer is one row away. A mouse click keeps selecting the writer.
    function chapterAt(e: MouseEvent, chapter: Chapter): Chapter {
@@ -147,14 +147,19 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
       return best;
    }
    function tapChapter(e: MouseEvent<SVGElement>, chapter: Chapter) {
-      if (isTouchClick(e) && (narrow || touch)) { e.stopPropagation(); onChapter(chapterAt(e, chapter).id); }
-      else pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0]);
+      const tap = isTouchClick(e);
+      if (narrow || (tap && touch)) { e.stopPropagation(); onChapter(chapterAt(e, chapter).id); }
+      else pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0], undefined, tap);
    }
-   const actions = useCommittedRef({ pick, tapChapter, onToggle });
+   function pickGroup(e: MouseEvent<SVGElement>, item: RegionCard) {
+      e.stopPropagation();
+      if (!isTouchClick(e)) openCard(item, markAnchor(e.currentTarget));
+   }
+   const actions = useCommittedRef({ pick, tapChapter, onToggle, pickGroup });
    // Gridlines only where a major tick is labelled (R-1); the selected year's line is the selection colour.
    const ticks = useMemo(() => axisTicks.filter(tick => tick.label && !tick.minor), [axisTicks]);
    const drawing = useMemo(() =>
-      <svg className="regions-drawing" viewBox={`0 0 ${viewWidth} ${height}`} role="group"
+      <svg className="regions-drawing" viewBox={`0 0 ${viewWidth} ${height}`} role="img"
          aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
          {/* A top-level lane is a band, a child lane shows the well; a rule closes every lane (R2-25). */}
          {rows.map(row => <g key={row.lane.region.id}>
@@ -202,14 +207,9 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
                {row.groups.map(({ group, x1, x2, y, label }) => {
                   const color = group.scope === 'world' ? 'var(--canon-revelation)' : 'var(--canon-history)';
                   const name = txt(group.name, locale);
-                  return <g key={group.id} {...!label && markButton(name, e => {
-                     if (isTouchClick(e)) return;
-                     e.stopPropagation();
-                     onSelect(group.id);
-                     openCard({ id: group.id, name, body: <><strong>{name}</strong>
-                        <div>{t(`timeline.groupKind.${group.kind}`)} · {regionDate(group.when, locale)}</div></> },
-                     markAnchor(e.currentTarget, [(x1 + x2) / 2, y + 7.5]));
-                  })}>
+                  return <g key={group.id} data-group={group.id} className={!label ? 'regions-hit' : undefined}
+                     onClick={!label ? e => actions.current.pickGroup(e, { id: group.id, name, cardOnly: true, body: <><strong>{name}</strong>
+                        <div>{t(`timeline.groupKind.${group.kind}`)} · {regionDate(group.when, locale)}</div></> }) : undefined}>
                      {label && <title>{txt(group.name, locale)} · {regionDate(group.when, locale)}</title>}
                      <rect x={x1} y={y} width={Math.max(1, x2 - x1)} height={15} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={0.6} />
                      {label && <text x={x1 + 4} y={y + 11} style={{ fill: `light-dark(color-mix(in oklab, ${color} 50%, var(--ink)), color-mix(in oklab, ${color} 68%, var(--ink)))` }}>{label}</text>}</g>;
@@ -220,8 +220,8 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
                {row.chapters.map(({ chapter, x, y, overflow }) => {
                   const ringed = chapter.writers.includes(selected ?? '');
                   // Hover: a ring one unit out (R2-15), toggled on the node so the memoised drawing is not rebuilt.
-                  return <g key={chapter.id} className="regions-hit regions-chapter" opacity={overflow ? 0.5 : undefined}
-                     {...markButton(chapterName(chapter.id, store, locale), e => actions.current.tapChapter(e, chapter))}
+                  return <g key={chapter.id} className="regions-hit regions-chapter" data-chapter={chapter.id} opacity={overflow ? 0.5 : undefined}
+                     onClick={e => actions.current.tapChapter(e, chapter)}
                      onPointerEnter={e => { e.currentTarget.setAttribute('data-hover', ''); }}
                      onPointerLeave={e => { e.currentTarget.removeAttribute('data-hover'); }}>
                      <circle cx={x} cy={y} r={narrow || touch ? TAP_RADIUS * family.eventRowHeight / 13 : Math.max(4, dots.r + 2)} fill="transparent" />
@@ -233,8 +233,8 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
                })}
                {row.kings.map((king, i) => {
                   const active = selected === king.person.id, mid = (king.x1 + king.x2) / 2;
-                  return <g key={king.person.id + ':' + king.index} className="regions-hit regions-king" data-lo={king.bounds.lo} data-hi={king.bounds.hi}
-                     data-selected={active || undefined} {...markButton(txt(king.person.name, locale), e => actions.current.pick(e, king.person.id, king))}>
+                  return <g key={king.person.id + ':' + king.index} className="regions-hit regions-king" data-person={king.person.id} data-lo={king.bounds.lo} data-hi={king.bounds.hi}
+                     data-selected={active || undefined} onClick={e => actions.current.pick(e, king.person.id, king)}>
                      {/* The native title stays on named bars, which do not open a card. */}
                      {king.label && <title>{txt(king.person.name, locale)} · {regionDate(king.period.when, locale)}</title>}
                      <rect className="regions-bar" x={king.x1} y={king.y - 7} width={Math.max(1.5, king.x2 - king.x1 - 1)} height={14}
@@ -254,7 +254,7 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
                   const x2 = Math.max(p.x1 + 3, p.x2), above = p.labelY < p.y;
                   const labelEnd = p.label ? p.labelX + textWidth(p.label, 11, active ? 700 : 500) : x2;
                   const hitTop = above ? p.labelY - 10 : p.y - 6;
-                  return <g key={p.person.id + ':' + p.index} {...markButton(txt(p.person.name, locale), e => actions.current.pick(e, p.person.id, p))} className="regions-hit regions-period"
+                  return <g key={p.person.id + ':' + p.index} onClick={e => actions.current.pick(e, p.person.id, p)} className="regions-hit regions-period"
                      data-lo={p.bounds.lo} data-hi={p.bounds.hi} data-selected={active || undefined} style={{ '--bar': color } as React.CSSProperties}>
                      {p.label && <title>{txt(p.person.name, locale)} · {regionDate(p.period.when, locale)}</title>}
                      <g className="regions-bar"><LifeBar x1={p.x1} x2={x2} y={p.y} height={height}
@@ -294,7 +294,7 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
       apply();
       return yearSource.subscribe(apply);
    }, [drawing, yearSource, yearKey, year]);
-   return <div ref={ref}>
+   return <div ref={ref} {...pointer}>
       {drawing}
       {narrow ? <div className="tl-lane-labels">{rows.map(({ lane, strip, y, height: rowHeight }) => {
          const name = txt(lane.region.name, locale), short = txt(lane.region.short ?? lane.region.name, locale);
@@ -324,21 +324,18 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
             data-event={event.id} aria-label={name}
             style={{ left: (centred ? x : x - 4) / viewWidth * 100 + '%', top: y / height * 100 + '%',
                width: (11 + textWidth(label)) / viewWidth * 100 + '%', height: family.eventRowHeight / height * 100 + '%' }}
-            onPointerDown={e => { pressed.current = e.pointerType; }}
-            onBlur={() => { pressed.current = null; }}
             onClick={e => {
                e.stopPropagation();
-               const tap = isTouchClick(e) || pressed.current === 'touch';
-               pressed.current = null;
-               if (tap) { onEvents(eventsAt(e, event.id)); return; }
-               onSelect(event.id);
-               if (label !== name || event.review === 'pending' || event.unverifiedLinks > 0) {
-                  const body = <>{label !== name && <strong>{name}</strong>}
+               const tap = isTouchClick(e);
+               if (narrow || tap) { onEvents(eventsAt(e, event.id)); return; }
+               if (label !== name) {
+                  const body = <><strong>{name}</strong>
                      <ReviewMark review={event.review} /><UnverifiedLinksNote count={event.unverifiedLinks} /></>;
                   // The button extends across the label, so position from the diamond in the SVG.
                   const diamond = ref.current?.querySelector(`[data-event-diamond=${JSON.stringify(event.id)}]`);
-                  openCard({ id: event.id, name, body }, markAnchor(diamond ?? e.currentTarget));
+                  openCard({ id: event.id, name, body }, markAnchor(diamond ?? e.currentTarget, e.currentTarget));
                }
+               onSelect(event.id);
             }} />;
       }))}
       </div></div>

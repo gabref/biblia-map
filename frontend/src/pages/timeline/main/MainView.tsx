@@ -189,10 +189,10 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
          <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id} resting={resting?.id}
             below={narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />} regionRef={region} zoomSink={zoomSink}
             onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
-            onPin={togglePin}
+            onPin={narrow ? id => pickChapter(id) : togglePin}
             onChapters={narrow ? ids => ids.length === 1 ? pickChapter(ids[0]) : setSheet({ ids, picked: null }) : undefined}
-            onTarget={(next, tap) => {
-               if (narrow && tap && next && 'id' in next) setSheet(single(next.id));
+            onTarget={next => {
+               if (narrow && next && 'id' in next) setSheet(single(next.id));
                changeTarget(next);
             }}
             onClear={() => { setHover(null); setViewParams({ pin: null, sel: null }); }} />

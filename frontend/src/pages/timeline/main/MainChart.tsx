@@ -1,6 +1,5 @@
-import { Fragment, Suspense, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { Fragment, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { linkVertical } from 'd3-shape';
-import { ChunkBoundary, retryableLazy } from '../../../components/ChunkBoundary';
 import { ErrorState } from '../../../components/ErrorState';
 import { translate, useLocale, useT, type Locale } from '../../../i18n';
 import type { Chapter, Fulfilment, Prophecy } from '../../../timeline/contract';
@@ -19,7 +18,7 @@ import { includeWindowYear, WINDOW_BOUNDS, windowLabel, zoomWindow } from '../..
 import { ChartScroll, laneLabelStyle, useChartLaneLabel, useChartRoom, useChartScroll, useDrawnWidth, useKeepChartMark } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../../timeline/ui/DotLegend';
-import { isTouchClick, markAnchor, markButton, useChartCard } from '../../../timeline/ui/ChartCard';
+import { ChartCard, markAnchor, useChartCard, useChartPointer } from '../../../timeline/ui/ChartCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodStrip';
 import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
@@ -38,9 +37,6 @@ import type { MainOptions } from './MainControls';
 import { formatTarget, fulfilmentMatches, referenceMatches, referenceText, type Target } from './whoSpeaks';
 import type { mainPinchDrawing } from './mainPinch';
 import './main.css';
-
-// The chapter detail chunk is already warmed by MainView; card text does not need to be on the chart's first paint.
-const MainMarkCard = retryableLazy(() => import('./ChapterDetail').then(m => ({ default: m.MainMarkCard })));
 
 export interface MainChartProps {
    store: TimelineStore; lanes: ReadonlySet<MainLane>; window: MainWindow; widths: ZoneWidths; options: MainOptions;
@@ -373,8 +369,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          if (el && el !== document.body && !el.closest('.main-drawing, .main-yearline, .tl-chart-scroll')) return;
          release.current();
       }
-      document.addEventListener('keydown', onKey);
-      return () => document.removeEventListener('keydown', onKey);
+      globalThis.addEventListener('keydown', onKey);
+      return () => globalThis.removeEventListener('keydown', onKey);
    }, [release]);
    function pointerYear(clientX: number) {
       const x = localX(clientX);
@@ -390,11 +386,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       props.onWindow(compact ? includeWindowYear(next, restingYear) : next, 'zoom');
    });
    const selected = target && 'id' in target ? target.id : null;
-   const { card: pressedCard, close: closeCard, open: openCard, dialog, dismiss } =
-      useChartCard<{ id: string; name: string; chapter?: Chapter; unverified?: boolean }>();
-   useEffect(closeCard, [closeCard, scale, lanes, props.book]);
-   const card = pressedCard && (pressedCard.item.chapter ? pins.includes(pressedCard.item.id) :
-      selected === pressedCard.item.id) ? pressedCard : null;
+   const { isTouchClick, ...pointer } = useChartPointer();
+   const cardView = useMemo(() => ({ scale, lanes, book: props.book, locale }), [scale, lanes, props.book, locale]);
+   const { card, close: closeCard, open: openCard, dialog } =
+      useChartCard<{ id: string; name: string }>(cardView, item => !narrow && selected === item.id);
    const resizing = useRef(false);
    const markRoot = useRef<SVGGElement>(null), curveRoot = useRef<SVGGElement>(null);
    const pinchCanvas = useRef<HTMLCanvasElement>(null);
@@ -451,28 +446,18 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       if (dragged()) return false;
       const same = formatTarget(next) === formatTarget(target);
       // Narrow touch reopens the sheet instead of clearing the selected entry.
-      const value = same && !(tap && narrow) ? null : next;
+      const value = same && !(narrow && next && 'id' in next) ? null : next;
       if (tap) props.onTarget(value, true);
       else props.onTarget(value);
       return !same;
    }
-   function chapterClick(key: string, point: [number, number], e: React.MouseEvent<SVGElement>, resolve: boolean) {
+   function chapterClick(key: string, e: React.MouseEvent<SVGElement>, resolve: boolean) {
       e.stopPropagation();
       if (dragged()) return;
       if (isTouchClick(e)) {
          const near = resolve ? chaptersNear(e) : null;
          tapChapters(near?.length ? near : [key]);
-         return;
-      }
-      props.onPin(key);
-      if (pins.includes(key)) return;
-      const entry = store.get(key);
-      if (entry?.kind !== 'chapter') return;
-      const chapter = entry.row, { written } = chapter;
-      const unverified = !written || (written.confidence ?? chapter.confidence) === 'unverified';
-      if (unverified || chapter.refersTo?.length) {
-         openCard({ id: key, name: chapterName(key, store, locale), chapter, unverified }, markAnchor(e.currentTarget, point));
-      }
+      } else props.onPin(key);
    }
    function chapterHover(key: string | null, e: React.PointerEvent<SVGElement>) {
       // Keep a still pointer's mark while a dense stack repacks. Scrolling moves the pointer relative to the SVG.
@@ -656,10 +641,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       }
       pick(axisTarget(x, scale, notable));
    }
-   const handlers = useCommittedRef({ chapterClick, chapterHover, pick, openCard });
-   function chapterHit(key: string, point: [number, number], tabIndex?: number, resolve = true) {
+   const handlers = useCommittedRef({ chapterClick, chapterHover, pick, openCard, isTouchClick, narrow });
+   function chapterHit(key: string, resolve = true) {
       return { className: 'main-hit',
-         ...markButton(chapterName(key, store, locale), e => handlers.current.chapterClick(key, point, e, resolve), tabIndex),
+         onClick: (e: React.MouseEvent<SVGElement>) => handlers.current.chapterClick(key, e, resolve),
          onPointerEnter: (e: React.PointerEvent<SVGElement>) => handlers.current.chapterHover(key, e),
          onPointerLeave: (e: React.PointerEvent<SVGElement>) => handlers.current.chapterHover(null, e) };
    }
@@ -721,7 +706,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          // A small number accepted using the cell gutter still has to draw inside the square's face.
          const numberWidth = font !== null && font < 11 && ch.writtenFrom !== 'book' && ch.chapter >= 10
             && textWidth(String(ch.chapter), font, 700) > 2 * r - 0.4 ? 2 * r - 0.4 : undefined;
-         return <g key={ch.id} data-chapter={ch.id} data-level="normal" {...chapterHit(ch.id, [x, y])}>
+         return <g key={ch.id} data-chapter={ch.id} data-level="normal" {...chapterHit(ch.id)}>
             {refersState(ch, store.set, ch.unverifiedLinks) === 'selfAnchored' && <g data-main-pinch-stem={writingAxis} stroke={color} opacity={opacity} fill="none" pointerEvents="none">
                <path d={`M${x} ${writingAxis}V${referredAxis}`} strokeDasharray="1 3" /><circle cx={x} cy={referredAxis} r={3} /></g>}
             <rect x={x-cell/2} y={y-cell/2} width={cell} height={cell} fill="transparent" />
@@ -820,7 +805,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const { event, x1, x2, name, label } = item, color = paletteVar(event.color);
       const live = liveEvents.has(event.id), lit = hot.has(event.id), isSelected = selected === event.id;
       const r = lit || live ? 4.2 : event.importance === 'major' ? 3.9 : 3.3;
-      return <g key={event.id} {...entryHit('event', event.id, name, !label, [x1, y])}>
+      return <g key={event.id} {...entryHit('event', event.id, name, !label)}>
          <rect x={x1 - 6} y={y-7} width={Math.max(14, x2-x1 + 12 + (label ? textWidth(name, 11, live || lit ? 700 : 500) + 3 : 0))} height={14}
             fill={isSelected ? 'var(--select-soft)' : 'transparent'} stroke={isSelected ? 'var(--gilt)' : 'none'} rx={3} />
          {lit && <path data-main-pinch-glyph="" d={diamond(x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
@@ -829,15 +814,15 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          {label && <text x={x2+8} y={y+4} style={{ fill: `color-mix(in oklab, ${color} 48%, var(--ink))`, fontWeight: live || lit ? 700 : 500 }}>{name}</text>}
       </g>;
    }
-   function entryHit(kind: 'event' | 'person' | 'group', id: string, name: string, hidden: boolean, point: [number, number]) {
-      return { className: 'main-hit', ...markButton(name, e => {
+   function entryHit(kind: 'event' | 'person' | 'group', id: string, name: string, hidden: boolean) {
+      return { className: 'main-hit', onClick: (e: React.MouseEvent<SVGElement>) => {
          e.stopPropagation();
-         const tap = isTouchClick(e);
          const actions = handlers.current;
-         if (actions.pick({ kind, id }, tap) && !tap && hidden) {
-            actions.openCard({ id, name }, markAnchor(e.currentTarget, point));
+         const tap = actions.isTouchClick(e);
+         if (actions.pick({ kind, id }, tap) && !tap && !actions.narrow && hidden) {
+            actions.openCard({ id, name }, markAnchor(e.currentTarget));
          }
-      }) };
+      } };
    }
    // Lanes memoised on what is live (I-5): a year step that changes no live entry draws nothing new here.
    const laneLayer = useMemo(() => <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd} keepRight>
@@ -845,7 +830,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       {people.map(p => {
          const y = offsets.people! + 30 + p.row*23, lit = peopleHot.has(p.person.id), live = livePeople.has(p.person.id);
          const color = lit ? 'var(--gilt)' : paletteVar(p.person.color), name = txt(p.person.name, locale);
-         return <g key={p.person.id} {...entryHit('person', p.person.id, name, false, [p.x1, y])}>
+         return <g key={p.person.id} {...entryHit('person', p.person.id, name, false)}>
             {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name, 11, live || lit ? 700 : 500)) + 8}
                height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
             <text x={p.x1} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{name}</text>
@@ -857,7 +842,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const name = txt(group.name, locale), label = txt(group.short ?? group.name, locale), color = paletteVar(group.color), y = offsets.world! + 12;
          const max = Math.floor((x2-x1-4)/6);
          const drawn = label.length <= max ? label : max > 0 ? label.slice(0,max-1)+'…' : '';
-         return <g key={group.id} {...entryHit('group', group.id, name, name !== drawn, [(x1 + x2) / 2, y + 8])}>
+         return <g key={group.id} {...entryHit('group', group.id, name, name !== drawn)}>
             <rect x={x1} y={y} width={Math.max(2,x2-x1)} height={16} fill={color} fillOpacity={0.26}
                stroke={selected === group.id ? 'var(--select)' : color} /><text data-group-band={group.id} x={x1+2} y={y+12}>{drawn}</text>
          </g>;
@@ -912,8 +897,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             // A zone handle or the year flag's handle drags itself, not the window.
             onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle, .' + YEAR_FLAG_HIT_CLASS); },
             onMouseLeave: () => { line.onLeave(); if (hoverAt.current) { hoverAt.current = null; props.onHover(null); } } }}>
-         <svg viewBox={`0 0 ${W} ${height}`} data-short-plates={plateRows === 3 || undefined} role="group" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
-            onMouseMove={e => {
+         <svg viewBox={`0 0 ${W} ${height}`} data-short-plates={plateRows === 3 || undefined} role="img" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
+            {...pointer} onMouseMove={e => {
                if (!options.yearLine || touch || e.buttons || dragging()) return;
                const year = pointerYear(e.clientX);
                if (year === null) line.onLeave();
@@ -987,7 +972,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   const match = p.fulfilments.some(f => fulfilmentMatches(f, target));
                   return <Fragment key={p.id}><ProphecyLines store={store} prop={p} chapter={entry.row} hot={lit} viewWidth={W} {...{ x, scale, offsets, detailStart, target, marker }}
                      allCurves={options.allCurves} hideLow={options.hideLow} />
-                     {mark && <g {...chapterHit(entry.row.id, [x, 62], 0, false)}><rect x={x-6} y={56} width={12} height={12} fill="transparent" />
+                     {mark && <g {...chapterHit(entry.row.id, false)}><rect x={x-6} y={56} width={12} height={12} fill="transparent" />
                         <path data-main-pinch-glyph="" d={diamond(x, 62, lit || match ? 5.5 : 4)} fill="var(--gilt)" opacity={lit || match ? 1 : 0.5} /></g>}</Fragment>;
                })}
             </WindowTrack>
@@ -1005,7 +990,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   if (!mark) return null;
                   const { x, chapter } = mark;
                   const y = markY(mark, writingAxis), r = markRadius(mark, widerSquares), pin = pins.indexOf(chapterId);
-                  return <g key={chapterId} pointerEvents="stroke" {...chapterHit(chapterId, [x, y], -1)}>
+                  return <g key={chapterId} pointerEvents="stroke" {...chapterHit(chapterId)}>
                      {target && chapter.refersTo?.some(item => referenceMatches(item, target)) &&
                         <circle cx={x} cy={y} r={r+6} fill="none" stroke="var(--gilt)" strokeWidth={1.3} />}
                      {pin >= 0 && <circle cx={x} cy={y} r={r+4} fill="none" stroke={pinColors[pin]} strokeWidth={1.6} />}
@@ -1054,9 +1039,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          <div className="tl-lane-labels">
             {pills.map(({ lane, y, text }) =>
             <span key={lane} className="tl-lane-label" aria-hidden="true" style={laneLabelStyle(y - 10, W)}>{text}</span>)}</div>
-         {card && <ChunkBoundary inline overlay={{ open: true, onClose: dismiss }}><Suspense fallback={null}>
-            <MainMarkCard {...card} store={store} dialog={dialog} onClose={dismiss} />
-         </Suspense></ChunkBoundary>}
+         {card && <ChartCard anchor={card.anchor} name={card.item.name} dialog={dialog} onClose={closeCard}
+            details="main-selection-details"><strong>{card.item.name}</strong></ChartCard>}
       </ChartScroll>
       {props.below}
       <LegendDisclosure>

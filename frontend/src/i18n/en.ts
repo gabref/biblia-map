@@ -807,6 +807,7 @@ export const en = {
    'timeline.view.main.title': 'Written → refers to',
    'timeline.card.close': 'Close',
    'timeline.card.details': 'Details below ↓',
+   'timeline.card.detailsAbove': 'Details above ↑',
    'timeline.view.main.description': 'Above, when each chapter was written; below, the time it speaks of, with the names of the events just under the line. Hover over a chapter, or click an event or a year to see who speaks of it.',
    'timeline.view.main.descriptionTouch': 'Above, when each chapter was written; below, the time it speaks of, with the names of the events just under the line. Tap a chapter, an event or a year to see who speaks of it.',
    'timeline.view.regions.title': 'Regions and people',

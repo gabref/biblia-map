@@ -327,7 +327,9 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
             {edges.map((edge, i) => <path key={i} d={edge.d} opacity={edge.opacity} />)}</g>
       </g>)}</g>, [labels, layout, actions]);
    const eventLayer = useMemo(() => labels.has('events') && layout.events.map(({ event, point: [x, y] }) =>
-      <path key={event.id} d={`M${x},${y - 4}l4,4 -4,4 -4,-4z`} fill={paletteVar(event.color)} />), [labels, layout]);
+      // The title keeps the full name reachable when the label was left out (too long or no free spot).
+      <path key={event.id} d={`M${x},${y - 4}l4,4 -4,4 -4,-4z`} fill={paletteVar(event.color)}><title>{txt(event.title, locale)}</title></path>),
+      [labels, layout, locale]);
    const chapterLayer = useMemo(() => [...layout.paths].map(([color, d]) => <path key={color} data-chapter-marks="" d={d} fill={color} />), [layout]);
    useLayoutEffect(() => {
       const node = era && eraNodes.current.get(era.event.id);

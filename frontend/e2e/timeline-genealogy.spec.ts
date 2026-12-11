@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { gotoReady, isMobileProject } from './support';
 import { serveTimelineFixture } from './timelineFixture';
 
@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => serveTimelineFixture(page));
 test('plain wheel zooms at the pointer without scrolling, and Whole tree restores fit', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await gotoReady(page, '/timeline/genealogy?sel=paul');
-   const chart = page.getByRole('img', { name: /Family tree for Paul/ });
+   const chart = page.getByRole('group', { name: /Family tree for Paul/ });
    const zoom = page.locator('.gen-zoom');
    const whole = page.getByRole('button', { name: 'Whole tree' });
    await whole.click();
@@ -93,4 +93,355 @@ test('phone: a short touch drag on a name pans the tree and does not select it',
    await page.waitForTimeout(400);
    await expect(page.getByRole('dialog', { name: 'Abraham' })).toBeHidden();
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'paul');
+});
+
+const dotFor = (canvas: Locator, name: string) => canvas.locator('.gen-person').filter({
+   has: canvas.page().locator('title').filter({ hasText: new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }),
+}).locator('circle').last();
+
+async function scrollTreeSection(canvas: Locator, mobile: boolean) {
+   // Scroll the page to the zoom strip or well. Never scroll a dot or the SVG viewport.
+   await canvas.page().locator(mobile ? '.gen-well' : '.gen-viewbar').evaluate(el => {
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0;
+      window.scrollBy({ top: el.getBoundingClientRect().top - header - 8, behavior: 'instant' });
+   });
+}
+
+async function expectInside(canvas: Locator, item: Locator) {
+   await expect(item).toBeInViewport();
+   const box = (await canvas.boundingBox())!, dot = (await item.boundingBox())!;
+   expect(dot.x).toBeGreaterThanOrEqual(box.x);
+   expect(dot.y).toBeGreaterThanOrEqual(box.y);
+   expect(dot.x + dot.width).toBeLessThanOrEqual(box.x + box.width);
+   expect(dot.y + dot.height).toBeLessThanOrEqual(box.y + box.height);
+}
+
+test('the opening box contains both ends of a highlighted line that fits', async ({ page }, testInfo) => {
+   await gotoReady(page, '/timeline/genealogy?line=abraham-to-paul');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, isMobileProject(testInfo));
+   for (const name of ['Abraham', 'Paul']) await expectInside(canvas, dotFor(canvas, name));
+   await expectInside(canvas, canvas.locator('.gen-halo'));
+   await expect(page.getByRole('button', { name: 'Whole tree' })).toBeInViewport({ ratio: 1 });
+   if (!isMobileProject(testInfo)) expect((await canvas.boundingBox())!.height).toBeLessThan(600);
+});
+
+test('narrow desktop: the opening box fits between both shell bars', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width: 1024, height: 768 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   const halo = canvas.locator('.gen-halo');
+   await expect(halo).toBeAttached();
+   await scrollTreeSection(canvas, false);
+   const tabBar = (await page.locator('.nav-list').boundingBox())!;
+   const box = (await canvas.boundingBox())!;
+   expect(box.y + box.height).toBeLessThanOrEqual(tabBar.y);
+   await expectInside(canvas, halo);
+   await expect(page.getByRole('button', { name: 'Whole tree' })).toBeInViewport({ ratio: 1 });
+});
+
+test('real data: highlighted labels, same-lane runs and side pills read correctly at opening zoom', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   const mobile = isMobileProject(testInfo);
+   for (const [selected, trunk, child, pillLabel, pillName] of [
+      ['david', ['Jacob', 'Jesse', 'David'], 'Jesse', '+1', /Boaz → Jesse.*Ruth → Jesse/],
+      ['jesus', ['Zerubbabel', 'Mary', 'Jesus'], 'Zerubbabel', '+1 / +1', /Jehoiachin → Zerubbabel.*By blood.*By law/],
+   ] as const) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + selected);
+      const canvas = page.locator('.gen-viewport');
+      await expect(canvas.locator('.gen-halo')).toBeAttached();
+      await scrollTreeSection(canvas, mobile);
+      await expectInside(canvas, canvas.locator('.gen-halo'));
+      await expect(page.getByRole('button', { name: 'Whole tree' })).toBeInViewport({ ratio: 1 });
+      if (!mobile) {
+         const box = (await canvas.boundingBox())!;
+         expect(box.height).toBeLessThanOrEqual(Math.min(872, page.viewportSize()!.height - 144));
+         expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+      }
+      const xs = await Promise.all(trunk.map(async name => Number(await dotFor(canvas, name).getAttribute('cx'))));
+      expect(new Set(xs).size).toBe(1);
+      const x = Number(await dotFor(canvas, child).getAttribute('cx'));
+      const y = Number(await dotFor(canvas, child).getAttribute('cy'));
+      const pill = canvas.getByRole('button', { name: pillName });
+      await expect(pill.locator('text')).toHaveText(pillLabel);
+      await expect(pill).toHaveAccessibleName(pillName);
+      expect(Number(await pill.locator('text').getAttribute('x'))).toBeCloseTo(x);
+      expect(Number(await pill.locator('text').getAttribute('y'))).toBeCloseTo(y - 14);
+      if (selected === 'david') {
+         for (const [parent, child] of [['Isaac', 'Jacob'], ['Jacob', 'Judah']]) {
+            const parentY = Number(await dotFor(canvas, parent).getAttribute('cy'));
+            const childY = Number(await dotFor(canvas, child).getAttribute('cy'));
+            const side = canvas.getByRole('button', { name: new RegExp(`Terah → ${child}.*via Nahor.*via Haran`) }).locator('rect');
+            const left = Number(await side.getAttribute('x'));
+            expect(left + Number(await side.getAttribute('width'))).toBeLessThan(x);
+            const top = Number(await side.getAttribute('y'));
+            expect(top).toBeGreaterThan(parentY);
+            expect(top + Number(await side.getAttribute('height'))).toBeLessThan(childY);
+         }
+      }
+      const labels = await canvas.locator('.gen-person.gen-lit').evaluateAll(nodes => nodes.map(node => {
+         const dot = node.querySelector('circle:last-of-type')?.getBoundingClientRect();
+         const box = node.closest('.gen-viewport')!.getBoundingClientRect();
+         const text = node.querySelector('text'), bounds = text?.getBoundingClientRect();
+         return { title: node.querySelector('title')?.textContent, label: text?.textContent,
+            clipped: !!bounds && (bounds.x < box.x - 1 || bounds.right > box.right + 1),
+            inBox: !!dot && dot.x >= box.x && dot.y >= box.y && dot.right <= box.right && dot.bottom <= box.bottom };
+      }).filter(node => node.inBox));
+      expect(labels.length).toBeGreaterThan(5);
+      expect(labels.filter(node => !node.label || node.clipped).map(node => node.title)).toEqual([]);
+      if (selected === 'jesus') expect(labels.some(node => node.title !== node.label)).toBe(true);
+   }
+});
+
+test('real data: a highlighted parent stub picks the far person like their dot', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=david');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   const mobile = isMobileProject(testInfo);
+   await scrollTreeSection(canvas, mobile);
+   const stub = canvas.locator('.gen-stub.gen-lit').filter({
+      has: page.locator('path[data-from="boaz"][data-to="rahab"]'),
+   });
+   await expect(stub).toHaveAccessibleName('Mother of Boaz: Rahab');
+   await expect(stub.locator('title')).toHaveText('Mother of Boaz: Rahab');
+   await expect(stub.locator('text')).toHaveText('↗ Rahab');
+   await expect(stub).toHaveAttribute('tabindex', '-1');
+   await expect(stub.locator('text')).toHaveCSS('font-style', 'italic');
+   const targets = await canvas.locator('.gen-stub-hit').evaluateAll(nodes =>
+      nodes.map(el => el.getBoundingClientRect().height));
+   expect(Math.min(...targets)).toBeGreaterThanOrEqual((mobile ? 44 : 24) - 0.1);
+   if (mobile) await stub.locator('text').tap();
+   else await stub.press('Enter');
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'rahab');
+   await expect(dotFor(canvas, 'Rahab').locator('..').locator('.gen-halo')).toBeAttached();
+   await expect(canvas).toBeFocused();
+});
+
+test('real data: Boaz’s marriage stub names and selects Ruth', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=david');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   const mobile = isMobileProject(testInfo);
+   await scrollTreeSection(canvas, mobile);
+   const stub = canvas.getByRole('button', { name: 'Spouse of Boaz: Ruth' });
+   await expect(stub.locator('text')).toHaveText('= Ruth →');
+   if (mobile) await stub.locator('text').tap();
+   else await stub.locator('text').click();
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'ruth');
+   await expect(dotFor(canvas, 'Ruth').locator('..').locator('.gen-halo')).toBeAttached();
+   await expect(canvas).toBeFocused();
+});
+
+test('real data: the opened phone tree names Jesus’s off-screen parent at his dot', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, true);
+   await canvas.locator('.gen-pill').filter({ has: page.getByText('+18', { exact: true }) }).locator('rect').tap();
+   await expect(canvas.getByText('−18', { exact: true })).toBeVisible();
+   const stub = canvas.getByRole('button', { name: 'Legal father of Jesus: Joseph (Mary’s husband)' });
+   await expect(stub.locator('path')).toHaveAttribute('data-from', 'jesus');
+   await expect(stub.locator('text')).toHaveText('↗ Joseph');
+});
+
+for (const [id, person, openText, closeText] of [
+   ['jacob', 'Benjamin', '+4 / +5', '−4 / −5'],
+   ['jesus', 'Mary', '+18', '−18'],
+] as const) test(`real data: ${id} stays fixed when the ${person} pill opens and closes`, async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=' + id);
+   const canvas = page.locator('.gen-viewport'), halo = canvas.locator('.gen-halo');
+   await expect(halo).toBeAttached();
+   await page.evaluate(() => document.fonts.ready);
+   await scrollTreeSection(canvas, false);
+   const pill = (text: string) => canvas.getByRole('button', { name: new RegExp(`→ ${person} ·`) })
+      .filter({ has: page.getByText(text, { exact: true }) });
+   const haloRect = () => halo.evaluate(el => {
+      const { left, top } = el.getBoundingClientRect();
+      return { left, top };
+   });
+   const start = await haloRect();
+   const startingHeight = (await canvas.boundingBox())!.height;
+   async function expectFixed() {
+      // Let the ResizeObserver commit the viewport-height change before measuring the halo.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const at = await haloRect();
+      expect(Math.abs(at.left - start.left)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(at.top - start.top)).toBeLessThanOrEqual(0.5);
+   }
+   await pill(openText).locator('rect').click();
+   const close = pill(closeText);
+   await expect(close).toBeAttached();
+   if (id === 'jacob') expect((await canvas.boundingBox())!.height).toBeGreaterThan(startingHeight);
+   await expectFixed();
+   if (id === 'jacob') {
+      // Benjamin’s close control moves outside the box. Activate the same pill without panning,
+      // so the test can measure the effect of closing it alone.
+      await close.dispatchEvent('click');
+   } else {
+      await close.press('Space');
+      await expect(canvas).toBeFocused();
+   }
+   await expect(pill(openText)).toBeAttached();
+   if (id === 'jacob') expect((await canvas.boundingBox())!.height).toBe(startingHeight);
+   await expectFixed();
+});
+
+const openingTrees = ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah'] as const;
+for (const id of openingTrees) test(`real data: ${id} opens with short links as lines and legible, unclipped stubs`, async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   await page.goto('/timeline/genealogy?sel=' + id, { waitUntil: 'domcontentloaded' });
+   const canvas = page.locator('.gen-viewport');
+   const drawing = canvas.locator(`[data-tree-drawing][data-selected="${id}"]`);
+   // Wait for the loaded tree for this person, not a generic heading or network quiet.
+   await expect(drawing.locator('.gen-halo')).toBeAttached({ timeout: 20_000 });
+   await page.evaluate(() => document.fonts.ready);
+   expect(await drawing.evaluate(el => {
+      const box = el.closest('svg')!.getBoundingClientRect();
+      const scale = (el as SVGGElement).getScreenCTM()!.a;
+      return [...el.querySelectorAll('.gen-stub')].filter(stub => {
+         const text = stub.querySelector('text')!, r = text.getBoundingClientRect();
+         return !/^(?:[↑↓↗↖↙↘] \S|= \S.* [←→↑↓↗↖↙↘]$)/.test(text.textContent ?? '') || !stub.querySelector('title')?.textContent ||
+            Number(text.getAttribute('font-size')) * scale < 9 - .01 ||
+            r.left < box.left - .1 || r.right > box.right + .1 || r.top < box.top - .1 || r.bottom > box.bottom + .1;
+      }).map(stub => stub.textContent);
+   })).toEqual([]);
+   await expect(canvas.locator('.gen-jump-list')).toHaveCount(0);
+   if (id === 'jesus') {
+      await expect(drawing.locator('[data-track][data-from="joseph-husband-of-mary"][data-to="jesus"]:not(.gen-faint)'))
+         .toHaveAttribute('stroke-dasharray', /\d/);
+      await expect(drawing.locator('[data-track][data-from="mary-mother-of-jesus"][data-to="jesus"]:not(.gen-faint)')).toHaveCount(1);
+      await expect(drawing.locator('[data-track][data-from="mary-mother-of-jesus"][data-to="jude-brother-of-jesus"]:not([data-preview-link])'))
+         .toHaveCount(1);
+   }
+   if (id === 'abraham') {
+      await expect(drawing.locator('[data-track][data-from="sarah"][data-to="isaac"]:not(.gen-faint)')).toHaveCount(1);
+   }
+   if (id === 'jacob') {
+      expect(await drawing.locator('[data-bus][data-from="jacob"]').count()).toBeGreaterThanOrEqual(4);
+   }
+   if (id === 'david') {
+      // On the phone Amnon can be outside the frame, where a named stub also counts.
+      await expect(drawing.locator('path[data-from="david"][data-to="amnon-son-of-david"]:not([data-preview-link])'))
+         .toHaveCount(1);
+   }
+   if (id === 'ruth') {
+      await expect(drawing.locator('path.gen-spouse[data-from="boaz"][data-to="ruth"], path.gen-spouse[data-from="ruth"][data-to="boaz"]'))
+         .toHaveAttribute('d', /^M.+M/);
+   }
+   if (id === 'moses' && !await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+      const maacah = dotFor(canvas, 'Maacah (wife of David)'), uriah = dotFor(canvas, 'Uriah (the Hittite)');
+      await expect(maacah.locator('..').locator('text')).toHaveText(/^Maacah/);
+      const label = uriah.locator('..').locator('text');
+      await expect(label).toHaveText(/^Uriah/);
+      const [m, u, text] = await Promise.all([maacah.boundingBox(), uriah.boundingBox(), label.boundingBox()]);
+      if (text!.x < u!.x) {
+         // His dot is near the right edge. A short left label is fine only
+         // when it is well clear of the named dot to its left.
+         expect(text!.x - (m!.x + m!.width / 2)).toBeGreaterThan(60);
+         expect(u!.x + u!.width / 2 - (text!.x + text!.width)).toBeLessThan(20);
+      }
+   }
+});
+
+test('real data: highlighted names remain disjoint through the zoom ladder and Whole tree', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   for (const id of ['david', 'jesus']) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + id);
+      const canvas = page.locator('.gen-viewport');
+      await expect(canvas.locator('.gen-halo')).toBeAttached();
+      await scrollTreeSection(canvas, isMobileProject(testInfo));
+      const zoomOut = page.getByRole('button', { name: 'Zoom out' });
+      const measure = () => canvas.evaluate(el => {
+         const box = el.getBoundingClientRect();
+         const names = [...el.querySelectorAll('.gen-person text, .gen-stub text')].map(n => n.getBoundingClientRect())
+            .filter(r => r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom);
+         return names.reduce((count, a, i) => count + names.slice(i + 1).filter(b =>
+            Math.min(a.right, b.right, box.right) > Math.max(a.left, b.left, box.left) &&
+            Math.min(a.bottom, b.bottom, box.bottom) > Math.max(a.top, b.top, box.top)).length, 0);
+      });
+      for (let step = 0; step < 7; step++) {
+         expect(await measure(), id + ' step ' + step).toBe(0);
+         if (step >= 3) await expect(canvas.locator('.gen-stub')).toHaveCount(0);
+         if (await zoomOut.isDisabled()) break;
+         await zoomOut.click();
+      }
+      await page.getByRole('button', { name: 'Whole tree' }).click();
+      expect(await measure(), id + ' Whole tree').toBe(0);
+      await expect(canvas.locator('.gen-stub')).toHaveCount(0);
+   }
+});
+
+test('real data: Whole tree keeps the two explicit lineage endpoints labelled', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await page.goto('/timeline/genealogy?line=adam-to-jacob', { waitUntil: 'domcontentloaded' });
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, isMobileProject(testInfo));
+   await page.getByRole('button', { name: 'Whole tree' }).click();
+   for (const name of ['Adam', 'Jacob']) {
+      const label = dotFor(canvas, name).locator('..').locator('text');
+      await expect(label).toHaveText(name);
+      await expectInside(canvas, label);
+   }
+});
+
+test('real data: David’s Whole tree keeps the nearby highlighted branches named', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=david');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, isMobileProject(testInfo));
+   await page.getByRole('button', { name: 'Whole tree' }).click();
+   for (const [title, name] of [
+      ['David', 'David'], ['Abraham', 'Abraham'], ['Judah', 'Judah'], ['Ruth', 'Ruth'], ['Jesse', 'Jesse'],
+   ]) {
+      const label = dotFor(canvas, title).locator('..').locator('text');
+      await expect(label).toHaveText(name);
+      await expectInside(canvas, label);
+   }
+   await expect(canvas.locator('.gen-person:not(.gen-lit) text')).toHaveCount(0);
+   const marriage = canvas.locator('path.gen-spouse.gen-faint.gen-lit[data-from="boaz"][data-to="ruth"]');
+   await expect(marriage).toHaveCSS('opacity', '1');
+   await expect(marriage).toHaveCSS('stroke', await canvas.locator('ellipse.gen-spouse').first().evaluate(el => getComputedStyle(el).stroke));
+});
+
+test('real data: a pinch on the largest tree only transforms the live drawing until release', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=gaddiel');
+   await page.getByRole('button', { name: /filters/i }).click();
+   await page.getByRole('button', { name: 'All', exact: true }).click();
+   await page.getByRole('button', { name: 'Done', exact: true }).click();
+   await expect(page.locator('.gen-strip select option')).toHaveCount(1819);
+   const canvas = page.locator('.gen-viewport'), layer = canvas.locator('[data-tree-drawing]');
+   await scrollTreeSection(canvas, true);
+   await page.evaluate(() => document.fonts.ready);
+   const start = await layer.getAttribute('transform');
+   const geometry = () => layer.evaluate(el => [...el.children].map(node => node.outerHTML).join(''));
+   const original = await geometry();
+   const box = (await canvas.boundingBox())!;
+   const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + box.height / 2);
+   const touch = (distance: number) => [{ x: x - distance, y, id: 1 }, { x: x + distance, y, id: 2 }];
+   const cdp = await page.context().newCDPSession(page);
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: touch(120) });
+   for (const distance of [95, 70, 45, 20, 10]) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: touch(distance) });
+   }
+   await expect(layer).not.toHaveAttribute('transform', start!);
+   await expect(layer).toHaveAttribute('data-tree-preview', '');
+   expect(await geometry()).toBe(original);
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+   await expect(layer).not.toHaveAttribute('data-tree-preview');
+   expect(await geometry()).not.toBe(original);
+   await page.getByRole('button', { name: 'Whole tree' }).click();
+   await expect(canvas.locator('.gen-stub')).toHaveCount(0);
 });

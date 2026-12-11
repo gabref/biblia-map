@@ -1,21 +1,24 @@
 import { expect, it } from 'vitest';
 import { core } from '../../../timeline/__fixtures__/all/core';
 import { minorPeople, people as majorPeople } from '../../../timeline/__fixtures__/all/people';
+import { drawTree } from './treeDrawing';
 import type { Person } from '../../../timeline/contract';
-import { filterCount, fitZoom, limitOffset, MAX_BOX, MIN_BOX, OPEN_TOP, openHeight, openView, packPills, treeLayout, twinRuns } from './treeLayout';
+import { filterCount, fitZoom, limitOffset, MAX_BOX, MIN_BOX, OPEN_TOP, openHeight, openView, treeLayout, twinRuns } from './treeLayout';
 
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
 
-function pedigree(parents: Record<string, string[]>, minor: string[] = []) {
+function pedigree(parents: Record<string, readonly string[]>, minor: string[] = []) {
    const base = people.get('obed')!;
    return new Map<string, Person>(Object.entries(parents).map(([id, ids]) => [id, {
-      ...base, id, importance: minor.includes(id) ? 'minor' : 'major',
+      ...base, id, name: { en: id }, importance: minor.includes(id) ? 'minor' : 'major',
       parents: ids.map(person => ({ ...base.parents[0], person })),
+      children: Object.entries(parents).filter(([, parents]) => parents.includes(id)).map(([person]) => ({ ...base.parents[0], person })),
+      ancestors: [], descendants: [], spouses: [],
    }]));
 }
 
-it('reserves the two ancestor subtrees in parent order across four generations', () => {
+it('keeps a primary trunk and distinct, vertically aligned co-parent branches across four generations', () => {
    const family = pedigree({
       child: ['a', 'b'], a: ['aa', 'ab'], b: ['ba', 'bb'],
       aa: ['aaa', 'aab'], ab: ['aba', 'abb'], ba: ['baa', 'bab'], bb: ['bba', 'bbb'],
@@ -23,11 +26,11 @@ it('reserves the two ancestor subtrees in parent order across four generations',
    });
    const { nodes } = treeLayout(family, { ...options, selected: 'child' });
    const lanes = new Map(nodes.map(n => [n.id, n.lane]));
-   for (const row of [['a', 'b'], ['aa', 'ab', 'ba', 'bb'], ['aaa', 'aab', 'aba', 'abb', 'baa', 'bab', 'bba', 'bbb']]) {
-      row.forEach((id, i) => expect(lanes.get(id)).toBeLessThan(lanes.get(row[i + 1] ?? 'child')!));
+   for (const chain of [['aaa', 'aa', 'a', 'child'], ['baa', 'ba', 'b'], ['aba', 'ab'], ['bba', 'bb']]) {
+      expect(new Set(chain.map(id => lanes.get(id))).size).toBe(1);
    }
-   const branch = (prefix: string) => nodes.filter(n => n.id.startsWith(prefix)).map(n => n.lane);
-   expect(Math.max(...branch('a'))).toBeLessThan(Math.min(...branch('b')));
+   expect(lanes.get('a')).toBeLessThan(lanes.get('b')!);
+   expect(new Set(nodes.map(n => [n.row, n.lane].join(','))).size).toBe(nodes.length);
 });
 
 it('keeps the compiled path through the second of two converging hidden branches', () => {
@@ -43,11 +46,81 @@ it('keeps the compiled path through the second of two converging hidden branches
    expect(expanded.pills.find(p => p.kind === 'close')?.run).toEqual(pill.run);
 });
 
-it('keeps separate collapsed parent branches in recorded order when the second is highlighted', () => {
-   const family = pedigree({ a: [], b: [], c: ['a'], d: ['b'], e: ['c', 'd'] }, ['c', 'd']);
-   const line = { ...core.lineages[0], from: 'b', to: 'e', path: ['b', 'd', 'e'] };
-   const { nodes } = treeLayout(family, { ...options, level: 0, selected: 'e', line });
-   expect(nodes.find(n => n.id === 'a')!.lane).toBeLessThan(nodes.find(n => n.id === 'b')!.lane);
+it('keeps the highlighted line in one lane even when it follows the second parent', () => {
+   const family = pedigree({ a: [], b: [], c: ['a'], d: ['b'], e: ['c', 'd'], f: ['e'] }, ['c', 'd']);
+   const line = { ...core.lineages[0], from: 'b', to: 'f', path: ['b', 'd', 'e', 'f'] };
+   for (const level of [0, 2] as const) {
+      const { nodes, links } = treeLayout(family, { ...options, level, selected: 'f', line });
+      expect(new Set(nodes.filter(n => n.lit).map(n => n.x)).size).toBe(1);
+      expect(links.some(link => !link.lit && link.to === 'e')).toBe(true);
+   }
+});
+
+it('gives the largest descendant branch the parent lane and puts its siblings to the right', () => {
+   const family = pedigree({ root: [], first: ['root'], main: ['root'], third: ['root'], hidden: ['main'] }, ['hidden']);
+   const { nodes } = treeLayout(family, { ...options, level: 0, selected: 'root', highlight: 'desc' });
+   const lane = (id: string) => nodes.find(n => n.id === id)!.lane;
+   expect(lane('main')).toBe(lane('root'));
+   expect(lane('first')).toBeGreaterThan(lane('root'));
+   expect(lane('third')).toBeGreaterThan(lane('first'));
+});
+
+it('separates the qualifying trunk run from a side run into the same child', () => {
+   const family = pedigree({
+      root: [], other: [], a: ['root'], b: ['a'], c: ['b'], d: ['other'], e: ['d'], f: ['e'], g: ['f'],
+      child: ['c', 'g'], sibling: ['c', 'g'], grandchild: ['child'],
+   }, ['a', 'b', 'c', 'd', 'e', 'f', 'g']);
+   const layout = treeLayout(family, { ...options, level: 0, selected: 'grandchild' });
+   const { x, y } = layout.nodes.find(n => n.id === 'child')!;
+   const [trunk, side] = layout.pills.filter(p => p.child === 'child');
+   expect(trunk).toMatchObject({ label: '+3', x, y: y - 14, run: ['c', 'b', 'a'] });
+   expect(side).toMatchObject({ label: '+4', y: y - 14, side: true, run: ['g', 'f', 'e', 'd'] });
+   expect(side.x + side.w / 2).toBeLessThan(trunk.x - trunk.w / 2);
+   expect(y - layout.nodes.find(n => n.id === trunk.parent)!.y).toBe(layout.rowH);
+});
+
+it('deduplicates equivalent runs while retaining both descriptions, and caps long merged counts', () => {
+   const duplicate = pedigree({ child: ['hidden'], hidden: ['a', 'b'], a: [], b: [] }, ['hidden']);
+   const opts = { ...options, level: 0, selected: 'child' } as const;
+   const collapsed = treeLayout(duplicate, opts);
+   expect(collapsed.runs).toHaveLength(2);
+   expect(collapsed.pills).toMatchObject([{ label: '+1', run: ['hidden'] }]);
+   for (const run of collapsed.runs) expect(collapsed.pills[0].title).toContain(run.title);
+   const branches = Array.from({ length: 10 }, (_, i) => 'm' + i);
+   const many = pedigree({ child: branches, a: [], ...Object.fromEntries(branches.map(id => [id, ['a']])) }, branches);
+   expect(treeLayout(many, opts).pills).toMatchObject([{ label: '+10…', run: branches }]);
+});
+
+it.each([
+   ['cycle and self-parent', { start: ['last', 'start'], next: ['start'], last: ['next'] }],
+   ['shared grandparent and repeated parent', { start: [], a: ['start'], b: ['start'], last: ['a', 'a', 'b'] }],
+   ['sixty siblings', { start: [], ...Object.fromEntries(Array.from({ length: 60 }, (_, i) => ['s' + i, ['start']])) }],
+] as const)('lays out %s deterministically with unique cells and no straight link through a dot', (_, parents) => {
+   const family = pedigree(parents);
+   const opts = { ...options, selected: 'start', highlight: 'desc' } as const;
+   const layout = treeLayout(family, opts);
+   expect(layout).toEqual(treeLayout(family, opts));
+   expect(layout.nodes).toHaveLength(family.size);
+   expect(new Set(layout.nodes.map(n => `${n.row}/${n.lane}`)).size).toBe(family.size);
+   const nodes = new Map(layout.nodes.map(n => [n.id, n]));
+   const box = { left: 0, right: layout.width, top: 0, bottom: layout.height };
+   const drawing = drawTree(layout, nodes, nodes.get('start')!, 'en', box, box, 1, false);
+   expect(drawing.links.length + drawing.stubs.length).toBeGreaterThan(0);
+   for (const [i, p] of layout.pills.entries()) expect(layout.pills.slice(i + 1).every(q =>
+      Math.abs(p.x - q.x) >= (p.w + q.w) / 2 || Math.abs(p.y - q.y) >= 14)).toBe(true);
+});
+
+it.each(['anc', 'desc', 'both'] as const)('opens a selection without a compiled line with %s highlighting', highlight => {
+   const family = pedigree({ a: [], b: [], mid: ['a', 'b'], next: ['mid'], last: ['next', 'a'] });
+   const { nodes, links } = treeLayout(family, { ...options, selected: 'mid', highlight });
+   const byId = new Map(nodes.map(n => [n.id, n]));
+   expect(['a', 'mid', 'next', 'last'].map(id => byId.get(id)!.lane)).toEqual([0, 0, 0, 0]);
+   expect(byId.get('b')!.lane).toBeGreaterThan(0);
+   expect(nodes.filter(n => n.lit).map(n => n.id)).toEqual(
+      highlight === 'anc' ? ['a', 'b', 'mid'] : highlight === 'desc' ? ['mid', 'next', 'last'] : ['a', 'b', 'mid', 'next', 'last']);
+   expect(links).toEqual(expect.arrayContaining([
+      expect.objectContaining({ from: 'next', to: 'last' }), expect.objectContaining({ from: 'a', to: 'last' }),
+   ]));
 });
 
 it('keeps co-parents in order when their subtrees share an ancestor', () => {
@@ -56,15 +129,15 @@ it('keeps co-parents in order when their subtrees share an ancestor', () => {
    expect(nodes.find(n => n.id === 'a')!.lane).toBeLessThan(nodes.find(n => n.id === 'b')!.lane);
 });
 
-it('lays out generations and lanes with the prototype measures and parent order', () => {
+it('lays out generations with a child in the main parent lane', () => {
    const layout = treeLayout(people, options);
    const node = (id: string) => layout.nodes.find(n => n.id === id)!;
-   expect(layout.rowH).toBe(30);
-   expect(layout.width).toBe(800);
+   expect(layout.rowH).toBe(28);
+   expect(layout.width).toBeGreaterThanOrEqual(Math.max(800, ...layout.nodes.map(n => n.x)));
    expect(node('obed').row).toBe(node('boaz').row + 1);
    expect(node('boaz').lane).toBeLessThan(node('mahlon').lane);
-   expect(node('mahlon').lane).toBeLessThan(node('obed').lane);
-   expect(node('obed').y).toBe(26 + node('obed').row * 30);
+   expect(node('boaz').lane).toBe(node('obed').lane);
+   expect(node('obed').y).toBe(26 + node('obed').row * layout.rowH);
    expect(node('paul').onTimeline).toBe(true);
    expect(node('obed').onTimeline).toBe(false);
    expect(new Set(layout.nodes.map(n => [n.row, n.lane].join(','))).size).toBe(layout.nodes.length);
@@ -94,7 +167,7 @@ it('collapses, opens and closes two minor generations without losing the kind of
    const collapsed = treeLayout(family, opts);
    const pill = collapsed.pills.find(p => p.kind === 'hidden')!;
    expect(pill.label).toBe('+2');
-   expect(pill.title).toBe('2 hidden generations');
+   expect(pill.title).toMatch(/ → .* · 2 hidden generations$/);
    expect(pill.parent).toBe('a');
    expect(new Set(pill.run)).toEqual(new Set(['b', 'c']));
    expect(collapsed.links).toMatchObject([{ from: 'a', to: 'd', kind: 'legal' }]);
@@ -112,15 +185,22 @@ it('computes the zoom limits for a small and a tall tree', () => {
    expect(fitZoom({ ...layout, height: 7000 }, { w: 800, h: 700 })).toEqual({ fit: 0.1, min: 0.08, max: 3 });
 });
 
-it('draws spouse rings on a shared row, arching over an intervening person', () => {
+it('retains the spouse pair on a shared row even with an intervening person', () => {
    const family = new Map(people);
    const child = people.get('obed')!, parent = child.parents[0];
    family.set('obed', { ...child, parents: [parent, { ...parent, person: 'terah' }, child.parents[1]] });
    family.set('boaz', { ...people.get('boaz')!, spouses: ['mahlon'] });
    family.set('mahlon', { ...people.get('mahlon')!, spouses: ['boaz'] });
-   const { spouses } = treeLayout(family, options);
+   const layout = treeLayout(family, options);
+   const { spouses, nodes } = layout;
    expect(spouses).toHaveLength(1);
-   expect(spouses[0].d).toContain('Q');
+   const [a, b] = [spouses[0].a, spouses[0].b].map(id => nodes.find(n => n.id === id)!);
+   expect(a.row).toBe(b.row);
+   expect(b.lane - a.lane).toBe(2);
+   const index = new Map(nodes.map(n => [n.id, n]));
+   const frame = { top: 0, bottom: layout.height, left: 0, right: layout.width };
+   const drawn = drawTree(layout, index, index.get('obed')!, 'en', frame, frame, 1, false);
+   expect(drawn.spouses).toEqual([expect.objectContaining({ from: a.id, to: b.id, d: expect.stringMatching(/^M.+M/) })]);
 });
 
 it('lets the edge of a larger tree come in as far as the middle of the viewport, and centres a smaller one', () => {
@@ -176,6 +256,17 @@ it('opens on as many highlighted people as the box holds, the person in it (revi
    expect(small.every(n => n.x + framed.x >= 0 && n.x + framed.x <= 560 && n.y + framed.y >= 0)).toBe(true);
 });
 
+it('opens lower at the end of a long trunk but keeps the next visible row in the frame', () => {
+   const size = { w: 700, h: 468 };
+   const line = Array.from({ length: 30 }, (_, i) => ({ x: 100, y: i * 28, lit: true }));
+   const target = line.at(-1)!;
+   expect(target.y + openView(line, target, size, 1).y).toBeGreaterThan(size.h * 2 / 3);
+   const neighbour = { x: 204, y: target.y + 28, lit: false };
+   expect(target.y + openView([...line, neighbour], target, size, 1).y).toBeLessThanOrEqual(size.h - OPEN_TOP - 28);
+   const next = { ...neighbour, y: target.y + 56, lit: true };
+   expect(target.y + openView([...line, next], target, size, 1, 'both').y).toBeLessThanOrEqual(size.h * 2 / 3);
+});
+
 it('shrinks the box to the people across it when they run across, not down (review I-9)', () => {
    const line = Array.from({ length: 30 }, (_, i) => ({ x: 4000 - i * 150, y: 2000 - i * 30, lit: true }));
    expect(openHeight(line, line[0], 700, 'anc')).toBe(MIN_BOX);
@@ -185,14 +276,6 @@ it('shrinks the box to the people across it when they run across, not down (revi
    expect(openHeight(mid, mid[19], 700, 'anc')).toBe(19 * 30 + 3 * OPEN_TOP);
 });
 
-it('packs pills of one line 4px apart and clear of the names on it (review I-10)', () => {
-   const names = [ { left: 90, right: 170, top: 95, bottom: 105 } ];
-   const lefts = packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 }, { left: 400, w: 30, y: 100 }, { left: 100, w: 30, y: 200 } ], names, 14);
-   expect(lefts).toEqual([ 174, 208, 400, 100 ]);
-   // Pushed further than the cap: left out, the others as before (code re-review m-3).
-   expect(packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 } ], names, 14, 4, 80)).toEqual([ 174, null ]);
-});
-
 it('tells twin runs between the same two people apart (design re-review m-8)', () => {
    const run = (id: string, dash: string, hidden: string[]) => ({ id, parent: 'terah', child: 'jacob', dash, run: hidden });
    expect(twinRuns([ run('a', 'none', [ 'x', 'isaac' ]), run('b', '3 2', [ 'y', 'z', 'isaac' ]) ]))
@@ -200,4 +283,42 @@ it('tells twin runs between the same two people apart (design re-review m-8)', (
    expect(twinRuns([ run('a', 'none', [ 'x', 'isaac' ]), run('b', 'none', [ 'y', 'z', 'nahor' ]) ]))
       .toEqual(new Map([ [ 'a', { via: 'isaac' } ], [ 'b', { via: 'nahor' } ] ]));
    expect(twinRuns([ run('a', 'none', [ 'x' ]), { ...run('b', 'none', [ 'y' ]), child: 'esau' } ]).size).toBe(0);
+});
+
+it('draws named vertical stubs only when their text fits the viewport and no equivalent pill is drawn', () => {
+   const child = 'Child', parent = 'Parent';
+   const layout = treeLayout(pedigree({ [child]: [parent], [parent]: [] }), { ...options, selected: child });
+   const nodes = new Map(layout.nodes.map(n => [n.id, n]));
+   const b = nodes.get(child)!, a = nodes.get(parent)!;
+   // Put this relation over the row limit without adding intervening obstacles.
+   a.x += 60;
+   b.x += 60;
+   b.row = a.row + 5;
+   b.y = a.y + 5 * layout.rowH;
+   const box = { left: 0, right: layout.width, top: 0, bottom: b.y + 50 };
+   const draw = (viewport = box, k = 1) => drawTree(layout, nodes, b, 'en', viewport, box, k, false);
+   const { stubs } = draw();
+   expect(stubs.map(s => s.label.name).sort()).toEqual(['↑ Parent', '↓ Child']);
+   expect(stubs.find(s => s.node === b)?.label.bottom).toBeLessThan(b.y);
+   expect(stubs.find(s => s.node === a)?.label.top).toBeGreaterThan(a.y);
+   expect(stubs.every(s => s.length === 'long')).toBe(true);
+   expect(draw(box, 0.8).stubs).toHaveLength(0);
+   expect(draw(box, 0.8).links).toEqual([expect.objectContaining({ from: parent, to: child, faint: true })]);
+   expect(draw(box, 0.59).stubs).toHaveLength(0);
+   expect(draw(box, 0.59).links).toEqual([expect.objectContaining({ from: parent, to: child })]);
+   const oneStubFits = drawTree(layout, nodes, b, 'en', box, box, 1, false, (name, px) =>
+      ({ width: name === '↓ Child' ? layout.width * 2 : name.length * px * 0.5, height: px }));
+   expect(oneStubFits.stubs).toHaveLength(0);
+   expect(oneStubFits.links).toEqual([expect.objectContaining({ from: parent, to: child, faint: true })]);
+   // The top dot is culled from the viewport but its stem could reach into it.
+   const clipped = { ...box, top: a.y + 23 };
+   const clippedStubs = draw(clipped).stubs;
+   expect(clippedStubs.some(stub => stub.node === a)).toBe(false);
+   expect(clippedStubs.some(stub => stub.node === b)).toBe(true);
+
+   layout.pills.push({ id: 'merged', kind: 'hidden', x: b.x, y: b.y - 14, child,
+      parent: 'Another parent', parents: ['Another parent', parent], label: '+1', w: 30, run: ['missing'], title: parent, dash: 'none' });
+   expect(draw().pills).toHaveLength(1);
+   expect(draw().stubs).toHaveLength(0);
+   expect(draw().links.map(link => link.id)).toEqual(['merged']);
 });

@@ -62,9 +62,9 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
    }, [people, selected, layout]);
    function select(id: string) { setViewParams({ sel: id, line: null }); }
    /** A tap on a person in the tree: when narrow it also opens the selection sheet (design §4.5). */
-   function pick(id: string) {
+   function pick(id: string, source?: 'stub') {
       select(id);
-      if (narrow) setSheet(true);
+      if (narrow && source !== 'stub') setSheet(true);
    }
    function toggleRun(pill: TreePill) {
       setOpen(previous => {
@@ -81,11 +81,11 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
    const name = txt(person.name, locale);
    const summary = t('timeline.genealogy.takeaway', { name, anc: counts.shownAnc, desc: counts.shownDesc });
    // On touch there is no double click on the name: the sheet closes the generations opened below this person.
-   const closeRuns = layout.pills.filter(p => p.kind === 'close' && p.child === person.id);
+   const closeRuns = layout.runs.filter(p => p.kind === 'close' && p.child === person.id);
    return <div className="gen-page">
       <TimelineFilters count={filterCount({ level, highlight, open, checked: store.set === 'checked' })}>
          <GenealogyFilters narrow={narrow} people={people} level={level} onLevel={next => { setLevel(next); setOpen(new Set()); }}
-            open={open} onCloseOpened={() => setOpen(new Set())} pills={layout.pills} toggleRun={toggleRun}
+            open={open} onCloseOpened={() => setOpen(new Set())} pills={layout.runs} toggleRun={toggleRun}
             highlight={highlight} onHighlight={next => { setHighlight(next); setViewParams({ line: null }); }}
             line={line} lineages={lineages} selected={selected} select={select} shown={layout.nodes.length} />
       </TimelineFilters>

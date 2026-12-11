@@ -123,7 +123,8 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    if (labels.has('books')) for (const { book, t, rim } of layout.books) {
       const name = bookName(book, locale) ?? String(book), color = bookTextColor(book);
       const offset = Math.max(35, (rim ?? 8) + 14);
-      [offset, offset + 8, offset + 16].some(at => place(t, at, name, color, true));
+      // The mark and spine guard is for free labels; a book keeps its old spot when no guarded one is free (design N-1).
+      if (![offset, offset + 8, offset + 16].some(at => place(t, at, name, color, true))) place(t, 35, name, color);
    }
    if (labels.has('events')) for (const { event, year } of layout.events) {
       const text = txt(event.short ?? event.title, locale);

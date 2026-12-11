@@ -527,9 +527,13 @@ it('draws reciprocal named stubs for a highlighted long link and uses the person
       pills: [], runs: [], spouses: [] }} selected="Boaz" name="Boaz" summary="Named stubs" select={select} toggleRun={vi.fn()} />);
    const paths = [...container.querySelectorAll('.gen-stub.gen-lit path')];
    expect(paths).toHaveLength(2);
+   expect(container.querySelector('.gen-link.gen-faint[data-preview-link]')?.getAttribute('d')).toContain('C');
    for (const p of paths) {
       expect(p).toHaveAttribute('stroke-dasharray', '3 2');
-      const [x, y, a, b] = p.getAttribute('d')!.match(/-?[\d.]+/g)!.map(Number);
+      const d = p.getAttribute('d')!;
+      expect(d).toContain('C');
+      const coordinates = d.match(/-?[\d.]+/g)!.map(Number);
+      const [x, y] = coordinates, [a, b] = coordinates.slice(-2);
       expect(Math.hypot(a - x, b - y)).toBeCloseTo(24);
    }
    fireEvent.keyDown(screen.getByRole('button', { name: 'Mother of Boaz: Rahab' }), { key: 'Enter' });

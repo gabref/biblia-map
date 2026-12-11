@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { TreeNode } from './treeLayout';
-import { findSiblingBus, findTrack, hitsBox, point, sharesTrack } from './treeTracks';
+import { bend, findSiblingBus, findTrack, hitsBox, path, point, rowBend, sharesTrack, type Span } from './treeTracks';
 
 const node = (lane: number, row: number): TreeNode => ({ ...point(80 + lane * 104, 26 + row * 28), lane, row } as TreeNode);
 
@@ -9,6 +9,8 @@ it('uses one sibling rail for nearby and distant children, with a separate tap a
    const bus = findSiblingBus(parent, children, () => true)!;
    expect(bus.rail).toEqual([[parent, point(parent.x, 40)], [point(parent.x, 40), point(children[2].x + 9, 40)]]);
    expect([...bus.taps.values()].map(tap => tap[0][1])).toEqual(children);
+   expect(path(bus.taps.get(children[0])!)).not.toContain('C');
+   expect(path(bus.taps.get(children[1])!)).toContain('C');
    const obstacle = { left: children[1].x - 30, right: children[1].x - 10, top: 41, bottom: 52 };
    const clear = (s: Parameters<typeof hitsBox>[0]) => !hitsBox(s, obstacle, 1);
    const routed = findSiblingBus(parent, children, clear)!;
@@ -18,7 +20,7 @@ it('uses one sibling rail for nearby and distant children, with a separate tap a
 
 it('stubs links beyond either threshold even if a clear track exists', () => {
    const a = node(0, 0);
-   expect(findTrack(a, node(3, 4), () => true)).toHaveLength(1);
+   expect(findTrack(a, node(3, 4), () => true)).toBeDefined();
    expect(findTrack(a, node(4, 1), () => true)).toBeUndefined();
    expect(findTrack(a, node(1, 5), () => true)).toBeUndefined();
 });
@@ -51,8 +53,8 @@ it("uses a small approach to an adjacent child's own name without crossing it", 
    const clear = (s: Parameters<typeof hitsBox>[0]) => !hitsBox(s, name, 1);
    expect(clear([a, b])).toBe(false);
    const track = findTrack(a, b, clear)!;
-   expect(track).toHaveLength(3);
-   expect(track.at(-1)![0].x).toBeLessThan(name.left);
+   expect(path(track)).toContain('C');
+   expect(track.at(-1)![1]).toBe(b);
    expect(track.every(clear)).toBe(true);
 });
 
@@ -66,6 +68,37 @@ it('uses the gap between a name and a side pill to route an adjacent child link'
    ];
    const clear = (s: Parameters<typeof hitsBox>[0]) => obstacles.every(box => !hitsBox(s, box, 1));
    const track = findTrack(a, b, clear)!;
-   expect(track.length).toBeGreaterThan(1);
+   expect(path(track)).toContain('C');
    expect(track.every(clear)).toBe(true);
+   expectSmooth(track);
+});
+
+function expectSmooth(track: Span[]) {
+   for (const [i, span] of track.entries()) {
+      const [a, b] = span;
+      if (span.length === 2) expect(a.x === b.x || a.y === b.y).toBe(true);
+      const next = track[i + 1];
+      if (!next) break;
+      const into = span.length === 4 ? span[3] : a;
+      const out = next.length === 4 ? next[2] : next[1];
+      const dx = b.x - into.x, dy = b.y - into.y;
+      expect(dx * (out.y - b.y) - dy * (out.x - b.x)).toBeCloseTo(0);
+      expect(dx * (out.x - b.x) + dy * (out.y - b.y)).toBeGreaterThan(0);
+   }
+}
+
+it('draws a lane change as one cubic tangent to both straight vertical runs', () => {
+   const route = rowBend(node(1, 0), node(0, 3), 24);
+   expect(path(route)).toMatch(/^M[^LC]+L[^LC]+C[^LC]+L[^LC]+$/);
+   expectSmooth(route);
+   expect(path(rowBend(node(0, 0), node(0, 3), 24))).toBe('M80,26L80,110');
+});
+
+it('checks the sampled bend where its endpoint chord misses an obstacle', () => {
+   const a = point(0, 0), b = point(100, 30);
+   const box = { left: 2, right: 12, top: 5, bottom: 8 };
+   expect(hitsBox([a, b], box)).toBe(false);
+   expect(hitsBox(bend(a, b), box)).toBe(true);
+   expect(sharesTrack(bend(a, b), bend(a, b))).toBe(true);
+   expect(sharesTrack(bend(a, b), [a, b])).toBe(false);
 });

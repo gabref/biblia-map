@@ -56,13 +56,13 @@ it('keeps the highlighted line in one lane even when it follows the second paren
    }
 });
 
-it('gives the largest descendant branch the parent lane and puts its siblings to the right', () => {
+it('keeps the largest descendant branch vertical with siblings in the nearest free lanes on both sides', () => {
    const family = pedigree({ root: [], first: ['root'], main: ['root'], third: ['root'], hidden: ['main'] }, ['hidden']);
    const { nodes } = treeLayout(family, { ...options, level: 0, selected: 'root', highlight: 'desc' });
    const lane = (id: string) => nodes.find(n => n.id === id)!.lane;
    expect(lane('main')).toBe(lane('root'));
-   expect(lane('first')).toBeGreaterThan(lane('root'));
-   expect(lane('third')).toBeGreaterThan(lane('first'));
+   expect(lane('first')).toBe(lane('root') + 1);
+   expect(lane('third')).toBe(lane('root') - 1);
 });
 
 it('separates the qualifying trunk run from a side run into the same child', () => {
@@ -188,7 +188,10 @@ it('computes the zoom limits for a small and a tall tree', () => {
 it('retains the spouse pair on a shared row even with an intervening person', () => {
    const family = new Map(people);
    const child = people.get('obed')!, parent = child.parents[0];
-   family.set('obed', { ...child, parents: [parent, { ...parent, person: 'terah' }, child.parents[1]] });
+   for (const id of ['intervening', 'opposite']) {
+      family.set(id, { ...child, id, parents: [], ancestors: [], children: [], descendants: [], spouses: [] });
+   }
+   family.set('obed', { ...child, parents: [parent, { ...parent, person: 'intervening' }, { ...parent, person: 'opposite' }, child.parents[1]] });
    family.set('boaz', { ...people.get('boaz')!, spouses: ['mahlon'] });
    family.set('mahlon', { ...people.get('mahlon')!, spouses: ['boaz'] });
    const layout = treeLayout(family, options);
@@ -200,7 +203,7 @@ it('retains the spouse pair on a shared row even with an intervening person', ()
    const index = new Map(nodes.map(n => [n.id, n]));
    const frame = { top: 0, bottom: layout.height, left: 0, right: layout.width };
    const drawn = drawTree(layout, index, index.get('obed')!, 'en', frame, frame, 1, false);
-   expect(drawn.spouses).toEqual([expect.objectContaining({ from: a.id, to: b.id, d: expect.stringMatching(/^M.+M/) })]);
+   expect(drawn.spouses).toEqual([expect.objectContaining({ from: a.id, to: b.id, d: expect.stringMatching(/^M[^M]*C[^M]*M/) })]);
 });
 
 it('lets the edge of a larger tree come in as far as the middle of the viewport, and centres a smaller one', () => {

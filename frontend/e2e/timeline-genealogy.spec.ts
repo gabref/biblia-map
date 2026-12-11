@@ -163,6 +163,16 @@ test('real data: highlighted labels, same-lane runs and side pills read correctl
       }
       const xs = await Promise.all(trunk.map(async name => Number(await dotFor(canvas, name).getAttribute('cx'))));
       expect(new Set(xs).size).toBe(1);
+      const halo = (await canvas.locator('.gen-halo').boundingBox())!;
+      const frame = (await canvas.boundingBox())!;
+      const sides = await canvas.locator('.gen-person circle:last-of-type').evaluateAll((dots, { frame, trunkX }) => {
+         const centers = dots.map(dot => {
+            const box = dot.getBoundingClientRect();
+            return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+         }).filter(dot => dot.x > frame.x && dot.x < frame.x + frame.width && dot.y > frame.y && dot.y < frame.y + frame.height);
+         return [centers.some(dot => dot.x < trunkX - 1), centers.some(dot => dot.x > trunkX + 1)];
+      }, { frame, trunkX: halo.x + halo.width / 2 });
+      expect(sides).toEqual([true, true]);
       const x = Number(await dotFor(canvas, child).getAttribute('cx'));
       const y = Number(await dotFor(canvas, child).getAttribute('cy'));
       const pill = canvas.getByRole('button', { name: pillName });
@@ -208,7 +218,7 @@ test('real data: a highlighted parent stub picks the far person like their dot',
    });
    await expect(stub).toHaveAccessibleName('Mother of Boaz: Rahab');
    await expect(stub.locator('title')).toHaveText('Mother of Boaz: Rahab');
-   await expect(stub.locator('text')).toHaveText('↗ Rahab');
+   await expect(stub.locator('text')).toHaveText('↖ Rahab');
    await expect(stub).toHaveAttribute('tabindex', '-1');
    await expect(stub.locator('text')).toHaveCSS('font-style', 'italic');
    const targets = await canvas.locator('.gen-stub-hit').evaluateAll(nodes =>
@@ -229,7 +239,7 @@ test('real data: Boaz’s marriage stub names and selects Ruth', async ({ page }
    const mobile = isMobileProject(testInfo);
    await scrollTreeSection(canvas, mobile);
    const stub = canvas.getByRole('button', { name: 'Spouse of Boaz: Ruth' });
-   await expect(stub.locator('text')).toHaveText('= Ruth →');
+   await expect(stub.locator('text')).toHaveText('= Ruth ←');
    if (mobile) await stub.locator('text').tap();
    else await stub.locator('text').click();
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'ruth');
@@ -409,7 +419,7 @@ test('real data: David’s Whole tree keeps the nearby highlighted branches name
       await expectInside(canvas, label);
    }
    await expect(canvas.locator('.gen-person:not(.gen-lit) text')).toHaveCount(0);
-   const marriage = canvas.locator('path.gen-spouse.gen-faint.gen-lit[data-from="boaz"][data-to="ruth"]');
+   const marriage = canvas.locator('path.gen-spouse.gen-faint.gen-lit[data-from="ruth"][data-to="boaz"]');
    await expect(marriage).toHaveCSS('opacity', '1');
    await expect(marriage).toHaveCSS('stroke', await canvas.locator('ellipse.gen-spouse').first().evaluate(el => getComputedStyle(el).stroke));
 });

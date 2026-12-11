@@ -243,6 +243,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         for (const p of layout.pills) if (p.kind === 'close' && p.child === n.id) toggleRun(p);
                      }}>
                      <title>{name}</title>
+                     {label?.leader && <path className="gen-name-leader" d={label.leader} aria-hidden="true" />}
                      {visible.has(n.id) && <>
                         {active && <circle cx={n.x} cy={n.y} r={10} className="gen-halo" />}
                         {/* The ring stays wide enough for the spouse links without touching row markers. */}

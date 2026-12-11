@@ -133,6 +133,7 @@
 }
 
 .gen-stub path { pointer-events: none; }
+.gen-name-leader { fill: none; stroke: var(--ink-3); stroke-width: 0.75; vector-effect: non-scaling-stroke; pointer-events: none; }
 .gen-stub text { fill: var(--ink-3); font-style: italic; }
 .gen-stub.gen-lit text { fill: var(--select); font-weight: 650; }
 .gen-stub:is(:hover, :focus-visible) text { text-decoration: underline; }

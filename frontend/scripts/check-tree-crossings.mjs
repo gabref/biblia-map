@@ -69,7 +69,7 @@ function crossings({ nodes, links, colW, rowH }) {
          if (command === 'M') [x, y] = v;
          else if (command === 'C') {
             const [a, b, c, d, e, f] = v;
-            const steps = Math.max(4, Math.ceil((Math.abs(x - e) + Math.abs(y - f)) / 6));
+            const steps = Math.max(6, Math.ceil((Math.abs(x - e) + Math.abs(y - f)) / 4));
             let px = x, py = y;
             for (let i = 1; i <= steps && !crossed; i++) {
                const t = i / steps, u = 1 - t;
@@ -102,6 +102,7 @@ const tracksSource = new URL('../src/pages/timeline/genealogy/treeTracks.ts', im
 const tracksURL = 'data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(readFileSync(tracksSource, 'utf8')));
 const { drawTree } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(
    readFileSync(drawingSource, 'utf8')
+      .replace("'d3-array'", JSON.stringify(import.meta.resolve('d3-array')))
       .replace("'./treeTracks'", JSON.stringify(tracksURL))
       .replace("'../../../timeline/format/text'", JSON.stringify(new URL('src/timeline/format/text.ts', folder).href))
       .replace("'../../../timeline/scale/packing'", JSON.stringify(new URL('src/timeline/scale/packing.ts', folder).href))
@@ -284,6 +285,14 @@ function inspectTree() {
       const text = dot.el.querySelector('text');
       if (!text || !valid(clip(box(text)))) return false;
       const b = box(text), baseline = text.y.baseVal.getItem(0).value, own = nameDistance(dot, b, baseline);
+      const leader = dot.el.querySelector('.gen-name-leader');
+      if (leader) {
+         const segments = parse(leader.getAttribute('d')), start = segments[0]?.[0], end = segments.at(-1)?.[1];
+         const anchor = text.x.baseVal.getItem(0).value;
+         const tip = anchor + (text.getAttribute('text-anchor') === 'end' ? 3 : -3) / m.a;
+         return !start || !end || Math.hypot(start[0] - dot.x, start[1] - dot.y) > 0.1 ||
+            Math.hypot(end[0] - tip, end[1] - baseline) > 0.1 || segments.some(s => names.some(name => cuts(s, name)));
+      }
       return dots.some(other => other !== dot && nameDistance(other, b, baseline) < own - .1 / m.a);
    }).length;
    const unnamed = openingDots.filter(({ el }) => !el.querySelector('text'));
@@ -302,6 +311,9 @@ function inspectTree() {
       }
       if (!layout) throw new Error('Cannot read layout for relationship census');
       const nodes = new Map(layout.nodes.map(n => [n.id, n]));
+      const selected = nodes.get(layer.dataset.selected);
+      const left = n => n.x < selected.x;
+      const right = n => n.x > selected.x;
       const inBox = id => {
          const n = nodes.get(id);
          return n && n.x >= view.l && n.x <= view.r && n.y >= view.t && n.y <= view.b;
@@ -459,6 +471,12 @@ function inspectTree() {
          if (Number(text.getAttribute('font-size')) * m.a < 9 - .01) count('tinyStubs', from, to);
       }
       return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint,
+         ...(selected && {
+            leftNodes: layout.nodes.filter(left).length,
+            rightNodes: layout.nodes.filter(right).length,
+            visibleLeftNodes: openingDots.filter(left).length,
+            visibleRightNodes: openingDots.filter(right).length,
+         }),
          looseChildren: [...loose].filter(id => !connected.has(id)).length };
    }
    return {

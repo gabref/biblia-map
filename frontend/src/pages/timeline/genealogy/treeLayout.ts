@@ -196,11 +196,16 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
          for (let next: string | undefined = id; next !== undefined && !placed.has(next); next = children.get(next)?.[0]?.to) {
             chain.push(nodes.get(next)!);
          }
-         const first = chain[0].row, last = chain.at(-1)!.row;
-         let lane = preferred;
+         const parent = primary.get(id);
+         const first = parent && placed.has(parent.from) ? Math.min(chain[0].row, nodes.get(parent.from)!.row + 1) : chain[0].row;
+         const last = chain.at(-1)!.row;
          // Reserve the entire trunk, including skipped rows, so a branch never breaks its vertical link.
          const rows = Array.from({ length: last - first + 1 }, (_, i) => first + i);
-         while (rows.some(row => reserved.get(row)?.has(lane))) lane++;
+         const free = (lane: number) => rows.every(row => !reserved.get(row)?.has(lane));
+         let lane = preferred;
+         for (let distance = 1; !free(lane); distance++) {
+            lane = free(preferred + distance) ? preferred + distance : preferred - distance;
+         }
          for (const row of rows) {
             const lanes = reserved.get(row) ?? new Set<number>();
             reserved.set(row, lanes.add(lane));
@@ -209,7 +214,7 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
          for (const node of chain) {
             placed.add(node.id);
             node.lane = lane;
-            (children.get(node.id) ?? []).slice(1).forEach(({ to }, i) => branches.push({ id: to, preferred: lane + i + 1 }));
+            (children.get(node.id) ?? []).slice(1).forEach(({ to }) => branches.push({ id: to, preferred: lane }));
          }
          pending.push(...branches.reverse());
       }
@@ -225,12 +230,12 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
             if (!parent || nodes.get(parent.from)!.row >= ancestor.row) break;
             ancestor = nodes.get(parent.from)!;
          }
-         place(ancestor.id, node.lane + 1);
+         place(ancestor.id, node.lane);
       }
    }
    for (const node of nodes.values()) if (!primary.has(node.id)) {
       const spouse = node.person.spouses.find(id => placed.has(id));
-      place(node.id, spouse === undefined ? 0 : nodes.get(spouse)!.lane + 1);
+      place(node.id, spouse === undefined ? 0 : nodes.get(spouse)!.lane);
    }
    // A cycle or incomplete component still gets individually selectable dots.
    for (const node of nodes.values()) place(node.id, 0);

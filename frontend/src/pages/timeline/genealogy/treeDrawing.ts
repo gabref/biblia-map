@@ -1,13 +1,14 @@
+import { bisector } from 'd3-array';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { Locale } from '../../../i18n';
 import type { TreeLayout, TreeLink, TreeNode } from './treeLayout';
-import { Bands, bounds, findSiblingBus, findTrack, hitsBox, linkLength, linkOrder, overlaps, path, point, segments, sharesTrack,
-   type Box, type Point, type Segment } from './treeTracks';
+import { Bands, bends, bounds, findSiblingBus, findTrack, hitsBox, linkLength, linkOrder, overlaps, path, point, rowBend, sharesTrack, turn,
+   type Box, type Point, type Span } from './treeTracks';
 
 export type MeasureName = (text: string, px: number, bold: boolean, italic?: boolean) => { width: number; height: number };
 
-interface Label extends Box { name: string; x: number; y: number; anchor: 'start' | 'end' }
+interface Label extends Box { name: string; x: number; y: number; anchor: 'start' | 'end'; leader?: string }
 interface Ink { lit: boolean; dash: string }
 interface Stroke extends Ink {
    id: string; d: string; from: string; to?: string; routed?: boolean; faint?: boolean; bus?: string; preview?: boolean;
@@ -18,6 +19,8 @@ interface Stub extends Ink {
 }
 const directDash = (link: TreeLink) => link.via === 'ancestor' || link.hiddenCount > 0 ?
    (link.kind === 'legal' ? '1 3' : '5 3') : link.dash;
+const firstRow = bisector(([y]: [number, TreeNode[]]) => y).left;
+const firstDot = bisector((n: TreeNode) => n.x).left;
 
 export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode>, target: TreeNode, locale: Locale,
    viewport: Box, coverage: Box, k: number, phone: boolean, measure?: MeasureName) {
@@ -25,6 +28,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
    const stubFont = font * 0.85;
    const declutter = phone && layout.rowH * k < 13.2;
    const overview = !phone && k < 0.6;
+   const subpixelRows = layout.rowH * k < 1;
    const pillHeight = declutter ? 14 : Math.min(16, Math.max(14, font + 2));
    const pillOffset = declutter ? layout.rowH / 2 :
       Math.max(layout.rowH / 2, pillHeight / 2 + font * 0.6 + 0.25);
@@ -39,22 +43,39 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       visible.has(a) || visible.has(b)).sort((a, b) =>
       Number(b.a === target.id || b.b === target.id) - Number(a.a === target.id || a.b === target.id));
    const married = new Set(pairs.flatMap(pair => [pair.a, pair.b]));
-   const dots = new Bands<TreeNode>(), pillDots = new Bands<string>(), names = new Bands<Label>(), markers = new Bands<string>(), tracks = new Bands<Segment>();
+   const dots = new Bands<TreeNode>(), pillDots = new Bands<string>(), names = new Bands<Label>(), markers = new Bands<string>(), tracks = new Bands<Span>();
+   const dotsByY = new Map<number, TreeNode[]>();
    // The full index also protects against dots just beyond the culled drawing.
    for (const n of layout.nodes) {
       dots.add(dotBox(n, 10), n);
       pillDots.add(dotBox(n, married.has(n.id) ? 8 : 6, 6), n.id);
+      const row = dotsByY.get(n.y);
+      if (row) row.push(n);
+      else dotsByY.set(n.y, [n]);
    }
-   const clearsDots = (s: Segment, a: string, b?: string) =>
-      !dots.some(bounds(s), 1, (n, box) => n.id !== a && n.id !== b && hitsBox(s, box, 0.25));
-   const clear = (s: Segment, a: string, b?: string, pill?: string) => {
+   const rows = [...dotsByY].sort(([a], [b]) => a - b);
+   for (const [, dots] of rows) dots.sort((a, b) => a.x - b.x);
+   function clearsDots(s: Span, a: string, b?: string, area = bounds(s)) {
+      const radius = 10.25;
+      // A rail in a row gap skips the dot search entirely. A tap only
+      // inspects the part of its next row alongside the curve.
+      for (let i = firstRow(rows, area.top - radius); i < rows.length && rows[i][0] <= area.bottom + radius; i++) {
+         const [, row] = rows[i];
+         for (let j = firstDot(row, area.left - radius); j < row.length && row[j].x <= area.right + radius; j++) {
+            const n = row[j];
+            if (n.id !== a && n.id !== b && hitsBox(s, dotBox(n, radius))) return false;
+         }
+      }
+      return true;
+   }
+   const clear = (s: Span, a: string, b?: string, pill?: string) => {
       const area = bounds(s);
-      return clearsDots(s, a, b) &&
+      return clearsDots(s, a, b, area) &&
          !names.some(area, 1, (_, box) => hitsBox(s, box, 1)) &&
          !markers.some(area, 1, (id, box) => hitsBox(s, box, id === pill ? 0 : 1)) &&
          !tracks.some(area, 1, other => sharesTrack(s, other));
    };
-   const reserve = (lines: Segment[]) => lines.forEach(s => tracks.add(bounds(s), s));
+   const reserve = (lines: Span[]) => lines.forEach(s => tracks.add(bounds(s), s));
    const links: Stroke[] = [], spouses: Stroke[] = [];
    const pillPlacements = new Map<string, { box: Box; entry: Point; d: string }>();
    const incoming = new Map<string, TreeLink[]>();
@@ -93,7 +114,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
          const centre = (box.left + box.right) / 2;
          for (const exitX of [Math.min(box.right - 4, Math.max(box.left + 4, child.x)), centre, box.left + 4]) {
             const exit = point(exitX, box.bottom);
-            const stem = segments([exit, child]);
+            const stem = bends([exit, child]);
             if (stem.every(s => !hitsBox(s, box) && clear(s, child.id))) {
                return { box, stem, entry: point(p.side ? exitX : centre, box.top) };
             }
@@ -188,12 +209,47 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
    const nameDistance = (b: Label, n: Point) =>
       Math.hypot(Math.max((b.anchor === 'start' ? b.x : b.left) - n.x, 0,
          n.x - (b.anchor === 'end' ? b.x : b.right)), n.y - b.y);
-   function ownsName(n: TreeNode, b: Label) {
-      if (b.right <= n.x && dots.some({ ...b, left: b.left - 60 / k, right: n.x, top: n.y - 1, bottom: n.y + 1 },
+   function ownsName(n: TreeNode, b: Label, sideGutter = k >= 0.6) {
+      if (sideGutter && b.right <= n.x && dots.some({ ...b, left: b.left - 60 / k, right: n.x, top: n.y - 1, bottom: n.y + 1 },
          0, other => other !== n && other.row === n.row && other.x < n.x && other.x >= b.left - 60 / k)) return false;
       const nearest = nameDistance(b, n);
       const margin = (k < 0.6 ? 0.005 : 0.04) / k;
       return !dots.some(b, nearest + margin, other => other !== n && nameDistance(b, other) < nearest + margin);
+   }
+   function labelWithLeader(n: TreeNode, variants: string[]): Label | undefined {
+      // Use the row gap until the leader reaches space for the label. This
+      // gives a boxed-in highlight an explicit attachment at whole-tree scale.
+      for (const gap of [20, 36, 52, 68, 84, 108, 132, 156, 180]) for (const side of [-1, 1]) {
+         for (const dy of [0, -1, 1, -2, 2, -3, 3]) {
+            const label = labelBox(variants.at(-1)!, n.x + side * gap / k, n.y + dy * font,
+               side < 0 ? 'end' : 'start', n.lit);
+            if (!inBox(label) || !freeName(label) || dots.some(label, 0, () => true)) continue;
+            const tip = point(label.x - side * 3 / k, label.y);
+            function attach(route: Span[]) {
+               if (!route.every(s => clear(s, n.id))) return;
+               reserve(route);
+               return { ...label, leader: path(route) };
+            }
+            for (const row of [-1, 1]) {
+               const y = n.y + row * layout.rowH / 2;
+               const shoulder = point(n.x + side * 12, y), across = point(tip.x - side * 10 / k, y);
+               const placed = attach([turn(n, shoulder, 'y'), ...bends([shoulder, across, tip], 'x')]);
+               if (placed) return placed;
+            }
+            const rise = Math.sign(tip.y - n.y);
+            if (Math.abs(tip.y - n.y) <= layout.rowH) continue;
+            // Where a pill blocks the row gap, follow an inter-lane gutter
+            // until there is vertical space to turn towards the label.
+            for (const fraction of [0.2, 0.35, 0.5, 0.65, 0.8]) {
+               const x = n.x + side * layout.colW * fraction;
+               const shoulder = point(x, n.y + rise * layout.rowH / 2);
+               const corner = point(x, tip.y - rise * 7), across = point(x + side * 12, tip.y);
+               if ((tip.x - across.x) * side <= 0) continue;
+               const placed = attach([...bends([n, shoulder, corner]), turn(corner, across, 'y'), [across, tip]]);
+               if (placed) return placed;
+            }
+         }
+      }
    }
    let overviewMisses = 0;
    const overviewDeadline = k < 0.6 ? performance.now() + 25 : Infinity;
@@ -203,7 +259,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       if (k < 0.6 && !n.lit && !essential) continue;
       // Keep trying each name on its own row after the extra search runs out
       // of time or hits a run of misses. Priority names get the full search.
-      const search = k >= 0.6 || essential || overviewMisses < 40 && performance.now() < overviewDeadline;
+      const search = k >= 0.6 || essential || !subpixelRows && overviewMisses < 40 && performance.now() < overviewDeadline;
       const full = txt(n.person.name, locale), short = txt(n.person.short, locale);
       const bare = full.replace(/ \([^()]+\)$/, '');
       const variants = [...new Set([full, short || bare].filter(Boolean))];
@@ -211,7 +267,8 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const sides = preferLeft.has(n.id) ? [true, false] : [false, true];
       const choices = (y: number) => sides.flatMap(left => variants.map(name =>
          labelBox(name, n.x + (left ? -dx : dx), y, left ? 'end' : 'start', n.lit)));
-      const free = (b: Label) => freeName(b, (k < 0.6 ? 0.75 : 2) / k) && !dots.some(b, 0, other => other !== n) && ownsName(n, b);
+      const free = (b: Label, sideGutter = k >= 0.6) =>
+         freeName(b, (k < 0.6 ? 0.75 : 2) / k) && !dots.some(b, 0, other => other !== n) && ownsName(n, b, sideGutter);
       const near = choices(n.y);
       let label = near.find(b => inBox(b) && free(b));
       if (!label && search && k < 0.6 && isSeen) {
@@ -265,6 +322,9 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
             }
          }
       }
+      if (!label && search && k < 0.6 && isSeen && (essential || directFamily.has(n.id) || n.lit && nearbyBranch(n))) {
+         label = labelWithLeader(n, variants);
+      }
       if (!label && isSeen && k >= 0.6) {
          // The row may be blocked on both sides by pills or neighbouring names.
          // Keep the shortest label close to the dot and retry on either side.
@@ -274,6 +334,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
                left ? 'end' : 'start', n.lit)).find(b => inBox(b) && free(b));
             if (label) break;
          }
+         if (!label && n.lit) label = near.find(b => inBox(b) && free(b, false));
       }
       if (!label && !isSeen) label = near.find(b => inView(b) && free(b));
       if (k < 0.6 && !essential && isSeen && search) overviewMisses = label ? 0 : overviewMisses + 1;
@@ -294,9 +355,9 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const dx = to.x - from.x, dy = to.y - from.y, length = Math.hypot(dx, dy);
       const marriage = (lead: number, bow: number) => [-2, 2].map(offset => {
          const x = -offset * dy / length, y = offset * dx / length;
-         return segments([point(from.x + x, from.y + y), ...lead ? [
-            point(from.x + lead, from.y + y + bow), point(to.x - lead, to.y + y + bow),
-         ] : [], point(to.x + x, to.y + y)]);
+         const start = point(from.x + x, from.y + y), end = point(to.x + x, to.y + y);
+         if (dy) return rowBend(start, end, layout.rowH * 0.92);
+         return bends(lead ? [start, point(from.x + lead, start.y + bow), point(to.x - lead, end.y + bow), end] : [start, end], 'x');
       });
       const direct = marriage(0, 0);
       const candidates = [direct, ...dy === 0 ?
@@ -315,8 +376,21 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
             const sign = Math.sign(dy), gutter = from.x + (dx ? 1 : seen(point(from.x + layout.colW / 2, from.y)) ? 1 : -1) *
                (layout.colW / 2 + offset);
             const x1 = from.x + offset, x2 = to.x + offset;
-            const y1 = from.y + sign * (layout.rowH / 2 + offset), y2 = to.y - sign * (layout.rowH / 2 - offset);
-            return segments([point(x1, from.y), point(x1, y1), point(gutter, y1), point(gutter, y2), point(x2, y2), point(x2, to.y)]);
+            const half = layout.rowH / 2;
+            const start = point(x1, from.y), end = point(x2, to.y);
+            if (dx) {
+               // Cross the wide part in the middle of a row gap, before
+               // turning into the dot's lane. A wide bend into the dot itself
+               // would approach its neighbours on the same row too closely.
+               const y = to.y - sign * half + offset;
+               const across = point(gutter, y), tip = point(x2 - layout.colW / 3, y);
+               const departure = point(x1 + layout.colW / 3, from.y + sign * half);
+               const lift = point(departure.x, y - sign * 4);
+               const head = Math.abs(dy) <= layout.rowH ? [turn(start, across, 'y')] :
+                  [...bends([start, departure, lift]), turn(lift, across, 'y')];
+               return [...head, ...bends([across, tip]), turn(tip, end, 'x')];
+            }
+            return bends([start, point(gutter, from.y + sign * half), point(gutter, to.y - sign * half), end]);
          });
       marriageFallbacks.push({ from, to, stroke: { ...stroke, d: lifted.map(path).join(''), faint: true } });
    }
@@ -350,7 +424,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       if (group) group.push(pair);
       else siblings.set(key, [pair]);
    }
-   function drawLink(link: TreeLink, lines: Segment[], routed: boolean, bus?: string) {
+   function drawLink(link: TreeLink, lines: Span[], routed: boolean, bus?: string) {
       reserve(lines);
       links.push({ ...link, id: `link/${links.length}`, d: path(lines), routed, bus });
    }
@@ -359,7 +433,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const { a, link } = group[0];
       const children = [...new Set(group.map(({ b }) => b))];
       if (children.length < 2) continue;
-      const bus = findSiblingBus(a, children, (s, child) => clear(s, a.id, child?.id));
+      const bus = findSiblingBus(a, children, (s, child) => clear(s, a.id, child?.id), !subpixelRows);
       if (!bus) continue;
       reserve(bus.rail);
       // Paint the common lead and rail once, so opacity and dash do not stack.
@@ -376,16 +450,17 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
    }
    for (const { link, a, b, viaPill, hasPill } of candidates) {
       if (busLinks.has(link)) continue;
-      let route: Segment[] | undefined;
+      let route: Span[] | undefined;
       if (viaPill && !usedPills.has(viaPill.id)) {
          route = findTrack(a, b, (s, stop) => clear(s, a.id, b.id, stop ? viaPill.id : undefined), viaPill.marker);
          if (route) usedPills.add(viaPill.id);
       }
       if (!route && !viaPill) {
-         const clearLink = (s: Segment) => clear(s, a.id, b.id);
-         route = findTrack(a, b, clearLink);
+         const clearLink = (s: Span) => clear(s, a.id, b.id);
+         // At sub-pixel row spacing, extra routing candidates cannot add visible clearance.
+         if (!subpixelRows) route = findTrack(a, b, clearLink);
          if (!route && k < 0.6) {
-            const direct = segments([a, b]);
+            const direct = rowBend(a, b, layout.rowH * 0.92);
             if (direct.length && direct.every(clearLink)) route = direct;
          }
       }
@@ -409,7 +484,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
    if ((undrawn.length || marriageFallbacks.length) && canStub) for (const n of layout.nodes) {
       reservedNameSlots.add({ left: n.x + 8, right: n.x + 60, top: n.y - font / 2, bottom: n.y + font / 2 }, n.id);
    }
-   function placeStub(n: TreeNode, peer: TreeNode, lit: boolean, marriage: boolean, other?: { label: Label; stem: Segment[] }) {
+   function placeStub(n: TreeNode, peer: TreeNode, lit: boolean, marriage: boolean, other?: { label: Label; stem: Span[] }) {
       const dx = Math.sign(peer.lane - n.lane), rowDir = Math.sign(peer.row - n.row), dy = rowDir || -1;
       const offscreen = !seen(peer);
       const arrow = marriage && !rowDir ? dx < 0 ? '←' : '→' :
@@ -425,8 +500,8 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const directions = [[dx, dy], ...marriage || offscreen ? [[dx, -dy], [-dx, dy], [-dx, -dy]] : []];
       function attempt(name: string, way: number, riseDir: number, [run, rise, bendX, bendY]: number[]) {
          const tip = point(n.x + way * run, n.y + riseDir * rise);
-         const stem = segments(bendX ? [n, point(n.x + way * bendX, n.y + riseDir * bendY), tip] : [n, tip]);
-         if (stem.some(s => !s.every(seen) || !clear(s, n.id))) return;
+         const stem = bends(bendX ? [n, point(n.x + way * bendX, n.y + riseDir * bendY), tip] : [n, tip], bendX && bendY <= 0 ? 'x' : 'y');
+         if (stem.some(s => !seen(s[0]) || !seen(s[1]) || !clear(s, n.id))) return;
          for (const side of way ? [way] : [1, -1]) {
             const copy = marriage ? `= ${name} ${arrow}` : `${arrow} ${name}`;
             const label = labelBox(copy, tip.x + side * 3 / k, tip.y, side < 0 ? 'end' : 'start', lit, stubFont, true);
@@ -487,7 +562,7 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const aSeen = seen(a), bSeen = seen(b), length = linkLength(a, b);
       const id = a.id + '/' + b.id;
       if (stubPairs.has(id)) return;
-      const faint = { ...link, id: `link/${links.length}`, dash: directDash(link), d: path(segments([a, b])), faint: true };
+      const faint = { ...link, id: `link/${links.length}`, dash: directDash(link), d: path(rowBend(a, b, layout.rowH * 0.92)), faint: true };
       const stubbed = canStub && (aSeen !== bSeen || length === 'long') && drawStubs(a, b, link.lit, link);
       if (stubbed) stubPairs.add(id);
       // Stale stub text is hidden during a drag or pinch. Keep the link visible.
@@ -500,6 +575,6 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       spouses.push(stubbed ? { ...stroke, preview: true } : stroke);
    }
    undrawn.filter(link => !atTarget(link)).forEach(drawParentFallback);
-   return { labels, pills: pills.filter(({ box }) => inView(box)), pillHeight, font, stubFont, declutter,
+   return { labels, pills, pillHeight, font, stubFont, declutter,
       links, married, spouses, visible, stubs };
 }

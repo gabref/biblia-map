@@ -130,6 +130,9 @@
    /* A short stage (MapCanvas): a column of four would reach the lens at the top right, so they make a row. */
    .map-stage--short .map-zoom-tools { flex-direction: row; }
    .map-stage--short .map-route-legend { bottom: calc(var(--space-2) * 2 + var(--tap-min)); }
+   /* The lens fills a short stage's height, so its "back to the Bible lands" corner would sit under the zoom row: it
+      goes up above the row (review r2 I-1). */
+   .map-stage--short .map-lens-reset { bottom: calc(var(--tap-min) + var(--space-2)); }
    .map-page .map-tools button { background: var(--surface); border-radius: var(--radius-sm); }
    .map-page .map-zoom-tools button {
       display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min); padding: 0; font-size: var(--text-lg);
@@ -165,9 +168,22 @@
    .map-slider { height: 64px; }
    .map-slider text { font-size: var(--text-2xs); }
 }
+/* Under 390px a four-digit year and "Pause" do not both fit: Play and Pause show their icon only, the word stays their
+   name (review r2 m-1). */
+@media (max-width: 389px) {
+   .map-time-strip .map-play-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 /* A phone held sideways: leave a strip of page to scroll by (design 1.8). Not a short desktop window. */
 @media (orientation: landscape) and (max-height: 500px) and (width < 1100px) {
    .map-interaction { height: min(62dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 4rem)); }
+   /* The page title takes most of a sideways screen, and from 900px the map starts below it: the strip is fixed above
+      the tab bar at the bottom left, clear of the zoom row at the bottom right of the map, so it is on the first screen
+      (review r2 I-2). The page keeps room at its end so the strip hides nothing for good. */
+   .map-time-strip {
+      position: fixed; left: var(--gutter-start); right: auto; max-width: calc(100% - var(--gutter-start) - var(--gutter-end));
+      bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-2));
+   }
+   .map-page { padding-bottom: calc(var(--tap-min) + var(--space-8)); }
    /* The stage is too short for a column of four: the zoom tools make a row at the bottom right. */
    .map-zoom-tools { flex-direction: row; }
    .map-crumb { right: auto; }

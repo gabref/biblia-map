@@ -124,7 +124,7 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
    const yearText = formatYear(year, locale);
    const yearRow = <><strong className="map-year">{yearText}</strong>{activeEra && <span>{txt(activeEra.title, locale)}</span>}</>;
    const play = <button className="map-primary" onClick={playback.toggle}>{playback.playing ? <Pause size={15} /> : <Play size={15} />}
-      {t(playback.playing ? 'timeline.map.pause' : 'timeline.map.play')}</button>;
+      <span className="map-play-label">{t(playback.playing ? 'timeline.map.pause' : 'timeline.map.play')}</span></button>;
    const speeds = playback.playing && <div role="group" aria-label={t('timeline.map.speed')} className="tl-seg">
       {([ 0.5, 1, 2, 4 ] as const).map(s => <button key={s} onClick={() => setSpeed(s)} aria-pressed={speed === s}>{formatNumber(s)}×</button>)}</div>;
    const steps = (deltas: readonly number[]) => deltas.map(delta => {

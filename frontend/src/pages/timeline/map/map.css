@@ -130,9 +130,12 @@
    /* A short stage (MapCanvas): a column of four would reach the lens at the top right, so they make a row. */
    .map-stage--short .map-zoom-tools { flex-direction: row; }
    .map-stage--short .map-route-legend { bottom: calc(var(--space-2) * 2 + var(--tap-min)); }
-   /* The lens fills a short stage's height, so its "back to the Bible lands" corner would sit under the zoom row: it
-      goes up above the row (review r2 I-1). */
-   .map-stage--short .map-lens-reset { bottom: calc(var(--tap-min) + var(--space-2)); }
+   /* Long place names extend down the left edge. Keep the map beside them available to pan and
+      reset under the close button, above the zoom row. */
+   .map-stage--short .map-lens-head { align-items: flex-start; gap: 2px; max-height: calc(var(--tap-min) + 6px); }
+   .map-stage--short .map-lens-title { line-height: 13px; background: var(--surface); }
+   .map-stage--short .map-lens-actions { gap: var(--space-1); }
+   .map-stage--short .map-lens-reset { left: auto; right: 3px; bottom: calc(var(--tap-min) + var(--space-2)); }
    .map-page .map-tools button { background: var(--surface); border-radius: var(--radius-sm); }
    .map-page .map-zoom-tools button {
       display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min); padding: 0; font-size: var(--text-lg);
@@ -178,12 +181,13 @@
    .map-interaction { height: min(62dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 4rem)); }
    /* The page title takes most of a sideways screen, and from 900px the map starts below it: the strip is fixed above
       the tab bar at the bottom left, clear of the zoom row at the bottom right of the map, so it is on the first screen
-      (review r2 I-2). The page keeps room at its end so the strip hides nothing for good. */
+      (review r2 I-2). */
    .map-time-strip {
       position: fixed; left: var(--gutter-start); right: auto; max-width: calc(100% - var(--gutter-start) - var(--gutter-end));
       bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-2));
    }
-   .map-page { padding-bottom: calc(var(--tap-min) + var(--space-8)); }
+   /* The footer follows the map's main surface. Leave room after its links for the fixed strip. */
+   .main-surface:has(.map-time-strip) + .mobile-credit { margin-bottom: calc(var(--tap-min) + var(--space-8)); }
    /* The stage is too short for a column of four: the zoom tools make a row at the bottom right. */
    .map-zoom-tools { flex-direction: row; }
    .map-crumb { right: auto; }

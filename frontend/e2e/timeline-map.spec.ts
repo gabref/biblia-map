@@ -140,8 +140,15 @@ test('touch tablet: main and lens labels stay at least 11px and lens buttons hav
 test.describe('phone', () => {
    test.skip(({ isMobile }) => !isMobile, 'phone layout');
 
-   for (const size of [ null, { width: 375, height: 667 }, { width: 360, height: 600 } ]) test(`a maximised lens leaves every map tool and its own controls in reach${size ? ` at ${size.width}x${size.height}` : ''}`, async ({ page }) => {
+   function unobscured(el: Element) {
+      const box = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+   }
+
+   for (const size of [ null, { width: 375, height: 667 }, { width: 360, height: 640 }, { width: 360, height: 600 } ]) test(`a maximised lens leaves every map tool and its own controls in reach${size ? ` at ${size.width}x${size.height}` : ''}`, async ({ page }) => {
       if (size) await page.setViewportSize(size);
+      // The full name of Samaria wraps above the magnification on small phones. The fixture lacks this region.
+      if (size?.width === 360) await page.unroute('**/generated/timeline/**');
       await gotoReady(page, '/timeline/map?year=-600');
       await page.locator('.map-interaction').scrollIntoViewIfNeeded();
       // The closed lens's button and the zoom tools do not overlap, even on a short stage (review r1 I-2).
@@ -156,8 +163,7 @@ test.describe('phone', () => {
       await expect(head).toBeVisible();
       const title = head.getByText('Bible lands', { exact: true });
       await expect(title).toBeVisible();
-      // On the 192px stage of a 360x600 screen the shrunk lens wraps its title into a third line (a known limit, report r3).
-      if (size?.height !== 600) expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
+      expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
       const [header, maxBox, closeBox] = await Promise.all([head.boundingBox(), max.boundingBox(), close.boundingBox()]);
       expect(header!.height).toBeLessThanOrEqual(52);
       expect(maxBox!.y).toBeCloseTo(closeBox!.y);
@@ -190,9 +196,22 @@ test.describe('phone', () => {
       await page.mouse.up();
       const reset = 'Bring the lens back to the Bible lands';
       await expect(page.getByRole('button', { name: reset })).toBeVisible();
+      async function checkReadout() {
+         const caption = head.locator('.map-lens-title');
+         if (size?.width === 360) await expect(caption).toContainText('Samaria');
+         const readout = caption.locator('.map-lens-zoom');
+         await expect(readout).toHaveText(/^×\d+\.\d$/);
+         expect(await readout.evaluate(unobscured), 'magnification visible').toBe(true);
+         const label = (await caption.boundingBox())!;
+         const button = (await page.getByRole('button', { name: reset }).boundingBox())!;
+         expect(label.y + label.height <= button.y || label.x + label.width <= button.x, 'reset clears the caption').toBe(true);
+         if (size?.width === 360) expect(Math.max(label.y + label.height, button.y + button.height)).toBeLessThanOrEqual(zoom.y);
+      }
       await lensInReach([ reset, 'Zoom in', 'Zoom out', 'Start view', 'Whole world' ]);
+      await checkReadout();
       await page.getByRole('button', { name: 'Restore the lens' }).click();
       await lensInReach([ reset, 'Maximise the lens', 'Close the lens', 'Zoom in', 'Zoom out', 'Start view', 'Whole world' ]);
+      await checkReadout();
       await page.getByRole('button', { name: reset }).click();
       await expect(page.getByRole('button', { name: reset })).toBeHidden();
    });
@@ -250,6 +269,13 @@ test.describe('phone', () => {
          await inReach([ ...strips, 'Zoom in', 'Zoom out', 'Start view', 'Whole world' ]);
          await strip.getByRole('button', { name: 'Forward 5 years' }).click();
          await expect(strip.getByText('596 B.C.E.', { exact: true })).toBeVisible();
+         if (viewport.width > viewport.height) {
+            // At maximum scroll the fixed strip must leave every footer link tappable.
+            await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+            const links = page.locator('.mobile-credit').getByRole('link');
+            await expect(links).toHaveCount(4);
+            for (const link of await links.all()) expect(await link.evaluate(unobscured), await link.innerText()).toBe(true);
+         }
       });
    }
 

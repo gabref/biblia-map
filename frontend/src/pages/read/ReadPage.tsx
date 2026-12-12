@@ -1,4 +1,4 @@
-import { ExternalLink, Flame, RotateCcw } from 'lucide-react';
+import { ExternalLink, Flame, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
@@ -77,6 +77,8 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
    const direction: DirectionMode = params.dir ?? 'all';
    const linkParams: RouteParams = useMemo(() => ({ ...params }), [ params ]);
    const wide = useMediaQuery(WIDE_QUERY);
+   const phone = useMediaQuery('(max-width: 760px)');
+   const [ filtersOpen, setFiltersOpen ] = useState(false);
    const [ attempt, setAttempt ] = useState(0);
    const state = useAsyncData(
       () => loadChapterData(datasetId, bookNumber, chapterNumber),
@@ -278,6 +280,8 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
       />
    ) : null;
 
+   const chapterNav = <ChapterNav books={data?.books ?? []} bookNumber={bookNumber} chapterNumber={chapterNumber} params={params} />;
+   const activeFilters = Number(kind !== 'combined') + Number(direction !== 'all') + Number(!showHeat);
    const jwChapterHref = data
       ? jwFinderChapterHref(bookNumber, chapterNumber, { lang: data.lang, publicationSymbol: data.publicationSymbol })
       : null;
@@ -285,9 +289,10 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
    return (
       <div className="page-stack read-page">
          <header className="read-header">
-            <div className="read-header__titles">
-               <p className="t-eyebrow">{t('read.eyebrow')}</p>
-               {data ? <h1 className="read-header__title">{title}</h1> : (
+            {phone && chapterNav}
+            <div className={phone ? 'read-toolbar' : 'read-header__titles'}>
+               {!phone && <p className="t-eyebrow">{t('read.eyebrow')}</p>}
+               {data ? <h1 className={phone ? 'visually-hidden' : 'read-header__title'}>{title}</h1> : !phone && (
                   <Skeleton className="read-header__title" width="12ch" height="1lh" variant="block" />
                )}
                <p className="t-caption read-header__meta" aria-hidden={data ? undefined : true}>
@@ -295,21 +300,33 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
                </p>
                {jwChapterHref ? (
                   <a
-                     className="ui-button ui-button--ghost ui-button--sm read-header__jw"
+                     className={cx('ui-button ui-button--ghost ui-button--sm read-header__jw', phone && 'ui-button--icon')}
+                     aria-label={phone ? t('read.jw.chapter') : undefined}
                      href={jwChapterHref}
                      target="_blank"
                      rel="noopener noreferrer"
                      title={t('read.jw.hint', { chapter: title })}
                   >
                      <ExternalLink size={15} aria-hidden="true" />
-                     <span className="ui-button__label">{t('read.jw.chapter')}</span>
+                     {!phone && <span className="ui-button__label">{t('read.jw.chapter')}</span>}
                   </a>
                ) : !data && <span className="read-header__jw read-header__jw-placeholder" aria-hidden="true" />}
+               {phone && (
+                  <Button
+                     size="sm"
+                     leading={<SlidersHorizontal size={15} />}
+                     aria-expanded={filtersOpen}
+                     aria-controls="read-filters"
+                     onClick={() => setFiltersOpen(!filtersOpen)}
+                  >
+                     {activeFilters ? t('shell.filters.openCount', { count: activeFilters }) : t('shell.filters.open')}
+                  </Button>
+               )}
             </div>
-            <ChapterNav books={data?.books ?? []} bookNumber={bookNumber} chapterNumber={chapterNumber} params={params} />
+            {!phone && chapterNav}
          </header>
 
-         <div className="read-toolbar" role="group" aria-label={t('read.panel.label')}>
+         <div id="read-filters" hidden={phone && !filtersOpen} className={phone ? 'read-filters' : 'read-toolbar'} role="group" aria-label={t('read.panel.label')}>
             <Tabs label={t('read.filter.kind')} items={kindTabs} value={kind} onChange={(value) => setFilter({ kind: value })} variant="pill" size="sm" />
             <Tabs label={t('read.filter.dir')} items={dirTabs} value={direction} onChange={(value) => setFilter({ dir: value })} variant="pill" size="sm" />
             <Chip tone="select" size="sm" selected={showHeat} onClick={toggleHeat} leading={<Flame size={12} />}>

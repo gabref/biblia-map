@@ -17,6 +17,7 @@
  * The normalizers below are tolerant: anything unrecognized returns `null`, so a shape
  * mismatch silently falls back instead of breaking.
  */
+import { buildFirstHop, type NeighborNode, type NodeDirection } from '../graph/neighborhood';
 import type {
    AdjacentEdge,
    Book,
@@ -36,7 +37,6 @@ import type {
 import { BOOKS } from '../routing/routes';
 import {
    bookFileName,
-   edgeKindCode,
    isValidDatasetId,
    loadBooks,
    loadManifest,
@@ -234,8 +234,6 @@ export function clearOptionalDataCache(): void {
 // Pure helpers
 // =====================================================================================
 
-export type ConnectionDirection = 'outgoing' | 'incoming';
-
 export interface ChapterVerse {
    ref: VerseRef;
    text: string | null;
@@ -250,53 +248,25 @@ export interface Connection {
    endVerseId: number;
    ref: VerseRef | null;
    endRef: VerseRef | null;
-   direction: ConnectionDirection;
+   direction: NodeDirection;
    kinds: EdgeKindCode[];
 }
 
-export function matchesKind(edge: Pick<AdjacentEdge, 'kind'>, kind: EdgeKindFilter): boolean {
-   const code = edgeKindCode(kind);
+type VerseEdges = Pick<ChapterVerse, 'ref' | 'outgoing' | 'incoming'>;
 
-   return code === null || edge.kind === code;
-}
-
-export interface UniqueEdge {
-   edge: AdjacentEdge;
-   direction: ConnectionDirection;
-   /** Related verse: target start (outgoing) or source (incoming). */
-   verseId: number;
-   endVerseId: number;
-   key: string;
-}
-
-/**
- * A verse's edges after filtering, deduped by (direction, related verse range): the same
- * reference listed both as a cross reference and in a study note counts once. Every count in
- * Read mode (badges, heat, panel, chapter summary) goes through this, so they always agree.
- */
-export function uniqueEdges(verse: Pick<ChapterVerse, 'outgoing' | 'incoming'>, kind: EdgeKindFilter, direction: DirectionMode): UniqueEdge[] {
-   const seen = new Set<string>();
-   const result: UniqueEdge[] = [];
-
-   const add = (edge: AdjacentEdge, edgeDirection: ConnectionDirection): void => {
-      if (!matchesKind(edge, kind)) return;
-      const verseId = edgeDirection === 'outgoing' ? edge.targetStart : edge.source;
-      const endVerseId = edgeDirection === 'outgoing' ? Math.max(edge.targetEnd, edge.targetStart) : edge.source;
-      const key = `${edgeDirection}:${verseId}:${endVerseId}`;
-
-      if (seen.has(key)) return;
-      seen.add(key);
-      result.push({ edge, direction: edgeDirection, verseId, endVerseId, key });
-   };
-
-   if (direction !== 'incoming') verse.outgoing.forEach((edge) => add(edge, 'outgoing'));
-   if (direction !== 'outgoing') verse.incoming.forEach((edge) => add(edge, 'incoming'));
-
-   return result;
+/** Read and Verse Study share passage identity, direction merging and self-reference exclusions. */
+export function uniqueEdges(verse: VerseEdges, kind: EdgeKindFilter, direction: DirectionMode): NeighborNode[] {
+   return buildFirstHop({
+      centerId: verse.ref.jwpubVerseId,
+      outgoing: verse.outgoing,
+      incoming: verse.incoming,
+      edgeKind: kind,
+      direction,
+   });
 }
 
 /** Number of distinct connections of a verse under the filters. */
-export function verseCount(verse: Pick<ChapterVerse, 'outgoing' | 'incoming'>, kind: EdgeKindFilter, direction: DirectionMode): number {
+export function verseCount(verse: VerseEdges, kind: EdgeKindFilter, direction: DirectionMode): number {
    return uniqueEdges(verse, kind, direction).length;
 }
 
@@ -319,44 +289,25 @@ export function heatStep(count: number, max: number): number {
    return level === 0 ? 0 : Math.max(1, Math.ceil(level * 5));
 }
 
-/**
- * Connections of one verse, deduped by (direction, related verse range); kinds merged.
- * Order is the publication order of the adjacency (cross refs as printed), outgoing first.
- */
+/** Keep publication order (outgoing first) for the panel and unranked previews. */
 export function verseConnections(
-   verse: Pick<ChapterVerse, 'outgoing' | 'incoming'>,
+   verse: VerseEdges,
    verseIndex: VerseIndex,
    kind: EdgeKindFilter,
    direction: DirectionMode,
 ): Connection[] {
-   const byKey = new Map<string, Connection>();
+   const order = new Map([ ...verse.outgoing, ...verse.incoming ].map((edge, index) => [ edge, index ]));
 
-   const add = (edge: AdjacentEdge, edgeDirection: ConnectionDirection): void => {
-      if (!matchesKind(edge, kind)) return;
-      const verseId = edgeDirection === 'outgoing' ? edge.targetStart : edge.source;
-      const endVerseId = edgeDirection === 'outgoing' ? Math.max(edge.targetEnd, edge.targetStart) : edge.source;
-      const key = `${edgeDirection}:${verseId}:${endVerseId}`;
-      const existing = byKey.get(key);
-
-      if (existing) {
-         if (!existing.kinds.includes(edge.kind)) existing.kinds.push(edge.kind);
-         return;
-      }
-
-      byKey.set(key, {
+   return uniqueEdges(verse, kind, direction)
+      .sort((a, b) => order.get(a.edges[0].edge)! - order.get(b.edges[0].edge)!)
+      .map(({ verseId, endVerseId, direction, edges }) => ({
          verseId,
          endVerseId,
          ref: verseIndex[String(verseId)] ?? null,
          endRef: endVerseId === verseId ? null : verseIndex[String(endVerseId)] ?? null,
-         direction: edgeDirection,
-         kinds: [ edge.kind ],
-      });
-   };
-
-   if (direction !== 'incoming') verse.outgoing.forEach((edge) => add(edge, 'outgoing'));
-   if (direction !== 'outgoing') verse.incoming.forEach((edge) => add(edge, 'incoming'));
-
-   return Array.from(byKey.values());
+         direction,
+         kinds: [ ...new Set(edges.map(({ edge }) => edge.kind)) ],
+      }));
 }
 
 /** "John 3:16", "John 3:16-18", "John 3:36–4:2" for a connection. */
@@ -450,7 +401,7 @@ function sortTallies<T extends { count: number; bookNumber: number }>(items: T[]
  * once, at their first verse.
  */
 export function summarizeChapter(
-   verses: Array<Pick<ChapterVerse, 'outgoing' | 'incoming'>>,
+   verses: VerseEdges[],
    verseIndex: VerseIndex,
    kind: EdgeKindFilter,
    direction: DirectionMode,
@@ -460,14 +411,15 @@ export function summarizeChapter(
    const chapters = new Map<string, ChapterTally>();
    let total = 0;
 
-   const count = (relatedId: number, edgeDirection: ConnectionDirection): void => {
+   const count = (relatedId: number, edgeDirection: NodeDirection): void => {
       const ref = verseIndex[String(relatedId)];
 
       if (!ref) return;
       total += 1;
       const tally = books.get(ref.bookNumber) ?? { bookNumber: ref.bookNumber, count: 0, outgoing: 0, incoming: 0 };
       tally.count += 1;
-      tally[edgeDirection] += 1;
+      if (edgeDirection !== 'incoming') tally.outgoing += 1;
+      if (edgeDirection !== 'outgoing') tally.incoming += 1;
       books.set(ref.bookNumber, tally);
       const chapterKey = `${ref.bookNumber}.${ref.chapterNumber}`;
       const chapterTally = chapters.get(chapterKey) ?? { bookNumber: ref.bookNumber, chapterNumber: ref.chapterNumber, count: 0 };
@@ -498,7 +450,7 @@ export function summaryFromMatrix(counts: BookCountMap): ChapterSummary {
 
 /** Top chapters of one target book, from the chapter tallies of a full (unsliced) summary. */
 export function chaptersInBook(
-   verses: Array<Pick<ChapterVerse, 'outgoing' | 'incoming'>>,
+   verses: VerseEdges[],
    verseIndex: VerseIndex,
    kind: EdgeKindFilter,
    direction: DirectionMode,

@@ -260,6 +260,7 @@ export function ConnectionList({
 }: ConnectionListProps): React.ReactElement {
    const t = useT();
    const listRef = useRef<HTMLDivElement | null>(null);
+   const [ searchOpen, setSearchOpen ] = useState(false);
    const [ query, setQuery ] = useState('');
    const [ testament, setTestament ] = useState<TestamentFilter>('all');
    const needle = query.trim().toLocaleLowerCase();
@@ -346,6 +347,17 @@ export function ConnectionList({
                <span className="t-caption" role="status">
                   {loading ? t('verse.list.loading') : t('verse.connections.count', { count: items.length })}
                </span>
+               {!showKind && (
+                  <IconButton
+                     label={t('verse.list.search')}
+                     size="sm"
+                     variant={localFilterActive ? 'secondary' : 'ghost'}
+                     aria-expanded={searchOpen}
+                     onClick={() => setSearchOpen(!searchOpen)}
+                  >
+                     <Search size={16} />
+                  </IconButton>
+               )}
             </div>
             <Tabs
                label={t('verse.filter.dir.label')}
@@ -355,47 +367,51 @@ export function ConnectionList({
                size="sm"
                block
             />
-            <div className="vs-refs__filters">
-               {showKind ? (
-                  <Tabs
-                     label={t('verse.filter.kind.label')}
-                     items={kindTabs}
-                     value={filters.kind}
-                     onChange={(kind) => onFilters({ kind })}
-                     variant="pill"
-                     size="sm"
-                  />
-               ) : null}
-               <div className="vs-refs__chips" role="group" aria-label={t('verse.filter.testament.label')}>
-                  {([ 'OT', 'NT' ] as const).map((value) => (
-                     <Chip
-                        key={value}
-                        size="sm"
-                        selected={testament === value}
-                        title={t(value === 'OT' ? 'verse.testament.ot' : 'verse.testament.nt')}
-                        onClick={() => setTestament(testament === value ? 'all' : value)}
-                     >
-                        {t(value === 'OT' ? 'verse.testament.otShort' : 'verse.testament.ntShort')}
-                     </Chip>
-                  ))}
-               </div>
-            </div>
-            {showKind && !studyNotesAvailable ? <p className="t-caption">{t('verse.filter.kind.noStudyNotes')}</p> : null}
-            <label className="vs-refs__search">
-               <Search size={14} aria-hidden="true" />
-               <span className="visually-hidden">{t('verse.list.search')}</span>
-               <input
-                  type="search"
-                  value={query}
-                  placeholder={t('verse.list.search')}
-                  onChange={(event) => setQuery(event.target.value)}
-               />
-               {query ? (
-                  <IconButton label={t('verse.list.clearSearch')} size="sm" onClick={() => setQuery('')}>
-                     <X size={14} />
-                  </IconButton>
-               ) : null}
-            </label>
+            {(showKind || searchOpen) && (
+               <>
+                  <div className="vs-refs__filters">
+                     {showKind ? (
+                        <Tabs
+                           label={t('verse.filter.kind.label')}
+                           items={kindTabs}
+                           value={filters.kind}
+                           onChange={(kind) => onFilters({ kind })}
+                           variant="pill"
+                           size="sm"
+                        />
+                     ) : null}
+                     <div className="vs-refs__chips" role="group" aria-label={t('verse.filter.testament.label')}>
+                        {([ 'OT', 'NT' ] as const).map((value) => (
+                           <Chip
+                              key={value}
+                              size="sm"
+                              selected={testament === value}
+                              title={t(value === 'OT' ? 'verse.testament.ot' : 'verse.testament.nt')}
+                              onClick={() => setTestament(testament === value ? 'all' : value)}
+                           >
+                              {t(value === 'OT' ? 'verse.testament.otShort' : 'verse.testament.ntShort')}
+                           </Chip>
+                        ))}
+                     </div>
+                  </div>
+                  {showKind && !studyNotesAvailable ? <p className="t-caption">{t('verse.filter.kind.noStudyNotes')}</p> : null}
+                  <label className="vs-refs__search">
+                     <Search size={14} aria-hidden="true" />
+                     <span className="visually-hidden">{t('verse.list.search')}</span>
+                     <input
+                        type="search"
+                        value={query}
+                        placeholder={t('verse.list.search')}
+                        onChange={(event) => setQuery(event.target.value)}
+                     />
+                     {query ? (
+                        <IconButton label={t('verse.list.clearSearch')} size="sm" onClick={() => setQuery('')}>
+                           <X size={14} />
+                        </IconButton>
+                     ) : null}
+                  </label>
+               </>
+            )}
          </header>
 
          <div ref={listRef} className={cx('vs-refs__body', stale && 'is-stale')} aria-busy={loading || stale}>

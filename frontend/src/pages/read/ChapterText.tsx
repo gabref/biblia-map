@@ -184,7 +184,8 @@ function VersePreview({ datasetId, books, verse, verseIndex, kind, direction, ve
                   key={`${connection.direction}:${connection.verseId}:${connection.endVerseId}`}
                   reference={connectionLabel(connection)}
                   text={textFor(connection.verseId)}
-                  tone={connection.direction}
+                  tone={connection.direction === 'both' ? 'default' : connection.direction}
+                  className={connection.direction === 'both' ? 'read-preview__both' : undefined}
                   density="compact"
                   meta={<DirectionMeta connection={connection} />}
                />
@@ -199,14 +200,15 @@ function VersePreview({ datasetId, books, verse, verseIndex, kind, direction, ve
 
 export function DirectionMeta({ connection }: { connection: Connection }): React.ReactElement {
    const t = useT();
+   const { direction } = connection;
    const kinds = connection.kinds
       .map((kind) => (kind === 1 ? t('read.panel.kind.studyNote') : t('read.panel.kind.crossref')))
       .join(' · ');
 
    return (
-      <span className="read-dir-meta">
-         <span aria-hidden="true">{connection.direction === 'outgoing' ? '→' : '←'}</span>{' '}
-         {connection.direction === 'outgoing' ? t('read.panel.outgoing') : t('read.panel.incoming')} · {kinds}
+      <span>
+         <span aria-hidden="true">{direction === 'both' ? '↔' : direction === 'outgoing' ? '→' : '←'}</span>{' '}
+         {direction === 'both' ? t('shell.direction.both') : t(`read.panel.${direction}`)} · {kinds}
       </span>
    );
 }

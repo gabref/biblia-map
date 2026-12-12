@@ -12,6 +12,54 @@ function versePanel(page: Page, mobile: boolean) {
 }
 
 test.describe('read mode', () => {
+   test('an Italian UI defaults to Italian scripture and respects an explicit English edition', async ({ page }) => {
+      await gotoReady(page, '/read/john/3?lang=it');
+      await expect(page.locator('main h1')).toHaveText('Giovanni 3');
+      await expect(page.locator('.read-text')).toHaveAttribute('lang', 'it');
+      await expect(page.locator('#v16 .read-verse__count')).toHaveText('74');
+      await page.locator('#v16').scrollIntoViewIfNeeded();
+      await page.locator('#v16').focus();
+      const preview = page.getByRole('tooltip');
+      await expect(preview.locator('.read-preview__both').first()).toContainText('Si rimandano a vicenda');
+      expect(await preview.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+      await gotoReady(page, '/read/john/3?lang=it&ds=nwtsty');
+      await expect(page.locator('main h1')).toHaveText('John 3');
+      await expect(page.locator('.read-text')).toHaveAttribute('lang', 'en');
+   });
+
+   test('phone: text starts high on the page and the full row opens from below its first-line number', async ({ page, isMobile }) => {
+      test.skip(!isMobile);
+      await gotoReady(page, '/read/john/3?lang=it');
+      const row = page.locator('#v2');
+      const body = (await row.locator('.read-verse__body').boundingBox())!;
+      const number = (await row.locator('.read-verse__num').boundingBox())!;
+      const lineHeight = await row.locator('.read-verse__body').evaluate(el => parseFloat(getComputedStyle(el).lineHeight));
+      expect(body.y).toBeLessThan(page.viewportSize()!.height / 2);
+      expect(body.height).toBeGreaterThan(lineHeight * 2);
+      expect(number.y + number.height / 2).toBeLessThan(body.y + lineHeight);
+      await row.tap({ position: { x: 12, y: body.height - 2 } });
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expect(row).toHaveAttribute('aria-pressed', 'true');
+   });
+
+   test('phone: the chapter filters stay available in a disclosure', async ({ page, isMobile }) => {
+      test.skip(!isMobile);
+      await gotoReady(page, '/read/john/3');
+      const filters = page.getByRole('button', { name: /^Filters/ });
+      const direction = page.getByRole('tablist', { name: 'Direction' });
+      await expect(direction).toBeHidden();
+      await filters.click();
+      await direction.getByRole('tab', { name: 'Refers to' }).click();
+      await expect(page.locator('#v16 .read-verse__count')).toHaveText('39');
+      await page.getByRole('tab', { name: 'Cross references' }).click();
+      await page.getByRole('button', { name: 'Heatmap' }).click();
+      await expect(page.locator('.read-text')).not.toHaveClass(/read-text--heat/);
+      await filters.click();
+      await expect(filters).toHaveText('Filters (3)');
+      await expect(direction).toBeHidden();
+   });
+
    test('keeps the chapter navigation and toolbar in place as chapter data loads', async ({ page }, testInfo) => {
       let releaseChapter!: () => void;
       const chapterGate = new Promise<void>(resolve => { releaseChapter = resolve; });
@@ -64,6 +112,9 @@ test.describe('read mode', () => {
       const panel = versePanel(page, mobile);
 
       await expect(panel.getByRole('link', { name: 'John 3:16', exact: true }).first()).toBeVisible();
+      await expect(page.locator('#v16 .read-verse__count')).toHaveText('74');
+      await expect(panel.locator('.read-vc__item')).toHaveCount(74);
+      await expect(panel.locator('.read-vc__item--both')).toHaveCount(10);
       const notes = panel.getByRole('region', { name: 'Study notes' });
 
       await expect(notes).toBeVisible();

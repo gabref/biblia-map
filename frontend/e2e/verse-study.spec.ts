@@ -39,6 +39,36 @@ function graph(page: Page) {
 }
 
 test.describe('verse study', () => {
+   test('phone: Giovanni 3:16 and the first connection fit above the bottom navigation', async ({ page, isMobile }) => {
+      test.skip(!isMobile);
+      await gotoReady(page, JOHN_3_16 + '?lang=it');
+      await expect(page.locator('main h1')).toContainText('Giovanni 3:16');
+      await expect(page.locator('.vs-refs [role="status"]')).toHaveText('74 collegamenti');
+      const first = page.locator('.vs-refs article').first();
+      await expect(first.locator('.ui-verse__text')).toHaveAttribute('lang', 'it');
+      await expect(page.locator('.vs-studied__card')).toBeInViewport({ ratio: 1 });
+      const box = (await first.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual((await page.locator('.nav-list').boundingBox())!.y);
+   });
+
+   test('phone: secondary tools and list search can be expanded', async ({ page, isMobile }) => {
+      test.skip(!isMobile);
+      await gotoReady(page, JOHN_3_16);
+      const bar = page.locator('.vs-studied__bar');
+      const more = bar.getByRole('button', { name: 'More', exact: true });
+      const larger = bar.getByRole('button', { name: 'Larger text' });
+      await expect(larger).toBeHidden();
+      await more.click();
+      await expect(larger).toBeVisible();
+      await more.click();
+      const list = connections(page);
+      await list.getByRole('button', { name: 'Filter by reference or words' }).click();
+      await list.getByRole('button', { name: 'Hebrew', exact: true }).click();
+      await list.getByRole('searchbox').fill('Genesis 22:2');
+      await expect(list.getByRole('article')).toHaveCount(1);
+      await expect(list.getByRole('article')).toHaveAccessibleName('Genesis 22:2');
+   });
+
    test('the closed note and open editor follow the visual keyboard order', async ({ page, isMobile }) => {
       if (isMobile) await page.setViewportSize({ width: 360, height: 800 });
       await gotoReady(page, JOHN_3_16);
@@ -68,7 +98,7 @@ test.describe('verse study', () => {
 
       const list = connections(page);
 
-      await expect(list.getByRole('status')).toHaveText(/\d+ connections/);
+      await expect(list.getByRole('status')).toHaveText('74 connections');
       await expect(list.getByRole('article').first()).toBeVisible();
       expect(await list.getByRole('article').count()).toBeGreaterThan(10);
       await expect(list.locator('.ui-verse__text').first()).toHaveAttribute('lang', 'en');

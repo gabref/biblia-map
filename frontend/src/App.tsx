@@ -20,7 +20,7 @@ import { useTheme } from './hooks/useTheme';
 import { bookName, useLocale, useT, type Locale, type MessageKey, type TranslateFn } from './i18n';
 import type { HomePageProps } from './pages/HomePage';
 import { AppLink } from './routing/AppLink';
-import { DEFAULT_DATASET_ID, datasetLang, readStoredDatasetId, resolveDatasetId, storeDatasetId } from './routing/datasets';
+import { datasetLang, defaultDatasetId, readStoredDatasetId, resolveDatasetId, storeDatasetId } from './routing/datasets';
 import { SOURCE_REPO_URL } from './routing/externalLinks';
 import { loadPageMessages, pages, preloadPageHref, preloadPagesWhenIdle, type ShellPageName } from './routing/pageRegistry';
 import { ChunkBoundary, retryableLazy } from './components/ChunkBoundary';
@@ -200,11 +200,12 @@ export function App(): React.ReactElement {
    const datasetsState = useAsyncData(loadDatasets, []);
    const [ storedDatasetId, setStoredDatasetId ] = useState(readStoredDatasetId);
    const datasets = useMemo(() => datasetsState.data ?? [], [ datasetsState.data ]);
-   const choice = resolveDatasetId(params.ds, storedDatasetId, datasets);
+   const locale = useLocale();
+   const defaultId = defaultDatasetId(locale);
+   const choice = resolveDatasetId(params.ds, storedDatasetId, datasets, locale);
    const dataset = datasets.find((entry) => entry.datasetId === choice.datasetId) ?? null;
    const datasetId = dataset?.datasetId ?? choice.datasetId;
    const lang = datasetLang(dataset);
-   const locale = useLocale();
    const study = useStudySummary();
    const { lastVisited, savedCount } = study;
    const theme = useTheme();
@@ -281,8 +282,8 @@ export function App(): React.ReactElement {
 
    /** Params every in-app link carries: the shared query params, plus `ds` when not the default. */
    const linkParams: RouteParams = useMemo(
-      () => ({ ...params, ds: params.ds || datasetId !== DEFAULT_DATASET_ID ? datasetId : undefined }),
-      [ params, datasetId ],
+      () => ({ ...params, ds: params.ds || datasetId !== defaultId ? datasetId : undefined }),
+      [ params, datasetId, defaultId ],
    );
 
    // ---- Redirects: legacy paths, legacy bare /verse, unknown ?ds= ----
@@ -304,9 +305,9 @@ export function App(): React.ReactElement {
 
    useEffect(() => {
       if (datasets.length > 0 && choice.invalidUrlValue) {
-         navigate(hrefWithDataset(datasetId !== DEFAULT_DATASET_ID ? datasetId : null), { replace: true });
+         navigate(hrefWithDataset(choice.source === 'storage' ? datasetId : null), { replace: true });
       }
-   }, [ datasets.length, choice.invalidUrlValue, datasetId ]);
+   }, [ datasets.length, choice.invalidUrlValue, choice.source, datasetId ]);
 
    // ---- Scroll reset + heading focus after client-side navigation ----
    useEffect(() => {
@@ -392,7 +393,7 @@ export function App(): React.ReactElement {
       storeDatasetId(nextId);
       setStoredDatasetId(nextId);
 
-      if (params.ds || nextId !== DEFAULT_DATASET_ID) {
+      if (params.ds || nextId !== defaultId) {
          navigate(hrefWithDataset(nextId), { replace: true });
       } else {
          navigate(hrefWithDataset(null), { replace: true });

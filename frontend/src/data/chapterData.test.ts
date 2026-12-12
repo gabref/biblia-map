@@ -55,16 +55,31 @@ function edge(source: number, targetStart: number, kind: 0 | 1 = 0, targetEnd = 
 }
 
 const john316 = {
+   ref: index['1'],
    outgoing: [ edge(1, 20), edge(1, 20, 1), edge(1, 30, 1), edge(1, 10, 0, 11) ],
    incoming: [ edge(21, 1), edge(30, 1, 1) ],
 };
 
 describe('verse counts and heat', () => {
    it('counts by kind and direction', () => {
-      expect(verseCount(john316, 'combined', 'all')).toBe(5);
+      expect(verseCount(john316, 'combined', 'all')).toBe(4);
       expect(verseCount(john316, 'crossrefs', 'all')).toBe(3);
       expect(verseCount(john316, 'study-notes', 'outgoing')).toBe(2);
       expect(verseCount(john316, 'combined', 'incoming')).toBe(2);
+   });
+
+   it('excludes exact self-links but keeps a range distinct from its first verse', () => {
+      const verse = {
+         ref: john316.ref,
+         outgoing: [ edge(1, 1), edge(1, 10), edge(1, 10, 0, 11) ],
+         incoming: [ edge(1, 1), edge(10, 1, 1) ],
+      };
+
+      expect(verseCount(verse, 'combined', 'all')).toBe(2);
+      expect(verseConnections(verse, index, 'combined', 'all')).toMatchObject([
+         { verseId: 10, endVerseId: 10, direction: 'both', kinds: [ 0, 1 ] },
+         { verseId: 10, endVerseId: 11, direction: 'outgoing', kinds: [ 0 ] },
+      ]);
    });
 
    it('scales heat with a square root and steps 1..5', () => {
@@ -82,9 +97,10 @@ describe('verse connections', () => {
    it('dedupes by related verse and merges kinds', () => {
       const connections = verseConnections(john316, index, 'combined', 'all');
 
-      expect(connections).toHaveLength(5);
+      expect(connections).toHaveLength(4);
+      expect(connections[1]).toMatchObject({ verseId: 30, direction: 'both', kinds: [ 1 ] });
       expect(connections[0]).toMatchObject({ verseId: 20, direction: 'outgoing', kinds: [ 0, 1 ] });
-      expect(connections.filter((item) => item.direction === 'incoming').map((item) => item.verseId)).toEqual([ 21, 30 ]);
+      expect(connections.filter((item) => item.direction === 'incoming').map((item) => item.verseId)).toEqual([ 21 ]);
    });
 
    it('filters by kind and direction', () => {
@@ -122,14 +138,15 @@ describe('verse connections', () => {
 });
 
 describe('chapter summary', () => {
-   const verses = [ john316, { outgoing: [ edge(2, 21) ], incoming: [] } ];
+   const verses = [ john316, { ref: index['2'], outgoing: [ edge(2, 21) ], incoming: [] } ];
 
    it('aggregates target books and chapters', () => {
       const summary = summarizeChapter(verses, index, 'combined', 'all');
 
-      expect(summary.total).toBe(6);
+      expect(summary.total).toBe(5);
       expect(summary.books[0]).toEqual({ bookNumber: 45, count: 3, outgoing: 2, incoming: 1 });
-      expect(summary.books.map((item) => item.bookNumber)).toEqual([ 45, 62, 1 ]);
+      expect(summary.books.map((item) => item.bookNumber)).toEqual([ 45, 1, 62 ]);
+      expect(summary.books[2]).toEqual({ bookNumber: 62, count: 1, outgoing: 1, incoming: 1 });
       expect(summary.chapters[0]).toEqual({ bookNumber: 45, chapterNumber: 6, count: 2 });
       expect(summary.total).toBe(verses.reduce((sum, verse) => sum + verseCount(verse, 'combined', 'all'), 0));
       expect(summary.source).toBe('adjacency');

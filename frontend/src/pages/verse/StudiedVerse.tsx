@@ -1,4 +1,4 @@
-import { AArrowDown, AArrowUp, BookOpen, ChevronLeft, ChevronRight, Copy, ExternalLink, NotebookPen, Rows3 } from 'lucide-react';
+import { AArrowDown, AArrowUp, BookOpen, ChevronLeft, ChevronRight, Copy, Ellipsis, ExternalLink, NotebookPen, Rows3 } from 'lucide-react';
 import { Suspense, useState } from 'react';
 
 import type { NoteEditorProps } from '../../components/NoteEditor';
@@ -37,7 +37,7 @@ export interface StudiedVerseProps {
    jwLibraryHref: string | null;
    /** BCP 47 language of the scripture text, when known. */
    lang: string | undefined;
-   /** Phone layout: icon-only secondary actions so the bar stays two rows. */
+   /** Use icon-only secondary actions in the stacked layout. */
    compact: boolean;
    showContext: boolean;
    onToggleContext: () => void;
@@ -166,13 +166,18 @@ function VerseActions({
       );
    };
 
-   // Narrow layout: Save sits beside the step links and "Read in context" below it. The DOM
-   // follows that visual order (no CSS `order`), so Tab goes the way the eye does.
    const phone = useMediaQuery('(max-width: 760px)');
+   const [ moreOpen, setMoreOpen ] = useState(false);
    const readInContext = (
-      <a key="read" className="ui-button ui-button--ghost ui-button--sm" href={chapterHref} onClick={onOpenChapter}>
+      <a
+         key="read"
+         className={cx('ui-button ui-button--ghost ui-button--sm', phone && 'ui-button--icon')}
+         href={chapterHref}
+         onClick={onOpenChapter}
+         title={phone ? t('verse.action.readInContext') : undefined}
+      >
          <BookOpen size={15} aria-hidden="true" />
-         <span className="ui-button__label">{t('verse.action.readInContext')}</span>
+         <span className={phone ? 'visually-hidden' : 'ui-button__label'}>{t('verse.action.readInContext')}</span>
       </a>
    );
    const save = <SaveVerseButton key="save" verse={verse} label={verse.label} size="sm" appearance={compact ? 'icon' : 'button'} />;
@@ -228,19 +233,32 @@ function VerseActions({
 
    return (
       <div className="vs-studied__bar">
-         <div className="vs-studied__steps">
-            {stepLink(previous, 'previous')}
-            {stepLink(next, 'next')}
+         <div className="vs-studied__group">
+            <div className="vs-studied__steps">
+               {stepLink(previous, 'previous')}
+               {stepLink(next, 'next')}
+            </div>
+            {phone ? save : readInContext}
+            {phone ? readInContext : save}
          </div>
-         {phone ? save : readInContext}
-         {phone ? readInContext : save}
-         {jwLink}
-         {!editing && noteTrigger}
+         <div className="vs-studied__group">
+            {jwLink}
+            {!editing && noteTrigger}
+            {phone && !editing ? (
+               <IconButton label={t('shell.nav.more')} size="sm" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
+                  <Ellipsis size={18} />
+               </IconButton>
+            ) : null}
+         </div>
          {!phone && <span className="vs-studied__spacer" />}
-         {copyButton}
-         {contextButton}
-         {smallerButton}
-         {largerButton}
+         {(!phone || editing || moreOpen) && (
+            <div className="vs-studied__tools">
+               {copyButton}
+               {contextButton}
+               {smallerButton}
+               {largerButton}
+            </div>
+         )}
          {editing && (
             <div className="vs-studied__note">
                <Suspense fallback={null}>

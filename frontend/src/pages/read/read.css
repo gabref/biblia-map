@@ -75,7 +75,8 @@
    }
 
    /* ---------- Toolbar ---------- */
-   .read-toolbar {
+   .read-toolbar,
+   .read-filters:not([hidden]) {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -267,7 +268,8 @@
    .read-preview {
       display: grid;
       gap: var(--space-2);
-      width: min(320px, calc(100vw - 32px));
+      width: 320px;
+      max-width: 100%;
    }
 
    .read-preview__title,
@@ -278,10 +280,6 @@
    .read-preview__list {
       display: grid;
       gap: var(--space-2);
-   }
-
-   .read-dir-meta {
-      white-space: nowrap;
    }
 
    /* ---------- Footer nav ---------- */
@@ -457,6 +455,14 @@
 
    .read-vc__item--incoming {
       border-left-color: var(--incoming);
+   }
+
+   .read-vc__item--both {
+      border-left-color: var(--both);
+   }
+
+   .read-preview__both.ui-verse {
+      --verse-rule: var(--both);
    }
 
    .read-vc__link {
@@ -651,17 +657,30 @@
 
    /* ---------- Mobile ---------- */
    @media (max-width: 760px) {
-      .read-header__title {
-         font-size: var(--text-2xl);
+      .read-page.page-stack {
+         gap: var(--space-2);
       }
 
-      .read-header {
-         align-items: stretch;
-         flex-direction: column;
+      /* The picker doubles as the visible chapter heading. */
+      .read-toolbar {
+         flex-wrap: nowrap;
+         gap: var(--space-1);
+         padding-bottom: var(--space-2);
       }
 
-      .read-nav {
-         width: 100%;
+      .read-header__meta {
+         margin-right: auto;
+      }
+
+      .read-toolbar .read-header__jw {
+         min-width: var(--tap-min);
+         margin: 0;
+      }
+
+      .read-toolbar .ui-button,
+      .read-toolbar .read-header__jw-placeholder,
+      .read-filters .ui-chip {
+         min-height: var(--tap-min);
       }
 
       .read-nav .read-nav__book {
@@ -677,10 +696,6 @@
 
       .read-nav .ui-button--icon {
          min-width: var(--tap-min);
-      }
-
-      .read-toolbar .ui-tabs {
-         max-width: 100%;
       }
 
       .read-verse {
@@ -717,24 +732,20 @@
       }
 
       /* Let the grid track shrink to the screen; a wide tab list scrolls inside itself. */
-      .read-toolbar,
+      .read-filters,
       .read-layout {
          min-width: 0;
       }
 
       /* The two filters fill the row in equal columns. */
-      .read-toolbar .ui-tabs {
+      .read-filters .ui-tabs {
          display: flex;
+         max-width: 100%;
          width: 100%;
       }
 
-      .read-toolbar .ui-tabs__tab {
+      .read-filters .ui-tabs__tab {
          flex: 1;
-      }
-
-      .read-verse {
-         min-height: var(--tap-min);
-         align-items: center;
       }
 
       .read-footer {

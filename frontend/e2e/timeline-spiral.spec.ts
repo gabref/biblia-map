@@ -19,6 +19,10 @@ test('the overview identifies the chapter and explains empty eras', { tag: '@ful
       await expect(caption).toHaveText('Matteo 1 · scritto ca. 41 E.V.');
       await expect(caption).toBeInViewport({ ratio: 1 });
    }
+   const link = caption.getByRole('link', { name: 'Matteo 1' });
+   await expect(link).toHaveAttribute('href', '/read/matthew/1?lang=it');
+   await link.click();
+   await expect(page).toHaveURL(url => url.pathname === '/read/matthew/1' && url.searchParams.get('lang') === 'it');
 });
 
 test('plain wheel over the spiral scrolls the page', async ({ page }, testInfo) => {

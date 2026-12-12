@@ -15,12 +15,12 @@ import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { SourceList } from '../../../timeline/ui/SourceList';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
-import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
+import { ChartLayout } from '../main/ChartLayout';
 import { CanonBand } from './CanonBand';
 import { FanChart, ZoneToggles } from './FanChart';
 import { convergenceYears, landingCounts, landingYear, type Hit } from './fanLayout';
@@ -160,19 +160,17 @@ export function PropheciesView({ params }: TimelineViewProps): React.ReactElemen
    const state = useTimeline(FIRST_FILES.prophecies, { idle: ['research/index.json', 'people.json'] });
    const rows = state.status === 'ready' ? state.store.prophecies() : null;
    const stat = rows && t('timeline.prophecies.stat', { count: rows.length, fulfilments: rows.reduce((n, p) => n + p.fulfilments.length, 0) });
-   // The chart hints leave the page when narrow; touch gets the touch wording, without "hover" (design 1.6, 4.1).
-   const about = coarse ? <>
-      <p>{t('timeline.zoom.hintTouch')} {t('timeline.prophecies.hovNoteTouch')}</p>
-      <p>{t('timeline.prophecies.bandNoteTouch')}</p>
-   </> : <>
-      <p>{t('timeline.prophecies.zoomHint')} {t('timeline.prophecies.hovNote')}</p>
-      <p>{t('timeline.prophecies.bandHint')} {t('timeline.prophecies.bandNote')}</p>
+   const about = <>
+      <p>{t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.prophecies.zoomHint')}</p>
+      <p>{t(coarse ? 'timeline.prophecies.hovNoteTouch' : 'timeline.prophecies.hovNote')}</p>
+      {narrow && <p>{coarse ? t('timeline.prophecies.bandNoteTouch')
+         : <>{t('timeline.prophecies.bandHint')} {t('timeline.prophecies.bandNote')}</>}</p>}
    </>;
-   return <TimelineLayout view="prophecies" title={t('timeline.view.prophecies.title')} description={t('timeline.view.prophecies.description')}
-      about={about} actions={!narrow && stat && <span>{stat}</span>}>
+   return <ChartLayout narrow={narrow} view="prophecies" title={t('timeline.view.prophecies.title')} description={t('timeline.view.prophecies.description')}
+      about={about} actions={stat && <span>{stat}</span>}>
       {narrow && stat && <p className="pf-stat">{stat}</p>}
       <TimelineGate state={state} isEmpty={s => !s.prophecies().length}>
          {store => <Prophecies key={store.set} store={store} params={params} />}
       </TimelineGate>
-   </TimelineLayout>;
+   </ChartLayout>;
 }

@@ -42,12 +42,21 @@ it('selects an era from the list and links its summary to the same window', asyn
 it('names the highlighted chapter and counts chapters written in each era', async () => {
    renderView('?pin=psalms-90');
    await screen.findByRole('img', { name: /^Time spiral ·/ });
-   const focus = document.querySelector('.spiral-focus');
+   const focus = document.querySelector<HTMLElement>('.spiral-focus')!;
    expect(focus).toHaveTextContent(/Psalm.*90 · written 1513–460 B.C.E./);
    expect(screen.getByRole('button', { name: /^Patriarchs/ })).toHaveTextContent('No chapter written in this era');
    expect(screen.getByRole('button', { name: /^First century/ })).toHaveTextContent('2 chapters written in this era');
    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
    await waitFor(() => expect(focus).toHaveTextContent('Jeremiah 25 · written 625 B.C.E.'));
+   expect(within(focus).getByRole('link', { name: 'Jeremiah 25' })).toHaveAttribute('href', '/read/jeremiah/25');
+});
+
+it('distinguishes no chapter selected in the caption from an era with no chapters', async () => {
+   renderView('?era=era-patriarchs');
+   await screen.findByRole('img', { name: /^Time spiral ·/ });
+   const focus = screen.getByText('No chapter selected', { selector: '.spiral-focus' });
+   expect(within(focus).queryByRole('link')).toBeNull();
+   expect(screen.getByRole('button', { name: /^Patriarchs/ })).toHaveTextContent('No chapter written in this era');
 });
 
 it('shows a person’s name and dated activity only after click and keeps their pin on close', async () => {

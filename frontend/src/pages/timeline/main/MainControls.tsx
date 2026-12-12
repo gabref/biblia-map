@@ -45,14 +45,14 @@ export function createNoteSink(): NoteSink { return { set: null, last: '' }; }
 export function useNoteSink(sink: NoteSink): (note: string) => void {
    return useCallback((note: string) => { sink.last = note; sink.set?.(note); }, [sink]);
 }
-function SinkNote({ sink }: { sink: NoteSink }): React.ReactElement {
+function SinkNote({ sink }: { sink: NoteSink }): React.ReactElement | null {
    const [note, setNote] = useState(sink.last);
    useEffect(() => {
       sink.set = setNote;
       setNote(sink.last);
       return () => { if (sink.set === setNote) sink.set = null; };
    }, [sink]);
-   return <small>{note}</small>;
+   return note ? <small>{note}</small> : null;
 }
 export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, onZoom, yearNote, marksNote = null, inSheet = false }: OptionProps & {
    lanes: ReadonlySet<MainLane>; onLanes(lanes: Set<MainLane>): void; zones: ReturnType<typeof useZoneWidths>;

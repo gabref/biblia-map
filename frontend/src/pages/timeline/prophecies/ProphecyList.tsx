@@ -108,7 +108,7 @@ export function ProphecyList({ store, selected, onSelect, filters, controls, car
       </li>)}</ul> : <>
          <div className="pf-list-columns eyebrow" aria-hidden="true"><span>{t('timeline.prophecies.colProphecy')}</span>
             <span>{t('timeline.prophecies.colStrip')}</span></div>
-         <VirtualList items={rows} label={title} rowHeight={104} maxHeight={520} renderRow={p =>
+         <VirtualList items={rows} label={title} rowHeight={112} maxHeight={560} renderRow={p =>
             <button className="pf-list-row" aria-pressed={selected === p.id} onClick={() => onSelect(p)}>
                <strong>{txt(p.title, locale)}</strong>
                <span><small>{meta(p)}</small><ReviewMark review={p.review} /></span>

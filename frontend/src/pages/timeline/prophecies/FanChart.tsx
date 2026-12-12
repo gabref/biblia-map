@@ -228,7 +228,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       zoomedByButton.current = true;
       changeWindow(next);
    }
-   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} hint={t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.prophecies.zoomHint')} />;
+   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} />;
    // A selected landing outside the window: named at that edge of the axis with an arrow, so it is never hidden.
    const landingText = (l: { lo: number; hi: number }) => l.lo === l.hi ? axisYear(l.lo, locale) : formatRange(l.lo, l.hi, locale);
    const landingLabel = (f: Hit['fulfilment']) =>
@@ -326,7 +326,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       </header> : mode === 'conv' && <div className="pf-controls"><span>{t('timeline.prophecies.convergesOn')}</span>
          {years.map(y => <button key={y} aria-pressed={y === year} onClick={() => setViewParams({ year: String(y) })}>
             {axisYear(y, locale)}</button>)}<small>{t('timeline.prophecies.convNote')}</small></div>}
-      {!narrow && <>{zoomBar}<small>{t(coarse ? 'timeline.prophecies.hovNoteTouch' : 'timeline.prophecies.hovNote')}</small></>}
+      {!narrow && zoomBar}
       <FanPeriodStrip sink={visible} segments={segments} window={committed} liveWindow={liveWindow} onWindow={changeWindow} />
       <ChartScroll ref={chart.api} width={W} label={title} scale={scale} window={win ?? bounds} onVisible={range => visible.current?.(range)} hostProps={{
          className: 'pf-drawing',
@@ -406,7 +406,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
          </svg>
       </ChartScroll>
       {overview && <ol className="pf-landing-labels">{marks.map(({ fulfilment: f }) =>
-         <li key={f.id} data-selected={isolated === f.id || undefined}><KindIcon kind={f.kind} /><span>{landingLabel(f)}</span></li>
+         <li key={f.id} aria-current={isolated === f.id || undefined}><KindIcon kind={f.kind} /><span>{landingLabel(f)}</span></li>
       )}</ol>}
       {narrow && zoomBar}
       <ChartTable caption={summary} columns={[

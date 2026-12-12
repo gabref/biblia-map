@@ -3,6 +3,8 @@ import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRe
 import { IconButton } from '../../../components/ui/Button';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { bookName, translate, useLocale, useT, type Locale } from '../../../i18n';
+import { AppLink } from '../../../routing/AppLink';
+import type { RouteParams } from '../../../routing/routes';
 import type { Chapter, Person } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/format/colors';
@@ -17,7 +19,7 @@ import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
-import { chapterWriter, personDates, prophecyName } from './SpiralPanels';
+import { chapterBibliaMapHref, chapterWriter, personDates, prophecyName } from './SpiralPanels';
 import { formatDated, formatYear, singleYear } from '../../../timeline/format/dates';
 import { tickLabel, type Tick } from '../../../timeline/scale/ticks';
 import { SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
@@ -194,8 +196,8 @@ export function clampSpiralView(view: PanZoomView, size: { w: number; h: number 
    };
 }
 
-export function SpiralChart({ store, layout, labels, era, chapter, summary, onHover, pinnedChapter, pinnedPerson, onPerson, onPick, viewport, regionLabel }: {
-   store: TimelineStore; layout: SpiralLayout; labels: Set<Label>; era?: SpiralEra; chapter?: Chapter; summary: string;
+export function SpiralChart({ store, params, layout, labels, era, chapter, summary, onHover, pinnedChapter, pinnedPerson, onPerson, onPick, viewport, regionLabel }: {
+   store: TimelineStore; params: RouteParams; layout: SpiralLayout; labels: Set<Label>; era?: SpiralEra; chapter?: Chapter; summary: string;
    onHover(chapter: Chapter | undefined): void; pinnedChapter?: Chapter; pinnedPerson: string | null; onPerson(id: string | null): void;
    /** Narrow pages (design 4.5): a tap on an era or a chapter also opens the selection sheet. */
    onPick?(kind: 'era' | 'chapter', id: string): void;
@@ -426,10 +428,10 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    }
    return <div className="spiral-well">
       <p className="spiral-focus">{chapter ? <>
-         <strong>{chapterName(chapter.id, store, locale)}</strong> · {chapter.written
+         <strong><AppLink href={chapterBibliaMapHref(chapter, params)}>{chapterName(chapter.id, store, locale)}</AppLink></strong> · {chapter.written
             ? t('timeline.spiral.writtenOn', { date: formatDated(chapter.written, locale) })
             : t('timeline.spiral.unverifiedDate')}
-      </> : t('timeline.spiral.noChapter')}</p>
+      </> : t('timeline.spiral.noSelection')}</p>
       <div className="spiral-drawing" ref={setDrawing} data-zoomed={layer && view.k > 1 ? '' : undefined}
          style={layer ? { touchAction: view.k > 1 ? 'none' : 'pan-y' } : undefined}
          {...focusable && { tabIndex: 0, role: 'region', 'aria-label': regionLabel }}>

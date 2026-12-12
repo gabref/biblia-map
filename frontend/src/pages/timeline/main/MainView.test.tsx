@@ -203,11 +203,14 @@ it('keeps one reset in the period strip and the three hints in About', async () 
    await screen.findByRole('img', { name: /written/ });
    const reset = screen.getByRole('button', { name: 'All' });
    expect(reset.closest('.tl-period')).not.toBeNull();
+   expect(screen.getByText(/Each chapter’s writing date/, { selector: '.page-description' })).toBeVisible();
+   expect(document.querySelector('.main-controls > small')).toBeNull();
    const hints = [ /^Click an event, a person/, /Ctrl \+ wheel/, /^Move over the chart/ ];
    for (const hint of hints) expect(screen.queryByText(hint)).toBeNull();
    const about = screen.getByRole('button', { name: 'About this view' });
    fireEvent.click(about);
    const help = document.getElementById(about.getAttribute('aria-controls')!)!;
+   expect(help.querySelectorAll('p')).toHaveLength(3);
    for (const hint of hints) expect(within(help).getByText(hint)).toBeVisible();
    fireEvent.click(about);
    expect(help).not.toBeVisible();

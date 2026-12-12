@@ -47,6 +47,9 @@ test('desktop opens with both ends of the selected timeline curve on screen', as
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('.main-chapter-heading strong')).toHaveText(/^(Geremia|Jeremiah) 25$/);
       await expect(page.getByRole('button', { name: /^(Tutto|All)$/ })).toHaveCount(1);
+      const description = page.locator('.main-timeline .page-description');
+      await expect(description).toBeVisible();
+      expect(await description.evaluate(el => Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)))).toBe(1);
       const plates = page.locator('.main-axis-plate');
       for (const date of [/^625/, /^607–537/]) {
          await expect(plates.filter({ hasText: date })).toBeInViewport({ ratio: 1 });

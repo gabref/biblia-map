@@ -64,23 +64,30 @@ test('at All a phone shows the origin, both landings and the 1914 label together
    await expect(page.getByRole('dialog')).toContainText('1914 E.V.');
 });
 
-test('desktop prophecy titles fit within two lines above their miniature charts', { tag: '@full-data' }, async ({ page, isMobile }) => {
+test('desktop prophecy titles fit within two lines and metadata wraps above the miniatures', { tag: '@full-data' }, async ({ page, isMobile }) => {
    test.skip(isMobile);
    await gotoReady(page, '/timeline/prophecies?lang=it');
    await page.evaluate(() => document.fonts.ready);
    const titles = page.locator('.pf-list-row > strong');
    await expect(titles.filter({ hasText: 'Ciro indicato per nome come conquistatore di Babilonia' })).toHaveCount(1);
-   const sizes = await titles.evaluateAll(nodes => nodes.map(el => {
-      const row = el.closest('button')!;
-      const mini = row.querySelector('.pf-mini')!.getBoundingClientRect();
-      return {
-         clipped: el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth,
-         lines: el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
-         below: mini.top >= el.getBoundingClientRect().bottom && mini.bottom <= row.getBoundingClientRect().bottom,
-      };
-   }));
-   expect(sizes.every(s => !s.clipped && s.lines <= 2 && s.below)).toBe(true);
-   expect(sizes.some(s => s.lines === 2)).toBe(true);
+   for (const width of [1440, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const sizes = await titles.evaluateAll(nodes => nodes.map(el => {
+         const row = el.closest('button')!;
+         const meta = row.querySelector('small')!;
+         const mini = row.querySelector('.pf-mini')!.getBoundingClientRect();
+         const mark = row.querySelector('.tl-review-mark');
+         return {
+            clipped: [el, meta].some(node => node.scrollHeight > node.clientHeight || node.scrollWidth > node.clientWidth),
+            lines: el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
+            beside: !mark || meta.getBoundingClientRect().right <= mark.getBoundingClientRect().left,
+            below: meta.getBoundingClientRect().top >= el.getBoundingClientRect().bottom
+               && mini.top >= meta.getBoundingClientRect().bottom && mini.bottom <= row.getBoundingClientRect().bottom,
+         };
+      }));
+      expect(sizes.every(s => !s.clipped && s.lines <= 2 && s.beside && s.below)).toBe(true);
+      expect(sizes.some(s => s.lines === 2)).toBe(true);
+   }
 });
 
 test('on a phone the zoomed fan scrolls sideways and a tapped fulfilment opens the selection sheet', async ({ page }, testInfo) => {

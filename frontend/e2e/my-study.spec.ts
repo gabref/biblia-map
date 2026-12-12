@@ -46,6 +46,11 @@ test.describe('my study', () => {
    test('a new collection can be created', async ({ page }) => {
       await gotoReady(page, '/study');
       await expect(page.locator('main .ui-empty')).toHaveCount(1);
+      for (const name of [ 'Notes 0 notes', 'Recently studied 0 verses' ]) {
+         const heading = page.getByRole('heading', { name, exact: true });
+         await expect(heading).toContainText('· 0');
+         await expect(page.locator('header').filter({ has: heading })).toHaveCSS('margin-bottom', '0px');
+      }
       await expect(page.getByRole('button', { name: 'Explore John 3:16' })).toBeVisible();
       await expect(page.getByRole('button', { name: /^Move Saved/ })).toHaveCount(0);
       await page.getByRole('button', { name: 'New collection' }).click();

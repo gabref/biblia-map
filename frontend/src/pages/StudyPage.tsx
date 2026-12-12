@@ -233,6 +233,13 @@ function CollectionsPanel({ params }: { params: RouteParams }): React.ReactEleme
    );
 }
 
+function EmptyCount({ label }: { label: string }): React.ReactElement {
+   return <>
+      {' '}<span className="t-label" aria-hidden="true">· 0</span>
+      <span className="visually-hidden">{label}</span>
+   </>;
+}
+
 const HISTORY_PREVIEW = 12;
 
 /** Rows print only the reference, so each link previews the verse text on hover (in the edition it was read in). */
@@ -254,16 +261,20 @@ function HistoryPanel({ params, datasetId }: { params: RouteParams; datasetId: s
    };
 
    return (
-      <Card as="section" aria-labelledby="study-history-title" className="study-panel">
+      <Card as="section" aria-labelledby="study-history-title" className="study-panel" padding={entries.length ? 'md' : 'sm'}>
          <CardHeader
-            title={<span id="study-history-title">{t('study.history.title')}</span>}
+            className={entries.length ? undefined : 'mb-0'}
+            title={<>
+               <span id="study-history-title">{t('study.history.title')}</span>
+               {entries.length === 0 && <EmptyCount label={plural('study.history.count', 0)} />}
+            </>}
             description={entries.length ? plural('study.history.count', entries.length) : undefined}
             icon={<History size={18} />}
             action={entries.length ? (
                <Button size="sm" variant="ghost" onClick={handleClear}>
                   {t('study.history.clear')}
                </Button>
-            ) : <span className="t-caption">{entries.length}</span>}
+            ) : null}
          />
          {entries.length > 0 && (
             <>
@@ -313,11 +324,14 @@ function NotesPanel({ params, datasetId }: { params: RouteParams; datasetId: str
       .sort((left, right) => right[1].updatedAt - left[1].updatedAt);
 
    return (
-      <Card as="section" aria-labelledby="study-notes-title" className="study-panel">
+      <Card as="section" aria-labelledby="study-notes-title" className="study-panel" padding={items.length ? 'md' : 'sm'}>
          <CardHeader
-            title={<span id="study-notes-title">{t('study.notes.title')}</span>}
+            className={items.length ? undefined : 'mb-0'}
+            title={<>
+               <span id="study-notes-title">{t('study.notes.title')}</span>
+               {items.length === 0 && <EmptyCount label={plural('study.backup.totalNotes', 0)} />}
+            </>}
             description={items.length ? t('study.notes.description') : undefined}
-            action={items.length ? null : <span className="t-caption">{items.length}</span>}
             icon={<NotebookPen size={18} />}
          />
          {items.length > 0 && (

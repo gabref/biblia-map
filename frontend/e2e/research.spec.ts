@@ -6,6 +6,8 @@ test.beforeEach(async ({ page }) => serveTimelineFixture(page));
 
 test('search narrows the rows and selecting a result opens its body', async ({ page }) => {
    await gotoReady(page, '/research');
+   const steps = page.locator('.research-steps');
+   if ((page.viewportSize()?.width ?? 1280) > 760) await expect(steps.getByRole('listitem')).toHaveCount(3);
    const list = page.getByRole('region', { name: 'Research articles' });
    await expect(list.getByRole('button', { name: /^Seventy years/ })).toBeVisible();
    await list.getByRole('searchbox').fill('life span');
@@ -13,6 +15,7 @@ test('search narrows the rows and selecting a result opens its body', async ({ p
    await list.getByRole('button', { name: /^Dating Abraham/ }).click();
    await expect(page).toHaveURL(url => url.pathname === '/research/abraham-dates');
    await expect(page.getByRole('article')).toContainText('Le date della vita di Abraamo.');
+   await expect(steps).toHaveCount(0);
 });
 
 test('a related chapter opens in the timeline and preserves the set', async ({ page }) => {

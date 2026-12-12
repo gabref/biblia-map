@@ -36,7 +36,9 @@ it.each(['/research', '/research/seventy-years'])('opens %s and fetches only the
    expect([...requests].sort()).toEqual([
       'all/core.json', 'all/research/index.json', 'all/research/seventy-years.en.json', 'manifest.json',
    ]);
-   expect(screen.getByText(/We’re adding sources.*Entries without one are marked “to be verified”/)).toBeVisible();
+   const step = screen.queryByText('Entries with sources where available. We’re adding the missing sources.');
+   if (url === '/research') expect(step).toBeVisible();
+   else expect(step).toBeNull();
    const details = screen.getByRole('complementary');
    expect(within(details).getByText('Details').closest('details')).not.toHaveAttribute('open');
    expect(within(article).getByText('Verified by owner')).toBeVisible();

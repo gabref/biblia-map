@@ -219,12 +219,12 @@ export function ResearchPage({ articleId, params }: ResearchPageProps): React.Re
                </div>
             </>;
             return <>
-               <ol className="research-steps">
+               {!articleId && <ol className="research-steps">
                   {([1, 2, 3] as const).map(step => <li className="panel" key={step}>
                      <span className="eyebrow">{t(`research.step${step}.title`)}</span>
                      <strong>{t(`research.step${step}.text`)}</strong>
                   </li>)}
-               </ol>
+               </ol>}
                <div className="research-columns">
                   <ArticleList index={index} article={article} params={params} />
                   <ResearchArticle article={article} params={params} set={store.set} />

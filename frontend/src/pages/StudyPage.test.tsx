@@ -29,8 +29,10 @@ describe('StudyPage', () => {
       expect(screen.getByText('Nothing saved yet')).toBeInTheDocument();
       expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
       expect(screen.getByRole('button', { name: 'Explore John 3:16' })).toBeVisible();
-      for (const name of [ 'Recently studied', 'Notes' ]) {
-         expect(within(screen.getByRole('region', { name })).getByText('0')).toBeVisible();
+      for (const [ name, count ] of [ [ 'Recently studied', '0 verses' ], [ 'Notes', '0 notes' ] ]) {
+         const region = screen.getByRole('region', { name });
+         const heading = within(region).getByRole('heading', { name: `${name} ${count}` });
+         expect(within(heading).getByText('· 0')).toBeVisible();
       }
       expect(screen.queryByRole('button', { name: /^Move Saved/ })).toBeNull();
       expect(screen.queryByTitle('Drag to reorder')).toBeNull();

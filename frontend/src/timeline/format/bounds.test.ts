@@ -23,4 +23,12 @@ describe('known years of a date (Astra finding 1)', () => {
       expect(lifeBounds({ born: null, died: at(-1656, -1656) })).toEqual({ lo: -Infinity, hi: -1656 });
       expect(lifeBounds({ born: at(30, null, 'after'), died: null })).toEqual({ lo: 30, hi: Infinity });
    });
+   it('keeps the open side of a "before" birth and an "after" death open (review r1 Important 1)', () => {
+      // Born before 1107 B.C.E.: could be born any year earlier, so no earliest birth.
+      expect(lifeBounds({ born: at(null, -1106, 'before'), died: null })).toEqual({ lo: -Infinity, hi: Infinity });
+      // Died after 536 B.C.E.: could die any year later, so no latest death.
+      expect(lifeBounds({ born: at(-617, -617), died: at(-535, null, 'after') })).toEqual({ lo: -617, hi: Infinity });
+      // Born after / died before keep their one known bound.
+      expect(lifeBounds({ born: at(-700, null, 'after'), died: at(null, -560, 'before') })).toEqual({ lo: -700, hi: -560 });
+   });
 });

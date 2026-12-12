@@ -33,13 +33,12 @@ export function knownBounds(when: When | null): { lo: number; hi: number } | nul
 }
 
 /**
- * The years a person can be on a chart: from the earliest birth to the latest death; an unknown side has no limit
- * (their periods still bound them).
+ * The years a person can be on a chart: from the earliest possible birth to the latest possible death. An unknown side
+ * has no limit, and so has the open side of a "before" birth or an "after" death (born before 1107 B.C.E. can be any
+ * earlier year); their periods still bound them.
  */
 export function lifeBounds(person: Pick<Person, 'born' | 'died'>): { lo: number; hi: number } {
-   const born = person.born ? person.born.lo ?? person.born.hi : null;
-   const died = person.died ? person.died.hi ?? person.died.lo : null;
-   return { lo: born ?? -Infinity, hi: died ?? Infinity };
+   return { lo: person.born?.lo ?? -Infinity, hi: person.died?.hi ?? Infinity };
 }
 
 /**

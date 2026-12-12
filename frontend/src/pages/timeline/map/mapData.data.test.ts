@@ -26,6 +26,14 @@ describe('the map scene on the real data (Astra finding 1)', () => {
    it('1900 C.E.: the scene is empty, whoever is shown', () => {
       expect(everyone.filter(person => whereIs(person, 1900, core))).toEqual([]);
    });
+   it('a "before" birth does not hide a person from their recorded years (review r1 Important 1)', () => {
+      const at = (id: string, year: number) => whereIs(main.find(person => person.id === id)!, year, core);
+      // Jesse, born "before 1107 B.C.E.", in Judah 1200–1175 B.C.E.; Bath-sheba, born "before 1037", in Judah 1135–1045.
+      expect(at('jesse', -1180)?.region).toBe('judah');
+      expect(at('bath-sheba', -1050)?.region).toBe('judah');
+      // James son of Alphaeus, born "before 33 C.E.", in Galilee 29–33 C.E.
+      for (const year of [ 29, 31, 33 ]) expect(at('james-son-of-alphaeus', year)?.region).toBe('galilee');
+   });
    it('an open end closes at the death: Joseph is in Egypt until he dies, not after', () => {
       const joseph = main.find(person => person.id === 'joseph')!;
       expect(whereIs(joseph, -1700, core)?.region).toBe('egypt');

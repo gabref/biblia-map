@@ -228,6 +228,7 @@ export const en = {
    // ---- verse.* (E-B) ----
    'verse.connections.title': 'Connections',
    'verse.connections.count': '{count} connections',
+   'verse.connections.filtered': '{shown} of {total}',
    'verse.page.title': '{verse} — verse study',
    'verse.loading': 'Loading the verse',
    'verse.error.base': 'This edition could not be loaded',
@@ -265,6 +266,7 @@ export const en = {
    'verse.action.study': 'Study {verse}',
    'verse.action.studyThis': 'Study this verse',
    'verse.action.readInContext': 'Read in context',
+   'verse.action.contextShort': 'Context',
    'verse.action.openInJwLibrary': 'Open in JW Library',
    'verse.detail.fullNote': 'Full study note in JW Library',
    'verse.action.openInJwLibraryHint': 'Open {verse} in JW Library or on jw.org',
@@ -292,6 +294,7 @@ export const en = {
    'verse.filter.kind.studyNotes': 'Study notes',
    'verse.filter.kind.noStudyNotes': 'This edition has no study notes.',
    'verse.filter.testament.label': 'Part of the Bible',
+   'verse.filter.remove': 'Remove {filter}',
    'verse.filter.depth.label': 'Depth',
    'verse.filter.depth.direct': 'Direct',
    'verse.filter.depth.extended': 'Extended',

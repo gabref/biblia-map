@@ -327,8 +327,14 @@
    text-decoration: none;
 }
 
-.vs-studied__spacer {
-   flex: 1;
+.vs-studied__group {
+   display: contents;
+}
+
+.vs-studied__tools:not([hidden]) {
+   display: inline-flex;
+   gap: var(--space-1);
+   margin-left: auto;
 }
 
 .vs-studied__note {
@@ -737,7 +743,20 @@
    gap: var(--space-1);
 }
 
-.vs-refs__search {
+.vs-refs__active {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: var(--space-2);
+   min-width: 0;
+   padding-block: var(--space-2);
+}
+
+.vs-refs__active .ui-chip__remove {
+   flex-shrink: 0;
+}
+
+.vs-refs__search:where(:not([hidden])) {
    display: flex;
    align-items: center;
    gap: var(--space-2);
@@ -1151,8 +1170,9 @@
 }
 
 @media (max-width: 760px) {
-   .vs-page {
-      gap: var(--space-4);
+   .vs-page,
+   .vs-desk {
+      gap: var(--space-2);
    }
 
    .vs-picker__crumb {
@@ -1164,7 +1184,7 @@
    }
 
    .vs-studied {
-      padding: var(--space-3);
+      padding: var(--space-2);
    }
 
    .vs-studied__card .ui-verse__text {
@@ -1178,25 +1198,71 @@
       --btn-h: var(--tap-min);
    }
 
-   /* Verse actions: row 1 steps left and save right, row 2 "Read in context" full width,
-      row 3 the available icon actions spread evenly. An open note follows them. */
    .vs-studied__bar {
       justify-content: space-between;
-      /* Keep the icon row together at 360px. Space-between distributes the extra room. */
-      gap: var(--space-2) var(--space-1);
+      gap: var(--space-1);
+      margin-top: var(--space-2);
+      padding-top: 0;
+      border-top: 0;
    }
 
-   .vs-studied__steps {
-      gap: var(--space-2);
+   .vs-studied__read {
+      gap: var(--space-1);
+      padding-inline: var(--space-1);
    }
 
-   /* The DOM is in this order on a phone (StudiedVerse), so nothing here uses `order`. */
-   .vs-studied__bar > a.ui-button:not(.ui-button--icon) {
-      flex: 1 0 100%;
-      justify-content: center;
-      color: var(--ink);
-      background: var(--surface-hover);
-      border: 1px solid var(--line-strong);
+   .vs-studied__group {
+      display: flex;
+      flex: 1 0 auto;
+      align-items: center;
+      justify-content: space-around;
+      gap: var(--space-1);
+   }
+
+   .vs-studied__tools {
+      flex-basis: 100%;
+      justify-content: space-evenly;
+   }
+
+   .vs-switch {
+      margin-bottom: var(--space-2);
+   }
+
+   .vs-refs__head {
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+   }
+
+   .vs-refs__titleRow {
+      align-items: center;
+      gap: var(--space-1);
+      padding-left: var(--space-2);
+   }
+
+   .vs-refs__titleRow .ui-button {
+      --btn-h: var(--tap-min);
+   }
+
+   .vs-refs__head .ui-tabs__tab {
+      padding-inline: var(--space-1);
+      gap: var(--space-1);
+   }
+
+   .vs-refs__chips .ui-chip {
+      min-height: var(--tap-min);
+   }
+
+   .vs-refs__body {
+      padding-top: 0;
+   }
+
+   .vs-section__title {
+      gap: var(--space-1);
+      padding: var(--space-2) var(--space-1) var(--space-1);
+   }
+
+   .vs-group__title {
+      padding-top: var(--space-1);
    }
 
    .vs-studied__bar .ui-button--icon,
@@ -1205,8 +1271,14 @@
       min-height: var(--tap-min);
    }
 
-   .vs-map__hint,
-   .vs-studied__spacer {
+   .vs-map__hint {
+      display: none;
+   }
+}
+
+@media (max-width: 380px) {
+   /* Keep the label and full-size tap targets together on the narrowest phones. */
+   .vs-studied__read svg {
       display: none;
    }
 }

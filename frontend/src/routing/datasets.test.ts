@@ -6,6 +6,19 @@ import { DEFAULT_DATASET_ID, datasetLang, resolveDatasetId } from './datasets';
 const available = [ { datasetId: 'nwtsty' }, { datasetId: 'nwtsty-i' }, { datasetId: 'rbi8' } ];
 
 describe('resolveDatasetId', () => {
+   it('follows the UI locale only without a valid explicit edition', () => {
+      expect(resolveDatasetId(undefined, null, available, 'it')).toEqual({ datasetId: 'nwtsty-i', source: 'default', invalidUrlValue: false });
+      expect(resolveDatasetId(undefined, null, available, 'en').datasetId).toBe('nwtsty');
+      expect(resolveDatasetId('gone', 'gone', available, 'it')).toEqual({ datasetId: 'nwtsty-i', source: 'default', invalidUrlValue: true });
+      expect(resolveDatasetId('nwtsty', 'nwtsty-i', available, 'it').datasetId).toBe('nwtsty');
+      expect(resolveDatasetId(undefined, 'nwtsty', available, 'it').datasetId).toBe('nwtsty');
+      expect(resolveDatasetId(undefined, 'nwtsty-i', available, 'en').datasetId).toBe('nwtsty-i');
+   });
+
+   it('falls back to the English study edition if the Italian one is unavailable', () => {
+      expect(resolveDatasetId(undefined, null, [ available[2], available[0] ], 'it').datasetId).toBe('nwtsty');
+   });
+
    it('prefers a known ?ds= over storage and the default', () => {
       expect(resolveDatasetId('rbi8', 'nwtsty-i', available)).toEqual({ datasetId: 'rbi8', source: 'url', invalidUrlValue: false });
    });

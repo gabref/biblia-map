@@ -43,6 +43,8 @@ export interface ConnectionListProps {
    studyNotesAvailable: boolean;
    /** Show the reference-type tabs here (desktop); on phones they live in the Filters sheet. */
    showKind: boolean;
+   testament: TestamentFilter;
+   onTestament: (value: TestamentFilter) => void;
    loading: boolean;
    stale: boolean;
    selectedKey: string | null;
@@ -202,7 +204,30 @@ function BookGroup({ bookNumber, name, count, requestText, children }: BookGroup
    );
 }
 
-type TestamentFilter = 'all' | Testament;
+export type TestamentFilter = 'all' | Testament;
+
+export function TestamentChips({ value, onChange }: {
+   value: TestamentFilter;
+   onChange: (value: TestamentFilter) => void;
+}): React.ReactElement {
+   const t = useT();
+
+   return (
+      <div className="vs-refs__chips" role="group" aria-label={t('verse.filter.testament.label')}>
+         {([ 'OT', 'NT' ] as const).map((part) => (
+            <Chip
+               key={part}
+               size="sm"
+               selected={value === part}
+               title={t(part === 'OT' ? 'verse.testament.ot' : 'verse.testament.nt')}
+               onClick={() => onChange(value === part ? 'all' : part)}
+            >
+               {t(part === 'OT' ? 'verse.testament.otShort' : 'verse.testament.ntShort')}
+            </Chip>
+         ))}
+      </div>
+   );
+}
 
 /** Rows by book in canonical order (items arrive in canonical order; unknown verses go under 0). */
 function groupItems(items: readonly ConnectionItem[]): Array<{ bookNumber: number; items: ConnectionItem[] }> {
@@ -239,6 +264,8 @@ export function ConnectionList({
    counts,
    studyNotesAvailable,
    showKind,
+   testament,
+   onTestament,
    loading,
    stale,
    selectedKey,
@@ -260,8 +287,8 @@ export function ConnectionList({
 }: ConnectionListProps): React.ReactElement {
    const t = useT();
    const listRef = useRef<HTMLDivElement | null>(null);
+   const [ searchOpen, setSearchOpen ] = useState(false);
    const [ query, setQuery ] = useState('');
-   const [ testament, setTestament ] = useState<TestamentFilter>('all');
    const needle = query.trim().toLocaleLowerCase();
    const matches = useMemo(() => {
       const test = (item: ConnectionItem): boolean =>
@@ -291,6 +318,11 @@ export function ConnectionList({
       { value: 'study-notes', label: t('verse.filter.kind.studyNotes'), disabled: !studyNotesAvailable },
    ];
    const localFilterActive = needle !== '' || testament !== 'all';
+   const testamentLabel = testament === 'all' ? null : t(testament === 'OT' ? 'verse.testament.otShort' : 'verse.testament.ntShort');
+   const collapsedQuery = !searchOpen && query.trim();
+   const countLabel = localFilterActive
+      ? t('verse.connections.filtered', { shown: matches.near.length, total: items.length })
+      : t('verse.connections.count', { count: items.length });
    const hasAny = items.length + farItems.length > 0;
    const hasMatches = matches.near.length + matches.far.length > 0;
 
@@ -344,8 +376,20 @@ export function ConnectionList({
             <div className="vs-refs__titleRow">
                <h2 className="vs-refs__title">{t('verse.connections.title')}</h2>
                <span className="t-caption" role="status">
-                  {loading ? t('verse.list.loading') : t('verse.connections.count', { count: items.length })}
+                  {loading ? t('verse.list.loading') : countLabel}
                </span>
+               {!showKind && (
+                  <IconButton
+                     label={t('verse.list.search')}
+                     size="sm"
+                     variant={searchOpen ? 'secondary' : 'ghost'}
+                     aria-controls="vs-list-search"
+                     aria-expanded={searchOpen}
+                     onClick={() => setSearchOpen(!searchOpen)}
+                  >
+                     <Search size={16} />
+                  </IconButton>
+               )}
             </div>
             <Tabs
                label={t('verse.filter.dir.label')}
@@ -355,8 +399,8 @@ export function ConnectionList({
                size="sm"
                block
             />
-            <div className="vs-refs__filters">
-               {showKind ? (
+            {showKind ? (
+               <div className="vs-refs__filters">
                   <Tabs
                      label={t('verse.filter.kind.label')}
                      items={kindTabs}
@@ -365,23 +409,24 @@ export function ConnectionList({
                      variant="pill"
                      size="sm"
                   />
-               ) : null}
-               <div className="vs-refs__chips" role="group" aria-label={t('verse.filter.testament.label')}>
-                  {([ 'OT', 'NT' ] as const).map((value) => (
-                     <Chip
-                        key={value}
-                        size="sm"
-                        selected={testament === value}
-                        title={t(value === 'OT' ? 'verse.testament.ot' : 'verse.testament.nt')}
-                        onClick={() => setTestament(testament === value ? 'all' : value)}
-                     >
-                        {t(value === 'OT' ? 'verse.testament.otShort' : 'verse.testament.ntShort')}
-                     </Chip>
-                  ))}
+                  <TestamentChips value={testament} onChange={onTestament} />
                </div>
-            </div>
+            ) : (testamentLabel || collapsedQuery) && (
+               <div className="vs-refs__active">
+                  {testamentLabel && (
+                     <Chip tone="accent" onRemove={() => onTestament('all')} removeLabel={t('verse.filter.remove', { filter: testamentLabel })}>
+                        {testamentLabel}
+                     </Chip>
+                  )}
+                  {collapsedQuery && (
+                     <Chip tone="accent" onRemove={() => setQuery('')} removeLabel={t('verse.filter.remove', { filter: collapsedQuery })}>
+                        {collapsedQuery}
+                     </Chip>
+                  )}
+               </div>
+            )}
             {showKind && !studyNotesAvailable ? <p className="t-caption">{t('verse.filter.kind.noStudyNotes')}</p> : null}
-            <label className="vs-refs__search">
+            <label id="vs-list-search" className="vs-refs__search" hidden={!showKind && !searchOpen}>
                <Search size={14} aria-hidden="true" />
                <span className="visually-hidden">{t('verse.list.search')}</span>
                <input
@@ -443,7 +488,7 @@ export function ConnectionList({
                         size="sm"
                         onClick={() => {
                            setQuery('');
-                           setTestament('all');
+                           onTestament('all');
                         }}
                      >
                         {t('verse.empty.clearFilters')}

@@ -4,6 +4,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { resetLocaleForTests, setLocale } from './i18n/locale';
 import { TimelineSubnav } from './timeline/ui/TimelineSubnav';
 import type { DatasetRegistryEntry } from './types/generated';
 
@@ -62,6 +63,7 @@ const { __resetStudyStoreForTests, recordVisit, toggleBookmark } = await import(
 
 async function renderAt(path: string): Promise<void> {
    window.history.replaceState({}, '', path);
+   resetLocaleForTests();
    render(
       <ToastProvider>
          <App />
@@ -232,6 +234,18 @@ describe('App routing', () => {
       expect(document.title).toBe('Page not found · BibliaMap');
    });
 
+   it('keeps an automatic edition in step with the UI across navigation without storing or pinning it', async () => {
+      await renderAt('/read/john/3');
+      act(() => setLocale('it'));
+      expect(page()).toHaveTextContent('"datasetId":"nwtsty-i"');
+      const link = document.querySelector<HTMLAnchorElement>('.nav-link[href^="/insights"]')!;
+      expect(link).toHaveAttribute('href', '/insights');
+      await act(async () => navigate(link.pathname));
+      act(() => setLocale('en'));
+      expect(page()).toHaveTextContent('"datasetId":"nwtsty"');
+      expect(window.localStorage.getItem('bibliamap-dataset')).toBeNull();
+   });
+
    it('?ds= wins over storage and is carried in nav links', async () => {
       window.localStorage.setItem('bibliamap-dataset', 'nwtsty');
       await renderAt('/?ds=nwtsty-i');
@@ -247,6 +261,16 @@ describe('App routing', () => {
 
       expect(url()).toBe('/about?ds=nwtsty-i');
       expect(page()).toHaveTextContent('"datasetId":"nwtsty-i"');
+   });
+
+   it.each([ [ 'en', 'nwtsty' ], [ 'it', 'nwtsty-i' ] ])('drops a bogus edition when storage matches the %s default', async (locale, id) => {
+      window.localStorage.setItem('bibliamap-lang', locale);
+      window.localStorage.setItem('bibliamap-dataset', id);
+      await renderAt('/study/saved?ds=bogus#notes');
+
+      expect(url()).toBe('/study/saved');
+      expect(window.location.hash).toBe('#notes');
+      expect(page()).toHaveTextContent(`"datasetId":"${id}"`);
    });
 
    it('drops an unknown ?ds= entirely when falling back to the default', async () => {

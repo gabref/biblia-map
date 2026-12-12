@@ -131,11 +131,13 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
       const label = `${delta < 0 ? 'back' : 'forward'}${Math.abs(delta)}` as 'back50' | 'back5' | 'forward5' | 'forward50';
       return <button key={label} aria-label={t(`timeline.map.${label}`)} onClick={() => change(year + delta)}>{delta < 0 ? '−' : '+'}{Math.abs(delta)}</button>;
    });
-   return <section className="map-panel map-time">
-      {/* Phones: the year, Play and the 5-year steps in one strip right under the map, so the first screen shows the map
-          and its year together (Astra finding 18); the bar, the 50-year steps and the speeds follow. */}
-      {phone ? <div className="map-time-strip">{play}<div className="map-year-row">{yearRow}</div>{steps([ -5, 5 ])}</div>
-         : <div className="map-controls">{play}{speeds}{steps([ -50, -5, 5, 50 ])}{yearRow}</div>}
+   return <>
+      {/* Phones: the year, Play and the 5-year steps in one strip right under the map (Astra finding 18), its own block
+          so it can stay above the tab bar while the map is on screen (map.css); the bar, the 50-year steps and the
+          speeds follow in the panel. */}
+      {phone && <div className="map-time-strip">{play}<div className="map-year-row">{yearRow}</div>{steps([ -5, 5 ])}</div>}
+      <section className="map-panel map-time">
+      {!phone && <div className="map-controls">{play}{speeds}{steps([ -50, -5, 5, 50 ])}{yearRow}</div>}
       {/* When narrow the hint is in "About this view". */}
       {!narrow && <p className="caption">{t('timeline.map.timeHint')}</p>}
       <svg ref={slider} viewBox={`0 0 ${W} ${Y.h + extra}`} style={extra && phone ? { height: Y.h + extra } : undefined} className="map-slider" role="slider" tabIndex={0} aria-label={t('timeline.map.year')}
@@ -204,5 +206,6 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
       </svg>
       {phone && <div className="map-controls">{steps([ -50, 50 ])}{speeds}</div>}
       {!narrow && <p className="caption">{t('timeline.map.scrubberCaption')}</p>}
-   </section>;
+      </section>
+   </>;
 }

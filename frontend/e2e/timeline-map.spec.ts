@@ -13,6 +13,9 @@ test('wheel zooms the map in place and scrubs the year on the time bar', async (
    await expect(page.getByText('Zoom 80% of the start view')).toBeVisible();
    expect(await page.evaluate(() => window.scrollY)).toBe(top);
    const slider = page.getByRole('slider', { name: 'Year' });
+   // In the middle of the screen: at its bottom edge the tab bar (and on a phone the time strip stuck above it) would
+   // take the wheel. Instant, so the pointer lands where the bar ends up.
+   await slider.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
    await slider.hover();
    await page.mouse.wheel(0, 100);
    await expect.poll(async () => Number(await slider.getAttribute('aria-valuenow'))).toBeGreaterThan(-600);
@@ -137,9 +140,15 @@ test('touch tablet: main and lens labels stay at least 11px and lens buttons hav
 test.describe('phone', () => {
    test.skip(({ isMobile }) => !isMobile, 'phone layout');
 
-   test('a maximised lens leaves every map tool and its own controls in reach', async ({ page }) => {
+   for (const size of [ null, { width: 375, height: 667 } ]) test(`a maximised lens leaves every map tool and its own controls in reach${size ? ` at ${size.width}x${size.height}` : ''}`, async ({ page }) => {
+      if (size) await page.setViewportSize(size);
       await gotoReady(page, '/timeline/map?year=-600');
       await page.locator('.map-interaction').scrollIntoViewIfNeeded();
+      // The closed lens's button and the zoom tools do not overlap, even on a short stage (review r1 I-2).
+      const show = (await page.getByRole('button', { name: 'Show the lens' }).boundingBox())!;
+      const zoom = (await page.getByRole('group', { name: 'Map zoom' }).boundingBox())!;
+      expect(show.x + show.width <= zoom.x || zoom.x + zoom.width <= show.x
+         || show.y + show.height <= zoom.y || zoom.y + zoom.height <= show.y).toBe(true);
       await page.getByRole('button', { name: 'Show the lens' }).click();
       const max = page.getByRole('button', { name: 'Maximise the lens' });
       const close = page.getByRole('button', { name: 'Close the lens' });
@@ -186,27 +195,45 @@ test.describe('phone', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
    });
 
-   test('the first screen shows the map with its year, Play and the 5-year steps (Astra finding 18)', async ({ page }) => {
-      await gotoReady(page, '/timeline/map?year=-600');
-      const strip = page.locator('.map-time-strip');
-      await expect(strip.getByText('601 B.C.E.', { exact: true })).toBeVisible();
-      const stage = (await page.locator('.map-interaction').boundingBox())!;
-      const viewport = page.viewportSize()!;
-      expect(stage.y).toBeLessThan(viewport.height / 2);
-      // Every strip control is on screen and not under the tab bar, without scrolling.
-      expect(await page.evaluate(() => window.scrollY)).toBe(0);
-      for (const name of [ 'Play', 'Back 5 years', 'Forward 5 years' ]) {
-         const box = (await strip.getByRole('button', { name }).boundingBox())!;
-         expect(box.y).toBeGreaterThan(stage.y + stage.height - 1);
-         const hit = await page.evaluate(([ x, y ]) => {
-            const button = document.elementFromPoint(x, y)?.closest('button');
-            return button?.getAttribute('aria-label') ?? button?.textContent;
-         }, [ box.x + box.width / 2, box.y + box.height / 2 ]);
-         expect(hit).toBe(name);
-      }
-      await strip.getByRole('button', { name: 'Forward 5 years' }).click();
-      await expect(strip.getByText('596 B.C.E.', { exact: true })).toBeVisible();
-   });
+   // The year, Play and the 5-year steps are on the first screen with the map, above the tab bar (Astra finding 18); on
+   // a short or sideways screen the strip sticks above the tab bar, and stays there while the map is in view (review r1 I-3).
+   for (const size of [ null, { width: 360, height: 600 }, { width: 844, height: 390 } ]) {
+      test(`the time strip is on the first screen and in reach${size ? ` at ${size.width}x${size.height}` : ''}`, async ({ page }) => {
+         if (size) await page.setViewportSize(size);
+         await gotoReady(page, '/timeline/map?year=-600');
+         const strip = page.locator('.map-time-strip');
+         await expect(strip.getByText('601 B.C.E.', { exact: true })).toBeVisible();
+         expect(await page.evaluate(() => window.scrollY)).toBe(0);
+         const viewport = page.viewportSize()!;
+         async function inReach(names: string[]) {
+            for (const name of names) {
+               const box = (await page.getByRole('button', { name, exact: true }).boundingBox())!;
+               expect(box.y + box.height, name).toBeLessThanOrEqual(viewport.height);
+               const hit = await page.evaluate(([ x, y ]) => {
+                  const button = document.elementFromPoint(x, y)?.closest('button');
+                  return button?.getAttribute('aria-label') ?? button?.textContent;
+               }, [ box.x + box.width / 2, box.y + box.height / 2 ]);
+               expect(hit, name).toBe(name);
+            }
+         }
+         const strips = [ 'Play', 'Back 5 years', 'Forward 5 years' ];
+         if (!size || size.height >= 600) {
+            // Portrait: the map is on the first screen too, the strip right under it.
+            const stage = (await page.locator('.map-interaction').boundingBox())!;
+            expect(stage.y).toBeLessThan(viewport.height / 2);
+            const top = (await strip.boundingBox())!.y;
+            expect(top).toBeGreaterThan(stage.y + stage.height - (size ? 12 : 1));
+         }
+         await inReach(strips);
+         // Each strip button is at least 44px wide (review r1 m-4).
+         for (const name of strips) expect((await page.getByRole('button', { name, exact: true }).boundingBox())!.width).toBeGreaterThanOrEqual(44);
+         // With the map in view the strip and every map tool are in reach together.
+         await page.evaluate(() => document.querySelector('.map-well')!.scrollIntoView({ block: 'start', behavior: 'instant' }));
+         await inReach([ ...strips, 'Zoom in', 'Zoom out', 'Start view', 'Whole world' ]);
+         await strip.getByRole('button', { name: 'Forward 5 years' }).click();
+         await expect(strip.getByText('596 B.C.E.', { exact: true })).toBeVisible();
+      });
+   }
 
    test('a tap on a place opens the selection sheet; closing it returns focus to the map', async ({ page }) => {
       await gotoReady(page, '/timeline/map?year=-3000');

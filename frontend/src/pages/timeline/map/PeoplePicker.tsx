@@ -64,7 +64,7 @@ export function PeoplePicker({ open, onClose, people, level, hidden, extra, onCh
    const term = normalize(query.trim());
    const found = people.filter(p => normalize(txt(p.name, locale)).includes(term));
    return <Sheet open={open} onClose={onClose} side={phone ? 'bottom' : 'center'} size="lg" className="map-picker" title={t('timeline.map.picker.title')}
-      description={t('timeline.map.picker.count', { shown: people.filter(p => isVisible(p, choice)).length, total: people.length })}
+      description={t('timeline.map.filterCount', { shown: people.filter(p => isVisible(p, choice)).length, total: people.length })}
       footer={<><span className="caption">{t('timeline.map.picker.note')}</span>
          <button onClick={() => onChange(levelChoice(2))}>{t('timeline.map.picker.reset')}</button>
          <button className="map-primary" onClick={onClose}>{t('timeline.map.picker.done')}</button></>}>

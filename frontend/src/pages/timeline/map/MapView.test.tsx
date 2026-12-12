@@ -326,3 +326,11 @@ it('folds the left menu to its rail while the map is enlarged, and gives it back
    unmount();
    expect(release).toHaveBeenCalledTimes(2);
 });
+it('says what each people count counts: the filter, and the people in this part of the map (Astra finding 19)', async () => {
+   renderView('?year=55');
+   const heading = await screen.findByRole('heading', { name: 'On the scene in 55 C.E.' });
+   expect(within(heading.closest('section')!).getByText(/^\d+ (person|people) in this part of the map$/)).toBeVisible();
+   const total = people.people.length;
+   expect(screen.getByText(new RegExp(`^\\d+ of ${total} people included in the filter$`))).toBeVisible();
+   expect(screen.queryByText(/ shown$/)).toBeNull();
+});

@@ -257,7 +257,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
       </div>
       {!enlarged && <aside className="map-side" aria-label={t('timeline.map.layers')}>
          <TimelineFilters count={filterCount}><section className="map-panel map-filters"><h2>{t('timeline.map.peopleToShow')}</h2>
-            <small>{t('timeline.map.picker.count', { shown: visible.size, total: people.length })}</small>
+            <small>{t('timeline.map.filterCount', { shown: visible.size, total: people.length })}</small>
             <LevelButtons choice={choice} onChange={onChoice} />
             <button aria-haspopup="dialog" onClick={() => setChoosing(true)}>{t('timeline.map.choosePeople')}</button>
             {(choice.extra.size > 0 || choice.hidden.size > 0) && <small>{t('timeline.map.customNote')}</small>}

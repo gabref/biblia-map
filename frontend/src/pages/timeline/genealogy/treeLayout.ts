@@ -430,6 +430,8 @@ export const OPEN_TOP = 48;
 const OPEN_LABEL = 140;
 /** Room for a short 12px name right of a dot ("Sarah"): a highlighted dot closer to the right edge reads as unnamed. */
 const EDGE_NAME = 48;
+/** The same for the selected person's family, whose names may be longer ("Ishmael"): they are always named. */
+const EDGE_FAMILY = 72;
 /**
  * The view the tree opens on. With other people highlighted (design review I-9) it frames as many of them as the box
  * holds, keeping the person in the middle third when possible. Each highlighted person is tried at each edge, and the
@@ -440,7 +442,7 @@ const EDGE_NAME = 48;
  * the person stays in view because they are part of the band.
  */
 export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
-   k: number, highlight: Highlight = 'anc'): { x: number; y: number; k: number } {
+   k: number, highlight: Highlight = 'anc', family: readonly Pick<TreeNode, 'x' | 'y'>[] = []): { x: number; y: number; k: number } {
    const lit = nodes.filter(node => (node as Partial<TreeNode>).lit);
    if (lit.length > 1) {
       const margin = 16, right = size.w - OPEN_LABEL, bottom = size.h - OPEN_TOP;
@@ -467,23 +469,33 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
          }
          return count;
       };
-      // Highlighted dots in the strip at the right edge too narrow for a name (a phone's tools take a column).
-      const edge = (x: number, y: number) => lit.filter(n => {
+      // Highlighted dots in the strip at the right edge too narrow for a name (a phone's tools take a column), and the
+      // selected person's family in a wider one.
+      const strip = (set: readonly Pick<TreeNode, 'x' | 'y'>[], width: number, x: number, y: number) => set.filter(n => {
          const px = n.x * k + x, py = n.y * k + y;
-         return px > size.w - EDGE_NAME && px <= size.w && py >= 0 && py <= size.h;
+         return px > size.w - width && px <= size.w && py >= 0 && py <= size.h;
       }).length;
+      const edge = (x: number, y: number) => strip(lit, EDGE_NAME, x, y) + strip(family, EDGE_FAMILY, x, y);
       // Most highlighted people; then fewest of them unnamed at the right edge; then most people of any kind (the box
       // is not left empty); then nearest the anchor.
       let best = { count: -1, edge: Infinity, all: -1, miss: Infinity, x: 0, y: 0 };
-      for (const sx of xs) for (const sy of ys) {
-         const x = sx - target.x * k, y = sy - target.y * k, count = inside(lit, x, y);
-         if (count < best.count) continue;
-         const cut = edge(x, y);
-         if (count === best.count && cut > best.edge) continue;
-         const all = inside(nodes, x, y), miss = Math.abs(sx - ax) + Math.abs(sy - ay);
-         if (count > best.count || cut < best.edge || all > best.all || (all === best.all && miss < best.miss)) {
-            best = { count, edge: cut, all, miss, x, y };
+      const search = (xs: readonly number[]) => {
+         for (const sx of xs) for (const sy of ys) {
+            const x = sx - target.x * k, y = sy - target.y * k, count = inside(lit, x, y);
+            if (count < best.count) continue;
+            const cut = edge(x, y);
+            if (count === best.count && cut > best.edge) continue;
+            const all = inside(nodes, x, y), miss = Math.abs(sx - ax) + Math.abs(sy - ay);
+            if (count > best.count || cut < best.edge || all > best.all || (all === best.all && miss < best.miss)) {
+               best = { count, edge: cut, all, miss, x, y };
+            }
          }
+      };
+      search(xs);
+      // Someone of the family in the strip at the right edge: also the views with them just inside it, where their
+      // names fit (Ishmael on Abraham's phone tree, design round 2 I-A).
+      if (strip(family, EDGE_FAMILY, best.x, best.y)) {
+         search([ ...new Set(family.map(n => fit(size.w - EDGE_FAMILY - 1 + (target.x - n.x) * k, size.w))) ]);
       }
       return { x: best.x, y: clearEdges(nodes, target, size, k, best.x, best.y), k };
    }

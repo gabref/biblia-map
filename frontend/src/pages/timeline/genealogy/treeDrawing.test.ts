@@ -52,6 +52,21 @@ function drawAround(selected: string, level: 0 | 1 | 2, place: (byId: Map<string
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
    stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));
 
+it('phone: names 12px, 11px below 75%; stubs 11px at every reading zoom, never smaller (Codex round 2 #4)', () => {
+   const layout = treeLayout(everyone, { selected: 'david', level: 2, highlight: 'anc', line: null, open: new Set() });
+   const byId = new Map(layout.nodes.map(n => [n.id, n])), david = byId.get('david')!;
+   for (const [k, name] of [[1, 12], [0.8, 12], [0.64, 11]] as const) {
+      const w = 337 / k, h = 718 / k;
+      const viewport = { left: david.x - w / 2, right: david.x + w / 2, top: david.y - h / 2, bottom: david.y + h / 2 };
+      const coverage = { left: viewport.left - w, right: viewport.right + w, top: viewport.top - h, bottom: viewport.bottom + h };
+      const result = drawTree(layout, byId, david, 'en', viewport, coverage, k, true);
+      expect(result.font * k).toBeCloseTo(name, 6);
+      expect(result.stubFont * k).toBeCloseTo(11, 6);
+      expect(result.stubs.length).toBeGreaterThan(0);
+   }
+   // (Three of David's phone drawings with every stub: a few seconds alone, more beside the whole suite.)
+}, 60_000);
+
 it('keeps a grandmother’s link when the parent shown does not descend from her (Timothy ← Lois)', () => {
    expect(descendsFrom(everyone, 'eunice', 'lois')).toBe(false);
    // Timothy and Eunice in the box, Lois one lane to the left of it, with no pill to stand for the link (as when

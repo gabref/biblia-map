@@ -128,6 +128,12 @@ export class Bands<T> {
          else this.rows.set(i, [entry]);
       }
    }
+   /** A copy that can be added to without changing this one. */
+   clone(): Bands<T> {
+      const copy = new Bands<T>();
+      for (const [i, list] of this.rows) copy.rows.set(i, [...list]);
+      return copy;
+   }
    some(box: Box, pad: number, test: (item: T, stored: Box) => boolean): boolean {
       const [first, last] = this.range(box, pad);
       for (let i = first; i <= last; i++) {

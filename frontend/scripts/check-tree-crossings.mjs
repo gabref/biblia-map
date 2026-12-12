@@ -150,7 +150,7 @@ const profiles = [
    ['phone', mobile, 'en', 'light', featured],
    ['desktop', desktop, 'en', 'dark', ['david', 'jesus']],
    ['desktop', desktop, 'it', 'light', ['david', 'jesus']],
-   ['phone', mobile, 'it', 'dark', ['jesus']],
+   ['phone', mobile, 'it', 'dark', featured],
 ];
 const browserRows = [];
 
@@ -511,6 +511,11 @@ function inspectTree(parentsOf) {
       const side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
       const leaderCrossings = leaders.reduce((sum, [a, b], i) => sum + leaders.slice(i + 1).filter(([c, e]) =>
          side(a, b, c) * side(a, b, e) < 0 && side(c, e, a) * side(c, e, b) < 0).length, 0);
+      // From 60% a name's hairline passes no one else's dot: it would read as theirs (Codex round 2 #2).
+      const leaderDotHits = m.a < 0.6 ? 0 : dots.filter(dot => {
+         const leader = dot.el.querySelector('.gen-name-leader');
+         return leader && parse(leader.getAttribute('d')).some(s => dots.some(other => other !== dot && onSegment(s, other, 4.5)));
+      }).length;
       // The selected person's parents, spouses and children are named wherever their dot shows at reading scale
       // (Astra review #3: present is not enough, they must read).
       const family = new Set([
@@ -535,7 +540,7 @@ function inspectTree(parentsOf) {
          return false;
       }).length;
       return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
-         nameOrder, leaderCrossings, selectedFamilyUnnamed, straightMarriages,
+         nameOrder, leaderCrossings, leaderDotHits, selectedFamilyUnnamed, straightMarriages,
          ...(selected && {
             leftNodes: layout.nodes.filter(left).length,
             rightNodes: layout.nodes.filter(right).length,
@@ -575,12 +580,14 @@ function inspectTree(parentsOf) {
 // them when a change improves a view; TREE_CENSUS_CEILINGS=1 prints today's counts). A view with no ceiling fails.
 // Everything in `failures` fails the census.
 const ceilings = JSON.parse(readFileSync(new URL('./tree-crossing-ceilings.json', import.meta.url), 'utf8'));
-const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'litUnnamed', 'selectedFamilyUnnamed'];
+// (A phone may name a link at one end only, where its line could only run over other people's dots: design round 2
+// I-B. On a desktop that fails, as `oneEndedStub`.)
+const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'litUnnamed', 'selectedFamilyUnnamed', 'phoneOneEndedStub'];
 const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
-   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings',
-   'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages',
+   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
+   'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages', 'openingFamilyUnnamed',
    ...ratchets.map(key => key + 'OverCeiling')];
 const browser = await chromium.launch();
 try {
@@ -617,6 +624,10 @@ try {
                   // Both sides of the trunk carry branches in the two largest trees.
                   counts.noLeftBranch = Number(form === 'desktop' && zoom === 'opening' && ['?sel=david', '?sel=jesus'].includes(url) &&
                      counts.visibleLeftNodes === 0);
+                  // The selected person's family is named in every opening view, in both languages (design round 2 I-A).
+                  counts.openingFamilyUnnamed = zoom === 'opening' ? counts.selectedFamilyUnnamed ?? 0 : 0;
+                  counts.phoneOneEndedStub = form === 'phone' ? counts.oneEndedStub ?? 0 : 0;
+                  if (form === 'phone') counts.oneEndedStub = 0;
                   const name = [form, lang, theme, url, zoom].join(' '), ceiling = ceilings[name];
                   if (ref === 'worktree') measured[name] = Object.fromEntries(ratchets.map(key => [key, counts[key]]));
                   // Other refs are compared, not gated.
@@ -643,9 +654,12 @@ try {
                   }
                };
                await checkView('opening');
-               if (lang === 'en' && theme === 'light' && ['?sel=david', '?sel=jesus'].includes(url)) {
-                  const zoomOut = page.getByRole('button', { name: 'Zoom out' });
-                  for (let step = 1; step <= 5 && await zoomOut.isEnabled(); step++) {
+               // The zoom ladder in English; in Italian its first two steps (80% and 64%), where the longer names are
+               // the tightest fit (Codex round 2, census).
+               const steps = lang === 'en' && theme === 'light' ? 5 : lang === 'it' ? 2 : 0;
+               if (steps && ['?sel=david', '?sel=jesus'].includes(url)) {
+                  const zoomOut = page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true });
+                  for (let step = 1; step <= steps && await zoomOut.isEnabled(); step++) {
                      await zoomOut.click();
                      await checkView('zoom-' + (await page.locator('.gen-zoom').innerText()).trim());
                   }

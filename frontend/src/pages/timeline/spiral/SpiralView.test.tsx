@@ -39,6 +39,17 @@ it('selects an era from the list and links its summary to the same window', asyn
    expect(screen.getByRole('heading', { name: 'Daniel 2' })).toBeVisible();
 });
 
+it('names the highlighted chapter and counts chapters written in each era', async () => {
+   renderView('?pin=psalms-90');
+   await screen.findByRole('img', { name: /^Time spiral ·/ });
+   const focus = document.querySelector('.spiral-focus');
+   expect(focus).toHaveTextContent(/Psalm.*90 · written 1513–460 B.C.E./);
+   expect(screen.getByRole('button', { name: /^Patriarchs/ })).toHaveTextContent('No chapter written in this era');
+   expect(screen.getByRole('button', { name: /^First century/ })).toHaveTextContent('2 chapters written in this era');
+   fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
+   await waitFor(() => expect(focus).toHaveTextContent('Jeremiah 25 · written 625 B.C.E.'));
+});
+
 it('shows a person’s name and dated activity only after click and keeps their pin on close', async () => {
    renderView();
    const chip = await screen.findByRole('button', { name: 'People' });
@@ -82,7 +93,8 @@ it('shows the dated chapter and each alternative with its chronology in the pane
    renderView('?pin=jeremiah-25', { 'all/chapters.json': { chapters: chapters.chapters.map(c =>
       c.id === 'jeremiah-25' ? { ...c, written } : c) } });
    await screen.findByRole('heading', { name: 'Jeremiah 25' });
-   expect(screen.getByText(/written 625 B.C.E./i)).toHaveTextContent(/625 B.C.E. · secular chronology.*624 B.C.E. · JW chronology.*623 B.C.E. · secular chronology/);
+   expect(document.querySelector('.spiral-focus')).toHaveTextContent('Jeremiah 25 · written 625 B.C.E. · secular chronology');
+   expect(within(document.getElementById('spiral-chapter-details')!).getByText(/written 625 B.C.E./i)).toHaveTextContent(/625 B.C.E. · secular chronology.*624 B.C.E. · JW chronology.*623 B.C.E. · secular chronology/);
    fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
    expect(within(screen.getByRole('table')).getByRole('row', { name: /Jeremiah 25/ })).toHaveTextContent(/624 B.C.E. · JW chronology/);
    expect(screen.getByRole('link', { name: /Prophecy 1/ })).toHaveAttribute('href', '/timeline/prophecies?sel=seventy-years');

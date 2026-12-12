@@ -60,7 +60,7 @@ const TRACK = 'M3 9H100 M104 4l-3 5 3 5 M110 9H146';
 const MINI_W = 176;
 
 /**
- * Narrow (design 5.13): the track stretches to the card's width and the marks are placed in percent,
+ * The track stretches to the card's width and the marks are placed in percent,
  * so they keep their size and only the track stretches.
  */
 function StretchedTimeline({ p, store }: { p: Prophecy; store: TimelineStore }): React.ReactElement {
@@ -108,14 +108,11 @@ export function ProphecyList({ store, selected, onSelect, filters, controls, car
       </li>)}</ul> : <>
          <div className="pf-list-columns eyebrow" aria-hidden="true"><span>{t('timeline.prophecies.colProphecy')}</span>
             <span>{t('timeline.prophecies.colStrip')}</span></div>
-         <VirtualList items={rows} label={title} rowHeight={52} maxHeight={520} renderRow={p =>
+         <VirtualList items={rows} label={title} rowHeight={104} maxHeight={520} renderRow={p =>
             <button className="pf-list-row" aria-pressed={selected === p.id} onClick={() => onSelect(p)}>
-               <span><strong>{txt(p.title, locale)} <ReviewMark review={p.review} /></strong><small>{meta(p)}</small></span>
-               <svg viewBox={`0 0 ${MINI_W} 18`} width={MINI_W} height="18" aria-hidden="true" style={{ color: color(p) }}>
-                  <path d={TRACK} fill="none" stroke="var(--line-strong)" />
-                  <path d="M146 9H173" stroke="var(--line-strong)" strokeDasharray="2 2" />
-                  {miniMarks(p, store).map(({ f, x }) => <Glyph key={f.id} kind={f.kind} x={x} y={9} />)}
-               </svg>
+               <strong>{txt(p.title, locale)}</strong>
+               <span><small>{meta(p)}</small><ReviewMark review={p.review} /></span>
+               <span style={{ color: color(p) }}><StretchedTimeline p={p} store={store} /></span>
             </button>} />
       </>}
    </section>;

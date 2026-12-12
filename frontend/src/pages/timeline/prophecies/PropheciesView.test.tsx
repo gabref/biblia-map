@@ -360,6 +360,23 @@ it('counts each filter that differs from its default, and "Verified only"', () =
    expect(filterCount({ ...DEFAULT_FILTERS, zones: ['bible'] }, 'checked')).toBe(3);
 });
 
+it('fits the whole fan at All, keeps the full-size zoomed drawing and restores the overview', async () => {
+   mockNarrow();
+   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(390);
+   try {
+      renderView('?sel=statue-dream');
+      const chart = await screen.findByRole('img', { name: /The statue dream/ });
+      const well = within(screen.getByRole('region', { name: 'Fan of one prophecy' }));
+      expect(chart.getAttribute('viewBox')).toMatch(/^0 0 390 /);
+      expect(chart.querySelector('[data-tick="1914"]')).toHaveTextContent('1914 C.E.');
+      expect(well.getByText(/Modern fulfilment · major · 1914 C.E./)).toBeVisible();
+      fireEvent.click(well.getByRole('button', { name: 'Zoom in' }));
+      await waitFor(() => expect(chart.getAttribute('viewBox')).toMatch(/^0 0 1100 /));
+      fireEvent.click(well.getByRole('button', { name: 'All' }));
+      await waitFor(() => expect(chart.getAttribute('viewBox')).toMatch(/^0 0 390 /));
+   } finally { vi.unstubAllGlobals(); }
+});
+
 it('narrow: moves the filters into the sheet and renders each zoom bar under its chart', async () => {
    mockNarrow();
    try {

@@ -17,7 +17,7 @@ for (const surface of ['chart', 'period strip'] as const) {
       const before = await page.evaluate(() => window.scrollY);
       await page.mouse.wheel(0, 400);
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
-      await expect(page.getByRole('button', { name: 'All', exact: true }).first()).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
       await expect(page).toHaveURL(url => !url.searchParams.has('win'));
    });
 }
@@ -39,6 +39,21 @@ test('the period strip sits directly above the chart', async ({ page }) => {
    expect(gap).toBeGreaterThanOrEqual(-1);
    expect(gap).toBeLessThan(16);
 });
+test('desktop opens with both ends of the selected timeline curve on screen', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   for (const lang of ['it', 'en']) {
+      await gotoReady(page, '/timeline?lang=' + lang);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('.main-chapter-heading strong')).toHaveText(/^(Geremia|Jeremiah) 25$/);
+      await expect(page.getByRole('button', { name: /^(Tutto|All)$/ })).toHaveCount(1);
+      const plates = page.locator('.main-axis-plate');
+      for (const date of [/^625/, /^607–537/]) {
+         await expect(plates.filter({ hasText: date })).toBeInViewport({ ratio: 1 });
+      }
+   }
+});
+
 test('the chart has a table alternative', async ({ page }) => {
    await gotoReady(page, '/timeline');
    await page.getByRole('button', { name: 'Show as a table' }).click();

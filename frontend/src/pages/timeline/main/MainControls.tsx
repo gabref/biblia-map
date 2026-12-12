@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
 import type { Book } from '../../../timeline/contract';
 import { txt } from '../../../timeline/format/text';
@@ -30,12 +29,10 @@ export function MainActions({ books, book, onBook, options, onOptions }: OptionP
 
 /** The zoom bar of the main chart: inside the controls from 900px, under the chart when narrow (design 4.6). */
 export function MainZoomBar({ window, onWindow, onZoom }: { window: MainWindow; onWindow(window: MainWindow): void; onZoom(factor: number): void }): React.ReactElement {
-   const t = useT(), locale = useLocale(), coarse = useMediaQuery('(pointer: coarse)');
-   // A touch screen gets the touch help, not "Ctrl + wheel" (final phone audit M-12).
-   return <ZoomBar label={windowLabel(window, locale)} hint={t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.zoom.hint')}
+   const locale = useLocale();
+   return <ZoomBar label={windowLabel(window, locale)}
       onZoomIn={() => onZoom(1.5)} onZoomOut={() => onZoom(1 / 1.5)}
-      onBack={() => window && onWindow(panWindow(window, -0.3))} onForward={() => window && onWindow(panWindow(window, 0.3))}
-      onAll={() => onWindow(null)} allPressed={!window} />;
+      onBack={() => window && onWindow(panWindow(window, -0.3))} onForward={() => window && onWindow(panWindow(window, 0.3))} />;
 }
 
 /**
@@ -48,14 +45,14 @@ export function createNoteSink(): NoteSink { return { set: null, last: '' }; }
 export function useNoteSink(sink: NoteSink): (note: string) => void {
    return useCallback((note: string) => { sink.last = note; sink.set?.(note); }, [sink]);
 }
-function SinkNote({ sink, fallback }: { sink: NoteSink; fallback: string }): React.ReactElement {
+function SinkNote({ sink }: { sink: NoteSink }): React.ReactElement {
    const [note, setNote] = useState(sink.last);
    useEffect(() => {
       sink.set = setNote;
       setNote(sink.last);
       return () => { if (sink.set === setNote) sink.set = null; };
    }, [sink]);
-   return <small>{note || fallback}</small>;
+   return <small>{note}</small>;
 }
 export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, onZoom, yearNote, marksNote = null, inSheet = false }: OptionProps & {
    lanes: ReadonlySet<MainLane>; onLanes(lanes: Set<MainLane>): void; zones: ReturnType<typeof useZoneWidths>;
@@ -63,7 +60,7 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
    /** The chapter squares are enlarged by the zoom (M-6): 'numbered' when they carry the chapter number. */
    marksNote?: 'enlarged' | 'numbered' | null;
 }): React.ReactElement {
-   const t = useT(), coarse = useMediaQuery('(pointer: coarse)');
+   const t = useT();
    const onlyBible = !zones.widths.modern && !zones.widths.future;
    const laneRow = <div className="main-row"><span className="eyebrow">{t('timeline.main.lanes')}</span>
       {mainLanes.map(lane => <button key={lane} type="button" className="main-chip" aria-pressed={lanes.has(lane)}
@@ -71,11 +68,15 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
          {t(`timeline.main.lane.${lane}`)}</button>)}
    </div>;
    return <section className={'main-controls' + (inSheet ? ' main-controls--sheet' : ' panel')}>
-      {inSheet ? laneRow : <Disclosure label={t('timeline.main.filters')} summary={<small>{t('timeline.main.filtersSummary',
-         { lanes: mainLanes.filter(lane => lanes.has(lane)).map(lane => t(`timeline.main.lane.${lane}`)).join(', ') })}</small>}>
-         {laneRow}
-      </Disclosure>}
-      {!inSheet && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />}
+      {inSheet ? laneRow : <>
+         <Disclosure label={t('timeline.main.filters')}>
+            {laneRow}
+            <small>{t('timeline.main.filtersSummary',
+               { lanes: mainLanes.filter(lane => lanes.has(lane)).map(lane => t(`timeline.main.lane.${lane}`)).join(', ') })}</small>
+         </Disclosure>
+         <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />
+      </>}
+      {options.yearLine && <SinkNote sink={yearNote} />}
       <div className="main-row"><span className="eyebrow">{t('timeline.main.show')}</span>
          {(['modern', 'future', 'gap'] as const).map(zone => <button type="button" className="main-chip" key={zone}
             aria-pressed={!!zones.widths[zone]} disabled={zone === 'gap' && !zones.widths.modern} onClick={() => zones.toggle(zone)}>
@@ -86,7 +87,6 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
             {t('timeline.yearLine.label')}</button>
          <button type="button" className="main-mini" onClick={onlyBible ? zones.showAll : zones.onlyBible}>
             {t(onlyBible ? 'timeline.zone.showAll' : 'timeline.zone.onlyBible')}</button>
-         {options.yearLine && <SinkNote sink={yearNote} fallback={t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')} />}
          {marksNote && <small>{t(marksNote === 'numbered' ? 'timeline.main.zoomNumbered' : 'timeline.main.zoomEnlarged')}</small>}
       </div>
    </section>;

@@ -3,7 +3,8 @@ import { gotoReady, isMobileProject } from './support';
 import { checkLivePeriodPan, checkPeriodWheel, checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
+   if (testInfo.tags.includes('@full-data')) return;
    await serveTimelineFixture(page);
    await gotoReady(page, '/timeline/prophecies');
 });
@@ -34,8 +35,57 @@ test('the period strip sits directly above the fan', async ({ page }) => {
    expect(b.y - (a.y + a.height)).toBeLessThan(16);
 });
 
-test('on a phone the fan scrolls sideways and a tapped fulfilment opens the selection sheet', async ({ page }, testInfo) => {
+test('at All a phone shows the origin, both landings and the 1914 label together', { tag: '@full-data' }, async ({ page, isMobile }) => {
+   test.skip(!isMobile);
+   await gotoReady(page, '/timeline/prophecies?lang=it&sel=tree-dream');
+   const fan = page.locator('.pf-fan');
+   const scroller = fan.locator('.tl-chart-scroll');
+   const checkOverview = async () => {
+      await expect(fan.locator('.tl-period-all')).toHaveAttribute('aria-pressed', 'true');
+      await expect.poll(() => scroller.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+      await fan.locator('header').evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top - 64, behavior: 'instant' }));
+      await expect(fan.locator('[data-origin] path')).toBeInViewport({ ratio: 1 });
+      const marks = fan.locator('[data-landing] > circle:first-child');
+      await expect(marks).toHaveCount(2);
+      for (const mark of await marks.all()) {
+         await expect(mark).toBeInViewport({ ratio: 1 });
+         expect((await mark.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+      }
+      await expect(fan.locator('[data-tick="1914"] text')).toHaveText('1914 E.V.');
+      await expect(fan.locator('[data-tick="1914"] text')).toBeInViewport({ ratio: 1 });
+      await expect(fan.locator('.pf-landing-labels li').filter({ hasText: /Sette tempi.*1914 E.V./ })).toBeInViewport({ ratio: 1 });
+   };
+   await checkOverview();
+   await fan.locator('.tl-zoombar button').last().tap();
+   await expect.poll(() => scroller.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+   await fan.locator('.tl-period-all').tap();
+   await checkOverview();
+   await fan.locator('[data-landing="tree-dream-gentile-times"]').tap();
+   await expect(page.getByRole('dialog')).toContainText('1914 E.V.');
+});
+
+test('desktop prophecy titles fit within two lines above their miniature charts', { tag: '@full-data' }, async ({ page, isMobile }) => {
+   test.skip(isMobile);
+   await gotoReady(page, '/timeline/prophecies?lang=it');
+   await page.evaluate(() => document.fonts.ready);
+   const titles = page.locator('.pf-list-row > strong');
+   await expect(titles.filter({ hasText: 'Ciro indicato per nome come conquistatore di Babilonia' })).toHaveCount(1);
+   const sizes = await titles.evaluateAll(nodes => nodes.map(el => {
+      const row = el.closest('button')!;
+      const mini = row.querySelector('.pf-mini')!.getBoundingClientRect();
+      return {
+         clipped: el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth,
+         lines: el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
+         below: mini.top >= el.getBoundingClientRect().bottom && mini.bottom <= row.getBoundingClientRect().bottom,
+      };
+   }));
+   expect(sizes.every(s => !s.clipped && s.lines <= 2 && s.below)).toBe(true);
+   expect(sizes.some(s => s.lines === 2)).toBe(true);
+});
+
+test('on a phone the zoomed fan scrolls sideways and a tapped fulfilment opens the selection sheet', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/prophecies?win=-900..-500');
    const well = page.getByRole('region', { name: 'Fan of one prophecy' });
    const scroller = well.getByRole('region', { name: /scroll sideways/ });
    await expect(scroller).toBeVisible();

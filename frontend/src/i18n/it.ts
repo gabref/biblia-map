@@ -1393,7 +1393,7 @@ export const it: Messages = {
    'timeline.spiral.labelsNote': 'Un’etichetta compare solo dove c’è spazio: prima i libri con più capitoli, poi gli eventi maggiori. I numeri sulla spirale sono i periodi a cui si riferisce il capitolo in evidenza. Con «Personaggi» acceso, fai clic su un arco per fissare il personaggio e vederne il nome e le date.',
    'timeline.spiral.labelsNoteTouch': 'Un’etichetta compare solo dove c’è spazio (sul telefono, da 2× di zoom): prima i libri con più capitoli, poi gli eventi maggiori. I numeri sulla spirale sono i periodi a cui si riferisce il capitolo in evidenza. Con «Personaggi» acceso, tocca un arco per fissare il personaggio.',
    'timeline.spiral.eras': 'Ere',
-   'timeline.spiral.chapters': '{count} cap.',
+   'timeline.spiral.chapters': '{count, plural, one {# capitolo scritto} other {# capitoli scritti}} in quest’era',
    'timeline.spiral.eraOf': 'Era {n} di {total}',
    'timeline.spiral.booksWritten': 'Libri scritti in quest’era',
    'timeline.spiral.noBooks': 'Nessun capitolo scritto in quest’era.',

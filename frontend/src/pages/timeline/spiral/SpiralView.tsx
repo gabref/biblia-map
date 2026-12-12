@@ -115,8 +115,8 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
                      <button type="button" onClick={() => pickEra(e)}
                         {...phone ? { 'aria-expanded': open, 'aria-controls': open ? accordionId + i : undefined } : { 'aria-pressed': e === era }}>
                         <span><strong>{txt(e.event.title, locale)}</strong><small>{spiralDate(e.event.when, locale)}</small>
-                           <small>{reviewText(e.event, t)}</small></span>
-                        <span>{t('timeline.spiral.chapters', { count: e.chapters.length })}</span>
+                           <small>{e.chapters.length ? t('timeline.spiral.chapters', { count: e.chapters.length }) : t('timeline.spiral.noChapter')}</small></span>
+                        <small>{reviewText(e.event, t)}</small>
                      </button>
                      {open && <div id={accordionId + i} className="spiral-era-body">
                         <EraPanel key={e.event.id} {...{ era: e, layout, params }} heading={false} className="spiral-summary spiral-summary--inline" />

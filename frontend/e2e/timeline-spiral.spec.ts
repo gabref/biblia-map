@@ -8,6 +8,19 @@ test.beforeEach(async ({ page }, testInfo) => {
    await gotoReady(page, '/timeline/spiral');
 });
 
+test('the overview identifies the chapter and explains empty eras', { tag: '@full-data' }, async ({ page, isMobile }) => {
+   await gotoReady(page, '/timeline/spiral?lang=it');
+   const caption = page.locator('.spiral-focus');
+   await expect(caption).toHaveText('Matteo 1 · scritto ca. 41 E.V.');
+   await expect(caption).toBeInViewport({ ratio: 1 });
+   await expect(page.locator('.spiral-eras button').first()).toContainText('Nessun capitolo scritto in quest’era');
+   if (isMobile) {
+      await page.locator('.spiral-tools button').first().tap();
+      await expect(caption).toHaveText('Matteo 1 · scritto ca. 41 E.V.');
+      await expect(caption).toBeInViewport({ ratio: 1 });
+   }
+});
+
 test('plain wheel over the spiral scrolls the page', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    const chart = page.getByRole('img', { name: /Time spiral/ });

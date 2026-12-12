@@ -1399,7 +1399,7 @@ export const en = {
    'timeline.spiral.labelsNote': 'Labels appear where there is room, starting with the books with the most chapters and then major events. Numbers show what the highlighted chapter refers to. Turn on People and click an arc to pin the person and see their name and dates.',
    'timeline.spiral.labelsNoteTouch': 'Labels appear where there is room (on a phone, from 2× zoom), starting with the books with the most chapters and then major events. Numbers show what the highlighted chapter refers to. Turn on People and tap an arc to pin the person.',
    'timeline.spiral.eras': 'Eras',
-   'timeline.spiral.chapters': '{count} ch.',
+   'timeline.spiral.chapters': '{count, plural, one {# chapter} other {# chapters}} written in this era',
    'timeline.spiral.eraOf': 'Era {n} of {total}',
    'timeline.spiral.booksWritten': 'Books written in this era',
    'timeline.spiral.noBooks': 'No chapters were written in this era.',

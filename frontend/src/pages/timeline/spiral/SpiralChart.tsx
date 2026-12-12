@@ -18,7 +18,7 @@ import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { chapterWriter, personDates, prophecyName } from './SpiralPanels';
-import { formatYear, singleYear } from '../../../timeline/format/dates';
+import { formatDated, formatYear, singleYear } from '../../../timeline/format/dates';
 import { tickLabel, type Tick } from '../../../timeline/scale/ticks';
 import { SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
 
@@ -425,6 +425,11 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
       return [ Math.max(0, Math.min(box.w, x)), Math.max(0, Math.min(box.h, y)) ];
    }
    return <div className="spiral-well">
+      <p className="spiral-focus">{chapter ? <>
+         <strong>{chapterName(chapter.id, store, locale)}</strong> · {chapter.written
+            ? t('timeline.spiral.writtenOn', { date: formatDated(chapter.written, locale) })
+            : t('timeline.spiral.unverifiedDate')}
+      </> : t('timeline.spiral.noChapter')}</p>
       <div className="spiral-drawing" ref={setDrawing} data-zoomed={layer && view.k > 1 ? '' : undefined}
          style={layer ? { touchAction: view.k > 1 ? 'none' : 'pan-y' } : undefined}
          {...focusable && { tabIndex: 0, role: 'region', 'aria-label': regionLabel }}>

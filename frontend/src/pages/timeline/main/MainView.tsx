@@ -1,5 +1,7 @@
-import { Suspense, useMemo, useRef, useState } from 'react';
+import { Info } from 'lucide-react';
+import { Suspense, useId, useMemo, useRef, useState } from 'react';
 import { ChunkBoundary, retryableLazy } from '../../../components/ChunkBoundary';
+import { IconButton } from '../../../components/ui/Button';
 import { Skeleton } from '../../../components/ui/Skeleton';
 import { ErrorState } from '../../../components/ErrorState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -184,8 +186,8 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       {missing && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: missing })}</p>}
       <section className="well main-well">
          <ChapterHeader store={store} chapter={focus} {...{ prophecies, params, pins }} onUnpin={togglePin} onPrev={prev} onNext={next} />
-         {target ? <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
-            onClear={() => changeTarget(null)} onChapter={focusChapter} /> : !narrow && <p className="caption">{t('timeline.main.hint')}</p>}
+         {target && <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
+            onClear={() => changeTarget(null)} onChapter={focusChapter} />}
          <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id} resting={resting?.id}
             below={narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />} regionRef={region} zoomSink={zoomSink}
             onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
@@ -222,15 +224,22 @@ export function MainView({ params, datasetId }: TimelineViewProps): React.ReactE
    const written = new Set(store?.chapters().filter(c => c.written).map(c => c.book));
    const books = store?.core().books.filter(b => written.has(b.book)) ?? [];
    const activeBook = book && written.has(book) ? book : null;
-   // Narrow: the hints sit in "About this view", in touch wording on a touch screen (4.1, 1.6).
-   const about = narrow && <>
+   // The narrow frame provides its own About toggle. Use the same help in the desktop actions.
+   const [open, setOpen] = useState(false);
+   const id = useId();
+   const description = t(coarse ? 'timeline.view.main.descriptionTouch' : 'timeline.view.main.description');
+   const about = <>
       <p>{t(coarse ? 'timeline.main.hintTouch' : 'timeline.main.hint')}</p>
       <p>{t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.zoom.hint')}</p>
       <p>{t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')}</p>
    </>;
-   return <div className="main-timeline"><TimelineLayout view="main" title={t('timeline.view.main.title')} description={t(coarse ? 'timeline.view.main.descriptionTouch' : 'timeline.view.main.description')}
-      about={about || undefined}
-      actions={store && !narrow && <MainActions {...{ books, options, onOptions }} book={activeBook} onBook={setBook} />}>
+   return <div className="main-timeline"><TimelineLayout view="main" title={t('timeline.view.main.title')} description={narrow ? description : ''} about={about}
+      actions={!narrow && <>
+         {store && <MainActions {...{ books, options, onOptions }} book={activeBook} onBook={setBook} />}
+         <IconButton className="tl-about-toggle" label={t('timeline.layout.about')} aria-expanded={open} aria-controls={id}
+            onClick={() => setOpen(!open)}><Info size={20} aria-hidden="true" /></IconButton>
+      </>}>
+      {!narrow && <div id={id} className="tl-about" hidden={!open}>{open && <><p>{description}</p>{about}</>}</div>}
       <TimelineGate state={state} isEmpty={s => !s.chapters().some(c => c.written)}>
          {s => <MainContent key={s.set} store={s} {...{ params, datasetId, options, onOptions, books }} book={activeBook} onBook={setBook} />}
       </TimelineGate>

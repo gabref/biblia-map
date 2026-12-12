@@ -511,8 +511,31 @@ function inspectTree(parentsOf) {
       const side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
       const leaderCrossings = leaders.reduce((sum, [a, b], i) => sum + leaders.slice(i + 1).filter(([c, e]) =>
          side(a, b, c) * side(a, b, e) < 0 && side(c, e, a) * side(c, e, b) < 0).length, 0);
+      // The selected person's parents, spouses and children are named wherever their dot shows at reading scale
+      // (Astra review #3: present is not enough, they must read).
+      const family = new Set([
+         ...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected?.id || l.to === selected?.id))
+            .map(l => l.from === selected.id ? l.to : l.from),
+         ...(selected?.person.spouses ?? []).filter(id => nodes.has(id))]);
+      const hasName = id => !!layer.querySelector(`.gen-person[data-person="${CSS.escape(id)}"] text`);
+      // The selected person's parents, spouses and children in the box (from 60%, where every name is placed) each
+      // have a name (design I2). A ratchet at 0 but where a crowded phone row leaves no place (see the ceilings).
+      const selectedFamilyUnnamed = m.a < 0.6 ? 0 : [...family].filter(id => inBox(id) && !hasName(id)).length;
+      // A marriage is a soft bend or a level double line, never a straight run up or down the tree (owner rule).
+      // (A marriage stub's short stem, like a family stub's, may rise straight from the ring to its name.)
+      const straightMarriages = [...layer.querySelectorAll('path.gen-spouse:not(.gen-stub-stem)')].filter(el => {
+         if (el.hasAttribute('data-preview-link')) return false;
+         let y;
+         for (const [, cmd, args] of el.getAttribute('d').matchAll(/([MLCHVQ])([^MLCHVQ]*)/g)) {
+            const v = (args.match(/-?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?/gi) ?? []).map(Number);
+            const end = cmd === 'H' ? y : v.at(-1);
+            if ((cmd === 'L' || cmd === 'V') && Math.abs(end - y) > 0.5) return true;
+            y = end;
+         }
+         return false;
+      }).length;
       return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
-         nameOrder, leaderCrossings,
+         nameOrder, leaderCrossings, selectedFamilyUnnamed, straightMarriages,
          ...(selected && {
             leftNodes: layout.nodes.filter(left).length,
             rightNodes: layout.nodes.filter(right).length,
@@ -528,6 +551,8 @@ function inspectTree(parentsOf) {
       highlightedNames: openingDots.filter(({ el }) => el.matches('.gen-lit') && el.querySelector('text')).length,
       sideNames: openingDots.filter(({ el }) => !el.matches('.gen-lit') && el.querySelector('text')).length,
       unnamed: unnamed.length,
+      // Highlighted people whose dot is in the box but who have no name.
+      litUnnamed: unnamed.filter(({ el }) => el.matches('.gen-lit')).length,
       links: drawn.length, routed: routed.length, stubs: layer.querySelectorAll('.gen-stub').length,
       labelHits: drawn.filter(link => link.segments.some(seg => names.some(b => cuts(seg, b)))).length,
       pillHits: drawn.filter(link => link.segments.some(seg => pills.some(b => cuts(seg, b)))).length,
@@ -550,12 +575,13 @@ function inspectTree(parentsOf) {
 // them when a change improves a view; TREE_CENSUS_CEILINGS=1 prints today's counts). A view with no ceiling fails.
 // Everything in `failures` fails the census.
 const ceilings = JSON.parse(readFileSync(new URL('./tree-crossing-ceilings.json', import.meta.url), 'utf8'));
-const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits'];
+const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'litUnnamed', 'selectedFamilyUnnamed'];
 const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
    'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings',
-   'nameOrder', 'noLeftBranch', 'missingCeiling', ...ratchets.map(key => key + 'OverCeiling')];
+   'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages',
+   ...ratchets.map(key => key + 'OverCeiling')];
 const browser = await chromium.launch();
 try {
    for (const ref of refs) {

@@ -225,6 +225,26 @@ test('real data: highlighted labels, same-lane runs and side pills read correctl
    }
 });
 
+test('phone: a marker’s card is measured and stays whole on screen, above the tab bar', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, true);
+   // Zerubbabel's "+2" near the foot of the tree: no room under it, so the card opens above it (design I5).
+   const marker = canvas.getByRole('button', { name: /Jehoiachin → Zerubbabel.*By blood.*By law/ });
+   await marker.dispatchEvent('click');
+   const card = page.getByRole('dialog', { name: 'Hidden generations above Zerubbabel' });
+   await expect(card).toBeVisible();
+   const [box, pill, bar] = await Promise.all([card.boundingBox(), marker.boundingBox(), page.locator('.sidebar .nav-list').boundingBox()]);
+   expect(box!.y).toBeGreaterThanOrEqual(0);
+   expect(box!.y + box!.height).toBeLessThanOrEqual(bar!.y);
+   expect(box!.y + box!.height).toBeLessThanOrEqual(pill!.y);
+   // Each action names its run.
+   await expect(card.getByRole('button', { name: /^Show Jehoiachin → Zerubbabel .*By blood/ })).toHaveCount(1);
+});
+
 test('real data: a highlighted parent stub picks the far person like their dot', async ({ page }, testInfo) => {
    await page.unroute('**/generated/timeline/**');
    // Boaz's own opening: with 11px stubs (review #7) David's has no room for Rahab's stub between Moses's name and
@@ -239,7 +259,8 @@ test('real data: a highlighted parent stub picks the far person like their dot',
    });
    await expect(stub).toHaveAccessibleName('Mother of Boaz: Rahab');
    await expect(stub.locator('title')).toHaveText('Mother of Boaz: Rahab');
-   await expect(stub.locator('text')).toHaveText('↑ Rahab');
+   // Rahab is up and to the left of Boaz: the arrow points there.
+   await expect(stub.locator('text')).toHaveText('↖ Rahab');
    await expect(stub).toHaveAttribute('tabindex', '-1');
    await expect(stub.locator('text')).toHaveCSS('font-style', 'italic');
    const targets = await canvas.locator('.gen-stub-hit').evaluateAll(nodes =>
@@ -464,50 +485,60 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       for (const d of await sons.evaluateAll(paths => paths.map(p => p.getAttribute('d')!))) expect(d).toMatch(new RegExp('^' + at + '[CL]'));
    }
    if (id === 'david') {
-      // On the phone Amnon can be outside the frame, where a named stub also counts (alone, or one shared by
-      // David's children, whose title names him).
-      await expect(drawing.locator('path[data-from="david"][data-to="amnon-son-of-david"]:not([data-preview-link]), ' +
-         'path[data-from="david"][data-peers~="amnon-son-of-david"]')).toHaveCount(1);
+      // Amnon: his line from David when he is in the box, else David's shared stub for his sons, visible and naming
+      // him in its title (on the phone he is outside the frame).
+      const line = drawing.locator('path[data-from="david"][data-to="amnon-son-of-david"]:not([data-preview-link])');
+      if (await line.count()) await expect(line).toBeVisible();
+      else await expect(canvas.getByRole('button', { name: /^Children of David: (.+, )?Amnon\b/ })).toBeVisible();
+      // Rahab, Boaz's mother, is outside David's opening and her stub finds no room between the markers around Boaz
+      // (Boaz's own opening names her, above): her thin line leaves the box toward her, the census's offscreenFaint,
+      // or a stub names her. Never nothing.
+      const rahab = drawing.locator('path[data-from="rahab"][data-to="boaz"]:not([data-preview-link])');
+      if (await rahab.count()) await expect(rahab).toHaveClass(/gen-faint/);
+      else await expect(canvas.getByRole('button', { name: 'Mother of Boaz: Rahab' })).toBeVisible();
    }
    if (id === 'ruth') {
       await expect(drawing.locator('path.gen-spouse[data-from="boaz"][data-to="ruth"], path.gen-spouse[data-from="ruth"][data-to="boaz"]'))
          .toHaveAttribute('d', /^M.+M/);
    }
    if (id === 'moses' && !await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
-      const maacah = dotFor(canvas, 'Maacah (wife of David)'), uriah = dotFor(canvas, 'Uriah (the Hittite)');
       const frame = (await canvas.locator('svg').boundingBox())!;
-      const dot = await maacah.boundingBox();
-      if (!dot || dot.x > frame.x + frame.width - 60) {
-         // Moses's own wife and sons are always shown now (review #3), which moves this opening: Maacah's dot is at
-         // (or just past) the right edge, where her 12px name (review #7) no longer fits to its right, and to its left
-         // lies her own marriage line under Bath-sheba's name. Her name shows only when at least half of it is in the
-         // box (no fragments); Bath-sheba's marriage stub or the row still leads to her.
-         const text = maacah.locator('..').locator('text');
-         if (await text.count()) {
-            const t = (await text.boundingBox())!;
-            expect(frame.x + frame.width - t.x).toBeGreaterThanOrEqual(t.width / 2);
-         }
-         return;
+      const inFrame = (b: { x: number; y: number; width: number; height: number } | null) => !!b &&
+         b.x + b.width / 2 >= frame.x && b.x + b.width / 2 <= frame.x + frame.width && b.y >= frame.y && b.y <= frame.y + frame.height;
+      // Maacah (wife of David): in the box she is named beside her ring, unless the ring sits at the right edge with
+      // her own marriage line and Bath-sheba's name to its left (the opening since Moses's own family is always shown,
+      // review #3): no 12px name fits whole there, none is cut at the edge (design M2), and the ring keeps her title.
+      // Outside the box, a stub names her.
+      const maacah = dotFor(canvas, 'Maacah (wife of David)'), maacahName = maacah.locator('..').locator('text');
+      const m0 = await maacah.boundingBox();
+      if (!inFrame(m0)) await expect(canvas.getByRole('button', { name: /Maacah \(wife of David\)/ }).first()).toBeVisible();
+      else if (await maacahName.count()) await expect(maacahName).toHaveText(/^Maacah/);
+      else {
+         expect(frame.x + frame.width - (m0!.x + m0!.width)).toBeLessThan(60);
+         await expect(maacah.locator('..').locator('title')).toHaveText('Maacah (wife of David)');
       }
-      await expect(maacah.locator('..').locator('text')).toHaveText(/^Maacah/);
-      const label = uriah.locator('..').locator('text');
-      // His dot is just past the right edge: a name less than half inside the box is not drawn, and Bath-sheba's
-      // marriage stub names him instead.
-      const [m, u] = await Promise.all([maacah.boundingBox(), uriah.boundingBox()]);
-      const box = (await canvas.locator('svg').boundingBox())!;
-      if (u!.x > box.x + box.width) {
+      // Uriah, on his own: outside the box Bath-sheba's marriage stub names him. In it he is named, clear of the dot to
+      // his left; or, where his ring sits at the right edge with Bath-sheba's name filling the gap to its left (the
+      // opening since Moses's own family is always shown, review #3), no name fits whole beside it and none is cut at
+      // the edge (design M2): his ring keeps his title.
+      const uriah = dotFor(canvas, 'Uriah (the Hittite)'), label = uriah.locator('..').locator('text');
+      const u = await uriah.boundingBox();
+      if (!inFrame(u)) {
          await expect(label).toHaveCount(0);
          await expect(canvas.getByRole('button', { name: 'Spouse of Bath-sheba: Uriah (the Hittite)' }).locator('text'))
             .toHaveText('= Uriah →');
-         return;
-      }
-      await expect(label).toHaveText(/^Uriah/);
-      const text = await label.boundingBox();
-      if (text!.x < u!.x) {
-         // His dot is near the right edge. A short left label is fine only
-         // when it is well clear of the named dot to its left.
-         expect(text!.x - (m!.x + m!.width / 2)).toBeGreaterThan(60);
-         expect(u!.x + u!.width / 2 - (text!.x + text!.width)).toBeLessThan(20);
+      } else if (await label.count()) {
+         await expect(label).toHaveText(/^Uriah/);
+         const [m, text] = await Promise.all([maacah.boundingBox(), label.boundingBox()]);
+         if (text!.x < u!.x) {
+            // A short left label is fine only when it is well clear of the named dot to its left.
+            expect(text!.x - (m!.x + m!.width / 2)).toBeGreaterThan(60);
+            expect(u!.x + u!.width / 2 - (text!.x + text!.width)).toBeLessThan(20);
+         }
+      } else {
+         expect(frame.x + frame.width - (u!.x + u!.width)).toBeLessThan(60);
+         await expect(uriah.locator('..').locator('title')).toHaveText('Uriah (the Hittite)');
+         await expect(dotFor(canvas, 'Bath-sheba').locator('..').locator('text')).toHaveText(/^Bath-sheba/);
       }
    }
 });

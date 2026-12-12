@@ -369,7 +369,7 @@ it('a tablet or touch laptop (coarse pointer, wider than a phone) gets the phone
    expect(container.querySelector('.gen-viewbar')).toBeNull();
 });
 
-it('phone: every drawn name and pill count is 12px on screen; the overview declutters pill counts', async () => {
+it('phone: every drawn name and pill count is 12px on screen, 11px below 75%; the overview declutters pill counts', async () => {
    mockPhone();
    mockTimelineFetch();
    renderView('sel=paul');
@@ -380,7 +380,8 @@ it('phone: every drawn name and pill count is 12px on screen; the overview declu
    let overview = false;
    for (let i = 0; i < 12; i++) {
       const drawn = sizes();
-      for (const size of drawn) expect(size).toBeCloseTo(12, 6);
+      // Below 75% the rows are under 21px apart: 11px there (design I3).
+      for (const size of drawn) expect(size).toBeCloseTo(k() < 0.75 ? 11 : 12, 6);
       if (28 * k() < 13.2) {
          expect(svg.querySelectorAll('.gen-pill text')).toHaveLength(0);
          expect(svg.querySelectorAll('.gen-person.gen-lit text').length).toBeGreaterThan(1);
@@ -389,7 +390,7 @@ it('phone: every drawn name and pill count is 12px on screen; the overview declu
       if ((zoomOut as HTMLButtonElement).disabled) break;
       fireEvent.click(zoomOut);
    }
-   // Far enough out, the other labels yield rather than going under 12px or overlapping.
+   // Far enough out, the other labels yield rather than going under 11px or overlapping.
    expect(overview).toBe(true);
 });
 
@@ -558,12 +559,15 @@ it('draws reciprocal named stubs for a highlighted long link and uses the person
       // A stub's own stem (review #7): solid, never the legal dash, with an open ring at its end.
       expect(p).not.toHaveAttribute('stroke-dasharray');
       expect(p).toHaveClass('gen-stub-stem');
-      expect(p.parentElement!.querySelector('circle.gen-stub-tip')).not.toBeNull();
+      const tip = p.parentElement!.querySelector('circle.gen-stub-tip')!;
       const d = p.getAttribute('d')!;
       expect(d).toContain('C');
       const coordinates = d.match(/-?[\d.]+/g)!.map(Number);
       const [x, y] = coordinates, [a, b] = coordinates.slice(-2);
       expect(Math.hypot(a - x, b - y)).toBeCloseTo(24);
+      // The ring sits on the curve's end, not on its last control point (Codex review 2).
+      expect(Number(tip.getAttribute('cx'))).toBeCloseTo(a, 6);
+      expect(Number(tip.getAttribute('cy'))).toBeCloseTo(b, 6);
    }
    fireEvent.keyDown(screen.getByRole('button', { name: 'Mother of Boaz: Rahab' }), { key: 'Enter' });
    fireEvent.click(screen.getByRole('button', { name: 'Child of Rahab: Boaz' }));

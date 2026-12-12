@@ -15,10 +15,10 @@ import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
-import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
+import { ChartLayout } from './ChartLayout';
 import { ChapterHeader, WhoSpeaksBar } from './ChapterHeader';
 import { MainChart, type ZoomSink } from './MainChart';
 import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, useNoteSink, type MainOptions } from './MainControls';
@@ -184,8 +184,8 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       {missing && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: missing })}</p>}
       <section className="well main-well">
          <ChapterHeader store={store} chapter={focus} {...{ prophecies, params, pins }} onUnpin={togglePin} onPrev={prev} onNext={next} />
-         {target ? <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
-            onClear={() => changeTarget(null)} onChapter={focusChapter} /> : !narrow && <p className="caption">{t('timeline.main.hint')}</p>}
+         {target && <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
+            onClear={() => changeTarget(null)} onChapter={focusChapter} />}
          <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id} resting={resting?.id}
             below={narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />} regionRef={region} zoomSink={zoomSink}
             onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
@@ -222,17 +222,17 @@ export function MainView({ params, datasetId }: TimelineViewProps): React.ReactE
    const written = new Set(store?.chapters().filter(c => c.written).map(c => c.book));
    const books = store?.core().books.filter(b => written.has(b.book)) ?? [];
    const activeBook = book && written.has(book) ? book : null;
-   // Narrow: the hints sit in "About this view", in touch wording on a touch screen (4.1, 1.6).
-   const about = narrow && <>
+   const description = narrow ? t(coarse ? 'timeline.view.main.descriptionTouch' : 'timeline.view.main.description')
+      : t('timeline.view.main.summary');
+   const about = <>
       <p>{t(coarse ? 'timeline.main.hintTouch' : 'timeline.main.hint')}</p>
       <p>{t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.zoom.hint')}</p>
       <p>{t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')}</p>
    </>;
-   return <div className="main-timeline"><TimelineLayout view="main" title={t('timeline.view.main.title')} description={t(coarse ? 'timeline.view.main.descriptionTouch' : 'timeline.view.main.description')}
-      about={about || undefined}
-      actions={store && !narrow && <MainActions {...{ books, options, onOptions }} book={activeBook} onBook={setBook} />}>
+   return <div className="main-timeline"><ChartLayout narrow={narrow} view="main" title={t('timeline.view.main.title')} description={description}
+      about={about} actions={store && <MainActions {...{ books, options, onOptions }} book={activeBook} onBook={setBook} />}>
       <TimelineGate state={state} isEmpty={s => !s.chapters().some(c => c.written)}>
          {s => <MainContent key={s.set} store={s} {...{ params, datasetId, options, onOptions, books }} book={activeBook} onBook={setBook} />}
       </TimelineGate>
-   </TimelineLayout></div>;
+   </ChartLayout></div>;
 }

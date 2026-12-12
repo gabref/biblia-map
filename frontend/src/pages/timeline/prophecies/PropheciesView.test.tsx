@@ -360,6 +360,23 @@ it('counts each filter that differs from its default, and "Verified only"', () =
    expect(filterCount({ ...DEFAULT_FILTERS, zones: ['bible'] }, 'checked')).toBe(3);
 });
 
+it('fits the whole fan at All, keeps the full-size zoomed drawing and restores the overview', async () => {
+   mockNarrow();
+   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(390);
+   try {
+      renderView('?sel=statue-dream');
+      const chart = await screen.findByRole('img', { name: /The statue dream/ });
+      const well = within(screen.getByRole('region', { name: 'Fan of one prophecy' }));
+      expect(chart.getAttribute('viewBox')).toMatch(/^0 0 390 /);
+      expect(chart.querySelector('[data-tick="1914"]')).toHaveTextContent('1914 C.E.');
+      expect(well.getByText(/Modern fulfilment · major · 1914 C.E./)).toBeVisible();
+      fireEvent.click(well.getByRole('button', { name: 'Zoom in' }));
+      await waitFor(() => expect(chart.getAttribute('viewBox')).toMatch(/^0 0 1100 /));
+      fireEvent.click(well.getByRole('button', { name: 'All' }));
+      await waitFor(() => expect(chart.getAttribute('viewBox')).toMatch(/^0 0 390 /));
+   } finally { vi.unstubAllGlobals(); }
+});
+
 it('narrow: moves the filters into the sheet and renders each zoom bar under its chart', async () => {
    mockNarrow();
    try {
@@ -394,9 +411,13 @@ it('narrow: a mouse click on a fulfilment isolates it and opens the selection sh
       renderView('?sel=statue-dream');
       const chart = await screen.findByRole('img', { name: /The statue dream/ });
       const landing = chart.querySelector('[data-landing="statue-1914"]')!;
+      const current = () => document.querySelectorAll('.pf-landing-labels li[aria-current="true"]');
+      expect(current()).toHaveLength(0);
       fireEvent.pointerDown(landing, { pointerType: 'mouse' });
       fireEvent.click(landing);
       const sheet = await screen.findByRole('dialog', { name: 'The statue dream' });
+      expect(current()).toHaveLength(1);
+      expect(current()[0]).toHaveTextContent('Modern fulfilment');
       expect(await within(sheet).findByText('Fulfilment', { selector: '.eyebrow' })).toBeVisible();
       expect(within(sheet).getByRole('link', { name: /in BibliaMap/ })).toBeVisible();
       expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'true');
@@ -407,12 +428,28 @@ it('narrow: a mouse click on a fulfilment isolates it and opens the selection sh
    } finally { vi.unstubAllGlobals(); }
 });
 
+it('puts the two desktop fan hints in About and keeps the band hint at its chart', async () => {
+   renderView();
+   expect(await screen.findByText(/^Click a chapter to see its writers/)).toBeVisible();
+   const hints = [ /^Use the period strip/, /^Click a mark to select it/ ];
+   for (const hint of hints) expect(screen.queryByText(hint)).toBeNull();
+   const about = screen.getByRole('button', { name: 'About this view' });
+   fireEvent.click(about);
+   const help = document.getElementById(about.getAttribute('aria-controls')!)!;
+   for (const hint of hints) expect(within(help).getByText(hint)).toBeVisible();
+   fireEvent.click(about);
+   expect(help).not.toBeVisible();
+});
+
 it('on a wide touch screen, the band and fan notes use touch wording', async () => {
    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(pointer: coarse)', media: query,
       addEventListener: () => undefined, removeEventListener: () => undefined }));
    try {
       renderView();
       expect(await screen.findByText('Tap a chapter with a gold ring to open its first prophecy; tap again for the next.')).toBeVisible();
+      expect(screen.queryByText('Tap a mark to select it.')).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: 'About this view' }));
+      expect(screen.getByText(/^Pinch the chart to zoom/)).toBeVisible();
       expect(screen.getByText('Tap a mark to select it.')).toBeVisible();
       expect(screen.getByText('Pinch to zoom. Drag to move through the chapters.')).toBeVisible();
       expect(screen.queryByText(/Hover over/)).toBeNull();

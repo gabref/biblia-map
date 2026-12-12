@@ -43,9 +43,9 @@
 /* Hovering a chapter changes the focus: the header keeps one height so the chart never moves under the pointer (I-1). */
 .main-chapter-header { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .main-pins > .tl-pop-details { margin-top: 0; }
-.main-chapter-header:not([data-compact]) { min-height: 106px; align-content: start; }
+.main-chapter-header:not([data-compact]) { min-height: 94px; align-content: start; }
 .main-chapter-heading { min-height: 40px; padding-inline-start: 10px; border-inline-start: 4px solid var(--select); }
-.main-chapter-heading > .eyebrow { display: block; }
+.main-chapter-heading > .eyebrow { display: block; margin-bottom: 0; }
 .main-chapter-heading > strong, .main-detail h2, .main-detail h3 { font-family: var(--font-serif); }
 .main-chapter-heading > strong { font-size: 24px; line-height: 1.15; }
 .main-reference, .main-section { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; }
@@ -150,4 +150,21 @@
 @media (width < 900px) {
    .main-period-head { display: block; position: sticky; top: var(--topbar-h); z-index: var(--z-sticky); }
    .main-period-head > :is(.tl-period, .main-year-row) { position: relative; top: auto; }
+}
+
+@media (width >= 900px) {
+   .main-timeline .tl-layout { gap: 10px; }
+   .main-timeline .page-header .eyebrow { margin-bottom: var(--space-1); }
+   .main-well { padding-top: var(--space-2); }
+   .main-timeline .page-header { padding-bottom: var(--space-2); }
+   .main-timeline .page-description { margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.4; }
+   .main-timeline .tl-set { display: flex; align-items: center; gap: var(--space-3); }
+   .main-timeline .tl-set .tl-seg { flex: none; }
+   .main-timeline .tl-set p { margin: 0; font-size: var(--text-sm); }
+   .main-timeline .tl-about p { max-width: none; }
+   .main-controls { grid-template-columns: auto auto 1fr; align-items: center; gap: var(--space-1) var(--space-4); }
+   .main-controls > .main-row, .main-controls > .tl-disclosure:has([aria-expanded="true"]) { grid-column: 1 / -1; }
+   .main-controls:has([aria-expanded="true"]) > small { grid-column: 2 / -1; }
+   .main-controls > small { line-height: 1.3; }
+   .main-controls .eyebrow { margin: 0; }
 }

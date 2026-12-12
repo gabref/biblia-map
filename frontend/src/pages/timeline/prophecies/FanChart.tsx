@@ -31,7 +31,7 @@ import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanEraLabels, fanFocus, focusZoom, offWindow, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, landingCounts, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
-import { Glyph } from './ProphecyList';
+import { Glyph, KindIcon } from './ProphecyList';
 import type { ProphecyFilters } from './prophecyFilters';
 import { axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
 
@@ -83,7 +83,7 @@ function FanPeriodStrip({ sink, ...props }: Omit<PeriodStripProps, 'visible'> & 
 export function FanChart({ store, params, prophecy, mode, year, years, hits, isolated, onHit, onSelect, filters, onFilters, controls, notable }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow(), coarse = useMediaQuery('(pointer: coarse)');
-   // The drawing scrolls sideways at its natural width (final audit I-5); touch hit areas are 44px at any width.
+   // Zoomed windows scroll sideways at natural width. Touch hit areas stay 44px at any width.
    const scroll = useTimelineScroll(), tapHit = narrow || coarse;
    const axis = store.core().axis;
    const bounds = useMemo<ChartWindow>(() => [axis.start, axis.end], [axis]);
@@ -102,7 +102,22 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
     * The drawing's width in viewBox units: FAN.W, or the box's own width where that is narrower (font-aware layout), so
     * the 11-unit text prints at 11 px or more and the labels are packed at that size. The zones keep their share of it.
     */
-   const { width: W, box } = useDrawnWidth(() => svg.current, FAN.W, true);
+   const { width, box } = useDrawnWidth(() => svg.current, FAN.W, true);
+   // Measure the scroller, not its fixed-width child. At All, recompute the fan in screen pixels so
+   // every landing fits without shrinking the text or the touch targets.
+   const overview = scroll && mode === 'fan' && !win;
+   const [available, setAvailable] = useState(0);
+   useLayoutEffect(() => {
+      const el = chart.api.current?.scroller;
+      if (!scroll || !el) return;
+      const measure = () => setAvailable(el.clientWidth);
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      return () => observer.disconnect();
+   }, [scroll, chart.api]);
+   const W = overview && available ? Math.min(available, width) : width;
    const { modern: modernWidth, future: futureWidth } = filters;
    const modern = modernWidth * W / FAN.W, future = futureWidth * W / FAN.W;
    const widths = useMemo(() => fanWidths(modern, future), [modern, future]);
@@ -213,9 +228,11 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       zoomedByButton.current = true;
       changeWindow(next);
    }
-   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} hint={t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.prophecies.zoomHint')} />;
+   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} />;
    // A selected landing outside the window: named at that edge of the axis with an arrow, so it is never hidden.
    const landingText = (l: { lo: number; hi: number }) => l.lo === l.hi ? axisYear(l.lo, locale) : formatRange(l.lo, l.hi, locale);
+   const landingLabel = (f: Hit['fulfilment']) =>
+      `${fulfilmentName(f, store, locale)} · ${t(`timeline.fulfilment.${f.kind}`)} · ${fulfilmentDate(f, locale)}`;
    const edges = offWindow(focus?.landings ?? [], win);
    const futureText = t('timeline.year.future');
    /**
@@ -309,7 +326,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       </header> : mode === 'conv' && <div className="pf-controls"><span>{t('timeline.prophecies.convergesOn')}</span>
          {years.map(y => <button key={y} aria-pressed={y === year} onClick={() => setViewParams({ year: String(y) })}>
             {axisYear(y, locale)}</button>)}<small>{t('timeline.prophecies.convNote')}</small></div>}
-      {!narrow && <>{zoomBar}<small>{t(coarse ? 'timeline.prophecies.hovNoteTouch' : 'timeline.prophecies.hovNote')}</small></>}
+      {!narrow && zoomBar}
       <FanPeriodStrip sink={visible} segments={segments} window={committed} liveWindow={liveWindow} onWindow={changeWindow} />
       <ChartScroll ref={chart.api} width={W} label={title} scale={scale} window={win ?? bounds} onVisible={range => visible.current?.(range)} hostProps={{
          className: 'pf-drawing',
@@ -363,8 +380,8 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                   <text x={targetX} y={FAN.Y_LAND - 12} textAnchor={targetX > W - 60 ? 'end' : 'middle'}>{yearLabel}</text>
                </g>}
             </WindowTrack>
-            {mode === 'fan' && <g pointerEvents="none">{marks.map(({ fulfilment: f, x, rowY }) => {
-               const text = `${fulfilmentName(f, store, locale)} · ${t(`timeline.fulfilment.${f.kind}`)} · ${fulfilmentDate(f, locale)}`;
+            {mode === 'fan' && !overview && <g pointerEvents="none">{marks.map(({ fulfilment: f, x, rowY }) => {
+               const text = landingLabel(f);
                // Wide screens: 8 px after the row's mark or bar, else before it (review m-2); scroll mode keeps the edges.
                const xs = [ x, ...spanPieces(f, scale, { ...widths, modern, future }).flatMap(part => [ part.a, part.b ]) ]
                   .filter((v): v is number => v !== null);
@@ -388,6 +405,9 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                onChange={(zone, n) => onFilters({ ...filters, [zone]: Math.round(n * FAN.W / W) })} />
          </svg>
       </ChartScroll>
+      {overview && <ol className="pf-landing-labels">{marks.map(({ fulfilment: f }) =>
+         <li key={f.id} aria-current={isolated === f.id || undefined}><KindIcon kind={f.kind} /><span>{landingLabel(f)}</span></li>
+      )}</ol>}
       {narrow && zoomBar}
       <ChartTable caption={summary} columns={[
          { key: 'kind', label: t('timeline.prophecies.kind') }, { key: 'label', label: t('timeline.prophecies.label') },

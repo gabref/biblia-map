@@ -327,13 +327,14 @@
    text-decoration: none;
 }
 
-.vs-studied__group,
-.vs-studied__tools {
+.vs-studied__group {
    display: contents;
 }
 
-.vs-studied__spacer {
-   flex: 1;
+.vs-studied__tools:not([hidden]) {
+   display: inline-flex;
+   gap: var(--space-1);
+   margin-left: auto;
 }
 
 .vs-studied__note {
@@ -742,7 +743,20 @@
    gap: var(--space-1);
 }
 
-.vs-refs__search {
+.vs-refs__active {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: var(--space-2);
+   min-width: 0;
+   padding-block: var(--space-2);
+}
+
+.vs-refs__active .ui-chip__remove {
+   flex-shrink: 0;
+}
+
+.vs-refs__search:where(:not([hidden])) {
    display: flex;
    align-items: center;
    gap: var(--space-2);
@@ -1192,7 +1206,11 @@
       border-top: 0;
    }
 
-   /* Wrap navigation and actions as groups when all seven tap targets cannot fit. */
+   .vs-studied__read {
+      gap: var(--space-1);
+      padding-inline: var(--space-1);
+   }
+
    .vs-studied__group {
       display: flex;
       flex: 1 0 auto;
@@ -1202,7 +1220,6 @@
    }
 
    .vs-studied__tools {
-      display: flex;
       flex-basis: 100%;
       justify-content: space-evenly;
    }
@@ -1235,14 +1252,33 @@
       min-height: var(--tap-min);
    }
 
+   .vs-refs__body {
+      padding-top: 0;
+   }
+
+   .vs-section__title {
+      gap: var(--space-1);
+      padding: var(--space-2) var(--space-1) var(--space-1);
+   }
+
+   .vs-group__title {
+      padding-top: var(--space-1);
+   }
+
    .vs-studied__bar .ui-button--icon,
    .vs-studied__steps .ui-button--icon {
       width: var(--tap-min);
       min-height: var(--tap-min);
    }
 
-   .vs-map__hint,
-   .vs-studied__spacer {
+   .vs-map__hint {
+      display: none;
+   }
+}
+
+@media (max-width: 380px) {
+   /* Keep the label and full-size tap targets together on the narrowest phones. */
+   .vs-studied__read svg {
       display: none;
    }
 }

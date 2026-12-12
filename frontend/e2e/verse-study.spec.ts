@@ -57,27 +57,63 @@ test.describe('verse study', () => {
       const bar = page.locator('.vs-studied__bar');
       const more = bar.getByRole('button', { name: 'More', exact: true });
       const larger = bar.getByRole('button', { name: 'Larger text' });
+      await expect(more).toHaveAttribute('aria-controls', 'vs-verse-tools');
       await expect(larger).toBeHidden();
       await more.click();
+      await expect(bar.locator('#vs-verse-tools')).toBeVisible();
       await expect(larger).toBeVisible();
       await more.click();
       const list = connections(page);
-      await list.getByRole('button', { name: 'Filter by reference or words' }).click();
-      await list.getByRole('button', { name: 'Hebrew', exact: true }).click();
+      const sheet = await filterControls(page, true);
+      await sheet.getByRole('button', { name: 'Hebrew', exact: true }).click();
+      await sheet.getByRole('button', { name: 'Show connections' }).click();
+      const removeHebrew = list.getByRole('button', { name: 'Remove Hebrew' });
+      await expect(removeHebrew).toBeVisible();
+      const filteredCount = await list.getByRole('article').count();
+      expect(filteredCount).toBeLessThan(74);
+      await expect(list.getByRole('status')).toHaveText(`${filteredCount} of 74`);
+      const search = list.getByRole('button', { name: 'Filter by reference or words' });
+      await expect(search).toHaveAttribute('aria-controls', 'vs-list-search');
+      await search.click();
+      await expect(list.locator('#vs-list-search')).toBeVisible();
       await list.getByRole('searchbox').fill('Genesis 22:2');
       await expect(list.getByRole('article')).toHaveCount(1);
       await expect(list.getByRole('article')).toHaveAccessibleName('Genesis 22:2');
+      await search.click();
+      await expect(list.getByRole('searchbox')).toBeHidden();
+      await expect(list.getByRole('status')).toHaveText('1 of 74');
+      await expect(list.locator('.vs-refs__active')).toContainText('Genesis 22:2');
+      await removeHebrew.click();
+      await expect(list.getByRole('status')).toHaveText('1 of 74');
+      await list.getByRole('button', { name: 'Remove Genesis 22:2' }).click();
+      await expect(list.getByRole('status')).toHaveText('74 connections');
+      await expect(list.getByRole('article')).toHaveCount(74);
    });
 
    test('the closed note and open editor follow the visual keyboard order', async ({ page, isMobile }) => {
-      if (isMobile) await page.setViewportSize({ width: 360, height: 800 });
+      if (isMobile) await page.setViewportSize({ width: 360, height: 780 });
       await gotoReady(page, JOHN_3_16);
       const bar = page.locator('.vs-studied__bar');
       const note = bar.getByRole('button', { name: 'Add a note' });
       await note.focus();
       await page.keyboard.press('Shift+Tab');
-      await expect(bar.locator('a[href^="https://www.jw.org/finder"]')).toBeFocused();
-      if (isMobile) await expect(bar).toHaveCSS('column-gap', '4px');
+      if (isMobile) {
+         const context = bar.getByRole('link', { name: 'Read in context' });
+         await expect(context).toBeFocused();
+         await expect(context).toHaveText('Context');
+         await expect(bar).toHaveCSS('column-gap', '4px');
+         expect((await bar.boundingBox())!.height).toBe(44);
+         const more = bar.getByRole('button', { name: 'More', exact: true });
+         await more.click();
+         await page.keyboard.press('Tab');
+         await expect(bar.locator('a[href^="https://www.jw.org/finder"]')).toBeFocused();
+         await more.click();
+      } else {
+         await expect(bar.locator('a[href^="https://www.jw.org/finder"]')).toBeFocused();
+         const tools = await bar.locator('.vs-studied__tools button').evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
+         expect(tools).toHaveLength(4);
+         expect(new Set(tools).size).toBe(1);
+      }
       await note.click();
       const editor = bar.getByRole('textbox');
       await expect(editor).toBeFocused();

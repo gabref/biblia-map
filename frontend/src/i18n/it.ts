@@ -222,6 +222,7 @@ export const it: Messages = {
    // ---- verse.* ----
    'verse.connections.title': 'Collegamenti',
    'verse.connections.count': '{count} collegamenti',
+   'verse.connections.filtered': '{shown} di {total}',
    'verse.page.title': '{verse} — studio del versetto',
    'verse.loading': 'Caricamento del versetto',
    'verse.error.base': 'Non è stato possibile caricare questa edizione',
@@ -259,6 +260,7 @@ export const it: Messages = {
    'verse.action.study': 'Studia {verse}',
    'verse.action.studyThis': 'Studia questo versetto',
    'verse.action.readInContext': 'Leggi nel contesto',
+   'verse.action.contextShort': 'Contesto',
    'verse.action.openInJwLibrary': 'Apri in JW Library',
    'verse.detail.fullNote': 'Nota di studio completa in JW Library',
    'verse.action.openInJwLibraryHint': 'Apri {verse} in JW Library o su jw.org',
@@ -286,6 +288,7 @@ export const it: Messages = {
    'verse.filter.kind.studyNotes': 'Note di studio',
    'verse.filter.kind.noStudyNotes': 'Questa edizione non ha note di studio.',
    'verse.filter.testament.label': 'Parte della Bibbia',
+   'verse.filter.remove': 'Rimuovi {filter}',
    'verse.filter.depth.label': 'Profondità',
    'verse.filter.depth.direct': 'Diretti',
    'verse.filter.depth.extended': 'Estesi',

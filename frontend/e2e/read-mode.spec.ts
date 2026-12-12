@@ -43,6 +43,16 @@ test.describe('read mode', () => {
       await expect(row).toHaveAttribute('aria-pressed', 'true');
    });
 
+   test('phone: a single-line verse retains its full 44px tap target', async ({ page, isMobile }) => {
+      test.skip(!isMobile);
+      await gotoReady(page, '/read/john/11');
+      const row = page.locator('#v35');
+      const body = row.locator('.read-verse__body');
+      const lineHeight = await body.evaluate(el => parseFloat(getComputedStyle(el).lineHeight));
+      expect((await body.boundingBox())!.height).toBeCloseTo(lineHeight, 0);
+      expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+   });
+
    test('phone: the chapter filters stay available in a disclosure', async ({ page, isMobile }) => {
       test.skip(!isMobile);
       await gotoReady(page, '/read/john/3');

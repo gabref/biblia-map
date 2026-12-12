@@ -305,9 +305,9 @@ export function App(): React.ReactElement {
 
    useEffect(() => {
       if (datasets.length > 0 && choice.invalidUrlValue) {
-         navigate(hrefWithDataset(choice.source === 'storage' ? datasetId : null), { replace: true });
+         navigate(hrefWithDataset(choice.source === 'storage' && datasetId !== defaultId ? datasetId : null), { replace: true });
       }
-   }, [ datasets.length, choice.invalidUrlValue, choice.source, datasetId ]);
+   }, [ datasets.length, choice.invalidUrlValue, choice.source, datasetId, defaultId ]);
 
    // ---- Scroll reset + heading focus after client-side navigation ----
    useEffect(() => {

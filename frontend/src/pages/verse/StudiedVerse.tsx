@@ -171,13 +171,13 @@ function VerseActions({
    const readInContext = (
       <a
          key="read"
-         className={cx('ui-button ui-button--ghost ui-button--sm', phone && 'ui-button--icon')}
+         className="ui-button ui-button--ghost ui-button--sm vs-studied__read"
          href={chapterHref}
          onClick={onOpenChapter}
-         title={phone ? t('verse.action.readInContext') : undefined}
+         aria-label={t('verse.action.readInContext')}
       >
          <BookOpen size={15} aria-hidden="true" />
-         <span className={phone ? 'visually-hidden' : 'ui-button__label'}>{t('verse.action.readInContext')}</span>
+         <span className="ui-button__label">{t(phone ? 'verse.action.contextShort' : 'verse.action.readInContext')}</span>
       </a>
    );
    const save = <SaveVerseButton key="save" verse={verse} label={verse.label} size="sm" appearance={compact ? 'icon' : 'button'} />;
@@ -242,23 +242,21 @@ function VerseActions({
             {phone ? readInContext : save}
          </div>
          <div className="vs-studied__group">
-            {jwLink}
+            {!phone && jwLink}
             {!editing && noteTrigger}
             {phone && !editing ? (
-               <IconButton label={t('shell.nav.more')} size="sm" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
+               <IconButton label={t('shell.nav.more')} size="sm" aria-expanded={moreOpen} aria-controls="vs-verse-tools" onClick={() => setMoreOpen(!moreOpen)}>
                   <Ellipsis size={18} />
                </IconButton>
             ) : null}
          </div>
-         {!phone && <span className="vs-studied__spacer" />}
-         {(!phone || editing || moreOpen) && (
-            <div className="vs-studied__tools">
-               {copyButton}
-               {contextButton}
-               {smallerButton}
-               {largerButton}
-            </div>
-         )}
+         <div id="vs-verse-tools" className="vs-studied__tools" hidden={phone && !editing && !moreOpen}>
+            {phone && jwLink}
+            {copyButton}
+            {contextButton}
+            {smallerButton}
+            {largerButton}
+         </div>
          {editing && (
             <div className="vs-studied__note">
                <Suspense fallback={null}>

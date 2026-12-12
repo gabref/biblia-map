@@ -838,7 +838,11 @@
 
 @layer components {
    @media (max-width: 760px), (pointer: coarse) {
-      .read-verse,
+      /* Keep even one-line verses tappable without shifting the first baseline. */
+      .read-verse {
+         min-height: var(--tap-min);
+      }
+
       .read-cc__bar,
       .read-cc__more,
       .read-cc__chips a.ui-chip,

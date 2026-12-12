@@ -263,6 +263,16 @@ describe('App routing', () => {
       expect(page()).toHaveTextContent('"datasetId":"nwtsty-i"');
    });
 
+   it.each([ [ 'en', 'nwtsty' ], [ 'it', 'nwtsty-i' ] ])('drops a bogus edition when storage matches the %s default', async (locale, id) => {
+      window.localStorage.setItem('bibliamap-lang', locale);
+      window.localStorage.setItem('bibliamap-dataset', id);
+      await renderAt('/study/saved?ds=bogus#notes');
+
+      expect(url()).toBe('/study/saved');
+      expect(window.location.hash).toBe('#notes');
+      expect(page()).toHaveTextContent(`"datasetId":"${id}"`);
+   });
+
    it('drops an unknown ?ds= entirely when falling back to the default', async () => {
       await renderAt('/about?ds=bogus');
 

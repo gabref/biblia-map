@@ -22,7 +22,7 @@ import { jwFinderHref } from '../../routing/externalLinks';
 import { parseVerseKey, recordVisit, verseKey } from '../../study/store';
 import type { EdgeKindFilter, VerseRef } from '../../types/generated';
 import { readStoredValue, writeStoredValue } from '../../utils/storage';
-import { ConnectionList, type ConnectionItem } from './ConnectionList';
+import { ConnectionList, TestamentChips, type ConnectionItem, type TestamentFilter } from './ConnectionList';
 import type { DetailContext, DetailPanelProps, PassageVerse } from './DetailPanel';
 import { StudiedVerse, type ContextVerse } from './StudiedVerse';
 import { isPlainClick, StudyTrail, type TrailItem } from './StudyTrail';
@@ -150,6 +150,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
    const [ morphKey, setMorphKey ] = useState<string | null>(null);
    const [ view, setView ] = useState<'list' | 'graph'>('list');
    const [ filtersOpen, setFiltersOpen ] = useState(false);
+   const [ testament, setTestament ] = useState<TestamentFilter>('all');
    const [ scaleIndex, setScaleIndex ] = useState(() => {
       const stored = Number(readStoredValue(TEXT_SCALE_KEY));
 
@@ -643,6 +644,8 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
          counts={neighborhood.counts}
          studyNotesAvailable={studyNotesAvailable}
          showKind={wide}
+         testament={testament}
+         onTestament={setTestament}
          loading={neighborhood.isLoading}
          stale={neighborhood.isStale}
          selectedKey={selectedKey}
@@ -669,7 +672,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
          }
       />
    );
-   const mobileFilterCount = activeFilterCount({ ...filters, dir: 'all' });
+   const mobileFilterCount = activeFilterCount({ ...filters, dir: 'all' }) + Number(view === 'list' && testament !== 'all');
 
    return (
       <div ref={pageRef} className={cx('vs-page', wide ? 'vs-page--wide' : 'vs-page--narrow')}>
@@ -781,6 +784,12 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
                         />
                         {!studyNotesAvailable ? <p className="t-caption">{t('verse.filter.kind.noStudyNotes')}</p> : null}
                      </div>
+                     {view === 'list' && (
+                        <div className="vs-filter-sheet__group">
+                           <p className="t-label">{t('verse.filter.testament.label')}</p>
+                           <TestamentChips value={testament} onChange={setTestament} />
+                        </div>
+                     )}
                      <div className="vs-filter-sheet__group">
                         <p className="t-label">{t('verse.filter.depth.label')}</p>
                         {depthControl}

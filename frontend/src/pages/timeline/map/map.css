@@ -113,7 +113,12 @@
    }
    .map-well-head { padding: var(--space-2) var(--gutter-end) var(--space-2) var(--gutter-start); }
    .map-well > :not(.map-well-head, .map-stage) { margin-inline: var(--gutter-start) var(--gutter-end); }
-   .map-interaction { height: min(62dvh, 520px); border-radius: 0; }
+   /* Short enough that the time strip under it (TimeScrubber) is on the first screen with it, above the tab bar
+      (Astra finding 18): the screen less the top bar, the tab bar and about 312px of page title and strip. */
+   .map-interaction {
+      height: clamp(15rem, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - env(safe-area-inset-bottom) - 19.5rem), 520px);
+      border-radius: 0;
+   }
    .map-interaction > svg { height: 100%; border-radius: 0; }
    /* The tool groups are placed on the stage one by one. */
    .map-tools { display: contents; }
@@ -137,8 +142,12 @@
 }
 /* Year controls (TimeScrubber: MAP_PHONE or narrow): the year and its period, then Play and the steps, then the bar at 1:1. */
 @media (width < 900px), (orientation: landscape) and (max-height: 500px) and (width < 1100px) {
-   .map-year-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
-   .map-year { font-size: var(--text-2xl); line-height: var(--leading-tight); }
+   /* The strip (Astra finding 18): Play, the year over its period, then −5 and +5, in one row right under the map. */
+   .map-time-strip { display: flex; align-items: center; gap: var(--space-2); width: 100%; }
+   .map-time-strip button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; }
+   .map-year-row { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: var(--leading-tight); }
+   .map-year-row > span { overflow: hidden; color: var(--ink-2); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+   .map-year { font-size: var(--text-xl); line-height: var(--leading-tight); white-space: nowrap; }
    .map-slider { height: 64px; }
    .map-slider text { font-size: var(--text-2xs); }
 }

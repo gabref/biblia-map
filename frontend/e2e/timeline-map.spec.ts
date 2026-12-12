@@ -186,6 +186,28 @@ test.describe('phone', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
    });
 
+   test('the first screen shows the map with its year, Play and the 5-year steps (Astra finding 18)', async ({ page }) => {
+      await gotoReady(page, '/timeline/map?year=-600');
+      const strip = page.locator('.map-time-strip');
+      await expect(strip.getByText('601 B.C.E.', { exact: true })).toBeVisible();
+      const stage = (await page.locator('.map-interaction').boundingBox())!;
+      const viewport = page.viewportSize()!;
+      expect(stage.y).toBeLessThan(viewport.height / 2);
+      // Every strip control is on screen and not under the tab bar, without scrolling.
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      for (const name of [ 'Play', 'Back 5 years', 'Forward 5 years' ]) {
+         const box = (await strip.getByRole('button', { name }).boundingBox())!;
+         expect(box.y).toBeGreaterThan(stage.y + stage.height - 1);
+         const hit = await page.evaluate(([ x, y ]) => {
+            const button = document.elementFromPoint(x, y)?.closest('button');
+            return button?.getAttribute('aria-label') ?? button?.textContent;
+         }, [ box.x + box.width / 2, box.y + box.height / 2 ]);
+         expect(hit).toBe(name);
+      }
+      await strip.getByRole('button', { name: 'Forward 5 years' }).click();
+      await expect(strip.getByText('596 B.C.E.', { exact: true })).toBeVisible();
+   });
+
    test('a tap on a place opens the selection sheet; closing it returns focus to the map', async ({ page }) => {
       await gotoReady(page, '/timeline/map?year=-3000');
       await page.locator('.map-interaction').scrollIntoViewIfNeeded();

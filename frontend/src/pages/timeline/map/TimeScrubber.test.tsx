@@ -90,3 +90,21 @@ it('labels round years on the bar, the first one inside the left edge, and the s
    const selected = [ ...slider.querySelectorAll('[data-kind="selected"] text') ].map(text => text.textContent!.replace(' B.C.E.', ''));
    expect(selected).toEqual([ '647' ]);
 });
+
+it('on a phone puts Play, the year and the 5-year steps in one strip, the 50-year steps under the bar (Astra finding 18)', async () => {
+   const { container, slider } = await renderScrubber({ phone: true, width: 360 });
+   const strip = container.querySelector('.map-time-strip')!;
+   expect([ ...strip.querySelectorAll('button') ].map(button => button.getAttribute('aria-label') ?? button.textContent))
+      .toEqual([ 'Play', 'Back 5 years', 'Forward 5 years' ]);
+   expect(strip.querySelector('.map-year')).toHaveTextContent('601 B.C.E.');
+   // The strip comes before the bar, the 50-year steps after it.
+   const back50 = screen.getByRole('button', { name: 'Back 50 years' });
+   expect(strip.compareDocumentPosition(slider) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+   expect(slider.compareDocumentPosition(back50) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+it('on a desktop keeps Play, the four steps and the year in one row', async () => {
+   const { container } = await renderScrubber();
+   expect(container.querySelector('.map-time-strip')).toBeNull();
+   expect([ ...container.querySelectorAll('.map-controls button') ].map(button => button.getAttribute('aria-label') ?? button.textContent))
+      .toEqual([ 'Play', 'Back 50 years', 'Back 5 years', 'Forward 5 years', 'Forward 50 years' ]);
+});

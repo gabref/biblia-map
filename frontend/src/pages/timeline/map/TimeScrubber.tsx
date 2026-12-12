@@ -123,17 +123,19 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
    const flagW = 76, flagX = Math.max(0, Math.min(W - flagW, x - flagW / 2));
    const yearText = formatYear(year, locale);
    const yearRow = <><strong className="map-year">{yearText}</strong>{activeEra && <span>{txt(activeEra.title, locale)}</span>}</>;
+   const play = <button className="map-primary" onClick={playback.toggle}>{playback.playing ? <Pause size={15} /> : <Play size={15} />}
+      {t(playback.playing ? 'timeline.map.pause' : 'timeline.map.play')}</button>;
+   const speeds = playback.playing && <div role="group" aria-label={t('timeline.map.speed')} className="tl-seg">
+      {([ 0.5, 1, 2, 4 ] as const).map(s => <button key={s} onClick={() => setSpeed(s)} aria-pressed={speed === s}>{formatNumber(s)}×</button>)}</div>;
+   const steps = (deltas: readonly number[]) => deltas.map(delta => {
+      const label = `${delta < 0 ? 'back' : 'forward'}${Math.abs(delta)}` as 'back50' | 'back5' | 'forward5' | 'forward50';
+      return <button key={label} aria-label={t(`timeline.map.${label}`)} onClick={() => change(year + delta)}>{delta < 0 ? '−' : '+'}{Math.abs(delta)}</button>;
+   });
    return <section className="map-panel map-time">
-      {phone && <div className="map-year-row">{yearRow}</div>}
-      <div className="map-controls">
-         <button className="map-primary" onClick={playback.toggle}>{playback.playing ? <Pause size={15} /> : <Play size={15} />}
-            {t(playback.playing ? 'timeline.map.pause' : 'timeline.map.play')}</button>
-         {playback.playing && <div role="group" aria-label={t('timeline.map.speed')} className="tl-seg">
-            {([ 0.5, 1, 2, 4 ] as const).map(s => <button key={s} onClick={() => setSpeed(s)} aria-pressed={speed === s}>{formatNumber(s)}×</button>)}</div>}
-         {([ [ -50, 'back50' ], [ -5, 'back5' ], [ 5, 'forward5' ], [ 50, 'forward50' ] ] as const).map(([ delta, label ]) =>
-            <button key={label} aria-label={t(`timeline.map.${label}`)} onClick={() => change(year + delta)}>{delta < 0 ? '−' : '+'}{Math.abs(delta)}</button>)}
-         {!phone && yearRow}
-      </div>
+      {/* Phones: the year, Play and the 5-year steps in one strip right under the map, so the first screen shows the map
+          and its year together (Astra finding 18); the bar, the 50-year steps and the speeds follow. */}
+      {phone ? <div className="map-time-strip">{play}<div className="map-year-row">{yearRow}</div>{steps([ -5, 5 ])}</div>
+         : <div className="map-controls">{play}{speeds}{steps([ -50, -5, 5, 50 ])}{yearRow}</div>}
       {/* When narrow the hint is in "About this view". */}
       {!narrow && <p className="caption">{t('timeline.map.timeHint')}</p>}
       <svg ref={slider} viewBox={`0 0 ${W} ${Y.h + extra}`} style={extra && phone ? { height: Y.h + extra } : undefined} className="map-slider" role="slider" tabIndex={0} aria-label={t('timeline.map.year')}
@@ -200,6 +202,7 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
          <rect x={flagX} y={Y.flag[0]} width={flagW} height={Y.flag[1]} rx={4} fill="var(--select)" />
          <text className="map-flag-text" x={flagX + flagW / 2} y={Y.flag[2]} textAnchor="middle" fill="var(--on-select)">{yearText}</text>
       </svg>
+      {phone && <div className="map-controls">{steps([ -50, 50 ])}{speeds}</div>}
       {!narrow && <p className="caption">{t('timeline.map.scrubberCaption')}</p>}
    </section>;
 }

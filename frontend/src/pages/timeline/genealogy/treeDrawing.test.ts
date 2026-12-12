@@ -123,8 +123,8 @@ it('narrow: no line shown at rest runs over another person’s dot, even where i
    // Abraham's phone tree panned 40px right: Athaliah's line to Ahaziah ran down through Sarah, Ishmael and Levi.
    const panned = phoneView('abraham', 0, 40);
    expect(linesOverDots(drawView(panned, true), panned)).toEqual([]);
-   // A narrow window with a fine pointer (under 900px, over 760px): desktop names
-   // and the narrow rule. David at 80%, where the wide desktop keeps thin lines over dots (Bath-sheba's to Solomon down
+   // A narrow window with a fine pointer (under 900px, over 760px): desktop names, with
+   // 11px stubs at reading scales (narrowStub), and the narrow rule. David at 80%, where the wide desktop keeps thin lines over dots (Bath-sheba's to Solomon down
    // the trunk).
    const fine = phoneView('david', 1, 0, { w: 820, h: 700 });
    expect(linesOverDots(drawView(fine, false, false), fine).length).toBeGreaterThan(0);

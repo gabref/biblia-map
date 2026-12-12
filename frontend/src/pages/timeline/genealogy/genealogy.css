@@ -4,8 +4,14 @@
 .gen-filter-row, .gen-cases, .gen-columns, .gen-strip, .gen-legend {
    display: flex; flex-wrap: wrap; gap: 10px 22px;
 }
-.gen-filter-row { align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.gen-count { margin-inline-start: auto; align-self: flex-start; padding-top: 6px; color: var(--ink-2); }
+.gen-filter-row { align-items: center; }
+.gen-filter-row > .gen-filter-inline { display: flex; align-items: center; gap: 10px; }
+.gen-count { margin-inline-start: auto; color: var(--ink-2); order: 2; }
+/* "More filters" sits after "Light up"; open, it takes its own line under the row (review #15). */
+.gen-filter-row > .tl-disclosure { order: 1; }
+.gen-filter-row > .tl-disclosure:has(> [aria-expanded="true"]) { order: 3; flex: 1 1 100%; }
+.gen-filter-summary { color: var(--ink-2); font-weight: 400; }
+.gen-more-filters { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
 .gen-cases { margin-block: 4px; }
 .gen-page h3 { font-size: 1rem; margin-block: 2px 6px; }
 .gen-columns { align-items: flex-start; gap: 16px; }
@@ -13,22 +19,47 @@
 .gen-side { flex: 1 1 300px; max-width: 360px; }
 .gen-strip { align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--select-soft); }
 .gen-strip::before { content: ''; width: 4px; height: 24px; border-radius: 2px; background: var(--select); }
-.gen-strip select { max-width: 100%; color: var(--select); background: var(--surface); font: 20px var(--font-serif); }
-.gen-strip span, .gen-viewbar .caption, .gen-main > .caption { color: var(--ink-2); font-size: .83rem; }
-.gen-viewbar .caption { flex: 1 1 220px; }
+/* background-color, not background: the shorthand wiped base.css's chevron (review #14). */
+.gen-strip select { flex: 0 1 18rem; min-width: 9rem; max-width: 100%; color: var(--select); background-color: var(--surface); font: 20px var(--font-serif); }
+.gen-strip > span { flex: 1 1 12rem; }
+.gen-person-search { position: relative; flex: 0 1 14rem; min-width: 8rem; }
+.gen-person-search input { width: 100%; box-sizing: border-box; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong);
+   border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+.gen-person-results {
+   position: absolute; z-index: 5; inset-inline: 0; top: calc(100% + 4px); display: grid; gap: 2px; padding: var(--space-1);
+   max-height: 320px; overflow-y: auto; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+   background: var(--surface-raised); box-shadow: var(--shadow-1);
+}
+.gen-person-results[hidden] { display: none; }
+.gen-person-results ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.gen-person-results li {
+   padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--ink);
+   font-size: var(--text-sm); cursor: pointer;
+}
+.gen-person-results li:is(:hover, .is-active) { background: var(--surface-hover); }
+@media (pointer: coarse) { .gen-person-results li { min-height: var(--tap-min); display: flex; align-items: center; } }
+.gen-person-results .gen-run-empty { padding: var(--space-2) var(--space-3); }
+.gen-strip span, .gen-main > .caption { color: var(--ink-2); font-size: .83rem; }
 .gen-zoom { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
 .gen-well { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-sunken); }
 .gen-viewport { height: min(872px, calc(100dvh - 9rem)); overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
 .gen-viewport:active { cursor: grabbing; }
 .gen-viewport svg { display: block; overflow: hidden; }
-.gen-link { fill: none; stroke: var(--ink-3); stroke-width: 1.15; opacity: .6; }
+/* Contrast on --bg-sunken (review #10: 3:1 for meaningful marks), as opaque mixes of the existing tokens, one per theme:
+   ordinary links 3.8:1 light, 4.8:1 dark (were 2.3 and 2.9 at .6); faint ones 3.3:1 and 3.6:1 (were 1.35 and 1.4 at
+   .24); faint marriages 3.3:1 and 3.7:1 (were 1.3 and 1.6). The hierarchy is in the width and the mix: faint lines are
+   1px hairlines, the lit line 2px in --select. */
+.gen-link { fill: none; stroke: light-dark(color-mix(in srgb, var(--ink-3) 90%, var(--bg-sunken)), color-mix(in srgb, var(--ink-3) 85%, var(--bg-sunken)));
+   stroke-width: 1.15; }
 .gen-link.gen-lit { stroke: var(--select); stroke-width: 2; opacity: 1; }
 .gen-spouse { stroke: var(--gilt); stroke-width: 1.2; fill: none; }
-.gen-faint { opacity: .24; vector-effect: non-scaling-stroke; stroke-width: 1; pointer-events: none; }
+.gen-faint { vector-effect: non-scaling-stroke; stroke-width: 1; pointer-events: none; }
+.gen-link.gen-faint { stroke: light-dark(color-mix(in srgb, var(--ink-3) 82%, var(--bg-sunken)), color-mix(in srgb, var(--ink-3) 70%, var(--bg-sunken))); }
+.gen-spouse.gen-faint { stroke: light-dark(color-mix(in srgb, var(--gilt) 92%, var(--bg-sunken)), color-mix(in srgb, var(--gilt) 55%, var(--bg-sunken))); }
 /* Whole tree: a straight hairline from a dot to a name that found no room beside it. */
 .gen-name-leader { fill: none; stroke: var(--ink-3); stroke-width: 0.6; opacity: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
 .gen-link.gen-faint.gen-lit { stroke: var(--select); opacity: .5; stroke-width: 1.2; }
-.gen-spouse.gen-faint.gen-lit { opacity: 1; stroke-width: 1.2; }
+.gen-spouse.gen-faint.gen-lit { stroke: var(--gilt); opacity: 1; stroke-width: 1.2; }
 .gen-halo { stroke: var(--select); fill: var(--select-soft); }
 .gen-person, .gen-clickable { cursor: pointer; }
 .gen-viewport :is(.gen-person, .gen-stub) text {
@@ -41,6 +72,13 @@
 .gen-viewport .gen-pill text { stroke: none; fill: var(--ink); }
 .gen-legend { gap: 8px 18px; }
 .gen-legend > span { display: inline-flex; align-items: center; gap: 8px; font-size: .83rem; }
+.gen-legend-sample { flex: none; overflow: visible; }
+.gen-legend-sample .gen-legend-dash { stroke: var(--select); stroke-width: 1.5; opacity: 1; }
+.gen-legend-sample text { font-size: 9px; text-anchor: middle; dominant-baseline: central; fill: var(--ink); }
+.gen-legend-dot { fill: var(--ink-3); stroke: var(--bg-sunken); }
+.gen-legend-dot.gen-hollow { fill: var(--bg-sunken); stroke: var(--ink-3); stroke-width: 1.8; }
+.gen-legend-pill { fill: var(--surface-raised); stroke: var(--ink-2); }
+.gen-legend-halo { stroke: var(--select); fill: var(--select-soft); stroke-width: 1; }
 .gen-sample { position: relative; display: inline-grid; place-items: center; flex: 0 0 24px; width: 24px; height: 16px; }
 .gen-sample::before { content: ''; width: 100%; border-block-start: 2px solid currentColor; }
 .gen-sample.gen-legal::before { border-block-start-style: dashed; }
@@ -50,8 +88,9 @@
 .gen-card h2 { font-family: var(--font-serif); }
 .gen-card .tl-research-card ~ .tl-research-card > :is(h4 + p, time) { display: none; }
 .gen-dot { display: inline-block; border-radius: 50%; width: .55em; height: .55em; margin-inline-end: 8px; }
-.gen-date, .gen-date small, .gen-kin-row small { display: block; }
+.gen-kin-row small { display: block; }
 .gen-kin { border-top: 1px solid var(--line); padding-top: 10px; }
+.gen-no-research { color: var(--ink-2); font-size: var(--text-sm); border-top: 1px solid var(--line); padding-top: 10px; }
 .gen-kin-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start; color: var(--ink);
    cursor: pointer; border: 0; padding: 6px 0; background: transparent; }
 .gen-kin-row:hover strong { text-decoration: underline; }
@@ -61,8 +100,6 @@
 /* From 900px the hidden generations open under the level chips: a few columns, scrolled when long (G-1). */
 .gen-hidden { margin-top: 8px; }
 .gen-filters .gen-runs { width: min(680px, 100%); }
-/* Open, the hidden generations take the row's width, three columns from 1,100px (review m-8). */
-.gen-filter-row > .tl-disclosure:has(.gen-hidden > .tl-disclosure > [aria-expanded="true"]) { flex: 1 1 100%; }
 @media (min-width: 1100px) {
    .gen-filters .gen-runs { width: 100%; }
    .gen-filters .gen-run-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -105,39 +142,55 @@
       flex: 1 1 0; min-width: 0; min-height: var(--tap-min); padding-inline: var(--space-2);
       border-radius: var(--radius-sm); font-size: var(--text-xl);
    }
-   .gen-strip > span { flex-basis: 100%; }
+   .gen-strip > span, .gen-person-search { flex-basis: 100%; }
+   .gen-person-search input { min-height: var(--tap-min); }
    /* Full bleed; the viewport is short enough to leave page to scroll by above and below it. */
    .gen-well {
       margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
       padding: 0; border-radius: 0; border-inline: 0;
    }
 }
-/* The phone tree (TreeCanvas `PHONE`): phones and every touch screen, so a tablet's page still scrolls past it. */
+/* The phone tree (TreeCanvas `PHONE`): phones and every touch screen. The drawing takes the whole height between the
+   top bar and the tab bar, upright or sideways, and the tools a column of their own on its right, so they never cover
+   a name (review #11). The column is not part of the pan area: a finger there still scrolls the page past the tree
+   (no scroll trap). */
 @media (max-width: 760px), (pointer: coarse) {
-   .gen-viewport { height: min(60dvh, 520px); }
-   .gen-zoom-float {
-      position: absolute; top: var(--space-2); inset-inline-end: var(--space-2); min-width: 0; padding: 2px var(--space-2);
-      border-radius: var(--radius-full); background: var(--surface); color: var(--ink-2); font-size: var(--text-xs);
-      pointer-events: none;
+   .gen-well { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+   .gen-viewport { height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - env(safe-area-inset-bottom) - 2px); }
+   .gen-tool-column {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--space-2);
+      padding: var(--space-2) var(--space-1); border-inline-start: 1px solid var(--line);
    }
-   .gen-tools {
-      position: absolute; bottom: var(--space-2); inset-inline-end: var(--gutter-end);
-      display: grid; gap: var(--space-2);
-   }
-   .gen-tools .ui-button { --btn-h: var(--tap-min); box-shadow: var(--shadow-1); }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-   .gen-viewport { height: min(62dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 4rem)); }
+   .gen-zoom-float { min-width: 0; color: var(--ink-2); font-size: var(--text-xs); }
+   .gen-tools { display: grid; gap: var(--space-2); }
+   .gen-tools .ui-button { --btn-h: var(--tap-min); }
 }
 @media (max-width: 760px), (pointer: coarse) {
    .gen-kin-row { min-height: var(--tap-min); }
    .gen-strip select { min-height: var(--tap-min); }
 }
 
+/* A stub's own mark (review #7): a solid hairline ending in a small open ring, never the legal dash. */
 .gen-stub path { pointer-events: none; }
+.gen-stub-stem { stroke-dasharray: none; stroke-width: 1; stroke-linecap: round; }
+.gen-stub-tip { fill: var(--bg-sunken); stroke: var(--ink-2); stroke-width: 1; pointer-events: none; }
+.gen-stub.gen-lit .gen-stub-tip { stroke: var(--select); }
+.gen-stub:has(> .gen-spouse) .gen-stub-tip { stroke: var(--gilt); }
+/* The card of a marker for several runs (review #5): inside the tree's box, under the marker. */
+.gen-well .gen-pill-card { position: absolute; display: grid; gap: var(--space-2); font-size: var(--text-sm); overflow-y: auto; overscroll-behavior: contain; }
+.gen-pill-card ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.gen-pill-card li { display: flex; align-items: center; gap: var(--space-2); }
+.gen-pill-card li span { flex: 1; color: var(--ink-2); }
+.gen-pill-card :is(li button, .gen-card-all) {
+   flex: none; padding: var(--space-1) var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+   background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+}
+.gen-pill-card .gen-card-all { justify-self: start; }
+@media (pointer: coarse) { .gen-pill-card :is(li button, .gen-card-all) { min-height: var(--tap-min); } }
 .gen-stub text { fill: var(--ink-3); font-style: italic; }
 .gen-stub.gen-lit text { fill: var(--select); font-weight: 650; }
 .gen-stub:is(:hover, :focus-visible) text { text-decoration: underline; }
 .gen-stub-hit { fill: transparent; cursor: pointer; }
+[data-settling] :is(.gen-stub, .gen-pill) { pointer-events: none; }
 [data-tree-preview] :is(.gen-stub, .gen-stub-hit) { visibility: hidden; }
 [data-tree-drawing]:not([data-tree-preview]) [data-preview-link] { display: none; }

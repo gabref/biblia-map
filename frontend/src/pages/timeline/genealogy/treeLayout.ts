@@ -18,6 +18,8 @@ export interface TreePill {
    child: string; parent: string; dash: string; side?: boolean; after?: TreePill;
    /** Parents represented by this canvas marker (including the revealed parent for a close control). */
    parents?: string[];
+   /** A marker for several distinct runs: each one, named in the marker's card (review #5). */
+   parts?: TreePill[];
 }
 export interface TreeLayout {
    width: number; height: number; rowH: number; colW: number; nodes: TreeNode[]; links: TreeLink[]; pills: TreePill[];
@@ -51,6 +53,28 @@ export function relatives(people: People, selected: string, direction: 'anc' | '
    }
    seen.delete(selected);
    return seen;
+}
+
+/** The person's recorded parents, spouses and children (direct links only, not remote ancestors or descendants). */
+export function immediateFamily(people: People, id: string): Set<string> {
+   const person = people.get(id);
+   const family = new Set<string>();
+   if (!person) return family;
+   for (const { person: other } of [...person.parents, ...person.children]) if (people.has(other)) family.add(other);
+   for (const other of person.spouses) if (people.has(other)) family.add(other);
+   family.delete(id);
+   return family;
+}
+
+/**
+ * Which way "Light up" starts for a person (review #3): their ancestors, unless none are recorded and some descendants
+ * are, then their descendants (Ruth). A direction the student chose stays.
+ */
+export function startHighlight(people: People, id: string): Highlight {
+   const person = people.get(id);
+   if (!person) return 'anc';
+   const up = person.parents.length + person.ancestors.length, down = person.children.length + person.descendants.length;
+   return !up && down ? 'desc' : 'anc';
 }
 
 function parentEdges(p: Person, child: string, previous?: Edge): Edge[] {
@@ -253,7 +277,11 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
 export function treeLayout(people: People, options: Options): TreeLayout {
    const { selected, level, line, highlight, open, locale = 'en' } = options;
    const path = new Set(line?.path);
-   const basic = (id: string) => id === selected || id === line?.from || id === line?.to || rank[people.get(id)!.importance] <= level;
+   // The selected person's own parents, spouses and children are always shown, whatever the level (review #3: Ruth's
+   // son Obed and first husband Mahlon are "minor"). Further relatives follow the level.
+   const family = immediateFamily(people, selected);
+   const basic = (id: string) => id === selected || family.has(id) || id === line?.from || id === line?.to ||
+      rank[people.get(id)!.importance] <= level;
    const visible = (id: string) => basic(id) || open.has(id);
    const edges = connections(people, visible, line);
    const up = byEndpoint(edges, 'to'), down = byEndpoint(edges, 'from');
@@ -322,11 +350,14 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       if (group.length === 1) return first;
       const unique = new Map(group.map(p => [JSON.stringify([...new Set(p.run)].sort()), p]));
       const run = [...new Set(group.flatMap(p => p.run))];
-      const counts = [...unique.values()].map(p => p.label).join(' / ');
-      const label = counts.length <= 9 ? counts : `${first.kind === 'close' ? '−' : '+'}${run.length}…`;
+      // One number (review #5): the people the marker hides (or shows), each once; "+4 / +5" read as a range. The
+      // runs are named in its card. A gap marker stays "⋯".
+      const label = first.kind === 'gap' ? first.label : translate(locale,
+         first.kind === 'close' ? 'timeline.genealogy.closeRun' : 'timeline.genealogy.hiddenShort', { count: run.length });
       return { ...first, label, title: group.map(p => p.title).join(' / '),
          w: Math.max(first.w, label.length * 6 + 8), run, parents: group.flatMap(p => p.parents ?? [p.parent]),
-         dash: group.every(p => p.dash !== 'none') ? first.dash : 'none' };
+         dash: group.every(p => p.dash !== 'none') ? first.dash : 'none',
+         parts: unique.size > 1 && first.kind !== 'gap' ? [...unique.values()] : undefined };
    }
    const byChild = new Map<string, TreePill[]>();
    for (const run of [...runs, ...gaps.values()]) {
@@ -397,6 +428,10 @@ export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }):
 export const OPEN_TOP = 48;
 /** Screen width of a name beside its dot, for `openView`'s band. */
 const OPEN_LABEL = 140;
+/** Room for a short 12px name right of a dot ("Sarah"): a highlighted dot closer to the right edge reads as unnamed. */
+const EDGE_NAME = 48;
+/** The same for the selected person's family, whose names may be longer ("Ishmael"): they are always named. */
+const EDGE_FAMILY = 72;
 /**
  * The view the tree opens on. With other people highlighted (design review I-9) it frames as many of them as the box
  * holds, keeping the person in the middle third when possible. Each highlighted person is tried at each edge, and the
@@ -407,7 +442,7 @@ const OPEN_LABEL = 140;
  * the person stays in view because they are part of the band.
  */
 export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
-   k: number, highlight: Highlight = 'anc'): { x: number; y: number; k: number } {
+   k: number, highlight: Highlight = 'anc', family: readonly Pick<TreeNode, 'x' | 'y'>[] = []): { x: number; y: number; k: number } {
    const lit = nodes.filter(node => (node as Partial<TreeNode>).lit);
    if (lit.length > 1) {
       const margin = 16, right = size.w - OPEN_LABEL, bottom = size.h - OPEN_TOP;
@@ -422,7 +457,9 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
       // When the selection ends a long vertical trunk, showing it lower can fill the box
       // with more of its ancestors instead of leaving unused space below it.
       const endY = above > size.h / 2 && below < OPEN_TOP ? Math.max(size.h * 2 / 3, bottom - below) : size.h * 2 / 3;
-      const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right ].map(edge => edge + (target.x - n.x) * k)) ].map(v => fit(v, size.w))) ];
+      // (Or just past the right edge: a highlighted dot there with no room for its name reads as unnamed.)
+      const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right, size.w + 8, size.w - EDGE_NAME - 1 ].map(edge => edge + (target.x - n.x) * k)) ]
+         .map(v => fit(v, size.w))) ];
       const ys = [ ...new Set([ ay, ...lit.flatMap(n => [ OPEN_TOP, bottom ].map(edge => edge + (target.y - n.y) * k)) ].map(v => fit(v, size.h, endY))) ];
       const inside = (set: readonly Pick<TreeNode, 'x' | 'y'>[], x: number, y: number) => {
          let count = 0;
@@ -432,22 +469,62 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
          }
          return count;
       };
-      // Most highlighted people; then most people of any kind (the box is not left empty); then nearest the anchor.
-      let best = { count: -1, all: -1, miss: Infinity, x: 0, y: 0 };
-      for (const sx of xs) for (const sy of ys) {
-         const x = sx - target.x * k, y = sy - target.y * k, count = inside(lit, x, y);
-         if (count < best.count) continue;
-         const all = inside(nodes, x, y), miss = Math.abs(sx - ax) + Math.abs(sy - ay);
-         if (count > best.count || all > best.all || (all === best.all && miss < best.miss)) best = { count, all, miss, x, y };
+      // Highlighted dots in the strip at the right edge too narrow for a name (a phone's tools take a column), and the
+      // selected person's family in a wider one.
+      const strip = (set: readonly Pick<TreeNode, 'x' | 'y'>[], width: number, x: number, y: number) => set.filter(n => {
+         const px = n.x * k + x, py = n.y * k + y;
+         return px > size.w - width && px <= size.w && py >= 0 && py <= size.h;
+      }).length;
+      const edge = (x: number, y: number) => strip(lit, EDGE_NAME, x, y) + strip(family, EDGE_FAMILY, x, y);
+      // Most highlighted people; then fewest of them unnamed at the right edge; then most people of any kind (the box
+      // is not left empty); then nearest the anchor.
+      let best = { count: -1, edge: Infinity, all: -1, miss: Infinity, x: 0, y: 0 };
+      const search = (xs: readonly number[]) => {
+         for (const sx of xs) for (const sy of ys) {
+            const x = sx - target.x * k, y = sy - target.y * k, count = inside(lit, x, y);
+            if (count < best.count) continue;
+            const cut = edge(x, y);
+            if (count === best.count && cut > best.edge) continue;
+            const all = inside(nodes, x, y), miss = Math.abs(sx - ax) + Math.abs(sy - ay);
+            if (count > best.count || cut < best.edge || all > best.all || (all === best.all && miss < best.miss)) {
+               best = { count, edge: cut, all, miss, x, y };
+            }
+         }
+      };
+      search(xs);
+      // Someone of the family in the strip at the right edge: also the views with them just inside it, where their
+      // names fit (Ishmael on Abraham's phone tree, design round 2 I-A).
+      if (strip(family, EDGE_FAMILY, best.x, best.y)) {
+         search([ ...new Set(family.map(n => fit(size.w - EDGE_FAMILY - 1 + (target.x - n.x) * k, size.w))) ]);
       }
-      return { x: best.x, y: best.y, k };
+      return { x: best.x, y: clearEdges(nodes, target, size, k, best.x, best.y), k };
    }
    const x = size.w / 2 - target.x * k;
    // A name is drawn to the right of its dot: a person just off the left edge still shows theirs.
    const band = nodes.filter(node => node.x * k + x >= -OPEN_LABEL && node.x * k + x <= size.w);
    const top = Math.min(target.y, ...band.map(node => node.y));
    const y = Math.min(size.h / 2 - target.y * k, OPEN_TOP - top * k);
-   return { x, y, k };
+   return { x, y: clearEdges(nodes, target, size, k, x, y), k };
+}
+
+/** Rows are this far apart (`treeLayout`'s rowH): half of it moves the rows off a box edge. */
+const ROW = 28;
+/**
+ * The opening view's vertical offset, moved half a row when a dot in the box's width sits on its top or bottom edge
+ * (within 6px). Such a person is both in the box and out of it: no room for a name, and no room for the stub that
+ * names a parent beyond the edge (Ruth at 1440 × 900: the box is 27 rows tall and her place at a third of it put
+ * Peleg on the top edge and Amon on the bottom one). The way that clears both edges and keeps the person in wins.
+ */
+function clearEdges(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
+   k: number, x: number, y: number): number {
+   // (Zoomed out, every edge has a row near it and names are sparse: nothing to gain.)
+   if (ROW * k < 20) return y;
+   const across = nodes.filter(n => n.x * k + x >= -OPEN_LABEL && n.x * k + x <= size.w);
+   const onEdge = (v: number) => across.some(n => [0, size.h].some(edge => Math.abs(n.y * k + v - edge) < 6));
+   if (!onEdge(y)) return y;
+   const half = ROW * k / 2;
+   const inside = (v: number) => target.y * k + v >= OPEN_TOP / 2 && target.y * k + v <= size.h - OPEN_TOP / 2;
+   return [y + half, y - half].find(v => !onEdge(v) && inside(v)) ?? [y + half, y - half].find(inside) ?? y;
 }
 
 /**
@@ -501,10 +578,11 @@ export function twinRuns(pills: readonly Pick<TreePill, 'id' | 'parent' | 'child
 
 /**
  * Filters that differ from the view's defaults (design §4.1.1): Show ≠ "Main and secondary",
- * Light up ≠ "Ancestors", any opened hidden generations (1), and the "Verified only" set (1).
+ * Light up ≠ the person's starting direction (`start`, see `startHighlight`), any opened hidden generations (1), and
+ * the "Verified only" set (1).
  */
-export function filterCount({ level, highlight, open, checked }: {
-   level: Level; highlight: Highlight; open: ReadonlySet<string>; checked: boolean;
+export function filterCount({ level, highlight, open, checked, start = 'anc' }: {
+   level: Level; highlight: Highlight; open: ReadonlySet<string>; checked: boolean; start?: Highlight;
 }): number {
-   return Number(level !== 1) + Number(highlight !== 'anc') + Number(open.size > 0) + Number(checked);
+   return Number(level !== 1) + Number(highlight !== start) + Number(open.size > 0) + Number(checked);
 }

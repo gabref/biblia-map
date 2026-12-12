@@ -128,6 +128,12 @@ export class Bands<T> {
          else this.rows.set(i, [entry]);
       }
    }
+   /** A copy that can be added to without changing this one. */
+   clone(): Bands<T> {
+      const copy = new Bands<T>();
+      for (const [i, list] of this.rows) copy.rows.set(i, [...list]);
+      return copy;
+   }
    some(box: Box, pad: number, test: (item: T, stored: Box) => boolean): boolean {
       const [first, last] = this.range(box, pad);
       for (let i = first; i <= last; i++) {
@@ -190,8 +196,8 @@ export function marriageLines(a: Point, b: Point, lift = 0, reach = Infinity): S
 /**
  * A far marriage, as a faint fallback: each stroke rises from its dot within half a lane to the middle of the row
  * gap (`side` −1 above, 1 below), runs along it and comes down within half a lane of the other dot, so it passes no
- * one's dot on either row. To another row it turns down the gap between two lanes beside the other dot first, and
- * comes into it from that row's gap.
+ * one's dot on either row. To another row it bends softly down to the gap beside the other dot, and comes into it
+ * from that row's gap.
  */
 export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side: number): Span[] {
    const dir = Math.sign(b.x - a.x) || 1, down = Math.sign(b.y - a.y);
@@ -202,10 +208,11 @@ export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side
          const fall = point(b.x - dir * colW / 2, y);
          return [bend(start, rise, 'x'), [rise, fall] as const, bend(fall, end, 'x')];
       }
-      // The two strokes keep their sides through both turns.
+      // The two strokes keep their sides. From the row gap one soft S-bend reaches the other row's gap, never a
+      // straight run up or down the tree (owner rule: no straight polylines).
       const x = b.x - dir * colW / 2 - dir * down * offset;
-      const corner = point(x, y), foot = point(x, b.y - down * rowH / 2 + offset);
-      return [bend(start, rise, 'x'), [rise, corner] as const, [corner, foot] as const, bend(foot, end, 'x')];
+      const foot = point(x, b.y - down * rowH / 2 + offset);
+      return [bend(start, rise, 'x'), bend(rise, foot), bend(foot, end, 'x')];
    });
 }
 

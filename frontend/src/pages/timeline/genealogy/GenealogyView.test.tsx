@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest';
 import { setLocale } from '../../../i18n';
 import { core, year } from '../../../timeline/__fixtures__/all/core';
 import { people } from '../../../timeline/__fixtures__/all/people';
@@ -8,6 +8,7 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { GenealogyView } from './GenealogyView';
 import { TreeCanvas } from './TreeCanvas';
 import { openView, treeLayout } from './treeLayout';
+import { placementTiming } from './usePlacement';
 
 // openView passes through, counted: the opening view must not be worked out again on every render (review I-1).
 vi.mock('./treeLayout', async importOriginal => {
@@ -16,7 +17,9 @@ vi.mock('./treeLayout', async importOriginal => {
 });
 
 beforeEach(clearTimelineCache);
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+// The tests of the drawing at each zoom step place the names at every step; one test below covers the deferred burst.
+beforeEach(() => { placementTiming.settleMs = 0; });
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); placementTiming.settleMs = 150; });
 
 /** Phone: the timeline's narrow frame and the phone band both match. */
 function mockPhone(): void {
@@ -74,8 +77,9 @@ it('shows a message instead of a blank well when the selected person has no node
 it('phone: a tap on a person opens the selection sheet, which closes the generations opened above them', async () => {
    mockPhone();
    const [ abraham, isaac ] = people.people;
+   // A remote ancestor, not a parent: the selected person's own parents are always shown (review #3).
    const together = { ...abraham, id: 'later', importance: 'major', name: { en: 'Later' },
-      parents: [ { ...abraham.parents[0], person: 'isaac' } ], children: [], descendants: [] };
+      parents: [], ancestors: [ { ...abraham.parents[0], person: 'isaac' } ], children: [], descendants: [] };
    mockTimelineFetch({ override: { 'all/people.json': { people: [ abraham, isaac, together ] } } });
    renderView('sel=later');
    // The filters live in the sheet; the tools sit inside the viewport.
@@ -84,7 +88,7 @@ it('phone: a tap on a person opens the selection sheet, which closes the generat
    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
    const filters = screen.getByRole('dialog', { name: 'Filters' });
    fireEvent.click(within(filters).getByRole('button', { name: 'Main only' }));
-   expect(within(filters).getByRole('button', { name: 'Hidden generations (1)' })).toBeVisible();
+   expect(within(filters).getByRole('button', { name: 'Hidden generations (1 person)' })).toBeVisible();
    fireEvent.click(within(filters).getByRole('button', { name: 'Done' }));
    expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 
@@ -104,16 +108,18 @@ it('phone: the hidden generations in the filters sheet have a search field when 
    const [ abraham ] = people.people;
    const link = (id: string) => ({ ...abraham.parents[0], person: id });
    const plain = { ...abraham, parents: [], children: [], descendants: [], ancestors: [] };
-   const root = { ...plain, id: 'root', name: { en: 'Root' } };
+   // Selected above Root: Root's children would be its own family, always shown (review #3).
+   const top = { ...plain, id: 'top', name: { en: 'Top' } };
+   const root = { ...plain, id: 'root', name: { en: 'Root' }, parents: [ link('top') ] };
    const hidden = Array.from({ length: 13 }, (_, i) => ({ ...plain, id: 'h' + i, importance: 'normal', name: { en: 'Hidden ' + i },
       parents: [ link('root') ] }));
    const heirs = Array.from({ length: 13 }, (_, i) => ({ ...plain, id: 'c' + i, name: { en: 'Heir ' + i }, parents: [ link('h' + i) ] }));
-   mockTimelineFetch({ override: { 'all/people.json': { people: [ root, ...hidden, ...heirs ] }, 'all/people-minor.json': { people: [] } } });
-   renderView('sel=root');
+   mockTimelineFetch({ override: { 'all/people.json': { people: [ top, root, ...hidden, ...heirs ] }, 'all/people-minor.json': { people: [] } } });
+   renderView('sel=top');
    fireEvent.click(await screen.findByRole('button', { name: 'Filters' }));
    const filters = screen.getByRole('dialog', { name: 'Filters' });
    fireEvent.click(within(filters).getByRole('button', { name: 'Main only' }));
-   fireEvent.click(within(filters).getByRole('button', { name: 'Hidden generations (13)' }));
+   fireEvent.click(within(filters).getByRole('button', { name: 'Hidden generations (13 people)' }));
    const search = within(filters).getByRole('searchbox', { name: 'Search a name' });
    fireEvent.change(search, { target: { value: 'heir 12' } });
    expect(within(filters).getByRole('button', { name: 'Root → Heir 12 · 1 hidden generation' })).toBeVisible();
@@ -161,10 +167,43 @@ it('zooms with the buttons and plain wheel and restores the whole tree', async (
    expect(screen.getByText('100%')).toBeVisible();
 });
 
+it('a burst of zoom steps keeps the names placed until it settles, then places them once; a step back is instant', async () => {
+   placementTiming.settleMs = 150;
+   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
+   onTestFinished(() => { vi.useRealTimers(); });
+   // (On a phone the names keep 12px on screen: their size in the drawing changes at every placement.)
+   mockPhone();
+   mockTimelineFetch();
+   renderView('sel=paul');
+   await vi.waitFor(() => expect(screen.getByRole('group', { name: /Paul/ })).toBeVisible());
+   const viewport = document.querySelector('.gen-viewport')!, svg = screen.getByRole('group', { name: /Paul/ });
+   const font = () => Number(svg.querySelector('.gen-person text')!.getAttribute('font-size'));
+   const zoomOut = screen.getByRole('button', { name: 'Zoom out' }), zoomIn = screen.getByRole('button', { name: 'Zoom in' });
+   const atOpening = font();
+   // A first step after a pause is placed at once.
+   fireEvent.click(zoomOut);
+   expect(viewport).not.toHaveAttribute('data-settling');
+   const at80 = font();
+   expect(at80).not.toBe(atOpening);
+   // The next one soon after shows the new scale with the names as they were.
+   act(() => { vi.advanceTimersByTime(20); });
+   fireEvent.click(zoomOut);
+   expect(screen.getByText('64%')).toBeVisible();
+   expect(viewport).toHaveAttribute('data-settling');
+   expect(font()).toBe(at80);
+   act(() => { vi.advanceTimersByTime(150); });
+   expect(viewport).not.toHaveAttribute('data-settling');
+   expect(font()).not.toBe(at80);
+   // Back to 80% within the burst window: drawn before, so placed at once.
+   fireEvent.click(zoomIn);
+   expect(viewport).not.toHaveAttribute('data-settling');
+   expect(font()).toBe(at80);
+});
+
 it('lights a named line from the cases and includes unrecorded descent in the table', async () => {
    mockTimelineFetch();
    renderView('sel=paul');
-   fireEvent.click(await screen.findByRole('button', { name: 'Cases to check' }));
+   fireEvent.click(await screen.findByRole('button', { name: /^More filters/ }));
    fireEvent.click(screen.getByRole('button', { name: /Abraham to Paul/ }));
    expect(window.location.search).toContain('line=abraham-to-paul');
    fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
@@ -235,11 +274,13 @@ it('culls distant generations at normal zoom and draws them after panning', asyn
 
 it('opens a filtered run from the chart and closes it from the name below', async () => {
    const [abraham, isaac] = people.people;
+   // A remote ancestor, not a parent: the selected person's own parents are always shown (review #3).
    const together = { ...abraham, id: 'later', importance: 'major', name: { en: 'Later' },
-      parents: [{ ...abraham.parents[0], person: 'isaac' }], children: [], descendants: [] };
+      parents: [], ancestors: [{ ...abraham.parents[0], person: 'isaac' }], children: [], descendants: [] };
    mockTimelineFetch({ override: { 'all/people.json': { people: [abraham, isaac, together] } } });
    renderView('sel=later');
-   fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
+   fireEvent.click(await screen.findByRole('button', { name: /^More filters/ }));
+   fireEvent.click(screen.getByRole('button', { name: 'Main only' }));
    const chart = screen.getByRole('group', { name: /Family tree for Later/ });
    fireEvent.click(within(chart).getByText('+1', { selector: 'text' }));
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
@@ -251,12 +292,14 @@ it('opens a filtered run from the chart and closes it from the name below', asyn
 
 it('desktop: the hidden generations wait in a closed group under the level chips (G-1)', async () => {
    const [abraham, isaac] = people.people;
+   // A remote ancestor, not a parent: the selected person's own parents are always shown (review #3).
    const together = { ...abraham, id: 'later', importance: 'major', name: { en: 'Later' },
-      parents: [{ ...abraham.parents[0], person: 'isaac' }], children: [], descendants: [] };
+      parents: [], ancestors: [{ ...abraham.parents[0], person: 'isaac' }], children: [], descendants: [] };
    mockTimelineFetch({ override: { 'all/people.json': { people: [abraham, isaac, together] } } });
    renderView('sel=later');
-   fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
-   const group = screen.getByRole('button', { name: 'Hidden generations (1)' });
+   fireEvent.click(await screen.findByRole('button', { name: /^More filters/ }));
+   fireEvent.click(screen.getByRole('button', { name: 'Main only' }));
+   const group = screen.getByRole('button', { name: 'Hidden generations (1 person)' });
    expect(group).toHaveAttribute('aria-expanded', 'false');
    expect(document.querySelector('.gen-run-list')).toBeNull();
    fireEvent.click(group);
@@ -267,8 +310,8 @@ it('desktop: the hidden generations wait in a closed group under the level chips
    const chart = screen.getByRole('group', { name: /Family tree for Later/ });
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
    // The opened run stays in the group as its "−1" entry, which keeps the keyboard: the group never empties under the
-   // focus (final review m-10, checked).
-   expect(screen.getByRole('button', { name: 'Hidden generations (1)' })).toBeInTheDocument();
+   // focus (final review m-10, checked). Its person is no longer hidden, so the count drops.
+   expect(screen.getByRole('button', { name: 'Hidden generations (0 people)' })).toBeInTheDocument();
    expect(list.getByRole('button', { name: 'Abraham → Later · −1' })).toHaveFocus();
 });
 
@@ -278,7 +321,8 @@ it('keeps the gap marker clear of the hidden-generations pill when zooming a mix
    const descendant = { ...paul, ancestors: [{ ...paul.ancestors[0], person: isaac.id }] };
    mockTimelineFetch({ override: { 'all/people.json': { people: [abraham, isaac, descendant] }, 'all/people-minor.json': { people: [] } } });
    renderView('sel=paul');
-   fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
+   fireEvent.click(await screen.findByRole('button', { name: /^More filters/ }));
+   fireEvent.click(screen.getByRole('button', { name: 'Main only' }));
    const chart = screen.getByRole('group', { name: /Family tree for Paul/ });
    function bounds(label: string) {
       const text = within(chart).getByText(label, { selector: 'text' });
@@ -361,19 +405,21 @@ it('a tablet or touch laptop (coarse pointer, wider than a phone) gets the phone
    expect(container.querySelector('.gen-viewbar')).toBeNull();
 });
 
-it('phone: every drawn name and pill count is 11px on screen; the overview declutters pill counts', async () => {
+it('phone: every drawn name and pill count is 12px on screen, 11px below 75%; the overview declutters pill counts', async () => {
    mockPhone();
    mockTimelineFetch();
    renderView('sel=paul');
    const svg = await screen.findByRole('group', { name: /Paul/ });
    const k = () => Number(/scale\((\S+)\)/.exec(svg.querySelector('g')!.getAttribute('transform')!)![1]);
-   const sizes = () => [ ...svg.querySelectorAll('.gen-person text, .gen-pill text') ].map(text => Number(text.getAttribute('font-size')) * k());
+   const sizes = (selector: string) => [ ...svg.querySelectorAll(selector) ].map(text => Number(text.getAttribute('font-size')) * k());
    const zoomOut = screen.getByRole('button', { name: 'Zoom out' });
    let overview = false;
    for (let i = 0; i < 12; i++) {
-      const drawn = sizes();
-      for (const size of drawn) expect(size).toBeCloseTo(11, 6);
-      if (28 * k() < 11 * 1.2) {
+      // Below 75% the rows are under 21px apart: names 11px there (design I3, an overview choice); stubs stay 11px at
+      // every zoom (Codex round 2 #4: not 10px).
+      for (const size of sizes('.gen-person text, .gen-pill text')) expect(size).toBeCloseTo(k() < 0.75 ? 11 : 12, 6);
+      for (const size of sizes('.gen-stub text')) expect(size).toBeCloseTo(11, 6);
+      if (28 * k() < 13.2) {
          expect(svg.querySelectorAll('.gen-pill text')).toHaveLength(0);
          expect(svg.querySelectorAll('.gen-person.gen-lit text').length).toBeGreaterThan(1);
          overview = true;
@@ -495,20 +541,87 @@ it('closes only the union of the merged pill activated from the canvas', async (
       ...base, id, name: { en: id }, importance, parents: parents.map(person => ({ ...people.people[0].parents[0], person })),
    });
    const family = [p('Root', []), p('First', ['Root'], 'minor'), p('Second', ['Root'], 'minor'),
-      p('OtherRun', ['Root'], 'minor'), p('Child', ['First', 'Second']), p('Cousin', ['OtherRun'])];
+      p('OtherRun', ['Root'], 'minor'), p('Child', ['First', 'Second']), p('Cousin', ['OtherRun']), p('Grand', ['Child'])];
    mockTimelineFetch({ override: { 'all/people.json': { people: family }, 'all/people-minor.json': { people: [] } } });
-   renderView('sel=Child');
-   fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
-   const chart = within(screen.getByRole('group', { name: /Family tree for Child/ }));
+   // Selected below Child: Child's parents are hidden (the selected person's own would always show, review #3).
+   renderView('sel=Grand');
+   fireEvent.click(await screen.findByRole('button', { name: /^More filters/ }));
+   fireEvent.click(screen.getByRole('button', { name: 'Main only' }));
+   const chart = within(screen.getByRole('group', { name: /Family tree for Grand/ }));
    const merged = chart.getByRole('button', { name: /Root → Child.*via First.*via Second/ });
    expect(merged.querySelector('title')?.textContent).toBe(merged.getAttribute('aria-label'));
+   // One number, the people hidden (review #5); the runs are named in its card, which opens on Enter.
+   expect(merged.querySelector('text')).toHaveTextContent(/^\+2$/);
    fireEvent.keyDown(merged, { key: 'Enter' });
-   expect(screen.getByRole('region', { name: 'Family tree' })).toHaveFocus();
+   let card = screen.getByRole('dialog', { name: 'Hidden generations above Child' });
+   expect(within(card).getAllByRole('listitem').map(li => li.textContent)).toEqual([
+      expect.stringMatching(/^Root → Child · 1 hidden generation · via First/), expect.stringMatching(/^Root → Child · 1 hidden generation · via Second/)]);
+   // Each action names its run (Codex review 6).
+   expect(within(card).getByRole('button', { name: /^Show Root → Child · 1 hidden generation · via First/ })).toHaveFocus();
+   fireEvent.keyDown(document, { key: 'Escape' });
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(merged).toHaveFocus();
+   fireEvent.click(merged);
+   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Show all · 2 people' }));
+   expect(screen.queryByRole('dialog')).toBeNull();
+   // Once the new tree is drawn, focus is on the marker now above Child (its "−1"), not lost with the old one.
+   expect(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ })).toHaveFocus();
    fireEvent.click(chart.getByRole('button', { name: /Root → Cousin.*hidden generation/ }));
    for (const id of ['First', 'Second', 'OtherRun']) expect(chart.getByText(id, { selector: 'title' })).toBeInTheDocument();
    fireEvent.click(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }));
+   card = screen.getByRole('dialog', { name: 'Opened generations above Child' });
+   fireEvent.click(within(card).getByRole('button', { name: 'Close all · 2 people' }));
    for (const id of ['First', 'Second']) expect(chart.queryByText(id, { selector: 'title' })).toBeNull();
    expect(chart.getByText('OtherRun', { selector: 'title' })).toBeInTheDocument();
+});
+
+it('the card gives focus back to the marker of the same run and kind after each action (Codex round 2 #6)', async () => {
+   const base = { ...people.people[0], parents: [], ancestors: [], children: [], descendants: [], spouses: [] };
+   const p = (id: string, parents: string[], importance: 'major' | 'minor' = 'major') => ({
+      ...base, id, name: { en: id }, importance, parents: parents.map(person => ({ ...people.people[0].parents[0], person })),
+   });
+   const family = [p('Root', []), p('First', ['Root'], 'minor'), p('Second', ['Root'], 'minor'),
+      p('Child', ['First', 'Second']), p('Grand', ['Child'])];
+   mockTimelineFetch({ override: { 'all/people.json': { people: family }, 'all/people-minor.json': { people: [] } } });
+   renderView('sel=Grand');
+   fireEvent.click(await screen.findByRole('button', { name: /^More filters/ }));
+   fireEvent.click(screen.getByRole('button', { name: 'Main only' }));
+   const chart = within(screen.getByRole('group', { name: /Family tree for Grand/ }));
+   const focusedName = () => (document.activeElement as Element | null)?.getAttribute('aria-label') ?? '';
+   // One run opened from the card: focus on its "−1", not on the other run's marker.
+   fireEvent.keyDown(chart.getByRole('button', { name: /Root → Child.*via First.*via Second/ }), { key: 'Enter' });
+   let card = screen.getByRole('dialog', { name: 'Hidden generations above Child' });
+   fireEvent.click(within(card).getByRole('button', { name: /^Show Root → Child · 1 hidden generation · via First/ }));
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(focusedName()).toMatch(/−1.*via First/);
+   expect(focusedName()).not.toMatch(/via Second/);
+   // The second run opened from its own marker; both close from the card of the "−1" that now stands for both.
+   fireEvent.click(chart.getByRole('button', { name: /^(?!.*−1).*Root → Child.*via Second/ }));
+   fireEvent.click(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }));
+   card = screen.getByRole('dialog', { name: 'Opened generations above Child' });
+   expect(within(card).getByRole('button', { name: /^Close Root → Child .*via First/ })).toHaveFocus();
+   // A click outside closes it and leaves the focus alone; Escape closes it and gives the focus back to its marker.
+   fireEvent.pointerDown(document.body);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   const both = chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ });
+   fireEvent.keyDown(both, { key: 'Enter' });
+   fireEvent.keyDown(document, { key: 'Escape' });
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(both).toHaveFocus();
+   // One run closed from the card: focus on the marker that hides it again.
+   fireEvent.keyDown(both, { key: 'Enter' });
+   card = screen.getByRole('dialog', { name: 'Opened generations above Child' });
+   fireEvent.click(within(card).getByRole('button', { name: /^Close Root → Child .*via Second/ }));
+   expect(focusedName()).toMatch(/via Second/);
+   expect(focusedName()).not.toMatch(/−1|via First/);
+   // Both bulk actions: focus on the marker of the other kind for the same runs.
+   fireEvent.click(chart.getByRole('button', { name: /^(?!.*−1).*Root → Child.*via Second/ }));
+   fireEvent.keyDown(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }), { key: 'Enter' });
+   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close all · 2 people' }));
+   expect(focusedName()).toMatch(/^(?!.*−1).*Root → Child.*via First.*via Second/);
+   fireEvent.keyDown(document.activeElement!, { key: 'Enter' });
+   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Show all · 2 people' }));
+   expect(focusedName()).toMatch(/Root → Child.*−1.*via First.*via Second/);
 });
 
 function stubNode(id: string, lane: number, x: number, row: number, italian = id) {
@@ -529,12 +642,18 @@ it('draws reciprocal named stubs for a highlighted long link and uses the person
    expect(paths).toHaveLength(2);
    expect(container.querySelector('.gen-link.gen-faint[data-preview-link]')?.getAttribute('d')).toContain('C');
    for (const p of paths) {
-      expect(p).toHaveAttribute('stroke-dasharray', '3 2');
+      // A stub's own stem (review #7): solid, never the legal dash, with an open ring at its end.
+      expect(p).not.toHaveAttribute('stroke-dasharray');
+      expect(p).toHaveClass('gen-stub-stem');
+      const tip = p.parentElement!.querySelector('circle.gen-stub-tip')!;
       const d = p.getAttribute('d')!;
       expect(d).toContain('C');
       const coordinates = d.match(/-?[\d.]+/g)!.map(Number);
       const [x, y] = coordinates, [a, b] = coordinates.slice(-2);
       expect(Math.hypot(a - x, b - y)).toBeCloseTo(24);
+      // The ring sits on the curve's end, not on its last control point (Codex review 2).
+      expect(Number(tip.getAttribute('cx'))).toBeCloseTo(a, 6);
+      expect(Number(tip.getAttribute('cy'))).toBeCloseTo(b, 6);
    }
    fireEvent.keyDown(screen.getByRole('button', { name: 'Mother of Boaz: Rahab' }), { key: 'Enter' });
    fireEvent.click(screen.getByRole('button', { name: 'Child of Rahab: Boaz' }));
@@ -567,4 +686,120 @@ it.each([
       cleanup();
       setLocale('en');
    }
+});
+
+it('starts on descendants for a person with no recorded ancestors and keeps a direction the student chose (review #3)', async () => {
+   const base = { ...people.people[0], parents: [], ancestors: [], children: [], descendants: [], spouses: [] };
+   const link = (person: string) => ({ ...people.people[0].parents[0], person });
+   const family = [
+      { ...base, id: 'root', name: { en: 'Root' }, children: [ link('kid') ] },
+      { ...base, id: 'kid', name: { en: 'Kid' }, parents: [ link('root') ], children: [ link('grandkid') ] },
+      { ...base, id: 'grandkid', name: { en: 'Grandkid' }, parents: [ link('kid') ] },
+   ];
+   mockTimelineFetch({ override: { 'all/people.json': { people: family }, 'all/people-minor.json': { people: [] } } });
+   renderView('sel=root');
+   expect(await screen.findByText('All recorded descendants are highlighted.')).toBeVisible();
+   expect(screen.getByRole('button', { name: 'Descendants' })).toHaveAttribute('aria-pressed', 'true');
+   fireEvent.change(screen.getByRole('combobox', { name: 'Selected' }), { target: { value: 'grandkid' } });
+   expect(await screen.findByText('All recorded ancestors are highlighted.')).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Both' }));
+   fireEvent.change(screen.getByRole('combobox', { name: 'Selected' }), { target: { value: 'root' } });
+   expect(await screen.findByText('Recorded ancestors and descendants are highlighted.')).toBeVisible();
+});
+
+it('lists the family before the research line, with no importance grade and readable unknown dates (review #13, #15)', async () => {
+   mockTimelineFetch();
+   renderView('sel=obed');
+   const panel = await screen.findByRole('region', { name: 'Selected' });
+   expect(within(panel).getByText('Dates not known')).toBeVisible();
+   expect(within(panel).queryByText(/^\?/)).toBeNull();
+   expect(within(panel).queryByText(/Secondary|Minor|Main/)).toBeNull();
+   const research = await within(panel).findByText('Our research: nothing on Obed yet.');
+   const parents = within(panel).getByText('Child or descendant of');
+   const children = within(panel).getByText('Children and descendants');
+   expect(parents.compareDocumentPosition(research) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+   expect(children.compareDocumentPosition(research) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+it('lists everyone in the person select and finds a person filtered out of the tree (review #14)', async () => {
+   mockTimelineFetch();
+   renderView('sel=paul');
+   const select = await screen.findByRole('combobox', { name: 'Selected' });
+   fireEvent.click(screen.getByRole('button', { name: /^More filters/ }));
+   fireEvent.click(screen.getByRole('button', { name: 'Main only' }));
+   // Every person loaded, whatever the level, in name order.
+   const names = within(select).getAllByRole('option').map(o => o.textContent);
+   expect(names).toHaveLength(people.people.length + 4);
+   expect(names).toEqual([ ...names ].sort((a, b) => a!.localeCompare(b!)));
+   // The site search's combobox (VerseSearch): a list while the field has focus and text, arrows, Enter, Escape.
+   const search = screen.getByRole('combobox', { name: 'Find a person' });
+   expect(search).toHaveAttribute('aria-expanded', 'false');
+   search.focus();
+   fireEvent.change(search, { target: { value: 'mahl' } });
+   expect(search).toHaveAttribute('aria-expanded', 'true');
+   const listbox = screen.getByRole('listbox', { name: 'Find a person' });
+   expect(search).toHaveAttribute('aria-activedescendant', within(listbox).getByRole('option', { name: 'Mahlon' }).id);
+   fireEvent.click(within(listbox).getByRole('option', { name: 'Mahlon' }));
+   expect(window.location.search).toContain('sel=mahlon');
+   expect(search).toHaveValue('');
+   expect(search).toHaveFocus();
+   fireEvent.change(search, { target: { value: 'obe' } });
+   fireEvent.keyDown(search, { key: 'Enter' });
+   expect(window.location.search).toContain('sel=obed');
+   // Arrow keys move the active option and wrap; Escape clears the field and closes the list.
+   fireEvent.change(search, { target: { value: 'a' } });
+   const options = within(screen.getByRole('listbox', { name: 'Find a person' })).getAllByRole('option');
+   expect(options.length).toBeGreaterThan(1);
+   fireEvent.keyDown(search, { key: 'ArrowDown' });
+   expect(search).toHaveAttribute('aria-activedescendant', options[1].id);
+   fireEvent.keyDown(search, { key: 'ArrowUp' });
+   fireEvent.keyDown(search, { key: 'ArrowUp' });
+   expect(search).toHaveAttribute('aria-activedescendant', options.at(-1)!.id);
+   fireEvent.keyDown(search, { key: 'Escape' });
+   expect(search).toHaveValue('');
+   expect(search).toHaveAttribute('aria-expanded', 'false');
+   // Focus leaving the field closes the list and keeps the text.
+   fireEvent.change(search, { target: { value: 'zzz' } });
+   expect(screen.getAllByText('No name matches.').length).toBeGreaterThan(0);
+   fireEvent.blur(search);
+   expect(search).toHaveAttribute('aria-expanded', 'false');
+   expect(search).toHaveValue('zzz');
+});
+
+it('tells apart people the search finds with the same name and passage, and keeps the active one in view', async () => {
+   const base = { ...people.people[0], parents: [], ancestors: [], children: [], descendants: [], spouses: [], roles: [],
+      born: undefined, died: undefined, importance: 'minor' as const, refs: [[13012019, 13012020]] };
+   const twins = [{ ...base, id: 'twin-a', name: { en: 'Twin (head of a thousand)' } }, { ...base, id: 'twin-b', name: { en: 'Twin (head of a thousand)' } }];
+   mockTimelineFetch({ override: { 'all/people-minor.json': { people: twins } } });
+   const scrolled = vi.fn(), original = Element.prototype.scrollIntoView;
+   Element.prototype.scrollIntoView = scrolled;
+   onTestFinished(() => { Element.prototype.scrollIntoView = original; });
+   renderView('sel=paul');
+   const search = await screen.findByRole('combobox', { name: 'Find a person' });
+   search.focus();
+   fireEvent.change(search, { target: { value: 'twin' } });
+   const labels = within(screen.getByRole('listbox', { name: 'Find a person' })).getAllByRole('option').map(o => o.textContent);
+   // The passage once, then which of them (Codex round 2: the two Jozabads of 1 Chronicles 12:20).
+   expect(labels).toHaveLength(2);
+   expect(new Set(labels).size).toBe(2);
+   for (const label of labels) expect(label!.match(/12:19/g)).toHaveLength(1);
+   expect(labels.map(label => label!.replace(/.* · /, ''))).toEqual(['no. 1', 'no. 2']);
+   scrolled.mockClear();
+   fireEvent.keyDown(search, { key: 'ArrowDown' });
+   expect(scrolled).toHaveBeenCalledWith({ block: 'nearest' });
+});
+
+it('keys every mark the tree draws, each with a drawn sample (review #4), and says a row is a step (review #6)', async () => {
+   mockTimelineFetch();
+   renderView('sel=paul');
+   await screen.findByRole('group', { name: /Paul/ });
+   const legend = document.querySelector<HTMLElement>('.gen-legend')!;
+   for (const text of ['Selected person', 'Highlighted line (Light up)', 'Child by blood', 'Child by law', 'Thin line', 'Marriage',
+      'Man, or sex not recorded', 'Woman (hollow dot)', 'Relative outside the box', 'Number on a line: people hidden in that stretch']) {
+      expect(within(legend).getByText(new RegExp('^' + text.replace(/[()]/g, '\\$&')))).toBeVisible();
+   }
+   const entries = legend.querySelectorAll(':scope > span');
+   expect(entries).toHaveLength(12);
+   for (const entry of entries) expect(entry.querySelector('svg')?.childElementCount).toBeGreaterThan(0);
+   expect(screen.getByText(/^One row per step, from top to bottom/)).toBeVisible();
 });

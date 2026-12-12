@@ -60,3 +60,28 @@ test.describe('phone', () => {
       await expect(page.getByRole('button', { name: /^Seventy years/ })).toBeVisible();
    });
 });
+
+test('the published Jerusalem article leads with Italian editions and folds translations and the ID', async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/research/jerusalem-607-or-587?lang=it');
+   const article = page.getByRole('article');
+   await expect(article.getByRole('heading', { name: /Gerusalemme: 607 o 587/ }).first()).toBeVisible();
+   const aside = page.locator('.research-aside');
+   const sources = aside.locator('.tl-sources');
+   const chronology = sources.locator('a[href$="/1200000970"]');
+   await expect(chronology).toHaveCount(3);
+   await expect(chronology.first()).toHaveAttribute('href', 'https://wol.jw.org/it/wol/d/r6/lp-i/1200000970');
+   await expect(chronology.first()).toBeVisible();
+   await expect(chronology.nth(1)).toBeHidden();
+   await expect(chronology.nth(2)).toBeHidden();
+   await expect(aside).not.toContainText(/Italian|Portuguese/);
+   await expect(aside.getByRole('link', { name: /Livius.org, Babylonian Empire/ })).toBeVisible();
+
+   await aside.locator('summary').filter({ hasText: 'Cronologia' }).click();
+   await expect(aside.getByRole('link', { name: /Chronology.*inglese/ })).toBeVisible();
+   await expect(aside.getByRole('link', { name: /Cronologia.*portoghese/ })).toBeVisible();
+   const details = aside.locator('details').filter({ hasText: 'jerusalem-607-or-587' });
+   await expect(details).toHaveJSProperty('open', false);
+   await details.locator('summary').click();
+   await expect(details).toHaveJSProperty('open', true);
+});

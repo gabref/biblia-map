@@ -19,7 +19,6 @@ import { entryHref, entryKindKey } from '../../timeline/format/entries';
 import { txt } from '../../timeline/format/text';
 import { ContributedBy } from '../../timeline/ui/ContributedBy';
 import { ReviewMark } from '../../timeline/ui/ReviewMark';
-import { SourceList } from '../../timeline/ui/SourceList';
 import { TimelineGate } from '../../timeline/ui/TimelineGate';
 import { TimelineFilters } from '../../timeline/ui/TimelineFilters';
 import { TimelineLayout } from '../../timeline/ui/TimelineLayout';
@@ -28,6 +27,7 @@ import { VirtualList } from '../../timeline/ui/VirtualList';
 import { setViewParams, useViewParam } from '../../timeline/urlState';
 import { FIRST_FILES } from '../../timeline/views';
 import { ArticleBody } from './ArticleBody';
+import { ResearchSources } from './ResearchSources';
 import { articleKind, bodyLanguages, filterArticles, pickBodyLang, relatedArticles, type ResearchKindFilter } from './researchList';
 import './research.css';
 
@@ -123,6 +123,11 @@ function ResearchArticle({ article, params, set }: ArticleProps & { set: SetId }
          wanted: t(`research.lang.${locale}`), shown: t(`research.lang.${lang}`),
       })}</p>}
       <h2>{txt(article.title, locale)}</h2>
+      <div className="research-meta">
+         {article.review === 'pending' ? <ReviewMark review={article.review} />
+            : article.reviewedBy ? t('timeline.entry.reviewedBy', { name: article.reviewedBy }) : t('research.verified')}
+         <span>{t('research.updated')} <time dateTime={article.updated}>{articleDate(article.updated, locale)}</time></span>
+      </div>
       <p className="research-summary">{txt(article.summary, locale)}</p>
       <ContributedBy ids={article.contributedBy} />
       {body.error && <ErrorState title={t('timeline.error.title')} error={body.error} onRetry={() => setAttempt(n => n + 1)} />}
@@ -145,14 +150,12 @@ function ArticleAside({ index, article, params }: ArticleProps & { index: Resear
    const related = relatedArticles(index, article.id);
    return <aside className="research-aside">
       <section className="panel">
-         <h2 className="eyebrow">{t('research.details')}</h2>
-         <dl>
-            <dt>{t('research.id')}</dt><dd className="mono">{article.id}</dd>
-            <dt>{t('research.updated')}</dt><dd><time dateTime={article.updated}>{articleDate(article.updated, locale)}</time></dd>
-            <dt>{t('research.review')}</dt><dd>{article.review === 'pending' ? <ReviewMark review={article.review} />
-               : article.reviewedBy ? t('timeline.entry.reviewedBy', { name: article.reviewedBy }) : t('research.verified')}</dd>
-            <dt>{t('timeline.entry.sources')}</dt><dd><SourceList sources={article.sources} params={params} /></dd>
-         </dl>
+         <h2 className="eyebrow">{t('timeline.entry.sources')}</h2>
+         <ResearchSources key={article.id} sources={article.sources} params={params} />
+         <details className="research-id">
+            <summary>{t('research.details')}</summary>
+            {t('research.id')} · {article.id}
+         </details>
       </section>
       {article.about.length > 0 && <section className="panel" aria-label={t('research.open')}>
          <h2 className="eyebrow">{t('research.open')}</h2>

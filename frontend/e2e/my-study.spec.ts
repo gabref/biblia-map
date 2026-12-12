@@ -45,6 +45,9 @@ test.describe('my study', () => {
 
    test('a new collection can be created', async ({ page }) => {
       await gotoReady(page, '/study');
+      await expect(page.locator('main .ui-empty')).toHaveCount(1);
+      await expect(page.getByRole('button', { name: 'Explore John 3:16' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /^Move Saved/ })).toHaveCount(0);
       await page.getByRole('button', { name: 'New collection' }).click();
       await page.getByRole('textbox', { name: 'New collection name' }).fill('Talk: God’s love');
       await page.getByRole('textbox', { name: 'New collection name' }).press('Enter');
@@ -54,6 +57,7 @@ test.describe('my study', () => {
       // Creating may open the new collection right away; either way it is listed on /study.
       await gotoReady(page, '/study');
       await expect(collections.getByRole('link', { name: /^Talk: God’s love 0 verses$/ })).toBeVisible();
+      await expect(collections.getByRole('button', { name: 'Move Saved down' })).toBeEnabled();
       await page.reload();
       await expect(collections.getByRole('link', { name: /^Talk: God’s love/ })).toBeVisible();
    });

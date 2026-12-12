@@ -113,6 +113,7 @@ function CollectionsPanel({ params }: { params: RouteParams }): React.ReactEleme
    const touch = useMediaQuery('(hover: none) and (pointer: coarse)');
    const [ name, setName ] = useState('');
    const [ creating, setCreating ] = useState(false);
+   const canReorder = collections.length > 1;
    const drag = useDragReorder((id, toIndex) => moveCollection(id, toIndex));
 
    const handleCreate = (event: React.FormEvent): void => {
@@ -171,10 +172,16 @@ function CollectionsPanel({ params }: { params: RouteParams }): React.ReactEleme
                const displayName = collectionDisplayName(collection);
 
                return (
-                  <li key={collection.id} className={cx('study-row', drag.isOver(index) && 'is-drop-target', drag.isDragging(collection.id) && 'is-dragging')} {...drag.itemProps(index)}>
-                     <span className="study-row__grip" {...drag.handleProps(collection.id)} title={t('study.reorder.drag')}>
-                        <GripVertical size={16} aria-hidden="true" />
-                     </span>
+                  <li
+                     key={collection.id}
+                     className={cx('study-row', drag.isOver(index) && 'is-drop-target', drag.isDragging(collection.id) && 'is-dragging')}
+                     {...(canReorder && drag.itemProps(index))}
+                  >
+                     {canReorder && (
+                        <span className="study-row__grip" {...drag.handleProps(collection.id)} title={t('study.reorder.drag')}>
+                           <GripVertical size={16} aria-hidden="true" />
+                        </span>
+                     )}
                      <a
                         className="study-row__main"
                         href={href}
@@ -191,19 +198,21 @@ function CollectionsPanel({ params }: { params: RouteParams }): React.ReactEleme
                            {collection.note ? ` · ${t('study.collections.hasNote')}` : ''}
                         </span>
                      </a>
-                     <span className="study-row__actions">
-                        <IconButton size="sm" label={t('study.reorder.up', { name: displayName })} disabled={index === 0} onClick={() => moveCollection(collection.id, index - 1)}>
-                           <ChevronUp size={16} />
-                        </IconButton>
-                        <IconButton
-                           size="sm"
-                           label={t('study.reorder.down', { name: displayName })}
-                           disabled={index === collections.length - 1}
-                           onClick={() => moveCollection(collection.id, index + 1)}
-                        >
-                           <ChevronDown size={16} />
-                        </IconButton>
-                     </span>
+                     {canReorder && (
+                        <span className="study-row__actions">
+                           <IconButton size="sm" label={t('study.reorder.up', { name: displayName })} disabled={index === 0} onClick={() => moveCollection(collection.id, index - 1)}>
+                              <ChevronUp size={16} />
+                           </IconButton>
+                           <IconButton
+                              size="sm"
+                              label={t('study.reorder.down', { name: displayName })}
+                              disabled={index === collections.length - 1}
+                              onClick={() => moveCollection(collection.id, index + 1)}
+                           >
+                              <ChevronDown size={16} />
+                           </IconButton>
+                        </span>
+                     )}
                   </li>
                );
             })}
@@ -254,15 +263,9 @@ function HistoryPanel({ params, datasetId }: { params: RouteParams; datasetId: s
                <Button size="sm" variant="ghost" onClick={handleClear}>
                   {t('study.history.clear')}
                </Button>
-            ) : null}
+            ) : <span className="t-caption">{entries.length}</span>}
          />
-         {entries.length === 0 ? (
-            <EmptyState
-               icon={<History size={20} />}
-               title={t('study.history.emptyTitle')}
-               description={t('study.history.emptyBody')}
-            />
-         ) : (
+         {entries.length > 0 && (
             <>
                <ol className="study-history">
                   {visible.map((entry) => {
@@ -313,12 +316,11 @@ function NotesPanel({ params, datasetId }: { params: RouteParams; datasetId: str
       <Card as="section" aria-labelledby="study-notes-title" className="study-panel">
          <CardHeader
             title={<span id="study-notes-title">{t('study.notes.title')}</span>}
-            description={t('study.notes.description')}
+            description={items.length ? t('study.notes.description') : undefined}
+            action={items.length ? null : <span className="t-caption">{items.length}</span>}
             icon={<NotebookPen size={18} />}
          />
-         {items.length === 0 ? (
-            <EmptyState icon={<NotebookPen size={20} />} title={t('study.notes.emptyTitle')} description={t('study.notes.emptyBody')} />
-         ) : (
+         {items.length > 0 && (
             <ul className="study-notes">
                {items.map(([ key, note ]) => {
                   const ref = parseVerseKey(key);

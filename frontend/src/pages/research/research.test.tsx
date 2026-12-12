@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import type { ArticleSummary, Lang, ResearchIndex } from '../../timeline/contract';
 import { research, seventyYears, seventyYearsBody } from '../../timeline/__fixtures__/all/research';
 import { ArticleBody } from './ArticleBody';
+import { groupEditions, ResearchSources } from './ResearchSources';
 import { articleKind, filterArticles, pickBodyLang, relatedArticles } from './researchList';
 
 function withBodies(...languages: Lang[]): ArticleSummary {
@@ -63,4 +64,32 @@ it('renders structured text, nested blocks, aligned tables and links to their de
    expect(external).toHaveAttribute('rel', 'noreferrer');
    expect(screen.getByRole('link', { name: 'Jer 25:11-12' })).toHaveAttribute('href', '/verse/jeremiah/25/11');
    expect(screen.getByRole('link', { name: 'Jeremiah 25' })).toHaveAttribute('href', '/timeline?pin=jeremiah-25');
+});
+
+it('groups WOL translations by document, keeping original links and a fallback for single editions', () => {
+   const en = { cite: 'it-1 “Chronology”', url: 'https://wol.jw.org/en/wol/d/r1/lp-e/1200000970' };
+   const it = { cite: 'it-1 “Cronologia” (Italian)', url: 'https://wol.jw.org/it/wol/d/r6/lp-i/1200000970' };
+   const pt = { cite: 'it-1 “Cronologia” (Portuguese)', url: 'https://wol.jw.org/pt/wol/d/r5/lp-t/1200000970' };
+   const single = { cite: 'it-1 “Artaxerxes” (No. 2)', url: 'https://wol.jw.org/en/wol/d/r1/lp-e/1200000389' };
+   const other = { cite: 'Livius.org, Babylonian Empire', url: 'https://www.livius.org/articles/place/babylonian-empire/' };
+   const sources = [en, single, it, pt, other];
+   expect(groupEditions(sources, 'it')).toEqual({
+      works: [
+         [{ lang: 'it', cite: 'it-1 “Cronologia”', url: it.url }, { lang: 'en', ...en }, { lang: 'pt', cite: 'it-1 “Cronologia”', url: pt.url }],
+         [{ lang: 'en', ...single }],
+      ],
+      other: [other],
+   });
+   expect(groupEditions([it, pt, en], 'en').works[0][0]).toEqual({ lang: 'en', ...en });
+});
+
+it('keeps verse links and unlinked citations alongside publication editions', () => {
+   render(<ResearchSources sources={[
+      { cite: 'w11 10/1, Italian page', url: 'https://wol.jw.org/it/wol/d/r6/lp-i/2011736' },
+      { cite: 'Jer 25:11-12', verses: [[24025011, 24025012]] },
+      { cite: 'it-1 “Chronology”' },
+   ]} params={{ ds: 'nwt' }} />);
+   expect(screen.getByRole('link', { name: 'Jer 25:11-12' })).toHaveAttribute('href', '/verse/jeremiah/25/11?ds=nwt');
+   expect(screen.getByRole('link', { name: /w11 10\/1 \(Italian\)/ })).toHaveAttribute('hreflang', 'it');
+   expect(screen.getByText('it-1 “Chronology”')).toBeVisible();
 });

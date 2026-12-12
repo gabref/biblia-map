@@ -18,7 +18,10 @@ test.describe('read mode', () => {
       await expect(page.locator('.read-text')).toHaveAttribute('lang', 'it');
       await expect(page.locator('#v16 .read-verse__count')).toHaveText('74');
       await page.locator('#v16').scrollIntoViewIfNeeded();
-      await page.locator('#v16').focus();
+      // The preview opens on keyboard focus (:focus-visible); script focus alone does not always count as that.
+      await page.locator('#v15').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#v16')).toBeFocused();
       const preview = page.getByRole('tooltip');
       await expect(preview.locator('.read-preview__both').first()).toContainText('Si rimandano a vicenda');
       expect(await preview.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);

@@ -88,14 +88,15 @@ it.each([
    expect(screen.getByText(notice)).toBeVisible();
 });
 const ruler = people.people.find(p => p.id === 'nebuchadnezzar')!;
+// A "before"/"after" period is on the scene only in its one known year (Astra finding 1): each is shown in that year.
 it.each([
-   { q: 'between', lo: -624, hi: -581, from: '625 B.C.E.', to: '582 B.C.E.' },
-   { q: 'before', lo: null, hi: -581, chronology: 'secular', from: '?', to: 'before 582 B.C.E. · secular chronology' },
-   { q: 'after', lo: -624, hi: null, from: 'after 625 B.C.E.', to: '?' },
-   { q: 'circa', lo: -600, hi: -600, chronology: 'secular', from: 'c. 601 B.C.E. · secular chronology', to: 'c. 601 B.C.E.' },
-])('shows the $q instant bounds in the scene table', async ({ from, to, ...instant }) => {
+   { q: 'between', lo: -624, hi: -581, year: -600, from: '625 B.C.E.', to: '582 B.C.E.' },
+   { q: 'before', lo: null, hi: -581, year: -581, chronology: 'secular', from: '?', to: 'before 582 B.C.E. · secular chronology' },
+   { q: 'after', lo: -624, hi: null, year: -624, from: 'after 625 B.C.E.', to: '?' },
+   { q: 'circa', lo: -600, hi: -600, year: -600, chronology: 'secular', from: 'c. 601 B.C.E. · secular chronology', to: 'c. 601 B.C.E.' },
+])('shows the $q instant bounds in the scene table', async ({ from, to, year, ...instant }) => {
    const period = { ...ruler.periods[0], when: { ...instant, p: 'year' } };
-   renderView('?year=-600', { 'all/people.json': { people: [{ ...ruler, periods: [period] }] } });
+   renderView('?year=' + year, { 'all/people.json': { people: [{ ...ruler, periods: [period] }] } });
    fireEvent.click(await screen.findByRole('button', { name: 'On the scene, as a table' }));
    const table = screen.getByRole('table', { name: /On the scene/ });
    const row = within(table).getByRole('row', { name: /Nebuchadnezzar/ });
@@ -324,4 +325,23 @@ it('folds the left menu to its rail while the map is enlarged, and gives it back
    fireEvent.click(screen.getByRole('button', { name: 'Enlarge the map' }));
    unmount();
    expect(release).toHaveBeenCalledTimes(2);
+});
+it('says what each people count counts: the filter, and the people in this part of the map (Astra finding 19)', async () => {
+   renderView('?year=55');
+   const heading = await screen.findByRole('heading', { name: 'On the scene in 55 C.E.' });
+   expect(within(heading.closest('section')!).getByText(/^\d+ (person|people) in this part of the map$/)).toBeVisible();
+   const total = people.people.length;
+   expect(screen.getByText(new RegExp(`^\\d+ of ${total} people included in the filter$`))).toBeVisible();
+   expect(screen.queryByText(/ shown$/)).toBeNull();
+});
+it.each([
+   [ 'the default filter', null, 'No people recorded for this year with this filter. Try “All”.' ],
+   [ '"All"', { level: 2, extra: [], hidden: [] }, 'Nobody is recorded here in this year.' ],
+])('an empty scene says so once, and suggests "All" only when it would help, with %s (design r1 m-4)', async (_, choice, text) => {
+   if (choice) localStorage.setItem('bibliamap-map-people', JSON.stringify(choice));
+   renderView('?year=-3000');
+   const heading = await screen.findByRole('heading', { name: 'On the scene in 3001 B.C.E.' });
+   const panel = heading.closest('section')!;
+   expect(within(panel).getByText(text)).toBeVisible();
+   expect(within(panel).queryByText(/in this part of the map/)).toBeNull();
 });

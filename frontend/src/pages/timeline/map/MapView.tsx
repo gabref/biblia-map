@@ -243,7 +243,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
                {legend && <p className="caption">{t(`timeline.map.modCaption.${base}`)}</p>}
                <p className="caption">{t('timeline.map.scrubberCaption')}</p>
             </LegendDisclosure>}
-            <ScenePanels {...context} scene={scene} selected={selected} onPick={onPick} onSelect={onSelect} detailed={detail} showPeople={!world && base === 'old'}
+            <ScenePanels {...context} scene={scene} selected={selected} onPick={onPick} onSelect={onSelect} detailed={detail} showPeople={!world && base === 'old'} allShown={showsAll}
                onShowAll={narrow ? showsAll ? null : () => {
                   onChoice(levelChoice(2));
                   setLayers(current => new Set(current).add('people'));
@@ -257,7 +257,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
       </div>
       {!enlarged && <aside className="map-side" aria-label={t('timeline.map.layers')}>
          <TimelineFilters count={filterCount}><section className="map-panel map-filters"><h2>{t('timeline.map.peopleToShow')}</h2>
-            <small>{t('timeline.map.picker.count', { shown: visible.size, total: people.length })}</small>
+            <small>{t('timeline.map.filterCount', { shown: visible.size, total: people.length })}</small>
             <LevelButtons choice={choice} onChange={onChoice} />
             <button aria-haspopup="dialog" onClick={() => setChoosing(true)}>{t('timeline.map.choosePeople')}</button>
             {(choice.extra.size > 0 || choice.hidden.size > 0) && <small>{t('timeline.map.customNote')}</small>}

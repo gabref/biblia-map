@@ -113,13 +113,29 @@
    }
    .map-well-head { padding: var(--space-2) var(--gutter-end) var(--space-2) var(--gutter-start); }
    .map-well > :not(.map-well-head, .map-stage) { margin-inline: var(--gutter-start) var(--gutter-end); }
-   .map-interaction { height: min(62dvh, 520px); border-radius: 0; }
+   /* Short enough that the time strip under it (TimeScrubber) is on the first screen with it, just above the tab bar,
+      with nothing of the bar below peeking out (Astra finding 18, design r1 m-5): the screen less the top bar, the tab
+      bar and about 304px of page title and strip. A smaller screen keeps a 192px map; the strip then sticks above the
+      tab bar (below). */
+   .map-interaction {
+      height: clamp(12rem, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - env(safe-area-inset-bottom) - 19rem), 520px);
+      border-radius: 0;
+   }
    .map-interaction > svg { height: 100%; border-radius: 0; }
    /* The tool groups are placed on the stage one by one. */
    .map-tools { display: contents; }
    .map-tools .tl-seg { position: absolute; background: none; }
    .map-base-tools { top: var(--space-2); left: var(--gutter-start); }
    .map-zoom-tools { right: var(--gutter-end); bottom: var(--space-2); flex-direction: column; flex-wrap: nowrap; }
+   /* A short stage (MapCanvas): a column of four would reach the lens at the top right, so they make a row. */
+   .map-stage--short .map-zoom-tools { flex-direction: row; }
+   .map-stage--short .map-route-legend { bottom: calc(var(--space-2) * 2 + var(--tap-min)); }
+   /* Long place names extend down the left edge. Keep the map beside them available to pan and
+      reset under the close button, above the zoom row. */
+   .map-stage--short .map-lens-head { align-items: flex-start; gap: 2px; max-height: calc(var(--tap-min) + 6px); }
+   .map-stage--short .map-lens-title { line-height: 13px; background: var(--surface); }
+   .map-stage--short .map-lens-actions { gap: var(--space-1); }
+   .map-stage--short .map-lens-reset { left: auto; right: 3px; bottom: calc(var(--tap-min) + var(--space-2)); }
    .map-page .map-tools button { background: var(--surface); border-radius: var(--radius-sm); }
    .map-page .map-zoom-tools button {
       display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min); padding: 0; font-size: var(--text-lg);
@@ -137,14 +153,41 @@
 }
 /* Year controls (TimeScrubber: MAP_PHONE or narrow): the year and its period, then Play and the steps, then the bar at 1:1. */
 @media (width < 900px), (orientation: landscape) and (max-height: 500px) and (width < 1100px) {
-   .map-year-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
-   .map-year { font-size: var(--text-2xl); line-height: var(--leading-tight); }
+   /* The strip (Astra finding 18): Play, the year over its period, then −5 and +5, in one row right under the map. When
+      the screen is too short for it to be there on the first screen (a small phone, a phone held sideways), it sticks
+      above the tab bar while the map is on screen (review r1 I-3). */
+   .map-time-strip {
+      position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: var(--z-sticky);
+      display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+   }
+   .map-time-strip button {
+      display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px;
+      min-width: var(--tap-min); min-height: var(--tap-min);
+   }
+   .map-year-row { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: var(--leading-tight); }
+   .map-year-row > span { overflow: hidden; color: var(--ink-2); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+   .map-year { font-size: var(--text-xl); line-height: var(--leading-tight); white-space: nowrap; }
    .map-slider { height: 64px; }
    .map-slider text { font-size: var(--text-2xs); }
+}
+/* Under 390px a four-digit year and "Pause" do not both fit: Play and Pause show their icon only, the word stays their
+   name (review r2 m-1). */
+@media (max-width: 389px) {
+   .map-time-strip .map-play-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* A phone held sideways: leave a strip of page to scroll by (design 1.8). Not a short desktop window. */
 @media (orientation: landscape) and (max-height: 500px) and (width < 1100px) {
    .map-interaction { height: min(62dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 4rem)); }
+   /* The page title takes most of a sideways screen, and from 900px the map starts below it: the strip is fixed above
+      the tab bar at the bottom left, clear of the zoom row at the bottom right of the map, so it is on the first screen
+      (review r2 I-2). */
+   .map-time-strip {
+      position: fixed; left: var(--gutter-start); right: auto; max-width: calc(100% - var(--gutter-start) - var(--gutter-end));
+      bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-2));
+   }
+   /* The footer follows the map's main surface. Leave room after its links for the fixed strip. */
+   .main-surface:has(.map-time-strip) + .mobile-credit { margin-bottom: calc(var(--tap-min) + var(--space-8)); }
    /* The stage is too short for a column of four: the zoom tools make a row at the bottom right. */
    .map-zoom-tools { flex-direction: row; }
    .map-crumb { right: auto; }

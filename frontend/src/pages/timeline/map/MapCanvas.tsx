@@ -41,6 +41,8 @@ export interface MapCanvasProps {
  * sideways (1.8). The sideways branch stops at the desktop band: a short desktop window (1280x480) keeps the 900x560 stage.
  */
 export const MAP_PHONE = '(max-width: 760px), (orientation: landscape) and (max-height: 500px) and (width < 1100px)';
+/** A measured stage lower than this (CSS px) puts the zoom tools in a row: a column of four would reach the lens. */
+const SHORT_STAGE = 280;
 /** Double tap: two touch taps within this time and distance zoom in by two wheel steps. */
 const DOUBLE_TAP_MS = 300, DOUBLE_TAP_PX = 24, DOUBLE_TAP_ZOOM = 1.5625;
 
@@ -359,7 +361,8 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
          {props.enlarged && ' · ' + t('timeline.map.view.enlarged') + ' · ' + formatYear(year, locale)}</span>
          {/* On a phone the stage already takes the screen: "Enlarge" would only hide the panels below. */}
          {props.onEnlarge && !phone && <button onClick={props.onEnlarge}>{t(props.enlarged ? 'timeline.map.reduce' : 'timeline.map.enlarge')}</button>}</div>
-      <div className="map-stage" ref={container} style={labelScale > 1 ? { '--map-label-scale': labelScale } as React.CSSProperties : undefined}><div className="map-interaction" tabIndex={0} role="group" aria-label={t('timeline.map.canvasLabel')}
+      {/* A short phone stage (a small or sideways phone): the zoom tools make a row, clear of the lens (review r1 I-2). */}
+      <div className={measured && measured.h < SHORT_STAGE ? 'map-stage map-stage--short' : 'map-stage'} ref={container} style={labelScale > 1 ? { '--map-label-scale': labelScale } as React.CSSProperties : undefined}><div className="map-interaction" tabIndex={0} role="group" aria-label={t('timeline.map.canvasLabel')}
          ref={element => { surface.current = element; if (props.focusRef) props.focusRef.current = element; }}
          onKeyDown={event => {
             const delta: Record<string, Position> = { ArrowLeft: [ -40, 0 ], ArrowRight: [ 40, 0 ], ArrowUp: [ 0, 40 ], ArrowDown: [ 0, -40 ] };

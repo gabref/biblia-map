@@ -13,6 +13,9 @@ test('wheel zooms the map in place and scrubs the year on the time bar', async (
    await expect(page.getByText('Zoom 80% of the start view')).toBeVisible();
    expect(await page.evaluate(() => window.scrollY)).toBe(top);
    const slider = page.getByRole('slider', { name: 'Year' });
+   // In the middle of the screen: at its bottom edge the tab bar (and on a phone the time strip stuck above it) would
+   // take the wheel. Instant, so the pointer lands where the bar ends up.
+   await slider.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
    await slider.hover();
    await page.mouse.wheel(0, 100);
    await expect.poll(async () => Number(await slider.getAttribute('aria-valuenow'))).toBeGreaterThan(-600);
@@ -137,9 +140,22 @@ test('touch tablet: main and lens labels stay at least 11px and lens buttons hav
 test.describe('phone', () => {
    test.skip(({ isMobile }) => !isMobile, 'phone layout');
 
-   test('a maximised lens leaves every map tool and its own controls in reach', async ({ page }) => {
+   function unobscured(el: Element) {
+      const box = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+   }
+
+   for (const size of [ null, { width: 375, height: 667 }, { width: 360, height: 640 }, { width: 360, height: 600 } ]) test(`a maximised lens leaves every map tool and its own controls in reach${size ? ` at ${size.width}x${size.height}` : ''}`, async ({ page }) => {
+      if (size) await page.setViewportSize(size);
+      // The full name of Samaria wraps above the magnification on small phones. The fixture lacks this region.
+      if (size?.width === 360) await page.unroute('**/generated/timeline/**');
       await gotoReady(page, '/timeline/map?year=-600');
       await page.locator('.map-interaction').scrollIntoViewIfNeeded();
+      // The closed lens's button and the zoom tools do not overlap, even on a short stage (review r1 I-2).
+      const show = (await page.getByRole('button', { name: 'Show the lens' }).boundingBox())!;
+      const zoom = (await page.getByRole('group', { name: 'Map zoom' }).boundingBox())!;
+      expect(show.x + show.width <= zoom.x || zoom.x + zoom.width <= show.x
+         || show.y + show.height <= zoom.y || zoom.y + zoom.height <= show.y).toBe(true);
       await page.getByRole('button', { name: 'Show the lens' }).click();
       const max = page.getByRole('button', { name: 'Maximise the lens' });
       const close = page.getByRole('button', { name: 'Close the lens' });
@@ -162,12 +178,42 @@ test.describe('phone', () => {
          expect(hit).toBe(await tool.getAttribute('aria-label') ?? await tool.textContent());
       }
       // The lens's own controls stay reachable too.
-      for (const name of [ 'Restore the lens', 'Close the lens' ]) {
-         const box = (await page.getByRole('button', { name }).boundingBox())!;
-         const hit = await page.evaluate(([ x, y ]) => document.elementFromPoint(x, y)?.closest('button')?.getAttribute('aria-label'),
-            [ box.x + box.width / 2, box.y + box.height / 2 ]);
-         expect(hit).toBe(name);
+      async function lensInReach(names: string[]) {
+         for (const name of names) {
+            const box = (await page.getByRole('button', { name }).boundingBox())!;
+            const hit = await page.evaluate(([ x, y ]) => document.elementFromPoint(x, y)?.closest('button')?.getAttribute('aria-label'),
+               [ box.x + box.width / 2, box.y + box.height / 2 ]);
+            expect(hit, name).toBe(name);
+         }
       }
+      await lensInReach([ 'Restore the lens', 'Close the lens' ]);
+      // Panned, the lens shows its "back to the Bible lands" button: in reach too, maximised or not, and the zoom tools
+      // with it (review r2 I-1).
+      const lens = (await page.locator('.map-lens > svg').boundingBox())!;
+      await page.mouse.move(lens.x + lens.width / 2, lens.y + lens.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(lens.x + lens.width / 2 + 30, lens.y + lens.height / 2 + 20, { steps: 5 });
+      await page.mouse.up();
+      const reset = 'Bring the lens back to the Bible lands';
+      await expect(page.getByRole('button', { name: reset })).toBeVisible();
+      async function checkReadout() {
+         const caption = head.locator('.map-lens-title');
+         if (size?.width === 360) await expect(caption).toContainText('Samaria');
+         const readout = caption.locator('.map-lens-zoom');
+         await expect(readout).toHaveText(/^×\d+\.\d$/);
+         expect(await readout.evaluate(unobscured), 'magnification visible').toBe(true);
+         const label = (await caption.boundingBox())!;
+         const button = (await page.getByRole('button', { name: reset }).boundingBox())!;
+         expect(label.y + label.height <= button.y || label.x + label.width <= button.x, 'reset clears the caption').toBe(true);
+         if (size?.width === 360) expect(Math.max(label.y + label.height, button.y + button.height)).toBeLessThanOrEqual(zoom.y);
+      }
+      await lensInReach([ reset, 'Zoom in', 'Zoom out', 'Start view', 'Whole world' ]);
+      await checkReadout();
+      await page.getByRole('button', { name: 'Restore the lens' }).click();
+      await lensInReach([ reset, 'Maximise the lens', 'Close the lens', 'Zoom in', 'Zoom out', 'Start view', 'Whole world' ]);
+      await checkReadout();
+      await page.getByRole('button', { name: reset }).click();
+      await expect(page.getByRole('button', { name: reset })).toBeHidden();
    });
 
    test('draws the map full bleed at its own size, opening on the Bible lands', async ({ page }) => {
@@ -184,6 +230,66 @@ test.describe('phone', () => {
       expect(babylon.x).toBeLessThan(390);
       await expect(page.getByRole('button', { name: 'Show the lens' })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+   });
+
+   // The year, Play and the 5-year steps are on the first screen with the map, above the tab bar (Astra finding 18); on
+   // a short or sideways screen the strip sticks above the tab bar, and stays there while the map is in view (review r1 I-3).
+   for (const size of [ null, { width: 360, height: 600 }, { width: 844, height: 390 }, { width: 915, height: 412 }, { width: 932, height: 430 } ]) {
+      test(`the time strip is on the first screen and in reach${size ? ` at ${size.width}x${size.height}` : ''}`, async ({ page }) => {
+         if (size) await page.setViewportSize(size);
+         await gotoReady(page, '/timeline/map?year=-600');
+         const strip = page.locator('.map-time-strip');
+         await expect(strip.getByText('601 B.C.E.', { exact: true })).toBeVisible();
+         expect(await page.evaluate(() => window.scrollY)).toBe(0);
+         const viewport = page.viewportSize()!;
+         async function inReach(names: string[]) {
+            for (const name of names) {
+               const box = (await page.getByRole('button', { name, exact: true }).boundingBox())!;
+               expect(box.y + box.height, name).toBeLessThanOrEqual(viewport.height);
+               const hit = await page.evaluate(([ x, y ]) => {
+                  const button = document.elementFromPoint(x, y)?.closest('button');
+                  return button?.getAttribute('aria-label') ?? button?.textContent;
+               }, [ box.x + box.width / 2, box.y + box.height / 2 ]);
+               expect(hit, name).toBe(name);
+            }
+         }
+         const strips = [ 'Play', 'Back 5 years', 'Forward 5 years' ];
+         if (!size || size.height >= 600) {
+            // Portrait: the map is on the first screen too, the strip right under it.
+            const stage = (await page.locator('.map-interaction').boundingBox())!;
+            expect(stage.y).toBeLessThan(viewport.height / 2);
+            const top = (await strip.boundingBox())!.y;
+            expect(top).toBeGreaterThan(stage.y + stage.height - (size ? 12 : 1));
+         }
+         await inReach(strips);
+         // Each strip button is at least 44px wide (review r1 m-4).
+         for (const name of strips) expect((await page.getByRole('button', { name, exact: true }).boundingBox())!.width).toBeGreaterThanOrEqual(44);
+         // With the map in view the strip and every map tool are in reach together.
+         await page.evaluate(() => document.querySelector('.map-well')!.scrollIntoView({ block: 'start', behavior: 'instant' }));
+         await inReach([ ...strips, 'Zoom in', 'Zoom out', 'Start view', 'Whole world' ]);
+         await strip.getByRole('button', { name: 'Forward 5 years' }).click();
+         await expect(strip.getByText('596 B.C.E.', { exact: true })).toBeVisible();
+         if (viewport.width > viewport.height) {
+            // At maximum scroll the fixed strip must leave every footer link tappable.
+            await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+            const links = page.locator('.mobile-credit').getByRole('link');
+            await expect(links).toHaveCount(4);
+            for (const link of await links.all()) expect(await link.evaluate(unobscured), await link.innerText()).toBe(true);
+         }
+      });
+   }
+
+   test('while playing at 360px a four-digit year stays clear of the steps (review r2 m-1)', async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 600 });
+      await gotoReady(page, '/timeline/map?year=-4025');
+      const strip = page.locator('.map-time-strip');
+      await strip.getByRole('button', { name: 'Play' }).click();
+      const pause = strip.getByRole('button', { name: 'Pause' });
+      await expect(pause).toBeVisible();
+      const [ year, back ] = await Promise.all([ strip.locator('.map-year').boundingBox(), strip.getByRole('button', { name: 'Back 5 years' }).boundingBox() ]);
+      await pause.click();
+      expect(year!.x + year!.width).toBeLessThanOrEqual(back!.x);
+      expect((await strip.locator('.map-year').textContent())!).toMatch(/^\d{4} B\.C\.E\.$/);
    });
 
    test('a tap on a place opens the selection sheet; closing it returns focus to the map', async ({ page }) => {

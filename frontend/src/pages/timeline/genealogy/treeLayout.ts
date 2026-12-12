@@ -53,6 +53,28 @@ export function relatives(people: People, selected: string, direction: 'anc' | '
    return seen;
 }
 
+/** The person's recorded parents, spouses and children (direct links only, not remote ancestors or descendants). */
+export function immediateFamily(people: People, id: string): Set<string> {
+   const person = people.get(id);
+   const family = new Set<string>();
+   if (!person) return family;
+   for (const { person: other } of [...person.parents, ...person.children]) if (people.has(other)) family.add(other);
+   for (const other of person.spouses) if (people.has(other)) family.add(other);
+   family.delete(id);
+   return family;
+}
+
+/**
+ * Which way "Light up" starts for a person (review #3): their ancestors, unless none are recorded and some descendants
+ * are, then their descendants (Ruth). A direction the student chose stays.
+ */
+export function startHighlight(people: People, id: string): Highlight {
+   const person = people.get(id);
+   if (!person) return 'anc';
+   const up = person.parents.length + person.ancestors.length, down = person.children.length + person.descendants.length;
+   return !up && down ? 'desc' : 'anc';
+}
+
 function parentEdges(p: Person, child: string, previous?: Edge): Edge[] {
    const run = previous ? [...previous.run, p.id] : [];
    return [...p.parents, ...p.ancestors].map((link, i) => ({
@@ -253,7 +275,11 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
 export function treeLayout(people: People, options: Options): TreeLayout {
    const { selected, level, line, highlight, open, locale = 'en' } = options;
    const path = new Set(line?.path);
-   const basic = (id: string) => id === selected || id === line?.from || id === line?.to || rank[people.get(id)!.importance] <= level;
+   // The selected person's own parents, spouses and children are always shown, whatever the level (review #3: Ruth's
+   // son Obed and first husband Mahlon are "minor"). Further relatives follow the level.
+   const family = immediateFamily(people, selected);
+   const basic = (id: string) => id === selected || family.has(id) || id === line?.from || id === line?.to ||
+      rank[people.get(id)!.importance] <= level;
    const visible = (id: string) => basic(id) || open.has(id);
    const edges = connections(people, visible, line);
    const up = byEndpoint(edges, 'to'), down = byEndpoint(edges, 'from');
@@ -440,14 +466,34 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
          const all = inside(nodes, x, y), miss = Math.abs(sx - ax) + Math.abs(sy - ay);
          if (count > best.count || all > best.all || (all === best.all && miss < best.miss)) best = { count, all, miss, x, y };
       }
-      return { x: best.x, y: best.y, k };
+      return { x: best.x, y: clearEdges(nodes, target, size, k, best.x, best.y), k };
    }
    const x = size.w / 2 - target.x * k;
    // A name is drawn to the right of its dot: a person just off the left edge still shows theirs.
    const band = nodes.filter(node => node.x * k + x >= -OPEN_LABEL && node.x * k + x <= size.w);
    const top = Math.min(target.y, ...band.map(node => node.y));
    const y = Math.min(size.h / 2 - target.y * k, OPEN_TOP - top * k);
-   return { x, y, k };
+   return { x, y: clearEdges(nodes, target, size, k, x, y), k };
+}
+
+/** Rows are this far apart (`treeLayout`'s rowH): half of it moves the rows off a box edge. */
+const ROW = 28;
+/**
+ * The opening view's vertical offset, moved half a row when a dot in the box's width sits on its top or bottom edge
+ * (within 6px). Such a person is both in the box and out of it: no room for a name, and no room for the stub that
+ * names a parent beyond the edge (Ruth at 1440 × 900: the box is 27 rows tall and her place at a third of it put
+ * Peleg on the top edge and Amon on the bottom one). The way that clears both edges and keeps the person in wins.
+ */
+function clearEdges(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
+   k: number, x: number, y: number): number {
+   // (Zoomed out, every edge has a row near it and names are sparse: nothing to gain.)
+   if (ROW * k < 20) return y;
+   const across = nodes.filter(n => n.x * k + x >= -OPEN_LABEL && n.x * k + x <= size.w);
+   const onEdge = (v: number) => across.some(n => [0, size.h].some(edge => Math.abs(n.y * k + v - edge) < 6));
+   if (!onEdge(y)) return y;
+   const half = ROW * k / 2;
+   const inside = (v: number) => target.y * k + v >= OPEN_TOP / 2 && target.y * k + v <= size.h - OPEN_TOP / 2;
+   return [y + half, y - half].find(v => !onEdge(v) && inside(v)) ?? [y + half, y - half].find(inside) ?? y;
 }
 
 /**
@@ -501,10 +547,11 @@ export function twinRuns(pills: readonly Pick<TreePill, 'id' | 'parent' | 'child
 
 /**
  * Filters that differ from the view's defaults (design §4.1.1): Show ≠ "Main and secondary",
- * Light up ≠ "Ancestors", any opened hidden generations (1), and the "Verified only" set (1).
+ * Light up ≠ the person's starting direction (`start`, see `startHighlight`), any opened hidden generations (1), and
+ * the "Verified only" set (1).
  */
-export function filterCount({ level, highlight, open, checked }: {
-   level: Level; highlight: Highlight; open: ReadonlySet<string>; checked: boolean;
+export function filterCount({ level, highlight, open, checked, start = 'anc' }: {
+   level: Level; highlight: Highlight; open: ReadonlySet<string>; checked: boolean; start?: Highlight;
 }): number {
-   return Number(level !== 1) + Number(highlight !== 'anc') + Number(open.size > 0) + Number(checked);
+   return Number(level !== 1) + Number(highlight !== start) + Number(open.size > 0) + Number(checked);
 }

@@ -206,8 +206,6 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
          <button type="button" aria-label={t('verse.graph.zoomIn')} disabled={k >= max} onClick={zoomIn}>+</button>
          <button type="button" onClick={wholeTree}>{t('timeline.genealogy.wholeTree')}</button>
          <button type="button" onClick={centre}>{t('timeline.genealogy.centre')}</button>
-         {/* Narrow, the hint is in "About this view" (design §4.1). */}
-         {!narrow && <span className="caption">{t('timeline.genealogy.hint')}</span>}
       </div>}
       {/* A short opening band: the box shrinks to it, never under MIN_BOX (review I-9, prototype hv). */}
       <div className="gen-well"><div className="gen-viewport" ref={bind} tabIndex={0} role="region" aria-label={t('timeline.genealogy.title')}
@@ -344,7 +342,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       <LegendDisclosure><div className="gen-legend">{legend.map(key => <span key={key}>
          <i aria-hidden="true" className={cx('gen-sample', (key === 'legal' || key === 'gapLegal') && 'gen-legal')}>
             {(key === 'gapBlood' || key === 'gapLegal') && <b>⋯</b>}</i>{t(`timeline.genealogy.legend.${key}`)}</span>)}</div></LegendDisclosure>
-      <p className="caption">{t('timeline.genealogy.caption')}</p>
+      {/* The gestures, with the key under the tree (review #15); narrow, they are in "About this view" (design §4.1). */}
+      <p className="caption">{t('timeline.genealogy.caption')}{!narrow && <> {t('timeline.genealogy.hint')}</>}</p>
       <FamilyTable layout={layout} summary={summary} />
    </>;
 }

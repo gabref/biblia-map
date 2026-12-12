@@ -33,8 +33,11 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
       [...p.parents, ...p.ancestors].some(link => link.kind === 'legal')), [people]);
    const runs = pills.map(pill => ({ pill, text: pill.listText ?? pill.title, label: pill.title }));
    const closeOpened = open.size > 0 && <button type="button" onClick={onCloseOpened}>{t('timeline.genealogy.closeOpened')}</button>;
+   // What the label says (review #5): the people in the generations listed (hidden, or opened from the list), each
+   // counted once; it used to count the runs.
+   const hiddenPeople = new Set(pills.flatMap(p => p.run)).size;
    // Closed by default on every screen (G-1): the list grows with the data and would push the tree down the page.
-   const hidden = runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: runs.length })}>
+   const hidden = runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: hiddenPeople })}>
       <HiddenRuns runs={runs} toggleRun={toggleRun} />
    </Disclosure>;
    const levels = <div className="tl-seg">{(['main', 'secondary', 'all'] as const).map((key, i) =>
@@ -46,18 +49,16 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
       <button type="button" key={h} aria-pressed={!line && highlight === h} onClick={() => onHighlight(h)}>
          {t(`timeline.genealogy.hl.${h}`)}</button>)}</div>;
    const count = <span className="gen-count">{t('timeline.genealogy.count', { count: shown })}</span>;
-   const cases = <Disclosure label={t('timeline.genealogy.cases')}>
-      <div className="gen-cases"><div><h3>{t('timeline.genealogy.cases.lines')}</h3>
+   const caseLists = <div className="gen-cases"><div><h3>{t('timeline.genealogy.cases.lines')}</h3>
          <div className="tl-seg">{lineages.map(l => <button type="button" key={l.id} aria-pressed={line?.id === l.id}
             onClick={() => setViewParams({ line: l.id, sel: l.to })}>{txt(l.title, locale)}</button>)}</div></div>
-         <div><h3>{t('timeline.genealogy.cases.legal')}</h3><div className="tl-seg">
-            {(more ? legal : legal.slice(0, 6)).map(p => <button type="button" key={p.id} aria-pressed={!line && p.id === selected}
-               onClick={() => select(p.id)}>{txt(p.name, locale)}</button>)}
-            {legal.length > 6 && <button type="button" aria-expanded={more} onClick={() => setMore(!more)}>
-               {more ? t('timeline.genealogy.fewer') : t('timeline.genealogy.more', { count: legal.length - 6 })}</button>}
-         </div></div>
-      </div>
-   </Disclosure>;
+      <div><h3>{t('timeline.genealogy.cases.legal')}</h3><div className="tl-seg">
+         {(more ? legal : legal.slice(0, 6)).map(p => <button type="button" key={p.id} aria-pressed={!line && p.id === selected}
+            onClick={() => select(p.id)}>{txt(p.name, locale)}</button>)}
+         {legal.length > 6 && <button type="button" aria-expanded={more} onClick={() => setMore(!more)}>
+            {more ? t('timeline.genealogy.fewer') : t('timeline.genealogy.more', { count: legal.length - 6 })}</button>}
+      </div></div>
+   </div>;
    if (narrow) return <>
       <FilterGroup title={t('timeline.genealogy.show')}>
          {levels}
@@ -65,25 +66,89 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
          {hidden}
       </FilterGroup>
       <FilterGroup title={t('timeline.genealogy.lightUp')}>{lightUp}</FilterGroup>
-      {cases}
+      <Disclosure label={t('timeline.genealogy.cases')}>{caseLists}</Disclosure>
       {count}
    </>;
+   // From 900px (review #15): "Light up" and the count stay in one line; who is shown, the hidden generations and the
+   // cases to check fold into one closed "More filters", with the level it is set to beside its label.
    return <section className="panel gen-filters">
       <div className="gen-filter-row">
-         <Disclosure label={t('timeline.genealogy.show')} defaultOpen>
-            {levels}
-            {hidden && <div className="gen-hidden">{hidden}</div>}
-         </Disclosure>
-         <Disclosure label={t('timeline.genealogy.lightUp')} defaultOpen>{lightUp}</Disclosure>
+         <FilterGroup title={t('timeline.genealogy.lightUp')} inline>{lightUp}</FilterGroup>
          {count}
+         <Disclosure label={t('timeline.genealogy.moreFilters')}
+            summary={<span className="gen-filter-summary"> · {t(`timeline.genealogy.level.${(['main', 'secondary', 'all'] as const)[level]}`)}
+               {open.size > 0 && <> · {t('timeline.genealogy.openedCount', { count: open.size })}</>}</span>}>
+            <div className="gen-more-filters">
+               <FilterGroup title={t('timeline.genealogy.show')}>{levels}{hidden && <div className="gen-hidden">{hidden}</div>}</FilterGroup>
+               <FilterGroup title={t('timeline.genealogy.cases')}>{caseLists}</FilterGroup>
+            </div>
+         </Disclosure>
       </div>
-      {cases}
    </section>;
 }
 
-function FilterGroup({ title, children }: { title: string; children: React.ReactNode }): React.ReactElement {
+function FilterGroup({ title, children, inline }: { title: string; children: React.ReactNode; inline?: boolean }): React.ReactElement {
    const id = useId();
-   return <section className="gen-filter-group" aria-labelledby={id}><h3 id={id}>{title}</h3>{children}</section>;
+   return <section className={cx('gen-filter-group', inline && 'gen-filter-inline')} aria-labelledby={id}><h3 id={id}>{title}</h3>{children}</section>;
+}
+
+export interface PersonChoice { id: string; label: string; key: string }
+/**
+ * Everyone loaded, by name, for the person select and search (review #14). A name several people share gets the
+ * person's dates, else their first recorded parent ("Eber · son of Shelah"), so the list tells them apart.
+ */
+export function usePersonChoices(people: People): PersonChoice[] {
+   const t = useT(), locale = useLocale();
+   return useMemo(() => {
+      const named = [...people.values()].map(p => ({ p, name: txt(p.name, locale) }));
+      const uses = new Map<string, number>();
+      for (const { name } of named) uses.set(name, (uses.get(name) ?? 0) + 1);
+      const collator = new Intl.Collator(locale, { sensitivity: 'base' });
+      return named.map(({ p, name }) => {
+         let label = name;
+         if ((uses.get(name) ?? 0) > 1) {
+            const parent = p.parents.map(link => people.get(link.person)).find(Boolean);
+            const relation = p.sex === 'female' ? 'daughterOf' : p.sex === 'male' ? 'sonOf' : 'childOf';
+            const hint = p.born || p.died ? formatDated({ from: p.born, to: p.died }, locale) :
+               parent ? t(`timeline.genealogy.pick.${relation}`, { name: txt(parent.name, locale) }) : '';
+            if (hint) label += ' · ' + hint;
+         }
+         return { id: p.id, label, key: fold(label) };
+      }).sort((a, b) => collator.compare(a.label, b.label));
+   }, [people, locale, t]);
+}
+
+/** A search over everyone loaded (review #14): up to eight matches under the field; Enter takes the first. */
+export function PersonSearch({ choices, select }: { choices: readonly PersonChoice[]; select(id: string): void }): React.ReactElement {
+   const t = useT();
+   const [query, setQuery] = useState('');
+   const listId = useId();
+   const needle = fold(query.trim());
+   const found = useMemo(() => {
+      if (!needle) return [];
+      // Names that start with the text first, then the ones that contain it.
+      const starts = choices.filter(c => c.key.startsWith(needle)), within = choices.filter(c => !c.key.startsWith(needle) && c.key.includes(needle));
+      return [...starts, ...within];
+   }, [choices, needle]);
+   function pick(id: string) {
+      select(id);
+      setQuery('');
+   }
+   return <div className="gen-person-search">
+      <input type="search" className="ui-input" value={query} placeholder={t('timeline.genealogy.findPerson')}
+         aria-label={t('timeline.genealogy.findPerson')} aria-controls={listId} onChange={event => setQuery(event.target.value)}
+         onKeyDown={event => {
+            if (event.key === 'Enter' && found.length) { event.preventDefault(); pick(found[0].id); }
+            if (event.key === 'Escape' && query) { event.preventDefault(); setQuery(''); }
+         }} />
+      <p className="visually-hidden" role="status">{!needle ? '' : found.length ?
+         t('timeline.genealogy.hiddenMatches', { count: found.length }) : t('timeline.genealogy.hiddenNoMatch')}</p>
+      <div id={listId} className="gen-person-results" hidden={!needle}>
+         {needle && !found.length && <p className="gen-run-empty">{t('timeline.genealogy.hiddenNoMatch')}</p>}
+         {found.slice(0, 8).map(c => <button type="button" key={c.id} onClick={() => pick(c.id)}>{c.label}</button>)}
+         {found.length > 8 && <p className="gen-run-empty">{t('timeline.genealogy.moreMatches', { count: found.length - 8 })}</p>}
+      </div>
+   </div>;
 }
 
 /** Folded for comparison: case and accents do not matter in the search. */
@@ -152,26 +217,28 @@ export function GenealogyPanels({ store, people, person, params, counts, select 
    const onTimeline = !!(person.born || person.died || person.periods.length);
    const index = store.researchIndex();
    const ties = [...person.parents, ...person.children, ...person.relations].filter(link => link.label && people.has(link.person));
+   const dates = person.born || person.died ? formatDated({ from: person.born, to: person.died }, locale) : t('timeline.genealogy.noDates');
+   const research = index?.byEntry[person.id]?.length;
+   // The person's own family first, then our research (one quiet line when there is none), links and sources (review #13).
    return <aside className="gen-side">
       <section className="panel gen-card" aria-label={t('timeline.genealogy.selected')}>
          <p className="eyebrow">{t('timeline.genealogy.selected')}</p>
          <h2><i className="gen-dot" style={{ backgroundColor: paletteVar(person.color) }} />{name}</h2>
-         <p>{formatDated({ from: person.born, to: person.died }, locale)} · {t(`timeline.genealogy.importance.${person.importance}`)}</p>
+         <p>{dates}</p>
          <p>{t('timeline.genealogy.stats', { anc: counts.anc, desc: counts.desc })}</p>
          <ReviewMark review={person.review} /><UnverifiedLinksNote count={person.unverifiedLinks} />
-         {!index ? <Skeleton lines={1} /> : index.byEntry[person.id]?.length ?
-            <ResearchCards store={store} id={person.id} params={params} /> :
-            <div className="tl-no-research"><h3>{t('timeline.genealogy.resTitle')}</h3><p>{t('timeline.genealogy.noRes', { name })}</p></div>}
+         <KinRows direct={person.parents} distant={person.ancestors} up {...{ people, select }} />
+         {person.spouses.length > 0 && <div className="gen-kin"><h3>{t('timeline.genealogy.spouse')}</h3><div className="tl-seg">
+            {person.spouses.map(id => <button type="button" key={id} onClick={() => select(id)}>{txt(people.get(id)?.name, locale)}</button>)}
+         </div></div>}
+         <KinRows direct={person.children} distant={person.descendants} up={false} {...{ people, select }} />
+         {!index ? <Skeleton lines={1} /> : research ? <ResearchCards store={store} id={person.id} params={params} /> :
+            <p className="gen-no-research">{t('timeline.genealogy.noResLine', { name })}</p>}
          <div className="tl-row-links">
             {onTimeline ? <AppLink href={timelineHref('regions', params, [['sel', person.id]])}>{t('timeline.genealogy.seeInTimeline')}</AppLink> :
                <span className="caption">{t('timeline.genealogy.notInTimeline')}</span>}
             <AppLink href={researchHref(undefined, params)}>{t('timeline.genealogy.allResearch')}</AppLink>
          </div>
-         <KinRows direct={person.parents} distant={person.ancestors} up {...{ people, select }} />
-         {person.spouses.length > 0 && <div><h3>{t('timeline.genealogy.spouse')}</h3><div className="tl-seg">
-            {person.spouses.map(id => <button type="button" key={id} onClick={() => select(id)}>{txt(people.get(id)?.name, locale)}</button>)}
-         </div></div>}
-         <KinRows direct={person.children} distant={person.descendants} up={false} {...{ people, select }} />
          <Disclosure label={t('timeline.entry.sources')}>
             <EntryCard store={store} entry={{ kind: 'person', row: person }} params={params} headingLevel={3} />
          </Disclosure>

@@ -15,9 +15,9 @@ import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
-import { GenealogyFilters, GenealogyPanels } from './GenealogyPanels';
+import { GenealogyFilters, GenealogyPanels, PersonSearch, usePersonChoices } from './GenealogyPanels';
 import { TreeCanvas } from './TreeCanvas';
-import { filterCount, relatives, treeLayout, type Highlight, type Level, type TreePill } from './treeLayout';
+import { filterCount, relatives, startHighlight, treeLayout, type Highlight, type Level, type TreePill } from './treeLayout';
 import './genealogy.css';
 
 export function GenealogyView(_props: TimelineViewProps): React.ReactElement {
@@ -38,7 +38,8 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
    const narrow = useTimelineNarrow();
    const sel = useViewParam('sel'), lineId = useViewParam('line');
    const [level, setLevel] = useState<Level>(1);
-   const [highlight, setHighlight] = useState<Highlight>('anc');
+   // null: the student has not chosen a direction, so it follows the person (`startHighlight`, review #3).
+   const [chosen, setHighlight] = useState<Highlight | null>(null);
    const [open, setOpen] = useState(new Set<string>());
    const [sheet, setSheet] = useState(false);
    const viewport = useRef<HTMLDivElement | null>(null);
@@ -50,6 +51,9 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
    const person = sel ? (selectedEntry?.kind === 'person' ? selectedEntry.row : null) :
       people.get(line?.to ?? 'jesus') ?? people.values().next().value;
    const selected = person?.id ?? '';
+   const start = useMemo(() => startHighlight(people, selected), [people, selected]);
+   const highlight = chosen ?? start;
+   const choices = usePersonChoices(people);
    // treeLayout translates its labels: `t` renews when a dictionary part arrives late, so those labels refresh too
    // (final review m-7).
    const layout = useMemo(() => treeLayout(people, { selected, level, highlight, open, line, locale }),
@@ -83,7 +87,7 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
    // On touch there is no double click on the name: the sheet closes the generations opened below this person.
    const closeRuns = layout.runs.filter(p => p.kind === 'close' && p.child === person.id);
    return <div className="gen-page">
-      <TimelineFilters count={filterCount({ level, highlight, open, checked: store.set === 'checked' })}>
+      <TimelineFilters count={filterCount({ level, highlight, open, checked: store.set === 'checked', start })}>
          <GenealogyFilters narrow={narrow} people={people} level={level} onLevel={next => { setLevel(next); setOpen(new Set()); }}
             open={open} onCloseOpened={() => setOpen(new Set())} pills={layout.runs} toggleRun={toggleRun}
             highlight={highlight} onHighlight={next => { setHighlight(next); setViewParams({ line: null }); }}
@@ -91,9 +95,11 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
       </TimelineFilters>
       <div className="gen-columns"><div className="gen-main">
          <div className="gen-strip">
+            {/* Everyone loaded, not only the people shown (review #14): a person filtered out by the level still opens. */}
             <select aria-label={t('timeline.genealogy.selected')} value={selected} onChange={event => select(event.target.value)}>
-               {layout.nodes.map(n => <option key={n.id} value={n.id}>{txt(n.person.name, locale)}</option>)}
+               {choices.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
             </select>
+            <PersonSearch choices={choices} select={select} />
             <span>{line ? t('timeline.genealogy.lineNote.line', { title: txt(line.title, locale) }) : t(`timeline.genealogy.lineNote.${highlight}`)}</span>
             {line && <><ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} /></>}
          </div>

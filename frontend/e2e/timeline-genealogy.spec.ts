@@ -262,7 +262,8 @@ test('real data: the opened phone tree names Jesus’s off-screen parent at his 
 });
 
 for (const [id, person, openText, closeText] of [
-   ['jacob', 'Benjamin', '+4 / +5', '−4 / −5'],
+   // (Rachel, Jacob's wife, is always shown now (review #3): the merged runs from Terah end at her, not Benjamin.)
+   ['jacob', 'Rachel', '+3 / +4', '−3 / −4'],
    ['jesus', 'Mary', '+18', '−18'],
 ] as const) test(`real data: ${id} stays fixed when the ${person} pill opens and closes`, async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
@@ -437,6 +438,18 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
    }
    if (id === 'moses' && !await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
       const maacah = dotFor(canvas, 'Maacah (wife of David)'), uriah = dotFor(canvas, 'Uriah (the Hittite)');
+      const frame = (await canvas.locator('svg').boundingBox())!;
+      const dot = await maacah.boundingBox();
+      if (!dot || dot.x > frame.x + frame.width) {
+         // Moses's own wife and sons are always shown now (review #3), which moves this opening: Maacah's dot is the
+         // one just past the right edge. Her name shows only when at least half of it is in the box (no fragments).
+         const text = maacah.locator('..').locator('text');
+         if (await text.count()) {
+            const t = (await text.boundingBox())!;
+            expect(frame.x + frame.width - t.x).toBeGreaterThanOrEqual(t.width / 2);
+         }
+         return;
+      }
       await expect(maacah.locator('..').locator('text')).toHaveText(/^Maacah/);
       const label = uriah.locator('..').locator('text');
       // His dot is just past the right edge: a name less than half inside the box is not drawn, and Bath-sheba's
@@ -588,7 +601,10 @@ test('real data: a pinch on the largest tree only transforms the live drawing un
    await page.getByRole('button', { name: /filters/i }).click();
    await page.getByRole('button', { name: 'All', exact: true }).click();
    await page.getByRole('button', { name: 'Done', exact: true }).click();
-   await expect(page.locator('.gen-strip select option')).toHaveCount(1819);
+   // The select lists everyone loaded (review #14), so it no longer counts the people shown: the count in the sheet does.
+   await page.getByRole('button', { name: 'Filters, 1 active' }).click();
+   await expect(page.locator('.gen-count')).toHaveText(/^1,819 people shown$/);
+   await page.getByRole('button', { name: 'Done', exact: true }).click();
    const canvas = page.locator('.gen-viewport'), layer = canvas.locator('[data-tree-drawing]');
    await scrollTreeSection(canvas, true);
    await page.evaluate(() => document.fonts.ready);

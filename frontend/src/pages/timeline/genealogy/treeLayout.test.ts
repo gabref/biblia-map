@@ -3,7 +3,7 @@ import { core } from '../../../timeline/__fixtures__/all/core';
 import { minorPeople, people as majorPeople } from '../../../timeline/__fixtures__/all/people';
 import { drawTree } from './treeDrawing';
 import type { Person } from '../../../timeline/contract';
-import { filterCount, fitZoom, limitOffset, MAX_BOX, MIN_BOX, OPEN_TOP, openHeight, openView, treeLayout, twinRuns } from './treeLayout';
+import { filterCount, fitZoom, immediateFamily, limitOffset, MAX_BOX, MIN_BOX, OPEN_TOP, openHeight, openView, startHighlight, treeLayout, twinRuns } from './treeLayout';
 
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
@@ -34,9 +34,10 @@ it('keeps a primary trunk and distinct, vertically aligned co-parent branches ac
 });
 
 it('keeps the compiled path through the second of two converging hidden branches', () => {
-   const family = pedigree({ a: [], b: ['a'], c: ['b'], d: ['b'], e: ['c', 'd'] }, ['b', 'c', 'd']);
+   // (The selection is one generation below the line's end: its own parents would always be shown.)
+   const family = pedigree({ a: [], b: ['a'], c: ['b'], d: ['b'], e: ['c', 'd'], f: ['e'] }, ['b', 'c', 'd']);
    const line = { ...core.lineages[0], from: 'a', to: 'e', path: ['a', 'b', 'd', 'e'] };
-   const opts = { ...options, level: 0, selected: 'e', line } as const;
+   const opts = { ...options, level: 0, selected: 'f', line } as const;
    const collapsed = treeLayout(family, opts);
    expect(collapsed.links.filter(e => e.lit)).toMatchObject([{ from: 'a', to: 'e' }]);
    const pill = collapsed.pills.find(p => p.kind === 'hidden' && p.run.includes('d'))!;
@@ -80,14 +81,14 @@ it('separates the qualifying trunk run from a side run into the same child', () 
 });
 
 it('deduplicates equivalent runs while retaining both descriptions, and caps long merged counts', () => {
-   const duplicate = pedigree({ child: ['hidden'], hidden: ['a', 'b'], a: [], b: [] }, ['hidden']);
-   const opts = { ...options, level: 0, selected: 'child' } as const;
+   const duplicate = pedigree({ grandchild: ['child'], child: ['hidden'], hidden: ['a', 'b'], a: [], b: [] }, ['hidden']);
+   const opts = { ...options, level: 0, selected: 'grandchild' } as const;
    const collapsed = treeLayout(duplicate, opts);
    expect(collapsed.runs).toHaveLength(2);
    expect(collapsed.pills).toMatchObject([{ label: '+1', run: ['hidden'] }]);
    for (const run of collapsed.runs) expect(collapsed.pills[0].title).toContain(run.title);
    const branches = Array.from({ length: 10 }, (_, i) => 'm' + i);
-   const many = pedigree({ child: branches, a: [], ...Object.fromEntries(branches.map(id => [id, ['a']])) }, branches);
+   const many = pedigree({ grandchild: ['child'], child: branches, a: [], ...Object.fromEntries(branches.map(id => [id, ['a']])) }, branches);
    expect(treeLayout(many, opts).pills).toMatchObject([{ label: '+10…', run: branches }]);
 });
 
@@ -161,23 +162,24 @@ it('lights exactly the compiled lineage path', () => {
 
 it('collapses, opens and closes two minor generations without losing the kind of descent', () => {
    const family = new Map<string, Person>();
-   for (const [i, id] of ['a', 'b', 'c', 'd'].entries()) {
-      family.set(id, { ...people.get('obed')!, id, importance: i === 1 || i === 2 ? 'minor' : 'major',
-         parents: i ? [{ ...people.get('obed')!.parents[0], person: 'abc'[i-1], kind: i === 2 ? 'legal' : 'blood' }] : [] });
+   // (Selected one generation below the run's end: the selection's own parents are always shown.)
+   for (const [i, id] of ['a', 'b', 'c', 'd', 'e'].entries()) {
+      family.set(id, { ...people.get('obed')!, id, importance: i === 1 || i === 2 ? 'minor' : 'major', spouses: [],
+         children: [], parents: i ? [{ ...people.get('obed')!.parents[0], person: 'abcd'[i-1], kind: i === 2 ? 'legal' : 'blood' }] : [] });
    }
-   const opts = { ...options, selected: 'd', level: 0 } as const;
+   const opts = { ...options, selected: 'e', level: 0 } as const;
    const collapsed = treeLayout(family, opts);
    const pill = collapsed.pills.find(p => p.kind === 'hidden')!;
    expect(pill.label).toBe('+2');
    expect(pill.title).toMatch(/ → .* · 2 hidden generations$/);
    expect(pill.parent).toBe('a');
    expect(new Set(pill.run)).toEqual(new Set(['b', 'c']));
-   expect(collapsed.links).toMatchObject([{ from: 'a', to: 'd', kind: 'legal' }]);
+   expect(collapsed.links).toMatchObject([{ from: 'a', to: 'd', kind: 'legal' }, { from: 'd', to: 'e', kind: 'blood' }]);
    const traced = treeLayout(family, { ...opts, line: { ...core.lineages[0], from: 'a', to: 'd', path: ['a', 'b', 'c', 'd'] } });
-   expect(traced.links).toMatchObject([{ from: 'a', to: 'd', lit: true }]);
-   expect(traced.nodes.map(n => n.id)).toEqual(['a', 'd']);
+   expect(traced.links).toMatchObject([{ from: 'a', to: 'd', lit: true }, { from: 'd', to: 'e', lit: false }]);
+   expect(traced.nodes.map(n => n.id)).toEqual(['a', 'd', 'e']);
    const expanded = treeLayout(family, { ...opts, open: new Set(pill.run) });
-   expect(expanded.nodes.map(n => n.id)).toEqual(['a', 'b', 'c', 'd']);
+   expect(expanded.nodes.map(n => n.id)).toEqual(['a', 'b', 'c', 'd', 'e']);
    expect(expanded.pills.find(p => p.kind === 'close')).toMatchObject({ run: pill.run });
 });
 
@@ -326,4 +328,34 @@ it('draws named vertical stubs only when their text fits the viewport and no equ
    expect(draw().pills).toHaveLength(1);
    expect(draw().stubs).toHaveLength(0);
    expect(draw().links.map(link => link.id)).toEqual(['merged']);
+});
+
+it('always shows the selected person’s parents, spouses and children, whatever the level (review #3)', () => {
+   const family = pedigree({ grand: [], parent: ['grand'], person: ['parent'], child: ['person'], grandchild: ['child'] },
+      ['grand', 'parent', 'child', 'grandchild']);
+   family.set('wife', { ...family.get('grand')!, id: 'wife', importance: 'minor', spouses: ['person'], parents: [], children: [] });
+   family.set('person', { ...family.get('person')!, spouses: ['wife'] });
+   expect([...immediateFamily(family, 'person')].sort()).toEqual(['child', 'parent', 'wife']);
+   const shown = treeLayout(family, { ...options, level: 0, selected: 'person' }).nodes.map(n => n.id).sort();
+   expect(shown).toEqual(['child', 'parent', 'person', 'wife']);
+});
+
+it('starts "Light up" on descendants for a person with no recorded ancestors, else on ancestors (review #3)', () => {
+   const family = pedigree({ root: [], child: ['root'], lone: [] });
+   expect(startHighlight(family, 'root')).toBe('desc');
+   expect(startHighlight(family, 'child')).toBe('anc');
+   expect(startHighlight(family, 'lone')).toBe('anc');
+   expect(filterCount({ level: 1, highlight: 'desc', open: new Set(), checked: false, start: 'desc' })).toBe(0);
+   expect(filterCount({ level: 1, highlight: 'anc', open: new Set(), checked: false, start: 'desc' })).toBe(1);
+});
+
+it('opens with no dot on the top or bottom edge of the box (a 27-row box with the person at a third)', () => {
+   const nodes = Array.from({ length: 60 }, (_, row) => ({ x: 100, y: 26 + row * 28, lit: row >= 20 }));
+   const target = nodes[20];
+   const size = { w: 700, h: 756 };
+   const view = openView(nodes, target, size, 1, 'desc');
+   const ys = nodes.map(n => n.y + view.y);
+   expect(ys.filter(y => Math.abs(y) < 6 || Math.abs(y - size.h) < 6)).toEqual([]);
+   expect(target.y + view.y).toBeGreaterThan(0);
+   expect(target.y + view.y).toBeLessThan(size.h);
 });

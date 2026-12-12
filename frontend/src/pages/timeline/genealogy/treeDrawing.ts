@@ -508,12 +508,16 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
          // The row may be blocked on both sides by pills or neighbouring names.
          // Keep the shortest label close to the dot and retry on either side (11: just above or below a
          // partner's own marriage lines).
+         // (Off its row a name first keeps clear of the family lines, as on it: Sarah under Abraham's line to Ishmael
+         // reads as if it were on that line. Only then may its halo cover them.)
          const name = shortest;
-         for (const dy of [4, -4, 7, -7, 10, -10, 11, -11]) {
+         search: for (const avoid of [true, false]) for (const dy of [4, -4, 7, -7, 10, -10, 11, -11]) {
+            overLines = !avoid;
             label = sides.map(left => labelBox(name, n.x + (left ? -dx : dx), n.y + dy,
                left ? 'end' : 'start', n.lit)).find(b => inBox(b) && free(b));
-            if (label) break;
+            if (label) break search;
          }
+         overLines = true;
          if (!label && n.lit) label = near.find(b => inBox(b) && free(b, false));
       }
       // A person just outside the box keeps a name only when at least half of it shows (no "…on" fragments).
@@ -675,22 +679,6 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       links.push(stubbed || canStub && aSeen !== bSeen || !aSeen && !bSeen ? { ...faint, preview: true } : faint);
    }
    undrawn.filter(atTarget).forEach(drawParentFallback);
-   for (const { from, to, stroke } of marriageFallbacks) {
-      // A couple both outside the box is not drawn.
-      if (!seen(from) && !seen(to)) continue;
-      const stubbed = canStub && drawStubs(from, to, stroke.lit);
-      // A faint arc along the row gap above or below, or bowed to one side: the one over the fewest other people.
-      // Far along one row, or to another row, the arc that keeps to the row gaps.
-      const lifts = from.x === to.x ? [0.45, -0.45, 0.8, -0.8].map(f => f * layout.colW) :
-         [...from.row === to.row ? [] : [0], ...[0.62, -0.62, 1.1, -1.1].map(f => f * layout.rowH)];
-      const arcs = from.row !== to.row && from.x !== to.x || Math.abs(to.x - from.x) > layout.colW ?
-         [-1, 1].map(side => marriageArc(from, to, layout.rowH, layout.colW, side)) : [];
-      const bows = lifts.map(lift => marriageLines(from, to, lift, layout.colW * 0.35));
-      const [route, low] = leastCost([...bows, ...arcs], from, to);
-      // One shown by its stubs has this line only while dragging, where it passes no one's dot.
-      if (stubbed && low >= 1000) continue;
-      spouses.push({ ...stroke, d: path(route), faint: true, preview: stubbed || undefined });
-   }
    const shortName = (p: TreeNode) => txt(p.person.short, locale) || txt(p.person.name, locale).replace(/ \([^()]+\)$/, '');
    function drawGroup({ n, kind, peers, links: group }: Group, straight: boolean) {
       // The nearest first: a parent before a remote ancestor, then the nearer lane.
@@ -752,6 +740,26 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
          links.push({ ...link, id: `link/${links.length}`, dash: directDash(link), d: path(routes.get(link)!),
             routed: true, faint: !near || undefined });
       }
+   }
+   // The selected person's own relatives outside the box share their stubs before marriages and other people's stubs
+   // take the room around the dot: their family is always shown (review #3), and David's sons would otherwise run
+   // out of the box as faint lines.
+   placeGroups();
+   for (const { from, to, stroke } of marriageFallbacks) {
+      // A couple both outside the box is not drawn.
+      if (!seen(from) && !seen(to)) continue;
+      const stubbed = canStub && drawStubs(from, to, stroke.lit);
+      // A faint arc along the row gap above or below, or bowed to one side: the one over the fewest other people.
+      // Far along one row, or to another row, the arc that keeps to the row gaps.
+      const lifts = from.x === to.x ? [0.45, -0.45, 0.8, -0.8].map(f => f * layout.colW) :
+         [...from.row === to.row ? [] : [0], ...[0.62, -0.62, 1.1, -1.1].map(f => f * layout.rowH)];
+      const arcs = from.row !== to.row && from.x !== to.x || Math.abs(to.x - from.x) > layout.colW ?
+         [-1, 1].map(side => marriageArc(from, to, layout.rowH, layout.colW, side)) : [];
+      const bows = lifts.map(lift => marriageLines(from, to, lift, layout.colW * 0.35));
+      const [route, low] = leastCost([...bows, ...arcs], from, to);
+      // One shown by its stubs has this line only while dragging, where it passes no one's dot.
+      if (stubbed && low >= 1000) continue;
+      spouses.push({ ...stroke, d: path(route), faint: true, preview: stubbed || undefined });
    }
    undrawn.filter(link => !atTarget(link)).forEach(drawParentFallback);
    placeGroups();

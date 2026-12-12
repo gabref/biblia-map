@@ -119,7 +119,9 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
    // On a phone zoomed out below 75% the rows are under 21px apart: names drop to 11px there (an overview choice,
    // review I3); stubs stay 11px (Codex round 2 #4).
    const font = phone && k > 0.2 ? (k < 0.75 ? 11 : 12) / k : Math.max(12, 8.5 / k);
-   const stubFont = phone && k > 0.2 ? 11 / k : font * 11 / 12;
+   // Narrow mouse views also need readable stubs to replace lines that would cross dots at reading scales.
+   const narrowStub = narrow && !phone && k >= 0.6 && k < 1;
+   const stubFont = phone && k > 0.2 || narrowStub ? 11 / k : font * 11 / 12;
    const declutter = phone && layout.rowH * k < 13.2;
    const overview = !phone && k < 0.6;
    const subpixelRows = layout.rowH * k < 1;
@@ -756,9 +758,10 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
          [30, 7], [16, 10], [12, 14], [10, 21], [27, 16], [24, 21],
          // Bend just past a pill above the dot before heading further up.
          [27, 14, 18, 5], [30, 15, 21, 5], [33, 16, 24, 5]] : [[0, 16], [0, 22], [0, 24]];
-      // When the continuation is off screen the text can sit on either side
-      // of the dot. Its arrow still points toward the actual destination.
-      const directions = [[lead, dy], ...marriage || offscreen ? [[lead, -dy], [-lead, dy], [-lead, -dy]] : []];
+      // Allow the second stub in a narrow mouse view to use the other side too (Athaliah on Jacob at 64%).
+      // The arrow still points toward the actual destination.
+      const directions = [[lead, dy], ...marriage || offscreen ? [[lead, -dy], [-lead, dy], [-lead, -dy]] :
+         narrowStub && other ? [[-lead, dy]] : []];
       // Each text's box measured once, then moved to each place tried.
       const shapes = new Map<string, Label>();
       const shapeOf = (name: string) => {
@@ -801,7 +804,8 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       // The places tried, sideways (`way` not 0) or not; built once per stub.
       const places: Array<number[][] | undefined> = [];
       const placesFor = (way: number) => places[way ? 1 : 0] ??= [
-         ...offsets, ...way && offscreen ? [[18, 0], [25, 3], [36, 5], [39, 10], [35, 18], [45, 23],
+         ...offsets, ...narrowStub && other && way ? [[9, 24]] : [],
+         ...way && offscreen ? [[18, 0], [25, 3], [36, 5], [39, 10], [35, 18], [45, 23],
             [49, 3], [64, 0], [64, 6], [64, 12], [64, 18], [64, 24]] : [],
          // A shared stub may reach a little further, still within its own row gap.
          ...texts && offscreen ? way ? [[80, 8], [80, 14], [80, 20], [96, 8], [96, 14], [96, 20]] : [[0, 14, 0, 0]] : [],
@@ -935,7 +939,6 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       // outside the box, or to one outside it, shows only while the tree is dragged.
       // Narrow, a line that can only run over other people's dots, with no room for its stubs, is not drawn at rest
       // either (Abraham's tree panned 40px: Athaliah's line down through Sarah and Ishmael, Codex round 3 #1).
-      // (Also where a narrow window's desktop type is too small for stubs, at 80%.)
       const preview = stubbed || canStub && aSeen !== bSeen || !aSeen && !bSeen || dropped;
       if (!preview && low >= 1000) faintOverDots++;
       links.push(preview ? { ...faint, preview: true } : faint);

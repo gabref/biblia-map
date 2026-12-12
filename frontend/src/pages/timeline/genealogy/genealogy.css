@@ -191,5 +191,6 @@
 .gen-stub.gen-lit text { fill: var(--select); font-weight: 650; }
 .gen-stub:is(:hover, :focus-visible) text { text-decoration: underline; }
 .gen-stub-hit { fill: transparent; cursor: pointer; }
+[data-settling] :is(.gen-stub, .gen-pill) { pointer-events: none; }
 [data-tree-preview] :is(.gen-stub, .gen-stub-hit) { visibility: hidden; }
 [data-tree-drawing]:not([data-tree-preview]) [data-preview-link] { display: none; }

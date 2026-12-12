@@ -209,6 +209,11 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       view => drawTree(layout, byId, target, locale, treeCoverage(view, size, 0), treeCoverage(view, size, 1), view.k, phone,
          measureName, more, narrow));
    const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } = drawing;
+   // Keep the focused marker at tabindex -1 until focus moves here. Removing tabindex first blurs it to the body.
+   // The marker itself can disappear entirely when the overview settles.
+   useLayoutEffect(() => {
+      if (settling && layer.current?.querySelector('.gen-pill:focus, .gen-stub:focus')) ref.current?.focus({ preventScroll: true });
+   }, [settling]);
    const closeBelow = new Set(layout.pills.filter(p => p.kind === 'close').map(p => p.child));
    // Delay the single click only where a double click has a second meaning.
    const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -221,7 +226,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       else select(id);
    }
    function clickStub(id: string) {
-      if (pan.dragged()) return;
+      if (settling || pan.dragged()) return;
       cancelClick();
       select(id, 'stub');
       ref.current?.focus({ preventScroll: true });
@@ -243,7 +248,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       (match ?? ref.current)?.focus({ preventScroll: true });
    }, [layout]);
    function activatePill(p: TreePill) {
-      if (p.kind === 'gap') return;
+      if (settling || p.kind === 'gap') return;
       if (p.parts) setCard(p.id);
       else toggleRun(p);
    }
@@ -273,7 +278,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      data-from={link.from} data-to={link.to} />)}
                {spouses.map(pair => <path key={pair.id} className={cx('gen-spouse', pair.faint && 'gen-faint', pair.lit && 'gen-lit')}
                   d={pair.d} data-preview-link={pair.preview || undefined} data-from={pair.from} data-to={pair.to} />)}
-               {stubs.map(({ id, label, peer }) => {
+               {!settling && stubs.map(({ id, label, peer }) => {
                   const height = tap ? hit : 24 / k, width = Math.max(height, label.right - label.left);
                   const left = Math.max(-x / k, Math.min((label.left + label.right - width) / 2, (size.w - x) / k - width));
                   const top = Math.max(-y / k, Math.min(label.y - height / 2, (size.h - y) / k - height));
@@ -281,7 +286,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      x={left} y={top} width={width} height={height}
                      onClick={() => clickStub(peer.id)} />;
                })}
-               {tap && pills.map(({ p, w, left, y }) => p.kind !== 'gap' && <rect key={p.id} className="gen-pill-hit"
+               {!settling && tap && pills.map(({ p, w, left, y }) => p.kind !== 'gap' && <rect key={p.id} className="gen-pill-hit"
                   x={left + w / 2 - Math.max(w, hit) / 2} y={y - hit / 2} width={Math.max(w, hit)} height={hit} onClick={() => clickPill(p)} />)}
                {layout.nodes.map(n => {
                   const active = n.id === selected;
@@ -311,7 +316,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
                   data-child={p.child} data-kind={p.kind} data-run={p.run.join(' ')}
                   role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
-                  tabIndex={p.kind !== 'gap' && left * k + x >= 0 && (left + w) * k + x <= size.w &&
+                  aria-hidden={settling || undefined} tabIndex={p.kind === 'gap' ? undefined : settling ? -1 :
+                     left * k + x >= 0 && (left + w) * k + x <= size.w &&
                      y * k + pan.view.y >= 0 && y * k + pan.view.y <= size.h ? 0 : undefined}
                   aria-haspopup={p.parts ? 'dialog' : undefined}
                   onClick={() => clickPill(p)} onKeyDown={event => {
@@ -346,7 +352,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         name: txt(node.person.name, locale), peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
                      });
                      return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
-                        tabIndex={-1} aria-label={title} data-length={length}
+                        aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
                         onClick={() => clickStub(peer.id)} onKeyDown={e => {
                            if (e.key !== 'Enter' && e.key !== ' ') return;
                            e.preventDefault();
@@ -367,7 +373,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   }
                   const title = single();
                   return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
-                     tabIndex={-1} aria-label={title} data-length={length}
+                     aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
                      onClick={() => clickStub(peer.id)} onKeyDown={e => {
                         if (e.key !== 'Enter' && e.key !== ' ') return;
                         e.preventDefault();

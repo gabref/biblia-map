@@ -290,6 +290,31 @@ test('phone: a marker’s card is measured and stays whole on screen, above the 
    await expect(card.getByRole('button', { name: /^Show Jehoiachin → Zerubbabel .*By blood/ })).toHaveCount(1);
 });
 
+test('held stubs and markers stop accepting input during a zoom burst', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-stub-hit').first()).toBeAttached();
+   await page.evaluate(() => document.fonts.ready);
+   await page.clock.install({ time: 1000 });
+   await page.clock.pauseAt(2000);
+   // Return to the cached opening, then zoom straight through to overview without moving keyboard focus.
+   const out = page.getByRole('button', { name: 'Zoom out', exact: true });
+   await page.getByRole('button', { name: 'Zoom in', exact: true }).dispatchEvent('click');
+   await out.dispatchEvent('click');
+   const marker = canvas.locator('.gen-pill[tabindex="0"]').first();
+   await marker.focus();
+   await expect(marker).toBeFocused();
+   for (let i = 0; i < 3; i++) await out.dispatchEvent('click');
+   await expect(canvas).toHaveAttribute('data-settling');
+   await expect(canvas.locator('.gen-stub-hit, .gen-pill-hit, .gen-pill[tabindex="0"]')).toHaveCount(0);
+   for (const selector of ['.gen-stub', '.gen-pill']) await expect(canvas.locator(selector).first()).toHaveCSS('pointer-events', 'none');
+   await page.clock.runFor(200);
+   await expect(canvas).not.toHaveAttribute('data-settling');
+   await expect(canvas).toBeFocused();
+   if (!isMobileProject(testInfo)) await expect(canvas.locator('.gen-pill')).toHaveCount(0);
+});
+
 test('a marker’s card opened with Enter gives its first action the focus once it is shown', async ({ page }, testInfo) => {
    await page.unroute('**/generated/timeline/**');
    await gotoReady(page, '/timeline/genealogy?sel=jesus');

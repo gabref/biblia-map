@@ -147,6 +147,8 @@ const mobile = { ...devices['Pixel 7'], viewport: { width: 390, height: 844 }, s
 const featured = ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah'];
 const profiles = [
    ['desktop', desktop, 'en', 'light', featured],
+   // A narrow mouse window with a 750 × 700 drawing. Check both reading steps for each selection.
+   ['narrow', { viewport: { width: 827, height: 942 } }, 'en', 'light', ['ahaziah-king-of-judah', 'jesus', 'jacob', 'david']],
    ['phone', mobile, 'en', 'light', featured],
    ['desktop', desktop, 'en', 'dark', ['david', 'jesus']],
    ['desktop', desktop, 'it', 'light', ['david', 'jesus']],
@@ -662,8 +664,8 @@ try {
                if (openingOnly) continue;
                // The zoom ladder in English; in Italian its first two steps (80% and 64%), where the longer names are
                // the tightest fit (Codex round 2, census).
-               const steps = lang === 'en' && theme === 'light' ? 5 : lang === 'it' ? 2 : 0;
-               if (steps && ['?sel=david', '?sel=jesus'].includes(url)) {
+               const steps = form === 'narrow' ? 2 : lang === 'en' && theme === 'light' ? 5 : lang === 'it' ? 2 : 0;
+               if (steps && (form === 'narrow' || ['?sel=david', '?sel=jesus'].includes(url))) {
                   const zoomOut = page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true });
                   for (let step = 1; step <= steps && await zoomOut.isEnabled(); step++) {
                      await zoomOut.click();

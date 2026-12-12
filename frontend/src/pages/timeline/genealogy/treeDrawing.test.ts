@@ -123,13 +123,24 @@ it('narrow: no line shown at rest runs over another person’s dot, even where i
    // Abraham's phone tree panned 40px right: Athaliah's line to Ahaziah ran down through Sarah, Ishmael and Levi.
    const panned = phoneView('abraham', 0, 40);
    expect(linesOverDots(drawView(panned, true), panned)).toEqual([]);
-   // A narrow window with a fine pointer (under 900px, over 760px): desktop names, too small there for stubs at 80%,
+   // A narrow window with a fine pointer (under 900px, over 760px): desktop names
    // and the narrow rule. David at 80%, where the wide desktop keeps thin lines over dots (Bath-sheba's to Solomon down
    // the trunk).
    const fine = phoneView('david', 1, 0, { w: 820, h: 700 });
    expect(linesOverDots(drawView(fine, false, false), fine).length).toBeGreaterThan(0);
    expect(linesOverDots(drawView(fine, false, true), fine)).toEqual([]);
 }, 60_000);
+
+const ahaziah = 'ahaziah-king-of-judah', athaliah = 'athaliah-queen-of-judah';
+it.each([[ahaziah, 1], [ahaziah, 2], ['jesus', 1], ['jesus', 2], ['jacob', 2]] as const)(
+   'narrow mouse: keeps Athaliah → Ahaziah visible without crossing dots for %s after %i zoom steps', (selected, steps) => {
+      const view = phoneView(selected, steps, 0, { w: 750, h: 700 });
+      const drawing = drawView(view, false, true);
+      // A preview-only path disappears at rest. The child needs a readable replacement naming his mother.
+      expect(naming(drawing.stubs, athaliah).some(s => s.node.id === ahaziah)).toBe(true);
+      expect(drawing.stubFont * view.k).toBeCloseTo(11);
+      expect(linesOverDots(drawing, view)).toEqual([]);
+   });
 
 // The stubs that name someone, from either end.
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>

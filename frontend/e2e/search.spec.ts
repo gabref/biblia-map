@@ -76,3 +76,22 @@ test('the shell search button opens the palette (touch and mouse)', async ({ pag
    await searchFor(page, 'John 3:16');
    await expect(page).toHaveURL(/\/verse\/john\/3\/16/);
 });
+
+test('the home search example fits the input in both languages', async ({ page }, testInfo) => {
+   for (const [lang, short, full] of [
+      ['it', 'Cerca, es. Gv 3:16', 'Cerca un versetto, per es. Giovanni 3:16'],
+      ['en', 'Search, e.g. John 3:16', 'Search a verse, e.g. John 3:16'],
+   ]) {
+      await gotoReady(page, '/?lang=' + lang);
+      const input = page.getByRole('main').getByRole('combobox');
+      await expect(input).toHaveAttribute('placeholder', isMobileProject(testInfo) ? short : full);
+      const fits = await input.evaluate(async (element: HTMLInputElement) => {
+         await document.fonts.ready;
+         const style = getComputedStyle(element);
+         const context = document.createElement('canvas').getContext('2d')!;
+         context.font = style.font;
+         return context.measureText(element.placeholder).width <= element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      });
+      expect(fits).toBe(true);
+   }
+});

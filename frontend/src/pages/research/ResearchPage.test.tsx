@@ -36,9 +36,13 @@ it.each(['/research', '/research/seventy-years'])('opens %s and fetches only the
    expect([...requests].sort()).toEqual([
       'all/core.json', 'all/research/index.json', 'all/research/seventy-years.en.json', 'manifest.json',
    ]);
+   const step = screen.queryByText('Entries with sources where available. We’re adding the missing sources.');
+   if (url === '/research') expect(step).toBeVisible();
+   else expect(step).toBeNull();
    const details = screen.getByRole('complementary');
-   expect(within(details).getByText('Verified by owner')).toBeVisible();
-   expect(within(details).getByText('Mar 2, 2026')).toHaveAttribute('datetime', '2026-03-02');
+   expect(within(details).getByText('Details').closest('details')).not.toHaveAttribute('open');
+   expect(within(article).getByText('Verified by owner')).toBeVisible();
+   expect(within(article).getByText('Mar 2, 2026')).toHaveAttribute('datetime', '2026-03-02');
    expect(within(details).getByRole('link', { name: 'Jeremiah 25' })).toHaveAttribute('href', '/timeline?pin=jeremiah-25');
 });
 
@@ -62,7 +66,7 @@ it('navigates to a filtered article and shows its fallback language and pending 
    expect(window.location.pathname).toBe('/research/abraham-dates');
    expect(await screen.findByText('This research is not yet available in English. It is shown in Italian.')).toBeVisible();
    expect(await screen.findByText('Le date della vita di Abraamo.')).toBeVisible();
-   expect(within(screen.getByRole('complementary')).getByText('to be verified')).toBeVisible();
+   expect(within(screen.getByRole('article')).getByText('to be verified')).toBeVisible();
 });
 
 it('loads the requested language directly and switches bodies without changing the set', async () => {

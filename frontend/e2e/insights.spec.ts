@@ -49,6 +49,19 @@ test.describe('insights', () => {
       await expect(page.locator('.ins-verse-preview').first()).toHaveAttribute('lang', 'en');
    });
 
+   test('the overview puts a readable example before statistics on phones', async ({ page }, testInfo) => {
+      await gotoReady(page, '/insights?lang=it');
+      const verse = page.locator('.ins-verse-grid .ui-verse__text').first();
+      await expect(verse).toBeInViewport({ ratio: 1 });
+      const example = (await verse.boundingBox())!;
+      const stats = (await page.locator('.ins-stat-strip').boundingBox())!;
+      if (isMobileProject(testInfo)) {
+         expect(example.y + example.height).toBeLessThan(stats.y);
+      } else {
+         expect(stats.y + stats.height).toBeLessThan(example.y);
+      }
+   });
+
    test('a hub verse row opens the verse study', async ({ page }) => {
       await gotoReady(page, '/insights?tab=hubs');
 

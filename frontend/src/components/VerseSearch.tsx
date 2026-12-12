@@ -9,6 +9,7 @@
 import { BookOpen, CornerDownLeft, History, Library, Quote, Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useT } from '../i18n';
 import { cx } from '../lib/cx';
 import { DURATION, motionDuration } from '../lib/motion';
@@ -94,6 +95,7 @@ export function VerseSearchPanel({
    size = 'md',
 }: PanelProps): React.ReactElement {
    const t = useT();
+   const narrow = useMediaQuery('(max-width: 760px)');
    const data = useSearchData(datasetId);
    const history = useHistory();
    const [ query, setQuery ] = useState('');
@@ -171,7 +173,7 @@ export function VerseSearchPanel({
                aria-autocomplete="list"
                aria-activedescendant={expanded ? activeId : undefined}
                aria-describedby={hintId}
-               placeholder={t('home.search.placeholder')}
+               placeholder={t(narrow ? 'home.search.placeholderShort' : 'home.search.placeholder')}
                autoComplete="off"
                autoCorrect="off"
                autoCapitalize="off"

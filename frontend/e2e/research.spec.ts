@@ -6,6 +6,8 @@ test.beforeEach(async ({ page }) => serveTimelineFixture(page));
 
 test('search narrows the rows and selecting a result opens its body', async ({ page }) => {
    await gotoReady(page, '/research');
+   const steps = page.locator('.research-steps');
+   if ((page.viewportSize()?.width ?? 1280) > 760) await expect(steps.getByRole('listitem')).toHaveCount(3);
    const list = page.getByRole('region', { name: 'Research articles' });
    await expect(list.getByRole('button', { name: /^Seventy years/ })).toBeVisible();
    await list.getByRole('searchbox').fill('life span');
@@ -13,6 +15,7 @@ test('search narrows the rows and selecting a result opens its body', async ({ p
    await list.getByRole('button', { name: /^Dating Abraham/ }).click();
    await expect(page).toHaveURL(url => url.pathname === '/research/abraham-dates');
    await expect(page.getByRole('article')).toContainText('Le date della vita di Abraamo.');
+   await expect(steps).toHaveCount(0);
 });
 
 test('a related chapter opens in the timeline and preserves the set', async ({ page }) => {
@@ -59,4 +62,29 @@ test.describe('phone', () => {
       await page.getByRole('button', { name: 'Clear' }).click();
       await expect(page.getByRole('button', { name: /^Seventy years/ })).toBeVisible();
    });
+});
+
+test('the published Jerusalem article leads with Italian editions and folds translations and the ID', async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/research/jerusalem-607-or-587?lang=it');
+   const article = page.getByRole('article');
+   await expect(article.getByRole('heading', { name: /Gerusalemme: 607 o 587/ }).first()).toBeVisible();
+   const aside = page.locator('.research-aside');
+   const sources = aside.locator('.tl-sources');
+   const chronology = sources.locator('a[href$="/1200000970"]');
+   await expect(chronology).toHaveCount(3);
+   await expect(chronology.first()).toHaveAttribute('href', 'https://wol.jw.org/it/wol/d/r6/lp-i/1200000970');
+   await expect(chronology.first()).toBeVisible();
+   await expect(chronology.nth(1)).toBeHidden();
+   await expect(chronology.nth(2)).toBeHidden();
+   await expect(aside).not.toContainText(/Italian|Portuguese/);
+   await expect(aside.getByRole('link', { name: /Livius.org, Babylonian Empire/ })).toBeVisible();
+
+   await aside.locator('summary').filter({ hasText: 'Cronologia' }).click();
+   await expect(aside.getByRole('link', { name: /Chronology.*inglese/ })).toBeVisible();
+   await expect(aside.getByRole('link', { name: /Cronologia.*portoghese/ })).toBeVisible();
+   const details = aside.locator('details').filter({ hasText: 'jerusalem-607-or-587' });
+   await expect(details).toHaveJSProperty('open', false);
+   await details.locator('summary').click();
+   await expect(details).toHaveJSProperty('open', true);
 });

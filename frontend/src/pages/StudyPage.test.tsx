@@ -22,13 +22,20 @@ describe('StudyPage', () => {
       window.history.pushState({}, '', '/');
    });
 
-   it('teaches with empty states on a fresh device', () => {
+   it('shows one starting point and compact notes and history counts on a fresh device', () => {
       renderAt('/study');
 
       expect(screen.getByRole('heading', { level: 1, name: 'My study' })).toBeInTheDocument();
       expect(screen.getByText('Nothing saved yet')).toBeInTheDocument();
-      expect(screen.getByText('No verses visited yet')).toBeInTheDocument();
-      expect(screen.getByText('No notes yet')).toBeInTheDocument();
+      expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
+      expect(screen.getByRole('button', { name: 'Explore John 3:16' })).toBeVisible();
+      for (const [ name, count ] of [ [ 'Recently studied', '0 verses' ], [ 'Notes', '0 notes' ] ]) {
+         const region = screen.getByRole('region', { name });
+         const heading = within(region).getByRole('heading', { name: `${name} ${count}` });
+         expect(within(heading).getByText('· 0')).toBeVisible();
+      }
+      expect(screen.queryByRole('button', { name: /^Move Saved/ })).toBeNull();
+      expect(screen.queryByTitle('Drag to reorder')).toBeNull();
    });
 
    it('words the empty collections hint for touch without the B key', () => {
@@ -50,11 +57,13 @@ describe('StudyPage', () => {
 
       expect(screen.getByRole('link', { name: 'John 3:16' })).toHaveAttribute('href', '/verse/john/3/16?ds=nwtsty');
 
+      expect(screen.queryByRole('button', { name: /^Move Saved/ })).toBeNull();
       fireEvent.click(screen.getByRole('button', { name: 'New collection' }));
       fireEvent.change(screen.getByLabelText('New collection name'), { target: { value: 'Faith' } });
       fireEvent.click(screen.getByRole('button', { name: 'Create' }));
       expect(screen.getByRole('link', { name: /Faith/ })).toBeInTheDocument();
       expect(getStudyData().collections.map((item) => item.name)).toEqual([ 'Saved', 'Faith' ]);
+      expect(screen.getAllByTitle('Drag to reorder')).toHaveLength(2);
 
       act(() => {
          fireEvent.click(screen.getByRole('button', { name: 'Move Faith up' }));

@@ -10,15 +10,15 @@
    border-radius: var(--radius-md);
    background: var(--surface);
 }
-.research-steps li { flex: 1 1 220px; display: grid; align-content: start; gap: 2px; padding: var(--space-3) var(--space-4); }
-.research-steps strong { font-weight: 600; }
+.research-steps li { flex: 1 1 220px; display: grid; align-content: start; gap: var(--space-1); padding: var(--space-2) var(--space-4); }
+.research-steps strong { font-size: var(--text-sm); font-weight: 500; color: var(--ink-2); }
 .research-columns { gap: var(--space-5); align-items: flex-start; overflow-wrap: anywhere; }
 .research-list, .research-article, .research-aside, .research-aside section {
    display: flex;
    flex-direction: column;
    gap: var(--space-3);
 }
-.research-list { flex: 1 1 310px; max-width: 380px; padding: var(--space-4) var(--space-3) var(--space-3); }
+.research-list { flex: 1 1 270px; max-width: 340px; padding: var(--space-4) var(--space-3) var(--space-3); }
 .research-list input {
    width: 100%; height: var(--control-h); padding-inline: var(--space-3);
    background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line-strong);
@@ -44,7 +44,7 @@
    max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
 }
 .research-list .caption, .research-article > p, .research-aside p, .research-aside h2 { margin: 0; }
-.research-article { flex: 3 1 480px; padding: var(--space-6) var(--space-8) var(--space-8); gap: var(--space-4); }
+.research-article { flex: 4 1 480px; padding: var(--space-6); gap: var(--space-4); }
 .research-language { align-items: center; justify-content: space-between; }
 .research-notice { padding: var(--space-2) var(--space-3); background: var(--bg-sunken); border-inline-start: 2px solid var(--line-strong); }
 .research-article > h2 { margin: 0; font: 500 var(--text-2xl)/1.2 var(--font-serif); }
@@ -62,10 +62,16 @@
 .research-columns a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.15em; }
 .research-aside { flex: 1 1 230px; max-width: 300px; min-width: 0; gap: var(--space-4); }
 .research-aside section { padding: var(--space-4) var(--space-5); }
-.research-aside dl { margin: 0; display: grid; gap: 2px; }
-.research-aside dt { color: var(--ink-2); font-size: var(--text-sm); }
-.research-aside dd { margin: 0 0 var(--space-2); }
-.research-aside .mono { font-family: var(--font-mono); }
+.research-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-sm); color: var(--ink-2); }
+.research-aside .tl-sources { padding: 0; font-size: var(--text-sm); }
+.research-aside .tl-cite { font: inherit; }
+.research-aside .tl-sources a { text-decoration-color: var(--line-strong); }
+.research-aside .tl-sources > li + li { margin-top: var(--space-2); }
+.research-aside .tl-sources details ul { padding-inline-start: var(--space-4); border-inline-start: 1px solid var(--line); }
+.research-aside .tl-sources details a { color: var(--ink-2); }
+.research-aside .tl-sources details li + li { margin-top: var(--space-1); }
+.research-aside summary { cursor: pointer; color: var(--ink-2); padding-block: var(--space-1); }
+.research-id { border-top: 1px solid var(--line); padding-top: var(--space-2); font-size: var(--text-sm); color: var(--ink-2); }
 .research-related {
    justify-content: flex-start; width: 100%; height: auto; padding-block: var(--space-2);
    text-align: start; white-space: normal; line-height: var(--leading-normal);
@@ -104,9 +110,6 @@
    .research-language { flex-direction: column; align-items: flex-start; }
    .research-aside { gap: var(--space-4); }
    .research-aside section { padding: var(--space-4); }
-   .research-aside dd { font-size: var(--text-sm); }
-   .research-aside dd.mono, .research-aside .tl-sources { font-size: var(--text-sm); overflow-wrap: anywhere; }
-   .research-aside .mono { font-family: var(--font-mono); }
 }
 /* Tap sizes (design 1.2) for phones and touch screens. */
 @media (max-width: 760px), (pointer: coarse) {
@@ -119,6 +122,10 @@
    .research-controls .ui-chip { min-height: var(--tap-min); padding-inline: var(--space-3); }
    .research-related { min-height: var(--tap-min); }
    .research-empty button { min-height: var(--tap-min); }
-   /* Source links: a one-line link plus 12px above and below is a 44px target; the rows move apart to fit. */
-   .research-aside .tl-sources a { display: inline-block; max-width: 100%; padding-block: 12px; }
+   /* Bring labels closer across the shared edge while preserving both touch targets. */
+   .research-aside summary { min-height: var(--tap-min); padding-block: 12px; }
+   .research-aside .tl-sources a { display: inline-block; max-width: 100%; min-height: var(--tap-min); padding-block: 12px; }
+   .research-aside .tl-sources a:has(+ details) { padding-block: var(--space-5) var(--space-1); }
+   .research-aside .tl-sources summary { padding-block: var(--space-1) var(--space-5); }
+   .research-aside .tl-sources details li + li { margin-top: 0; }
 }

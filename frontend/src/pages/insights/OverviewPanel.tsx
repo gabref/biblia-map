@@ -6,6 +6,7 @@ import { Button, Card, CardHeader, Tabs, VerseCard } from '../../components/ui';
 import { loadBookMatrix, loadStatsSummary } from '../../data/generated';
 import { rankBookPairs, testamentFlows, type TestamentFlowKey } from '../../graph/matrix';
 import { useAsyncData } from '../../hooks/useAsyncData';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT } from '../../i18n';
 import type { Book, VerseStat } from '../../types/generated';
 import { formatNumber, formatPercent } from '../../utils/format';
@@ -55,6 +56,7 @@ function bookStatValue(stat: BookStat, side: RankingSide, kind: InsightsPanelPro
 
 export function OverviewPanel({ datasetId, books, kind, location, lang }: InsightsPanelProps): React.ReactElement {
    const t = useT();
+   const narrow = useMediaQuery('(max-width: 760px)');
    const [ side, setSide ] = useState<RankingSide>('cited');
    const [ showAllBooks, setShowAllBooks ] = useState(false);
    const { data, error, showLoading } = useAsyncData(
@@ -121,6 +123,20 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
       { label: t('insights.overview.stat.bookLinks'), value: summary.distinctBookToBookLinks },
    ].filter((stat) => stat.value > 0);
 
+   const statStrip = (
+      <dl className="ins-stat-strip stagger" aria-label={t('insights.overview.stats.label')}>
+         {stats.map((stat) => (
+            <div key={stat.label} className="ins-stat">
+               <dt>{stat.label}</dt>
+               <dd>
+                  <span className="t-numeral">{formatNumber(stat.value)}</span>
+                  {stat.detail ? <span className="ins-stat__detail">{stat.detail}</span> : null}
+               </dd>
+            </div>
+         ))}
+      </dl>
+   );
+
    return (
       <div className="ins-stack">
          <Finding>
@@ -131,17 +147,7 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
             })}
          </Finding>
 
-         <dl className="ins-stat-strip stagger" aria-label={t('insights.overview.stats.label')}>
-            {stats.map((stat) => (
-               <div key={stat.label} className="ins-stat">
-                  <dt>{stat.label}</dt>
-                  <dd>
-                     <span className="t-numeral">{formatNumber(stat.value)}</span>
-                     {stat.detail ? <span className="ins-stat__detail">{stat.detail}</span> : null}
-                  </dd>
-               </div>
-            ))}
-         </dl>
+         {!narrow && statStrip}
 
          <section aria-labelledby="ins-start-title" className="ins-section">
             <div className="ins-section__head">
@@ -176,6 +182,8 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                ))}
             </div>
          </section>
+
+         {narrow && statStrip}
 
          <div className="ins-grid ins-grid--2">
             <Card as="section" aria-labelledby="ins-books-title">

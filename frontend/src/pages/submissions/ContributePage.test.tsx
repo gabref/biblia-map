@@ -13,6 +13,7 @@ afterEach(() => act(() => setLocale('en')));
 it('explains what to send and leads to the form', () => {
    render(<ContributePage datasetId="nwt" params={{}} />);
    expect(screen.getByRole('heading', { level: 1, name: 'Help build the timeline' })).toBeVisible();
+   expect(screen.getByText(/We’re still adding sources.*flag entries that don’t have one yet.*marked “to be verified” until someone checks them/)).toBeVisible();
    for (const name of [ 'What you can send', 'How it works', 'What makes a good submission', 'Your private link' ]) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeVisible();
    }
@@ -48,5 +49,6 @@ it('is written in Italian too', () => {
    render(<ContributePage datasetId="nwt" params={{}} />);
    expect(screen.getByRole('heading', { level: 1, name: 'Aiuta a costruire la linea del tempo' })).toBeVisible();
    expect(screen.getAllByRole('link', { name: 'Invia la tua ricerca' })[0]).toHaveAttribute('href', '/research/submit');
+   expect(screen.getByText(/Stiamo ancora aggiungendo le fonti.*alcune voci non ne hanno una.*«da verificare» finché una persona non le controlla/)).toBeVisible();
    expect(screen.getByText(/con la dicitura «da verificare»/)).toBeVisible();
 });

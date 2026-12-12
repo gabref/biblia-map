@@ -151,6 +151,10 @@ const profiles = [
    ['desktop', desktop, 'en', 'dark', ['david', 'jesus']],
    ['desktop', desktop, 'it', 'light', ['david', 'jesus']],
    ['phone', mobile, 'it', 'dark', featured],
+   // Openings in narrower and wider phones' drawings (about 307 and 377px across), where David's family competes with
+   // his grouped stub (Codex round 3 #2).
+   ...[[360, 800], [430, 932]].flatMap(([width, height]) => ['en', 'it'].map(lang => [`phone-${width}`,
+      { ...mobile, viewport: { width, height }, screen: { width, height } }, lang, lang === 'en' ? 'light' : 'dark', featured, true])),
 ];
 const browserRows = [];
 
@@ -595,7 +599,8 @@ try {
       const server = await revision(ref);
       try {
          const groups = new Map();
-         for (const [form, device, lang, theme, selections] of profiles) {
+         for (const [form, device, lang, theme, selections, openingOnly] of profiles) {
+            const phone = form.startsWith('phone');
             const context = await browser.newContext({ ...device, locale: lang === 'it' ? 'it-IT' : 'en-US', colorScheme: theme });
             await context.addInitScript(({ lang, theme }) => {
                localStorage.setItem('bibliamap-lang', lang);
@@ -626,8 +631,8 @@ try {
                      counts.visibleLeftNodes === 0);
                   // The selected person's family is named in every opening view, in both languages (design round 2 I-A).
                   counts.openingFamilyUnnamed = zoom === 'opening' ? counts.selectedFamilyUnnamed ?? 0 : 0;
-                  counts.phoneOneEndedStub = form === 'phone' ? counts.oneEndedStub ?? 0 : 0;
-                  if (form === 'phone') counts.oneEndedStub = 0;
+                  counts.phoneOneEndedStub = phone ? counts.oneEndedStub ?? 0 : 0;
+                  if (phone) counts.oneEndedStub = 0;
                   const name = [form, lang, theme, url, zoom].join(' '), ceiling = ceilings[name];
                   if (ref === 'worktree') measured[name] = Object.fromEntries(ratchets.map(key => [key, counts[key]]));
                   // Other refs are compared, not gated.
@@ -654,6 +659,7 @@ try {
                   }
                };
                await checkView('opening');
+               if (openingOnly) continue;
                // The zoom ladder in English; in Italian its first two steps (80% and 64%), where the longer names are
                // the tightest fit (Codex round 2, census).
                const steps = lang === 'en' && theme === 'light' ? 5 : lang === 'it' ? 2 : 0;
@@ -661,10 +667,13 @@ try {
                   const zoomOut = page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true });
                   for (let step = 1; step <= steps && await zoomOut.isEnabled(); step++) {
                      await zoomOut.click();
+                     // (A step soon after another one keeps the last names until the tree settles.)
+                     await page.locator('.gen-viewport:not([data-settling])').waitFor();
                      await checkView('zoom-' + (await page.locator('.gen-zoom').innerText()).trim());
                   }
                }
                await page.getByRole('button', { name: /Whole tree|Tutto l.albero/i }).click();
+               await page.locator('.gen-viewport:not([data-settling])').waitFor();
                await checkView('whole');
             }
             await context.close();

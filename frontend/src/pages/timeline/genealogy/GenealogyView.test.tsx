@@ -8,6 +8,7 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { GenealogyView } from './GenealogyView';
 import { TreeCanvas } from './TreeCanvas';
 import { openView, treeLayout } from './treeLayout';
+import { placementTiming } from './usePlacement';
 
 // openView passes through, counted: the opening view must not be worked out again on every render (review I-1).
 vi.mock('./treeLayout', async importOriginal => {
@@ -16,7 +17,9 @@ vi.mock('./treeLayout', async importOriginal => {
 });
 
 beforeEach(clearTimelineCache);
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+// The tests of the drawing at each zoom step place the names at every step; one test below covers the deferred burst.
+beforeEach(() => { placementTiming.settleMs = 0; });
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); placementTiming.settleMs = 150; });
 
 /** Phone: the timeline's narrow frame and the phone band both match. */
 function mockPhone(): void {
@@ -162,6 +165,39 @@ it('zooms with the buttons and plain wheel and restores the whole tree', async (
    expect(screen.getByText('80%')).toBeVisible();
    fireEvent.click(screen.getByRole('button', { name: 'Whole tree' }));
    expect(screen.getByText('100%')).toBeVisible();
+});
+
+it('a burst of zoom steps keeps the names placed until it settles, then places them once; a step back is instant', async () => {
+   placementTiming.settleMs = 150;
+   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
+   onTestFinished(() => { vi.useRealTimers(); });
+   // (On a phone the names keep 12px on screen: their size in the drawing changes at every placement.)
+   mockPhone();
+   mockTimelineFetch();
+   renderView('sel=paul');
+   await vi.waitFor(() => expect(screen.getByRole('group', { name: /Paul/ })).toBeVisible());
+   const viewport = document.querySelector('.gen-viewport')!, svg = screen.getByRole('group', { name: /Paul/ });
+   const font = () => Number(svg.querySelector('.gen-person text')!.getAttribute('font-size'));
+   const zoomOut = screen.getByRole('button', { name: 'Zoom out' }), zoomIn = screen.getByRole('button', { name: 'Zoom in' });
+   const atOpening = font();
+   // A first step after a pause is placed at once.
+   fireEvent.click(zoomOut);
+   expect(viewport).not.toHaveAttribute('data-settling');
+   const at80 = font();
+   expect(at80).not.toBe(atOpening);
+   // The next one soon after shows the new scale with the names as they were.
+   act(() => { vi.advanceTimersByTime(20); });
+   fireEvent.click(zoomOut);
+   expect(screen.getByText('64%')).toBeVisible();
+   expect(viewport).toHaveAttribute('data-settling');
+   expect(font()).toBe(at80);
+   act(() => { vi.advanceTimersByTime(150); });
+   expect(viewport).not.toHaveAttribute('data-settling');
+   expect(font()).not.toBe(at80);
+   // Back to 80% within the burst window: drawn before, so placed at once.
+   fireEvent.click(zoomIn);
+   expect(viewport).not.toHaveAttribute('data-settling');
+   expect(font()).toBe(at80);
 });
 
 it('lights a named line from the cases and includes unrecorded descent in the table', async () => {

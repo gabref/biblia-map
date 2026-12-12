@@ -15,6 +15,7 @@ import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
 import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, type Highlight, type TreeLayout, type TreePill } from './treeLayout';
 
 import { drawTree, type MeasureName } from './treeDrawing';
+import { usePlacement } from './usePlacement';
 
 interface TreeCoverage { left: number; right: number; top: number; bottom: number }
 function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): TreeCoverage {
@@ -203,10 +204,11 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    }, [selected, target.x, target.y, layout.width, layout.height, measuredSize, highlight]);
    const { x, y, k } = pan.view;
    const measureName = useNameMeasure(ref);
-   const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } =
-      useMemo(() => drawTree(layout, byId, target, locale, treeCoverage({ x, y, k }, size, 0),
-         treeCoverage({ x, y, k }, size, 1), k, phone, measureName, count => t('timeline.genealogy.stub.more', { count })),
-      [layout, byId, target, locale, x, y, k, size, phone, measureName, t]);
+   const more = useCallback((count: number) => t('timeline.genealogy.stub.more', { count }), [t]);
+   const { drawing, settling } = usePlacement(pan.view, [layout, byId, target, locale, size, phone, narrow, measureName, more],
+      view => drawTree(layout, byId, target, locale, treeCoverage(view, size, 0), treeCoverage(view, size, 1), view.k, phone,
+         measureName, more, narrow));
+   const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } = drawing;
    const closeBelow = new Set(layout.pills.filter(p => p.kind === 'close').map(p => p.child));
    // Delay the single click only where a double click has a second meaning.
    const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -260,6 +262,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       </div>}
       {/* A short opening band: the box shrinks to it, never under MIN_BOX (review I-9, prototype hv). */}
       <div className="gen-well"><div className="gen-viewport" ref={bind} tabIndex={0} role="region" aria-label={t('timeline.genealogy.title')}
+         data-settling={settling || undefined}
          style={boxHeight ? { maxHeight: boxHeight } : undefined}>
          <svg role="group" aria-label={summary} width="100%" height="100%">
             <g ref={layer} data-tree-drawing="" data-selected={selected} transform={`translate(${x} ${y}) scale(${k})`}>
@@ -482,7 +485,14 @@ function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRu
    useLayoutEffect(() => {
       if (!place || focused.current) return;
       focused.current = true;
-      cardRef.current?.querySelector<HTMLButtonElement>('li button, .gen-card-all')?.focus({ preventScroll: true });
+      const card = cardRef.current, action = card?.querySelector<HTMLButtonElement>('li button, .gen-card-all');
+      if (!card || !action) return;
+      action.focus({ preventScroll: true });
+      // In a card shorter than its contents (a very short visible area) the card itself scrolls to the action, not
+      // the page (Codex round 3).
+      const at = action.getBoundingClientRect(), shown = card.getBoundingClientRect();
+      if (at.bottom > shown.bottom) card.scrollTop += at.bottom - shown.bottom;
+      else if (at.top < shown.top) card.scrollTop -= shown.top - at.top;
    }, [place, cardRef]);
    if (!pill?.parts) return null;
    const parts = pill.parts;

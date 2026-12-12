@@ -5,11 +5,11 @@ import minorPeople from '../../../../public/generated/timeline/all/people-minor.
 import type { Person } from '../../../timeline/contract';
 import type { Box } from './treeTracks';
 import { descendsFrom, drawTree } from './treeDrawing';
-import { fitZoom, limitOffset, OPEN_REACH, treeLayout, type TreeNode } from './treeLayout';
+import { fitZoom, limitOffset, openView, OPEN_REACH, treeLayout, type TreeNode } from './treeLayout';
 
 type CpuTime = { user: number; system: number };
 const { process: runtime } = globalThis as unknown as {
-   process: { env: { CI?: string }; threadCpuUsage(previous?: CpuTime): CpuTime };
+   process: { env: { CI?: string; TREE_TIMING?: string }; threadCpuUsage(previous?: CpuTime): CpuTime };
 };
 
 it('draws Adam’s whole tree with all descendants within the overview budget', () => {
@@ -38,6 +38,24 @@ it('draws Adam’s whole tree with all descendants within the overview budget', 
    expect(result.labels.has('jesus')).toBe(true); // The far end of this highlighted tree.
 });
 
+it('places the names of the largest phone trees at 80% and 64% within the zoom-step budget', () => {
+   // David, Jacob and Abraham as they open on a phone, one and two steps out: the settled placement after a zoom step
+   // (design round 3 I-1, Codex round 3 #3: no slower than main + 25% in the browser; this is its Node guard).
+   const rows: string[] = [];
+   for (const selected of ['david', 'jacob', 'abraham']) for (const steps of [1, 2]) {
+      const view = phoneView(selected, steps);
+      const draw = () => drawView(view, true);
+      draw(); // Warm, as above.
+      const start = runtime.threadCpuUsage();
+      draw();
+      const { user, system } = runtime.threadCpuUsage(start);
+      const elapsed = (user + system) / 1000;
+      rows.push(`${selected} ${Math.round(view.k * 100)}%: ${elapsed.toFixed(1)} ms CPU`);
+      expect(elapsed, rows.at(-1)).toBeLessThan(runtime.env.CI ? ZOOM_BUDGET * 3 : ZOOM_BUDGET);
+   }
+   if (runtime.env.TREE_TIMING) (globalThis as unknown as { console: { log(text: string): void } }).console.log(rows.join('\n'));
+}, 60_000);
+
 const everyone = new Map(([...mainPeople.people, ...minorPeople.people] as Person[]).map(person => [person.id, person]));
 // Draw at 100 % with the box's top-left corner at (left, top), placed by one of the people shown.
 function drawAround(selected: string, level: 0 | 1 | 2, place: (byId: Map<string, TreeNode>) => Box, pills = true) {
@@ -48,6 +66,71 @@ function drawAround(selected: string, level: 0 | 1 | 2, place: (byId: Map<string
    const coverage = { left: viewport.left - w, right: viewport.right + w, top: viewport.top - h, bottom: viewport.bottom + h };
    return drawTree(layout, byId, byId.get(selected)!, 'en', viewport, coverage, 1, false);
 }
+// A zoom step's placement in Node, per view (ms CPU; three times that on CI, as for Adam's tree).
+const ZOOM_BUDGET = 150;
+// The phone tree's drawing as it opens on someone (box 337×718, as on a 390×844 phone), panned by `dx` screen pixels
+// and zoomed `steps` times by 0.8 about the box's centre, like the − button.
+const PHONE_BOX = { w: 337, h: 718 };
+function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX) {
+   // (The tree as the page first shows it: level 1.)
+   const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale: 'en' });
+   const byId = new Map(layout.nodes.map(n => [n.id, n])), target = byId.get(selected)!;
+   const ids = new Set([...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected || l.to === selected))
+      .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
+   let v = openView(layout.nodes, target, box, 1, 'anc', layout.nodes.filter(n => ids.has(n.id) && n.id !== selected && !n.lit));
+   for (let i = 0; i < steps; i++) {
+      const k = v.k * 0.8, cx = box.w / 2, cy = box.h / 2;
+      v = { k, x: limitOffset(cx - (cx - v.x) * 0.8, box.w, layout.width * k),
+         y: limitOffset(cy - (cy - v.y) * 0.8, box.h, layout.height * k, OPEN_REACH) };
+   }
+   const x = v.x + dx, k = v.k, area = (m: number) => ({ left: (-x - box.w * m) / k, right: (box.w * (1 + m) - x) / k,
+      top: (-v.y - box.h * m) / k, bottom: (box.h * (1 + m) - v.y) / k });
+   return { layout, byId, target, viewport: area(0), coverage: area(1), k };
+}
+// The people whose dots a drawn line, shown at rest, passes over (other than its own two ends), as "from>to: id".
+function linesOverDots(result: ReturnType<typeof drawTree>, view: ReturnType<typeof phoneView>) {
+   const { byId, viewport } = view, hits: string[] = [];
+   const seen = [...byId.values()].filter(n => n.x >= viewport.left && n.x <= viewport.right && n.y >= viewport.top && n.y <= viewport.bottom);
+   for (const link of result.links.filter(l => !l.preview)) {
+      const points: Array<{ x: number; y: number }> = [];
+      let at = { x: 0, y: 0 };
+      for (const [, op, args] of link.d.matchAll(/([MLC])([^MLC]*)/g)) {
+         const n = args.split(/[ ,]+/).filter(Boolean).map(Number);
+         if (op === 'C') {
+            const [c, d, b] = [0, 2, 4].map(i => ({ x: n[i], y: n[i + 1] }));
+            for (let t = 0; t <= 1; t += 1 / 64) {
+               const u = 1 - t;
+               points.push({ x: u ** 3 * at.x + 3 * u * u * t * c.x + 3 * u * t * t * d.x + t ** 3 * b.x,
+                  y: u ** 3 * at.y + 3 * u * u * t * c.y + 3 * u * t * t * d.y + t ** 3 * b.y });
+            }
+            at = b;
+         } else {
+            const b = { x: n[0], y: n[1] };
+            if (op === 'L') for (let t = 0; t <= 1; t += 1 / 64) points.push({ x: at.x + (b.x - at.x) * t, y: at.y + (b.y - at.y) * t });
+            at = b;
+         }
+      }
+      for (const n of seen) if (n.id !== link.from && n.id !== link.to &&
+         points.some(p => p.x >= viewport.left && p.x <= viewport.right && p.y >= viewport.top && p.y <= viewport.bottom &&
+            Math.hypot(p.x - n.x, p.y - n.y) < 4.5)) hits.push(`${link.from}>${link.to}: ${n.id}`);
+   }
+   return hits;
+}
+const drawView = (view: ReturnType<typeof phoneView>, phone: boolean, narrow = phone) =>
+   drawTree(view.layout, view.byId, view.target, 'en', view.viewport, view.coverage, view.k, phone, undefined, undefined, narrow);
+
+it('narrow: no line shown at rest runs over another person’s dot, even where its stubs find no room (Codex round 3 #1)', () => {
+   // Abraham's phone tree panned 40px right: Athaliah's line to Ahaziah ran down through Sarah, Ishmael and Levi.
+   const panned = phoneView('abraham', 0, 40);
+   expect(linesOverDots(drawView(panned, true), panned)).toEqual([]);
+   // A narrow window with a fine pointer (under 900px, over 760px): desktop names, too small there for stubs at 80%,
+   // and the narrow rule. David at 80%, where the wide desktop keeps thin lines over dots (Bath-sheba's to Solomon down
+   // the trunk).
+   const fine = phoneView('david', 1, 0, { w: 820, h: 700 });
+   expect(linesOverDots(drawView(fine, false, false), fine).length).toBeGreaterThan(0);
+   expect(linesOverDots(drawView(fine, false, true), fine)).toEqual([]);
+}, 60_000);
+
 // The stubs that name someone, from either end.
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
    stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));

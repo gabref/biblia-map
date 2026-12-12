@@ -129,14 +129,30 @@ async function crossesBox(path: Locator): Promise<boolean> {
    }));
 }
 
-/** Whether `name` at the names' size fits whole right of a dot (its 11px gap) inside the box, measured in the page. */
-async function fitsRightOf(dot: Locator, name: string): Promise<boolean> {
+/**
+ * Whether `name`, measured in the page at the size and weight of names like this dot's (highlighted or not), can sit
+ * whole neither right of the dot (its 11px gap) inside the box, nor left of it, where another name, a marker or the
+ * box's edge is in the way (Codex round 3: the exception's claimed obstruction, verified).
+ */
+async function nameCannotFit(dot: Locator, name: string): Promise<boolean> {
    return dot.evaluate((el, text) => {
       const svg = (el as SVGGraphicsElement).ownerSVGElement!, box = svg.getBoundingClientRect(), ring = el.getBoundingClientRect();
-      const style = getComputedStyle(svg.querySelector('.gen-person text') ?? svg);
+      const lit = !!el.closest('.gen-lit');
+      const like = svg.querySelector(lit ? '.gen-person.gen-lit text' : '.gen-person:not(.gen-lit) text') ??
+         svg.querySelector('.gen-person text');
+      if (!like) return false;
+      const style = getComputedStyle(like), px = like.getBoundingClientRect().height ? Number(like.getAttribute('font-size')) *
+         (like as SVGGraphicsElement).getScreenCTM()!.a : 12;
       const context = document.createElement('canvas').getContext('2d')!;
-      context.font = `${style.fontWeight} 12px ${style.fontFamily}`;
-      return (ring.left + ring.right) / 2 + 11 + context.measureText(text).width <= box.right - 2;
+      context.font = `${style.fontWeight} ${px}px ${style.fontFamily}`;
+      const width = context.measureText(text).width, x = (ring.left + ring.right) / 2, y = (ring.top + ring.bottom) / 2;
+      if (x + 11 + width <= box.right - 2) return false;
+      const left = { left: x - 11 - width, right: x - 11, top: y - px / 2, bottom: y + px / 2 };
+      if (left.left < box.left + 2) return true;
+      return [...svg.querySelectorAll('.gen-person text, .gen-stub text, .gen-pill rect')].some(other => {
+         const r = other.getBoundingClientRect();
+         return r.right > left.left && r.left < left.right && r.bottom > left.top && r.top < left.bottom;
+      });
    }, name);
 }
 
@@ -544,9 +560,11 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       // Rahab, Boaz's mother, is outside David's opening and her stub finds no room between the markers around Boaz
       // (Boaz's own opening names her, above): her thin line, a relationship path, leaves the visible box toward her
       // (the census's offscreenFaint), or a stub names her. Never nothing.
-      const rahab = drawing.locator('path.gen-link[data-from="rahab"][data-to="boaz"]:not([data-preview-link])');
-      if (await crossesBox(rahab)) await expect(rahab.first()).toHaveClass(/gen-faint/);
-      else await expect(canvas.getByRole('button', { name: 'Mother of Boaz: Rahab' })).toBeVisible();
+      // (The thin line itself is the one tested against the box, Codex round 3: no solid one crosses it.)
+      const rahab = (faint: boolean) =>
+         drawing.locator(`path.gen-link${faint ? '.gen-faint' : ':not(.gen-faint)'}[data-from="rahab"][data-to="boaz"]:not([data-preview-link])`);
+      expect(await crossesBox(rahab(false))).toBe(false);
+      if (!await crossesBox(rahab(true))) await expect(canvas.getByRole('button', { name: 'Mother of Boaz: Rahab' })).toBeVisible();
    }
    if (id === 'ruth') {
       await expect(drawing.locator('path.gen-spouse[data-from="boaz"][data-to="ruth"], path.gen-spouse[data-from="ruth"][data-to="boaz"]'))
@@ -570,7 +588,7 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       else {
          await expect(maacah.locator('..').locator('ellipse.gen-spouse')).toHaveCount(1);
          expect(await crossesBox(marriage('maacah-wife-of-david', 'david'))).toBe(true);
-         expect(await fitsRightOf(maacah, 'Maacah')).toBe(false);
+         expect(await nameCannotFit(maacah, 'Maacah')).toBe(true);
       }
       // Uriah, on his own: outside the box Bath-sheba's marriage stub names him. In it he is named, clear of the dot to
       // his left; or, where his ring sits at the right edge with Bath-sheba's name filling the gap to its left, the
@@ -593,7 +611,7 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
          // The same exception as Maacah's: his ring, the marriage line through the box, his name measured not to fit.
          await expect(uriah.locator('..').locator('ellipse.gen-spouse')).toHaveCount(1);
          expect(await crossesBox(marriage('bath-sheba', 'uriah-husband-of-bath-sheba'))).toBe(true);
-         expect(await fitsRightOf(uriah, 'Uriah')).toBe(false);
+         expect(await nameCannotFit(uriah, 'Uriah')).toBe(true);
          await expect(dotFor(canvas, 'Bath-sheba').locator('..').locator('text')).toHaveText(/^Bath-sheba/);
       }
    }
@@ -620,8 +638,11 @@ test('real data: highlighted names remain disjoint through the zoom ladder and W
          if (step >= 3) await expect(canvas.locator('.gen-stub')).toHaveCount(0);
          if (await zoomOut.isDisabled()) break;
          await zoomOut.click();
+         // (A step soon after another keeps the last names at the new scale until the tree settles.)
+         await expect(canvas).not.toHaveAttribute('data-settling');
       }
       await page.getByRole('button', { name: 'Whole tree' }).click();
+      await expect(canvas).not.toHaveAttribute('data-settling');
       expect(await measure(), id + ' Whole tree').toBe(0);
       await expect(canvas.locator('.gen-stub')).toHaveCount(0);
    }

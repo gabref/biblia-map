@@ -17,7 +17,7 @@ import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
-import { countPeriodMoves, covers, eventsNear, isUncertain, legStyle, placeState, whereIs, type sceneAt, type MapPick } from './mapData';
+import { countPeriodMoves, covers, eventsNear, happens, isUncertain, legStyle, placeState, whereIs, type sceneAt, type MapPick } from './mapData';
 import { formatMapDate } from './mapDates';
 import { useResolvedEntry } from '../../../timeline/data/hooks';
 
@@ -54,7 +54,7 @@ export function ScenePanels({ year, store, scene, selected, onSelect, onPick, sh
       </section>}
       <section className="map-panel"><h2>{t('timeline.map.events')}</h2>
          {events.map(e => <div className="map-row" key={e.id}><strong>{txt(e.title, locale)}</strong> {formatMapDate(e.when, locale)}
-            <small>{e.regions.map(id => nameOf(id, store, locale)).join(', ')} {covers(e.when, year) && <b>{t('timeline.map.now')}</b>}</small>
+            <small>{e.regions.map(id => nameOf(id, store, locale)).join(', ')} {happens(e.when, year) && <b>{t('timeline.map.now')}</b>}</small>
             <ReviewMark review={e.review} /><UnverifiedLinksNote count={e.unverifiedLinks} /></div>)}
          {!events.length && <p>{t('timeline.map.noEvents')}</p>}
       </section>

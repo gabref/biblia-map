@@ -1,5 +1,6 @@
 import type { Confidence, Leg, Period, Person, Place, Position, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
 import { labelBox, type Tick } from '../../../timeline/scale/ticks';
+import { knownBounds, lifeBounds, periodBounds } from '../../../timeline/format/bounds';
 import { countYears, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { KXW, KYW, LAT_MAX, LAT_MIN, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
@@ -27,9 +28,22 @@ export function countPeriodMoves(periods: Period[], regions: Region[]): number {
          && !containsRegion(previous.regions, stop.regions) && !containsRegion(stop.regions, previous.regions);
    }).length;
 }
+/**
+ * Whether a territory, power, era or journey is there in the year: a span keeps its open side (a power whose start is
+ * not recorded was there before, as on the Regions view's group bars). A "before"/"after" instant counts as its one
+ * known year, never as "for ever" (Astra finding 1).
+ */
 export function covers(when: When | null, year: number, margin = 0): boolean {
-   const { lo, hi } = whenBounds(when);
+   const { lo, hi } = when && !isSpan(when) ? knownBounds(when) ?? whenBounds(when) : whenBounds(when);
    return (lo === null || year >= lo - margin) && (hi === null || year <= hi + margin);
+}
+/**
+ * Whether an event happens in the year (within `margin`): only its known years count, so "after 1467 B.C.E." is 1467
+ * and a stay with no recorded end is its first year (the rule of `periodBounds`, Astra finding 1). No known year: never.
+ */
+export function happens(when: When | null, year: number, margin = 0): boolean {
+   const bounds = knownBounds(when);
+   return !!bounds && year >= bounds.lo - margin && year <= bounds.hi + margin;
 }
 export function territoriesAt(territories: readonly Territory[], year: number, [ w, s, e, n ]: Bounds) {
    return territories.filter(({ when, bbox }) => covers(when, year) && bbox[0] <= e && bbox[1] <= n && bbox[2] >= w && bbox[3] >= s)
@@ -53,8 +67,18 @@ export function placesAt(places: readonly Place[], year: number, view: MapView, 
       return state === 'exists' || (options.gone && state === 'gone') ? [ { place, state } ] : [];
    }).sort((a, b) => importanceRank[a.place.importance] - importanceRank[b.place.importance]);
 }
+/**
+ * Where a person is in the year: a period they are in by the Regions view's rule (`periodBounds`: an open end closes
+ * at their death or their next period, else only the known year counts), and never before their birth or after their
+ * death (Astra finding 1). The period's place, else its region.
+ */
 export function whereIs(person: Person, year: number, core: TimelineCore) {
-   const periods = person.periods.filter(period => covers(period.when, year));
+   const life = lifeBounds(person);
+   if (year < life.lo || year > life.hi) return null;
+   const periods = person.periods.filter((_, index) => {
+      const bounds = periodBounds(person, index);
+      return !!bounds && year >= bounds.lo && year <= bounds.hi;
+   });
    for (const kind of [ 'places', 'regions' ] as const) {
       for (const period of periods) {
          for (const id of period[kind]) {
@@ -80,8 +104,8 @@ export function legStyle(leg: Leg): { dash: string; opacity: number } {
    return { dash: { land: 'none', sea: '6 4', river: '2 3', unknown: '1 3' }[leg.by], opacity: leg.supposed ? 0.6 : 1 };
 }
 export function eventsNear(events: readonly TimelineEvent[], year: number, limit = 5): TimelineEvent[] {
-   return events.filter(e => e.kind === 'event' && covers(e.when, year, 6))
-      .sort((a, b) => Number(covers(b.when, year)) - Number(covers(a.when, year)) || importanceRank[a.importance] - importanceRank[b.importance])
+   return events.filter(e => e.kind === 'event' && happens(e.when, year, 6))
+      .sort((a, b) => Number(happens(b.when, year)) - Number(happens(a.when, year)) || importanceRank[a.importance] - importanceRank[b.importance])
       .slice(0, limit);
 }
 

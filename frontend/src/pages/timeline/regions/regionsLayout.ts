@@ -4,6 +4,7 @@ import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
+import { periodBounds, type Bounds } from '../../../timeline/format/bounds';
 import { countYears, edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { ERA_EVERY_PX, placeEraLabels } from '../../../timeline/scale/eraLabels';
 import { labelBox, MAIN_STEPS, notableFromCounts, roundYears, tickAnchor, tickLabel, TICK_FONT, TICK_LABEL_GAP, type NotableYear } from '../../../timeline/scale/ticks';
@@ -35,56 +36,8 @@ export function stripIntensity(people: number, events: number, chapters: number)
    return value <= 0 ? null : 0.1 + 0.82 * Math.min(1, (value / 9) ** 0.75);
 }
 
-/**
- * The years a period's bar covers (R2-1): only known years, never "for ever". `openStart` / `openEnd` say the side fell
- * back to the known bound itself (a zero-length bar that fades toward the unknown side).
- */
-export interface Bounds { lo: number; hi: number; openStart: boolean; openEnd: boolean }
-
-/** The known start of a date: a span's `from` (its earliest bound), or an instant's bound. */
-function startOf(when: When | null): number | null {
-   if (!when) return null;
-   if (isSpan(when)) return when.from ? when.from.lo ?? when.from.hi : null;
-   return when.lo ?? when.hi;
-}
-/** The known end of a date: a span's `to` (its latest bound), or an instant's bound (one bound serves both sides). */
-function endOf(when: When | null): number | null {
-   if (!when) return null;
-   if (isSpan(when)) return when.to ? when.to.hi ?? when.to.lo : null;
-   return when.hi ?? when.lo;
-}
-
-/**
- * The bounds of one period of a person (R2-1). A known side is the date's own bound. An open end takes the person's
- * death or the start of the next period, whichever is nearer (each only when it lies after the known start); an open
- * start the birth or the end of the previous period, the nearer one; else the known bound itself. Both sides unknown:
- * null (not drawn).
- * Only numbers already in the data are compared; nothing is invented.
- */
-export function periodBounds(person: Person, index: number): Bounds | null {
-   const when = person.periods[index]?.when ?? null;
-   let lo = startOf(when), hi = endOf(when);
-   if (lo === null && hi === null) return null;
-   let openStart = false, openEnd = false;
-   if (hi === null) {
-      const from = lo!;
-      const died = person.died ? person.died.hi ?? person.died.lo : null;
-      const next = startOf(person.periods[index + 1]?.when ?? null);
-      // The nearer of the two wins: a period does not run on past the start of the next one.
-      const ends = [ died, next ].filter((year): year is number => year !== null && year >= from);
-      if (ends.length) hi = Math.min(...ends);
-      else { hi = from; openEnd = true; }
-   }
-   if (lo === null) {
-      const to = hi;
-      const born = person.born ? person.born.lo ?? person.born.hi : null;
-      const previous = endOf(person.periods[index - 1]?.when ?? null);
-      const starts = [ born, previous ].filter((year): year is number => year !== null && year <= to);
-      if (starts.length) lo = Math.max(...starts);
-      else { lo = to; openStart = true; }
-   }
-   return { lo, hi, openStart, openEnd };
-}
+// The years a period's bar covers (R2-1): shared with the Map's scene (Astra finding 1).
+export { periodBounds, type Bounds } from '../../../timeline/format/bounds';
 
 /** Group bars (kingdoms, empires) keep the prototype rule: an open start is the axis start, an open end 100 C.E. */
 export function groupBounds(when: When | null): { lo: number; hi: number } | null {

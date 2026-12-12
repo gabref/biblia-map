@@ -88,14 +88,15 @@ it.each([
    expect(screen.getByText(notice)).toBeVisible();
 });
 const ruler = people.people.find(p => p.id === 'nebuchadnezzar')!;
+// A "before"/"after" period is on the scene only in its one known year (Astra finding 1): each is shown in that year.
 it.each([
-   { q: 'between', lo: -624, hi: -581, from: '625 B.C.E.', to: '582 B.C.E.' },
-   { q: 'before', lo: null, hi: -581, chronology: 'secular', from: '?', to: 'before 582 B.C.E. · secular chronology' },
-   { q: 'after', lo: -624, hi: null, from: 'after 625 B.C.E.', to: '?' },
-   { q: 'circa', lo: -600, hi: -600, chronology: 'secular', from: 'c. 601 B.C.E. · secular chronology', to: 'c. 601 B.C.E.' },
-])('shows the $q instant bounds in the scene table', async ({ from, to, ...instant }) => {
+   { q: 'between', lo: -624, hi: -581, year: -600, from: '625 B.C.E.', to: '582 B.C.E.' },
+   { q: 'before', lo: null, hi: -581, year: -581, chronology: 'secular', from: '?', to: 'before 582 B.C.E. · secular chronology' },
+   { q: 'after', lo: -624, hi: null, year: -624, from: 'after 625 B.C.E.', to: '?' },
+   { q: 'circa', lo: -600, hi: -600, year: -600, chronology: 'secular', from: 'c. 601 B.C.E. · secular chronology', to: 'c. 601 B.C.E.' },
+])('shows the $q instant bounds in the scene table', async ({ from, to, year, ...instant }) => {
    const period = { ...ruler.periods[0], when: { ...instant, p: 'year' } };
-   renderView('?year=-600', { 'all/people.json': { people: [{ ...ruler, periods: [period] }] } });
+   renderView('?year=' + year, { 'all/people.json': { people: [{ ...ruler, periods: [period] }] } });
    fireEvent.click(await screen.findByRole('button', { name: 'On the scene, as a table' }));
    const table = screen.getByRole('table', { name: /On the scene/ });
    const row = within(table).getByRole('row', { name: /Nebuchadnezzar/ });

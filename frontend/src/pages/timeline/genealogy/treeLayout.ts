@@ -18,6 +18,8 @@ export interface TreePill {
    child: string; parent: string; dash: string; side?: boolean; after?: TreePill;
    /** Parents represented by this canvas marker (including the revealed parent for a close control). */
    parents?: string[];
+   /** A marker for several distinct runs: each one, named in the marker's card (review #5). */
+   parts?: TreePill[];
 }
 export interface TreeLayout {
    width: number; height: number; rowH: number; colW: number; nodes: TreeNode[]; links: TreeLink[]; pills: TreePill[];
@@ -348,11 +350,14 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       if (group.length === 1) return first;
       const unique = new Map(group.map(p => [JSON.stringify([...new Set(p.run)].sort()), p]));
       const run = [...new Set(group.flatMap(p => p.run))];
-      const counts = [...unique.values()].map(p => p.label).join(' / ');
-      const label = counts.length <= 9 ? counts : `${first.kind === 'close' ? '−' : '+'}${run.length}…`;
+      // One number (review #5): the people the marker hides (or shows), each once; "+4 / +5" read as a range. The
+      // runs are named in its card. A gap marker stays "⋯".
+      const label = first.kind === 'gap' ? first.label : translate(locale,
+         first.kind === 'close' ? 'timeline.genealogy.closeRun' : 'timeline.genealogy.hiddenShort', { count: run.length });
       return { ...first, label, title: group.map(p => p.title).join(' / '),
          w: Math.max(first.w, label.length * 6 + 8), run, parents: group.flatMap(p => p.parents ?? [p.parent]),
-         dash: group.every(p => p.dash !== 'none') ? first.dash : 'none' };
+         dash: group.every(p => p.dash !== 'none') ? first.dash : 'none',
+         parts: unique.size > 1 && first.kind !== 'gap' ? [...unique.values()] : undefined };
    }
    const byChild = new Map<string, TreePill[]>();
    for (const run of [...runs, ...gaps.values()]) {
@@ -423,6 +428,8 @@ export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }):
 export const OPEN_TOP = 48;
 /** Screen width of a name beside its dot, for `openView`'s band. */
 const OPEN_LABEL = 140;
+/** Room for a short 12px name right of a dot ("Sarah"): a highlighted dot closer to the right edge reads as unnamed. */
+const EDGE_NAME = 48;
 /**
  * The view the tree opens on. With other people highlighted (design review I-9) it frames as many of them as the box
  * holds, keeping the person in the middle third when possible. Each highlighted person is tried at each edge, and the
@@ -448,7 +455,9 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
       // When the selection ends a long vertical trunk, showing it lower can fill the box
       // with more of its ancestors instead of leaving unused space below it.
       const endY = above > size.h / 2 && below < OPEN_TOP ? Math.max(size.h * 2 / 3, bottom - below) : size.h * 2 / 3;
-      const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right ].map(edge => edge + (target.x - n.x) * k)) ].map(v => fit(v, size.w))) ];
+      // (Or just past the right edge: a highlighted dot there with no room for its name reads as unnamed.)
+      const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right, size.w + 8, size.w - EDGE_NAME - 1 ].map(edge => edge + (target.x - n.x) * k)) ]
+         .map(v => fit(v, size.w))) ];
       const ys = [ ...new Set([ ay, ...lit.flatMap(n => [ OPEN_TOP, bottom ].map(edge => edge + (target.y - n.y) * k)) ].map(v => fit(v, size.h, endY))) ];
       const inside = (set: readonly Pick<TreeNode, 'x' | 'y'>[], x: number, y: number) => {
          let count = 0;
@@ -458,13 +467,23 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
          }
          return count;
       };
-      // Most highlighted people; then most people of any kind (the box is not left empty); then nearest the anchor.
-      let best = { count: -1, all: -1, miss: Infinity, x: 0, y: 0 };
+      // Highlighted dots in the strip at the right edge too narrow for a name (a phone's tools take a column).
+      const edge = (x: number, y: number) => lit.filter(n => {
+         const px = n.x * k + x, py = n.y * k + y;
+         return px > size.w - EDGE_NAME && px <= size.w && py >= 0 && py <= size.h;
+      }).length;
+      // Most highlighted people; then fewest of them unnamed at the right edge; then most people of any kind (the box
+      // is not left empty); then nearest the anchor.
+      let best = { count: -1, edge: Infinity, all: -1, miss: Infinity, x: 0, y: 0 };
       for (const sx of xs) for (const sy of ys) {
          const x = sx - target.x * k, y = sy - target.y * k, count = inside(lit, x, y);
          if (count < best.count) continue;
+         const cut = edge(x, y);
+         if (count === best.count && cut > best.edge) continue;
          const all = inside(nodes, x, y), miss = Math.abs(sx - ax) + Math.abs(sy - ay);
-         if (count > best.count || all > best.all || (all === best.all && miss < best.miss)) best = { count, all, miss, x, y };
+         if (count > best.count || cut < best.edge || all > best.all || (all === best.all && miss < best.miss)) {
+            best = { count, edge: cut, all, miss, x, y };
+         }
       }
       return { x: best.x, y: clearEdges(nodes, target, size, k, best.x, best.y), k };
    }

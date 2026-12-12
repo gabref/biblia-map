@@ -18,6 +18,8 @@ export type GroupKind = 'children' | 'parents' | 'descendants' | 'ancestors';
 interface Group { n: TreeNode; kind: GroupKind; peers: TreeNode[]; links: TreeLink[] }
 interface Stub extends Ink {
    id: string; label: Label; d: string; node: TreeNode; peer: TreeNode; link?: TreeLink;
+   /** Where the stem ends, beside the name: a small open ring marks a relative outside the box (review #7). */
+   tip: Point;
    length: ReturnType<typeof linkLength>;
    /** A stub for several relatives the same way: the text after the arrow, one part per person (the last may be "…"). */
    group?: { kind: GroupKind; peers: TreeNode[]; parts: Array<{ text: string; peer: TreeNode }> };
@@ -42,14 +44,16 @@ const firstDot = bisector((n: TreeNode) => n.x).left;
 
 export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode>, target: TreeNode, locale: Locale,
    viewport: Box, coverage: Box, k: number, phone: boolean, measure?: MeasureName, more = (count: number) => `+${count}`) {
-   const font = phone && k > 0.2 ? 11 / k : Math.max(11, 8.5 / k);
-   const stubFont = font * 0.85;
+   // Names 12px and stubs 11px on screen at 100% (review #9, Fable: not 13-14px in 28px rows).
+   const font = phone && k > 0.2 ? 12 / k : Math.max(12, 8.5 / k);
+   const stubFont = font * 11 / 12;
    const declutter = phone && layout.rowH * k < 13.2;
    const overview = !phone && k < 0.6;
    const subpixelRows = layout.rowH * k < 1;
    const pillHeight = declutter ? 14 : Math.min(16, Math.max(14, font + 2));
+   // (A name's glyphs reach about .55 of its size from its row: with 12px names a pill still sits halfway between rows.)
    const pillOffset = declutter ? layout.rowH / 2 :
-      Math.max(layout.rowH / 2, pillHeight / 2 + font * 0.6 + 0.25);
+      Math.max(layout.rowH / 2, pillHeight / 2 + font * 0.55 + 0.25);
    const canStub = k >= 0.6 && stubFont * k >= 9;
    const inView = (b: Box) => overlaps(coverage, b);
    const inBox = (b: Box) => b.left >= viewport.left + 2 / k && b.right <= viewport.right - 2 / k &&
@@ -298,7 +302,10 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       const key = `${px}/${Number(bold)}${Number(italic)}/${name}`;
       let metric = labelMetrics.get(key);
       if (!metric) {
-         metric = measure?.(name, px, bold, italic) ?? { width: textWidth(name, px, bold ? 650 : 400), height: 0 };
+         // Measured at the size it shows on screen: a 12px name hinted at 12px runs wider than the same name at 15px
+         // shrunk to 80% (Bath-sheba's name reached nearer Maacah's dot than her own at 80% on a phone).
+         const shown = measure?.(name, px * k, bold, italic);
+         metric = shown ? { width: shown.width / k, height: shown.height / k } : { width: textWidth(name, px, bold ? 650 : 400), height: 0 };
          labelMetrics.set(key, metric);
       }
       const w = metric.width + 1 / k, half = Math.max(px * 0.65, metric.height / 2 + 0.5 / k);
@@ -508,10 +515,10 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
          // The row may be blocked on both sides by pills or neighbouring names.
          // Keep the shortest label close to the dot and retry on either side (11: just above or below a
          // partner's own marriage lines).
-         // (Off its row a name first keeps clear of the family lines, as on it: Sarah under Abraham's line to Ishmael
-         // reads as if it were on that line. Only then may its halo cover them.)
+         // (Off its row a name keeps clear of the family lines: Sarah under Abraham's line to Ishmael reads as if it
+         // were on that line. Only a highlighted or essential name may then cover them with its halo.)
          const name = shortest;
-         search: for (const avoid of [true, false]) for (const dy of [4, -4, 7, -7, 10, -10, 11, -11]) {
+         search: for (const avoid of n.lit || essential ? [true, false] : [true]) for (const dy of [4, -4, 7, -7, 10, -10, 11, -11]) {
             overLines = !avoid;
             label = sides.map(left => labelBox(name, n.x + (left ? -dx : dx), n.y + dy,
                left ? 'end' : 'start', n.lit)).find(b => inBox(b) && free(b));
@@ -625,8 +632,9 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
          const { label, stem, node, peer } = stub;
          reserve(stem);
          names.add(label, label);
+         // A stub has its own solid stem and end ring, never the legal dash (review #7).
          stubs.push({ id: (link ? 'parent/' : 'spouse/') + node.id + '/' + peer.id,
-            label, d: path(stem), node, peer, link, lit, dash: '3 2', length: linkLength(a, b) });
+            label, d: path(stem), node, peer, link, lit, dash: '', tip: stem.at(-1)!.at(-1)!, length: linkLength(a, b) });
       }
       return true;
    }
@@ -703,7 +711,8 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       names.add(stub.label, stub.label);
       const [a, b] = group[0].from === n.id ? [n, peers[0]] : [peers[0], n];
       stubs.push({ id: 'group/' + n.id + '/' + peers.map(p => p.id).join('+'), label: stub.label, d: path(stub.stem),
-         node: n, peer: peers[0], link: group[0], lit, dash: '3 2', length: linkLength(a, b), group: { kind, peers, parts } });
+         node: n, peer: peers[0], link: group[0], lit, dash: '', tip: stub.stem.at(-1)!.at(-1)!, length: linkLength(a, b),
+         group: { kind, peers, parts } });
       return true;
    }
    // Relatives of one kind the same way up or down share a stub: one with a diagonal arrow when they are all on one
@@ -737,8 +746,15 @@ export function drawTree(layout: TreeLayout, index: ReadonlyMap<string, TreeNode
       // box, like the trunk; anything further keeps its faint line, the last resort.
       for (const link of left.links) {
          const a = index.get(link.from)!, b = index.get(link.to)!, near = Math.abs(b.row - a.row) === 1 && Math.abs(b.lane - a.lane) <= 2;
-         links.push({ ...link, id: `link/${links.length}`, dash: directDash(link), d: path(routes.get(link)!),
-            routed: true, faint: !near || undefined });
+         // A link whose pill sits in the child's lane runs into the pill's top, as in the box: its stem goes on to
+         // the child (Judah's line to Boaz at the top edge of Jesus's phone tree ran through its "+6").
+         const pill = pillForChild.get(b.id)?.find(({ p }) => !p.side && (p.parents ?? [p.parent]).includes(a.id) &&
+            (p.kind !== 'hidden' || link.hiddenCount > 0) && pillPlacements.get(p.id)?.d);
+         // A pill cut by the box edge cannot take it: the line then stays thin under it.
+         const placed = pill && pillPlacements.get(pill.p.id)!;
+         const entry = placed && inBox(placed.box) && a.x === placed.entry.x ? placed.entry : undefined;
+         links.push({ ...link, id: `link/${links.length}`, dash: entry ? link.dash : directDash(link),
+            d: path(entry ? bends([a, entry]) : routes.get(link)!), routed: true, faint: !near || !!placed && !entry || undefined });
       }
    }
    // The selected person's own relatives outside the box share their stubs before marriages and other people's stubs

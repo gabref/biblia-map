@@ -80,16 +80,21 @@ it('separates the qualifying trunk run from a side run into the same child', () 
    expect(y - layout.nodes.find(n => n.id === trunk.parent)!.y).toBe(layout.rowH);
 });
 
-it('deduplicates equivalent runs while retaining both descriptions, and caps long merged counts', () => {
+it('deduplicates equivalent runs while retaining both descriptions, and counts the people a merged marker hides (review #5)', () => {
    const duplicate = pedigree({ grandchild: ['child'], child: ['hidden'], hidden: ['a', 'b'], a: [], b: [] }, ['hidden']);
    const opts = { ...options, level: 0, selected: 'grandchild' } as const;
    const collapsed = treeLayout(duplicate, opts);
    expect(collapsed.runs).toHaveLength(2);
    expect(collapsed.pills).toMatchObject([{ label: '+1', run: ['hidden'] }]);
+   // Equivalent runs are one run: no card to choose between them.
+   expect(collapsed.pills[0].parts).toBeUndefined();
    for (const run of collapsed.runs) expect(collapsed.pills[0].title).toContain(run.title);
    const branches = Array.from({ length: 10 }, (_, i) => 'm' + i);
    const many = pedigree({ grandchild: ['child'], child: branches, a: [], ...Object.fromEntries(branches.map(id => [id, ['a']])) }, branches);
-   expect(treeLayout(many, opts).pills).toMatchObject([{ label: '+10…', run: branches }]);
+   // One number, the people hidden ("+1 / +1 / …" read as a range); each run is kept for the marker's card.
+   const [merged] = treeLayout(many, opts).pills;
+   expect(merged).toMatchObject({ label: '+10', run: branches });
+   expect(merged.parts?.map(p => p.run)).toEqual(branches.map(id => [id]));
 });
 
 it.each([
@@ -261,6 +266,17 @@ it('opens on as many highlighted people as the box holds, the person in it (revi
    const small = [ { x: 100, y: 100, lit: true }, { x: 300, y: 160, lit: true }, { x: 500, y: 220, lit: true } ];
    const framed = openView(small, small[2], size, 1, 'desc');
    expect(small.every(n => n.x + framed.x >= 0 && n.x + framed.x <= 560 && n.y + framed.y >= 0)).toBe(true);
+});
+
+it('opens without a highlighted dot in the strip at the right edge too narrow for its name (review #11)', () => {
+   // A phone box beside the tool column: the selected person's line on the left, one highlighted partner far right.
+   const size = { w: 337, h: 700 };
+   const trunk = Array.from({ length: 12 }, (_, i) => ({ x: 400, y: i * 28, lit: true }));
+   const partner = { x: 590, y: 5 * 28, lit: true };
+   const view = openView([...trunk, partner], trunk.at(-1)!, size, 1, 'anc');
+   const px = partner.x * view.k + view.x;
+   // Either far enough in for a short name, or past the edge (where a stub or the row leads to her).
+   expect(px <= size.w - 48 || px > size.w).toBe(true);
 });
 
 it('opens lower at the end of a long trunk but keeps the next visible row in the frame', () => {

@@ -1,4 +1,4 @@
-import { LocateFixed, Maximize, Minus, Plus } from 'lucide-react';
+import { LocateFixed, Maximize, Minus, Plus, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { IconButton } from '../../../components/ui/Button';
 import { EmptyState } from '../../../components/ui/EmptyState';
@@ -30,7 +30,31 @@ interface Props {
    /** What "Light up" shows: the opening view frames those people (design review I-9). */
    highlight?: Highlight;
 }
-const legend = ['blood', 'legal', 'gapBlood', 'gapLegal'] as const;
+const legendKeys = ['selected', 'lit', 'blood', 'legal', 'gapBlood', 'gapLegal', 'faint', 'marriage', 'male', 'female', 'stub', 'pill'] as const;
+/** The key (review #4): a sample of every mark the tree draws, with the stroke the drawing uses. */
+function TreeLegend(): React.ReactElement {
+   const t = useT();
+   const line = (dash?: string, className = 'gen-link') =>
+      <path className={className} d="M2 8 H26" strokeDasharray={dash} vectorEffect="non-scaling-stroke" />;
+   const items: Array<[(typeof legendKeys)[number], React.ReactNode]> = [
+      ['selected', <><circle cx={14} cy={8} r={7} className="gen-legend-halo" /><circle cx={14} cy={8} r={4} className="gen-legend-dot" /></>],
+      ['lit', line(undefined, 'gen-link gen-lit')],
+      ['blood', line()],
+      ['legal', line('3 2')],
+      ['gapBlood', <>{line('5 3')}<text x={14} y={8}>⋯</text></>],
+      ['gapLegal', <>{line('1 3')}<text x={14} y={8}>⋯</text></>],
+      ['faint', line(undefined, 'gen-link gen-faint')],
+      ['marriage', <><path className="gen-spouse" d="M5 6.4 H23 M5 9.6 H23" /><ellipse cx={5} cy={8} rx={4.5} ry={3.6} className="gen-spouse" />
+         <ellipse cx={23} cy={8} rx={4.5} ry={3.6} className="gen-spouse" /></>],
+      ['male', <circle cx={14} cy={8} r={4} className="gen-legend-dot" />],
+      ['female', <circle cx={14} cy={8} r={3.6} className="gen-legend-dot gen-hollow" />],
+      ['stub', <><path className="gen-link gen-stub-stem" d="M4 14 C4 9 14 6 22 6" /><circle className="gen-stub-tip" cx={23.8} cy={6} r={1.8} /></>],
+      ['pill', <><rect x={3} y={2} width={22} height={12} rx={6} className="gen-legend-pill" /><text x={14} y={8}>+3</text></>],
+   ];
+   return <div className="gen-legend">{items.map(([key, sample]) => <span key={key}>
+      <svg aria-hidden="true" className="gen-legend-sample" width={28} height={16} viewBox="0 0 28 16">{sample}</svg>
+      {t(`timeline.genealogy.legend.${key}`)}</span>)}</div>;
+}
 const singular = { children: 'child', parents: 'parent', descendants: 'descendant', ancestors: 'ancestor' } as const;
 /** Phones: the tools sit inside the viewport and the bar above it goes (design §5.11). */
 /**
@@ -194,7 +218,16 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       select(id, 'stub');
       ref.current?.focus({ preventScroll: true });
    }
-   function clickPill(p: TreePill) { if (!pan.dragged() && p.kind !== 'gap') toggleRun(p); }
+   // A marker for several runs opens a card that names them (review #5); one run opens or closes at once.
+   const [card, setCard] = useState<string | null>(null);
+   const cardRef = useRef<HTMLDivElement>(null);
+   useEffect(() => setCard(null), [layout]);
+   function activatePill(p: TreePill) {
+      if (p.kind === 'gap') return;
+      if (p.parts) setCard(p.id);
+      else toggleRun(p);
+   }
+   function clickPill(p: TreePill) { if (!pan.dragged()) activatePill(p); }
    // Touch: a transparent 44px target behind each pill that opens or closes generations. It is drawn
    // under the people, so a tap on a dot or a name next to the pill still selects that person.
    const hit = 44 / k;
@@ -258,24 +291,34 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
                   tabIndex={p.kind !== 'gap' && left * k + x >= 0 && (left + w) * k + x <= size.w &&
                      y * k + pan.view.y >= 0 && y * k + pan.view.y <= size.h ? 0 : undefined}
+                  aria-haspopup={p.parts ? 'dialog' : undefined}
                   onClick={() => clickPill(p)} onKeyDown={event => {
                      if (p.kind === 'gap' || (event.key !== 'Enter' && event.key !== ' ')) return;
                      event.preventDefault();
                      if (!event.repeat) {
-                        toggleRun(p);
-                        ref.current?.focus({ preventScroll: true });
+                        activatePill(p);
+                        if (!p.parts) ref.current?.focus({ preventScroll: true });
                      }
                   }}>
                   <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : p.title}</title>
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
-               {stubs.map(({ id, d, label, lit, dash, peer, node, link, length, group }) => {
+               {stubs.map(({ id, d, label, lit, dash, peer, node, link, length, group, tip }) => {
+                  const gap = link && (link.via === 'ancestor' || link.hiddenCount > 0);
+                  const legal = link?.kind === 'legal' && !gap;
+                  const relation = !link ? 'spouse' : link.from === peer.id ?
+                     (gap ? 'ancestor' : peer.person.sex === 'female' ? 'mother' :
+                        peer.person.sex === 'male' ? (legal ? 'legalFather' : 'father') : 'parent') :
+                     (gap ? 'descendant' : 'child');
+                  const single = () => t(`timeline.genealogy.stub.${relation}`, {
+                     name: txt(node.person.name, locale), peer: txt(peer.person.name, locale),
+                  }) + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '');
                   if (group) {
                      // One stub for several relatives of one kind the same way: each name selects its own person.
-                     // One person takes the singular title ("Parent of Levi: Jacob").
-                     const one = group.peers.length === 1;
-                     const title = one ? t(`timeline.genealogy.stub.${singular[group.kind]}`, {
+                     // One person takes the title of a stub of their own ("Mother of Boaz: Rahab").
+                     const one = group.peers.length === 1 && group.peers[0] === peer && !!link;
+                     const title = one ? single() : group.peers.length === 1 ? t(`timeline.genealogy.stub.${singular[group.kind]}`, {
                         name: txt(node.person.name, locale), peer: txt(group.peers[0].person.name, locale),
                      }) : t(`timeline.genealogy.stub.${group.kind}`, {
                         name: txt(node.person.name, locale), peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
@@ -288,8 +331,9 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                            if (!e.repeat) clickStub(peer.id);
                         }}>
                         <title>{title}</title>
-                        <path className={cx('gen-link', lit && 'gen-lit')} d={d} strokeDasharray={dash}
+                        <path className={cx('gen-link gen-stub-stem', lit && 'gen-lit')} d={d} strokeDasharray={dash || undefined}
                            data-from={node.id} data-to={peer.id} data-peers={group.peers.map(p => p.id).join(' ')} />
+                        <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
                         <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
                            fontSize={stubFont} strokeWidth={3 / k}>
                            {group.parts.map((part, i) => <tspan key={i} onClick={e => {
@@ -299,15 +343,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         </text>
                      </g>;
                   }
-                  const gap = link && (link.via === 'ancestor' || link.hiddenCount > 0);
-                  const legal = link?.kind === 'legal' && !gap;
-                  const relation = !link ? 'spouse' : link.from === peer.id ?
-                     (gap ? 'ancestor' : peer.person.sex === 'female' ? 'mother' :
-                        peer.person.sex === 'male' ? (legal ? 'legalFather' : 'father') : 'parent') :
-                     (gap ? 'descendant' : 'child');
-                  const title = t(`timeline.genealogy.stub.${relation}`, {
-                     name: txt(node.person.name, locale), peer: txt(peer.person.name, locale),
-                  }) + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '');
+                  const title = single();
                   return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                      tabIndex={-1} aria-label={title} data-length={length}
                      onClick={() => clickStub(peer.id)} onKeyDown={e => {
@@ -316,8 +352,9 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         if (!e.repeat) clickStub(peer.id);
                      }}>
                      <title>{title}</title>
-                     <path className={cx(link ? 'gen-link' : 'gen-spouse', lit && 'gen-lit')} d={d} strokeDasharray={dash}
-                        data-from={node.id} data-to={peer.id} />
+                     <path className={cx(link ? 'gen-link' : 'gen-spouse', 'gen-stub-stem', lit && 'gen-lit')} d={d}
+                        strokeDasharray={dash || undefined} data-from={node.id} data-to={peer.id} />
+                     <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
                      <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
                         fontSize={stubFont} strokeWidth={3 / k}>{label.name}</text>
                   </g>;
@@ -325,7 +362,16 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
             </g>
          </svg>
       </div>
-      {phone && <>
+      {card && <PillCard pill={layout.pills.find(p => p.id === card)}
+         name={txt(byId.get(layout.pills.find(p => p.id === card)?.child ?? '')?.person.name, locale)} drawn={pills.find(item => item.p.id === card)} view={pan.view}
+         size={size} pillHeight={pillHeight} cardRef={cardRef} toggleRun={toggleRun}
+         onClose={(focus = true) => {
+            setCard(null);
+            if (focus) (ref.current?.querySelector<SVGElement>(`[data-marker="${CSS.escape(card)}"][tabindex]`) ?? ref.current)?.focus({ preventScroll: true });
+         }} />}
+      {/* Phones: the tools in a column of their own beside the drawing, so they never cover a name (review #11). The
+          column is outside the pan area: a finger there still scrolls the page past the tree. */}
+      {phone && <div className="gen-tool-column">
          <output className="gen-zoom gen-zoom-float" aria-label={t('timeline.zoom.level')}>{Math.round(k * 100)}%</output>
          <div className="gen-tools">
             <IconButton variant="secondary" label={t('verse.graph.zoomIn')} disabled={k >= max} onClick={zoomIn}>
@@ -337,13 +383,64 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
             <IconButton variant="secondary" label={t('timeline.genealogy.centre')} onClick={centre}>
                <LocateFixed size={20} aria-hidden="true" /></IconButton>
          </div>
-      </>}
+      </div>}
       </div>
-      <LegendDisclosure><div className="gen-legend">{legend.map(key => <span key={key}>
-         <i aria-hidden="true" className={cx('gen-sample', (key === 'legal' || key === 'gapLegal') && 'gen-legal')}>
-            {(key === 'gapBlood' || key === 'gapLegal') && <b>⋯</b>}</i>{t(`timeline.genealogy.legend.${key}`)}</span>)}</div></LegendDisclosure>
+      <LegendDisclosure><TreeLegend /></LegendDisclosure>
       {/* The gestures, with the key under the tree (review #15); narrow, they are in "About this view" (design §4.1). */}
       <p className="caption">{t('timeline.genealogy.caption')}{!narrow && <> {t('timeline.genealogy.hint')}</>}</p>
       <FamilyTable layout={layout} summary={summary} />
    </>;
+}
+
+/**
+ * The card of a marker that stands for several runs (review #5): each run named, with its own button, and one for all.
+ * It sits under the marker inside the tree's box, closes with its X, Escape, a click elsewhere or any change of tree.
+ */
+function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRun, onClose }: {
+   pill: TreePill | undefined; name: string; drawn: { left: number; w: number; y: number } | undefined; view: PanZoomView;
+   size: { w: number; h: number }; pillHeight: number; cardRef: React.RefObject<HTMLDivElement | null>;
+   toggleRun(pill: TreePill): void; onClose(focus?: boolean): void;
+}): React.ReactElement | null {
+   const t = useT();
+   const close = useRef(onClose);
+   close.current = onClose;
+   useEffect(() => {
+      cardRef.current?.querySelector<HTMLButtonElement>('li button, .gen-card-all')?.focus({ preventScroll: true });
+      function escape(event: KeyboardEvent) {
+         if (event.key !== 'Escape') return;
+         event.preventDefault();
+         close.current();
+      }
+      function outside(event: PointerEvent) {
+         if (event.target instanceof Node && !cardRef.current?.contains(event.target)) close.current(false);
+      }
+      document.addEventListener('keydown', escape);
+      document.addEventListener('pointerdown', outside, true);
+      return () => {
+         document.removeEventListener('keydown', escape);
+         document.removeEventListener('pointerdown', outside, true);
+      };
+   }, [cardRef]);
+   if (!pill?.parts) return null;
+   const parts = pill.parts;
+   const closing = pill.kind === 'close';
+   // Under the marker, kept inside the box (a marker just past its edge still gets its card at that edge).
+   const width = Math.min(300, size.w - 16);
+   const left = drawn ? Math.max(8, Math.min((drawn.left + drawn.w / 2) * view.k + view.x - width / 2, size.w - width - 8)) : 8;
+   const top = drawn ? Math.max(8, Math.min((drawn.y + pillHeight / 2) * view.k + view.y + 6, size.h - 120)) : 8;
+   function run(target: TreePill) {
+      toggleRun(target);
+      close.current();
+   }
+   return <div ref={cardRef} role="dialog" aria-label={t(closing ? 'timeline.genealogy.card.opened' : 'timeline.genealogy.card.hidden', { name })}
+      className="tl-pop gen-pill-card" style={{ left, top, width }}>
+      <button type="button" className="tl-pop-close" aria-label={t('timeline.card.close')} onClick={() => close.current()}>
+         <span><X size={16} aria-hidden="true" /></span></button>
+      <strong>{t(closing ? 'timeline.genealogy.card.opened' : 'timeline.genealogy.card.hidden', { name })}</strong>
+      <ul>{parts.map(part => <li key={part.id}><span>{part.title}</span>
+         <button type="button" onClick={() => run(part)}>{t(closing ? 'timeline.genealogy.card.closeOne' : 'timeline.genealogy.card.openOne')}</button>
+      </li>)}</ul>
+      <button type="button" className="gen-card-all" onClick={() => run(pill)}>
+         {t(closing ? 'timeline.genealogy.card.closeAll' : 'timeline.genealogy.card.openAll', { count: pill.run.length })}</button>
+   </div>;
 }

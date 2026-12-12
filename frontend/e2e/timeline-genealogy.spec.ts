@@ -43,21 +43,39 @@ test('phone: the tree fits the screen, opens on the selected person, and a tap o
    await gotoReady(page, '/timeline/genealogy?sel=paul');
    const canvas = page.getByRole('region', { name: 'Family tree', exact: true });
    await canvas.scrollIntoViewIfNeeded();
-   const box = (await canvas.boundingBox())!;
    const screen = page.viewportSize()!;
-   // min(60dvh, 520px), full bleed: no scroll trap, and the whole viewport fits between the bars.
-   expect(box.height).toBeLessThanOrEqual(Math.min(screen.height * 0.6, 520) + 1);
-   expect(box.width).toBe(screen.width);
+   // The drawing takes the height between the top bar and the tab bar (review #11), full bleed with the tools in a
+   // column of their own on its right: scrolled to it, it fills the space between the bars and no tool covers a name.
+   const bars = await page.evaluate(() => ['--topbar-h', '--tabbar-h'].map(name => {
+      const probe = document.body.appendChild(document.createElement('div'));
+      probe.style.height = `var(${name})`;
+      const height = probe.getBoundingClientRect().height;
+      probe.remove();
+      return height;
+   }));
+   await canvas.evaluate((el, top) => window.scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' }), bars[0]);
+   const box = (await canvas.boundingBox())!;
+   expect(box.height).toBeGreaterThanOrEqual(screen.height - bars[0] - bars[1] - 4);
+   expect(box.height).toBeLessThanOrEqual(screen.height - bars[0] - bars[1]);
+   expect(box.y).toBeGreaterThanOrEqual(bars[0] - 1);
+   expect(box.y + box.height).toBeLessThanOrEqual(screen.height - bars[1] + 1);
+   const well = (await page.locator('.gen-well').boundingBox())!;
+   expect(box.x).toBe(0);
+   expect(well.width).toBe(screen.width);
    const halo = (await page.locator('.gen-halo').boundingBox())!;
    const [ x, y ] = [ halo.x + halo.width / 2 - box.x, halo.y + halo.height / 2 - box.y ];
    expect(x).toBeGreaterThan(box.width / 3);
    expect(x).toBeLessThan(box.width * 2 / 3);
    expect(y).toBeGreaterThan(box.height / 3);
    expect(y).toBeLessThan(box.height * 2 / 3);
-   // The tools are inside the viewport, 44px each.
-   const whole = (await page.getByRole('button', { name: 'Whole tree' }).boundingBox())!;
-   expect(whole.width).toBeGreaterThanOrEqual(44);
-   expect(whole.y + whole.height).toBeLessThanOrEqual(box.y + box.height);
+   // The tools sit beside the drawing, never over it, 44px each and within its height.
+   for (const name of ['Zoom in', 'Zoom out', 'Whole tree', 'Centre on the selected person']) {
+      const tool = (await page.getByRole('button', { name, exact: true }).boundingBox())!;
+      expect(tool.width).toBeGreaterThanOrEqual(44);
+      expect(tool.x).toBeGreaterThanOrEqual(box.x + box.width);
+      expect(tool.x + tool.width).toBeLessThanOrEqual(screen.width);
+      expect(tool.y + tool.height).toBeLessThanOrEqual(box.y + box.height);
+   }
 
    await page.locator('.gen-person text', { hasText: 'Abraham' }).tap();
    const sheet = page.getByRole('dialog', { name: 'Abraham' });
@@ -148,7 +166,8 @@ test('real data: highlighted labels, same-lane runs and side pills read correctl
    const mobile = isMobileProject(testInfo);
    for (const [selected, trunk, child, pillLabel, pillName] of [
       ['david', ['Jacob', 'Jesse', 'David'], 'Jesse', '+1', /Boaz → Jesse.*Ruth → Jesse/],
-      ['jesus', ['Zerubbabel', 'Mary', 'Jesus'], 'Zerubbabel', '+1 / +1', /Jehoiachin → Zerubbabel.*By blood.*By law/],
+      // (One number for a marker: the people it hides, review #5.)
+      ['jesus', ['Zerubbabel', 'Mary', 'Jesus'], 'Zerubbabel', '+2', /Jehoiachin → Zerubbabel.*By blood.*By law/],
    ] as const) {
       await gotoReady(page, '/timeline/genealogy?sel=' + selected);
       const canvas = page.locator('.gen-viewport');
@@ -208,7 +227,9 @@ test('real data: highlighted labels, same-lane runs and side pills read correctl
 
 test('real data: a highlighted parent stub picks the far person like their dot', async ({ page }, testInfo) => {
    await page.unroute('**/generated/timeline/**');
-   await gotoReady(page, '/timeline/genealogy?sel=david');
+   // Boaz's own opening: with 11px stubs (review #7) David's has no room for Rahab's stub between Moses's name and
+   // Boaz (her link is a thin line there).
+   await gotoReady(page, '/timeline/genealogy?sel=boaz');
    const canvas = page.locator('.gen-viewport');
    await expect(canvas.locator('.gen-halo')).toBeAttached();
    const mobile = isMobileProject(testInfo);
@@ -218,7 +239,7 @@ test('real data: a highlighted parent stub picks the far person like their dot',
    });
    await expect(stub).toHaveAccessibleName('Mother of Boaz: Rahab');
    await expect(stub.locator('title')).toHaveText('Mother of Boaz: Rahab');
-   await expect(stub.locator('text')).toHaveText('↖ Rahab');
+   await expect(stub.locator('text')).toHaveText('↑ Rahab');
    await expect(stub).toHaveAttribute('tabindex', '-1');
    await expect(stub.locator('text')).toHaveCSS('font-style', 'italic');
    const targets = await canvas.locator('.gen-stub-hit').evaluateAll(nodes =>
@@ -249,6 +270,9 @@ test('real data: Boaz’s marriage stub names and selects Ruth', async ({ page }
 
 test('real data: the opened phone tree names Jesus’s off-screen parent at his dot', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
+   // A shorter phone: the tree takes the height between the bars (review #11), and on a tall screen Joseph's dot is in
+   // the box after opening the run (his long link then is a thin line, not a stub).
+   await page.setViewportSize({ width: 412, height: 640 });
    await page.unroute('**/generated/timeline/**');
    await gotoReady(page, '/timeline/genealogy?sel=jesus');
    const canvas = page.locator('.gen-viewport');
@@ -262,8 +286,9 @@ test('real data: the opened phone tree names Jesus’s off-screen parent at his 
 });
 
 for (const [id, person, openText, closeText] of [
-   // (Rachel, Jacob's wife, is always shown now (review #3): the merged runs from Terah end at her, not Benjamin.)
-   ['jacob', 'Rachel', '+3 / +4', '−3 / −4'],
+   // (Rachel, Jacob's wife, is always shown now (review #3): the merged runs from Terah end at her, not Benjamin. The
+   // marker counts the people it hides once (review #5) and names its runs in a card.)
+   ['jacob', 'Rachel', '+5', '−5'],
    ['jesus', 'Mary', '+18', '−18'],
 ] as const) test(`real data: ${id} stays fixed when the ${person} pill opens and closes`, async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
@@ -288,15 +313,24 @@ for (const [id, person, openText, closeText] of [
       expect(Math.abs(at.left - start.left)).toBeLessThanOrEqual(0.5);
       expect(Math.abs(at.top - start.top)).toBeLessThanOrEqual(0.5);
    }
+   // A marker for several runs opens its card (review #5): "Show all" / "Close all" act on the whole marker.
+   const card = page.getByRole('dialog', { name: new RegExp(`generations above ${person}`) });
+   async function all(verb: 'Show' | 'Close') {
+      if (id !== 'jacob') return;
+      await card.getByRole('button', { name: new RegExp(`^${verb} all`) }).click();
+      await expect(card).toBeHidden();
+   }
    await pill(openText).locator('rect').click();
+   await all('Show');
    const close = pill(closeText);
    await expect(close).toBeAttached();
    if (id === 'jacob') expect((await canvas.boundingBox())!.height).toBeGreaterThan(startingHeight);
    await expectFixed();
    if (id === 'jacob') {
-      // Benjamin’s close control moves outside the box. Activate the same pill without panning,
+      // Rachel's close control moves outside the box. Activate the same pill without panning,
       // so the test can measure the effect of closing it alone.
       await close.dispatchEvent('click');
+      await all('Close');
    } else {
       await close.press('Space');
       await expect(canvas).toBeFocused();
@@ -346,6 +380,8 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
    const checks: Array<[RegExp, (from: string, peer: string) => boolean]> = [
       [/^Children of /, (from, peer) => directParent(peer, from)], [/^Parents of /, (from, peer) => directParent(from, peer)],
       [/^Child of /, (from, peer) => directParent(peer, from)], [/^Parent of /, (from, peer) => directParent(from, peer)],
+      // A shared stub left with one person takes that person's own title ("Mother of Boaz: Rahab").
+      [/^(Mother|Father|Legal father) of /, (from, peer) => directParent(from, peer)],
       [/^Descendants? of /, (from, peer) => descends(peer, from)], [/^Ancestors? of /, (from, peer) => descends(from, peer)],
    ];
    expect(await drawing.evaluate(el => [...el.querySelectorAll('.gen-stub')].map(stub => {
@@ -428,9 +464,10 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       for (const d of await sons.evaluateAll(paths => paths.map(p => p.getAttribute('d')!))) expect(d).toMatch(new RegExp('^' + at + '[CL]'));
    }
    if (id === 'david') {
-      // On the phone Amnon can be outside the frame, where a named stub also counts.
-      await expect(drawing.locator('path[data-from="david"][data-to="amnon-son-of-david"]:not([data-preview-link])'))
-         .toHaveCount(1);
+      // On the phone Amnon can be outside the frame, where a named stub also counts (alone, or one shared by
+      // David's children, whose title names him).
+      await expect(drawing.locator('path[data-from="david"][data-to="amnon-son-of-david"]:not([data-preview-link]), ' +
+         'path[data-from="david"][data-peers~="amnon-son-of-david"]')).toHaveCount(1);
    }
    if (id === 'ruth') {
       await expect(drawing.locator('path.gen-spouse[data-from="boaz"][data-to="ruth"], path.gen-spouse[data-from="ruth"][data-to="boaz"]'))
@@ -440,9 +477,11 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       const maacah = dotFor(canvas, 'Maacah (wife of David)'), uriah = dotFor(canvas, 'Uriah (the Hittite)');
       const frame = (await canvas.locator('svg').boundingBox())!;
       const dot = await maacah.boundingBox();
-      if (!dot || dot.x > frame.x + frame.width) {
-         // Moses's own wife and sons are always shown now (review #3), which moves this opening: Maacah's dot is the
-         // one just past the right edge. Her name shows only when at least half of it is in the box (no fragments).
+      if (!dot || dot.x > frame.x + frame.width - 60) {
+         // Moses's own wife and sons are always shown now (review #3), which moves this opening: Maacah's dot is at
+         // (or just past) the right edge, where her 12px name (review #7) no longer fits to its right, and to its left
+         // lies her own marriage line under Bath-sheba's name. Her name shows only when at least half of it is in the
+         // box (no fragments); Bath-sheba's marriage stub or the row still leads to her.
          const text = maacah.locator('..').locator('text');
          if (await text.count()) {
             const t = (await text.boundingBox())!;

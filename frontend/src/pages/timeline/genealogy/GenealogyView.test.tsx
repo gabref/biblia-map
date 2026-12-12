@@ -369,7 +369,7 @@ it('a tablet or touch laptop (coarse pointer, wider than a phone) gets the phone
    expect(container.querySelector('.gen-viewbar')).toBeNull();
 });
 
-it('phone: every drawn name and pill count is 11px on screen; the overview declutters pill counts', async () => {
+it('phone: every drawn name and pill count is 12px on screen; the overview declutters pill counts', async () => {
    mockPhone();
    mockTimelineFetch();
    renderView('sel=paul');
@@ -380,8 +380,8 @@ it('phone: every drawn name and pill count is 11px on screen; the overview declu
    let overview = false;
    for (let i = 0; i < 12; i++) {
       const drawn = sizes();
-      for (const size of drawn) expect(size).toBeCloseTo(11, 6);
-      if (28 * k() < 11 * 1.2) {
+      for (const size of drawn) expect(size).toBeCloseTo(12, 6);
+      if (28 * k() < 13.2) {
          expect(svg.querySelectorAll('.gen-pill text')).toHaveLength(0);
          expect(svg.querySelectorAll('.gen-person.gen-lit text').length).toBeGreaterThan(1);
          overview = true;
@@ -389,7 +389,7 @@ it('phone: every drawn name and pill count is 11px on screen; the overview declu
       if ((zoomOut as HTMLButtonElement).disabled) break;
       fireEvent.click(zoomOut);
    }
-   // Far enough out, the other labels yield rather than going under 11px or overlapping.
+   // Far enough out, the other labels yield rather than going under 12px or overlapping.
    expect(overview).toBe(true);
 });
 
@@ -512,11 +512,24 @@ it('closes only the union of the merged pill activated from the canvas', async (
    const chart = within(screen.getByRole('group', { name: /Family tree for Grand/ }));
    const merged = chart.getByRole('button', { name: /Root → Child.*via First.*via Second/ });
    expect(merged.querySelector('title')?.textContent).toBe(merged.getAttribute('aria-label'));
+   // One number, the people hidden (review #5); the runs are named in its card, which opens on Enter.
+   expect(merged.querySelector('text')).toHaveTextContent(/^\+2$/);
    fireEvent.keyDown(merged, { key: 'Enter' });
-   expect(screen.getByRole('region', { name: 'Family tree' })).toHaveFocus();
+   let card = screen.getByRole('dialog', { name: 'Hidden generations above Child' });
+   expect(within(card).getAllByRole('listitem').map(li => li.textContent)).toEqual([
+      expect.stringMatching(/^Root → Child · 1 hidden generation · via First/), expect.stringMatching(/^Root → Child · 1 hidden generation · via Second/)]);
+   expect(within(card).getAllByRole('button', { name: 'Show' })[0]).toHaveFocus();
+   fireEvent.keyDown(document, { key: 'Escape' });
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(merged).toHaveFocus();
+   fireEvent.click(merged);
+   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Show all · 2 people' }));
+   expect(screen.queryByRole('dialog')).toBeNull();
    fireEvent.click(chart.getByRole('button', { name: /Root → Cousin.*hidden generation/ }));
    for (const id of ['First', 'Second', 'OtherRun']) expect(chart.getByText(id, { selector: 'title' })).toBeInTheDocument();
    fireEvent.click(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }));
+   card = screen.getByRole('dialog', { name: 'Opened generations above Child' });
+   fireEvent.click(within(card).getByRole('button', { name: 'Close all · 2 people' }));
    for (const id of ['First', 'Second']) expect(chart.queryByText(id, { selector: 'title' })).toBeNull();
    expect(chart.getByText('OtherRun', { selector: 'title' })).toBeInTheDocument();
 });
@@ -539,7 +552,10 @@ it('draws reciprocal named stubs for a highlighted long link and uses the person
    expect(paths).toHaveLength(2);
    expect(container.querySelector('.gen-link.gen-faint[data-preview-link]')?.getAttribute('d')).toContain('C');
    for (const p of paths) {
-      expect(p).toHaveAttribute('stroke-dasharray', '3 2');
+      // A stub's own stem (review #7): solid, never the legal dash, with an open ring at its end.
+      expect(p).not.toHaveAttribute('stroke-dasharray');
+      expect(p).toHaveClass('gen-stub-stem');
+      expect(p.parentElement!.querySelector('circle.gen-stub-tip')).not.toBeNull();
       const d = p.getAttribute('d')!;
       expect(d).toContain('C');
       const coordinates = d.match(/-?[\d.]+/g)!.map(Number);
@@ -632,4 +648,19 @@ it('lists everyone in the person select and finds a person filtered out of the t
    expect(window.location.search).toContain('sel=obed');
    fireEvent.change(search, { target: { value: 'zzz' } });
    expect(screen.getAllByText('No name matches.').length).toBeGreaterThan(0);
+});
+
+it('keys every mark the tree draws, each with a drawn sample (review #4), and says a row is a step (review #6)', async () => {
+   mockTimelineFetch();
+   renderView('sel=paul');
+   await screen.findByRole('group', { name: /Paul/ });
+   const legend = document.querySelector<HTMLElement>('.gen-legend')!;
+   for (const text of ['Selected person', 'Highlighted line (Light up)', 'Child by blood', 'Child by law', 'Thin line', 'Marriage',
+      'Man, or sex not recorded', 'Woman (hollow dot)', 'Relative outside the box', 'People hidden in that step']) {
+      expect(within(legend).getByText(new RegExp('^' + text.replace(/[()]/g, '\\$&')))).toBeVisible();
+   }
+   const entries = legend.querySelectorAll(':scope > span');
+   expect(entries).toHaveLength(12);
+   for (const entry of entries) expect(entry.querySelector('svg')?.childElementCount).toBeGreaterThan(0);
+   expect(screen.getByText(/^One row per step, from top to bottom/)).toBeVisible();
 });

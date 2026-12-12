@@ -124,11 +124,22 @@ export function usePersonChoices(people: People): PersonChoice[] {
          }
          return { p, label };
       });
-      // Two still alike ("Maacah · wife of David" twice is not possible, two kings of one name are): the passage too.
-      const labels = new Map<string, number>();
-      for (const { label } of choices) labels.set(label, (labels.get(label) ?? 0) + 1);
-      return choices.map(({ p, label }) => {
-         if ((labels.get(label) ?? 0) > 1 && p.refs[0]) label += ' · ' + verseRangeLabel(p.refs[0], locale);
+      // Two still alike ("Maacah · wife of David" twice is not possible, two kings of one name are): the passage too,
+      // unless the label already ends with it; then, still alike (two Jozabads in one verse), which of them: "1st",
+      // "2nd" (Codex round 2).
+      const count = (list: ReadonlyArray<{ label: string }>) => list.reduce((map, { label }) => map.set(label, (map.get(label) ?? 0) + 1), new Map<string, number>());
+      const twice = count(choices);
+      const passages = choices.map(({ p, label }) => {
+         const ref = p.refs[0] && verseRangeLabel(p.refs[0], locale);
+         return { p, label: (twice.get(label) ?? 0) > 1 && ref && !label.endsWith(' · ' + ref) ? label + ' · ' + ref : label };
+      });
+      const still = count(passages), seen = new Map<string, number>();
+      return passages.sort((a, b) => a.p.id.localeCompare(b.p.id)).map(({ p, label }) => {
+         if ((still.get(label) ?? 0) > 1) {
+            const n = (seen.get(label) ?? 0) + 1;
+            seen.set(label, n);
+            label += ' · ' + t('timeline.genealogy.pick.nth', { n });
+         }
          return { id: p.id, label, key: fold(label), rank: importanceRank[p.importance] };
       }).sort((a, b) => collator.compare(a.label, b.label));
    }, [people, locale, t]);
@@ -190,6 +201,7 @@ export function PersonSearch({ choices, select }: { choices: readonly PersonChoi
       <div className="gen-person-results" hidden={!expanded}>
          <ul id={listId} role="listbox" aria-label={t('timeline.genealogy.findPerson')}>
             {options.map(c => <li key={c.id} id={`${listId}-${c.id}`} role="option" aria-selected={c === active}
+               ref={c === active ? (el => el?.scrollIntoView?.({ block: 'nearest' })) : undefined}
                className={cx(c === active && 'is-active')}
                onMouseDown={event => event.preventDefault()} onClick={() => pick(c.id)}>{c.label}</li>)}
          </ul>

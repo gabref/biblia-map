@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest';
 import { setLocale } from '../../../i18n';
 import { core, year } from '../../../timeline/__fixtures__/all/core';
 import { people } from '../../../timeline/__fixtures__/all/people';
@@ -375,13 +375,14 @@ it('phone: every drawn name and pill count is 12px on screen, 11px below 75%; th
    renderView('sel=paul');
    const svg = await screen.findByRole('group', { name: /Paul/ });
    const k = () => Number(/scale\((\S+)\)/.exec(svg.querySelector('g')!.getAttribute('transform')!)![1]);
-   const sizes = () => [ ...svg.querySelectorAll('.gen-person text, .gen-pill text') ].map(text => Number(text.getAttribute('font-size')) * k());
+   const sizes = (selector: string) => [ ...svg.querySelectorAll(selector) ].map(text => Number(text.getAttribute('font-size')) * k());
    const zoomOut = screen.getByRole('button', { name: 'Zoom out' });
    let overview = false;
    for (let i = 0; i < 12; i++) {
-      const drawn = sizes();
-      // Below 75% the rows are under 21px apart: 11px there (design I3).
-      for (const size of drawn) expect(size).toBeCloseTo(k() < 0.75 ? 11 : 12, 6);
+      // Below 75% the rows are under 21px apart: names 11px there (design I3, an overview choice); stubs stay 11px at
+      // every zoom (Codex round 2 #4: not 10px).
+      for (const size of sizes('.gen-person text, .gen-pill text')) expect(size).toBeCloseTo(k() < 0.75 ? 11 : 12, 6);
+      for (const size of sizes('.gen-stub text')) expect(size).toBeCloseTo(11, 6);
       if (28 * k() < 13.2) {
          expect(svg.querySelectorAll('.gen-pill text')).toHaveLength(0);
          expect(svg.querySelectorAll('.gen-person.gen-lit text').length).toBeGreaterThan(1);
@@ -538,6 +539,55 @@ it('closes only the union of the merged pill activated from the canvas', async (
    expect(chart.getByText('OtherRun', { selector: 'title' })).toBeInTheDocument();
 });
 
+it('the card gives focus back to the marker of the same run and kind after each action (Codex round 2 #6)', async () => {
+   const base = { ...people.people[0], parents: [], ancestors: [], children: [], descendants: [], spouses: [] };
+   const p = (id: string, parents: string[], importance: 'major' | 'minor' = 'major') => ({
+      ...base, id, name: { en: id }, importance, parents: parents.map(person => ({ ...people.people[0].parents[0], person })),
+   });
+   const family = [p('Root', []), p('First', ['Root'], 'minor'), p('Second', ['Root'], 'minor'),
+      p('Child', ['First', 'Second']), p('Grand', ['Child'])];
+   mockTimelineFetch({ override: { 'all/people.json': { people: family }, 'all/people-minor.json': { people: [] } } });
+   renderView('sel=Grand');
+   fireEvent.click(await screen.findByRole('button', { name: /^More filters/ }));
+   fireEvent.click(screen.getByRole('button', { name: 'Main only' }));
+   const chart = within(screen.getByRole('group', { name: /Family tree for Grand/ }));
+   const focusedName = () => (document.activeElement as Element | null)?.getAttribute('aria-label') ?? '';
+   // One run opened from the card: focus on its "−1", not on the other run's marker.
+   fireEvent.keyDown(chart.getByRole('button', { name: /Root → Child.*via First.*via Second/ }), { key: 'Enter' });
+   let card = screen.getByRole('dialog', { name: 'Hidden generations above Child' });
+   fireEvent.click(within(card).getByRole('button', { name: /^Show Root → Child · 1 hidden generation · via First/ }));
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(focusedName()).toMatch(/−1.*via First/);
+   expect(focusedName()).not.toMatch(/via Second/);
+   // The second run opened from its own marker; both close from the card of the "−1" that now stands for both.
+   fireEvent.click(chart.getByRole('button', { name: /^(?!.*−1).*Root → Child.*via Second/ }));
+   fireEvent.click(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }));
+   card = screen.getByRole('dialog', { name: 'Opened generations above Child' });
+   expect(within(card).getByRole('button', { name: /^Close Root → Child .*via First/ })).toHaveFocus();
+   // A click outside closes it and leaves the focus alone; Escape closes it and gives the focus back to its marker.
+   fireEvent.pointerDown(document.body);
+   expect(screen.queryByRole('dialog')).toBeNull();
+   const both = chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ });
+   fireEvent.keyDown(both, { key: 'Enter' });
+   fireEvent.keyDown(document, { key: 'Escape' });
+   expect(screen.queryByRole('dialog')).toBeNull();
+   expect(both).toHaveFocus();
+   // One run closed from the card: focus on the marker that hides it again.
+   fireEvent.keyDown(both, { key: 'Enter' });
+   card = screen.getByRole('dialog', { name: 'Opened generations above Child' });
+   fireEvent.click(within(card).getByRole('button', { name: /^Close Root → Child .*via Second/ }));
+   expect(focusedName()).toMatch(/via Second/);
+   expect(focusedName()).not.toMatch(/−1|via First/);
+   // Both bulk actions: focus on the marker of the other kind for the same runs.
+   fireEvent.click(chart.getByRole('button', { name: /^(?!.*−1).*Root → Child.*via Second/ }));
+   fireEvent.keyDown(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }), { key: 'Enter' });
+   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close all · 2 people' }));
+   expect(focusedName()).toMatch(/^(?!.*−1).*Root → Child.*via First.*via Second/);
+   fireEvent.keyDown(document.activeElement!, { key: 'Enter' });
+   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Show all · 2 people' }));
+   expect(focusedName()).toMatch(/Root → Child.*−1.*via First.*via Second/);
+});
+
 function stubNode(id: string, lane: number, x: number, row: number, italian = id) {
    return {
       id, x, row, lane, y: 26 + row * 28, onTimeline: true, lit: true,
@@ -678,6 +728,29 @@ it('lists everyone in the person select and finds a person filtered out of the t
    fireEvent.blur(search);
    expect(search).toHaveAttribute('aria-expanded', 'false');
    expect(search).toHaveValue('zzz');
+});
+
+it('tells apart people the search finds with the same name and passage, and keeps the active one in view', async () => {
+   const base = { ...people.people[0], parents: [], ancestors: [], children: [], descendants: [], spouses: [], roles: [],
+      born: undefined, died: undefined, importance: 'minor' as const, refs: [[13012019, 13012020]] };
+   const twins = [{ ...base, id: 'twin-a', name: { en: 'Twin (head of a thousand)' } }, { ...base, id: 'twin-b', name: { en: 'Twin (head of a thousand)' } }];
+   mockTimelineFetch({ override: { 'all/people-minor.json': { people: twins } } });
+   const scrolled = vi.fn(), original = Element.prototype.scrollIntoView;
+   Element.prototype.scrollIntoView = scrolled;
+   onTestFinished(() => { Element.prototype.scrollIntoView = original; });
+   renderView('sel=paul');
+   const search = await screen.findByRole('combobox', { name: 'Find a person' });
+   search.focus();
+   fireEvent.change(search, { target: { value: 'twin' } });
+   const labels = within(screen.getByRole('listbox', { name: 'Find a person' })).getAllByRole('option').map(o => o.textContent);
+   // The passage once, then which of them (Codex round 2: the two Jozabads of 1 Chronicles 12:20).
+   expect(labels).toHaveLength(2);
+   expect(new Set(labels).size).toBe(2);
+   for (const label of labels) expect(label!.match(/12:19/g)).toHaveLength(1);
+   expect(labels.map(label => label!.replace(/.* · /, ''))).toEqual(['no. 1', 'no. 2']);
+   scrolled.mockClear();
+   fireEvent.keyDown(search, { key: 'ArrowDown' });
+   expect(scrolled).toHaveBeenCalledWith({ block: 'nearest' });
 });
 
 it('keys every mark the tree draws, each with a drawn sample (review #4), and says a row is a step (review #6)', async () => {

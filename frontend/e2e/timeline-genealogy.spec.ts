@@ -113,6 +113,33 @@ test('phone: a short touch drag on a name pans the tree and does not select it',
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'paul');
 });
 
+/** Whether a drawn relationship path (not a stub's stem, not a line shown only while dragging) passes through the
+ * visible box of its drawing. */
+async function crossesBox(path: Locator): Promise<boolean> {
+   // Any of the paths matched: a link shown only while dragging (its preview copy, unpainted at rest) or a stub's
+   // stem does not count.
+   return path.evaluateAll(els => els.some(el => {
+      if (el.closest('.gen-stub') || el.matches('.gen-stub-stem, [data-preview-link]')) return false;
+      const line = el as SVGGeometryElement, box = line.ownerSVGElement!.getBoundingClientRect(), m = line.getScreenCTM()!;
+      for (let at = 0, length = line.getTotalLength(); at <= length; at += 2) {
+         const p = line.getPointAtLength(at).matrixTransform(m);
+         if (p.x > box.left && p.x < box.right && p.y > box.top && p.y < box.bottom) return true;
+      }
+      return false;
+   }));
+}
+
+/** Whether `name` at the names' size fits whole right of a dot (its 11px gap) inside the box, measured in the page. */
+async function fitsRightOf(dot: Locator, name: string): Promise<boolean> {
+   return dot.evaluate((el, text) => {
+      const svg = (el as SVGGraphicsElement).ownerSVGElement!, box = svg.getBoundingClientRect(), ring = el.getBoundingClientRect();
+      const style = getComputedStyle(svg.querySelector('.gen-person text') ?? svg);
+      const context = document.createElement('canvas').getContext('2d')!;
+      context.font = `${style.fontWeight} 12px ${style.fontFamily}`;
+      return (ring.left + ring.right) / 2 + 11 + context.measureText(text).width <= box.right - 2;
+   }, name);
+}
+
 const dotFor = (canvas: Locator, name: string) => canvas.locator('.gen-person').filter({
    has: canvas.page().locator('title').filter({ hasText: new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }),
 }).locator('circle').last();
@@ -237,12 +264,32 @@ test('phone: a marker’s card is measured and stays whole on screen, above the 
    await marker.dispatchEvent('click');
    const card = page.getByRole('dialog', { name: 'Hidden generations above Zerubbabel' });
    await expect(card).toBeVisible();
-   const [box, pill, bar] = await Promise.all([card.boundingBox(), marker.boundingBox(), page.locator('.sidebar .nav-list').boundingBox()]);
-   expect(box!.y).toBeGreaterThanOrEqual(0);
+   const [box, pill, bar, head] = await Promise.all([card.boundingBox(), marker.boundingBox(), page.locator('.sidebar .nav-list').boundingBox(),
+      page.locator('.sidebar').evaluate(el => { const r = el.getBoundingClientRect(); return r.height < innerHeight / 2 ? Math.max(0, r.bottom) : 0; })]);
+   // Below the sticky top bar too (Codex round 2).
+   expect(box!.y).toBeGreaterThanOrEqual(head);
    expect(box!.y + box!.height).toBeLessThanOrEqual(bar!.y);
    expect(box!.y + box!.height).toBeLessThanOrEqual(pill!.y);
    // Each action names its run.
    await expect(card.getByRole('button', { name: /^Show Jehoiachin → Zerubbabel .*By blood/ })).toHaveCount(1);
+});
+
+test('a marker’s card opened with Enter gives its first action the focus once it is shown', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   await expect(canvas.locator('.gen-halo')).toBeAttached();
+   await scrollTreeSection(canvas, isMobileProject(testInfo));
+   const marker = canvas.getByRole('button', { name: /Jehoiachin → Zerubbabel.*By blood.*By law/ });
+   await marker.focus();
+   await page.keyboard.press('Enter');
+   const card = page.getByRole('dialog', { name: 'Hidden generations above Zerubbabel' });
+   await expect(card).toBeVisible();
+   // (Codex round 2 #5: the card is hidden until placed, and a hidden button cannot take the focus.)
+   await expect(card.getByRole('button', { name: /^Show Jehoiachin → Zerubbabel .*By blood/ })).toBeFocused();
+   await page.keyboard.press('Escape');
+   await expect(card).toBeHidden();
+   await expect(marker).toBeFocused();
 });
 
 test('real data: a highlighted parent stub picks the far person like their dot', async ({ page }, testInfo) => {
@@ -485,16 +532,20 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       for (const d of await sons.evaluateAll(paths => paths.map(p => p.getAttribute('d')!))) expect(d).toMatch(new RegExp('^' + at + '[CL]'));
    }
    if (id === 'david') {
-      // Amnon: his line from David when he is in the box, else David's shared stub for his sons, visible and naming
-      // him in its title (on the phone he is outside the frame).
-      const line = drawing.locator('path[data-from="david"][data-to="amnon-son-of-david"]:not([data-preview-link])');
-      if (await line.count()) await expect(line).toBeVisible();
+      // Amnon: in the box, his own line from David (a relationship path, not a stub's stem) through the visible box;
+      // else David's shared stub for his sons, visible and naming him in its title (on the phone he is outside the
+      // frame). A thin line out of the box toward him is not enough (Codex round 2 #7).
+      const frame = (await canvas.locator('svg').boundingBox())!;
+      const amnonDot = dotFor(canvas, 'Amnon'), amnon = await amnonDot.count() ? await amnonDot.boundingBox() : null;
+      const amnonIn = !!amnon && amnon.x >= frame.x && amnon.x + amnon.width <= frame.x + frame.width &&
+         amnon.y >= frame.y && amnon.y + amnon.height <= frame.y + frame.height;
+      if (amnonIn) expect(await crossesBox(drawing.locator('path.gen-link[data-from="david"][data-to="amnon-son-of-david"]:not(.gen-faint)'))).toBe(true);
       else await expect(canvas.getByRole('button', { name: /^Children of David: (.+, )?Amnon\b/ })).toBeVisible();
       // Rahab, Boaz's mother, is outside David's opening and her stub finds no room between the markers around Boaz
-      // (Boaz's own opening names her, above): her thin line leaves the box toward her, the census's offscreenFaint,
-      // or a stub names her. Never nothing.
-      const rahab = drawing.locator('path[data-from="rahab"][data-to="boaz"]:not([data-preview-link])');
-      if (await rahab.count()) await expect(rahab).toHaveClass(/gen-faint/);
+      // (Boaz's own opening names her, above): her thin line, a relationship path, leaves the visible box toward her
+      // (the census's offscreenFaint), or a stub names her. Never nothing.
+      const rahab = drawing.locator('path.gen-link[data-from="rahab"][data-to="boaz"]:not([data-preview-link])');
+      if (await crossesBox(rahab)) await expect(rahab.first()).toHaveClass(/gen-faint/);
       else await expect(canvas.getByRole('button', { name: 'Mother of Boaz: Rahab' })).toBeVisible();
    }
    if (id === 'ruth') {
@@ -505,22 +556,25 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       const frame = (await canvas.locator('svg').boundingBox())!;
       const inFrame = (b: { x: number; y: number; width: number; height: number } | null) => !!b &&
          b.x + b.width / 2 >= frame.x && b.x + b.width / 2 <= frame.x + frame.width && b.y >= frame.y && b.y <= frame.y + frame.height;
-      // Maacah (wife of David): in the box she is named beside her ring, unless the ring sits at the right edge with
-      // her own marriage line and Bath-sheba's name to its left (the opening since Moses's own family is always shown,
-      // review #3): no 12px name fits whole there, none is cut at the edge (design M2), and the ring keeps her title.
-      // Outside the box, a stub names her.
+      // Maacah (wife of David): in the box she is named beside her ring. The one exception: her ring at the right edge
+      // with her own marriage line drawn through the box to its left, where her name, measured, does not fit whole to
+      // its right (none is cut at the edge, design M2). Outside the box, the named marriage stub at David.
+      // (Codex round 2 #7: the ring, the line and the measure, not the title again.)
       const maacah = dotFor(canvas, 'Maacah (wife of David)'), maacahName = maacah.locator('..').locator('text');
+      const marriage = (a: string, b: string) =>
+         drawing.locator(`path.gen-spouse[data-from="${a}"][data-to="${b}"], path.gen-spouse[data-from="${b}"][data-to="${a}"]`);
       const m0 = await maacah.boundingBox();
-      if (!inFrame(m0)) await expect(canvas.getByRole('button', { name: /Maacah \(wife of David\)/ }).first()).toBeVisible();
-      else if (await maacahName.count()) await expect(maacahName).toHaveText(/^Maacah/);
+      if (!inFrame(m0)) {
+         await expect(canvas.getByRole('button', { name: 'Spouse of David: Maacah (wife of David)' })).toBeVisible();
+      } else if (await maacahName.count()) await expect(maacahName).toHaveText(/^Maacah/);
       else {
-         expect(frame.x + frame.width - (m0!.x + m0!.width)).toBeLessThan(60);
-         await expect(maacah.locator('..').locator('title')).toHaveText('Maacah (wife of David)');
+         await expect(maacah.locator('..').locator('ellipse.gen-spouse')).toHaveCount(1);
+         expect(await crossesBox(marriage('maacah-wife-of-david', 'david'))).toBe(true);
+         expect(await fitsRightOf(maacah, 'Maacah')).toBe(false);
       }
       // Uriah, on his own: outside the box Bath-sheba's marriage stub names him. In it he is named, clear of the dot to
-      // his left; or, where his ring sits at the right edge with Bath-sheba's name filling the gap to its left (the
-      // opening since Moses's own family is always shown, review #3), no name fits whole beside it and none is cut at
-      // the edge (design M2): his ring keeps his title.
+      // his left; or, where his ring sits at the right edge with Bath-sheba's name filling the gap to its left, the
+      // exception below.
       const uriah = dotFor(canvas, 'Uriah (the Hittite)'), label = uriah.locator('..').locator('text');
       const u = await uriah.boundingBox();
       if (!inFrame(u)) {
@@ -536,8 +590,10 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
             expect(u!.x + u!.width / 2 - (text!.x + text!.width)).toBeLessThan(20);
          }
       } else {
-         expect(frame.x + frame.width - (u!.x + u!.width)).toBeLessThan(60);
-         await expect(uriah.locator('..').locator('title')).toHaveText('Uriah (the Hittite)');
+         // The same exception as Maacah's: his ring, the marriage line through the box, his name measured not to fit.
+         await expect(uriah.locator('..').locator('ellipse.gen-spouse')).toHaveCount(1);
+         expect(await crossesBox(marriage('bath-sheba', 'uriah-husband-of-bath-sheba'))).toBe(true);
+         expect(await fitsRightOf(uriah, 'Uriah')).toBe(false);
          await expect(dotFor(canvas, 'Bath-sheba').locator('..').locator('text')).toHaveText(/^Bath-sheba/);
       }
    }

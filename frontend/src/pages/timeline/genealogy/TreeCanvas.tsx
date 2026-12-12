@@ -155,7 +155,14 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       return { k, x: size.w / 2 - target.x * k, y: size.h / 2 - target.y * k };
    }
    /** Opening a person: centred across, the generations above them from the top of the box (not its middle). */
-   function opened(k: number): PanZoomView { return openView(layout.nodes, target, size, k, highlight); }
+   // The selected person's parents, spouses and children off the highlighted line (the line has its own rule): the
+   // opening view keeps them clear of the right edge, where their names would not fit.
+   const family = useMemo(() => {
+      const ids = new Set([...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected || l.to === selected))
+         .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
+      return layout.nodes.filter(n => ids.has(n.id) && n.id !== selected && !n.lit);
+   }, [layout, selected]);
+   function opened(k: number): PanZoomView { return openView(layout.nodes, target, size, k, highlight, family); }
    function clamp({ x, y, k }: PanZoomView): PanZoomView {
       const centredX = limitOffset(x, size.w, layout.width * k);
       // On a phone, put most of the fit gutter on the trunk side of the tree.
@@ -221,14 +228,17 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const [card, setCard] = useState<string | null>(null);
    const cardRef = useRef<HTMLDivElement>(null);
    useEffect(() => setCard(null), [layout]);
-   // After a run opens or closes from the card, focus goes to the marker that now stands above the same person once
-   // the new tree is drawn, or to the tree itself (review: not to a marker that is gone).
-   const refocus = useRef<string | null>(null);
+   // After a run opens or closes from the card, focus goes to the marker that now stands for the same run above the
+   // same person once the new tree is drawn: of the other kind ("−1" after "Show"), holding one of its people. Else to
+   // the tree itself (review: not to a marker that is gone; Codex round 2 #6: not to the other run's marker).
+   const refocus = useRef<{ child: string; run: readonly string[]; kind: TreePill['kind'] } | null>(null);
    useEffect(() => {
-      const child = refocus.current;
-      if (child === null) return;
+      const want = refocus.current;
+      if (want === null) return;
       refocus.current = null;
-      (ref.current?.querySelector<SVGElement>(`.gen-pill[data-child="${CSS.escape(child)}"][tabindex]`) ?? ref.current)?.focus({ preventScroll: true });
+      const markers = [...ref.current?.querySelectorAll<SVGElement>(`.gen-pill[data-child="${CSS.escape(want.child)}"][tabindex]`) ?? []];
+      const match = markers.find(el => el.dataset.kind === want.kind && (el.dataset.run?.split(' ') ?? []).some(id => want.run.includes(id)));
+      (match ?? ref.current)?.focus({ preventScroll: true });
    }, [layout]);
    function activatePill(p: TreePill) {
       if (p.kind === 'gap') return;
@@ -296,7 +306,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   </g>;
                })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
-                  data-child={p.child}
+                  data-child={p.child} data-kind={p.kind} data-run={p.run.join(' ')}
                   role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
                   tabIndex={p.kind !== 'gap' && left * k + x >= 0 && (left + w) * k + x <= size.w &&
                      y * k + pan.view.y >= 0 && y * k + pan.view.y <= size.h ? 0 : undefined}
@@ -374,7 +384,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       {card && <PillCard pill={layout.pills.find(p => p.id === card)}
          name={txt(byId.get(layout.pills.find(p => p.id === card)?.child ?? '')?.person.name, locale)} drawn={pills.find(item => item.p.id === card)} view={pan.view}
          size={size} pillHeight={pillHeight} cardRef={cardRef} toggleRun={toggleRun}
-         onRun={p => { refocus.current = p.child; }}
+         onRun={p => { refocus.current = { child: p.child, run: p.run, kind: p.kind === 'close' ? 'hidden' : 'close' }; }}
          onClose={(focus = true) => {
             setCard(null);
             if (focus) (ref.current?.querySelector<SVGElement>(`[data-marker="${CSS.escape(card)}"][tabindex]`) ?? ref.current)?.focus({ preventScroll: true });
@@ -416,7 +426,6 @@ function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRu
    const close = useRef(onClose);
    close.current = onClose;
    useEffect(() => {
-      cardRef.current?.querySelector<HTMLButtonElement>('li button, .gen-card-all')?.focus({ preventScroll: true });
       function escape(event: KeyboardEvent) {
          if (event.key !== 'Escape') return;
          event.preventDefault();
@@ -432,9 +441,20 @@ function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRu
          document.removeEventListener('pointerdown', outside, true);
       };
    }, [cardRef]);
-   // Measured once drawn: under the marker, or above it where the room under it (to the box's foot, or to the tab
-   // bar when that comes first) is too short; always inside that room, scrolling within itself when taller.
+   // Measured once drawn, and again when the page scrolls or the window changes: under the marker, or above it where
+   // the room under it is too short; always inside the part of the tree's box on screen, between the sticky top bar
+   // and the tab bar (on phones) or the window's edges, scrolling within itself when taller (Codex round 2).
    const [place, setPlace] = useState<{ top: number; maxHeight?: number } | null>(null);
+   const [moved, setMoved] = useState(0);
+   useEffect(() => {
+      const again = () => setMoved(n => n + 1);
+      window.addEventListener('scroll', again, { passive: true });
+      window.addEventListener('resize', again);
+      return () => {
+         window.removeEventListener('scroll', again);
+         window.removeEventListener('resize', again);
+      };
+   }, []);
    const width = Math.min(300, size.w - 16);
    const left = drawn ? Math.max(8, Math.min((drawn.left + drawn.w / 2) * view.k + view.x - width / 2, size.w - width - 8)) : 8;
    const markerTop = drawn ? (drawn.y - pillHeight / 2) * view.k + view.y : 0;
@@ -443,18 +463,27 @@ function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRu
       const card = cardRef.current, well = card?.parentElement;
       if (!card || !well) return;
       const box = well.getBoundingClientRect();
-      // The room the card may use, in the well's coordinates: the tree's box, cut at the window's foot or at the tab
-      // bar (the app's navigation, docked at the foot on phones).
+      // The room the card may use, in the well's coordinates. On phones the app's bar is sticky at the top and its
+      // tabs are docked at the foot; on a desktop the bar is a column at the side.
+      const bar = document.querySelector('.sidebar')?.getBoundingClientRect();
+      const head = bar && bar.height < window.innerHeight / 2 ? Math.max(0, bar.bottom) : 0;
       const nav = document.querySelector('.sidebar .nav-list')?.getBoundingClientRect();
       const foot = nav && nav.top > window.innerHeight / 2 ? nav.top : window.innerHeight;
-      const roomTop = Math.max(8, 8 - box.top), roomBottom = Math.min(size.h, foot - box.top) - 8;
-      const height = card.scrollHeight;
+      const roomTop = Math.max(0, head - box.top) + 8, roomBottom = Math.min(size.h, foot - box.top) - 8;
+      const height = card.scrollHeight, room = Math.max(0, roomBottom - roomTop);
       const below = Math.max(roomTop, markerBottom + 6), above = markerTop - 6 - height;
       const top = below + height <= roomBottom ? below : above >= roomTop ? above :
          Math.max(roomTop, Math.min(below, roomBottom - height));
-      const maxHeight = height > roomBottom - roomTop ? Math.max(120, roomBottom - roomTop) : undefined;
+      const maxHeight = height > room ? room : undefined;
       setPlace(old => old && old.top === top && old.maxHeight === maxHeight ? old : { top, maxHeight });
-   }, [cardRef, markerTop, markerBottom, size.h, pill]);
+   }, [cardRef, markerTop, markerBottom, size.h, pill, moved]);
+   // The first action takes the focus once the card is placed and shown (it is hidden until then), and only then.
+   const focused = useRef(false);
+   useLayoutEffect(() => {
+      if (!place || focused.current) return;
+      focused.current = true;
+      cardRef.current?.querySelector<HTMLButtonElement>('li button, .gen-card-all')?.focus({ preventScroll: true });
+   }, [place, cardRef]);
    if (!pill?.parts) return null;
    const parts = pill.parts;
    const closing = pill.kind === 'close';

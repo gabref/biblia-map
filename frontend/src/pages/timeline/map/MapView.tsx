@@ -243,7 +243,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
                {legend && <p className="caption">{t(`timeline.map.modCaption.${base}`)}</p>}
                <p className="caption">{t('timeline.map.scrubberCaption')}</p>
             </LegendDisclosure>}
-            <ScenePanels {...context} scene={scene} selected={selected} onPick={onPick} onSelect={onSelect} detailed={detail} showPeople={!world && base === 'old'}
+            <ScenePanels {...context} scene={scene} selected={selected} onPick={onPick} onSelect={onSelect} detailed={detail} showPeople={!world && base === 'old'} allShown={showsAll}
                onShowAll={narrow ? showsAll ? null : () => {
                   onChoice(levelChoice(2));
                   setLayers(current => new Set(current).add('people'));

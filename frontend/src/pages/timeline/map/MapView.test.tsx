@@ -334,3 +334,14 @@ it('says what each people count counts: the filter, and the people in this part 
    expect(screen.getByText(new RegExp(`^\\d+ of ${total} people included in the filter$`))).toBeVisible();
    expect(screen.queryByText(/ shown$/)).toBeNull();
 });
+it.each([
+   [ 'the default filter', null, 'No people recorded for this year with this filter. Try “All”.' ],
+   [ '"All"', { level: 2, extra: [], hidden: [] }, 'Nobody is recorded here in this year.' ],
+])('an empty scene says so once, and suggests "All" only when it would help, with %s (design r1 m-4)', async (_, choice, text) => {
+   if (choice) localStorage.setItem('bibliamap-map-people', JSON.stringify(choice));
+   renderView('?year=-3000');
+   const heading = await screen.findByRole('heading', { name: 'On the scene in 3001 B.C.E.' });
+   const panel = heading.closest('section')!;
+   expect(within(panel).getByText(text)).toBeVisible();
+   expect(within(panel).queryByText(/in this part of the map/)).toBeNull();
+});

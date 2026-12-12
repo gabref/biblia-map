@@ -28,18 +28,21 @@ function nameOf(id: string, store: TimelineStore, locale: Locale): string {
    return entry ? entryName(entry, store, locale) : '';
 }
 
-export function ScenePanels({ year, store, scene, selected, onSelect, onPick, showPeople, detailed, onShowAll }: Context & {
+export function ScenePanels({ year, store, scene, selected, onSelect, onPick, showPeople, detailed, onShowAll, allShown }: Context & {
    scene: ReturnType<typeof sceneAt>; selected: Person | null; onSelect(id: string): void; onPick(p: MapPick): void;
    showPeople: boolean; detailed: boolean;
    /** Narrow pages: the empty scene says so in one sentence, with this way out when the people filter is not "All" (design 1.10). */
    onShowAll?: (() => void) | null;
+   /** Everyone is shown already: the empty scene does not suggest "All" (design r1 m-4). */
+   allShown?: boolean;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const events = eventsNear(store.events().filter(e => detailed || e.importance !== 'minor'), year);
    const regions = store.core().regions;
    return <div className="map-scene-panels">
       {showPeople && <section className="map-panel"><h2>{t('timeline.map.onScene', { year: formatYear(year, locale) })}</h2>
-         <small>{t('timeline.map.hereCount', { count: scene.length })}</small>
+         {/* An empty scene says so once, in the sentence below (design r1 m-4). */}
+         {scene.length > 0 && <small>{t('timeline.map.hereCount', { count: scene.length })}</small>}
          {regions.filter(r => r.parent === null).map(top => {
             const local = scene.filter(p => regions.find(r => r.id === p.region)?.top === top.id);
             return local.length > 0 && <div key={top.id}><button className="map-region-name" onClick={() => onPick({ kind: 'region', id: top.id })}>{txt(top.name, locale)}</button>
@@ -47,7 +50,7 @@ export function ScenePanels({ year, store, scene, selected, onSelect, onPick, sh
                   onClick={() => onSelect(person.id)}><i className="map-dot" style={{ background: paletteVar(person.color) }} />{txt(person.name, locale)}
                   {location.id !== top.id && <small>{txt(location.name, locale)}</small>}</button>)}</div></div>;
          })}
-         {!scene.length && (onShowAll === undefined ? <p>{t('timeline.map.hereEmpty')}</p> : <div className="map-empty">
+         {!scene.length && (onShowAll === undefined ? <p>{t(allShown ? 'timeline.map.sceneEmpty' : 'timeline.map.hereEmpty')}</p> : <div className="map-empty">
             <p>{t('timeline.map.sceneEmpty')}</p>
             {onShowAll && <button onClick={onShowAll}>{t('timeline.map.picker.reset')}</button>}
          </div>)}

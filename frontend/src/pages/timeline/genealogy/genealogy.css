@@ -31,14 +31,15 @@
    background: var(--surface-raised); box-shadow: var(--shadow-1);
 }
 .gen-person-results[hidden] { display: none; }
-.gen-person-results button {
-   padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink);
-   font: inherit; font-size: var(--text-sm); text-align: start; cursor: pointer;
+.gen-person-results ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.gen-person-results li {
+   padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--ink);
+   font-size: var(--text-sm); cursor: pointer;
 }
-.gen-person-results button:is(:hover, :focus-visible) { background: var(--surface-hover); }
+.gen-person-results li:is(:hover, .is-active) { background: var(--surface-hover); }
+@media (pointer: coarse) { .gen-person-results li { min-height: var(--tap-min); display: flex; align-items: center; } }
 .gen-person-results .gen-run-empty { padding: var(--space-2) var(--space-3); }
-.gen-strip span, .gen-viewbar .caption, .gen-main > .caption { color: var(--ink-2); font-size: .83rem; }
-.gen-viewbar .caption { flex: 1 1 220px; }
+.gen-strip span, .gen-main > .caption { color: var(--ink-2); font-size: .83rem; }
 .gen-zoom { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
 .gen-well { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-sunken); }
 .gen-viewport { height: min(872px, calc(100dvh - 9rem)); overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
@@ -72,6 +73,7 @@
 .gen-legend { gap: 8px 18px; }
 .gen-legend > span { display: inline-flex; align-items: center; gap: 8px; font-size: .83rem; }
 .gen-legend-sample { flex: none; overflow: visible; }
+.gen-legend-sample .gen-legend-dash { stroke: var(--select); stroke-width: 1.5; opacity: 1; }
 .gen-legend-sample text { font-size: 9px; text-anchor: middle; dominant-baseline: central; fill: var(--ink); }
 .gen-legend-dot { fill: var(--ink-3); stroke: var(--bg-sunken); }
 .gen-legend-dot.gen-hollow { fill: var(--bg-sunken); stroke: var(--ink-3); stroke-width: 1.8; }
@@ -86,7 +88,7 @@
 .gen-card h2 { font-family: var(--font-serif); }
 .gen-card .tl-research-card ~ .tl-research-card > :is(h4 + p, time) { display: none; }
 .gen-dot { display: inline-block; border-radius: 50%; width: .55em; height: .55em; margin-inline-end: 8px; }
-.gen-date, .gen-date small, .gen-kin-row small { display: block; }
+.gen-kin-row small { display: block; }
 .gen-kin { border-top: 1px solid var(--line); padding-top: 10px; }
 .gen-no-research { color: var(--ink-2); font-size: var(--text-sm); border-top: 1px solid var(--line); padding-top: 10px; }
 .gen-kin-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start; color: var(--ink);
@@ -148,12 +150,13 @@
       padding: 0; border-radius: 0; border-inline: 0;
    }
 }
-/* The phone tree (TreeCanvas `PHONE`): phones and every touch screen. The drawing takes the height between the top bar
-   and the tab bar, and the tools a column of their own on its right, so they never cover a name (review #11). The
-   column is not part of the pan area: a finger there still scrolls the page past the tree (no scroll trap). */
+/* The phone tree (TreeCanvas `PHONE`): phones and every touch screen. The drawing takes the whole height between the
+   top bar and the tab bar, upright or sideways, and the tools a column of their own on its right, so they never cover
+   a name (review #11). The column is not part of the pan area: a finger there still scrolls the page past the tree
+   (no scroll trap). */
 @media (max-width: 760px), (pointer: coarse) {
    .gen-well { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-   .gen-viewport { height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - env(safe-area-inset-bottom) - 2px); max-height: 872px; }
+   .gen-viewport { height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - env(safe-area-inset-bottom) - 2px); }
    .gen-tool-column {
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--space-2);
       padding: var(--space-2) var(--space-1); border-inline-start: 1px solid var(--line);
@@ -161,9 +164,6 @@
    .gen-zoom-float { min-width: 0; color: var(--ink-2); font-size: var(--text-xs); }
    .gen-tools { display: grid; gap: var(--space-2); }
    .gen-tools .ui-button { --btn-h: var(--tap-min); }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-   .gen-viewport { height: min(62dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 4rem)); }
 }
 @media (max-width: 760px), (pointer: coarse) {
    .gen-kin-row { min-height: var(--tap-min); }
@@ -177,7 +177,7 @@
 .gen-stub.gen-lit .gen-stub-tip { stroke: var(--select); }
 .gen-stub:has(> .gen-spouse) .gen-stub-tip { stroke: var(--gilt); }
 /* The card of a marker for several runs (review #5): inside the tree's box, under the marker. */
-.gen-well .gen-pill-card { position: absolute; display: grid; gap: var(--space-2); font-size: var(--text-sm); }
+.gen-well .gen-pill-card { position: absolute; display: grid; gap: var(--space-2); font-size: var(--text-sm); overflow-y: auto; overscroll-behavior: contain; }
 .gen-pill-card ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .gen-pill-card li { display: flex; align-items: center; gap: var(--space-2); }
 .gen-pill-card li span { flex: 1; color: var(--ink-2); }

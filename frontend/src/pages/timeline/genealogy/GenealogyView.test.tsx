@@ -274,8 +274,8 @@ it('desktop: the hidden generations wait in a closed group under the level chips
    const chart = screen.getByRole('group', { name: /Family tree for Later/ });
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
    // The opened run stays in the group as its "−1" entry, which keeps the keyboard: the group never empties under the
-   // focus (final review m-10, checked).
-   expect(screen.getByRole('button', { name: 'Hidden generations (1 person)' })).toBeInTheDocument();
+   // focus (final review m-10, checked). Its person is no longer hidden, so the count drops.
+   expect(screen.getByRole('button', { name: 'Hidden generations (0 people)' })).toBeInTheDocument();
    expect(list.getByRole('button', { name: 'Abraham → Later · −1' })).toHaveFocus();
 });
 
@@ -518,13 +518,16 @@ it('closes only the union of the merged pill activated from the canvas', async (
    let card = screen.getByRole('dialog', { name: 'Hidden generations above Child' });
    expect(within(card).getAllByRole('listitem').map(li => li.textContent)).toEqual([
       expect.stringMatching(/^Root → Child · 1 hidden generation · via First/), expect.stringMatching(/^Root → Child · 1 hidden generation · via Second/)]);
-   expect(within(card).getAllByRole('button', { name: 'Show' })[0]).toHaveFocus();
+   // Each action names its run (Codex review 6).
+   expect(within(card).getByRole('button', { name: /^Show Root → Child · 1 hidden generation · via First/ })).toHaveFocus();
    fireEvent.keyDown(document, { key: 'Escape' });
    expect(screen.queryByRole('dialog')).toBeNull();
    expect(merged).toHaveFocus();
    fireEvent.click(merged);
    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Show all · 2 people' }));
    expect(screen.queryByRole('dialog')).toBeNull();
+   // Once the new tree is drawn, focus is on the marker now above Child (its "−1"), not lost with the old one.
+   expect(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ })).toHaveFocus();
    fireEvent.click(chart.getByRole('button', { name: /Root → Cousin.*hidden generation/ }));
    for (const id of ['First', 'Second', 'OtherRun']) expect(chart.getByText(id, { selector: 'title' })).toBeInTheDocument();
    fireEvent.click(chart.getByRole('button', { name: /Root → Child.*−1.*via First.*via Second/ }));
@@ -638,16 +641,39 @@ it('lists everyone in the person select and finds a person filtered out of the t
    const names = within(select).getAllByRole('option').map(o => o.textContent);
    expect(names).toHaveLength(people.people.length + 4);
    expect(names).toEqual([ ...names ].sort((a, b) => a!.localeCompare(b!)));
-   const search = screen.getByRole('searchbox', { name: 'Find a person' });
+   // The site search's combobox (VerseSearch): a list while the field has focus and text, arrows, Enter, Escape.
+   const search = screen.getByRole('combobox', { name: 'Find a person' });
+   expect(search).toHaveAttribute('aria-expanded', 'false');
+   search.focus();
    fireEvent.change(search, { target: { value: 'mahl' } });
-   fireEvent.click(screen.getByRole('button', { name: 'Mahlon' }));
+   expect(search).toHaveAttribute('aria-expanded', 'true');
+   const listbox = screen.getByRole('listbox', { name: 'Find a person' });
+   expect(search).toHaveAttribute('aria-activedescendant', within(listbox).getByRole('option', { name: 'Mahlon' }).id);
+   fireEvent.click(within(listbox).getByRole('option', { name: 'Mahlon' }));
    expect(window.location.search).toContain('sel=mahlon');
    expect(search).toHaveValue('');
+   expect(search).toHaveFocus();
    fireEvent.change(search, { target: { value: 'obe' } });
    fireEvent.keyDown(search, { key: 'Enter' });
    expect(window.location.search).toContain('sel=obed');
+   // Arrow keys move the active option and wrap; Escape clears the field and closes the list.
+   fireEvent.change(search, { target: { value: 'a' } });
+   const options = within(screen.getByRole('listbox', { name: 'Find a person' })).getAllByRole('option');
+   expect(options.length).toBeGreaterThan(1);
+   fireEvent.keyDown(search, { key: 'ArrowDown' });
+   expect(search).toHaveAttribute('aria-activedescendant', options[1].id);
+   fireEvent.keyDown(search, { key: 'ArrowUp' });
+   fireEvent.keyDown(search, { key: 'ArrowUp' });
+   expect(search).toHaveAttribute('aria-activedescendant', options.at(-1)!.id);
+   fireEvent.keyDown(search, { key: 'Escape' });
+   expect(search).toHaveValue('');
+   expect(search).toHaveAttribute('aria-expanded', 'false');
+   // Focus leaving the field closes the list and keeps the text.
    fireEvent.change(search, { target: { value: 'zzz' } });
    expect(screen.getAllByText('No name matches.').length).toBeGreaterThan(0);
+   fireEvent.blur(search);
+   expect(search).toHaveAttribute('aria-expanded', 'false');
+   expect(search).toHaveValue('zzz');
 });
 
 it('keys every mark the tree draws, each with a drawn sample (review #4), and says a row is a step (review #6)', async () => {
@@ -656,7 +682,7 @@ it('keys every mark the tree draws, each with a drawn sample (review #4), and sa
    await screen.findByRole('group', { name: /Paul/ });
    const legend = document.querySelector<HTMLElement>('.gen-legend')!;
    for (const text of ['Selected person', 'Highlighted line (Light up)', 'Child by blood', 'Child by law', 'Thin line', 'Marriage',
-      'Man, or sex not recorded', 'Woman (hollow dot)', 'Relative outside the box', 'People hidden in that step']) {
+      'Man, or sex not recorded', 'Woman (hollow dot)', 'Relative outside the box', 'Number on a line: people hidden in that stretch']) {
       expect(within(legend).getByText(new RegExp('^' + text.replace(/[()]/g, '\\$&')))).toBeVisible();
    }
    const entries = legend.querySelectorAll(':scope > span');

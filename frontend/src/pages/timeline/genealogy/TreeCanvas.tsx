@@ -8,6 +8,7 @@ import { cx } from '../../../lib/cx';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
+import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { LegendDisclosure } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
@@ -40,9 +41,10 @@ function TreeLegend(): React.ReactElement {
       ['selected', <><circle cx={14} cy={8} r={7} className="gen-legend-halo" /><circle cx={14} cy={8} r={4} className="gen-legend-dot" /></>],
       ['lit', line(undefined, 'gen-link gen-lit')],
       ['blood', line()],
-      ['legal', line('3 2')],
-      ['gapBlood', <>{line('5 3')}<text x={14} y={8}>⋯</text></>],
-      ['gapLegal', <>{line('1 3')}<text x={14} y={8}>⋯</text></>],
+      // The dashes in the highlighted stroke, which shows them at key size (the thin grey hid them: design M6).
+      ['legal', line('3 2', 'gen-link gen-legend-dash')],
+      ['gapBlood', <>{line('5 3', 'gen-link gen-legend-dash')}<text x={14} y={8}>⋯</text></>],
+      ['gapLegal', <>{line('1 3', 'gen-link gen-legend-dash')}<text x={14} y={8}>⋯</text></>],
       ['faint', line(undefined, 'gen-link gen-faint')],
       ['marriage', <><path className="gen-spouse" d="M5 6.4 H23 M5 9.6 H23" /><ellipse cx={5} cy={8} rx={4.5} ry={3.6} className="gen-spouse" />
          <ellipse cx={23} cy={8} rx={4.5} ry={3.6} className="gen-spouse" /></>],
@@ -56,14 +58,11 @@ function TreeLegend(): React.ReactElement {
       {t(`timeline.genealogy.legend.${key}`)}</span>)}</div>;
 }
 const singular = { children: 'child', parents: 'parent', descendants: 'descendant', ancestors: 'ancestor' } as const;
-/** Phones: the tools sit inside the viewport and the bar above it goes (design §5.11). */
 /**
- * The phone tree (a short viewport with floating tools) on phones and on every touch screen: a 960px-high viewport that
- * takes every touch would trap the page's scroll on a tablet (design 1.2, 5.11).
+ * The phone tree on phones and on every touch screen (design 1.2, 5.11): the drawing between the top bar and the tab
+ * bar, the tools in a column of their own beside it, no bar above it; markers and stubs get a 44px target.
  */
 const PHONE = '(max-width: 760px), (pointer: coarse)';
-/** Phones and touch: the pills that open or close generations get a 44px target. */
-const TAP = '(max-width: 760px), (pointer: coarse)';
 const initialSize = { w: 800, h: 700 };
 function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): React.ReactElement {
    const t = useT(), locale = useLocale();
@@ -126,7 +125,7 @@ function useNameMeasure(ref: React.RefObject<HTMLDivElement | null>): MeasureNam
 
 function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, highlight = 'anc' }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
-   const phone = useMediaQuery(PHONE), tap = useMediaQuery(TAP);
+   const phone = useMediaQuery(PHONE), tap = phone;
    // Narrow, a tap on a name opens the selection sheet at once: a second tap would land on its scrim.
    const narrow = useTimelineNarrow();
    const ref = useRef<HTMLDivElement | null>(null);
@@ -222,6 +221,15 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const [card, setCard] = useState<string | null>(null);
    const cardRef = useRef<HTMLDivElement>(null);
    useEffect(() => setCard(null), [layout]);
+   // After a run opens or closes from the card, focus goes to the marker that now stands above the same person once
+   // the new tree is drawn, or to the tree itself (review: not to a marker that is gone).
+   const refocus = useRef<string | null>(null);
+   useEffect(() => {
+      const child = refocus.current;
+      if (child === null) return;
+      refocus.current = null;
+      (ref.current?.querySelector<SVGElement>(`.gen-pill[data-child="${CSS.escape(child)}"][tabindex]`) ?? ref.current)?.focus({ preventScroll: true });
+   }, [layout]);
    function activatePill(p: TreePill) {
       if (p.kind === 'gap') return;
       if (p.parts) setCard(p.id);
@@ -288,6 +296,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   </g>;
                })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
+                  data-child={p.child}
                   role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
                   tabIndex={p.kind !== 'gap' && left * k + x >= 0 && (left + w) * k + x <= size.w &&
                      y * k + pan.view.y >= 0 && y * k + pan.view.y <= size.h ? 0 : undefined}
@@ -365,6 +374,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       {card && <PillCard pill={layout.pills.find(p => p.id === card)}
          name={txt(byId.get(layout.pills.find(p => p.id === card)?.child ?? '')?.person.name, locale)} drawn={pills.find(item => item.p.id === card)} view={pan.view}
          size={size} pillHeight={pillHeight} cardRef={cardRef} toggleRun={toggleRun}
+         onRun={p => { refocus.current = p.child; }}
          onClose={(focus = true) => {
             setCard(null);
             if (focus) (ref.current?.querySelector<SVGElement>(`[data-marker="${CSS.escape(card)}"][tabindex]`) ?? ref.current)?.focus({ preventScroll: true });
@@ -386,8 +396,9 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       </div>}
       </div>
       <LegendDisclosure><TreeLegend /></LegendDisclosure>
-      {/* The gestures, with the key under the tree (review #15); narrow, they are in "About this view" (design §4.1). */}
-      <p className="caption">{t('timeline.genealogy.caption')}{!narrow && <> {t('timeline.genealogy.hint')}</>}</p>
+      <p className="caption">{t('timeline.genealogy.caption')}</p>
+      {/* The gestures in a small closed help under the key (ruling #15); narrow, they are in "About this view" (design §4.1). */}
+      {!narrow && <Disclosure label={t('timeline.genealogy.howTo')}><p className="caption">{t('timeline.genealogy.hint')}</p></Disclosure>}
       <FamilyTable layout={layout} summary={summary} />
    </>;
 }
@@ -396,10 +407,10 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
  * The card of a marker that stands for several runs (review #5): each run named, with its own button, and one for all.
  * It sits under the marker inside the tree's box, closes with its X, Escape, a click elsewhere or any change of tree.
  */
-function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRun, onClose }: {
+function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRun, onClose, onRun }: {
    pill: TreePill | undefined; name: string; drawn: { left: number; w: number; y: number } | undefined; view: PanZoomView;
    size: { w: number; h: number }; pillHeight: number; cardRef: React.RefObject<HTMLDivElement | null>;
-   toggleRun(pill: TreePill): void; onClose(focus?: boolean): void;
+   toggleRun(pill: TreePill): void; onClose(focus?: boolean): void; onRun(pill: TreePill): void;
 }): React.ReactElement | null {
    const t = useT();
    const close = useRef(onClose);
@@ -421,24 +432,45 @@ function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRu
          document.removeEventListener('pointerdown', outside, true);
       };
    }, [cardRef]);
+   // Measured once drawn: under the marker, or above it where the room under it (to the box's foot, or to the tab
+   // bar when that comes first) is too short; always inside that room, scrolling within itself when taller.
+   const [place, setPlace] = useState<{ top: number; maxHeight?: number } | null>(null);
+   const width = Math.min(300, size.w - 16);
+   const left = drawn ? Math.max(8, Math.min((drawn.left + drawn.w / 2) * view.k + view.x - width / 2, size.w - width - 8)) : 8;
+   const markerTop = drawn ? (drawn.y - pillHeight / 2) * view.k + view.y : 0;
+   const markerBottom = drawn ? (drawn.y + pillHeight / 2) * view.k + view.y : 0;
+   useLayoutEffect(() => {
+      const card = cardRef.current, well = card?.parentElement;
+      if (!card || !well) return;
+      const box = well.getBoundingClientRect();
+      // The room the card may use, in the well's coordinates: the tree's box, cut at the window's foot or at the tab
+      // bar (the app's navigation, docked at the foot on phones).
+      const nav = document.querySelector('.sidebar .nav-list')?.getBoundingClientRect();
+      const foot = nav && nav.top > window.innerHeight / 2 ? nav.top : window.innerHeight;
+      const roomTop = Math.max(8, 8 - box.top), roomBottom = Math.min(size.h, foot - box.top) - 8;
+      const height = card.scrollHeight;
+      const below = Math.max(roomTop, markerBottom + 6), above = markerTop - 6 - height;
+      const top = below + height <= roomBottom ? below : above >= roomTop ? above :
+         Math.max(roomTop, Math.min(below, roomBottom - height));
+      const maxHeight = height > roomBottom - roomTop ? Math.max(120, roomBottom - roomTop) : undefined;
+      setPlace(old => old && old.top === top && old.maxHeight === maxHeight ? old : { top, maxHeight });
+   }, [cardRef, markerTop, markerBottom, size.h, pill]);
    if (!pill?.parts) return null;
    const parts = pill.parts;
    const closing = pill.kind === 'close';
-   // Under the marker, kept inside the box (a marker just past its edge still gets its card at that edge).
-   const width = Math.min(300, size.w - 16);
-   const left = drawn ? Math.max(8, Math.min((drawn.left + drawn.w / 2) * view.k + view.x - width / 2, size.w - width - 8)) : 8;
-   const top = drawn ? Math.max(8, Math.min((drawn.y + pillHeight / 2) * view.k + view.y + 6, size.h - 120)) : 8;
    function run(target: TreePill) {
+      onRun(target);
       toggleRun(target);
-      close.current();
    }
    return <div ref={cardRef} role="dialog" aria-label={t(closing ? 'timeline.genealogy.card.opened' : 'timeline.genealogy.card.hidden', { name })}
-      className="tl-pop gen-pill-card" style={{ left, top, width }}>
+      className="tl-pop gen-pill-card" style={{ left, top: place?.top ?? markerBottom + 6, width, maxHeight: place?.maxHeight,
+         visibility: place ? undefined : 'hidden' }}>
       <button type="button" className="tl-pop-close" aria-label={t('timeline.card.close')} onClick={() => close.current()}>
          <span><X size={16} aria-hidden="true" /></span></button>
       <strong>{t(closing ? 'timeline.genealogy.card.opened' : 'timeline.genealogy.card.hidden', { name })}</strong>
       <ul>{parts.map(part => <li key={part.id}><span>{part.title}</span>
-         <button type="button" onClick={() => run(part)}>{t(closing ? 'timeline.genealogy.card.closeOne' : 'timeline.genealogy.card.openOne')}</button>
+         <button type="button" aria-label={t(closing ? 'timeline.genealogy.card.closeOneLabel' : 'timeline.genealogy.card.openOneLabel', { run: part.title })}
+            onClick={() => run(part)}>{t(closing ? 'timeline.genealogy.card.closeOne' : 'timeline.genealogy.card.openOne')}</button>
       </li>)}</ul>
       <button type="button" className="gen-card-all" onClick={() => run(pill)}>
          {t(closing ? 'timeline.genealogy.card.closeAll' : 'timeline.genealogy.card.openAll', { count: pill.run.length })}</button>

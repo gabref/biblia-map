@@ -24,9 +24,10 @@ describe('the map scene on the real data (Astra finding 1)', () => {
          expect(scene).not.toContain(id);
          expect(all).not.toContain(id);
       }
-      // Ezekiel has two named verses and appears when the minor file is included.
-      expect(scene).toEqual(expect.arrayContaining([ 'nebuchadnezzar', 'daniel', 'necho' ]));
-      expect(scene).not.toContain('ezekiel');
+      // Two named verses plus Ezekiel's Insight biography put him in the default filter.
+      expect(main.find(p => p.id === 'ezekiel')?.importance).toBe('normal');
+      expect(main.find(p => p.id === 'apostle-john')?.importance).toBe('major');
+      expect(scene).toEqual(expect.arrayContaining([ 'nebuchadnezzar', 'ezekiel', 'daniel', 'necho' ]));
       expect(all).toEqual(expect.arrayContaining([ 'nebuchadnezzar', 'ezekiel', 'daniel', 'necho' ]));
    });
    it('1900 C.E.: the scene is empty, whoever is shown', () => {

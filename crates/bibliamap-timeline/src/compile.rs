@@ -4,6 +4,7 @@ mod chapters;
 mod checklists;
 mod context;
 mod core;
+mod density;
 mod events;
 mod journeys;
 mod lineages;
@@ -135,7 +136,11 @@ fn axis() -> Axis {
    }
 }
 
-fn compile_set(ctx: &Context, scores: &BTreeMap<&str, usize>) -> Result<SetFiles, Vec<Diagnostic>> {
+fn compile_set(
+   ctx: &Context,
+   scores: &BTreeMap<&str, usize>,
+   (mut articles, article_bodies): research::Research,
+) -> Result<SetFiles, Vec<Diagnostic>> {
    let mut files = Output::new();
    let regions = core::regions(ctx);
    let groups = core::groups(ctx);
@@ -148,7 +153,6 @@ fn compile_set(ctx: &Context, scores: &BTreeMap<&str, usize>) -> Result<SetFiles
    let prophecies = prophecies::prophecies(ctx);
    let territories = territories::territories(ctx);
    let journeys = journeys::journeys(ctx);
-   let (mut articles, article_bodies) = research::research(ctx);
 
    let counts = Counts {
       regions: regions.len(),
@@ -271,11 +275,15 @@ fn build(sources: &[Source]) -> Result<(Output, Manifest), Vec<Diagnostic>> {
    let index = Index::build(&parsed);
    let all = Context::new(&parsed, &index, Set::All);
    let checked = Context::new(&parsed, &index, Set::Checked);
-   let scores = mentions::scores(&all)?;
+   let research = research::research(&all);
+   let scores = density::scores(&all, &research)?;
    let mut output = Output::new();
    let mut sets = BTreeMap::new();
-   for (name, ctx) in [("all", &all), ("checked", &checked)] {
-      let set = compile_set(ctx, &scores)?;
+   for (name, ctx, articles) in [
+      ("all", &all, research),
+      ("checked", &checked, research::research(&checked)),
+   ] {
+      let set = compile_set(ctx, &scores, articles)?;
       let mut lines = String::new();
       let mut files = BTreeMap::new();
       for (path, bytes) in set.files {

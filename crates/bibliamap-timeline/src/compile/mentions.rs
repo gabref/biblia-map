@@ -19,7 +19,7 @@ use std::{
 };
 
 // Inclusive minima for normal and major. The frequency drops by more than
-// half from five to six verses. Fifteen isolates roughly the top 4% (Dec 2026).
+// half from five to six verses. Fifteen isolates the top 4.4% by verses alone.
 const THRESHOLDS: (usize, usize) = (6, 15);
 
 pub(super) fn importance(score: usize) -> Importance {
@@ -448,7 +448,8 @@ mod tests {
          ("Mary", 45),
          ("Absalom", 90),
          ("Zechariah", 54),
-         ("Boaz", 26),
+         ("Boaz", 26),  // Boʹaz in Ruth 2:1
+         ("Naomi", 22), // Na·oʹmi in the same verse
       ] {
          let ids: HashSet<_> = corpus.hits[word]
             .iter()
@@ -471,6 +472,7 @@ mod tests {
             ("david", 899),
             ("isaiah", 55),
             ("boaz", 26),
+            ("naomi", 22),
             ("absalom", 92),
             ("peter", 160),
             ("daniel", 65),

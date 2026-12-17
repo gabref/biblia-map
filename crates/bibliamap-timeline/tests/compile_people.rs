@@ -744,3 +744,37 @@ refs = "Rom 16:6"
       "normal"
    );
 }
+
+#[test]
+fn research_credit_uses_english_words_and_unique_people_across_languages() {
+   // Four people share 3,600 words. One only appears in a translation.
+   // Another is referenced by both metadata and a link under an old id.
+   let meta = "id='work'\ntitle='Article'\nsummary='Summary'\nabout=['a','b','jerusalem']\nupdated='2026-12-01'";
+   let people = r#"
+people = [
+   {id='a',name='Aaa',formerIds=['old-a']},
+   {id='b',name='Bbb'},
+   {id='c',name='Ccc'},
+   {id='d',name='Ddd'},
+   {id='e',name='Eee'}
+]"#;
+   for (extra, file, grade) in [(0, MINOR, "minor"), (1, PEOPLE, "normal")] {
+      let body = format!(
+         "## **[[old-a]]**\n\n> - [[c]] [[c]] `[[e]]`\n\n{}",
+         "word ".repeat(3595 + extra)
+      );
+      let out = compile_fixture(&[
+         ("people/extra.toml", people),
+         ("research/work/meta.toml", meta),
+         ("research/work/en.md", &body),
+         (
+            "research/work/it.md",
+            "[[d]] [[a]] additional translation words",
+         ),
+      ]);
+      for id in ["a", "b", "c", "d"] {
+         assert_eq!(person(&out, file, id)["importance"], grade);
+      }
+      assert_eq!(person(&out, MINOR, "e")["importance"], "minor");
+   }
+}

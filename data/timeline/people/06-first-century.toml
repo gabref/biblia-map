@@ -459,6 +459,7 @@ notes = "The span of Jesus’ ministry as an outer bound; Insight “James” gi
 
 [[people]]
 id = "james-father-of-judas"
+confidence = "high"
 name = { en = "James (father of Judas)", it = "Giacomo (padre di Giuda)" }
 sex = "male"
 refs = ["Luke 6:16", "Acts 1:13"]

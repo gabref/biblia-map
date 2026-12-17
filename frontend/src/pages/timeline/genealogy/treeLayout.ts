@@ -308,14 +308,29 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const lanes = Math.max(0, ...list.map(n => n.lane)) + 1;
    const maxRow = Math.max(0, ...list.map(n => n.row));
    const rowH = 28;
+   // A large family needs space on either side of the selected generation for
+   // continuations. Keep the generation numbers intact for link and kinship tests.
+   const focus = nodes.get(selected);
+   const bands = new Map<number, number>();
+   if (focus && focus.person.children.length > 5) {
+      bands.set(focus.row, 1);
+      bands.set(focus.row - 1, 1);
+   }
+   // Leave a continuation band below a distant partner with hidden parents.
+   // Their generation marker takes the gap above them.
+   for (const e of edges) if (e.run.length || e.to === selected) {
+      const n = nodes.get(e.to)!;
+      if (n.person.spouses.some(id => n.row - (nodes.get(id)?.row ?? n.row) > 12)) bands.set(n.row, 1.5);
+   }
+   const yAt = (row: number) => 26 + (row + [...bands].reduce((sum, [i, extra]) => i < row ? sum + extra : sum, 0)) * rowH;
    const runs: TreePill[] = [];
-   const yOffset = 14;
+   const yOffset = rowH / 2;
    function marker(edge: Edge, kind: TreePill['kind']): TreePill {
       const count = edge.run.length, child = nodes.get(edge.to)!;
       const label = kind === 'gap' ? '⋯' : translate(locale, kind === 'hidden' ? 'timeline.genealogy.hiddenShort' : 'timeline.genealogy.closeRun', { count });
       const title = kind === 'hidden' ? translate(locale, 'timeline.genealogy.hidden', { count }) : label;
       return { kind, run: edge.run, child: edge.to, parent: edge.from, label, title, w: kind === 'hidden' ? 32 : 24,
-         x: 0, y: 26 + child.row * rowH - yOffset, id: [kind, edge.from, edge.to, runs.length].join('/'),
+         x: 0, y: yAt(child.row) - yOffset, id: [kind, edge.from, edge.to, runs.length].join('/'),
          dash: edge.kind === 'legal' ? '3 2' : 'none', parents: [kind === 'close' ? edge.run[0] : edge.from] };
    }
    const gaps = new Map<string, TreePill>();
@@ -396,7 +411,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const width = Math.max(800, 30 + lanes * colW, inset + (lanes - 1) * colW + right + 4);
    for (const n of list) {
       n.x = inset + n.lane * colW;
-      n.y = 26 + n.row * rowH;
+      n.y = yAt(n.row);
    }
    for (const p of pills) p.x += nodes.get(p.child)!.x;
    for (const p of runs) p.x = nodes.get(p.child)!.x;
@@ -415,7 +430,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
          if (a === left || !b.person.spouses.includes(a.id)) spouses.push({ a: left.id, b: right.id });
       }
    }
-   return { width, height: 26 + maxRow * rowH + 30, rowH, colW, nodes: list, links, pills, runs, spouses,
+   return { width, height: yAt(maxRow) + 30, rowH, colW, nodes: list, links, pills, runs, spouses,
       ends: line ? [line.from, line.to] : undefined, people };
 }
 
@@ -459,7 +474,8 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
       const bottom = size.h - (size.h >= 2 * size.w && !below ? OPEN_TOP / 2 : OPEN_TOP);
       // When the selection ends a long vertical trunk, showing it lower can fill the box
       // with more of its ancestors instead of leaving unused space below it.
-      const endY = above > size.h / 2 && below < OPEN_TOP ? Math.max(size.h * 2 / 3, bottom - below) : size.h * 2 / 3;
+      const endY = size.h > 2 * size.w && above < size.h && below > size.h / 2 && family.length > 5 ? size.h * 0.6 :
+         above > size.h / 2 && below < OPEN_TOP ? Math.max(size.h * 2 / 3, bottom - below) : size.h * 2 / 3;
       // (Or one full dot clearance past the right edge: a highlighted dot there with no room for its name reads as unnamed.)
       const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right, size.w + 10, size.w - EDGE_NAME - 1 ].map(edge => edge + (target.x - n.x) * k)) ]
          .map(v => fit(v, size.w))) ];

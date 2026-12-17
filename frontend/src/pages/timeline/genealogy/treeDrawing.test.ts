@@ -21,7 +21,7 @@ it('draws Adam’s whole tree with all descendants within the overview budget', 
    expect(layout.nodes.length).toBeGreaterThan(1500);
    const { w, h } = { w: 390, h: 600 };
    const { fit } = fitZoom(layout, { w, h });
-   const k = Math.min(fit, (w - Math.min(144, w * 0.37)) / layout.width);
+   const k = Math.min(fit, (w - Math.min(144, w * 0.29)) / layout.width);
    const x = Math.max(limitOffset(w / 2 - target.x * k, w, layout.width * k), w - layout.width * k - 20);
    const y = limitOffset(h / 2 - target.y * k, h, layout.height * k, OPEN_REACH);
    const box = (m: number) => ({ left: (-x - w * m) / k, right: (w * (1 + m) - x) / k,
@@ -72,7 +72,7 @@ function drawAround(selected: string, level: 0 | 1 | 2, place: (byId: Map<string
 // A zoom step's placement in Node, per view (ms CPU; three times that on CI, as for Adam's tree).
 const ZOOM_BUDGET = 150;
 // The phone tree's drawing as it opens on someone (box 337×718, as on a 390×844 phone), panned by `dx` screen pixels
-// and zoomed `steps` times by 0.8 about the box's centre, like the − button.
+// and zoomed `steps` times by 0.8 around the − button’s pivot (two thirds down on phones).
 const PHONE_BOX = { w: 337, h: 718 };
 function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX) {
    // (The tree as the page first shows it: level 1.)
@@ -82,7 +82,7 @@ function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX) {
       .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
    let v = openView(layout.nodes, target, box, 1, 'anc', layout.nodes.filter(n => ids.has(n.id) && n.id !== selected && !n.lit));
    for (let i = 0; i < steps; i++) {
-      const k = v.k * 0.8, cx = box.w / 2, cy = box.h / 2;
+      const k = v.k * 0.8, cx = box.w / 2, cy = box === PHONE_BOX ? box.h * 2 / 3 : box.h / 2;
       v = { k, x: limitOffset(cx - (cx - v.x) * 0.8, box.w, layout.width * k),
          y: limitOffset(cy - (cy - v.y) * 0.8, box.h, layout.height * k, OPEN_REACH) };
    }
@@ -169,6 +169,28 @@ it.each([
 // The stubs that name someone, from either end.
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
    stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));
+
+it.each([['jacob', 1], ['abraham', 2], ['david', 0]] as const)(
+   '%s’s offscreen children and spouses have nearby stubs owned by a named dot (step %i)', (id, steps) => {
+      const view = phoneView(id, steps);
+      const { byId, viewport: v, target, k } = view;
+      const inside = (n: TreeNode) => n.x >= v.left && n.x <= v.right && n.y >= v.top && n.y <= v.bottom;
+      const dots = [...byId.values()].filter(inside);
+      const { labels, stubs } = drawView(view, true);
+      const peers = new Set<string>();
+      for (const { node, peer, label, group } of stubs) {
+         expect(labels.has(node.id), node.id).toBe(true);
+         const distance = (n: TreeNode) => Math.hypot(n.y - label.y, Math.max(0, label.left - n.x, n.x - label.right));
+         for (const dot of dots) expect(distance(node), label.name).toBeLessThanOrEqual(distance(dot));
+         if (node !== target) continue;
+         expect(distance(node) * k).toBeLessThanOrEqual(40);
+         for (const p of group?.peers ?? [peer]) peers.add(p.id);
+      }
+      for (const p of [...target.person.spouses, ...target.person.children.map(child => child.person)]) {
+         const n = byId.get(p);
+         if (n && !inside(n)) expect(peers.has(p), p).toBe(true);
+      }
+   });
 
 it('keeps continuation labels distinct from generation counts and attaches marriage stubs to named people', () => {
    const drawing = drawView(phoneView('david'), true);

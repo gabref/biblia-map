@@ -58,7 +58,6 @@ function TreeLegend(): React.ReactElement {
       <svg aria-hidden="true" className="gen-legend-sample" width={28} height={16} viewBox="0 0 28 16">{sample}</svg>
       {t(`timeline.genealogy.legend.${key}`)}</span>)}</div>;
 }
-const singular = { children: 'child', parents: 'parent', descendants: 'descendant', ancestors: 'ancestor' } as const;
 /**
  * The phone tree on phones and on every touch screen (design 1.2, 5.11): the drawing between the top bar and the tab
  * bar, the tools in a column of their own beside it, no bar above it; markers and stubs get a 44px target.
@@ -146,7 +145,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    }, []);
    const { fit, min, max } = fitZoom(layout, size);
    // Keep a screen-space gutter for left-facing names in a compact overview.
-   const wholeFit = fit < 0.6 ? Math.min(fit, (size.w - Math.min(144, size.w * 0.37)) / layout.width) : fit;
+   const wholeFit = fit < 0.6 ? Math.min(fit, (size.w - Math.min(144, size.w * 0.29)) / layout.width) : fit;
    // A short opening band: the box shrinks to it (desktop; the phone tree has its own short box), review I-9.
    const boxHeight = useMemo(() => phone ? undefined : openHeight(layout.nodes, layout.nodes.find(n => n.id === selected)!, size.w, highlight),
       [phone, layout, selected, size.w, highlight]);
@@ -269,7 +268,10 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    // Touch: a transparent 44px target behind each pill that opens or closes generations. It is drawn
    // under the people, so a tap on a dot or a name next to the pill still selects that person.
    const hit = 44 / k;
-   const zoomOut = () => pan.zoomBy(0.8), zoomIn = () => pan.zoomBy(1.25), centre = () => pan.setView(centred(k));
+   // On a tall phone, keep an end-of-line selection in the lower part of
+   // the frame as the buttons reveal earlier generations.
+   const zoom = (factor: number) => pan.zoomBy(factor, phone && highlight === 'anc' ? [size.w / 2, size.h * 2 / 3] : undefined);
+   const zoomOut = () => zoom(0.8), zoomIn = () => zoom(1.25), centre = () => pan.setView(centred(k));
    return <>
       {!phone && <div className="tl-zoom gen-viewbar">
          <button type="button" aria-label={t('verse.graph.zoomOut')} disabled={k <= min} onClick={zoomOut}>−</button>
@@ -345,46 +347,21 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
-               {stubs.map(({ id, d, label, lit, dash, peer, node, link, length, group, tip }) => {
+               {stubs.map(({ id, d, label, lit, peer, node, link, length, group, tip }) => {
                   const gap = link && (link.via === 'ancestor' || link.hiddenCount > 0);
                   const legal = link?.kind === 'legal' && !gap;
                   const relation = !link ? 'spouse' : link.from === peer.id ?
                      (gap ? 'ancestor' : peer.person.sex === 'female' ? 'mother' :
                         peer.person.sex === 'male' ? (legal ? 'legalFather' : 'father') : 'parent') :
                      (gap ? 'descendant' : 'child');
-                  const single = () => t(`timeline.genealogy.stub.${relation}`, {
-                     name: txt(node.person.name, locale), peer: txt(peer.person.name, locale),
-                  }) + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '');
-                  if (group) {
-                     // One stub for several relatives of one kind the same way: each name selects its own person.
-                     // One person takes the title of a stub of their own ("Mother of Boaz: Rahab").
-                     const one = group.peers.length === 1 && group.peers[0] === peer && !!link;
-                     const title = one ? single() : group.peers.length === 1 ? t(`timeline.genealogy.stub.${singular[group.kind]}`, {
-                        name: txt(node.person.name, locale), peer: txt(group.peers[0].person.name, locale),
-                     }) : t(`timeline.genealogy.stub.${group.kind}`, {
-                        name: txt(node.person.name, locale), peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
+                  // A group reduced to a single link keeps its precise relation (e.g. mother of Boaz).
+                  const name = txt(node.person.name, locale);
+                  const title = !group || group.peers.length === 1 ? t(`timeline.genealogy.stub.${relation}`, {
+                     name, peer: txt(peer.person.name, locale),
+                  }) + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '') :
+                     t(`timeline.genealogy.stub.${group.kind}`, {
+                        name, peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
                      });
-                     return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
-                        aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
-                        onClick={() => clickStub(peer.id)} onKeyDown={e => {
-                           if (e.key !== 'Enter' && e.key !== ' ') return;
-                           e.preventDefault();
-                           if (!e.repeat) clickStub(peer.id);
-                        }}>
-                        <title>{title}</title>
-                        <path className={cx('gen-link gen-stub-stem', lit && 'gen-lit')} d={d} strokeDasharray={dash || undefined}
-                           data-from={node.id} data-to={peer.id} data-peers={group.peers.map(p => p.id).join(' ')} />
-                        <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
-                        <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                           fontSize={stubFont} strokeWidth={3 / k}>
-                           {group.parts.map((part, i) => <tspan key={i} onClick={e => {
-                              e.stopPropagation();
-                              clickStub(part.peer.id);
-                           }}>{part.text}</tspan>)}
-                        </text>
-                     </g>;
-                  }
-                  const title = single();
                   return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                      aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
                      onClick={() => clickStub(peer.id)} onKeyDown={e => {
@@ -394,10 +371,16 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      }}>
                      <title>{title}</title>
                      <path className={cx(link ? 'gen-link' : 'gen-spouse', 'gen-stub-stem', lit && 'gen-lit')} d={d}
-                        strokeDasharray={dash || undefined} data-from={node.id} data-to={peer.id} />
+                        data-from={node.id} data-to={peer.id}
+                        data-peers={group?.peers.map(p => p.id).join(' ')} />
                      <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
                      <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={stubFont} strokeWidth={3 / k}>{label.name}</text>
+                        fontSize={stubFont} strokeWidth={3 / k} textLength={label.textLength} lengthAdjust="spacingAndGlyphs">
+                        {group ? group.parts.map((part, i) => <tspan key={i} onClick={e => {
+                           e.stopPropagation();
+                           clickStub(part.peer.id);
+                        }}>{part.text}</tspan>) : label.name}
+                     </text>
                   </g>;
                })}
             </g>

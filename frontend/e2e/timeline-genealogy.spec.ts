@@ -470,12 +470,16 @@ test('real data: Boaz’s marriage stub names and selects Ruth', async ({ page }
       await page.mouse.down();
       await page.mouse.move(box.x + 210, box.y + 370, { steps: 5 });
       await page.mouse.up();
+      // Separate Boaz's dot from the adjacent markers so his own name
+      // and the stub fit together while Ruth stays outside the frame.
+      await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
    } else {
       // Both partners are in view initially. The arc becomes a stub once Ruth moves out.
       await expect(canvas.locator('path.gen-spouse[data-from="boaz"][data-to="ruth"]:not([data-preview-link])')).toHaveCount(1);
       await expect(canvas.getByRole('button', { name: 'Spouse of Boaz: Ruth' })).toHaveCount(0);
       await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
    }
+   await expect(canvas.locator('[data-person="boaz"] text')).toHaveText('Boaz');
    const stub = canvas.getByRole('button', { name: 'Spouse of Boaz: Ruth' });
    await expect(stub.locator('text')).toHaveText(mobile ? '= Ruth ←' : '= Ruth →');
    if (mobile) await stub.locator('text').tap();
@@ -581,21 +585,22 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
    // A grouped stub names one kind of relative: "Children of" / "Parents of" only for direct children or parents,
    // "Descendants of" / "Ancestors of" (a link past hidden generations) only for people really in that line, and
    // always at least one name. One person takes the singular title.
-   type Raw = { id: string; parents: { person: string }[]; ancestors?: { person: string }[] };
+   type Raw = { id: string; spouses: string[]; parents: { person: string }[]; ancestors?: { person: string }[] };
    const people = new Map((await page.evaluate(async () => (await Promise.all(['people', 'people-minor'].map(file =>
       fetch(`/generated/timeline/all/${file}.json`).then(r => r.json())))).flatMap(data => data.people
-      .map((p: Raw) => [p.id, [p.parents.map(r => r.person), (p.ancestors ?? []).map(r => r.person)]])))) as
-      [string, [string[], string[]]][]);
+      .map((p: Raw) => [p.id, [p.parents.map(r => r.person), (p.ancestors ?? []).map(r => r.person), p.spouses ?? []]])))) as
+      [string, [string[], string[], string[]]][]);
    const directParent = (child: string, parent: string) => !!people.get(child)?.[0].includes(parent);
    const descends = (child: string, ancestor: string) => {
       const queue = [child], met = new Set(queue);
-      for (let i = 0; i < queue.length; i++) for (const up of people.get(queue[i])?.flat() ?? []) {
+      for (let i = 0; i < queue.length; i++) for (const up of people.get(queue[i])?.slice(0, 2).flat() ?? []) {
          if (up === ancestor) return true;
          if (!met.has(up)) { met.add(up); queue.push(up); }
       }
       return false;
    };
    const checks: Array<[RegExp, (from: string, peer: string) => boolean]> = [
+      [/^Spouses of /, (from, peer) => !!people.get(from)?.[2].includes(peer)],
       [/^Children of /, (from, peer) => directParent(peer, from)], [/^Parents of /, (from, peer) => directParent(from, peer)],
       [/^Child of /, (from, peer) => directParent(peer, from)], [/^Parent of /, (from, peer) => directParent(from, peer)],
       // A shared stub left with one person takes that person's own title ("Mother of Boaz: Rahab").
@@ -610,7 +615,7 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       if (/^\S+ …$/.test(text)) return [text];
       if (!peers) return [];
       const ids = peers.split(' ');
-      if (ids.length === 1 && /^(Children|Parents|Descendants|Ancestors) of /.test(title)) return ['plural for one: ' + title];
+      if (ids.length === 1 && /^(Children|Parents|Descendants|Ancestors|Spouses) of /.test(title)) return ['plural for one: ' + title];
       const check = checks.find(([pattern]) => pattern.test(title))?.[1];
       return !check || ids.some(peer => !check(from, peer)) ? [title] : [];
    }))).toEqual([]);
@@ -775,11 +780,38 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
    }
 });
 
+async function expectChildren(canvas: Locator, id: string, name: string, count: number) {
+   const stub = canvas.locator('.gen-stub').filter({ has: canvas.page().locator(`path.gen-link[data-from="${id}"][data-peers]`) });
+   await expect(stub.locator('text')).toContainText('↓ ' + name);
+   expect((await stub.locator('path').getAttribute('data-peers'))!.split(' ')).toHaveLength(count);
+   const dot = await canvas.locator(`[data-person="${id}"] circle:last-of-type`).boundingBox();
+   const label = await stub.locator('text').boundingBox();
+   const x = dot!.x + dot!.width / 2;
+   expect(Math.hypot(Math.max(0, label!.x - x, x - label!.x - label!.width),
+      label!.y + label!.height / 2 - dot!.y - dot!.height / 2)).toBeLessThanOrEqual(40);
+}
+
+for (const lang of ['en', 'it']) test(`desktop: Jacob’s children and distant family links stay named in ${lang}`, async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width: 1440, height: 900 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jacob&lang=' + lang);
+   const canvas = page.locator('.gen-viewport');
+   await expect(page.locator('.gen-zoom')).toHaveText('100%');
+   await expectChildren(canvas, 'jacob', lang === 'it' ? 'Simeone' : 'Simeon', 7);
+   await expect(canvas.locator('.gen-stub path[data-from="moses"][data-to="zipporah"]')).toHaveCount(1);
+   await gotoReady(page, '/timeline/genealogy?sel=david&lang=' + lang);
+   await expect(canvas.locator('[data-person="ahinoam-wife-of-david"] text')).toHaveText(lang === 'it' ? 'Ahinoam di Izreel' : 'Ahinoam of Jezreel');
+   await page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true }).click();
+   await expect(canvas).not.toHaveAttribute('data-settling');
+   await expect(canvas.locator('.gen-stub path[data-from="ahaziah-king-of-judah"][data-to="athaliah-queen-of-judah"]')).toHaveCount(1);
+});
+
 for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the trunk and David’s family in ${lang}`, async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await page.setViewportSize({ width: 390, height: 844 });
    await page.unroute('**/generated/timeline/**');
-   for (const id of ['david', 'jesus', 'jacob']) {
+   for (const id of ['david', 'jesus', 'jacob', 'abraham']) {
       await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=' + lang);
       const canvas = page.locator('.gen-viewport');
       const out = page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true });
@@ -787,6 +819,32 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
       for (const step of [80, 64]) {
          await out.click();
          await expect(canvas).not.toHaveAttribute('data-settling');
+         if (step === 64) await expect(canvas.locator('.gen-stub path[data-from="moses"][data-to="zipporah"]')).toHaveCount(1);
+         if (id === 'abraham') {
+            if (step === 64) {
+               await expectChildren(canvas, id, 'Zimran', 4);
+               await expect(canvas.locator('.gen-stub path[data-from="athaliah-queen-of-judah"][data-to="ahaziah-king-of-judah"]')).toHaveCount(1);
+            }
+            continue;
+         }
+         if (id === 'jacob' && step === 80) {
+            await expectChildren(canvas, id, lang === 'it' ? 'Beniamino' : 'Benjamin', 10);
+            // The dashed continuation to Achan used to run through Merari's stub between Judah and Levi.
+            const achan = 'path[data-from="judah-son-of-jacob"][data-to="achan"]';
+            await expect(canvas.locator('.gen-stub').filter({ has: page.locator(achan) }).locator('text'))
+               .toHaveText(lang === 'it' ? '↘ Acan' : '↘ Achan');
+            await expect(canvas.locator(achan + '[data-track^="link/"][data-preview-link]')).toHaveAttribute('stroke-dasharray', /\d/);
+            await expect(canvas.locator(achan + '[data-track^="link/"]:not([data-preview-link])')).toHaveCount(0);
+         }
+         if (id === 'david') {
+            for (const king of ['rehoboam', 'abijah-son-of-rehoboam']) await expect(name(king)).toBeVisible();
+            if (step === 80) for (const person of ['laban', 'bethuel']) await expect(name(person)).toBeVisible();
+         }
+         if (id === 'jesus') {
+            if (step === 64) await expect(name('nahor-son-of-terah')).toBeVisible();
+            const joseph = canvas.locator('[data-person="joseph-husband-of-mary"]');
+            expect((await joseph.locator('text').boundingBox())!.x).toBeGreaterThan((await joseph.locator('circle:last-of-type').boundingBox())!.x);
+         }
          await expect(name('judah-son-of-jacob')).toHaveText(lang === 'it' ? 'Giuda' : 'Judah');
          if (step === 80 && id !== 'jesus') {
             await expect(name('arpachshad')).toHaveText(lang === 'it' ? 'Arpacsad' : 'Arpachshad');
@@ -823,12 +881,22 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
          }
          if (id === 'david') {
             const stub = canvas.locator('.gen-stub').filter({ has: page.locator('path[data-from="david"][data-peers~="amnon-son-of-david"]') });
-            // A third Italian name fits in the available gap. Both languages account for the same children.
-            const text = step === 80 ? ['Jerimoth, Amnon, 16 more', 'Ierimot, Amnon, Adonia, altri 15'] :
-               ['Amnon, Adonijah, 15 more', 'Amnon, Adonia, Tamar, altri 14'];
+            // Leave room for both kings below Solomon. Both languages account for the same children.
+            const text = step === 80 ? ['Jerimoth, Amnon, 16 more', 'Ierimot, Amnon, altri 16'] :
+               ['Amnon, 16 more', 'Amnon, altri 16'];
             await expect(stub.locator('text')).toHaveText('↓ ' + text[lang === 'it' ? 1 : 0]);
             expect((await stub.locator('path').getAttribute('data-peers'))!.split(' ')).toHaveLength(step === 80 ? 18 : 17);
          }
+      }
+      if (id === 'jesus' || id === 'david') {
+         await out.click();
+         await expect(canvas).not.toHaveAttribute('data-settling');
+         await expect(page.locator('.gen-zoom')).toHaveText('51%');
+         await expect(name('abraham')).toHaveText(lang === 'it' ? 'Abraamo' : 'Abraham');
+         for (const length of await canvas.locator('.gen-name-leader').evaluateAll(lines => lines.map(line => {
+            const box = line.getBoundingClientRect();
+            return Math.hypot(box.width, box.height);
+         }))) expect(length).toBeLessThanOrEqual(84);
       }
    }
 });

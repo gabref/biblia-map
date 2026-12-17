@@ -53,7 +53,9 @@ fn filter_blocks(ctx: &Context, blocks: &mut [Block], links: &mut Links) {
    }
 }
 
-pub(super) fn research(ctx: &Context) -> (Vec<ArticleSummary>, BTreeMap<String, ArticleBody>) {
+pub(super) type Research = (Vec<ArticleSummary>, BTreeMap<String, ArticleBody>);
+
+pub(super) fn research(ctx: &Context) -> Research {
    let mut bodies = BTreeMap::new();
    let mut most_removed = BTreeMap::<&str, u32>::new();
    for body in &ctx.parsed.bodies {

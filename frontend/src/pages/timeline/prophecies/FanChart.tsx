@@ -97,9 +97,10 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const chart = useChartScroll();
    const liveWindow = useLiveWindow();
    const drawing = chart.host;
-   // Measure the scroller on every resize. Its child has a fixed width in scroll mode:
-   // the overview fits the available pixels, while zoomed windows retain their natural width.
-   const { width, box } = useDrawnWidth(() => chart.api.current?.scroller ?? null, FAN.W, true);
+   const svg = useRef<SVGSVGElement>(null);
+   // The SVG excludes the scroller's padding and border. In scroll mode its width is fixed,
+   // so observe the available viewport instead and fit the overview to it.
+   const { width, box } = useDrawnWidth(scrolling => scrolling ? chart.api.current?.scroller ?? null : svg.current, FAN.W, true);
    const overview = scroll && mode === 'fan' && !win;
    const W = overview ? Math.min(box, width) : width;
    const { modern: modernWidth, future: futureWidth } = filters;
@@ -317,7 +318,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
          onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); },
          onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
       }}>
-         <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}>
+         <svg ref={svg} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}>
             <defs><marker id={arrow} viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
                <path d="M0 0L6 3L0 6Z" fill="var(--ink-2)" /></marker></defs>
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd}>

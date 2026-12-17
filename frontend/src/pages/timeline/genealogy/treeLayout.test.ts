@@ -328,30 +328,37 @@ it('draws named vertical stubs only when their text fits the viewport and no equ
    b.x += 60;
    b.row = a.row + 5;
    b.y = a.y + 5 * layout.rowH;
-   const box = { left: 0, right: layout.width, top: 0, bottom: b.y + 50 };
+   const compact = { left: 0, right: layout.width, top: 0, bottom: b.y + 50 };
+   const span = 2 * (b.y - a.y) + 1;
+   const box = { ...compact, right: Math.max(span, compact.right), bottom: Math.max(span, compact.bottom) };
    const draw = (viewport = box, k = 1) => drawTree(layout, nodes, b, 'en', viewport, box, k, false);
-   // Clear in-frame connections use a stroke even across more than four rows.
+   // The same clear five-row link spans over half the compact viewport,
+   // but just under half the larger one. Only the latter gets a stroke.
+   expect(draw(compact).stubs.map(s => s.label.name).sort()).toEqual(['↑ Parent', '↓ Child']);
+   expect(draw(compact).links.filter(link => !link.preview)).toHaveLength(0);
    expect(draw().stubs).toHaveLength(0);
    expect(draw().links).toEqual([expect.objectContaining({ from: parent, to: child, faint: true })]);
    // Block the lane so the two-ended stub checks below exercise a genuine obstruction.
    const blocker = { ...a, id: 'blocker', row: a.row + 2, y: a.y + 2 * layout.rowH, lit: false };
    layout.nodes.push(blocker);
    nodes.set(blocker.id, blocker);
-   const { stubs } = draw();
+   const { stubs } = draw(compact);
    expect(stubs.map(s => s.label.name).sort()).toEqual(['↑ Parent', '↓ Child']);
    expect(stubs.find(s => s.node === b)?.label.bottom).toBeLessThan(b.y);
    expect(stubs.find(s => s.node === a)?.label.top).toBeGreaterThan(a.y);
    expect(stubs.every(s => s.length === 'long')).toBe(true);
+   expect(draw().stubs.map(s => s.label.name).sort()).toEqual(['↑ Parent', '↓ Child']);
+   expect(draw(compact, 0.8).stubs.map(s => s.label.name).sort()).toEqual(['↑ Parent', '↓ Child']);
    expect(draw(box, 0.8).stubs).toHaveLength(0);
    expect(draw(box, 0.8).links).toEqual([expect.objectContaining({ from: parent, to: child, faint: true })]);
-   expect(draw(box, 0.59).stubs).toHaveLength(0);
-   expect(draw(box, 0.59).links).toEqual([expect.objectContaining({ from: parent, to: child })]);
-   const oneStubFits = drawTree(layout, nodes, b, 'en', box, box, 1, false, (name, px) =>
+   expect(draw(compact, 0.59).stubs).toHaveLength(0);
+   expect(draw(compact, 0.59).links).toEqual([expect.objectContaining({ from: parent, to: child })]);
+   const oneStubFits = drawTree(layout, nodes, b, 'en', compact, compact, 1, false, (name, px) =>
       ({ width: name === '↓ Child' ? layout.width * 2 : name.length * px * 0.5, height: px }));
    expect(oneStubFits.stubs).toHaveLength(0);
    expect(oneStubFits.links).toEqual([expect.objectContaining({ from: parent, to: child, faint: true })]);
    // The top dot is culled from the viewport but its stem could reach into it.
-   const clipped = { ...box, top: a.y + 23 };
+   const clipped = { ...compact, top: a.y + 23 };
    const clippedStubs = draw(clipped).stubs;
    expect(clippedStubs.some(stub => stub.node === a)).toBe(false);
    expect(clippedStubs.some(stub => stub.node === b)).toBe(true);

@@ -288,6 +288,15 @@ function inspectTree(parentsOf) {
    const routed = drawn.filter(link => link.routed);
    const side = [...layer.querySelectorAll('.gen-pill[data-side]')].filter(el => valid(clip(box(el.querySelector('rect')))));
    const stubs = [...layer.querySelectorAll('.gen-stub')];
+   // Count each continuation label once per kind of ink, including the
+   // full bounds of every arrow and every name in a translated group.
+   const stubHits = strokes => stubs.filter(stub => {
+      const b = box(stub.querySelector('text'));
+      return strokes.some(({ segments }) => segments.some(s => cuts(s, b)));
+   }).length;
+   const highlightedStubHits = stubHits(links.filter(({ el, faint }) =>
+      el.matches('.gen-lit') || !faint && el.matches('.gen-spouse')));
+   const faintGoldStubHits = stubHits(links.filter(({ el, faint }) => faint && el.matches('.gen-spouse')));
    const dots = [...layer.querySelectorAll('.gen-person')].flatMap(el => {
       const dot = el.querySelector('circle:last-of-type');
       return dot ? [{ el, x: dot.cx.baseVal.value, y: dot.cy.baseVal.value }] : [];
@@ -604,6 +613,7 @@ function inspectTree(parentsOf) {
       // Highlighted people whose dot is in the box but who have no name.
       litUnnamed: unnamed.filter(({ el }) => el.matches('.gen-lit')).length,
       links: drawn.length, routed: routed.length, stubs: layer.querySelectorAll('.gen-stub').length,
+      highlightedStubHits, faintGoldStubHits,
       labelHits: drawn.filter(link => link.segments.some(seg => names.some(b => cuts(seg, b)))).length,
       pillHits: drawn.filter(link => link.segments.some(seg => pills.some(b => cuts(seg, b)))).length,
       overlaps: names.reduce((n, a, i) => n + names.slice(i + 1).filter(b =>
@@ -627,11 +637,11 @@ function inspectTree(parentsOf) {
 const ceilings = JSON.parse(readFileSync(new URL('./tree-crossing-ceilings.json', import.meta.url), 'utf8'));
 // (A phone may name a link at one end only, where its line could only run over other people's dots: design round 2
 // I-B. On a desktop that fails, as `oneEndedStub`.)
-const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'litUnnamed', 'selectedFamilyUnnamed', 'phoneOneEndedStub', 'familyWithoutStub'];
+const ratchets = ['labelHits', 'faintGoldStubHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'litUnnamed', 'selectedFamilyUnnamed', 'phoneOneEndedStub', 'familyWithoutStub'];
 const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
-   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'misownedStubs', 'ambiguousStubs', 'interveningLabels', 'trunkUnnamedWithSide', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
+   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'misownedStubs', 'ambiguousStubs', 'highlightedStubHits', 'interveningLabels', 'trunkUnnamedWithSide', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
    'ambiguousLeaders', 'clippedMarkers', 'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages', 'openingFamilyUnnamed',
    ...ratchets.map(key => key + 'OverCeiling')];
 const browser = await chromium.launch({ headless: true });
@@ -735,6 +745,7 @@ console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, 
    marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, labelHits, pillHits,
    offscreenFaint, faintDotHits, geometryIssues: ['overlaps', 'shared', 'detached',
       'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
+   highlightedStubHits: row.highlightedStubHits, faintGoldStubHits: row.faintGoldStubHits,
    misownedStubs: row.misownedStubs, ambiguousStubs: row.ambiguousStubs, familyWithoutStub: row.familyWithoutStub,
    interveningLabels: row.interveningLabels, trunkUnnamedWithSide: row.trunkUnnamedWithSide,
    solidDotHits: row.solidDotHits, nameOrder: row.nameOrder, leaderCrossings: row.leaderCrossings,

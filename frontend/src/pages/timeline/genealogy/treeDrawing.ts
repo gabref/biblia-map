@@ -15,7 +15,7 @@ interface Stroke extends Ink {
    id: string; d: string; from: string; to?: string; routed?: boolean; faint?: boolean; preview?: boolean;
 }
 export type GroupKind = 'children' | 'parents' | 'descendants' | 'ancestors' | 'spouses';
-interface Group { n: TreeNode; kind: GroupKind; peers: TreeNode[]; links: TreeLink[] }
+interface Group { n: TreeNode; kind: GroupKind; peers: TreeNode[]; links: TreeLink[]; triedDiagonal?: boolean }
 interface Stub {
    lit: boolean;
    id: string; label: Label; d: string; node: TreeNode; peer: TreeNode; link?: TreeLink;
@@ -47,11 +47,21 @@ const firstDot = bisector((n: TreeNode) => n.x).left;
 // Horizontal and vertical offsets in screen pixels, in preference order.
 // The first three keep a 24px stem with a 3px gap at the text. Then try
 // shorter stems, centred groups, and the narrow gaps beside a marker.
-const stubSlots = [
+const branchSlots = [
    [3 + Math.sqrt(527), 7], [3 + Math.sqrt(407), 13], [3 + Math.sqrt(215), 19],
    [11, 17], [18, 0], [22, 0], [0, 19], [0, 17], [0, 15.5], [0, 21], [6, 17], [4, 16.3], [4, 17], [5, 15.7], [3, 15.5],
-   [13, 0], [11, 0], [9, 0], [8, 0], [9, 12], [13, 8], [18, 11], [3, 18], [3, 17], [3, 16], [3, 15], [6, 16], [7, 17],
+   [13, 0], [11, 0], [9, 0], [8, 0], [9, 12], [13, 8], [14, 4], [12, 4],
 ];
+// Reserve the fine search for selected relatives, marriages and two visible ends.
+const stubSlots = [
+   ...branchSlots, [18, 11], [3, 18], [3, 17], [3, 16], [3, 15], [6, 16], [7, 17],
+   [8, 15.5], [8, 10], [8, 3], [4, 21], [4, 23], [10, 14], [8, 12], [8, 14], [6, 14], [5, 14], [4, 19], [23, 10], [28, 10], [8, 21],
+];
+
+// Spouses separated by this many generations often need the space
+// beside the lower partner reserved before the adjacent lines are drawn.
+const MAX_SPOUSE_ROWS = 12;
+const distantSpouses = (a: TreeNode, b: TreeNode) => Math.abs(a.row - b.row) > MAX_SPOUSE_ROWS;
 
 function groupBy<T, K>(items: Iterable<T>, key: (item: T) => K) {
    const groups = new Map<K, T[]>();
@@ -116,7 +126,7 @@ export function drawTree(
    // lines, which a name avoids when it can and otherwise covers with its halo. A marriage line is never under the
    // name of either partner.
    const tracks = new Bands<Span>(), fixed = new Bands<Span>();
-   const lines = new Bands<Span>(), highlight = new Bands<Span>();
+   const lines = new Bands<Span>(), protectedLines = new Bands<Span>();
    const wed = new Bands<{ s: Span; a: string; b: string }>();
    const ownMarriage = (id: string, b: Box) => wed.some(b, 1, ({ s, a, b: c }) => (a === id || c === id) && hitsBox(s, b, 1));
    // The full index also protects against dots just beyond the culled drawing.
@@ -375,7 +385,7 @@ export function drawTree(
       const from = index.get(a)!, to = index.get(b)!, lanes = Math.abs(to.lane - from.lane);
       const stroke = { id: a + '/' + b, from: a, to: b, lit: from.lit && to.lit, dash: '' };
       if (from.row !== to.row || lanes > 2 || canStub && seen(from) !== seen(to)) {
-         if (canStub && Math.abs(from.row - to.row) > 12) {
+         if (canStub && distantSpouses(from, to)) {
             const n = from.y > to.y ? from : to;
             if (seen(n) && n !== target) keep.add(dotBox(point(n.x, n.y + 17 / k), 42 / k, 9 / k), n.row);
          }
@@ -390,7 +400,10 @@ export function drawTree(
          continue;
       }
       reserve(route, lines);
-      for (const s of route) wed.add(bounds(s), { s, a, b });
+      for (const s of route) {
+         wed.add(bounds(s), { s, a, b });
+         protectedLines.add(bounds(s), s);
+      }
       spouses.push({ ...stroke, d: path(route) });
    }
 
@@ -420,6 +433,9 @@ export function drawTree(
          if (hitsBox(s, nameSlot(a)) || hitsBox(s, nameSlot(b))) total += 10;
          if (total >= bound) return total;
          if (placed && names.some(area, 1, (_, box) => hitsBox(s, box, 1))) total += 12;
+         // Spend more to avoid a stroke through a continuation label, even
+         // when this puts the route under the halo of a plain name.
+         if (placed && total < bound && names.some(area, 1, (name, box) => !!name.stub && hitsBox(s, box, 1))) total += 300;
          if (total < bound && tracks.some(area, 1, other => sharesTrack(s, other))) total += placed ? 2 : 100;
       }
       return total;
@@ -478,7 +494,7 @@ export function drawTree(
       }
       if (inline) usedPills.add(inline);
       reserve(best!, lines);
-      if (link.lit) for (const s of best!) highlight.add(bounds(s), s);
+      if (link.lit) for (const s of best!) protectedLines.add(bounds(s), s);
       links.push({ ...inline ? link : { ...link, dash: directDash(link) }, id: `link/${links.length}`, d: path(best!),
          routed: a.x !== end.x || !!inline, faint: !!inline && !seen(a) && !seen(b) || undefined });
    }
@@ -502,12 +518,14 @@ export function drawTree(
          seen(index.get(m.from)!));
       if (left.lane < right.lane && seen(left) && !seen(right) && !column && !preferRight.has(left.id)) preferLeft.add(left.id);
    }
+   // Compressed names can otherwise read as one phrase on the same baseline.
    // Use a halo over a line only after trying the clear slots. The name's
    // collision box includes the line height, so its edges can touch a marker.
    let overLines = k < 0.6, touchPills = false;
    const pillGap = (b: Box): Box => touchPills ? { ...b, top: b.top + 1.5 / k, bottom: b.bottom - 1.5 / k } : b;
    const freeName = (b: Label, namePad = 2 / k) => !names.some(b, 7 / k, other =>
-      overlaps(other, b, namePad) || Math.abs(other.y - b.y) < 8 / k && other.stub !== b.stub) &&
+      overlaps(other, b, namePad) || Math.abs(other.y - b.y) < 8 / k &&
+         (other.stub !== b.stub || !b.stub && k >= 0.6 && !!b.textLength && overlaps(other, b, 3.5 / k))) &&
       !markers.some(pillGap(b), touchPills ? 0 : 1 / k, () => true) &&
       !fixed.some(b, 1, s => hitsBox(s, b, 1)) && (overLines || !lines.some(b, 1, s => hitsBox(s, b, 1)));
    // At whole-tree scale a name can be wider than a hundred lanes. The selection and the two ends of the line that
@@ -789,13 +807,21 @@ export function drawTree(
    const bundleSize = (l: TreeLink) => offscreen.get(origin(l))?.length ?? 0;
    // A second continuation to the same person uses the continuous fallback.
    const namedPeers = new Set<string>();
-   const gold = new Bands<{ s: Span; pair: Couple }>();
    const replaced = new Set<Couple>();
    function placeStub(n: TreeNode, peer: TreeNode, lit: boolean, marriage: boolean, other?: { label: Label; stem: Span[] },
       texts?: string[], straight = false) {
       if (namedPeers.has(peer.id) || !labels.has(n.id)) return;
       const own = n === target && !seen(peer), dx = Math.sign(peer.x - n.x), dy = Math.sign(peer.y - n.y);
-      const flexible = own || marriage && (Math.abs(n.row - peer.row) > 12 || k > 1);
+      const flexible = own || marriage || seen(peer);
+      const child = own && !marriage && dy > 0;
+      const sign = marriage || dy < 0 ? -1 : 1;
+      const sides = own && marriage && dx ? [dx] : dx < 0 ? [-1, 1] : BOTH_SIDES;
+      const rises = child ? [1] : [sign, -sign];
+      // Below a crowded junction the children can share the gap with a
+      // right-hand spouse whose label would otherwise cover the gold line.
+      const share = child && target.person.spouses.length > 2 &&
+         (k < 0.7 || phone && k >= 1 && n.x + 2 * layout.colW < viewport.right) &&
+         target.person.spouses.some(id => (index.get(id)?.x ?? 0) > viewport.right);
       const arrow = marriage && (!dy || own && dx) ? dx < 0 ? '←' : '→' :
          dy < 0 ? straight || !dx ? '↑' : dx < 0 ? '↖' : '↗' : straight || !dx ? '↓' : dx < 0 ? '↙' : '↘';
       // Compare nearest edges, including both ends of a long group. Allow for
@@ -808,9 +834,11 @@ export function drawTree(
             other && (overlaps(label, other.label, 0.25 / k) || other.stem.some(s => hitsBox(s, label, 1)))) return;
          // Side arrows can overhang the text advance. Leave extra room at
          // their far end for a neighbouring dot.
-         const min = (distance(label, n) + (!lit && label.anchor === 'start' ? 0.8 : 0.15) / k) * 1.5;
+         const gutter = label.anchor === 'middle' ? !marriage && !own ? 1.5 : 0.15 :
+            lit && !marriage ? 0.15 : !lit && label.anchor === 'start' ? 0.8 : 0.4;
+         const min = (distance(label, n) + gutter / k) * 1.5;
          if (someDot(label, min, d => d !== n && distance(label, d) < min) ||
-            own && marriage && highlight.some(label, 1, s => hitsBox(s, label, 1))) return;
+            protectedLines.some(label, 1, s => hitsBox(s, label, 1))) return;
          if (phone && !own && stubs.filter(s => Math.abs(s.label.left + s.label.right - label.left - label.right) * k < 300 &&
             Math.abs(s.label.y - label.y) * k < 50).length >= 3) return;
          const tip = label.anchor === 'middle' ? point(n.x + Math.sign(label.x - n.x) * 2.5 / k, label.y + Math.sign(n.y - label.y) * 10 / k) :
@@ -829,25 +857,28 @@ export function drawTree(
             shape.name = text;
             shape.right += stubFont * (lit || !dy ? 1 : 0.8);
          }
-         const sign = marriage || dy < 0 ? -1 : 1;
+         const scale = Math.max(0.53, Math.min(0.8, (layout.colW - 18 / k) / shape.right));
          let fallback;
-         for (const side of dx < 0 ? [-1, 1] : BOTH_SIDES) for (const rise of [sign, -sign]) for (const [run, height] of stubSlots) {
+         for (const side of sides) for (const rise of rises) for (const [run, height] of flexible ? stubSlots : branchSlots) {
             // Spouses stay on their respective sides. Children get the gap below
             // the name, centred on the dot or clear of its stem on either side.
-            if (own && marriage && (!run || dx && side !== dx || rise > 0)) continue;
+            if (own && marriage && !run) continue;
+            if (!height && rise !== sign || run >= 23 && !marriage) continue;
+            if (share && run && k >= 1 && n.y + 22 / k < viewport.bottom) continue;
             // A pan can leave less than a row at the bottom. Then allow a
             // shallower stem down to the side, still below the parent.
-            if (own && !marriage && dy > 0 && (rise < 0 || !height || height < 15 && n.y + 22 / k < viewport.bottom || run && run < 8)) continue;
+            if (child && (!height || height < 15 && n.y + 22 / k < viewport.bottom || run && run < 8)) continue;
             const b = moveLabel(shape, n.x + side * run / k, n.y + rise * height / k, run && side < 0 ? 'end' : 'start');
             if (!run) {
-               if (height === 15.5 || own && shape.right > layout.colW * 2 - 30 / k) condense(b, 0.83);
+               if (share) condense(b, k < 0.7 ? 0.57 : 0.8);
+               else if (height === 15.5 || own && shape.right > layout.colW * 2 - 30 / k) condense(b, 0.83);
                if (own && b.right - b.left > layout.colW * 2 - 32 / k) continue;
                const w = b.right - b.left;
-               b.x = n.x + side * (height === 15.5 ? 7 : 0.5) / k;
+               b.x = share ? n.x - w / 2 + 1 / k : n.x + side * (height === 15.5 ? 7 : 0.5) / k;
                b.left = b.x - w / 2;
                b.right = b.x + w / 2;
             } else if (marriage && run <= 11) {
-               condense(b, run <= 4 ? Math.max(0.53, Math.min(0.8, (layout.colW - 18 / k) / shape.right)) : 0.8);
+               condense(b, run === 8 || height === 19 ? 0.6 : run <= 4 ? scale : 0.8);
             }
             if (run < 8) {
                b.anchor = 'middle';
@@ -857,18 +888,19 @@ export function drawTree(
             const result = place(b, name);
             overLines = false;
             if (!result) continue;
-            // Prefer slots clear of ink. A same-row spouse can use a halo over
-            // a faint arc, but the selected spouse must always clear the trunk.
-            const hit = (s: Span) => hitsBox(s, b, flexible ? -3 / k : 1);
-            if (!(flexible && lines.some(b, 0, hit)) && !gold.some(b, 1, ({ s, pair }) => !replaced.has(pair) &&
-               !(marriage && (pair.from === n ? pair.to : pair.to === n && pair.from) === peer) && hit(s))) return result;
-            if (flexible || marriage && !dy) fallback ??= result;
+            // Save a slot over a secondary line only until we find a clear one.
+            if (!flexible || !(own && marriage && height < 9) && !lines.some(b, 0, s => hitsBox(s, b, -3 / k))) return result;
+            fallback ??= result;
          }
          if (fallback) return fallback;
       }
    }
-   const exceedsView = (a: Point, b: Point) =>
-      Math.hypot(a.x - b.x, a.y - b.y) > Math.min(viewport.right - viewport.left, viewport.bottom - viewport.top);
+   // Between two visible ends keep the stroke only for a short local
+   // link. A long jump or one across the trunk gets a name at each end.
+   const shortSide = Math.min(viewport.right - viewport.left, viewport.bottom - viewport.top);
+   const exceedsView = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y) >= shortSide / 2;
+   const crossesTrunk = (a: Point, b: Point) => (a.x - trunkX) * (b.x - trunkX) < 0;
+   const preferStubs = (a: Point, b: Point) => exceedsView(a, b) || crossesTrunk(a, b);
    function addStub(stub: NonNullable<ReturnType<typeof placeStub>>, lit: boolean, link?: TreeLink, group?: Stub['group']) {
       const { label, stem, node, peer } = stub;
       // Fit the actual glyphs to the placed box, excluding its two 1px gutters.
@@ -881,9 +913,10 @@ export function drawTree(
    function drawStubs(a: TreeNode, b: TreeNode, lit: boolean, link?: TreeLink) {
       const aSeen = seen(a), bSeen = seen(b);
       const end = bSeen ? placeStub(b, a, lit, !link) : undefined;
+      if (bSeen && !end) return false;
       const start = aSeen ? placeStub(a, b, lit, !link, end) : undefined;
       // If either visible end cannot be named, draw a continuous fallback instead.
-      if (aSeen && !start || bSeen && !end || !aSeen && !bSeen) return false;
+      if (aSeen && !start || !aSeen && !bSeen) return false;
       for (const stub of [end, start]) {
          if (!stub) continue;
          namedPeers.add(stub.peer.id);
@@ -924,7 +957,7 @@ export function drawTree(
       const shared = canStub && aSeen !== bSeen && bundleSize(link) > 1;
       // A thin line over other people's dots reads as their link (Athaliah's to Ahaziah down Japheth's lane): named
       // stubs at both ends where possible, otherwise bend between lanes and rows.
-      const stubbed = !shared && canStub && (aSeen !== bSeen || low >= 1000 && (narrow || font * k * 11 / 12 >= 9)) &&
+      const stubbed = !shared && canStub && (aSeen !== bSeen || preferStubs(a, b) || low >= 1000 && (narrow || font * k * 11 / 12 >= 9)) &&
          drawStubs(a, b, link.lit, link);
       let fallback = route;
       if (!stubbed && !subpixelRows && low >= 1000) {
@@ -953,7 +986,7 @@ export function drawTree(
          const kind: GroupKind = (skips(link) ? ['descendants', 'ancestors'] as const :
             ['children', 'parents'] as const)[aSeen ? 0 : 1];
          const key = [n.id, kind, Math.sign(peer.lane - n.lane), Math.sign(peer.row - n.row) || -1].join('/');
-         const group = groups.get(key) ?? { n, kind, peers: [], links: [] };
+         const group = groups.get(key) ?? { n, kind, peers: [], links: [], triedDiagonal: !shared && labels.has(n.id) };
          if (!group.peers.includes(peer)) group.peers.push(peer);
          group.links.push(link);
          groups.set(key, group);
@@ -964,6 +997,7 @@ export function drawTree(
       const preview = stubbed || canStub && aSeen !== bSeen || !aSeen && !bSeen;
       // Even a deferred group can leave a dashed line at the edge. Reserve
       // its route before placing other stubs in the gap between the rows.
+      if (!preview && link.lit) for (const s of fallback) protectedLines.add(bounds(s), s);
       if (!stubbed && (aSeen || bSeen) && faint.dash !== 'none') reserve(fallback, lines);
       links.push(preview ? { ...faint, preview: true } : faint);
    }
@@ -1003,10 +1037,12 @@ export function drawTree(
    }
    function placeSide(list: Group[]) {
       if (list.length > 1 && drawGroup(merge(list), true)) return;
-      const rest = list.filter(group => !drawGroup(group, false));
+      // Single continuations have already tried their diagonal. The same
+      // merged label cannot gain room unless a side has dropped out.
+      const rest = list.filter(group => group.triedDiagonal || !drawGroup(group, false));
       if (!rest.length) return;
       const left = merge(rest);
-      if (drawGroup(left, true)) return;
+      if ((list.length === 1 || rest.length < list.length) && drawGroup(left, true)) return;
       // At a crowded edge with no room for a stub: a link to the next generation close by carries on out of the
       // box, like the trunk; anything further keeps its faint line, the last resort.
       for (const link of left.links) {
@@ -1019,16 +1055,14 @@ export function drawTree(
          const placed = pill && pillPlacements.get(pill.p.id)!;
          const entry = placed && inBox(placed.box) && a.x === placed.entry.x ? placed.entry : undefined;
          const route = entry ? bends([a, entry]) : routes.get(link)!;
+         if (link.lit) for (const s of route) protectedLines.add(bounds(s), s);
          links.push({ ...link, id: `link/${links.length}`, dash: entry ? link.dash : directDash(link),
             d: path(route), routed: true, faint: !near || !!placed && !entry || undefined });
       }
    }
-   // Reserve gold arcs before any continuation labels. An off-screen arc
-   // remains available for the gesture preview if a named stub replaces it.
-   const continuations = new Map<Couple, [Span[], number]>();
-   for (const pair of marriageFallbacks) {
-      const { from, to } = pair;
-      if (!seen(from) && !seen(to)) continue;
+   // Route the remaining arcs around the continuation labels already placed.
+   const continuations = new Set(marriageFallbacks.filter(p => seen(p.from) || seen(p.to)));
+   function arc({ from, to }: Couple, preview: boolean): [Span[], number] {
       const lifts = from.x === to.x ? [0.45, -0.45, 0.8, -0.8].map(f => f * layout.colW) :
          [...from.row === to.row ? [] : [0], ...[0.62, -0.62, 1.1, -1.1].map(f => f * layout.rowH)];
       // In the phone overview, the outer stroke of a double line can just
@@ -1043,9 +1077,24 @@ export function drawTree(
          arcs.push(marriageArc(to, from, layout.rowH, layout.colW, side).reverse().map(([a, b, c, d]): Span =>
             c && d ? [b, a, d, c] : [b, a]));
       }
-      const [route, low] = leastCost([...arcs, ...lifts.map(lift => marriageLines(from, to, lift, layout.colW * 0.35))], from, to);
-      for (const s of route) gold.add(bounds(s), { s, pair });
-      continuations.set(pair, [route, low]);
+      const options = [...arcs, ...lifts.map(lift => marriageLines(from, to, lift, layout.colW * 0.35))];
+      if (from.row === to.row && canStub) for (const side of BOTH_SIDES) {
+         options.push(marriageArc(from, to, layout.rowH, layout.colW / 4, side));
+      }
+      // A replacement label hides the arc at rest. Only its dots need
+      // checking for the drag preview, where the labels are hidden.
+      if (preview) {
+         const clear = options.find(route => route.every(s => clearsDots(s, from.id, to.id)));
+         return clear ? [clear, 0] : [[], Infinity];
+      }
+      const best = leastCost(options, from, to);
+      if (best[1] < 300 || from.row !== to.row || !canStub) return best;
+      // Try a shallower bow under a stub, or the next clear gap beyond it.
+      const alternate = leastCost([0.3, -0.3, 1.5, -1.5].flatMap(f => [
+         marriageLines(from, to, layout.rowH * f, layout.colW / 4),
+         marriageArc(from, to, layout.rowH * 2 * f, layout.colW / 4, 1),
+      ]), from, to);
+      return alternate[1] < best[1] ? alternate : best;
    }
    const sideNames = k >= 0.6 && lit.every(n => !seen(n) || labels.has(n.id));
    undrawn.filter(l => atTarget(l) && seen(index.get(l.from)!) !== seen(index.get(l.to)!)).forEach(drawParentFallback);
@@ -1054,31 +1103,40 @@ export function drawTree(
       if (sideNames && seen(n) && !labels.has(n.id)) placeName(n);
       overLines = false;
    }
-   const partners = [...continuations.keys()].filter(p => (p.from === target || p.to === target) && seen(p.from) !== seen(p.to));
+   const partners = [...continuations].filter(p => (p.from === target || p.to === target) && seen(p.from) !== seen(p.to));
    // Group by direction before measuring translated names. A single
    // arrow must describe every partner, including those in the count.
    if (canStub && seen(target)) {
       const partner = (p: Couple) => p.from === target ? p.to : p.from;
       for (const side of groupBy(partners, p => Math.sign(partner(p).x - target.x)).values()) {
          if (side.length < 2) continue;
-         side.forEach(p => replaced.add(p));
-         if (!drawGroup({ n: target, peers: side.map(partner), kind: 'spouses', links: [] }, true)) side.forEach(p => replaced.delete(p));
+         if (drawGroup({ n: target, peers: side.map(partner), kind: 'spouses', links: [] }, true)) side.forEach(p => replaced.add(p));
       }
    }
    function connect(pair: Couple) {
-      const [route, low] = continuations.get(pair)!;
       const { from, to, stroke } = pair;
-      const stubbed = replaced.has(pair) || canStub && (!seen(from) || !seen(to) || low >= 1000 || Math.abs(from.row - to.row) > 12) &&
-         drawStubs(from, to, stroke.lit);
-      if (stubbed) replaced.add(pair);
+      const distant = !seen(from) || !seen(to) || preferStubs(from, to) || distantSpouses(from, to);
+      let stubbed = replaced.has(pair) || canStub && distant && drawStubs(from, to, stroke.lit);
+      const [route, low] = arc(pair, stubbed);
+      if (!distant && canStub && low >= 1000) stubbed = drawStubs(from, to, stroke.lit);
+      if (!stubbed) for (const s of route) protectedLines.add(bounds(s), s);
       if (!stubbed || low < 1000) spouses.push({ ...stroke, d: path(route), faint: true, preview: stubbed || undefined });
       continuations.delete(pair);
    }
    partners.forEach(connect);
-   for (const n of layout.nodes) if (married.has(n.id)) nameAnchor(n);
-   // Keep the highlighted parent beside a junction before a distant spouse takes its last slot.
+   for (const n of layout.nodes) if (married.has(n.id) || (offscreen.get(n.id)?.length ?? 0) > 1) nameAnchor(n);
+   // A parent on the highlighted line names the child first. Then connect
+   // pairs spanning the trunk before spending their names on side branches.
    undrawn.filter(l => l.lit).forEach(drawParentFallback);
-   for (const pair of continuations.keys()) if (exceedsView(pair.from, pair.to)) connect(pair);
+   for (const link of undrawn) {
+      const a = index.get(link.from)!, b = index.get(link.to)!;
+      if (seen(a) && seen(b) && crossesTrunk(a, b)) {
+         nameAnchor(a);
+         nameAnchor(b);
+         drawParentFallback(link);
+      }
+   }
+   for (const pair of continuations) if (distantSpouses(pair.from, pair.to)) connect(pair);
    for (const link of undrawn) {
       const a = index.get(link.from)!, b = index.get(link.to)!;
       if (skips(link) || seen(a) && seen(b) || exceedsView(a, b)) {
@@ -1088,7 +1146,7 @@ export function drawTree(
       }
    }
    placeGroups();
-   continuations.forEach((_, pair) => connect(pair));
+   continuations.forEach(connect);
    for (const n of layout.nodes) nameAnchor(n);
    undrawn.forEach(drawParentFallback);
    placeGroups();

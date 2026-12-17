@@ -268,3 +268,50 @@ it('drops a remote ancestor’s link that a nearer parent descending from him sh
    expect(naming(result.stubs, 'issachar').length).toBeGreaterThan(0);
    expect(naming(result.stubs, 'issachar').filter(s => s.node.id === 'terah' || s.peer.id === 'terah')).toEqual([]);
 });
+
+// Small, uncrowded layouts isolate the distance and priority rules from the
+// particular people and marker positions in the full timeline.
+function junction(x: number, rows: number, spouse: boolean, width = 900, trunk = 40, lit?: boolean) {
+   const node = (id: string, x: number, row: number): TreeNode => ({
+      id, person: everyone.get(id)!, x, row, y: 120 + 28 * row, lane: Math.round(x / 104), onTimeline: false, lit: id === 'noah',
+   });
+   const first = node('laban', 140, 0), second = node('rachel', x, rows), target = node('noah', trunk, 22);
+   const nodes = [target, first, second];
+   if (lit !== undefined) {
+      first.lit = second.lit = true;
+      nodes.push(node('jacob', 340, 0));
+   }
+   const frame = { left: 0, right: width, top: 0, bottom: 900 };
+   return drawTree({
+      nodes, width: 1200, height: 900, rowH: 28, colW: 104, pills: [], runs: [],
+      links: spouse ? [] : [{ from: first.id, to: second.id, via: 'parent', kind: 'blood', hiddenCount: 0, dash: '', lit: !!lit }],
+      spouses: spouse || lit !== undefined ? [{ a: spouse ? first.id : 'jacob', b: second.id }] : [],
+   }, new Map(nodes.map(n => [n.id, n])), target, 'en', frame, frame, 1, false);
+}
+
+it.each([false, true])('uses half the short side as the cutoff for a visible pair (marriage %s)', spouse => {
+   const length = Math.hypot(416, 28);
+   const near = junction(556, 1, spouse, 2 * length + 1);
+   const far = junction(556, 1, spouse, 2 * length - 1);
+   expect(junction(556, 1, spouse, 2 * length).stubs).toHaveLength(2);
+   expect(near.stubs).toHaveLength(0);
+   expect((spouse ? near.spouses : near.links).filter(s => !s.preview)).toHaveLength(1);
+   expect(far.stubs.map(s => s.node.id).sort()).toEqual(['laban', 'rachel']);
+   expect((spouse ? far.spouses : far.links).filter(s => !s.preview)).toHaveLength(0);
+});
+
+it('keeps named ends on opposite sides of the trunk even below the distance cutoff', () => {
+   expect(junction(556, 1, false, 900, 348).stubs).toHaveLength(2);
+});
+
+it('reserves named marriage ends beyond twelve rows even in a tall viewport', () => {
+   const near = junction(244, 12, true);
+   expect(near.spouses.filter(s => !s.preview)).toHaveLength(1);
+   expect(near.stubs).toHaveLength(0);
+   expect(junction(244, 13, true).stubs).toHaveLength(2);
+});
+
+it.each([true, false])('only a highlighted parent preempts a distant spouse for the same offscreen relative (lit %s)', lit => {
+   const drawing = junction(972, 13, false, 900, 40, lit);
+   expect(drawing.stubs.map(s => [s.node.id, s.peer.id])).toEqual([[lit ? 'laban' : 'jacob', 'rachel']]);
+});

@@ -119,12 +119,12 @@ function collinear(s: Segment, t: Segment): boolean {
 
 /** Index by generation band. Routes and label placement only inspect the bands they touch. */
 export class Bands<T> {
-   private readonly rows = new Map<number, Array<{ box: Box; item: T }>>();
+   private readonly rows = new Map<number, Array<{ box: Box; item: T; first: number }>>();
    private range(box: Box, pad: number) {
       return [Math.floor((box.top - pad) / 28), Math.floor((box.bottom + pad) / 28)];
    }
    add(box: Box, item: T) {
-      const [first, last] = this.range(box, 0), entry = { box, item };
+      const [first, last] = this.range(box, 0), entry = { box, item, first };
       for (let i = first; i <= last; i++) {
          const list = this.rows.get(i);
          if (list) list.push(entry);
@@ -136,7 +136,7 @@ export class Bands<T> {
       for (let i = first; i <= last; i++) {
          for (const entry of this.rows.get(i) ?? []) {
             // A tall item is indexed in every band it spans. Test it only on first encounter.
-            if (i !== first && entry.box.top < i * 28) continue;
+            if (i !== first && entry.first < i) continue;
             if (overlaps(box, entry.box, pad) && test(entry.item, entry.box)) return true;
          }
       }

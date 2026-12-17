@@ -807,6 +807,48 @@ for (const lang of ['en', 'it']) test(`desktop: Jacob’s children and distant f
    await expect(canvas.locator('.gen-stub path[data-from="ahaziah-king-of-judah"][data-to="athaliah-queen-of-judah"]')).toHaveCount(1);
 });
 
+async function expectAchan(canvas: Locator, lang: string) {
+   // The dashed continuation to Achan used to run through Merari's stub between Judah and Levi.
+   const achan = 'path[data-from="judah-son-of-jacob"][data-to="achan"]';
+   await expect(canvas.locator('.gen-stub').filter({ has: canvas.page().locator(achan) }).locator('text'))
+      .toHaveText(lang === 'it' ? '↘ Acan' : '↘ Achan');
+   await expect(canvas.locator(achan + '[data-track^="link/"][data-preview-link]')).toHaveAttribute('stroke-dasharray', /\d/);
+   await expect(canvas.locator(achan + '[data-track^="link/"]:not([data-preview-link])')).toHaveCount(0);
+}
+
+test('phone: a wider fallback arrow keeps Achan named at 80%', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   // Instrument Sans lacks ↘. Supply only that glyph at about one em instead of the narrower local fallback.
+   await page.addInitScript(() => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(`
+         @font-face {
+            font-family: WideArrow;
+            src: local("FreeSans"), local("DejaVu Sans"), local("Segoe UI Symbol"), local("Apple Symbols");
+            unicode-range: U+2198;
+            size-adjust: 120%;
+         }
+         .gen-viewport { font-family: "Instrument Sans Variable", WideArrow, var(--font-sans); }
+      `);
+      document.adoptedStyleSheets.push(sheet);
+   });
+   await gotoReady(page, '/timeline/genealogy?sel=jacob&lang=en');
+   const canvas = page.locator('.gen-viewport');
+   const width = await canvas.evaluate(async el => {
+      await document.fonts.load('11px WideArrow', '↘');
+      const ctx = document.createElement('canvas').getContext('2d')!;
+      ctx.font = 'italic 400 11px ' + getComputedStyle(el).fontFamily;
+      return ctx.measureText('↘').width;
+   });
+   expect(width).toBeGreaterThan(10);
+   await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
+   await expect(page.locator('.gen-zoom')).toHaveText('80%');
+   await expect(canvas).not.toHaveAttribute('data-settling');
+   await expectChildren(canvas, 'jacob', 'Benjamin', 10);
+   await expectAchan(canvas, 'en');
+});
+
 for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the trunk and David’s family in ${lang}`, async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await page.setViewportSize({ width: 390, height: 844 });
@@ -829,12 +871,7 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
          }
          if (id === 'jacob' && step === 80) {
             await expectChildren(canvas, id, lang === 'it' ? 'Beniamino' : 'Benjamin', 10);
-            // The dashed continuation to Achan used to run through Merari's stub between Judah and Levi.
-            const achan = 'path[data-from="judah-son-of-jacob"][data-to="achan"]';
-            await expect(canvas.locator('.gen-stub').filter({ has: page.locator(achan) }).locator('text'))
-               .toHaveText(lang === 'it' ? '↘ Acan' : '↘ Achan');
-            await expect(canvas.locator(achan + '[data-track^="link/"][data-preview-link]')).toHaveAttribute('stroke-dasharray', /\d/);
-            await expect(canvas.locator(achan + '[data-track^="link/"]:not([data-preview-link])')).toHaveCount(0);
+            await expectAchan(canvas, lang);
          }
          if (id === 'david') {
             for (const king of ['rehoboam', 'abijah-son-of-rehoboam']) await expect(name(king)).toBeVisible();

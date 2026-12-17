@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import mainPeople from '../../../../public/generated/timeline/all/people.json';
 import minorPeople from '../../../../public/generated/timeline/all/people-minor.json';
 import type { Person } from '../../../timeline/contract';
+import { textWidth } from '../../../timeline/scale/packing';
 import type { Box } from './treeTracks';
 import { descendsFrom, drawTree } from './treeDrawing';
 import { fitZoom, limitOffset, openView, OPEN_REACH, treeLayout, type TreeNode } from './treeLayout';
@@ -169,6 +170,20 @@ it.each([
 // The stubs that name someone, from either end.
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
    stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));
+
+it('keeps continuation boxes and stems fixed across arrow fallback widths', () => {
+   const { layout, byId, target, viewport, coverage, k } = phoneView('jacob', 1);
+   const draw = (arrowWidth: number) => drawTree(layout, byId, target, 'en', viewport, coverage, k, true,
+      (text, px, bold) => ({
+         width: textWidth(text.replace(/[←→↖-↙]/, ''), px, bold ? 650 : 400) + (/[←→↖-↙]/.test(text) ? arrowWidth : 0),
+         height: 14,
+      })).stubs.map(({ label, d }) => ({ label, d }));
+   const narrow = draw(7);
+   expect(narrow.some(({ label }) => /[↖-↙]/.test(label.name))).toBe(true);
+   expect(narrow.some(({ label }) => /[←→]/.test(label.name))).toBe(true);
+   for (const { label } of narrow) expect(label.textLength).toBeCloseTo(label.right - label.left - 2 / k);
+   expect(draw(12)).toEqual(narrow);
+});
 
 it.each([['jacob', 1], ['abraham', 2], ['david', 0]] as const)(
    '%s’s offscreen children and spouses have nearby stubs owned by a named dot (step %i)', (id, steps) => {

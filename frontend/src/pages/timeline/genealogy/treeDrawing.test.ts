@@ -177,7 +177,7 @@ it('keeps a grandmother’s link when the parent shown does not descend from her
 it('drops a remote ancestor’s link that a nearer parent descending from him shows (Terah → Jacob’s sons)', () => {
    expect(descendsFrom(everyone, 'jacob', 'terah')).toBe(true);
    // Terah's and Jacob's rows in the box, Jacob's sons just below it.
-   const result = drawAround('david', 1, byId => {
+   const result = drawAround('jacob', 1, byId => {
       const terah = byId.get('terah')!, jacob = byId.get('jacob')!, issachar = byId.get('issachar')!;
       expect(issachar.y).toBeGreaterThan(jacob.y + 20);
       return { left: terah.x - 240, right: terah.x + 240, top: terah.y - 20, bottom: jacob.y + 20 };

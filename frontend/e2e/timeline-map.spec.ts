@@ -304,3 +304,24 @@ test.describe('phone', () => {
       await expect(page.locator('.map-interaction')).toBeFocused();
    });
 });
+
+test('real data: the picker groups people by attributed verses and keeps Marys separate', async ({ page, isMobile }) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/map');
+   if (isMobile) await page.getByRole('button', { name: /^Filters/ }).click();
+   await page.getByRole('button', { name: 'Choose people…' }).click();
+   const picker = page.getByRole('dialog', { name: 'Choose the people to show' });
+   const main = picker.getByRole('region', { name: 'Main', exact: true });
+   const secondary = picker.getByRole('region', { name: 'Secondary', exact: true });
+   await expect(main.getByRole('checkbox')).toHaveCount(126);
+   await expect(secondary.getByRole('checkbox')).toHaveCount(180);
+   for (const name of ['David', 'Peter', 'Daniel', 'Isaiah', 'Mary']) {
+      await expect(main.getByRole('checkbox', { name: new RegExp('^' + name + '\\b') })).toBeChecked();
+   }
+   await picker.getByRole('button', { name: 'Main only' }).click();
+   await picker.getByRole('searchbox').fill('Mary');
+   await expect(main.getByRole('checkbox')).toHaveCount(1);
+   await expect(main.getByRole('checkbox')).toBeChecked();
+   await expect(secondary.getByRole('checkbox', { name: /^Mary Magdalene/ })).not.toBeChecked();
+   await expect(secondary.getByRole('checkbox', { name: /^Mary / })).toHaveCount(2);
+});

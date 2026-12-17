@@ -17,11 +17,17 @@ describe('the map scene on the real data (Astra finding 1)', () => {
    const ids = (year: number) => sceneAt(main, year, core, START_VIEW, shown).map(({ person }) => person.id);
    it('601 B.C.E.: nobody from another century is on the scene', () => {
       const scene = ids(-600);
+      const all = sceneAt(everyone, -600, core, START_VIEW, new Set(everyone.map(p => p.id))).map(({ person }) => person.id);
       // Open-ended periods that began centuries earlier, and periods with no start, long before these people lived.
       for (const id of [ 'joseph', 'rahab', 'joshua', 'eleazar-son-of-aaron', 'caleb-son-of-jephunneh', 'rezon', 'hosea', 'isaiah',
-         'hiram-king-of-tyre', 'ethbaal', 'barnabas', 'ezra', 'nehemiah', 'belshazzar' ]) expect(scene).not.toContain(id);
-      // Both bounds known: still there.
-      for (const id of [ 'nebuchadnezzar', 'ezekiel', 'daniel', 'necho' ]) expect(scene).toContain(id);
+         'hiram-king-of-tyre', 'ethbaal', 'barnabas', 'ezra', 'nehemiah', 'belshazzar' ]) {
+         expect(scene).not.toContain(id);
+         expect(all).not.toContain(id);
+      }
+      // Ezekiel has two named verses and appears when the minor file is included.
+      expect(scene).toEqual(expect.arrayContaining([ 'nebuchadnezzar', 'daniel', 'necho' ]));
+      expect(scene).not.toContain('ezekiel');
+      expect(all).toEqual(expect.arrayContaining([ 'nebuchadnezzar', 'ezekiel', 'daniel', 'necho' ]));
    });
    it('1900 C.E.: the scene is empty, whoever is shown', () => {
       expect(everyone.filter(person => whereIs(person, 1900, core))).toEqual([]);

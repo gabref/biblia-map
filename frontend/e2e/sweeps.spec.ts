@@ -498,7 +498,10 @@ test('Regions separates the mouse flag row from the Period strip', async ({ page
    expect(gap).toBeGreaterThanOrEqual(4);
 });
 
-// Jacob's sons fill the overview rows. Selecting Johanan gives his long name priority at the same scale.
+// Owner-side ruling 2026-12-17: in the default overview Egypt's ten label rows are full (Jacob's sons' stays,
+// Gen 46-49), so Johanan's long label knowingly yields there; his bar stays. Selecting him gives his name
+// priority at the same scale. The selected view sits near the height limit (295.6 of 300): a failure there
+// means the label packing changed, not flakiness.
 for (const [ query, name ] of [ [ '', 'Jesus' ], [ '?sel=johanan-son-of-kareah', 'Johanan (son of Kareah)' ] ]) {
    test(`Regions keeps Egypt compact with the full wrapped name available${query ? ' on selection' : ''}`, async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo));

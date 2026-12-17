@@ -407,7 +407,7 @@ describe('App left menu rail', () => {
    it('lists the timeline views in a flyout while folded: opens, marks the current view, Escape returns focus, a link closes it', async () => {
       window.localStorage.setItem('biblia-map:navRail', '1');
       await renderAt('/timeline/regions');
-      const button = screen.getByRole('button', { name: 'Timeline views' });
+      const button = await screen.findByRole('button', { name: 'Timeline views' });
       expect(button).toHaveAttribute('aria-expanded', 'false');
       expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
 

@@ -159,7 +159,7 @@ role = "imprisoned"
 label = { en = "Imprisoned by Herod Antipas", it = "Imprigionato da Erode Antipa" }
 confidence = "low"
 sources = ["John 3:22-24", "Luke 3:19-20", "Mark 6:17-19", "Mark 6:27", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “Salome” No. 2", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Salome/" }]
-notes = "The chart places the imprisonment after Passover 30 and before Passover 31, probably at Tiberias. The execution was shortly before Passover 32. The start and location are approximate."
+notes = "Prison location inferred. The chart lists Tiberias for John’s imprisonment between Passovers 30 and 31. The verses leave the prison unnamed. The banquet in Tiberias and John’s execution took place shortly before Passover 32."
 
 [[people]]
 id = "zechariah-father-of-john"

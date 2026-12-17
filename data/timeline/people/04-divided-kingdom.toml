@@ -277,11 +277,11 @@ notes = "Earlier value 647-607 kept; the start is stated and the end is derived 
 [[people.periods]]
 region = "egypt"
 when = { from = "607 BCE", to = "580 BCE" }
-confidence = "medium"
+confidence = "low"
 sources = ["Jer 43:5-8", "Jer 44:1", "Jer 52:31", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "si book 24 pars. 1-2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990085" }]
 role = "prophesied"
-label = { en = "Taken to Egypt by the remnant", it = "Portato in Egitto dal rimanente" }
-notes = "The remnant fled in 607 BCE. Jeremiah prophesied in Egypt and finished the book in 580 BCE, 607 − 580 = 27 years later. Continued residence is inferred. The endpoint marks completion, not his death."
+label = { en = "Taken to Egypt in 607 BCE. Book completed in 580 BCE", it = "Portato in Egitto nel 607 a.E.V. Libro completato nel 580 a.E.V." }
+notes = "Jeremiah prophesied in Egypt after the flight in 607 BCE. The end marks only the completion of the book in 580 BCE. Residence throughout those years is inferred. His death date is unknown."
 
 [[people]]
 id = "jehoiakim"

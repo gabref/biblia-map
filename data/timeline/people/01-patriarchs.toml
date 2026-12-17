@@ -296,12 +296,12 @@ notes = "Gen 11:24: Nahor was 29 when Terah was born; 2177 − 29 = 2148 BCE. Ge
 
 [[people.periods]]
 place = "ur"
-when = { from = "2018 BCE", to = "c. 1948 BCE" }
+when = "2018 BCE"
 role = "lived"
-label = { en = "Raises his family in Ur", it = "Cresce la famiglia a Ur" }
+label = { en = "In Ur at Abraham’s birth", it = "A Ur alla nascita di Abraamo" }
 confidence = "low"
-sources = ["Gen 11:27-28", "Gen 11:31", { cite = "it-2 “Terah”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Terah/" }, { cite = "it-1 “Abraham”, Family Origin and Early History", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Abraham/" }]
-notes = "Terah raised his family in Ur. Abraham was born in 2018 BCE when Terah was 130. Terah left at about 200, giving 2018 − (200 − 130) ≈ 1948 BCE. The move is approximate and the family may have lived in Ur earlier."
+sources = ["Gen 11:27-28", "Gen 11:31-32", { cite = "it-2 “Terah”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Terah/" }, { cite = "it-1 “Abraham”, Family Origin and Early History", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Abraham/" }]
+notes = "Terah raised his family in Ur. He was 130 when Abraham was born in 2018 BCE. The family later moved to Haran, where Terah died at 205. The year of departure is unstated."
 
 [[people.periods]]
 place = "haran"
@@ -483,12 +483,12 @@ name = { en = "Reuben", it = "Ruben" }
 sources = ["Gen 29:32", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 29:32", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "Firstborn of Jacob (Gen 35:23). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "Firstborn of Jacob (Gen 35:23)."
 
 [[people.periods]]
 region = "egypt"
@@ -510,12 +510,12 @@ name = { en = "Simeon", it = "Simeone" }
 sources = ["Gen 29:33", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 29:33", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "Second son of Leah (Gen 29:33). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "Second son of Leah (Gen 29:33)."
 
 [[people.periods]]
 region = "egypt"
@@ -538,12 +538,12 @@ died = { between = ["1637 BCE", "1630 BCE"], confidence = "low", sources = ["Ex 
 sources = ["Gen 29:34", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 29:34", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "Third son of Leah (Gen 29:34). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26. Ex 6:16: he lived 137 years; no death year can be counted because his birth year is not fixed."
+notes = "Third son of Leah (Gen 29:34). Ex 6:16 gives his age at death as 137 years. His exact birth and death years are unknown."
 
 [[people.periods]]
 region = "egypt"
@@ -565,12 +565,12 @@ name = { en = "Judah", it = "Giuda" }
 sources = ["Gen 29:35", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 29:35", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "Fourth son of Leah (Gen 29:35). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "Fourth son of Leah (Gen 29:35)."
 
 [[people.periods]]
 region = "egypt"
@@ -592,12 +592,12 @@ name = { en = "Dan", it = "Dan" }
 sources = ["Gen 30:5-6", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 30:5-6", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "bilhah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "First son of Bilhah (Gen 30:5-6). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26. Rachel claimed him as her own son: “God has given me a son” (Gen 30:3-6); his mother by birth is Bilhah."
+notes = "First son of Bilhah (Gen 30:5-6). Rachel claimed him as her own son: “God has given me a son” (Gen 30:3-6); his mother by birth is Bilhah."
 
 [[people.periods]]
 region = "egypt"
@@ -619,12 +619,12 @@ name = { en = "Naphtali", it = "Neftali" }
 sources = ["Gen 30:7-8", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 30:7-8", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "bilhah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "Second son of Bilhah (Gen 30:7-8). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "Second son of Bilhah (Gen 30:7-8)."
 
 [[people.periods]]
 region = "egypt"
@@ -646,12 +646,12 @@ name = { en = "Gad", it = "Gad" }
 sources = ["Gen 30:10-11", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 30:10-11", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "zilpah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "First son of Zilpah (Gen 30:10-11). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "First son of Zilpah (Gen 30:10-11)."
 
 [[people.periods]]
 region = "egypt"
@@ -673,12 +673,12 @@ name = { en = "Asher", it = "Aser" }
 sources = ["Gen 30:12-13", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 30:12-13", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "zilpah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "Second son of Zilpah (Gen 30:12-13). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "Second son of Zilpah (Gen 30:12-13)."
 
 [[people.periods]]
 region = "egypt"
@@ -700,12 +700,12 @@ name = { en = "Issachar", it = "Issacar" }
 sources = ["Gen 30:17-18", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 30:17-18", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "Fifth son of Leah (Gen 30:17-18). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "Fifth son of Leah (Gen 30:17-18)."
 
 [[people.periods]]
 region = "egypt"
@@ -727,12 +727,12 @@ name = { en = "Zebulun", it = "Zabulon" }
 sources = ["Gen 30:19-20", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20", "Gen 29:27-28", "Gen 30:24-25", "Gen 31:41", "Gen 37:2", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen 29:20-30", "Gen 30:19-20", "Gen 30:22-25", "Gen 31:41", "Gen 35:23-26", { cite = "it-1 “Jacob” No. 1, opening and Jacob’s Move to Paddan-aram", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Insight dates Jacob’s birth to 1858 BCE and gives his age at departure as 77. Counting his service from about 1858 − 77 = 1781 BCE, the marriages followed seven years later (1774). Genesis places this birth after the marriages and before Joseph, near the end of the 14 years (1781 − 14 = 1767). The individual year is unknown." }
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "Sixth son of Leah (Gen 30:19-20). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "Sixth son of Leah (Gen 30:19-20)."
 
 [[people.periods]]
 region = "egypt"
@@ -754,12 +754,12 @@ name = { en = "Benjamin", it = "Beniamino" }
 sources = ["Gen 35:16-19", "Gen 35:23-26"]
 sex = "male"
 roles = ["patriarch"]
-born = { between = ["1761 BCE", "1751 BCE"], confidence = "low", sources = ["Gen 31:41", "Gen 32:22", "Gen 35:16-19", { cite = "it-1 “Jacob” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+born = { between = ["1761 BCE", "1751 BCE"], confidence = "low", sources = ["Gen 31:38", "Gen 31:41", "Gen 32:22", "Gen 35:16-19", "Gen 35:24", "Gen 42:36-38", "Gen 45:6", { cite = "it-1 “Jacob” No. 1, Jacob’s Move to Paddan-aram and The Move to Egypt", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }], notes = "Jacob returned after 20 years with Laban, about 1858 − 77 − 20 = 1761 BCE. Eleven sons crossed the Jabbok before Benjamin’s birth. Insight puts Benjamin at least 22 at the first request to take him to Egypt. Allowing about a year before the family moved in 1728 gives an approximate latest birth of 1729 + 22 = 1751 BCE. The interval between trips is uncertain." }
 parents = ["jacob", "rachel"]
 region = "canaan"
 refs = ["Gen 35:16-18", "Gen 35:24"]
 importance = "normal"
-notes = "Not yet born when Jacob crossed the Jabbok with 11 sons (Gen 32:22), after the return from Paddan-aram (1761 BCE: 1781 − 20 years with Laban, Gen 31:38, 41). Born after Bethel, near Ephrath, when Rachel died (Gen 35:16-19). it-1 “Jacob” says he was at least 22 at the time of the trip to Egypt, which was about 1730-1729 BCE: so born by about 1751 BCE. Window is an estimate."
+notes = "Rachel gave birth to Benjamin on the way from Bethel to Ephrath and died there (Gen 35:16-19). His birth year is estimated."
 
 [[people.periods]]
 region = "egypt"

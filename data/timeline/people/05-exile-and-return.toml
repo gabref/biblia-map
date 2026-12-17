@@ -88,19 +88,10 @@ notes = "Hebrew name Hananiah, of the tribe of Judah; the chief court official g
 region = "babylonia"
 when = { from = "617 BCE", to = "c. 606 BCE" }
 role = "exiled"
-label = { en = "Taken to Babylon with Daniel; later over the province’s administration", it = "Portato a Babilonia con Daniele; poi preposto all’amministrazione della provincia" }
+label = { en = "From exile to appointment in Babylon", it = "Dall’esilio alla nomina a Babilonia" }
 confidence = "medium"
-sources = ["Dan 1:3-7", "Dan 2:49", { cite = "gwt book 27 pars. 9-11 and box 27-B", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }]
-notes = "From arrival in 617 to the appointment in about 606 BCE, an interval of about 11 years. The appointment is the next dated event in the exile."
-
-[[people.periods]]
-region = "babylonia"
-when = { between = ["606 BCE", "582 BCE"] }
-role = "served"
-label = { en = "Promoted in Babylon after the furnace (date uncertain)", it = "Promosso a Babilonia dopo la fornace (data incerta)" }
-confidence = "low"
-sources = ["Dan 2:49", "Dan 3:12", "Dan 3:30", { cite = "gwt book 27 pars. 9-11 and box 27-B", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }, { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }]
-notes = "The promotion was during or after 606 BCE and under Nebuchadnezzar, whose reign ended in 582. This is a window for the event. The length of service and the year of death are unknown."
+sources = ["Dan 1:3-7", "Dan 2:49", "Dan 3:12", "Dan 3:30", { cite = "gwt book 27 pars. 9-11", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }]
+notes = "The interval from exile in 617 to the administrative appointment around 606 BCE is about 11 years. Daniel 3:30 records a later promotion after the furnace. Its year and the length of service are unknown."
 
 [[people]]
 id = "meshach"
@@ -119,19 +110,10 @@ notes = "Hebrew name Mishael, of the tribe of Judah; given the name Meshach (Dan
 region = "babylonia"
 when = { from = "617 BCE", to = "c. 606 BCE" }
 role = "exiled"
-label = { en = "Taken to Babylon with Daniel; later over the province’s administration", it = "Portato a Babilonia con Daniele; poi preposto all’amministrazione della provincia" }
+label = { en = "From exile to appointment in Babylon", it = "Dall’esilio alla nomina a Babilonia" }
 confidence = "medium"
-sources = ["Dan 1:3-7", "Dan 2:49", { cite = "gwt book 27 pars. 9-11 and box 27-B", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }]
-notes = "From arrival in 617 to the appointment in about 606 BCE, an interval of about 11 years. The appointment is the next dated event in the exile."
-
-[[people.periods]]
-region = "babylonia"
-when = { between = ["606 BCE", "582 BCE"] }
-role = "served"
-label = { en = "Promoted in Babylon after the furnace (date uncertain)", it = "Promosso a Babilonia dopo la fornace (data incerta)" }
-confidence = "low"
-sources = ["Dan 2:49", "Dan 3:12", "Dan 3:30", { cite = "gwt book 27 pars. 9-11 and box 27-B", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }, { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }]
-notes = "The promotion was during or after 606 BCE and under Nebuchadnezzar, whose reign ended in 582. This is a window for the event. The length of service and the year of death are unknown."
+sources = ["Dan 1:3-7", "Dan 2:49", "Dan 3:12", "Dan 3:30", { cite = "gwt book 27 pars. 9-11", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }]
+notes = "The interval from exile in 617 to the administrative appointment around 606 BCE is about 11 years. Daniel 3:30 records a later promotion after the furnace. Its year and the length of service are unknown."
 
 [[people]]
 id = "abednego"
@@ -150,19 +132,10 @@ notes = "Hebrew name Azariah, of the tribe of Judah; given the name Abednego (Da
 region = "babylonia"
 when = { from = "617 BCE", to = "c. 606 BCE" }
 role = "exiled"
-label = { en = "Taken to Babylon with Daniel; later over the province’s administration", it = "Portato a Babilonia con Daniele; poi preposto all’amministrazione della provincia" }
+label = { en = "From exile to appointment in Babylon", it = "Dall’esilio alla nomina a Babilonia" }
 confidence = "medium"
-sources = ["Dan 1:3-7", "Dan 2:49", { cite = "gwt book 27 pars. 9-11 and box 27-B", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }]
-notes = "From arrival in 617 to the appointment in about 606 BCE, an interval of about 11 years. The appointment is the next dated event in the exile."
-
-[[people.periods]]
-region = "babylonia"
-when = { between = ["606 BCE", "582 BCE"] }
-role = "served"
-label = { en = "Promoted in Babylon after the furnace (date uncertain)", it = "Promosso a Babilonia dopo la fornace (data incerta)" }
-confidence = "low"
-sources = ["Dan 2:49", "Dan 3:12", "Dan 3:30", { cite = "gwt book 27 pars. 9-11 and box 27-B", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }, { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }]
-notes = "The promotion was during or after 606 BCE and under Nebuchadnezzar, whose reign ended in 582. This is a window for the event. The length of service and the year of death are unknown."
+sources = ["Dan 1:3-7", "Dan 2:49", "Dan 3:12", "Dan 3:30", { cite = "gwt book 27 pars. 9-11", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }]
+notes = "The interval from exile in 617 to the administrative appointment around 606 BCE is about 11 years. Daniel 3:30 records a later promotion after the furnace. Its year and the length of service are unknown."
 
 [[people]]
 id = "cyrus"
@@ -198,8 +171,8 @@ notes = "Called the son of Shealtiel (Ezra 3:2; Hag 1:1), while 1 Chr 3:19 lists
 [[people.periods]]
 region = "judah"
 when = { from = "537 BCE", to = "515 BCE" }
-role = "governed"
-label = { en = "First governor of the returned Jews", it = "Primo governatore dei giudei tornati" }
+role = "served"
+label = { en = "Returns to Judah and rebuilds the temple", it = "Torna in Giuda e ricostruisce il tempio" }
 confidence = "medium"
 sources = ["Ezra 3:2", "Ezra 5:1-2", "Zech 4:9", "Ezra 6:14-15", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 notes = "From leading the return in 537 to finishing the temple in 515 BCE (22 years). Zechariah names Zerubbabel as the one to finish it. His final year in office is unknown."

@@ -106,7 +106,7 @@ notes = "it-2 “Rahab” gives the spring of 1473 BCE for the spies’ entry in
 region = "canaan"
 when = { from = "1473 BCE", to = "c. 1450 BCE" }
 role = "lived"
-label = { en = "Lives in Israel after Jericho", it = "Vive in Israele dopo Gerico" }
+label = { en = "Still living in Israel when Joshua was written", it = "Viveva ancora in Israele quando fu scritto il libro di Giosuè" }
 confidence = "low"
 sources = ["Josh 6:25", "Matt 1:5", { cite = "si book 6, heading and pars. 5, 8", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990067?p=par&q=greek+scriptures" }]
 notes = "Joshua 6:25 describes Rahab as still living in Israel when this was written. Using the book’s approximate completion as a proxy gives 1473 − 1450 ≈ 23 years. This verse could have been written earlier. Her death is undated."

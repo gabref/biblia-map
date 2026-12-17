@@ -10,7 +10,7 @@ name = { en = "Ammī-ditāna", it = "Ammī-ditāna" }
 sex = "male"
 region = "babylonia"
 roles = ["ruler"]
-sources = [{ cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
 confidence = "low"
 notes = "First dynasty of Babylon. Absolute dates depend on the chronology used."
 
@@ -19,8 +19,8 @@ region = "babylonia"
 when = { from = "1683 BCE", to = "1647 BCE", chronology = "secular" }
 role = "reigned"
 confidence = "low"
-sources = [{ cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
-notes = "Secular Middle Chronology as used in table 2. Uncertainty over the interval after the fall of Babylon affects all three late reigns."
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+notes = "Pedersén gives these secular reign years, consistent with the standard Middle Chronology in Steinmeyer’s table 2. The absolute dates of this dynasty remain disputed."
 
 [[people]]
 id = "ammi-saduqa"
@@ -28,7 +28,7 @@ name = { en = "Ammī-ṣaduqa", it = "Ammī-ṣaduqa" }
 sex = "male"
 region = "babylonia"
 roles = ["ruler"]
-sources = [{ cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
 confidence = "low"
 notes = "First dynasty of Babylon. Absolute dates depend on the chronology used."
 
@@ -37,8 +37,8 @@ region = "babylonia"
 when = { from = "1646 BCE", to = "1626 BCE", chronology = "secular" }
 role = "reigned"
 confidence = "low"
-sources = [{ cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
-notes = "Secular Middle Chronology as used in table 2. Uncertainty over the interval after the fall of Babylon affects all three late reigns."
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+notes = "Pedersén gives these secular reign years, consistent with the standard Middle Chronology in Steinmeyer’s table 2. The absolute dates of this dynasty remain disputed."
 
 [[people]]
 id = "samsu-ditana"
@@ -46,7 +46,7 @@ name = { en = "Samsu-ditāna", it = "Samsu-ditāna" }
 sex = "male"
 region = "babylonia"
 roles = ["ruler"]
-sources = [{ cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
 confidence = "low"
 notes = "First dynasty of Babylon. Absolute dates depend on the chronology used."
 
@@ -55,8 +55,8 @@ region = "babylonia"
 when = { from = "1625 BCE", to = "1595 BCE", chronology = "secular" }
 role = "reigned"
 confidence = "low"
-sources = [{ cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
-notes = "Secular Middle Chronology as used in table 2. Uncertainty over the interval after the fall of Babylon affects all three late reigns."
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+notes = "Pedersén gives these secular reign years, consistent with the standard Middle Chronology in Steinmeyer’s table 2. The absolute dates of this dynasty remain disputed."
 
 [[people]]
 id = "darius-ii"
@@ -343,7 +343,7 @@ sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url 
 
 [[people.periods]]
 region = "egypt"
-when = { from = { year = "51 BCE", chronology = "secular" }, to = { year = "30 BCE", alternatives = [{ year = "31 BCE", chronology = "secular", sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }, { cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }], notes = "The joint reign table ends in 31. The JW account uses the fall of Egypt to Rome in 30 for the dynasty’s end." }] } }
+when = { from = { year = "51 BCE", chronology = "secular" }, to = { year = "30 BCE", alternatives = [{ year = "31 BCE", chronology = "secular", confidence = "low", sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }, { cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }], notes = "The Livius succession table prints 30 August 31. The year may be a typographical error. Its Pharaoh list ends her reign in 30 BCE, when Daniel’s Prophecy dates the fall of Egypt to Rome." }] } }
 role = "reigned"
 of = "kingdom-of-egypt"
 confidence = "medium"

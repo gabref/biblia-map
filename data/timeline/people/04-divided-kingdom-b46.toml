@@ -587,7 +587,7 @@ role = "lived"
 label = { en = "Possible exile with Jeconiah", it = "Possibile esilio con Ieconia" }
 confidence = "low"
 sources = ["1 Chr 3:16", "Jer 22:24", "Jer 22:26-28", "2 Ki 24:15", { cite = "it-2 “Sedechia” No. 5", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004685" }]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Jeremiah describes Coniah and his descendants cast into a foreign land. Babylon is inferred from the deportation of his household. Zedekiah is named separately from the seven sons born in captivity and his own whereabouts are uncertain."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Jeremiah describes Coniah and his descendants cast into a foreign land. Babylon is inferred from the deportation of his household. According to Insight, Zedekiah apparently was not one of the seven sons born in Babylon. His own birthplace and whereabouts are uncertain."
 
 [[people]]
 id = "shealtiel"

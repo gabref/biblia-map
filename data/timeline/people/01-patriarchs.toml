@@ -18,7 +18,6 @@ died = { year = "3096 BCE", confidence = "medium", sources = "Gen 5:5" }
 spouses = ["eve"]
 refs = ["Gen 2:7-5:5"]
 tags = ["first-man"]
-importance = "major"
 notes = "Created in 4026 BCE (it-1 “Chronology”, table of key dates). Gen 5:5: all his days were 930 years; 4026 − 930 = 3096 BCE. Eden’s location is unknown, so no region period is given."
 
 [[people.passages]]
@@ -33,7 +32,6 @@ sex = "female"
 born = { year = "c. 4026 BCE", confidence = "low", sources = "Gen 2:21-22" }
 spouses = ["adam"]
 refs = ["Gen 2:21-22", "Gen 3:20", "Gen 4:1", "Gen 4:25"]
-importance = "minor"
 notes = "The text gives no date for Eve: she was made after Adam (Gen 2:21-22). The year of Adam’s creation is used here only to place her on the axis; the exact interval is not stated. No death is recorded."
 
 [[people]]
@@ -43,7 +41,6 @@ sex = "male"
 born = { year = "after 4026 BCE", confidence = "medium", sources = "Gen 4:1" }
 parents = ["adam", "eve"]
 refs = ["Gen 4:1-2", "Gen 4:8"]
-importance = "minor"
 notes = "Born after Adam’s creation (Gen 4:1); no year is stated. No later dates are given for his life."
 
 [[people]]
@@ -54,7 +51,6 @@ born = { year = "after 4026 BCE", confidence = "medium", sources = "Gen 4:2" }
 died = { year = "before 3896 BCE", confidence = "medium", sources = ["Gen 4:8", "Gen 4:25", "Gen 5:3"] }
 parents = ["adam", "eve"]
 refs = ["Gen 4:2", "Gen 4:8"]
-importance = "minor"
 notes = "Killed by Cain (Gen 4:8). Seth was born afterwards as “another offspring in place of Abel” (Gen 4:25), and Adam was 130 when Seth was born (Gen 5:3; 4026 − 130 = 3896 BCE), so Abel died before 3896 BCE."
 
 [[people.passages]]
@@ -156,7 +152,6 @@ died = { year = "2020 BCE", confidence = "medium", sources = "Gen 9:28-29" }
 parents = ["lamech-father-of-noah"]
 refs = ["Gen 5:28-9:29"]
 tags = ["patriarch"]
-importance = "major"
 notes = "Born 2970 BCE (it-2 “Noah”; 3152 − 182 = 2970, Gen 5:28 with it-1 “Chronology”). Gen 9:28-29: he lived 350 years after the Flood (began 2370 BCE, Gen 7:6, 7:11: Noah 600), total 950; 2370 − 350 = 2020 BCE, about two years before Abraham’s birth, as it-2 “Noah” says."
 
 [[people.passages]]
@@ -172,7 +167,6 @@ born = { year = "2468 BCE", confidence = "high", sources = [{ cite = "it-2 “Sh
 died = { year = "1868 BCE", confidence = "medium", sources = "Gen 11:10-11" }
 parents = ["noah"]
 refs = ["Gen 5:32", "Gen 10:21-22", "Gen 11:10-11"]
-importance = "normal"
 notes = "Gen 11:10: Shem was 100 when Arpachshad was born two years after the Flood (2370 − 2 = 2368 BCE), so he was born 2368 + 100 = 2468 BCE (stated in it-2 “Shem”, born when Noah was 502). Gen 11:10-11: 100 + 500 = 600 years; 2468 − 600 = 1868 BCE."
 
 [[people]]
@@ -182,7 +176,6 @@ sex = "male"
 born = { year = "2470 BCE", confidence = "medium", sources = [{ cite = "it-2 “Noah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003266" }, "Gen 5:32", "Gen 10:21"] }
 parents = ["noah"]
 refs = ["Gen 5:32", "Gen 10:21"]
-importance = "minor"
 notes = "Gen 5:32: Noah was 500 when his sons began to be born; Gen 10:21 calls Japheth the oldest (“Japheth the oldest”). it-2 “Noah” dates Noah’s first son (probably Japheth) to 2470 BCE: 2970 − 500 = 2470."
 
 [[people]]
@@ -192,7 +185,6 @@ sex = "male"
 born = { between = ["2470 BCE", "2370 BCE"], confidence = "low" }
 parents = ["noah"]
 refs = ["Gen 5:32", "Gen 9:18"]
-importance = "minor"
 notes = "Not before Noah’s 500th year (2470 BCE, Gen 5:32) and already grown and married when the Flood began (2370 BCE, Gen 6:18, 7:6-7). No more precise date is stated; it-2 “Shem” treats Ham as the youngest."
 
 [[people]]
@@ -202,7 +194,6 @@ sex = "male"
 born = { year = "after 2369 BCE", confidence = "medium", sources = ["Gen 9:18", "Gen 10:1"] }
 parents = ["ham"]
 refs = ["Gen 9:18", "Gen 10:6", "Gen 10:15"]
-importance = "minor"
 notes = "Only Noah, his wife, his three sons and their wives left the ark (Gen 8:16); Gen 10:1 says sons were born to Noah’s sons after the Flood (the Flood ended in 2369 BCE, it-1 “Chronology”). No year is given."
 
 [[people.periods]]
@@ -323,7 +314,6 @@ spouses = ["sarah", "hagar", "keturah"]
 region = "canaan"
 refs = ["Gen 11:26-25:10", "Acts 7:2-4"]
 tags = ["patriarch"]
-importance = "major"
 notes = "Born 2018 BCE and died 1843 BCE at 175 (it-1 “Abraham”; Gen 25:7). He was 75 when he left Haran in 1943 BCE (Gen 12:4): 1943 + 75 = 2018. Wives: Sarah, Hagar (given to him as a wife, Gen 16:3) and Keturah (Gen 25:1)."
 
 [[people.periods]]
@@ -411,7 +401,6 @@ spouses = ["leah", "rachel", "bilhah", "zilpah"]
 region = "canaan"
 refs = ["Gen 25:19-50:14"]
 tags = ["patriarch"]
-importance = "major"
 notes = "Twin born when Isaac was 60 (Gen 25:26): 1918 − 60 = 1858 BCE. Died at 147 (Gen 47:28): 1858 − 147 = 1711 BCE, 17 years after the move to Egypt in 1728."
 
 [[people.periods]]
@@ -446,9 +435,12 @@ died = { year = "1657 BCE", confidence = "medium", sources = "Gen 50:26" }
 parents = ["jacob", "rachel"]
 spouses = ["asenath"]
 region = "egypt"
-refs = ["Gen 30:22-50:26"]
+refs = [
+   "Gen 30:22-50:26", "Ex 1:5-6", "Ex 1:8", "Ex 13:19", "Josh 24:32", "1 Chr 2:2", "1 Chr 5:1-2",
+   "Ps 105:17", "John 4:5", "Acts 7:9", "Acts 7:13-14", "Acts 7:18", "Heb 11:21-22",
+]
+review = "pending"
 tags = ["patriarch"]
-importance = "major"
 notes = "Sold into Egypt at 17 (Gen 37:2), in 1750 BCE (it-1 “Jacob”): 1750 + 17 = 1767 BCE; the same year follows from 1781 − 14 = 1767 BCE, the 14 years of service for the wives (Gen 29:20-30, 30:25). Died at 110 (Gen 50:26): 1767 − 110 = 1657 BCE. Stood before Pharaoh at 30 (Gen 41:46): 1767 − 30 = 1737 BCE; it-1 “Isaac” puts Isaac’s death in 1738, the year before Joseph became prime minister."
 
 [[people.periods]]
@@ -487,7 +479,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "Firstborn of Jacob (Gen 35:23)."
 
 [[people.periods]]
@@ -514,7 +505,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "Second son of Leah (Gen 29:33)."
 
 [[people.periods]]
@@ -542,7 +532,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "Third son of Leah (Gen 29:34). Ex 6:16 gives his age at death as 137 years. His exact birth and death years are unknown."
 
 [[people.periods]]
@@ -569,7 +558,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "Fourth son of Leah (Gen 29:35)."
 
 [[people.periods]]
@@ -596,7 +584,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "bilhah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "First son of Bilhah (Gen 30:5-6). Rachel claimed him as her own son: “God has given me a son” (Gen 30:3-6); his mother by birth is Bilhah."
 
 [[people.periods]]
@@ -623,7 +610,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "bilhah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "Second son of Bilhah (Gen 30:7-8)."
 
 [[people.periods]]
@@ -650,7 +636,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "zilpah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "First son of Zilpah (Gen 30:10-11)."
 
 [[people.periods]]
@@ -677,7 +662,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "zilpah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "Second son of Zilpah (Gen 30:12-13)."
 
 [[people.periods]]
@@ -704,7 +688,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "Fifth son of Leah (Gen 30:17-18)."
 
 [[people.periods]]
@@ -731,7 +714,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
-importance = "normal"
 notes = "Sixth son of Leah (Gen 30:19-20)."
 
 [[people.periods]]
@@ -758,7 +740,6 @@ born = { between = ["1761 BCE", "1751 BCE"], confidence = "low", sources = ["Gen
 parents = ["jacob", "rachel"]
 region = "canaan"
 refs = ["Gen 35:16-18", "Gen 35:24"]
-importance = "normal"
 notes = "Rachel gave birth to Benjamin on the way from Bethel to Ephrath and died there (Gen 35:16-19). His birth year is estimated."
 
 [[people.periods]]
@@ -782,7 +763,6 @@ born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
 parents = ["jacob", "leah"]
 region = "canaan"
 refs = ["Gen 30:21", "Gen 34:1-2"]
-importance = "minor"
 notes = "Born after Leah’s sixth son and before Rachel bore Joseph (Gen 30:19-24), so within the 1774-1767 window of Jacob’s sons in Paddan-aram; no year is stated."
 
 [[people]]
@@ -792,7 +772,6 @@ sex = "female"
 parents = ["bethuel"]
 spouses = ["isaac"]
 refs = ["Gen 24:15", "Gen 24:67", "Gen 25:20", "Gen 25:26", "Gen 49:31"]
-importance = "minor"
 notes = "Married Isaac when he was 40 (Gen 25:20): 1918 − 40 = 1878 BCE (it-1 “Isaac”). She bore the twins when Isaac was 60 (1858 BCE, Gen 25:26). Her death is not dated; she was buried at Machpelah (Gen 49:31)."
 
 [[people.periods]]
@@ -810,7 +789,6 @@ parents = ["laban"]
 spouses = ["jacob"]
 region = "canaan"
 refs = ["Gen 29:16", "Gen 29:23", "Gen 29:31-35", "Gen 49:31"]
-importance = "minor"
 notes = "Married to Jacob first, then Rachel a week later (Gen 29:23-28), after the seven years of service: 1781 − 7 = 1774 BCE. Buried at Machpelah (Gen 49:31). Dates of her birth and death are not given."
 
 [[people.periods]]
@@ -836,7 +814,6 @@ parents = ["laban"]
 spouses = ["jacob"]
 region = "canaan"
 refs = ["Gen 29:9-10", "Gen 29:28", "Gen 30:22-24", "Gen 35:16-20"]
-importance = "minor"
 notes = "Died giving birth to Benjamin (Gen 35:16-19), so her death falls in the same estimated window as his birth (see Benjamin). Married Jacob a week after Leah (Gen 29:28), 1774 BCE."
 
 [[people.periods]]
@@ -854,7 +831,6 @@ sex = "female"
 spouses = ["jacob"]
 region = "canaan"
 refs = ["Gen 29:24", "Gen 35:26"]
-importance = "minor"
 notes = "Given by Laban to Leah at the marriages of 1774 BCE (Gen 29:24, 29), later given to Jacob as a wife (Gen 30:4, 30:9). Her own dates are not given."
 
 [[people.periods]]
@@ -878,7 +854,6 @@ sex = "female"
 spouses = ["jacob"]
 region = "canaan"
 refs = ["Gen 29:29", "Gen 35:25"]
-importance = "minor"
 notes = "Given by Laban to Rachel at the marriages of 1774 BCE (Gen 29:24, 29), later given to Jacob as a wife (Gen 30:4, 30:9). Her own dates are not given."
 
 [[people.periods]]
@@ -902,7 +877,6 @@ sex = "male"
 parents = ["bethuel"]
 region = "aram"
 refs = ["Gen 24:29", "Gen 28:5", "Gen 29:13-16", "Gen 31:38-41"]
-importance = "minor"
 notes = "Brother of Rebekah and father of Leah and Rachel (Gen 24:29, 29:16). Jacob served him 20 years (Gen 31:41), 1781-1761 BCE."
 
 [[people.periods]]
@@ -920,7 +894,6 @@ sex = "male"
 parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
 region = "aram"
 refs = ["Gen 22:20-23", "Gen 24:50"]
-importance = "minor"
 notes = "Gen 22:20-23: son of Nahor and Milcah, father of Rebekah. Alive when Rebekah was betrothed (Gen 24:50), which is 1878 BCE counted from Isaac’s age 40 (Gen 25:20)."
 
 [[people.periods]]
@@ -938,7 +911,6 @@ born = { year = "after 2078 BCE", confidence = "medium", sources = "Gen 11:26" }
 parents = ["terah"]
 spouses = ["milcah-wife-of-nahor"]
 refs = ["Gen 11:26-29", "Gen 22:20-23"]
-importance = "minor"
 notes = "Gen 11:26: Terah fathered Abram, Nahor and Haran after he was 70 (2148 − 70 = 2078 BCE). No other date is given for him."
 
 [[people.periods]]
@@ -958,7 +930,6 @@ born = { year = "after 2078 BCE", confidence = "medium", sources = "Gen 11:26" }
 died = { year = "before 1943 BCE", confidence = "medium", sources = ["Gen 11:28", "Gen 11:32"] }
 parents = ["terah"]
 refs = ["Gen 11:26-28"]
-importance = "minor"
 notes = "Gen 11:26: Terah fathered sons after he was 70 (2148 − 70 = 2078 BCE). Gen 11:28: Haran died at Ur while Terah was alive; Terah died in 1943 BCE (Gen 11:32 with Gen 12:4). Father of Lot, Milcah and Iscah (Gen 11:27, 29)."
 
 [[people]]
@@ -969,7 +940,6 @@ born = { year = "after 2078 BCE", confidence = "low", sources = "Gen 11:29" }
 parents = ["haran-son-of-terah"]
 spouses = ["nahor-son-of-terah"]
 refs = ["Gen 11:29", "Gen 22:20-23"]
-importance = "minor"
 notes = "Daughter of Haran (Gen 11:29), who was born after Terah was 70 (2078 BCE). Mother of Bethuel among eight sons (Gen 22:20-23)."
 
 [[people.periods]]
@@ -988,7 +958,6 @@ sex = "male"
 parents = ["haran-son-of-terah"]
 region = "canaan"
 refs = ["Gen 11:27-31", "Gen 12:4-5", "Gen 13:1-12", "Gen 14:12", "Gen 19:30-38"]
-importance = "minor"
 notes = "Left Haran with Abram when Abram was 75 (Gen 12:4-5), 1943 BCE. No birth or death year is given (it-2 “Lot, II”)."
 
 [[people.periods]]
@@ -1006,7 +975,6 @@ born = { year = "after 1919 BCE", confidence = "low", sources = "Gen 19:36-38" }
 parents = ["lot"]
 region = "canaan"
 refs = ["Gen 19:36-37"]
-importance = "minor"
 notes = "Born to Lot’s older daughter after the destruction of Sodom and Gomorrah (Gen 19:30-37), which falls in 1919 BCE on the dating used in the Sodom event; no year is stated."
 
 [[people.periods]]
@@ -1026,7 +994,6 @@ born = { year = "after 1919 BCE", confidence = "low", sources = "Gen 19:36-38" }
 parents = ["lot"]
 region = "canaan"
 refs = ["Gen 19:36", "Gen 19:38"]
-importance = "minor"
 notes = "Born to Lot’s younger daughter after the destruction of Sodom and Gomorrah (Gen 19:30-36, 19:38); no year is stated."
 
 [[people.periods]]
@@ -1045,7 +1012,6 @@ sex = "female"
 spouses = ["abraham"]
 region = "canaan"
 refs = ["Gen 16:1-4", "Gen 16:15-16", "Gen 21:14"]
-importance = "minor"
 notes = "Egyptian servant of Sarai, given to Abram as a wife after he had lived ten years in Canaan (Gen 16:1-3); bore Ishmael in 1932 BCE (it-1 “Ishmael”). Sent away in 1913 BCE (it-1 “Abraham”). Her birth and death are not given."
 
 [[people.periods]]
@@ -1072,7 +1038,6 @@ died = { year = "1795 BCE", confidence = "high", sources = [{ cite = "it-1 “Is
 parents = ["abraham", "hagar"]
 region = "canaan"
 refs = ["Gen 16:15-16", "Gen 25:12-17"]
-importance = "normal"
 sources = ["Gen 25:12-16"]
 notes = "Abram was 86 when he was born (Gen 16:16): 2018 − 86 = 1932 BCE. He lived 137 years (Gen 25:17): 1932 − 137 = 1795 BCE. Both years are stated in it-1 “Ishmael”. Father of the 12 chieftains (it-1 “Ishmael”). Role `patriarch`: founding father of a people (Gen 25:12-16 lists his 12 sons as chieftains); no opened publication applies the word to him, so this is an editorial choice for the owner to confirm."
 
@@ -1083,7 +1048,6 @@ sex = "female"
 spouses = ["abraham"]
 region = "canaan"
 refs = ["Gen 25:1-2"]
-importance = "minor"
 notes = "Abraham’s wife after Sarah (Gen 25:1; it-1 “Abraham” places it after Sarah’s death, 1881 BCE). Bore six sons (Gen 25:2). Dates are not given."
 
 [[people.periods]]
@@ -1099,7 +1063,6 @@ name = { en = "Melchizedek", it = "Melchisedec" }
 sex = "male"
 roles = ["priest", "ruler"]
 refs = ["Gen 14:18-20", "Heb 7:1-3"]
-importance = "normal"
 notes = "King of Salem and priest of the Most High God (Gen 14:18). it-2 “Melchizedek” dates his priesthood only as before 1933 BCE; Salem is understood there to be the nucleus of later Jerusalem. The page calls the Targum identification with Shem unconfirmed; no identity is asserted here."
 
 [[people.periods]]
@@ -1121,7 +1084,6 @@ sex = "male"
 roles = ["ruler"]
 region = "canaan"
 refs = ["Gen 20:1-2", "Gen 21:22"]
-importance = "minor"
 notes = "King of Gerar who took Sarah (Gen 20:2), after Sodom’s destruction and before Isaac’s birth (Gen 19, 20, 21:2): about 1919 BCE. Gen 21:22-32 continues the account with the same name and the same people, so the covenant with Abraham at Beer-sheba is attributed to this king; whether the Abimelech of Gen 26:1, 26 (in Isaac’s time) is the same man is not settled here."
 
 [[people.periods]]
@@ -1142,7 +1104,6 @@ parents = ["isaac", "rebekah"]
 spouses = ["judith", "basemath-daughter-of-elon", "mahalath-daughter-of-ishmael", "adah-wife-of-esau", "oholibamah-wife-of-esau", "basemath-daughter-of-ishmael"]
 region = "canaan"
 refs = ["Gen 25:25-28", "Gen 26:34", "Gen 28:9", "Gen 33:4", "Gen 36:6-8", "Gen 36:9"]
-importance = "normal"
 sources = ["Gen 36:9"]
 notes = "Twin of Jacob, born when Isaac was 60 (Gen 25:26; it-1 “Esau” gives 1858 BCE). Called Edom (Gen 36:8) and forefather of the Edomites; moved to Seir (Gen 36:6-8). His death is not recorded; he buried Isaac with Jacob in 1738 BCE (Gen 35:29). Role `patriarch`: founding father of Edom (Gen 36:9 calls him the father of Edom); no opened publication applies the word to him, so this is an editorial choice for the owner to confirm."
 
@@ -1154,7 +1115,6 @@ parents = ["beeri-father-of-judith"]
 spouses = ["esau"]
 region = "canaan"
 refs = ["Gen 26:34"]
-importance = "minor"
 notes = "Gen 26:34: Esau was 40 when he took Judith and Basemath as wives; 1858 − 40 = 1818 BCE. Daughter of Beeri the Hittite. it-1 “Esau” notes uncertain links with the other names of Esau’s wives in Gen 36:2-3."
 
 [[people.periods]]
@@ -1172,7 +1132,6 @@ parents = ["elon-the-hittite"]
 spouses = ["esau"]
 region = "canaan"
 refs = ["Gen 26:34"]
-importance = "minor"
 notes = "Gen 26:34: wife of Esau at 40 (1858 − 40 = 1818 BCE), daughter of Elon the Hittite. Gen 36:2-3 uses the same name for another wife, and calls Elon’s daughter Adah; the identification is left open."
 
 [[people.periods]]
@@ -1190,7 +1149,6 @@ parents = ["ishmael-son-of-abraham"]
 spouses = ["esau"]
 region = "canaan"
 refs = ["Gen 28:9"]
-importance = "minor"
 notes = "Gen 28:9: Esau took her as a wife after Jacob was sent to Paddan-aram (1781 BCE, it-1 “Jacob”). Sister of Nebaioth."
 
 [[people.periods]]
@@ -1207,7 +1165,6 @@ sex = "male"
 roles = ["ruler"]
 region = "canaan"
 refs = ["Gen 33:18-19", "Gen 34:1-2"]
-importance = "minor"
 notes = "Hivite chieftain at Shechem, from whom Jacob bought land (Gen 33:19). The Shechem episode is placed after Jacob’s return (1761 BCE) and before Joseph’s sale (1750 BCE); no article gives a year."
 
 [[people.periods]]
@@ -1223,7 +1180,6 @@ sex = "male"
 parents = ["hamor"]
 region = "canaan"
 refs = ["Gen 34:1-2"]
-importance = "minor"
 notes = "Son of Hamor; violated Dinah (Gen 34:2). Placed between 1761 and 1750 BCE, as for Hamor; no year is stated."
 
 [[people.periods]]
@@ -1238,7 +1194,6 @@ name = { en = "Potiphar", it = "Potifar" }
 sex = "male"
 region = "egypt"
 refs = ["Gen 37:36", "Gen 39:1"]
-importance = "minor"
 notes = "Court official of Pharaoh and chief of the guard who bought Joseph (Gen 37:36, 39:1), after Joseph was sold in 1750 BCE (it-1 “Jacob”). Dates beyond that are not given."
 
 [[people.periods]]
@@ -1255,7 +1210,6 @@ sex = "male"
 roles = ["priest"]
 region = "egypt"
 refs = ["Gen 41:45", "Gen 41:50"]
-importance = "minor"
 notes = "Priest of On; his daughter Asenath became Joseph’s wife (Gen 41:45), after Joseph stood before Pharaoh at 30 (1737 BCE)."
 
 [[people.periods]]
@@ -1274,7 +1228,6 @@ parents = ["potiphera"]
 spouses = ["joseph"]
 region = "egypt"
 refs = ["Gen 41:45", "Gen 41:50-52"]
-importance = "minor"
 notes = "Given to Joseph as wife by Pharaoh (Gen 41:45), after 1737 BCE; mother of Manasseh and Ephraim."
 
 [[people.periods]]
@@ -1292,7 +1245,6 @@ born = { between = ["1737 BCE", "1730 BCE"], confidence = "low" }
 parents = ["joseph", "asenath"]
 region = "egypt"
 refs = ["Gen 41:50-52", "Gen 48:1", "Gen 48:5"]
-importance = "minor"
 notes = "Firstborn of Joseph (Gen 41:51). Gen 41:46-50: Joseph was 30 in 1737 BCE; the sons were born before the famine year during the seven years of abundance. Counting seven years from 1737 puts the famine at about 1730 BCE, so the window 1737-1730 BCE is an estimate (it-2 “Joseph” gives no year). Jacob adopted him as his own son, Gen 48:5."
 
 [[people]]
@@ -1303,7 +1255,6 @@ born = { between = ["1737 BCE", "1730 BCE"], confidence = "low" }
 parents = ["joseph", "asenath"]
 region = "egypt"
 refs = ["Gen 41:50-52", "Gen 48:1", "Gen 48:5"]
-importance = "minor"
 notes = "Second son of Joseph (Gen 41:52). Gen 41:46-50: Joseph was 30 in 1737 BCE; the sons were born before the famine year during the seven years of abundance. Counting seven years from 1737 puts the famine at about 1730 BCE, so the window 1737-1730 BCE is an estimate (it-2 “Joseph” gives no year). Jacob adopted him as his own son, Gen 48:5."
 
 [[people]]
@@ -1312,7 +1263,6 @@ name = { en = "Tamar", it = "Tamar" }
 sex = "female"
 region = "canaan"
 refs = ["Gen 38:6", "Gen 38:27-30"]
-importance = "minor"
 spouses = ["er-son-of-judah"]
 notes = "Wife of Judah’s firstborn Er (Gen 38:6); mother of the twins Perez and Zerah (Gen 38:27-30). No year is given; Perez already had two sons when the family went to Egypt (Gen 46:12), so she bore them before 1728 BCE."
 
@@ -1331,7 +1281,6 @@ born = { year = "before 1728 BCE", confidence = "low", sources = "Gen 46:12" }
 parents = ["judah-son-of-jacob", "tamar-wife-of-er"]
 region = "canaan"
 refs = ["Gen 38:29", "Gen 46:12"]
-importance = "minor"
 notes = "Twin of Zerah (Gen 38:29-30). His sons Hezron and Hamul are listed among those who went to Egypt in 1728 BCE (Gen 46:12), so he was born before that; no year is given."
 
 [[people.periods]]
@@ -1350,7 +1299,6 @@ sex = "male"
 parents = ["zohar"]
 region = "canaan"
 refs = ["Gen 23:8", "Gen 23:16-19", "Gen 25:9-10"]
-importance = "minor"
 notes = "Hittite who sold the field of Machpelah to Abraham for Sarah’s burial (Gen 23:16-19), in 1881 BCE (Sarah’s death, it-1 “Abraham”)."
 
 [[people.periods]]

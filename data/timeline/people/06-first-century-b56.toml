@@ -7,7 +7,6 @@ name = { en = "Mattatha", it = "Mattata" }
 sex = "male"
 parents = ["nathan-son-of-david"]
 refs = ["Luke 3:31"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:31"]
 notes = "Son of Nathan, son of David, in Luke’s list of Jesus’ ancestors (Luke 3:31)."
@@ -27,7 +26,6 @@ name = { en = "Menna", it = "Menna" }
 sex = "male"
 parents = ["mattatha"]
 refs = ["Luke 3:31"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:31"]
 notes = "Son of Mattatha in Luke’s list (Luke 3:31)."
@@ -47,7 +45,6 @@ name = { en = "Melea", it = "Melea" }
 sex = "male"
 parents = ["menna"]
 refs = ["Luke 3:31"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:31"]
 notes = "Son of Menna in Luke’s list (Luke 3:31)."
@@ -67,7 +64,6 @@ name = { en = "Eliakim", it = "Eliachim" }
 sex = "male"
 parents = ["melea"]
 refs = ["Luke 3:30-31"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:30-31"]
 notes = "Son of Melea in Luke’s list (Luke 3:30-31)."
@@ -87,7 +83,6 @@ name = { en = "Jonam", it = "Ionam" }
 sex = "male"
 parents = ["eliakim-son-of-melea"]
 refs = ["Luke 3:30"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:30"]
 notes = "Son of Eliakim in Luke’s list (Luke 3:30)."
@@ -108,7 +103,6 @@ sex = "male"
 born = { between = ["1005 BCE", "735 BCE"], confidence = "low", sources = ["Luke 3:30"], notes = "Estimated: 6 generations below nathan-son-of-david (reference year 1053 BCE, from its born; imprecise anchor: known only between 1070 BCE and 1037 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["jonam"]
 refs = ["Luke 3:30"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:30"]
 notes = "Son of Jonam in Luke’s list (Luke 3:30). Not Joseph the husband of Mary."
@@ -119,7 +113,6 @@ name = { en = "Judas", it = "Giuda" }
 sex = "male"
 parents = ["joseph-son-of-jonam"]
 refs = ["Luke 3:30"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:30"]
 notes = "Son of Joseph (son of Jonam) in Luke’s list (Luke 3:30). Not Judas Iscariot."
@@ -130,7 +123,6 @@ name = { en = "Symeon", it = "Simeone" }
 sex = "male"
 parents = ["judas-son-of-joseph"]
 refs = ["Luke 3:30"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:30"]
 notes = "Son of Judas in Luke’s list (Luke 3:30)."
@@ -141,7 +133,6 @@ name = { en = "Levi", it = "Levi" }
 sex = "male"
 parents = ["symeon-son-of-judas"]
 refs = ["Luke 3:29-30"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:29-30"]
 notes = "Son of Symeon in Luke’s list (Luke 3:29-30). Not the son of Jacob."
@@ -152,7 +143,6 @@ name = { en = "Matthat", it = "Mattat" }
 sex = "male"
 parents = ["levi-son-of-symeon"]
 refs = ["Luke 3:29"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:29"]
 notes = "Son of Levi in Luke’s list (Luke 3:29). Luke 3:29 puts Jorim as his son (Jorim is “son of Matthat”); the checklist id matthat-son-of-jorim had the two reversed."
@@ -164,7 +154,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2275 BCE"], confidence = "low", sources = ["Luke 3:36"], notes = "Estimated: 1 generation below arpachshad (reference year 2368 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["arpachshad"]
 refs = ["Luke 3:36"]
-importance = "minor"
 confidence = "high"
 sources = ["Luke 3:36"]
 notes = "Luke 3:36 lists “son of Cainan, son of Arpachshad, son of Shem”, so Cainan is Arpachshad’s son in Luke’s list. Genesis 11:12 has Arpachshad become father to Shelah with no Cainan between them; the two lists are not harmonised here. Not the Kenan son of Enosh (entry kenan)."
@@ -173,8 +162,8 @@ notes = "Luke 3:36 lists “son of Cainan, son of Arpachshad, son of Shem”, so
 id = "simon-father-of-judas-iscariot"
 name = { en = "Simon", it = "Simone" }
 sex = "male"
-importance = "minor"
-refs = ["John 6:71", "John 13:2"]
+refs = ["John 6:71", "John 13:2", "John 13:26"]
+review = "pending"
 confidence = "high"
 sources = ["John 6:71", "John 13:2"]
 notes = "Father of Judas Iscariot (John 6:71; 13:2). The link belongs on the entry judas-iscariot (parents = [\"simon-father-of-judas-iscariot\"])."
@@ -184,7 +173,6 @@ id = "clopas"
 name = { en = "Clopas", it = "Clopa" }
 sex = "male"
 spouses = ["mary-mother-of-james-and-joses"]
-importance = "minor"
 refs = ["John 19:25"]
 confidence = "high"
 sources = ["John 19:25"]
@@ -203,7 +191,6 @@ notes = "Estimated: spouse of mary-mother-of-james-and-joses (reference year 31 
 id = "sceva"
 name = { en = "Sceva", it = "Sceva" }
 sex = "male"
-importance = "minor"
 refs = ["Acts 19:14"]
 confidence = "medium"
 sources = ["Acts 19:14"]
@@ -213,7 +200,6 @@ notes = "A Jewish chief priest named Sceva, whose seven sons tried to cast out d
 id = "pyrrhus"
 name = { en = "Pyrrhus", it = "Pirro" }
 sex = "male"
-importance = "minor"
 refs = ["Acts 20:4"]
 confidence = "high"
 sources = ["Acts 20:4"]
@@ -223,7 +209,6 @@ notes = "Father of Sopater of Beroea (Acts 20:4). The link belongs on the entry 
 id = "aristobulus"
 name = { en = "Aristobulus", it = "Aristobulo" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:10"]
 confidence = "high"
 sources = ["Rom 16:10"]
@@ -233,7 +218,6 @@ notes = "Paul greets “those from the household of Aristobulus” (Rom 16:10); 
 id = "antipas"
 name = { en = "Antipas", it = "Antipa" }
 sex = "male"
-importance = "minor"
 refs = ["Rev 2:13"]
 confidence = "high"
 sources = ["Rev 2:13"]
@@ -252,7 +236,6 @@ notes = "Window: Revelation was written c. 96 CE (writing entry revelation), and
 id = "jezebel-woman-called-jezebel"
 name = { en = "Jezebel", it = "Izebel" }
 sex = "female"
-importance = "minor"
 refs = ["Rev 2:20"]
 confidence = "low"
 sources = ["Rev 2:20"]

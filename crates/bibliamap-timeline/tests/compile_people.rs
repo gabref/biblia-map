@@ -29,7 +29,6 @@ sources = "Gen 1:1"
 [[people]]
 id = "david"
 name = "David"
-importance = "minor"
 sex = "male"
 aliases = ["King David"]
 tags = ["writer"]
@@ -292,11 +291,20 @@ refs="Matt 1:1"
 }
 
 #[test]
-fn unmentioned_people_go_to_the_minor_file_even_if_marked_major() {
-   let out = compile_fixture(&[(
-      "people/minor.toml",
+fn person_importance_cannot_be_overridden() {
+   let (_, report) = common::load(&[(
+      "people/override.toml",
       "people=[{id='minor',name='Minor',importance='major'}]",
    )]);
+   assert!(common::has(
+      &common::strings(&report.errors),
+      "person `minor` cannot set `importance`"
+   ));
+}
+
+#[test]
+fn unmentioned_people_go_to_the_minor_file_by_default() {
+   let out = compile_fixture(&[("people/minor.toml", "people=[{id='minor',name='Minor'}]")]);
    assert_eq!(
       person(&out, "all/people-minor.json", "minor")["importance"],
       "minor"
@@ -726,7 +734,6 @@ refs = ["Matt 1:18-25", "Luke 1:26-56", "Luke 2:1-7", "Acts 1:14"]
 id = "bethany"
 name = "Mary (of Bethany)"
 refs = ["Luke 10:39", "John 11:1-2", "John 12:3"]
-importance = "major"
 review = "checked"
 
 [[people]]

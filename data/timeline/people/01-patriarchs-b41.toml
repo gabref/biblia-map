@@ -13,7 +13,6 @@ name = { en = "Iscah", it = "Isca" }
 sex = "female"
 parents = ["haran-son-of-terah"]
 refs = ["Gen 11:29"]
-importance = "minor"
 notes = "Gen 11:29 names Haran as the father of Milcah and Iscah. Nothing else is said of her."
 
 [[people]]
@@ -23,7 +22,6 @@ sex = "male"
 born = { between = ["2020 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:21"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
 refs = ["Gen 22:21"]
-importance = "minor"
 notes = "Gen 22:21: Uz, Nahor's firstborn, one of the eight sons Milcah bore to Nahor (Gen 22:20-23)."
 
 [[people]]
@@ -33,7 +31,6 @@ sex = "male"
 born = { between = ["2020 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:21"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
 refs = ["Gen 22:21"]
-importance = "minor"
 notes = "Gen 22:21: brother of Uz, son of Nahor and Milcah (Gen 22:20, 23)."
 
 [[people]]
@@ -43,7 +40,6 @@ sex = "male"
 born = { between = ["2020 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:21"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
 refs = ["Gen 22:21"]
-importance = "minor"
 notes = "Gen 22:21: son of Nahor and Milcah, father of Aram."
 
 [[people]]
@@ -52,7 +48,6 @@ name = { en = "Aram", it = "Aram" }
 sex = "male"
 parents = ["kemuel-son-of-nahor"]
 refs = ["Gen 22:21"]
-importance = "minor"
 notes = "Gen 22:21: Kemuel the father of Aram."
 
 [[people.periods]]
@@ -71,7 +66,6 @@ sex = "male"
 born = { between = ["2020 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:22"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
 refs = ["Gen 22:22"]
-importance = "minor"
 notes = "Gen 22:22: son of Nahor and Milcah (Gen 22:20, 23)."
 
 [[people]]
@@ -81,7 +75,6 @@ sex = "male"
 born = { between = ["2020 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:22"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
 refs = ["Gen 22:22"]
-importance = "minor"
 notes = "Gen 22:22: son of Nahor and Milcah (Gen 22:20, 23)."
 
 [[people]]
@@ -91,7 +84,6 @@ sex = "male"
 born = { between = ["2020 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:22"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
 refs = ["Gen 22:22"]
-importance = "minor"
 notes = "Gen 22:22: son of Nahor and Milcah (Gen 22:20, 23)."
 
 [[people]]
@@ -101,7 +93,6 @@ sex = "male"
 born = { between = ["2020 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:22"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
 refs = ["Gen 22:22"]
-importance = "minor"
 notes = "Gen 22:22: son of Nahor and Milcah (Gen 22:20, 23)."
 
 [[people]]
@@ -109,7 +100,6 @@ id = "reumah"
 name = { en = "Reumah", it = "Reuma" }
 sex = "female"
 refs = ["Gen 22:24"]
-importance = "minor"
 notes = "Gen 22:24: Nahor's concubine; she bore him Tebah, Gaham, Tahash and Maacah. A concubine, so no `spouses` link: the verse does not state a marriage."
 
 [[people]]
@@ -119,7 +109,6 @@ sex = "male"
 born = { between = ["2050 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:24"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "reumah"]
 refs = ["Gen 22:24"]
-importance = "minor"
 notes = "Gen 22:24: son of Nahor by his concubine Reumah."
 
 [[people]]
@@ -129,7 +118,6 @@ sex = "male"
 born = { between = ["2050 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:24"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "reumah"]
 refs = ["Gen 22:24"]
-importance = "minor"
 notes = "Gen 22:24: son of Nahor by his concubine Reumah."
 
 [[people]]
@@ -139,7 +127,6 @@ sex = "male"
 born = { between = ["2050 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:24"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "reumah"]
 refs = ["Gen 22:24"]
-importance = "minor"
 notes = "Gen 22:24: son of Nahor by his concubine Reumah."
 
 [[people]]
@@ -149,7 +136,6 @@ sex = "male"
 born = { between = ["2050 BCE", "1960 BCE"], confidence = "low", sources = ["Gen 22:24"], notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["nahor-son-of-terah", "reumah"]
 refs = ["Gen 22:24"]
-importance = "minor"
 notes = "Gen 22:24: the last of the sons Reumah bore to Nahor (the verse says she bore sons). Checklist id maacah-concubine-of-nahor was wrong: Maacah is not the concubine, Reumah is."
 
 [[people]]
@@ -157,7 +143,6 @@ id = "zohar"
 name = { en = "Zohar", it = "Zohar" }
 sex = "male"
 refs = ["Gen 23:8", "Gen 25:9"]
-importance = "minor"
 notes = "Gen 23:8; 25:9: father of Ephron the Hittite. The link is the `parents` of the entry `ephron` (another file): not added here, reported."
 
 [[people]]
@@ -167,7 +152,6 @@ sex = "male"
 parents = ["abraham", "keturah"]
 born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
-importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
 [[people.periods]]
@@ -186,7 +170,6 @@ sex = "male"
 parents = ["abraham", "keturah"]
 born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
-importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Gen 25:3: father of Sheba and Dedan."
 
 [[people.periods]]
@@ -205,7 +188,6 @@ sex = "male"
 parents = ["abraham", "keturah"]
 born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
-importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
 [[people.periods]]
@@ -224,7 +206,6 @@ sex = "male"
 parents = ["abraham", "keturah"]
 born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
-importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Id qualified because `midian` is the region. Gen 25:4 gives his five sons."
 
 [[people.periods]]
@@ -243,7 +224,6 @@ sex = "male"
 parents = ["abraham", "keturah"]
 born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
-importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
 [[people.periods]]
@@ -262,7 +242,6 @@ sex = "male"
 parents = ["abraham", "keturah"]
 born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
-importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
 [[people.periods]]
@@ -280,7 +259,6 @@ name = { en = "Sheba", it = "Saba" }
 sex = "male"
 parents = ["jokshan"]
 refs = ["Gen 25:3"]
-importance = "minor"
 notes = "Gen 25:3: Jokshan became father to Sheba and Dedan."
 
 [[people.periods]]
@@ -298,7 +276,6 @@ name = { en = "Dedan", it = "Dedan" }
 sex = "male"
 parents = ["jokshan"]
 refs = ["Gen 25:3"]
-importance = "minor"
 notes = "Gen 25:3: son of Jokshan. His sons Asshurim, Letushim and Leummim (Gen 25:3) are not in this batch's checklist."
 
 [[people.periods]]
@@ -316,7 +293,6 @@ name = { en = "Ephah", it = "Efa" }
 sex = "male"
 parents = ["midian-son-of-abraham"]
 refs = ["Gen 25:4"]
-importance = "minor"
 notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
@@ -334,7 +310,6 @@ name = { en = "Epher", it = "Efer" }
 sex = "male"
 parents = ["midian-son-of-abraham"]
 refs = ["Gen 25:4"]
-importance = "minor"
 notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
@@ -352,7 +327,6 @@ name = { en = "Hanoch", it = "Anoc" }
 sex = "male"
 parents = ["midian-son-of-abraham"]
 refs = ["Gen 25:4"]
-importance = "minor"
 notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
@@ -370,7 +344,6 @@ name = { en = "Abida", it = "Abida" }
 sex = "male"
 parents = ["midian-son-of-abraham"]
 refs = ["Gen 25:4"]
-importance = "minor"
 notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
@@ -388,7 +361,6 @@ name = { en = "Eldaah", it = "Eldaa" }
 sex = "male"
 parents = ["midian-son-of-abraham"]
 refs = ["Gen 25:4"]
-importance = "minor"
 notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
@@ -406,7 +378,6 @@ name = { en = "Nebaioth", it = "Nebaiot" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16). Firstborn of Ishmael; his sister Mahalath (Gen 28:9) and the Basemath of Gen 36:3 are named his sister."
 
 [[people.periods]]
@@ -424,7 +395,6 @@ name = { en = "Kedar", it = "Chedar" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -442,7 +412,6 @@ name = { en = "Adbeel", it = "Adbeel" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -460,7 +429,6 @@ name = { en = "Mibsam", it = "Mibsam" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -478,7 +446,6 @@ name = { en = "Mishma", it = "Misma" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -496,7 +463,6 @@ name = { en = "Dumah", it = "Duma" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -514,7 +480,6 @@ name = { en = "Massa", it = "Massa" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -532,7 +497,6 @@ name = { en = "Hadad", it = "Adad" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -550,7 +514,6 @@ name = { en = "Tema", it = "Tema" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -568,7 +531,6 @@ name = { en = "Jetur", it = "Ietur" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -586,7 +548,6 @@ name = { en = "Naphish", it = "Nafis" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -604,7 +565,6 @@ name = { en = "Kedemah", it = "Chedema" }
 sex = "male"
 parents = ["ishmael-son-of-abraham"]
 refs = ["Gen 25:13-15"]
-importance = "minor"
 notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
 
 [[people.periods]]
@@ -621,7 +581,6 @@ id = "beeri-father-of-judith"
 name = { en = "Beeri", it = "Beeri" }
 sex = "male"
 refs = ["Gen 26:34"]
-importance = "minor"
 notes = "Gen 26:34: the Hittite whose daughter Judith Esau took as wife at 40. The link is the `parents` of the entry `judith` (another file): not added here, reported."
 
 [[people]]
@@ -629,7 +588,6 @@ id = "elon-the-hittite"
 name = { en = "Elon", it = "Elon" }
 sex = "male"
 refs = ["Gen 26:34", "Gen 36:2"]
-importance = "minor"
 notes = "Hittite, father of Basemath (Gen 26:34) and of Adah (Gen 36:2). The link to the entry `basemath-daughter-of-elon` is in another file: reported."
 
 [[people]]
@@ -639,7 +597,6 @@ sex = "female"
 parents = ["elon-the-hittite"]
 spouses = ["esau"]
 refs = ["Gen 36:2", "Gen 36:4", "Gen 36:10"]
-importance = "minor"
 notes = "Gen 36:2: daughter of Elon the Hittite; Esau took her as wife; she bore Eliphaz (Gen 36:4). Gen 26:34 gives Elon a daughter Basemath (entry basemath-daughter-of-elon): the verses do not say whether Adah and that Basemath are one woman."
 
 [[people.periods]]
@@ -657,7 +614,6 @@ name = { en = "Anah", it = "Ana" }
 sex = "male"
 parents = ["zibeon-the-hivite"]
 refs = ["Gen 36:2", "Gen 36:14", "Gen 36:18", "Gen 36:24", "Gen 36:25"]
-importance = "minor"
 notes = "Gen 36:2: Oholibamah, wife of Esau, is the daughter of Anah and the granddaughter of Zibeon the Hivite. Gen 36:24-25: Anah, son of Zibeon, who found the hot springs while tending his father's donkeys, father of Dishon and of Oholibamah the daughter of Anah (1 Chr 1:40-41 have the same). The same man in both places: same name, same father Zibeon, same daughter Oholibamah; Gen 36:2 calls Zibeon a Hivite, Gen 36:20 counts him among the sons of Seir the Horite. The entry anah-son-of-zibeon was merged into this one (checklist id anah-father-of-oholibamah)."
 
 [[people]]
@@ -666,7 +622,6 @@ name = { en = "Zibeon", it = "Zibeon" }
 sex = "male"
 parents = ["seir"]
 refs = ["Gen 36:2", "Gen 36:20", "Gen 36:21", "Gen 36:24", "Gen 36:29", "Gen 36:30"]
-importance = "minor"
 notes = "Gen 36:2: Zibeon the Hivite, grandfather of Oholibamah through Anah; Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:24: father of Aiah and Anah; Gen 36:29-30: a Horite sheikh. One man: Anah is his son in Gen 36:2 and in Gen 36:24-25 (same daughter Oholibamah); the text calls him a Hivite in Gen 36:2 and counts him with the Horites in Gen 36:20 and 36:29. The entry zibeon-son-of-seir was merged into this one."
 
 [[people]]
@@ -676,7 +631,6 @@ sex = "female"
 parents = ["anah-parent-of-oholibamah"]
 spouses = ["esau"]
 refs = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18", "Gen 36:25"]
-importance = "minor"
 notes = "Gen 36:2: wife of Esau, daughter of Anah, granddaughter of Zibeon the Hivite; she bore Jeush, Jalam and Korah (Gen 36:5, 14). Gen 36:25 names her among the children of Anah son of Zibeon, the same Anah (see anah-parent-of-oholibamah)."
 
 [[people.periods]]
@@ -695,7 +649,6 @@ sex = "female"
 parents = ["ishmael-son-of-abraham"]
 spouses = ["esau"]
 refs = ["Gen 36:3", "Gen 36:4", "Gen 36:10"]
-importance = "minor"
 notes = "Gen 36:3: Ishmael's daughter, sister of Nebaioth, a wife of Esau; she bore Reuel (Gen 36:4). Gen 28:9 gives Esau a wife Mahalath, Ishmael's daughter and Nebaioth's sister (entry mahalath-daughter-of-ishmael): the verses do not say the two are one woman."
 
 [[people.periods]]
@@ -713,7 +666,6 @@ name = { en = "Eliphaz", it = "Elifaz" }
 sex = "male"
 parents = ["esau", "adah-wife-of-esau"]
 refs = ["Gen 36:4", "Gen 36:10", "Gen 36:11", "Gen 36:15"]
-importance = "minor"
 notes = "Gen 36:4, 10: son of Esau and Adah, Esau's firstborn (Gen 36:15). Father of five sons (Gen 36:11) and of Amalek by Timna (Gen 36:12). Gen 36:15-16 names his sons as sheikhs in Edom; the verse does not give Eliphaz that title."
 
 [[people.periods]]
@@ -731,7 +683,6 @@ name = { en = "Reuel", it = "Reuel" }
 sex = "male"
 parents = ["esau", "basemath-daughter-of-ishmael"]
 refs = ["Gen 36:4", "Gen 36:10", "Gen 36:13"]
-importance = "minor"
 notes = "Gen 36:4, 10: son of Esau and Basemath. Father of four sons (Gen 36:13)."
 
 [[people.periods]]
@@ -749,7 +700,6 @@ name = { en = "Jeush", it = "Ieus" }
 sex = "male"
 parents = ["esau", "oholibamah-wife-of-esau"]
 refs = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
-importance = "minor"
 notes = "Gen 36:5, 14: son of Esau and Oholibamah; a sheikh (Gen 36:18)."
 
 [[people.periods]]
@@ -767,7 +717,6 @@ name = { en = "Jalam", it = "Ialam" }
 sex = "male"
 parents = ["esau", "oholibamah-wife-of-esau"]
 refs = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
-importance = "minor"
 notes = "Gen 36:5, 14: son of Esau and Oholibamah; a sheikh (Gen 36:18)."
 
 [[people.periods]]
@@ -785,7 +734,6 @@ name = { en = "Korah", it = "Cora" }
 sex = "male"
 parents = ["esau", "oholibamah-wife-of-esau"]
 refs = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
-importance = "minor"
 notes = "Gen 36:5, 14: son of Esau and Oholibamah; a sheikh (Gen 36:18). Gen 36:16 also lists a Sheikh Korah among the sheikhs of Eliphaz, which the verses do not explain; it is not used for any link."
 
 [[people.periods]]
@@ -803,7 +751,6 @@ name = { en = "Teman", it = "Teman" }
 sex = "male"
 parents = ["eliphaz-son-of-esau"]
 refs = ["Gen 36:11", "Gen 36:15"]
-importance = "minor"
 notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
 
 [[people.periods]]
@@ -821,7 +768,6 @@ name = { en = "Omar", it = "Omar" }
 sex = "male"
 parents = ["eliphaz-son-of-esau"]
 refs = ["Gen 36:11", "Gen 36:15"]
-importance = "minor"
 notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
 
 [[people.periods]]
@@ -839,7 +785,6 @@ name = { en = "Zepho", it = "Zefo" }
 sex = "male"
 parents = ["eliphaz-son-of-esau"]
 refs = ["Gen 36:11", "Gen 36:15"]
-importance = "minor"
 notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
 
 [[people.periods]]
@@ -857,7 +802,6 @@ name = { en = "Gatam", it = "Gatam" }
 sex = "male"
 parents = ["eliphaz-son-of-esau"]
 refs = ["Gen 36:11", "Gen 36:15"]
-importance = "minor"
 notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
 
 [[people.periods]]
@@ -875,7 +819,6 @@ name = { en = "Kenaz", it = "Chenaz" }
 sex = "male"
 parents = ["eliphaz-son-of-esau"]
 refs = ["Gen 36:11", "Gen 36:15"]
-importance = "minor"
 notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
 
 [[people.periods]]
@@ -893,7 +836,6 @@ name = { en = "Timna", it = "Timna" }
 sex = "female"
 relations = [{ person = "eliphaz-son-of-esau", kind = "relative", label = { en = "concubine of Eliphaz", it = "concubina di Elifaz" } }]
 refs = ["Gen 36:12"]
-importance = "minor"
 notes = "Gen 36:12: concubine of Eliphaz, she bore him Amalek. A concubine, so no `spouses` link. Gen 36:22 names a Timna, sister of Lotan (entry timna-sister-of-lotan); the verses do not say that she is this Timna, so two entries. Checklist id timna-sister-of-lotan covered both; kept for the Gen 36:22 woman only."
 
 [[people]]
@@ -902,7 +844,6 @@ name = { en = "Amalek", it = "Amalec" }
 sex = "male"
 parents = ["eliphaz-son-of-esau", "timna-concubine-of-eliphaz"]
 refs = ["Gen 36:12", "Gen 36:16"]
-importance = "minor"
 notes = "Gen 36:12: son of Eliphaz by his concubine Timna; Gen 36:16 lists a Sheikh Amalek among Eliphaz's sons."
 
 [[people.periods]]
@@ -920,7 +861,6 @@ name = { en = "Nahath", it = "Naat" }
 sex = "male"
 parents = ["reuel-son-of-esau"]
 refs = ["Gen 36:13", "Gen 36:17"]
-importance = "minor"
 notes = "Gen 36:13: son of Reuel by Basemath; Gen 36:17 lists him as a sheikh."
 
 [[people.periods]]
@@ -938,7 +878,6 @@ name = { en = "Zerah", it = "Zera" }
 sex = "male"
 parents = ["reuel-son-of-esau"]
 refs = ["Gen 36:13", "Gen 36:17"]
-importance = "minor"
 notes = "Gen 36:13: son of Reuel by Basemath; Gen 36:17 lists him as a sheikh. Gen 36:33 names Jobab, son of Zerah of Bozrah, as a king of Edom: that link belongs to Batch 42 (Jobab)."
 
 [[people.periods]]
@@ -956,7 +895,6 @@ name = { en = "Shammah", it = "Samma" }
 sex = "male"
 parents = ["reuel-son-of-esau"]
 refs = ["Gen 36:13", "Gen 36:17"]
-importance = "minor"
 notes = "Gen 36:13: son of Reuel by Basemath; Gen 36:17 lists him as a sheikh."
 
 [[people.periods]]
@@ -974,7 +912,6 @@ name = { en = "Mizzah", it = "Mizza" }
 sex = "male"
 parents = ["reuel-son-of-esau"]
 refs = ["Gen 36:13", "Gen 36:17"]
-importance = "minor"
 notes = "Gen 36:13: son of Reuel by Basemath; Gen 36:17 lists him as a sheikh."
 
 [[people.periods]]
@@ -991,7 +928,6 @@ id = "seir"
 name = { en = "Seir", it = "Seir" }
 sex = "male"
 refs = ["Gen 36:20", "Gen 36:21"]
-importance = "minor"
 notes = "Gen 36:20: Seir the Horite, whose sons were the inhabitants of the land (the mountainous region of Seir, Gen 36:8). His time is not stated: Esau settled in a land already held by his sons' line."
 
 [[people]]
@@ -1000,7 +936,6 @@ name = { en = "Lotan", it = "Lotan" }
 sex = "male"
 parents = ["seir"]
 refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
-importance = "minor"
 notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
 
 [[people]]
@@ -1009,7 +944,6 @@ name = { en = "Shobal", it = "Sobal" }
 sex = "male"
 parents = ["seir"]
 refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
-importance = "minor"
 notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
 
 [[people]]
@@ -1018,7 +952,6 @@ name = { en = "Anah", it = "Ana" }
 sex = "male"
 parents = ["seir"]
 refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
-importance = "minor"
 notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh. Gen 36:24 has an Anah who is a son of Zibeon, which makes him Seir's grandson: that is another entry (anah-parent-of-oholibamah); the checklist had one entry for both, but one man cannot be son of Seir and of Zibeon, so they are kept apart."
 
 [[people]]
@@ -1027,7 +960,6 @@ name = { en = "Dishon", it = "Dison" }
 sex = "male"
 parents = ["seir"]
 refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
-importance = "minor"
 notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh. Gen 36:25 has a Dishon, son of Anah (dishon-son-of-anah): the verses do not say they are one."
 
 [[people]]
@@ -1036,7 +968,6 @@ name = { en = "Ezer", it = "Ezer" }
 sex = "male"
 parents = ["seir"]
 refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
-importance = "minor"
 notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
 
 [[people]]
@@ -1045,7 +976,6 @@ name = { en = "Dishan", it = "Disan" }
 sex = "male"
 parents = ["seir"]
 refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
-importance = "minor"
 notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
 
 [[people]]
@@ -1054,7 +984,6 @@ name = { en = "Hori", it = "Ori" }
 sex = "male"
 parents = ["lotan"]
 refs = ["Gen 36:22"]
-importance = "minor"
 notes = "Gen 36:22: son of Lotan (1 Chr 1:39 has the same list)."
 
 [[people]]
@@ -1063,7 +992,6 @@ name = { en = "Hemam", it = "Emam" }
 sex = "male"
 parents = ["lotan"]
 refs = ["Gen 36:22"]
-importance = "minor"
 notes = "Gen 36:22: son of Lotan; the form in 1 Chr 1:39 is Homam."
 
 [[people]]
@@ -1072,7 +1000,6 @@ name = { en = "Timna", it = "Timna" }
 sex = "female"
 relations = [{ person = "lotan", kind = "sibling" }]
 refs = ["Gen 36:22", "Gen 36:20"]
-importance = "minor"
 parents = ["seir"]
 notes = "Gen 36:22 (1 Chr 1:39): Lotan's sister. Gen 36:20-22: Lotan is one of the sons of Seir, so Seir is linked as her father. A Timna is also the concubine of Eliphaz (Gen 36:12; entry timna-concubine-of-eliphaz); the verses do not say she is this Timna."
 
@@ -1082,7 +1009,6 @@ name = { en = "Alvan", it = "Alvan" }
 sex = "male"
 parents = ["shobal-son-of-seir"]
 refs = ["Gen 36:23"]
-importance = "minor"
 notes = "Gen 36:23: son of Shobal."
 
 [[people]]
@@ -1091,7 +1017,6 @@ name = { en = "Manahath", it = "Manaat" }
 sex = "male"
 parents = ["shobal-son-of-seir"]
 refs = ["Gen 36:23"]
-importance = "minor"
 notes = "Gen 36:23: son of Shobal."
 
 [[people]]
@@ -1100,7 +1025,6 @@ name = { en = "Ebal", it = "Ebal" }
 sex = "male"
 parents = ["shobal-son-of-seir"]
 refs = ["Gen 36:23"]
-importance = "minor"
 notes = "Gen 36:23: son of Shobal."
 
 [[people]]
@@ -1109,7 +1033,6 @@ name = { en = "Shepho", it = "Sefo" }
 sex = "male"
 parents = ["shobal-son-of-seir"]
 refs = ["Gen 36:23"]
-importance = "minor"
 notes = "Gen 36:23: son of Shobal."
 
 [[people]]
@@ -1118,7 +1041,6 @@ name = { en = "Onam", it = "Onam" }
 sex = "male"
 parents = ["shobal-son-of-seir"]
 refs = ["Gen 36:23"]
-importance = "minor"
 notes = "Gen 36:23: son of Shobal."
 
 [[people]]
@@ -1127,7 +1049,6 @@ name = { en = "Aiah", it = "Aia" }
 sex = "male"
 parents = ["zibeon-the-hivite"]
 refs = ["Gen 36:24"]
-importance = "minor"
 notes = "Gen 36:24: son of Zibeon (Seir's son, Gen 36:20)."
 
 [[people]]
@@ -1136,7 +1057,6 @@ name = { en = "Dishon", it = "Dison" }
 sex = "male"
 parents = ["anah-parent-of-oholibamah"]
 refs = ["Gen 36:25", "Gen 36:26"]
-importance = "minor"
 notes = "Gen 36:25 and 1 Chr 1:41: son of Anah. Not said to be the Dishon son of Seir (Gen 36:21)."
 
 [[people]]
@@ -1145,7 +1065,6 @@ name = { en = "Hemdan", it = "Emdan" }
 sex = "male"
 parents = ["dishon-son-of-anah"]
 refs = ["Gen 36:26"]
-importance = "minor"
 notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah. The link is not certain: Gen 36:21 and 1 Chr 1:38 also name a Dishon son of Seir, and no verse says the two Dishons are different men; it follows the verse order of Gen 36:25-26 (Dishon, son of Anah, then “the sons of Dishon”)."
 
 [[people]]
@@ -1154,7 +1073,6 @@ name = { en = "Eshban", it = "Esban" }
 sex = "male"
 parents = ["dishon-son-of-anah"]
 refs = ["Gen 36:26"]
-importance = "minor"
 notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah. The link is not certain: Gen 36:21 and 1 Chr 1:38 also name a Dishon son of Seir, and no verse says the two Dishons are different men; it follows the verse order of Gen 36:25-26 (Dishon, son of Anah, then “the sons of Dishon”)."
 
 [[people]]
@@ -1163,7 +1081,6 @@ name = { en = "Ithran", it = "Itran" }
 sex = "male"
 parents = ["dishon-son-of-anah"]
 refs = ["Gen 36:26"]
-importance = "minor"
 notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah. The link is not certain: Gen 36:21 and 1 Chr 1:38 also name a Dishon son of Seir, and no verse says the two Dishons are different men; it follows the verse order of Gen 36:25-26 (Dishon, son of Anah, then “the sons of Dishon”)."
 
 [[people]]
@@ -1172,7 +1089,6 @@ name = { en = "Cheran", it = "Cheran" }
 sex = "male"
 parents = ["dishon-son-of-anah"]
 refs = ["Gen 36:26"]
-importance = "minor"
 notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah. The link is not certain: Gen 36:21 and 1 Chr 1:38 also name a Dishon son of Seir, and no verse says the two Dishons are different men; it follows the verse order of Gen 36:25-26 (Dishon, son of Anah, then “the sons of Dishon”)."
 
 [[people]]
@@ -1180,7 +1096,6 @@ id = "king-of-zoar"
 name = { en = "King of Zoar", it = "Re di Zoar" }
 sex = "male"
 refs = ["Gen 14:2", "Gen 14:8"]
-importance = "minor"
 notes = "Unnamed king of Bela, that is Zoar (Gen 14:2, 8), one of the five kings in the war of Gen 14 (Gen 14:2, 8). No other mention."
 
 [[people.periods]]

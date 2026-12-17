@@ -12,7 +12,6 @@ name = { en = "Amraphel", it = "Amrafel" }
 sex = "male"
 roles = ["ruler"]
 refs = ["Gen 14:1"]
-importance = "minor"
 notes = "One of the four kings who fought the five in Gen 14:1, 9. No other mention; no date is stated."
 
 [[people.periods]]
@@ -31,7 +30,6 @@ name = { en = "Arioch", it = "Arioc" }
 sex = "male"
 roles = ["ruler"]
 refs = ["Gen 14:1"]
-importance = "minor"
 notes = "One of the four kings of Gen 14:1, 9. No other mention; no date is stated."
 
 [[people.periods]]
@@ -50,7 +48,6 @@ name = { en = "Chedorlaomer", it = "Chedorlaomer" }
 sex = "male"
 roles = ["ruler"]
 refs = ["Gen 14:1"]
-importance = "minor"
 notes = "King of Elam and leader of the four kings. The five kings served him 12 years and rebelled in the 13th; he came in the 14th (Gen 14:4-5). No other mention; no date is stated."
 
 [[people.periods]]
@@ -69,7 +66,6 @@ name = { en = "Tidal", it = "Tidal" }
 sex = "male"
 roles = ["ruler"]
 refs = ["Gen 14:1"]
-importance = "minor"
 notes = "One of the four kings of Gen 14:1, 9. No other mention; no date is stated."
 
 [[people.periods]]
@@ -88,7 +84,6 @@ name = { en = "Shemeber", it = "Semeber" }
 sex = "male"
 roles = ["ruler"]
 refs = ["Gen 14:2"]
-importance = "minor"
 notes = "King of Zeboiim, one of the five (Gen 14:2). No other mention; no date is stated."
 
 [[people.periods]]
@@ -107,7 +102,6 @@ name = { en = "Shinab", it = "Sinab" }
 sex = "male"
 roles = ["ruler"]
 refs = ["Gen 14:2"]
-importance = "minor"
 notes = "King of Admah, one of the five (Gen 14:2). No other mention; no date is stated."
 
 [[people.periods]]
@@ -126,7 +120,6 @@ name = { en = "Bera", it = "Bera" }
 sex = "male"
 roles = ["ruler"]
 refs = ["Gen 14:2"]
-importance = "minor"
 notes = "King of Sodom, one of the five (Gen 14:2). No other mention; no date is stated."
 
 [[people.periods]]
@@ -145,7 +138,6 @@ name = { en = "Birsha", it = "Birsa" }
 sex = "male"
 roles = ["ruler"]
 refs = ["Gen 14:2"]
-importance = "minor"
 notes = "King of Gomorrah, one of the five (Gen 14:2). No other mention; no date is stated."
 
 [[people.periods]]
@@ -164,7 +156,6 @@ name = { en = "Aner", it = "Aner" }
 sex = "male"
 relations = [{ person = "mamre", kind = "sibling" }]
 refs = ["Gen 14:13", "Gen 14:24"]
-importance = "minor"
 notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18), and Gen 14:13 calls those trees “the big trees of Mamre the Amorite”, so the verse connects the trees with the man; it does not say how the place got its name."
 
 [[people.periods]]
@@ -183,7 +174,6 @@ name = { en = "Eshcol", it = "Escol" }
 sex = "male"
 relations = [{ person = "mamre", kind = "sibling" }]
 refs = ["Gen 14:13", "Gen 14:24"]
-importance = "minor"
 notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18), and Gen 14:13 calls those trees “the big trees of Mamre the Amorite”, so the verse connects the trees with the man; it does not say how the place got its name."
 
 [[people.periods]]
@@ -202,7 +192,6 @@ name = { en = "Mamre", it = "Mamre" }
 sex = "male"
 relations = [{ person = "eshcol", kind = "sibling" }, { person = "aner", kind = "sibling" }]
 refs = ["Gen 14:13", "Gen 14:24"]
-importance = "minor"
 notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18), and Gen 14:13 calls those trees “the big trees of Mamre the Amorite”, so the verse connects the trees with the man; it does not say how the place got its name."
 
 [[people.periods]]
@@ -221,7 +210,6 @@ name = { en = "Eliezer", it = "Eliezer" }
 sex = "male"
 relations = [{ person = "abraham", kind = "servant", label = { en = "household member and presumed heir", it = "membro della casa e presunto erede" } }]
 refs = ["Gen 15:2-3"]
-importance = "minor"
 notes = "A man of Damascus in Abram’s household, whom Abram named as his heir while childless (Gen 15:2-3). it-1 “Abraham” calls him a house steward and tentatively takes the oldest servant sent to find a wife for Isaac (Gen 24:2) to be likely Eliezer; the verses do not name that servant, so only Gen 15 is used here. The year of that errand, about 1878 BCE, is a separate calculation: Isaac was 40 when he married (Gen 25:20; it-1 “Isaac”)."
 
 [[people.periods]]
@@ -239,7 +227,6 @@ id = "phicol"
 name = { en = "Phicol", it = "Ficol" }
 sex = "male"
 refs = ["Gen 21:22", "Gen 21:32", "Gen 26:26"]
-importance = "minor"
 notes = "Chief of the army of the Philistine king Abimelech (Gen 21:22, 32); a Phicol with the same title comes with Abimelech from Gerar to Isaac at Beer-sheba (Gen 26:23, 26). The text does not say whether it is the same man or the same Abimelech, so two separate windows are given."
 
 [[people.periods]]
@@ -266,7 +253,6 @@ id = "ahuzzath"
 name = { en = "Ahuzzath", it = "Auzat" }
 sex = "male"
 refs = ["Gen 26:26"]
-importance = "minor"
 notes = "Personal adviser of Abimelech of Gerar, who came with Phicol from Gerar to Isaac at Beer-sheba to make a covenant with him (Gen 26:23, 26-31)."
 
 [[people.periods]]
@@ -286,7 +272,6 @@ sex = "female"
 died = { between = ["1761 BCE", "1738 BCE"], confidence = "low", sources = "Gen 35:8" }
 relations = [{ person = "rebekah", kind = "servant", label = { en = "nurse", it = "balia" } }]
 refs = ["Gen 35:8"]
-importance = "minor"
 notes = "Rebekah’s nurse; she died and was buried below Bethel under an oak (Gen 35:8). Different from the judge Deborah (entry deborah). Gen 35:8 comes after Jacob’s return to Canaan and before Isaac’s death (Gen 35:28-29)."
 
 [[people.periods]]
@@ -305,7 +290,6 @@ name = { en = "Hirah", it = "Hira" }
 sex = "male"
 relations = [{ person = "judah-son-of-jacob", kind = "companion", label = { en = "friend", it = "amico" } }]
 refs = ["Gen 38:1", "Gen 38:12", "Gen 38:20"]
-importance = "minor"
 notes = "Adullamite, Judah’s companion and friend; Judah stayed near him and later sent him with the kid to find Tamar (Gen 38:1, 12, 20)."
 
 [[people.periods]]
@@ -326,7 +310,6 @@ parents = ["judah-son-of-jacob"]
 spouses = ["tamar-wife-of-er"]
 died = { year = "before 1728 BCE", confidence = "low", sources = "Gen 46:12" }
 refs = ["Gen 38:3", "Gen 46:12", "Gen 38:6-7"]
-importance = "minor"
 notes = "Judah’s firstborn; his wife was Tamar; Jehovah put him to death for being bad (Gen 38:3, 6-7). He died in Canaan (Gen 46:12). No year is stated."
 
 [[people.periods]]
@@ -346,7 +329,6 @@ sex = "male"
 parents = ["judah-son-of-jacob"]
 died = { year = "before 1728 BCE", confidence = "low", sources = "Gen 46:12" }
 refs = ["Gen 38:4", "Gen 46:12", "Gen 38:8-10"]
-importance = "minor"
 notes = "Judah’s second son; refused to raise offspring for his brother Er and was put to death by Jehovah (Gen 38:8-10). He died in Canaan (Gen 46:12). No year is stated."
 
 [[people.periods]]
@@ -365,7 +347,6 @@ name = { en = "Shelah", it = "Sela" }
 sex = "male"
 parents = ["judah-son-of-jacob"]
 refs = ["Gen 38:5", "Gen 46:12"]
-importance = "minor"
 notes = "Judah’s third son, born at Achzib; Tamar was not given to him (Gen 38:5, 11, 14). Listed among Judah’s sons in Gen 46:12. No year is stated."
 
 [[people.periods]]
@@ -384,7 +365,6 @@ name = { en = "Zerah", it = "Zera" }
 sex = "male"
 parents = ["judah-son-of-jacob", "tamar-wife-of-er"]
 refs = ["Gen 38:30", "Gen 46:12"]
-importance = "minor"
 notes = "Twin of Perez, born to Judah and Tamar, with the scarlet thread on his hand (Gen 38:27-30). Counted among Judah’s sons in Gen 46:12, so born before 1728 BCE. No year is stated."
 
 [[people.periods]]
@@ -403,7 +383,6 @@ name = { en = "Machir", it = "Machir" }
 sex = "male"
 parents = ["manasseh-son-of-joseph"]
 refs = ["Gen 50:23"]
-importance = "minor"
 notes = "Manasseh’s son; Joseph saw Machir’s sons born on his knees (Gen 50:23). Joseph died in 1657 BCE (Gen 50:26), so Machir’s sons were born by then; Machir was born after Manasseh (born 1737-1730 BCE, entry manasseh-son-of-joseph) and before 1657 BCE."
 
 [[people.periods]]

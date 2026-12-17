@@ -4,11 +4,7 @@
 //! estimate. To audit the scores, run the nwt_scores test with --nocapture.
 
 use super::Context;
-use crate::{
-   Diagnostic,
-   bible_ref::verse_id,
-   compiled::{Importance, VerseRange},
-};
+use crate::{Diagnostic, bible_ref::verse_id, compiled::VerseRange};
 use anyhow::{Context as _, ensure};
 use serde::Deserialize;
 use std::{
@@ -17,21 +13,6 @@ use std::{
    path::Path,
    sync::LazyLock,
 };
-
-// Inclusive minima for normal and major. The frequency drops by more than
-// half from five to six verses. Fifteen isolates the top 4.4% by verses alone.
-const THRESHOLDS: (usize, usize) = (6, 15);
-
-pub(super) fn importance(score: usize) -> Importance {
-   let (normal, major) = THRESHOLDS;
-   if score >= major {
-      Importance::Major
-   } else if score >= normal {
-      Importance::Normal
-   } else {
-      Importance::Minor
-   }
-}
 
 fn clean(text: &str) -> String {
    text.replace(['ʹ', '·'], "")
@@ -324,7 +305,10 @@ fn collective(word: &str, id: i32) -> bool {
 #[cfg(test)]
 mod tests {
    use super::*;
-   use crate::compile::{Set, with_context};
+   use crate::{
+      compile::{Set, density::importance, with_context},
+      compiled::Importance,
+   };
 
    fn sample(people: &str, verses: &[(i32, &str)]) -> BTreeMap<String, usize> {
       let mut corpus = Corpus::default();
@@ -429,15 +413,6 @@ mod tests {
    }
 
    #[test]
-   fn thresholds_are_inclusive() {
-      assert_eq!(importance(0), Importance::Minor);
-      assert_eq!(importance(5), Importance::Minor);
-      assert_eq!(importance(6), Importance::Normal);
-      assert_eq!(importance(14), Importance::Normal);
-      assert_eq!(importance(15), Importance::Major);
-   }
-
-   #[test]
    fn nwt_distinct_verses_before_attribution() {
       let corpus = NWT.as_ref().unwrap();
       for (word, expected) in [
@@ -470,18 +445,20 @@ mod tests {
          }
          for (id, expected) in [
             ("david", 899),
+            ("jesus-called-justus", 1),
+            ("jesus-son-of-eliezer", 1),
             ("isaiah", 55),
             ("boaz", 26),
             ("naomi", 22),
             ("absalom", 92),
-            ("peter", 160),
+            ("peter", 173),
             ("daniel", 65),
-            ("mary-mother-of-jesus", 16),
-            ("mary-magdalene", 11),
-            ("mary-of-bethany", 10),
+            ("mary-mother-of-jesus", 19),
+            ("mary-magdalene", 13),
+            ("mary-of-bethany", 11),
             ("mary-of-rome", 1),
-            ("saul", 246),
-            ("zechariah-father-of-john", 8),
+            ("saul", 324),
+            ("zechariah-father-of-john", 9),
             ("eliakim-son-of-hilkiah", 4),
             ("judah-son-of-jacob", 23),
             ("benjamin", 15),
@@ -489,6 +466,32 @@ mod tests {
             ("so-king-of-egypt", 1),
          ] {
             assert_eq!(scores[id], expected, "{id}");
+         }
+         for (id, minimum) in [
+            ("jesus", 850),
+            ("apostle-john", 25),
+            ("james-son-of-zebedee", 15),
+            ("john-the-baptist", 50),
+            ("herod-antipas", 24),
+            ("james-brother-of-jesus", 10),
+            ("james-son-of-alphaeus", 7),
+            ("jonah-father-of-peter", 5),
+            ("joseph", 155),
+            ("joseph-husband-of-mary", 14),
+            ("joseph-of-arimathea", 6),
+            ("judas-iscariot", 23),
+            ("jude-brother-of-jesus", 3),
+            ("mark", 7),
+            ("mary-mother-of-james-and-joses", 8),
+            ("paul", 176),
+            ("philip-apostle", 15),
+            ("philip-brother-of-herod", 2),
+            ("simon-tanner", 4),
+            ("simon-the-cananaean", 4),
+            ("thaddaeus", 5),
+            ("zechariah", 6),
+         ] {
+            assert!(scores[id] >= minimum, "{id}: {}", scores[id]);
          }
          for id in ["david", "peter", "daniel", "isaiah", "mary-mother-of-jesus"] {
             assert_eq!(importance(scores[id]), Importance::Major, "{id}");

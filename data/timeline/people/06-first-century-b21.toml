@@ -7,7 +7,6 @@ id = "narcissus"
 name = { en = "Narcissus", it = "Narcisso" }
 sex = "male"
 notes = "No period is written: the verse greets his household at Rome (c. 56 CE, when Romans was written), not him, so it does not show where or whether he lived then."
-importance = "minor"
 refs = ["Rom 16:11"]
 confidence = "high"
 sources = ["Rom 16:11", "Rom 1:7"]
@@ -16,7 +15,6 @@ sources = ["Rom 16:11", "Rom 1:7"]
 id = "persis"
 name = { en = "Persis", it = "Perside" }
 sex = "female"
-importance = "minor"
 refs = ["Rom 16:12"]
 confidence = "high"
 sources = ["Rom 16:12", "Rom 1:7"]
@@ -34,7 +32,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "tryphaena"
 name = { en = "Tryphaena", it = "Trifena" }
 sex = "female"
-importance = "minor"
 refs = ["Rom 16:12"]
 confidence = "high"
 sources = ["Rom 16:12", "Rom 1:7"]
@@ -52,7 +49,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "tryphosa"
 name = { en = "Tryphosa", it = "Trifosa" }
 sex = "female"
-importance = "minor"
 refs = ["Rom 16:12"]
 confidence = "high"
 sources = ["Rom 16:12", "Rom 1:7"]
@@ -70,7 +66,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "asyncritus"
 name = { en = "Asyncritus", it = "Asincrito" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:14"]
 confidence = "high"
 sources = ["Rom 16:14", "Rom 1:7"]
@@ -88,7 +83,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "phlegon"
 name = { en = "Phlegon", it = "Flegonte" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:14"]
 confidence = "high"
 sources = ["Rom 16:14", "Rom 1:7"]
@@ -106,7 +100,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "hermes"
 name = { en = "Hermes", it = "Erme" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:14"]
 confidence = "high"
 sources = ["Rom 16:14", "Rom 1:7"]
@@ -124,7 +117,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "patrobas"
 name = { en = "Patrobas", it = "Patroba" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:14"]
 confidence = "high"
 sources = ["Rom 16:14", "Rom 1:7"]
@@ -142,7 +134,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "hermas"
 name = { en = "Hermas", it = "Erma" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:14"]
 confidence = "high"
 sources = ["Rom 16:14", "Rom 1:7"]
@@ -160,7 +151,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "julia"
 name = { en = "Julia", it = "Giulia" }
 sex = "female"
-importance = "minor"
 refs = ["Rom 16:15"]
 confidence = "high"
 sources = ["Rom 16:15", "Rom 1:7"]
@@ -178,7 +168,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "nereus"
 name = { en = "Nereus", it = "Nereo" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:15"]
 confidence = "high"
 sources = ["Rom 16:15", "Rom 1:7"]
@@ -195,7 +184,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 [[people]]
 id = "olympas"
 name = { en = "Olympas", it = "Olimpa" }
-importance = "minor"
 refs = ["Rom 16:15"]
 confidence = "high"
 sources = ["Rom 16:15", "Rom 1:7"]
@@ -213,7 +201,6 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 id = "philologus"
 name = { en = "Philologus", it = "Filologo" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:15"]
 confidence = "high"
 sources = ["Rom 16:15", "Rom 1:7"]
@@ -232,7 +219,6 @@ id = "sosipater"
 name = { en = "Sosipater", it = "Sosipatro" }
 sex = "male"
 relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
-importance = "minor"
 refs = ["Rom 16:21"]
 confidence = "high"
 sources = ["Rom 16:21"]
@@ -251,7 +237,6 @@ notes = "Window: Romans was written at Corinth c. 56 CE (writing entry romans: p
 id = "gaius-of-corinth"
 name = { en = "Gaius (host of the congregation)", it = "Gaio (ospita la congregazione)" }
 sex = "male"
-importance = "minor"
 refs = ["Rom 16:23", "1 Cor 1:14"]
 confidence = "high"
 sources = ["Rom 16:23", "1 Cor 1:14", { cite = "it-1 “Gaius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001592" }]
@@ -270,7 +255,6 @@ notes = "Window: Romans was written at Corinth c. 56 CE (writing entry romans: p
 id = "chloe"
 name = { en = "Chloe", it = "Cloe" }
 sex = "female"
-importance = "minor"
 refs = ["1 Cor 1:11"]
 confidence = "high"
 sources = ["1 Cor 1:11"]
@@ -289,7 +273,6 @@ notes = "Window: 1 Corinthians was written c. 55 CE (writing entry 1-corinthians
 id = "stephanas"
 name = { en = "Stephanas", it = "Stefana" }
 sex = "male"
-importance = "minor"
 refs = ["1 Cor 1:16", "1 Cor 16:15", "1 Cor 16:17"]
 confidence = "high"
 sources = ["1 Cor 16:15-17"]
@@ -308,7 +291,6 @@ notes = "Window: 1 Corinthians was written at Ephesus c. 55 CE (writing entry 1-
 id = "achaicus"
 name = { en = "Achaicus", it = "Acaico" }
 sex = "male"
-importance = "minor"
 refs = ["1 Cor 16:17"]
 confidence = "high"
 sources = ["1 Cor 16:17"]
@@ -326,7 +308,6 @@ notes = "Window: 1 Corinthians was written at Ephesus c. 55 CE (writing entry 1-
 id = "fortunatus"
 name = { en = "Fortunatus", it = "Fortunato" }
 sex = "male"
-importance = "minor"
 refs = ["1 Cor 16:17"]
 confidence = "high"
 sources = ["1 Cor 16:17"]
@@ -372,7 +353,6 @@ notes = "The study Bible dates Aretas IV’s rule and locates his capital Petra 
 id = "epaphroditus"
 name = { en = "Epaphroditus", it = "Epafrodito" }
 sex = "male"
-importance = "minor"
 refs = ["Phil 2:25", "Phil 4:18"]
 confidence = "high"
 sources = ["Phil 2:25", { cite = "it-1 “Epaphroditus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001380" }]
@@ -391,7 +371,6 @@ notes = "The article gives Rome, c. 59-61 CE (Php 2:25; 4:18) as place and time;
 id = "euodia"
 name = { en = "Euodia", it = "Evodia" }
 sex = "female"
-importance = "minor"
 refs = ["Phil 4:2"]
 confidence = "high"
 sources = ["Phil 4:2"]
@@ -409,7 +388,6 @@ notes = "Window: Philippians was written between 60 and 61 CE (writing entry phi
 id = "syntyche"
 name = { en = "Syntyche", it = "Sintiche" }
 sex = "female"
-importance = "minor"
 refs = ["Phil 4:2"]
 confidence = "high"
 sources = ["Phil 4:2"]
@@ -427,7 +405,6 @@ notes = "Window: Philippians was written between 60 and 61 CE (writing entry phi
 id = "clement"
 name = { en = "Clement", it = "Clemente" }
 sex = "male"
-importance = "minor"
 refs = ["Phil 4:3"]
 confidence = "medium"
 sources = ["Phil 4:3", { cite = "it-1 “Clement”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000991" }]
@@ -446,7 +423,6 @@ notes = "Window: Philippians was written between 60 and 61 CE (writing entry phi
 id = "epaphras"
 name = { en = "Epaphras", it = "Epafra" }
 sex = "male"
-importance = "minor"
 refs = ["Col 1:7", "Col 4:12", "Phlm 23"]
 confidence = "medium"
 sources = ["Col 1:7", { cite = "it-1 “Epaphras”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001379" }]
@@ -465,7 +441,6 @@ notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Ro
 id = "onesimus"
 name = { en = "Onesimus", it = "Onesimo" }
 sex = "male"
-importance = "minor"
 refs = ["Col 4:9", "Phlm 10"]
 confidence = "medium"
 sources = ["Col 4:9", { cite = "it-2 “Onesimus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003328" }]
@@ -484,7 +459,6 @@ notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Ro
 id = "jesus-called-justus"
 name = { en = "Jesus (called Justus)", it = "Gesù (chiamato Giusto)" }
 sex = "male"
-importance = "minor"
 refs = ["Col 4:11"]
 confidence = "high"
 sources = ["Col 4:11"]
@@ -502,7 +476,6 @@ notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Ro
 id = "demas"
 name = { en = "Demas", it = "Dema" }
 sex = "male"
-importance = "minor"
 refs = ["Col 4:14", "Phlm 24", "2 Tim 4:10"]
 confidence = "medium"
 sources = ["Col 4:14", "2 Tim 4:10", { cite = "it-1 “Demas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001151" }]
@@ -530,7 +503,6 @@ notes = "Window: 2 Timothy was written c. 65 CE (writing entry 2-timothy); 2 Tim
 id = "nympha"
 name = { en = "Nympha", it = "Ninfa" }
 sex = "female"
-importance = "minor"
 refs = ["Col 4:15"]
 confidence = "high"
 sources = ["Col 4:15"]
@@ -549,7 +521,6 @@ notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Ro
 id = "archippus"
 name = { en = "Archippus", it = "Archippo" }
 sex = "male"
-importance = "minor"
 refs = ["Col 4:17", "Phlm 2"]
 confidence = "high"
 sources = ["Col 4:17", "Phlm 2"]
@@ -567,7 +538,6 @@ notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Ro
 id = "philemon"
 name = { en = "Philemon", it = "Filemone" }
 sex = "male"
-importance = "minor"
 refs = ["Phlm 1"]
 confidence = "medium"
 sources = ["Phlm 1", { cite = "it-2 “Philemon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003463" }]
@@ -586,7 +556,6 @@ notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Ro
 id = "apphia"
 name = { en = "Apphia", it = "Affia" }
 sex = "female"
-importance = "minor"
 refs = ["Phlm 2"]
 confidence = "high"
 sources = ["Phlm 2"]
@@ -605,7 +574,6 @@ notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Ro
 id = "hymenaeus"
 name = { en = "Hymenaeus", it = "Imeneo" }
 sex = "male"
-importance = "minor"
 refs = ["1 Tim 1:20", "2 Tim 2:17"]
 confidence = "high"
 sources = ["1 Tim 1:20", "2 Tim 2:17"]
@@ -633,7 +601,6 @@ notes = "Window: 2 Timothy was written c. 65 CE (writing entry 2-timothy). The v
 id = "alexander-handed-over-to-satan"
 name = { en = "Alexander (handed over to Satan)", it = "Alessandro (consegnato a Satana)" }
 sex = "male"
-importance = "minor"
 refs = ["1 Tim 1:20"]
 confidence = "high"
 sources = ["1 Tim 1:20"]
@@ -652,7 +619,6 @@ notes = "Window: 1 Timothy was written between 61 and 64 CE (writing entry 1-tim
 id = "eunice"
 name = { en = "Eunice", it = "Eunice" }
 sex = "female"
-importance = "minor"
 refs = ["2 Tim 1:5"]
 confidence = "high"
 sources = ["2 Tim 1:5"]
@@ -671,7 +637,6 @@ notes = "Window: entry timothy has Timothy joining Paul at Lystra c. 49-c. 50 CE
 id = "lois"
 name = { en = "Lois", it = "Loide" }
 sex = "female"
-importance = "minor"
 refs = ["2 Tim 1:5"]
 confidence = "high"
 sources = ["2 Tim 1:5"]
@@ -690,7 +655,6 @@ notes = "Window: 2 Timothy was written c. 65 CE (writing entry 2-timothy) and sp
 id = "hermogenes"
 name = { en = "Hermogenes", it = "Ermogene" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 1:15"]
 confidence = "high"
 sources = ["2 Tim 1:15"]
@@ -708,7 +672,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "phygelus"
 name = { en = "Phygelus", it = "Figello" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 1:15"]
 confidence = "high"
 sources = ["2 Tim 1:15"]
@@ -726,7 +689,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "onesiphorus"
 name = { en = "Onesiphorus", it = "Onesiforo" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 1:16-18"]
 confidence = "high"
 sources = ["2 Tim 1:16-18"]
@@ -745,7 +707,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "philetus"
 name = { en = "Philetus", it = "Fileto" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 2:17"]
 confidence = "high"
 sources = ["2 Tim 2:17"]
@@ -763,7 +724,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "jannes"
 name = { en = "Jannes", it = "Ianne" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 3:8"]
 confidence = "medium"
 sources = ["2 Tim 3:8", { cite = "it-1 “Jannes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002321" }]
@@ -782,7 +742,6 @@ notes = "Window: entry ten-plagues (1514-1513 BCE), the time of Moses’ confron
 id = "jambres"
 name = { en = "Jambres", it = "Iambre" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 3:8"]
 confidence = "medium"
 sources = ["2 Tim 3:8", { cite = "it-1 “Jannes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002321" }]
@@ -801,7 +760,6 @@ notes = "Window: entry ten-plagues (1514-1513 BCE), the time of Moses’ confron
 id = "crescens"
 name = { en = "Crescens", it = "Crescente" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 4:10"]
 confidence = "high"
 sources = ["2 Tim 4:10"]
@@ -819,7 +777,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "carpus"
 name = { en = "Carpus", it = "Carpo" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 4:13"]
 confidence = "high"
 sources = ["2 Tim 4:13"]
@@ -837,7 +794,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "alexander-coppersmith"
 name = { en = "Alexander (the coppersmith)", it = "Alessandro (il ramaio)" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 4:14"]
 confidence = "high"
 sources = ["2 Tim 4:14"]
@@ -856,7 +812,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "claudia"
 name = { en = "Claudia", it = "Claudia" }
 sex = "female"
-importance = "minor"
 refs = ["2 Tim 4:21"]
 confidence = "high"
 sources = ["2 Tim 4:21"]
@@ -874,7 +829,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "eubulus"
 name = { en = "Eubulus", it = "Eubulo" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 4:21"]
 confidence = "high"
 sources = ["2 Tim 4:21"]
@@ -892,7 +846,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "pudens"
 name = { en = "Pudens", it = "Pudente" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 4:21"]
 confidence = "high"
 sources = ["2 Tim 4:21"]
@@ -910,7 +863,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "linus"
 name = { en = "Linus", it = "Lino" }
 sex = "male"
-importance = "minor"
 refs = ["2 Tim 4:21"]
 confidence = "high"
 sources = ["2 Tim 4:21"]
@@ -928,7 +880,6 @@ notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy
 id = "artemas"
 name = { en = "Artemas", it = "Artema" }
 sex = "male"
-importance = "minor"
 refs = ["Titus 3:12"]
 confidence = "high"
 sources = ["Titus 3:12"]
@@ -946,7 +897,6 @@ notes = "Window: Titus was written between 61 and 64 CE (writing entry titus). T
 id = "zenas"
 name = { en = "Zenas", it = "Zena" }
 sex = "male"
-importance = "minor"
 refs = ["Titus 3:13"]
 confidence = "high"
 sources = ["Titus 3:13"]
@@ -965,7 +915,6 @@ notes = "Window: Titus was written between 61 and 64 CE (writing entry titus). T
 id = "diotrephes"
 name = { en = "Diotrephes", it = "Diotrefe" }
 sex = "male"
-importance = "minor"
 refs = ["3 John 9"]
 confidence = "medium"
 sources = ["3 John 9-10", { cite = "it-1 “Diotrephes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001185" }]
@@ -984,7 +933,6 @@ notes = "Window: 3 John was written c. 98 CE (writing entry 3-john). Neither the
 id = "demetrius-3-john"
 name = { en = "Demetrius (3 John)", it = "Demetrio (3 Giovanni)" }
 sex = "male"
-importance = "minor"
 refs = ["3 John 12"]
 confidence = "high"
 sources = ["3 John 12"]

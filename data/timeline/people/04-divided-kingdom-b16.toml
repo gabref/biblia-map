@@ -13,7 +13,6 @@ sex = "male"
 parents = ["kolaiah-father-false-prophet"]
 region = "babylonia"
 refs = ["Jer 29:21"]
-importance = "minor"
 tags = ["false-prophet"]
 confidence = "high"
 sources = ["Jer 29:21"]
@@ -34,7 +33,6 @@ name = { en = "Zedekiah (son of Maaseiah)", it = "Sedechia (figlio di Maaseia)" 
 sex = "male"
 region = "babylonia"
 refs = ["Jer 29:21"]
-importance = "minor"
 tags = ["false-prophet"]
 confidence = "high"
 sources = ["Jer 29:21"]
@@ -55,7 +53,6 @@ name = { en = "Shemaiah (of Nehelam)", it = "Semaia (di Neelam)" }
 sex = "male"
 region = "babylonia"
 refs = ["Jer 29:24", "Jer 29:31-32"]
-importance = "minor"
 tags = ["false-prophet"]
 confidence = "high"
 sources = ["Jer 29:24", "Jer 29:25-32"]
@@ -77,7 +74,6 @@ sex = "male"
 roles = ["priest"]
 region = "judah"
 refs = ["Jer 29:26"]
-importance = "minor"
 tags = ["priest"]
 confidence = "high"
 sources = ["Jer 29:26", { cite = "it-1 “Jehoiada”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
@@ -99,7 +95,6 @@ sex = "male"
 relations = [{ person = "jeremiah", kind = "relative", label = { en = "Cousin", it = "Cugino" } }]
 region = "judah"
 refs = ["Jer 32:7-12"]
-importance = "minor"
 tags = ["relative-of-jeremiah"]
 confidence = "high"
 sources = ["Jer 32:7-12"]
@@ -122,7 +117,6 @@ ancestors = [{ person = "jehonadab-son-of-rechab", refs = "Jer 35:3-6" }]
 parents = ["jeremiah-father-of-jaazaniah"]
 region = "judah"
 refs = ["Jer 35:3"]
-importance = "minor"
 tags = ["rechabite-house"]
 confidence = "high"
 sources = ["Jer 35:3", "Jer 35:6", { cite = "it-1 “Iaazania”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002264" }]
@@ -144,7 +138,6 @@ sex = "male"
 parents = ["shallum-father-doorkeeper-maaseiah"]
 region = "judah"
 refs = ["Jer 35:4"]
-importance = "minor"
 tags = ["temple"]
 confidence = "high"
 sources = ["Jer 35:4"]
@@ -166,7 +159,6 @@ sex = "male"
 parents = ["shaphan"]
 region = "judah"
 refs = ["Jer 36:10", "Jer 36:12", "Jer 36:25", "2 Ki 22:3"]
-importance = "minor"
 tags = ["prince"]
 confidence = "high"
 sources = ["Jer 36:10", "Jer 36:12", "Jer 36:25", "2 Ki 22:3", { cite = "it-2 “Safan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003949" }]
@@ -188,7 +180,6 @@ sex = "male"
 parents = ["gemariah-son-of-shaphan"]
 region = "judah"
 refs = ["Jer 36:11-13"]
-importance = "minor"
 confidence = "high"
 sources = ["Jer 36:11-13"]
 notes = "Heard the words of the scroll and reported them to the princes in the secretary's chamber (Jer 36:11-13). Son of Gemariah son of Shaphan."
@@ -209,7 +200,6 @@ sex = "male"
 parents = ["shemaiah-father-prince-delaiah"]
 region = "judah"
 refs = ["Jer 36:12", "Jer 36:25"]
-importance = "minor"
 tags = ["prince"]
 confidence = "high"
 sources = ["Jer 36:12", "Jer 36:25"]
@@ -230,7 +220,6 @@ name = { en = "Elishama (the secretary)", it = "Elisama (il segretario)" }
 sex = "male"
 region = "judah"
 refs = ["Jer 36:12", "Jer 36:20-21"]
-importance = "minor"
 tags = ["prince", "scribe"]
 confidence = "high"
 sources = ["Jer 36:12", "Jer 36:20-21"]
@@ -251,7 +240,6 @@ name = { en = "Zedekiah (son of Hananiah)", it = "Sedechia (figlio di Hanania)" 
 sex = "male"
 region = "judah"
 refs = ["Jer 36:12"]
-importance = "minor"
 tags = ["prince"]
 confidence = "high"
 sources = ["Jer 36:12"]
@@ -273,7 +261,6 @@ sex = "male"
 parents = ["nethaniah-father-of-jehudi"]
 region = "judah"
 refs = ["Jer 36:14", "Jer 36:21-23"]
-importance = "minor"
 tags = ["official"]
 confidence = "high"
 sources = ["Jer 36:14", "Jer 36:21-23"]
@@ -294,7 +281,6 @@ name = { en = "Jerahmeel (son of the king)", it = "Ierameel (figlio del re)" }
 sex = "male"
 region = "judah"
 refs = ["Jer 36:26"]
-importance = "minor"
 tags = ["king-family"]
 confidence = "high"
 sources = ["Jer 36:26"]
@@ -316,7 +302,6 @@ sex = "male"
 parents = ["azriel-father-of-seraiah"]
 region = "judah"
 refs = ["Jer 36:26"]
-importance = "minor"
 confidence = "high"
 sources = ["Jer 36:26"]
 notes = "Ordered by the king to seize Baruch and Jeremiah, but Jehovah hid them (Jer 36:26). Not Seraiah son of Neriah, nor the chief priest Seraiah."
@@ -337,7 +322,6 @@ sex = "male"
 parents = ["abdeel"]
 region = "judah"
 refs = ["Jer 36:26"]
-importance = "minor"
 confidence = "high"
 sources = ["Jer 36:26"]
 notes = "Ordered by the king to seize Baruch and Jeremiah, but Jehovah hid them (Jer 36:26)."
@@ -359,7 +343,6 @@ aliases = ["Jucal", "Iucal"]
 parents = ["shelemiah-father-of-jehucal"]
 region = "judah"
 refs = ["Jer 37:3", "Jer 38:1"]
-importance = "minor"
 tags = ["official"]
 confidence = "high"
 sources = ["Jer 37:3", "Jer 38:1"]
@@ -381,7 +364,6 @@ sex = "male"
 ancestors = [{ person = "hananiah-grandfather-irijah", refs = "Jer 37:13" }]
 region = "judah"
 refs = ["Jer 37:13-14"]
-importance = "minor"
 tags = ["official"]
 confidence = "high"
 sources = ["Jer 37:13-14"]
@@ -402,7 +384,6 @@ name = { en = "Jehonathan (the secretary)", it = "Ieonatan (il segretario)" }
 sex = "male"
 region = "judah"
 refs = ["Jer 37:15", "Jer 37:20"]
-importance = "minor"
 tags = ["scribe"]
 confidence = "high"
 sources = ["Jer 37:15", "Jer 37:20"]
@@ -424,7 +405,6 @@ sex = "male"
 parents = ["pashhur-father-prince-gedaliah"]
 region = "judah"
 refs = ["Jer 38:1", "Jer 38:4"]
-importance = "minor"
 confidence = "high"
 sources = ["Jer 38:1", "Jer 38:4", { cite = "it-1 “Ghedalia”, no. 3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001632" }]
 notes = "One of four men who heard Jeremiah telling the people to surrender to the Chaldeans (Jer 38:1-3); the princes then asked the king to put Jeremiah to death (Jer 38:4). Insight (it-1 “Ghedalia”, no. 3) calls him one of the princes of Jerusalem; Jer 38:4 gives “the princes” as the ones who then spoke to the king. Not Gedaliah son of Ahikam."
@@ -445,7 +425,6 @@ sex = "male"
 parents = ["mattan-father-of-shephatiah"]
 region = "judah"
 refs = ["Jer 38:1", "Jer 38:4"]
-importance = "minor"
 confidence = "high"
 sources = ["Jer 38:1", "Jer 38:4"]
 notes = "One of four men who heard Jeremiah telling the people to surrender (Jer 38:1-3). Jer 38:4 then has “the princes” say to the king that Jeremiah should be put to death; read with Insight (it-1 “Ghedalia”, no. 3), which calls his fellow hearer Gedaliah a prince, the four men are taken as among the princes (the verses do not name them so)."
@@ -465,7 +444,6 @@ name = { en = "Malchijah (son of the king)", it = "Malchia (figlio del re)" }
 sex = "male"
 region = "judah"
 refs = ["Jer 38:6"]
-importance = "minor"
 tags = ["king-family"]
 confidence = "high"
 sources = ["Jer 38:6"]
@@ -486,7 +464,6 @@ name = { en = "Nebo-sarsechim", it = "Nebo-Sarsechim" }
 sex = "male"
 region = "babylonia"
 refs = ["Jer 39:3"]
-importance = "minor"
 tags = ["babylonian-official"]
 confidence = "high"
 sources = ["Jer 39:3"]
@@ -507,7 +484,6 @@ name = { en = "Nergal-sharezer (the Samgar)", it = "Nergàl-Sarèzer (il samgàr
 sex = "male"
 region = "babylonia"
 refs = ["Jer 39:3"]
-importance = "minor"
 tags = ["babylonian-official"]
 confidence = "high"
 sources = ["Jer 39:3", { cite = "it-2 “Nergal-sharezer”, no. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003229" }]
@@ -528,7 +504,6 @@ name = { en = "Nergal-sharezer (the Rabmag)", it = "Nergàl-Sarèzer (il rabmàg
 sex = "male"
 region = "babylonia"
 refs = ["Jer 39:3", "Jer 39:13"]
-importance = "minor"
 tags = ["babylonian-official"]
 confidence = "high"
 sources = ["Jer 39:3", "Jer 39:13", { cite = "it-2 “Nergal-sharezer”, no. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003229" }]
@@ -549,7 +524,6 @@ name = { en = "Nebushazban", it = "Nebusazban" }
 sex = "male"
 region = "babylonia"
 refs = ["Jer 39:13"]
-importance = "minor"
 tags = ["babylonian-official"]
 confidence = "high"
 sources = ["Jer 39:13"]

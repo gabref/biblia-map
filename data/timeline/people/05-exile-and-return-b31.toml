@@ -5,7 +5,6 @@ id = "athaiah"
 name = { en = "Athaiah", it = "Ataia" }
 sex = "male"
 ancestors = [{ person = "perez", refs = "Neh 11:4" }]
-importance = "minor"
 refs = ["Neh 11:4"]
 tags = ["jerusalem-resident", "judah"]
 confidence = "high"
@@ -27,7 +26,6 @@ id = "maaseiah-son-of-baruch"
 name = { en = "Maaseiah (son of Baruch)", it = "Maaseia (figlio di Baruc)" }
 sex = "male"
 ancestors = [{ person = "shelah-son-of-judah", refs = "Neh 11:5" }]
-importance = "minor"
 refs = ["Neh 11:5"]
 tags = ["jerusalem-resident", "judah"]
 confidence = "high"
@@ -48,7 +46,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "gabbai"
 name = { en = "Gabbai", it = "Gabbai" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:8"]
 tags = ["jerusalem-resident", "benjamin"]
 confidence = "high"
@@ -69,7 +66,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "sallai-benjamite-lived-jerusalem"
 name = { en = "Sallai (of Benjamin)", it = "Sallai (di Beniamino)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:8"]
 tags = ["jerusalem-resident", "benjamin"]
 confidence = "high"
@@ -90,7 +86,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "joel-son-of-zichri"
 name = { en = "Joel (son of Zichri)", it = "Gioele (figlio di Zicri)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:9"]
 tags = ["jerusalem-resident", "benjamin"]
 confidence = "high"
@@ -113,7 +108,6 @@ name = { en = "Amashsai", it = "Amassai" }
 sex = "male"
 ancestors = [{ person = "immer-priest-of-1-chr-9", refs = "Neh 11:13" }]
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 11:13"]
 tags = ["jerusalem-resident", "priestly-house"]
 confidence = "high"
@@ -134,7 +128,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "zabdiel-overseer-of-the-128"
 name = { en = "Zabdiel", it = "Zabdiel" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:14"]
 tags = ["jerusalem-resident"]
 confidence = "high"
@@ -155,7 +148,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "bakbukiah"
 name = { en = "Bakbukiah", it = "Bacbuchia" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:17"]
 tags = ["jerusalem-resident", "levite"]
 confidence = "high"
@@ -176,7 +168,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "gishpa"
 name = { en = "Gishpa", it = "Ghispa" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:21"]
 tags = ["jerusalem-resident", "temple-servants"]
 confidence = "high"
@@ -198,7 +189,6 @@ id = "uzzi-son-of-bani"
 name = { en = "Uzzi (son of Bani)", it = "Uzzi (figlio di Bani)" }
 sex = "male"
 ancestors = [{ person = "asaph", refs = "Neh 11:22" }]
-importance = "minor"
 refs = ["Neh 11:22"]
 tags = ["jerusalem-resident", "levite", "singer"]
 confidence = "high"
@@ -220,7 +210,6 @@ id = "pethahiah-son-of-meshezabel"
 name = { en = "Pethahiah (son of Meshezabel)", it = "Petaia (figlio di Mesezabel)" }
 sex = "male"
 ancestors = [{ person = "zerah-son-of-judah", refs = "Neh 11:24" }]
-importance = "minor"
 refs = ["Neh 11:24"]
 tags = ["judah", "jerusalem-resident"]
 confidence = "high"

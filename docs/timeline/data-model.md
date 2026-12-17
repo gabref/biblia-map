@@ -315,7 +315,7 @@ never prose from jw.org publications. `notes` are for your own words.
 | Field | Values | Meaning |
 | --- | --- | --- |
 | `scope` | `"bible"` (default) \| `"world"` | `world` = secular history, drawn on the World lane: empires, their rulers, events the Bible does not narrate. A file can set `scope = "world"` under `[defaults]`. |
-| `importance` | `"major"` \| `"normal"` (default) \| `"minor"` | Level of detail: `major` stays visible when the whole axis is on screen, `minor` appears only when zoomed in. Use `major` sparingly (anchor events, the best-known people). Prophecies, places, journeys and territories take `importance` too. |
+| `importance` | `"major"` \| `"normal"` (default) \| `"minor"` | Level of detail: `major` stays visible when the whole axis is on screen, `minor` appears only when zoomed in. Use `major` sparingly for anchor events. People reject this field. Their [importance](importance.md) comes from named verses and article length. Prophecies, places, journeys and territories take `importance` too. |
 
 ### Colour
 
@@ -673,7 +673,7 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | `refs` | | refs | Main passages. |
 | `passages` | | list | Verses that mention the person or record their words. See [Passages](#passages). |
 | `tags` | | list | Free, kebab-case: `patriarch`, `prophet`, `apostle`, `writer`… |
-| `scope`, `importance` | | | `scope = "world"` for rulers known only from secular history. |
+| `scope` | | | `scope = "world"` for rulers known only from secular history. |
 | `confidence`, `sources`, `notes` | | | |
 
 Parent and ancestor labels are currently parsed and validated only. The planned compile step

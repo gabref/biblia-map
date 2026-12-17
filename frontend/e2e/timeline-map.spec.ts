@@ -313,15 +313,19 @@ test('real data: the picker groups people by attributed verses and keeps Marys s
    const picker = page.getByRole('dialog', { name: 'Choose the people to show' });
    const main = picker.getByRole('region', { name: 'Main', exact: true });
    const secondary = picker.getByRole('region', { name: 'Secondary', exact: true });
-   await expect(main.getByRole('checkbox')).toHaveCount(151);
+   await expect(main.getByRole('checkbox')).toHaveCount(154);
    await expect(secondary.getByRole('checkbox')).toHaveCount(177);
    for (const name of ['David', 'Peter', 'Daniel', 'Isaiah', 'Mary', 'Boaz', 'Nehemiah']) {
       await expect(main.getByRole('checkbox', { name: new RegExp('^' + name + '\\b') })).toBeChecked();
    }
+   for (const name of ['James (son of Zebedee)', 'Joseph (Mary’s husband)', 'Philip (apostle)']) {
+      await expect(main.getByRole('checkbox', { name })).toBeChecked();
+   }
    await picker.getByRole('button', { name: 'Main only' }).click();
    await picker.getByRole('searchbox').fill('Mary');
-   await expect(main.getByRole('checkbox')).toHaveCount(1);
-   await expect(main.getByRole('checkbox')).toBeChecked();
+   await expect(main.getByRole('checkbox')).toHaveCount(2);
+   await expect(main.getByRole('checkbox', { name: /^Mary\b/ })).toBeChecked();
+   await expect(main.getByRole('checkbox', { name: /Joseph .*Mary/ })).toBeChecked();
    await expect(secondary.getByRole('checkbox', { name: /^Mary Magdalene/ })).not.toBeChecked();
-   await expect(secondary.getByRole('checkbox', { name: /^Mary / })).toHaveCount(2);
+   await expect(secondary.getByRole('checkbox', { name: /^Mary\b/ })).toHaveCount(3);
 });

@@ -119,7 +119,7 @@ fn person(ctx: &Context, p: &raw::Person, defaults: &raw::Defaults, score: usize
       aliases: p.aliases.0.clone(),
       sex: p.sex,
       scope: p.scope.or(defaults.scope).unwrap_or_default(),
-      importance: super::mentions::importance(score),
+      importance: super::density::importance(score),
       roles: p.roles.clone(),
       color: person_color(&p.roles),
       born: p.born.as_ref().and_then(|d| ctx.instant(d)),

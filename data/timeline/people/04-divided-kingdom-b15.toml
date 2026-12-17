@@ -12,7 +12,6 @@ sex = "male"
 ancestors = [{ person = "asaph", refs = "2 Chr 29:13" }]
 region = "judah"
 refs = ["2 Chr 29:13"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
@@ -34,7 +33,6 @@ sex = "male"
 ancestors = [{ person = "heman", refs = "2 Chr 29:14" }]
 region = "judah"
 refs = ["2 Chr 29:14"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
@@ -56,7 +54,6 @@ sex = "male"
 ancestors = [{ person = "heman", refs = "2 Chr 29:14" }]
 region = "judah"
 refs = ["2 Chr 29:14"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
@@ -78,7 +75,6 @@ sex = "male"
 ancestors = [{ person = "jeduthun", refs = "2 Chr 29:14" }]
 region = "judah"
 refs = ["2 Chr 29:14"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
@@ -100,7 +96,6 @@ sex = "male"
 ancestors = [{ person = "jeduthun", refs = "2 Chr 29:14" }]
 region = "judah"
 refs = ["2 Chr 29:14"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
@@ -122,7 +117,6 @@ sex = "male"
 roles = ["priest"]
 region = "judah"
 refs = ["2 Chr 31:10"]
-importance = "minor"
 tags = ["priest"]
 confidence = "high"
 sources = ["2 Chr 31:10"]
@@ -143,7 +137,6 @@ name = { en = "Conaniah (Levite in charge of the contributions)", it = "Conania 
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:12"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:12"]
@@ -165,7 +158,6 @@ sex = "male"
 region = "judah"
 refs = ["2 Chr 31:12"]
 relations = [{ person = "conaniah-levite-charge-contributions", kind = "sibling" }]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:12"]
@@ -186,7 +178,6 @@ name = { en = "Jehiel (commissioner under Hezekiah)", it = "Iehiel (commissario 
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -206,7 +197,6 @@ name = { en = "Azaziah (commissioner under Hezekiah)", it = "Azazia (commissario
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -226,7 +216,6 @@ name = { en = "Nahath (commissioner under Hezekiah)", it = "Naat (commissario so
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -246,7 +235,6 @@ name = { en = "Asahel (commissioner under Hezekiah)", it = "Asael (commissario s
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -266,7 +254,6 @@ name = { en = "Jerimoth (commissioner under Hezekiah)", it = "Ierimot (commissar
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -286,7 +273,6 @@ name = { en = "Jozabad (commissioner under Hezekiah)", it = "Iozabad (commissari
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -306,7 +292,6 @@ name = { en = "Eliel (commissioner under Hezekiah)", it = "Eliel (commissario so
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -326,7 +311,6 @@ name = { en = "Ismachiah (commissioner under Hezekiah)", it = "Ismachia (commiss
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -346,7 +330,6 @@ name = { en = "Benaiah (commissioner under Hezekiah)", it = "Benaia (commissario
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:13"]
 notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
@@ -367,7 +350,6 @@ sex = "male"
 parents = ["imnah-father-of-kore"]
 region = "judah"
 refs = ["2 Chr 31:14"]
-importance = "minor"
 tags = ["levite", "gatekeeper"]
 confidence = "high"
 sources = ["2 Chr 31:14"]
@@ -388,7 +370,6 @@ name = { en = "Amariah (helped Kore distribute)", it = "Amaria (aiutò Core a di
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:15"]
 notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
@@ -408,7 +389,6 @@ name = { en = "Jeshua (helped Kore distribute)", it = "Iesua (aiutò Core a dist
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:15"]
 notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
@@ -428,7 +408,6 @@ name = { en = "Miniamin (helped Kore distribute)", it = "Miniamin (aiutò Core a
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:15"]
 notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
@@ -448,7 +427,6 @@ name = { en = "Shecaniah (helped Kore distribute)", it = "Secania (aiutò Core a
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:15"]
 notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
@@ -468,7 +446,6 @@ name = { en = "Shemaiah (helped Kore distribute)", it = "Semaia (aiutò Core a d
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
-importance = "minor"
 confidence = "high"
 sources = ["2 Chr 31:15"]
 notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
@@ -489,7 +466,6 @@ sex = "male"
 parents = ["joahaz"]
 region = "judah"
 refs = ["2 Chr 34:8"]
-importance = "minor"
 tags = ["recorder", "official"]
 confidence = "high"
 sources = ["2 Chr 34:8"]
@@ -510,7 +486,6 @@ name = { en = "Maaseiah (chief of the city under Josiah)", it = "Maaseia (capo d
 sex = "male"
 region = "judah"
 refs = ["2 Chr 34:8"]
-importance = "minor"
 tags = ["official"]
 confidence = "high"
 sources = ["2 Chr 34:8"]
@@ -531,7 +506,6 @@ name = { en = "Jahath (Levite overseer of the temple repair)", it = "Iaat (levit
 sex = "male"
 region = "judah"
 refs = ["2 Chr 34:12"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 34:12"]
@@ -552,7 +526,6 @@ name = { en = "Obadiah (Levite overseer of the temple repair)", it = "Abdia (lev
 sex = "male"
 region = "judah"
 refs = ["2 Chr 34:12"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 34:12"]
@@ -573,7 +546,6 @@ name = { en = "Zechariah (Levite overseer of the temple repair)", it = "Zaccaria
 sex = "male"
 region = "judah"
 refs = ["2 Chr 34:12"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 34:12"]
@@ -594,7 +566,6 @@ name = { en = "Meshullam (Levite overseer of the temple repair)", it = "Mesullam
 sex = "male"
 region = "judah"
 refs = ["2 Chr 34:12"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 34:12"]
@@ -615,7 +586,6 @@ name = { en = "Jehiel (leader of the house of God under Josiah)", it = "Iehiel (
 sex = "male"
 region = "judah"
 refs = ["2 Chr 35:8"]
-importance = "minor"
 tags = ["priest-family"]
 confidence = "high"
 sources = ["2 Chr 35:8-9"]
@@ -636,7 +606,6 @@ name = { en = "Zechariah (leader of the house of God under Josiah)", it = "Zacca
 sex = "male"
 region = "judah"
 refs = ["2 Chr 35:8"]
-importance = "minor"
 tags = ["priest-family"]
 confidence = "high"
 sources = ["2 Chr 35:8-9"]
@@ -657,7 +626,6 @@ name = { en = "Conaniah (chief of the Levites under Josiah)", it = "Conania (cap
 sex = "male"
 region = "judah"
 refs = ["2 Chr 35:9"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 35:9"]
@@ -678,7 +646,6 @@ name = { en = "Hashabiah (chief of the Levites under Josiah)", it = "Asabia (cap
 sex = "male"
 region = "judah"
 refs = ["2 Chr 35:9"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 35:9"]
@@ -699,7 +666,6 @@ name = { en = "Jeiel (chief of the Levites under Josiah)", it = "Ieiel (capo dei
 sex = "male"
 region = "judah"
 refs = ["2 Chr 35:9"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 35:9"]
@@ -720,7 +686,6 @@ name = { en = "Jozabad (chief of the Levites under Josiah)", it = "Iozabad (capo
 sex = "male"
 region = "judah"
 refs = ["2 Chr 35:9"]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 35:9"]
@@ -742,7 +707,6 @@ sex = "male"
 region = "judah"
 refs = ["2 Chr 35:9"]
 relations = [{ person = "conaniah-chief-of-levites", kind = "sibling" }]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 35:9"]
@@ -764,7 +728,6 @@ sex = "male"
 region = "judah"
 refs = ["2 Chr 35:9"]
 relations = [{ person = "conaniah-chief-of-levites", kind = "sibling" }]
-importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 35:9"]
@@ -786,7 +749,6 @@ sex = "male"
 parents = ["achbor-son-of-micaiah"]
 region = "judah"
 refs = ["Jer 26:22", "Jer 36:12", "Jer 36:25"]
-importance = "minor"
 tags = ["official"]
 confidence = "high"
 sources = ["Jer 26:22", "Jer 36:12", "Jer 36:25", { cite = "it-1 “Elnatan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001331" }]
@@ -817,7 +779,6 @@ sex = "male"
 parents = ["shaphan"]
 region = "judah"
 refs = ["Jer 29:3", "2 Ki 22:3"]
-importance = "minor"
 tags = ["envoy"]
 confidence = "high"
 sources = ["Jer 29:3", "2 Ki 22:3", { cite = "it-2 “Safan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003949" }]
@@ -838,7 +799,6 @@ name = { en = "Gemariah (son of Hilkiah)", it = "Ghemaria (figlio di Ilchia)" }
 sex = "male"
 region = "judah"
 refs = ["Jer 29:3"]
-importance = "minor"
 tags = ["envoy"]
 confidence = "high"
 sources = ["Jer 29:3"]

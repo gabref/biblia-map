@@ -16,7 +16,6 @@ sex = "male"
 roles = ["ruler"]
 region = "philistia"
 refs = ["Gen 26:1", "Gen 26:8", "Gen 26:26"]
-importance = "minor"
 confidence = "low"
 sources = ["Gen 26:1", "Gen 26:8", { cite = "it-1 “Abimelech”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000045" }]
 notes = "Gen 26:1: Isaac went to Abimelech king of the Philistines in Gerar. it-1 “Abimelech” calls him possibly another king of Gerar than the one of Abraham’s day (entry abimelech-in-abrahams-time), whom it calls his predecessor; it does not settle it, so no family or identity link is written."
@@ -42,7 +41,6 @@ roles = ["ruler"]
 region = "ammon"
 refs = ["1 Sam 11:1-2", "1 Sam 12:12"]
 groups = ["kingdom-of-ammon"]
-importance = "minor"
 confidence = "low"
 sources = ["1 Sam 11:1-11", { cite = "it-2 “Nahash”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003167" }]
 notes = "The Nahash who camped against Jabesh in Gilead and was beaten by Saul (1 Sam 11:1-11). The Nahash who showed loyal love to David (2 Sam 10:2) is, in it-2 “Nahash”, probably a son or successor of this one, and the name may be a dynastic title: the page does not settle it, so the period below covers only the siege of Jabesh. It gives no dates for him."
@@ -67,7 +65,6 @@ region = "ammon"
 parents = [{ person = "nahash-king-of-ammon", confidence = "low", notes = "2 Sam 10:2 names him ‘Hanun the son of Nahash’ and says his father showed loyal love to David. it-2 “Nahash” suggests that this Nahash may be a son or successor of the Nahash of 1 Sam 11, so the link points to the entry for the name, not to a proved identity." }]
 refs = ["2 Sam 10:1-4", "1 Chr 19:1-6"]
 groups = ["kingdom-of-ammon"]
-importance = "minor"
 confidence = "low"
 sources = ["2 Sam 10:1-4", { cite = "it-1 “Hanun” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001866" }]
 notes = "Became king when his father died; had David’s comforting envoys humiliated, which led to war with Israel (2 Sam 10:1-5). it-1 “Hanun” gives no dates."
@@ -92,7 +89,6 @@ sex = "male"
 roles = ["ruler"]
 region = "aram"
 refs = ["2 Sam 8:9-10", "1 Chr 18:9-10"]
-importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 8:9-10", "1 Chr 18:9-10", { cite = "it-2 “Toi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004443" }]
 notes = "One entry for two spellings: 2 Sam 8:9-10 writes Toi and 1 Chr 18:9-10 Tou, and both tell the same event (he heard that David had beaten Hadadezer’s army and sent his son with gifts). it-2 “Toi” treats them as one man, titled Toi with Tou as the other spelling, though it does not argue it. The checklist id tou is therefore this entry. His son is Joram of 2 Sam 8:10 (Hadoram in 1 Chr 18:10), entry joram-son-of-toi; that entry has no parent link yet. Hamath lay north of Damascus; the data has no region for it, so aram (Syria) is used."
@@ -115,7 +111,6 @@ name = { en = "Amon (chief of the city, Ahab’s time)", it = "Amon (capo della 
 sex = "male"
 region = "samaria"
 refs = ["1 Ki 22:26", "2 Chr 18:25"]
-importance = "minor"
 confidence = "medium"
 sources = ["1 Ki 22:26", { cite = "it-1 “Amon” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000244" }]
 notes = "The king of Israel orders Micaiah handed to Amon, chief of the city, and to Joash the king’s son (1 Ki 22:26). The verse does not name the city; it-1 “Amon” says Samaria. It calls him a chief, not a governor, and says nothing of his duties. Id renamed from amon-governor-of-samaria to say no more than the verse."
@@ -136,7 +131,6 @@ name = { en = "Joshua (chief of the city)", it = "Giosuè (capo della città)" }
 sex = "male"
 region = "judah"
 refs = ["2 Ki 23:8"]
-importance = "minor"
 confidence = "low"
 sources = ["2 Ki 23:8", { cite = "it-1 “Gate, Gateway”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001617" }]
 notes = "Named only by ‘the gate of Joshua the chief of the city’ (2 Ki 23:8), which Josiah tore down among the high places. The verse does not name the city; it-1 “Gate, Gateway” calls it an inner gate leading to the governor’s residence and gives no date or city for him. Not Joshua son of Nun (entry joshua). Id renamed from joshua-governor to say no more than the verse."
@@ -157,7 +151,6 @@ name = { en = "Zebadiah (son of Ishmael)", it = "Zebadia (figlio di Ismaele)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 19:11"]
-importance = "minor"
 confidence = "low"
 sources = ["2 Chr 19:11", { cite = "it-2 “Zebadiah” (No. 7)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004670" }]
 notes = "Jehoshaphat’s appointment of judges ends by naming him leader of the house of Judah for every matter pertaining to the king (2 Chr 19:5-11). it-2 “Zebadiah” gives no date for him; the 934 BCE on that page belongs to another Zebadiah (the teaching Levite) and is not used. Not the other Zebadiahs of the data. Id from the checklist."
@@ -204,7 +197,6 @@ name = { en = "Tertius", it = "Terzo" }
 sex = "male"
 region = "greece"
 refs = ["Rom 16:22"]
-importance = "minor"
 confidence = "medium"
 sources = ["Rom 16:22", { cite = "it-2 “Tertius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004371" }]
 notes = "Wrote down Paul’s letter to the Romans and added his own greeting (Rom 16:22). it-2 “Tertius” calls him the only one of Paul’s secretaries named, and says nothing of where or when the letter was written."
@@ -225,7 +217,6 @@ name = { en = "Quartus", it = "Quarto" }
 sex = "male"
 region = "greece"
 refs = ["Rom 16:23"]
-importance = "minor"
 confidence = "medium"
 sources = ["Rom 16:23", { cite = "it-2 “Quartus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003604" }]
 notes = "A brother who greets the Romans (Rom 16:23, ‘his brother’ after Erastus; it-2 “Quartus” does not say whose brother). The page puts him in Corinth, dates his greeting to about 56 CE, and says he may have belonged earlier to the Roman congregation, as a possibility only."
@@ -250,7 +241,6 @@ roles = ["ruler"]
 region = "aram"
 died = { year = "21 CE", confidence = "high", sources = [{ cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }] }
 refs = ["Luke 2:2"]
-importance = "minor"
 confidence = "medium"
 sources = ["Luke 2:2", { cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }]
 notes = "Governor of Syria at the first registration (Luke 2:2). it-2 “Quirinius” notes that Luke’s word for governor can mean a legate with special powers, that an inscription that scholars apply to him points to a second time in Syria (two terms, no dates), that he was consul in 12 BCE and died in 21 CE. Date of the registration: see the period."

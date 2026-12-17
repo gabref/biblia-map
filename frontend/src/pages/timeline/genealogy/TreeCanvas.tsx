@@ -211,6 +211,11 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } = drawing;
    // Keep the focused marker at tabindex -1 until focus moves here. Removing tabindex first blurs it to the body.
    // Return to the same visible marker after the burst unless the user has moved focus elsewhere.
+   // React calls the ref cleanup before removing the focused SVG node, including on an
+   // immediate (single or cached) zoom step that never enters the settling state.
+   const keepFocus = useCallback((node: SVGGElement | null) => () => {
+      if (node === document.activeElement) ref.current?.focus({ preventScroll: true });
+   }, []);
    const heldMarker = useRef<string>(undefined);
    useLayoutEffect(() => {
       const canvas = ref.current;
@@ -321,7 +326,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         fontSize={font} textLength={label.textLength} lengthAdjust="spacingAndGlyphs" strokeWidth={3 / k}>{label.name}</text>}
                   </g>;
                })}
-               {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
+               {pills.map(({ p, w, left, y }) => <g key={p.id} ref={keepFocus} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
                   data-child={p.child} data-kind={p.kind} data-run={p.run.join(' ')}
                   role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
                   aria-hidden={settling || undefined} tabIndex={p.kind === 'gap' ? undefined : settling ? -1 :
@@ -359,7 +364,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      }) : t(`timeline.genealogy.stub.${group.kind}`, {
                         name: txt(node.person.name, locale), peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
                      });
-                     return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
+                     return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                         aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
                         onClick={() => clickStub(peer.id)} onKeyDown={e => {
                            if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -380,7 +385,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      </g>;
                   }
                   const title = single();
-                  return <g key={id} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
+                  return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                      aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
                      onClick={() => clickStub(peer.id)} onKeyDown={e => {
                         if (e.key !== 'Enter' && e.key !== ' ') return;

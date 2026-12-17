@@ -5,7 +5,6 @@ id = "daniel-sons-ithamar-returned"
 name = { en = "Daniel (head of the sons of Ithamar)", it = "Daniele (capo dei figli di Itamar)" }
 sex = "male"
 ancestors = [{ person = "ithamar", refs = "Ezra 8:2" }]
-importance = "minor"
 refs = ["Ezra 8:2"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -26,7 +25,6 @@ id = "gershom-sons-phinehas-returned"
 name = { en = "Gershom (head of the sons of Phinehas)", it = "Ghersom (capo dei figli di Fineas)" }
 sex = "male"
 ancestors = [{ person = "phinehas-son-of-eleazar", refs = "Ezra 8:2" }]
-importance = "minor"
 refs = ["Ezra 8:2"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -46,7 +44,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "zechariah-of-parosh"
 name = { en = "Zechariah (head of the sons of Parosh)", it = "Zaccaria (capo dei figli di Paros)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:3"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -66,7 +63,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "elieho-enai-son-of-zerahiah"
 name = { en = "Elieho-enai (son of Zerahiah)", it = "Elieo-Enai (figlio di Zeraia)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:4"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -86,7 +82,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "shecaniah-son-of-jahaziel"
 name = { en = "Shecaniah (son of Jahaziel)", it = "Secania (figlio di Iahaziel)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:5"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -106,7 +101,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "ebed-son-of-jonathan"
 name = { en = "Ebed (son of Jonathan)", it = "Ebed (figlio di Gionatan)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:6"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -126,7 +120,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "jeshaiah-son-of-athaliah"
 name = { en = "Jeshaiah (son of Athaliah)", it = "Isaia (figlio di Atalia)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:7"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -146,7 +139,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "zebadiah-son-of-michael"
 name = { en = "Zebadiah (son of Michael)", it = "Zebadia (figlio di Michele)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:8"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -166,7 +158,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "obadiah-son-of-jehiel"
 name = { en = "Obadiah (son of Jehiel)", it = "Abdia (figlio di Iehiel)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:9"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -186,7 +177,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "shelomith-son-of-josiphiah"
 name = { en = "Shelomith (son of Josiphiah)", it = "Selomit (figlio di Iosifia)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:10"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -206,7 +196,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "zechariah-son-of-bebai"
 name = { en = "Zechariah (son of Bebai)", it = "Zaccaria (figlio di Bebai)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:11"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -226,7 +215,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "johanan-son-of-hakkatan"
 name = { en = "Johanan (son of Hakkatan)", it = "Ioanan (figlio di Accatan)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:12"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -246,7 +234,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "eliphelet-returned-ezra"
 name = { en = "Eliphelet (of the last sons of Adonikam)", it = "Elifelet (degli ultimi figli di Adonicam)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:13"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -266,7 +253,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "jeiel-returned-ezra"
 name = { en = "Jeiel (of the last sons of Adonikam)", it = "Ieiel (degli ultimi figli di Adonicam)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:13"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -286,7 +272,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "shemaiah-of-adonikam"
 name = { en = "Shemaiah (of the last sons of Adonikam)", it = "Semaia (degli ultimi figli di Adonicam)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:13"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -306,7 +291,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "uthai-of-bigvai"
 name = { en = "Uthai (of the sons of Bigvai)", it = "Utai (dei figli di Bigvai)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:14"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -326,7 +310,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "zabbud"
 name = { en = "Zabbud (of the sons of Bigvai)", it = "Zabbud (dei figli di Bigvai)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:14"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
@@ -346,7 +329,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "eliezer-leader-sent-iddo"
 name = { en = "Eliezer (leader sent to Iddo)", it = "Eliezer (capo mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -366,7 +348,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "ariel-leader-sent-iddo"
 name = { en = "Ariel (leader sent to Iddo)", it = "Ariel (capo mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -386,7 +367,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "shemaiah-leader-sent-iddo"
 name = { en = "Shemaiah (leader sent to Iddo)", it = "Semaia (capo mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -406,7 +386,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "elnathan-leader-sent-iddo"
 name = { en = "Elnathan (leader, first named)", it = "Elnatan (capo, il primo nominato)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -426,7 +405,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "jarib-leader-sent-iddo"
 name = { en = "Jarib (leader sent to Iddo)", it = "Iarib (capo mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -446,7 +424,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "elnathan-another-leader-name"
 name = { en = "Elnathan (leader, second named)", it = "Elnatan (capo, il secondo nominato)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -466,7 +443,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "zechariah-leader-sent-iddo"
 name = { en = "Zechariah (leader sent to Iddo)", it = "Zaccaria (capo mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -486,7 +462,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "meshullam-leader-sent-iddo"
 name = { en = "Meshullam (leader sent to Iddo)", it = "Mesullam (capo mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -506,7 +481,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "nathan-leader-sent-iddo"
 name = { en = "Nathan (leader sent to Iddo)", it = "Natan (capo mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -526,7 +500,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "joiarib-teacher-sent-iddo"
 name = { en = "Joiarib (instructor sent to Iddo)", it = "Ioiarib (insegnante mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -546,7 +519,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "elnathan-teacher-sent-iddo"
 name = { en = "Elnathan (instructor sent to Iddo)", it = "Elnatan (insegnante mandato da Iddo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:16"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -566,7 +538,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "iddo-leader-casiphia"
 name = { en = "Iddo (leader at Casiphia)", it = "Iddo (capo a Casifia)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:17"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -586,7 +557,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "hashabiah-merarite-returned-ezra"
 name = { en = "Hashabiah (brought from Casiphia)", it = "Asabia (portato da Casifia)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:19"]
 tags = ["returned-with-ezra", "levite"]
 confidence = "high"
@@ -606,7 +576,6 @@ notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three da
 id = "jeshaiah-merarite-returned-ezra"
 name = { en = "Jeshaiah (Merarite)", it = "Isaia (merarita)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:19"]
 tags = ["returned-with-ezra", "levite"]
 confidence = "high"
@@ -627,7 +596,6 @@ id = "sherebiah"
 name = { en = "Sherebiah (of the sons of Mahli)", it = "Serebia (dei figli di Mahli)" }
 sex = "male"
 ancestors = [{ person = "mahli-son-of-merari", refs = "Ezra 8:18" }]
-importance = "minor"
 refs = ["Ezra 8:18", "Ezra 8:24"]
 tags = ["returned-with-ezra", "levite"]
 confidence = "high"
@@ -656,7 +624,6 @@ notes = "Window: Ezra 8:24-30: the gifts were weighed out and entrusted at the r
 id = "hashabiah-priest-set-apart"
 name = { en = "Hashabiah (set apart with the chiefs of the priests)", it = "Asabia (scelto tra i capi dei sacerdoti)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:24"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -677,7 +644,6 @@ id = "meremoth-son-of-urijah"
 name = { en = "Meremoth (priest, son of Urijah)", it = "Meremot (sacerdote, figlio di Uria)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Ezra 8:33", "Neh 3:4", "Neh 3:21"]
 confidence = "high"
 sources = ["Ezra 8:32-33", "Neh 3:4", "Neh 3:21", { cite = "it-2 “Meremoth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002996" }]
@@ -705,7 +671,6 @@ notes = "Window: as every builder of Neh 3, the wall work of the 20th year of Ar
 id = "eleazar-son-of-phinehas"
 name = { en = "Eleazar (son of Phinehas)", it = "Eleazaro (figlio di Fineas)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:33"]
 confidence = "high"
 sources = ["Ezra 8:32-33"]
@@ -724,7 +689,6 @@ notes = "Window: Ezra 8:32-33: the party reached Jerusalem (the 1st of the 5th m
 id = "jozabad-son-of-jeshua"
 name = { en = "Jozabad (Levite, son of Jeshua)", it = "Iozabad (levita, figlio di Iesua)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:33"]
 tags = ["levite"]
 confidence = "high"
@@ -744,7 +708,6 @@ notes = "Window: Ezra 8:32-33: the party reached Jerusalem (the 1st of the 5th m
 id = "noadiah-son-of-binnui"
 name = { en = "Noadiah (Levite, son of Binnui)", it = "Noadia (levita, figlio di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 8:33"]
 tags = ["levite"]
 confidence = "high"

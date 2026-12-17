@@ -7,7 +7,6 @@ name = { en = "Eliashib (high priest)", it = "Eliasib (sommo sacerdote)" }
 sex = "male"
 roles = ["priest"]
 parents = ["joiakim"]
-importance = "minor"
 refs = ["Neh 3:1", "Neh 3:20-21"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -27,7 +26,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "zaccur-son-of-imri"
 name = { en = "Zaccur (son of Imri)", it = "Zaccur (figlio di Imri)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:2"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -47,7 +45,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "meshullam-son-of-berechiah"
 name = { en = "Meshullam (son of Berechiah)", it = "Mesullam (figlio di Berechia)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:4", "Neh 3:30", "Neh 6:18"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -67,7 +64,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "zadok-son-of-baana"
 name = { en = "Zadok (son of Baana)", it = "Zadoc (figlio di Baana)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:4"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -87,7 +83,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "joiada-son-of-paseah"
 name = { en = "Joiada (son of Paseah)", it = "Ioiada (figlio di Pasea)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:6"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -107,7 +102,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "meshullam-son-of-besodeiah"
 name = { en = "Meshullam (son of Besodeiah)", it = "Mesullam (figlio di Besodeia)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:6"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -127,7 +121,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "melatiah"
 name = { en = "Melatiah the Gibeonite", it = "Melatia il gabaonita" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:7"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -147,7 +140,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "jadon"
 name = { en = "Jadon the Meronothite", it = "Iadon il meronotita" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:7"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -167,7 +159,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "uzziel-son-of-harhaiah"
 name = { en = "Uzziel (son of Harhaiah)", it = "Uzziel (figlio di Araia)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:8"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -187,7 +178,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hananiah-ointment-mixer"
 name = { en = "Hananiah (one of the ointment mixers)", it = "Hanania (uno dei profumieri)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:8"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -207,7 +197,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "rephaiah-son-of-hur"
 name = { en = "Rephaiah (son of Hur)", it = "Refaia (figlio di Hur)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:9"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -227,7 +216,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "jedaiah-son-of-harumaph"
 name = { en = "Jedaiah (son of Harumaph)", it = "Iedaia (figlio di Arumaf)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:10"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -247,7 +235,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hattush-son-of-hashabneiah"
 name = { en = "Hattush (son of Hashabneiah)", it = "Attus (figlio di Asabneia)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:10"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -267,7 +254,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hasshub-son-of-pahath-moab"
 name = { en = "Hasshub (son of Pahath-moab)", it = "Assub (figlio di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:11"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -287,7 +273,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "malchijah-son-harim-repaired"
 name = { en = "Malchijah (son of Harim)", it = "Malchia (figlio di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:11"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -307,7 +292,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "shallum-son-of-hallohesh"
 name = { en = "Shallum (son of Hallohesh)", it = "Sallum (figlio di Alloes)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:12"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -327,7 +311,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hanun-of-zanoah"
 name = { en = "Hanun (with the inhabitants of Zanoah)", it = "Anun (con gli abitanti di Zanoa)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:13"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -347,7 +330,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "malchijah-son-of-rechab"
 name = { en = "Malchijah (son of Rechab)", it = "Malchia (figlio di Recab)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:14"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -367,7 +349,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "shallun"
 name = { en = "Shallun (son of Colhozeh)", it = "Sallun (figlio di Coloze)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:15"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -387,7 +368,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "nehemiah-son-of-azbuk"
 name = { en = "Nehemiah (son of Azbuk)", it = "Neemia (figlio di Azbuc)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:16"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -407,7 +387,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "rehum-son-of-bani"
 name = { en = "Rehum (son of Bani)", it = "Reum (figlio di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:17"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -427,7 +406,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hashabiah-ruler-half-keilah"
 name = { en = "Hashabiah (prince of half the district of Keilah)", it = "Asabia (principe di metà del distretto di Cheila)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:17"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -447,7 +425,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "bavvai"
 name = { en = "Bavvai (son of Henadad)", it = "Bavvai (figlio di Enadad)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:18"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -467,7 +444,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "ezer-son-of-jeshua"
 name = { en = "Ezer (son of Jeshua)", it = "Ezer (figlio di Iesua)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:19"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -487,7 +463,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "baruch-son-of-zabbai"
 name = { en = "Baruch (son of Zabbai)", it = "Baruc (figlio di Zabbai)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:20"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -507,7 +482,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "azariah-son-of-maaseiah"
 name = { en = "Azariah (son of Maaseiah)", it = "Azaria (figlio di Maaseia)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:23"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -527,7 +501,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hasshub-with-benjamin"
 name = { en = "Hasshub (repairing with Benjamin)", it = "Assub (ripara con Beniamino)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:23"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -547,7 +520,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "benjamin-with-hasshub"
 name = { en = "Benjamin (repairing with Hasshub)", it = "Beniamino (ripara con Assub)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:23"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -567,7 +539,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "binnui-son-of-henadad"
 name = { en = "Binnui (son of Henadad)", it = "Binnui (figlio di Enadad)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:24", "Neh 10:9"]
 tags = ["wall-builder", "covenant"]
 confidence = "high"
@@ -596,7 +567,6 @@ notes = "Window: as the other signers of Neh 10 (entry zedekiah-sealed-agreement
 id = "palal"
 name = { en = "Palal (son of Uzai)", it = "Palal (figlio di Uzai)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:25"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -616,7 +586,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "pedaiah-son-of-parosh"
 name = { en = "Pedaiah (son of Parosh)", it = "Pedaia (figlio di Paros)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:25"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -636,7 +605,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "zadok-son-of-immer"
 name = { en = "Zadok (son of Immer)", it = "Zadoc (figlio di Immer)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:29"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -656,7 +624,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "shemaiah-son-shecaniah-keeper"
 name = { en = "Shemaiah (son of Shecaniah, keeper of the East Gate)", it = "Semaia (figlio di Secania, custode della Porta Orientale)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:29"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -676,7 +643,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hananiah-son-of-shelemiah"
 name = { en = "Hananiah (son of Shelemiah)", it = "Hanania (figlio di Selemia)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:30"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -696,7 +662,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hanun-son-of-zalaph"
 name = { en = "Hanun (the sixth son of Zalaph)", it = "Anun (il sesto figlio di Zalaf)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:30"]
 tags = ["wall-builder"]
 confidence = "high"
@@ -716,7 +681,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "malchijah-goldsmith-guild"
 name = { en = "Malchijah (member of the goldsmith guild)", it = "Malchia (membro della corporazione degli orefici)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 3:31"]
 tags = ["wall-builder"]
 confidence = "high"

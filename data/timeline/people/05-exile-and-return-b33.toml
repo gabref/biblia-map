@@ -6,7 +6,6 @@ id = "hattush-sons-david-returned"
 name = { en = "Hattush (of the sons of David)", it = "Attus (dei figli di Davide)" }
 sex = "male"
 ancestors = [{ person = "david", refs = "Ezra 8:2" }]
-importance = "minor"
 refs = ["Ezra 8:2"]
 tags = ["returned-with-ezra"]
 confidence = "high"
@@ -26,7 +25,6 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "zebadiah-son-of-immer"
 name = { en = "Zebadiah (of the sons of Immer)", it = "Zebadia (dei figli di Immer)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:20"]
 tags = ["foreign-wives", "priestly-house"]
 confidence = "high"
@@ -46,7 +44,6 @@ notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st d
 id = "ishmael-son-of-pashhur"
 name = { en = "Ishmael (of the sons of Pashhur)", it = "Ismaele (dei figli di Pasur)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:22"]
 tags = ["foreign-wives", "priestly-house"]
 confidence = "high"
@@ -66,7 +63,6 @@ notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st d
 id = "eleasah-son-of-pashhur"
 name = { en = "Eleasah (of the sons of Pashhur)", it = "Eleasa (dei figli di Pasur)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:22"]
 tags = ["foreign-wives", "priestly-house"]
 confidence = "high"
@@ -86,7 +82,6 @@ notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st d
 id = "judah-levite-married-foreign"
 name = { en = "Judah (Levite)", it = "Giuda (levita)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:23"]
 tags = ["foreign-wives", "levite"]
 confidence = "high"
@@ -106,7 +101,6 @@ notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st d
 id = "hashum-stood-ezras-left"
 name = { en = "Hashum (left of Ezra)", it = "Asum (a sinistra di Esdra)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4"]
@@ -125,7 +119,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 id = "sherebiah-levite-explained-law"
 name = { en = "Sherebiah (Levite, Neh 8:7; 9:4-5)", it = "Serebia (levita, Neemia 8:7; 9:4-5)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 8:7", "Neh 9:4", "Neh 9:5"]
 tags = ["levite"]
 confidence = "high"
@@ -154,7 +147,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 id = "shabbethai-levite-explained-law"
 name = { en = "Shabbethai (Levite)", it = "Sabbetai (levita)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 8:7"]
 tags = ["levite"]
 confidence = "high"
@@ -174,7 +166,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 id = "kelita-levite-explained-law"
 name = { en = "Kelita (Levite)", it = "Chelita (levita)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 8:7"]
 tags = ["levite"]
 confidence = "high"
@@ -194,7 +185,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 id = "bani-another-levite-prayed-fast"
 name = { en = "Bani (second of the name, Levite, Neh 9:4)", it = "Bani (secondo omonimo, levita, Neemia 9:4)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 9:4"]
 tags = ["levite"]
 confidence = "high"
@@ -214,7 +204,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 id = "kadmiel-levite-prayed-fast"
 name = { en = "Kadmiel (Levite, Neh 9:4-5; 10:9)", it = "Cadmiel (levita, Neemia 9:4-5; 10:9)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 9:4", "Neh 9:5", "Neh 10:9"]
 tags = ["levite"]
 confidence = "high"
@@ -243,7 +232,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "pethahiah-levite-prayed-fast"
 name = { en = "Pethahiah (Levite, Neh 9:5)", it = "Petaia (levita, Neemia 9:5)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 9:5"]
 tags = ["levite"]
 confidence = "high"
@@ -264,7 +252,6 @@ id = "harim-priest-sealed-agreement"
 name = { en = "Harim (priest, Neh 10:5)", it = "Arim (sacerdote, Neemia 10:5)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:5"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -285,7 +272,6 @@ id = "daniel-priest-sealed-agreement"
 name = { en = "Daniel (priest, Neh 10:6)", it = "Daniele (sacerdote, Neemia 10:6)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:6"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -306,7 +292,6 @@ id = "abijah-priest-sealed-agreement"
 name = { en = "Abijah (priest, Neh 10:7)", it = "Abia (sacerdote, Neemia 10:7)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:7"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -327,7 +312,6 @@ id = "mijamin-priest-sealed-agreement"
 name = { en = "Mijamin (priest, Neh 10:7)", it = "Miamin (sacerdote, Neemia 10:7)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:7"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -348,7 +332,6 @@ id = "maaziah-priest-sealed-agreement"
 name = { en = "Maaziah (priest, Neh 10:8)", it = "Maazia (sacerdote, Neemia 10:8)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:8"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -368,7 +351,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "shebaniah-levite-sealed-agreement"
 name = { en = "Shebaniah (Levite, Neh 10:10)", it = "Sebania (levita, Neemia 10:10)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:10"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -388,7 +370,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hodiah-levite-sealed-agreement"
 name = { en = "Hodiah (Levite, Neh 10:10)", it = "Odia (levita, Neemia 10:10)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:10"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -408,7 +389,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "kelita-levite-sealed-agreement"
 name = { en = "Kelita (Levite, Neh 10:10)", it = "Chelita (levita, Neemia 10:10)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:10"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -428,7 +408,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "pelaiah-levite-sealed-agreement"
 name = { en = "Pelaiah (Levite, Neh 10:10)", it = "Pelaia (levita, Neemia 10:10)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:10"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -448,7 +427,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "rehob-levite-sealed-agreement"
 name = { en = "Rehob (Levite, Neh 10:11)", it = "Reob (levita, Neemia 10:11)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:11"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -468,7 +446,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "sherebiah-levite-sealed-agreement"
 name = { en = "Sherebiah (Levite, Neh 10:12)", it = "Serebia (levita, Neemia 10:12)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:12"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -488,7 +465,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "shebaniah-another-levite-sealed-agreement"
 name = { en = "Shebaniah (second of the name) (Levite, Neh 10:12)", it = "Sebania (secondo omonimo) (levita, Neemia 10:12)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:12"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -508,7 +484,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hodiah-another-levite-sealed-agreement"
 name = { en = "Hodiah (second of the name) (Levite, Neh 10:13)", it = "Odia (secondo omonimo) (levita, Neemia 10:13)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:13"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -528,7 +503,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "bani-levite-sealed-agreement"
 name = { en = "Bani (Levite, Neh 10:13)", it = "Bani (levita, Neemia 10:13)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:13"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -548,7 +522,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "parosh-head-sealed-agreement"
 name = { en = "Parosh (head of the people, Neh 10:14)", it = "Paros (capo del popolo, Neemia 10:14)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:14"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -568,7 +541,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "pahath-moab-head-sealed-agreement"
 name = { en = "Pahath-moab (head of the people, Neh 10:14)", it = "Paat-Moab (capo del popolo, Neemia 10:14)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:14"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -588,7 +560,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "elam-head-sealed-agreement"
 name = { en = "Elam (head of the people, Neh 10:14)", it = "Elam (capo del popolo, Neemia 10:14)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:14"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -608,7 +579,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "zattu-head-sealed-agreement"
 name = { en = "Zattu (head of the people, Neh 10:14)", it = "Zattu (capo del popolo, Neemia 10:14)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:14"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -628,7 +598,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "azgad-head-sealed-agreement"
 name = { en = "Azgad (head of the people, Neh 10:15)", it = "Azgad (capo del popolo, Neemia 10:15)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:15"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -648,7 +617,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "bebai-head-sealed-agreement"
 name = { en = "Bebai (head of the people, Neh 10:15)", it = "Bebai (capo del popolo, Neemia 10:15)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:15"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -668,7 +636,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "bigvai-head-sealed-agreement"
 name = { en = "Bigvai (head of the people, Neh 10:16)", it = "Bigvai (capo del popolo, Neemia 10:16)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:16"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -688,7 +655,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "adin-head-sealed-agreement"
 name = { en = "Adin (head of the people, Neh 10:16)", it = "Adin (capo del popolo, Neemia 10:16)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:16"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -708,7 +674,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "ater-head-sealed-agreement"
 name = { en = "Ater (head of the people, Neh 10:17)", it = "Ater (capo del popolo, Neemia 10:17)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:17"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -728,7 +693,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hashum-head-sealed-agreement"
 name = { en = "Hashum (head of the people, Neh 10:18)", it = "Asum (capo del popolo, Neemia 10:18)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:18"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -748,7 +712,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "bezai-head-sealed-agreement"
 name = { en = "Bezai (head of the people, Neh 10:18)", it = "Bezai (capo del popolo, Neemia 10:18)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:18"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -768,7 +731,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hariph-head-sealed-agreement"
 name = { en = "Hariph (head of the people, Neh 10:19)", it = "Arif (capo del popolo, Neemia 10:19)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:19"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -787,7 +749,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "anathoth-head-sealed-agreement"
 name = { en = "Anathoth (head of the people, Neh 10:19)", it = "Anatot (capo del popolo, Neemia 10:19)" }
-importance = "minor"
 refs = ["Neh 10:19"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -807,7 +768,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "meshezabel-head-sealed-agreement"
 name = { en = "Meshezabel (head of the people, Neh 10:21)", it = "Mesezabel (capo del popolo, Neemia 10:21)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:21"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -827,7 +787,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "zadok-head-sealed-agreement"
 name = { en = "Zadok (head of the people, Neh 10:21)", it = "Zadoc (capo del popolo, Neemia 10:21)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:21"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -847,7 +806,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "anaiah-head-sealed-agreement"
 name = { en = "Anaiah (head of the people, Neh 10:22)", it = "Anaia (capo del popolo, Neemia 10:22)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:22"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -867,7 +825,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hananiah-head-sealed-agreement"
 name = { en = "Hananiah (head of the people, Neh 10:23)", it = "Hanania (capo del popolo, Neemia 10:23)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:23"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -887,7 +844,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hallohesh-head-sealed-agreement"
 name = { en = "Hallohesh (head of the people, Neh 10:24)", it = "Alloes (capo del popolo, Neemia 10:24)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:24"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -907,7 +863,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "harim-head-sealed-agreement"
 name = { en = "Harim (head of the people, Neh 10:27)", it = "Arim (capo del popolo, Neemia 10:27)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:27"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -928,7 +883,6 @@ id = "sallu-son-of-meshullam"
 name = { en = "Sallu (son of Meshullam, of Benjamin)", it = "Sallu (figlio di Mesullam, di Beniamino)" }
 sex = "male"
 parents = ["meshullam-father-of-sallu"]
-importance = "minor"
 refs = ["Neh 11:7", "1 Chr 9:7"]
 tags = ["jerusalem-resident"]
 confidence = "high"
@@ -950,7 +904,6 @@ id = "judah-son-of-hassenuah"
 name = { en = "Judah (son of Hassenuah)", it = "Giuda (figlio di Assenua)" }
 sex = "male"
 parents = ["hassenuah"]
-importance = "minor"
 refs = ["Neh 11:9"]
 tags = ["jerusalem-resident", "official"]
 confidence = "high"
@@ -972,7 +925,6 @@ id = "jedaiah-son-of-joiarib"
 name = { en = "Jedaiah (son of Joiarib)", it = "Iedaia (figlio di Ioiarib)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 11:10"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
@@ -994,7 +946,6 @@ id = "jachin-priest"
 name = { en = "Jachin (priest)", it = "Iachin (sacerdote)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 11:10"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
@@ -1018,7 +969,6 @@ sex = "male"
 ancestors = [{ person = "shallum-son-of-zadok", refs = "Neh 11:11" }]
 aliases = ["Azariah", "Azaria"]
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 11:11", "1 Chr 9:11"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
@@ -1041,7 +991,6 @@ name = { en = "Adaiah (son of Jeroham)", it = "Adaia (figlio di Ieroam)" }
 sex = "male"
 parents = ["jeroham-father-of-adaiah"]
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 11:12", "1 Chr 9:12"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
@@ -1063,7 +1012,6 @@ id = "shemaiah-son-of-hasshub"
 name = { en = "Shemaiah (son of Hasshub, Levite)", it = "Semaia (figlio di Assub, levita)" }
 sex = "male"
 parents = ["hasshub-father-of-shemaiah"]
-importance = "minor"
 refs = ["Neh 11:15", "1 Chr 9:14"]
 tags = ["jerusalem-resident", "levite"]
 confidence = "high"
@@ -1084,7 +1032,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "shabbethai-levite-head"
 name = { en = "Shabbethai (head of the Levites)", it = "Sabbetai (capo dei leviti)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:16"]
 tags = ["jerusalem-resident", "levite"]
 confidence = "high"
@@ -1105,7 +1052,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "jozabad-levite-head"
 name = { en = "Jozabad (head of the Levites)", it = "Iozabad (capo dei leviti)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:16"]
 tags = ["jerusalem-resident", "levite"]
 confidence = "high"
@@ -1127,7 +1073,6 @@ id = "mattaniah-son-of-micah"
 name = { en = "Mattaniah (son of Micah)", it = "Mattania (figlio di Mica)" }
 sex = "male"
 parents = ["mica-son-of-zichri"]
-importance = "minor"
 refs = ["1 Chr 9:15", "Neh 11:17"]
 tags = ["jerusalem-resident", "levite", "singer"]
 confidence = "high"
@@ -1148,7 +1093,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "akkub-gatekeeper"
 name = { en = "Akkub (gatekeeper)", it = "Accub (portinaio)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:19", "Neh 12:25", "1 Chr 9:17"]
 tags = ["jerusalem-resident", "gatekeeper"]
 confidence = "high"
@@ -1169,7 +1113,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "talmon-gatekeeper"
 name = { en = "Talmon (gatekeeper)", it = "Talmon (portinaio)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:19", "Neh 12:25", "1 Chr 9:17"]
 tags = ["jerusalem-resident", "gatekeeper"]
 confidence = "high"
@@ -1190,7 +1133,6 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "ziha-over-temple-servants"
 name = { en = "Ziha (over the temple servants)", it = "Ziha (responsabile dei servitori del tempio)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 11:21"]
 tags = ["jerusalem-resident", "temple-servants"]
 confidence = "high"
@@ -1212,7 +1154,6 @@ id = "seraiah-priest-returned-zerubbabel"
 name = { en = "Seraiah (priest who went up with Zerubbabel)", it = "Seraia (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:1"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1233,7 +1174,6 @@ id = "ezra-priest-returned-zerubbabel"
 name = { en = "Ezra (priest of Neh 12:1)", it = "Esdra (sacerdote di Neemia 12:1)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:1"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1254,7 +1194,6 @@ id = "amariah-priest-returned-zerubbabel"
 name = { en = "Amariah (priest who went up with Zerubbabel)", it = "Amaria (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:2"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1275,7 +1214,6 @@ id = "malluch-priest-returned-zerubbabel"
 name = { en = "Malluch (priest who went up with Zerubbabel)", it = "Malluc (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:2"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1296,7 +1234,6 @@ id = "hattush-priest-returned-zerubbabel"
 name = { en = "Hattush (priest who went up with Zerubbabel)", it = "Attus (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:2"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1317,7 +1254,6 @@ id = "shecaniah-priest-returned-zerubbabel"
 name = { en = "Shecaniah (priest who went up with Zerubbabel)", it = "Secania (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:3"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1338,7 +1274,6 @@ id = "meremoth-priest-returned-zerubbabel"
 name = { en = "Meremoth (priest who went up with Zerubbabel)", it = "Meremot (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:3"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1359,7 +1294,6 @@ id = "iddo-priest-returned-zerubbabel"
 name = { en = "Iddo (priest who went up with Zerubbabel)", it = "Iddo (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:4"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1380,7 +1314,6 @@ id = "ginnethoi-priest-returned-zerubbabel"
 name = { en = "Ginnethoi (priest who went up with Zerubbabel)", it = "Ghinnetoi (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:4"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1401,7 +1334,6 @@ id = "abijah-priest-returned-zerubbabel"
 name = { en = "Abijah (priest who went up with Zerubbabel)", it = "Abia (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:4"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1422,7 +1354,6 @@ id = "mijamin-priest-returned-zerubbabel"
 name = { en = "Mijamin (priest who went up with Zerubbabel)", it = "Miamin (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:5"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1443,7 +1374,6 @@ id = "bilgah-priest-returned-zerubbabel"
 name = { en = "Bilgah (priest who went up with Zerubbabel)", it = "Bilga (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:5"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1464,7 +1394,6 @@ id = "shemaiah-priest-returned-zerubbabel"
 name = { en = "Shemaiah (priest who went up with Zerubbabel)", it = "Semaia (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:6"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1485,7 +1414,6 @@ id = "joiarib-priest-returned-zerubbabel"
 name = { en = "Joiarib (priest who went up with Zerubbabel)", it = "Ioiarib (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:6"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1506,7 +1434,6 @@ id = "jedaiah-priest-returned-zerubbabel"
 name = { en = "Jedaiah (first of the name)", it = "Iedaia (primo omonimo)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:6"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1527,7 +1454,6 @@ id = "jedaiah-another-priest-returned-zerubbabel"
 name = { en = "Jedaiah (second of the name)", it = "Iedaia (secondo omonimo)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:7"]
 tags = ["returned-with-zerubbabel", "priest"]
 confidence = "high"
@@ -1547,7 +1473,6 @@ notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.t
 id = "jeshua-levite-returned-zerubbabel"
 name = { en = "Jeshua (Levite who went up with Zerubbabel)", it = "Iesua (levita salito con Zorobabele)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:8"]
 tags = ["returned-with-zerubbabel", "levite"]
 confidence = "high"
@@ -1567,7 +1492,6 @@ notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.t
 id = "binnui-levite-returned-zerubbabel"
 name = { en = "Binnui (Levite who went up with Zerubbabel)", it = "Binnui (levita salito con Zorobabele)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:8"]
 tags = ["returned-with-zerubbabel", "levite"]
 confidence = "high"
@@ -1587,7 +1511,6 @@ notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.t
 id = "sherebiah-levite-returned-zerubbabel"
 name = { en = "Sherebiah (Levite who went up with Zerubbabel)", it = "Serebia (levita salito con Zorobabele)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:8"]
 tags = ["returned-with-zerubbabel", "levite"]
 confidence = "high"
@@ -1607,7 +1530,6 @@ notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.t
 id = "judah-levite-returned-zerubbabel"
 name = { en = "Judah (Levite who went up with Zerubbabel)", it = "Giuda (levita salito con Zorobabele)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:8"]
 tags = ["returned-with-zerubbabel", "levite"]
 confidence = "high"
@@ -1627,7 +1549,6 @@ notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.t
 id = "mattaniah-levite-returned-zerubbabel"
 name = { en = "Mattaniah (led the songs of thanksgiving)", it = "Mattania (guidava i canti di ringraziamento)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:8"]
 tags = ["returned-with-zerubbabel", "levite"]
 confidence = "high"
@@ -1647,7 +1568,6 @@ notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.t
 id = "bakbukiah-levite-returned-zerubbabel"
 name = { en = "Bakbukiah (Levite who went up with Zerubbabel)", it = "Bacbuchia (levita salito con Zorobabele)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:9"]
 tags = ["returned-with-zerubbabel", "levite"]
 confidence = "high"
@@ -1667,7 +1587,6 @@ notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.t
 id = "jeshua-son-of-kadmiel"
 name = { en = "Jeshua (son of Kadmiel)", it = "Iesua (figlio di Cadmiel)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:24"]
 tags = ["levite"]
 confidence = "high"
@@ -1687,7 +1606,6 @@ notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshu
 id = "sherebiah-levite-chief"
 name = { en = "Sherebiah (head of the Levites)", it = "Serebia (capo dei leviti)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:24"]
 tags = ["levite"]
 confidence = "high"
@@ -1707,7 +1625,6 @@ notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshu
 id = "mattaniah-gatekeeper"
 name = { en = "Mattaniah (gatekeeper)", it = "Mattania (portinaio)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:25"]
 tags = ["gatekeeper"]
 confidence = "high"
@@ -1727,7 +1644,6 @@ notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshu
 id = "bakbukiah-gatekeeper"
 name = { en = "Bakbukiah (gatekeeper)", it = "Bacbuchia (portinaio)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:25"]
 tags = ["gatekeeper"]
 confidence = "high"
@@ -1747,7 +1663,6 @@ notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshu
 id = "judah-wall-dedication"
 name = { en = "Judah (Neh 12:34)", it = "Giuda (Neemia 12:34)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:34"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1767,7 +1682,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "benjamin-wall-dedication"
 name = { en = "Benjamin (Neh 12:34)", it = "Beniamino (Neemia 12:34)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:34"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1787,7 +1701,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "shemaiah-wall-dedication"
 name = { en = "Shemaiah (Neh 12:34)", it = "Semaia (Neemia 12:34)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:34"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1807,7 +1720,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "judah-musician-wall-dedication"
 name = { en = "Judah (brother of Zechariah, Neh 12:36)", it = "Giuda (fratello di Zaccaria, Neemia 12:36)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:36"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1827,7 +1739,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "shemaiah-musician-wall-dedication"
 name = { en = "Shemaiah (brother of Zechariah, Neh 12:36)", it = "Semaia (fratello di Zaccaria, Neemia 12:36)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:36"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1848,7 +1759,6 @@ id = "eliakim-priest-trumpeter-wall"
 name = { en = "Eliakim (priest with the trumpets)", it = "Eliachim (sacerdote con le trombe)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:41"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1869,7 +1779,6 @@ id = "zechariah-priest-trumpeter-wall"
 name = { en = "Zechariah (priest with the trumpets, Neh 12:41)", it = "Zaccaria (sacerdote con le trombe, Neemia 12:41)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:41"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1890,7 +1799,6 @@ id = "hananiah-priest-trumpeter-wall"
 name = { en = "Hananiah (priest with the trumpets)", it = "Hanania (sacerdote con le trombe)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 12:41"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1910,7 +1818,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "shemaiah-wall-dedication-2"
 name = { en = "Shemaiah (Neh 12:42)", it = "Semaia (Neemia 12:42)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:42"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1930,7 +1837,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "maaseiah-wall-dedication-2"
 name = { en = "Maaseiah (Neh 12:42)", it = "Maaseia (Neemia 12:42)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:42"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1950,7 +1856,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "uzzi-wall-dedication"
 name = { en = "Uzzi (Neh 12:42)", it = "Uzzi (Neemia 12:42)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:42"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1970,7 +1875,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "malchijah-wall-dedication"
 name = { en = "Malchijah (Neh 12:42)", it = "Malchia (Neemia 12:42)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:42"]
 tags = ["wall-dedication"]
 confidence = "high"
@@ -1990,7 +1894,6 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "izrahiah-overseer-of-singers"
 name = { en = "Izrahiah (overseer of the singers)", it = "Izraia (responsabile dei cantori)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 12:42"]
 tags = ["wall-dedication"]
 confidence = "high"

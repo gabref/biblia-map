@@ -13,7 +13,6 @@ name = { en = "Baanah (came with Zerubbabel)", it = "Baana (tornato con Zorobabe
 sex = "male"
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7"]
 notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list. Another Baanah, son of Rimmon, is in baanah-son-of-rimmon (2 Sam 4); the verses do not connect them."
 
@@ -32,7 +31,6 @@ name = { en = "Bigvai", it = "Bigvai" }
 sex = "male"
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7"]
 notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list. The 'sons of Bigvai' of Ezra 2:14 (2,056) are a family named after an ancestor of that name; the verses do not say this leader is that ancestor, so the family is left to the report's clan list."
 
@@ -51,7 +49,6 @@ name = { en = "Bilshan", it = "Bilsan" }
 sex = "male"
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7"]
 notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list."
 
@@ -71,7 +68,6 @@ sex = "male"
 aliases = ["Mispereth", "Misperet"]
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7", { cite = "it-2 “Mispar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003084" }]
 notes = "Named among the leaders who came with Zerubbabel, as Mispar in Ezra 2:2 and as Mispereth in Neh 7:7, the same place in the parallel lists. it-2 “Mispar” (opened) says the man listed as Mispar in Ezra 2:2 is called Mispereth in Neh 7:7, so the two spellings are one man."
 
@@ -90,7 +86,6 @@ name = { en = "Mordecai (came with Zerubbabel)", it = "Mardocheo (tornato con Zo
 sex = "male"
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7"]
 notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list. Not identified here with Mordecai of the book of Esther (entry mordecai): the verses give no tie, and the Esther story is set in the reign of Ahasuerus."
 
@@ -109,7 +104,6 @@ name = { en = "Nehemiah (came with Zerubbabel)", it = "Neemia (tornato con Zorob
 sex = "male"
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7"]
 notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list. Not the governor Nehemiah son of Hacaliah (entry nehemiah), who came to Jerusalem in 455 BCE, about 80 years later; the verses do not call this man a son of Hacaliah."
 
@@ -129,7 +123,6 @@ sex = "male"
 aliases = ["Raamiah", "Raamia"]
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7", { cite = "it-2 “Reelaiah”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003671" }]
 notes = "Named among the leaders who came with Zerubbabel, as Reelaiah in Ezra 2:2 and as Raamiah in Neh 7:7, the same place in the parallel lists. it-2 “Reelaiah” (opened) says the man listed as Reelaiah in Ezra 2:2 is called Raamiah in Neh 7:7, so the two spellings are one man."
 
@@ -149,7 +142,6 @@ sex = "male"
 aliases = ["Nehum", "Neum"]
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7", { cite = "it-2 “Reum”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003684" }]
 notes = "Named among the leaders who came with Zerubbabel, as Rehum in Ezra 2:2 and as Nehum in Neh 7:7, the same place in the parallel lists. it-2 “Reum” (opened) says the man listed as Rehum in Ezra 2:2 is called Nehum in Neh 7:7, so the two spellings are one man. Not the official Rehum of Ezra 4 (rehum-chief-government-official): no verse ties them. Neh 12:3 also lists a priest Rehum among those who went up with Zerubbabel (rehum-priest-returned-zerubbabel); the verses do not say whether he is this man, so the two are kept separate."
 
@@ -169,7 +161,6 @@ sex = "male"
 aliases = ["Azariah", "Azaria"]
 region = "judah"
 refs = ["Ezra 2:2", "Neh 7:7"]
-importance = "minor"
 sources = ["Ezra 2:2", "Neh 7:7", { cite = "it-2 “Seraiah”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003904" }]
 notes = "Named among the leaders who came with Zerubbabel, as Seraiah in Ezra 2:2 and as Azariah in Neh 7:7, the same place in the parallel lists. it-2 “Seraiah” (opened) says the man listed as Seraiah in Ezra 2:2 is called Azariah in Neh 7:7, so the two spellings are one man."
 
@@ -188,7 +179,6 @@ name = { en = "Nahamani", it = "Naamani" }
 sex = "male"
 region = "judah"
 refs = ["Neh 7:7"]
-importance = "minor"
 sources = ["Neh 7:7"]
 notes = "Named among the leaders who came with Zerubbabel (Neh 7:7). The verses give only the name in a list. Ezra 2:2 has no name in this place; it lists eleven leaders and Neh 7:7 twelve."
 
@@ -207,7 +197,6 @@ name = { en = "Kadmiel", it = "Cadmiel" }
 sex = "male"
 region = "judah"
 refs = ["Ezra 2:40", "Ezra 3:9", "Neh 7:43", "Neh 12:8", "Neh 12:1"]
-importance = "minor"
 sources = ["Ezra 2:40", "Ezra 3:9", "Neh 12:8", { cite = "it-2 “Kadmiel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002565" }]
 notes = "A Levite whose name is paired with Jeshua in the house of Hodaviah (Ezra 2:40; Neh 7:43). In Ezra 3:9 he and his sons, with Jeshua and his sons and the sons of Henadad, supervised the work on the house of God. He is also among the Levites who went up with Zerubbabel (Neh 12:1, 12:8). it-2 “Kadmiel” (opened) lists Ezra 2:40, 3:9, Neh 7:43 and Neh 12:1, 8, 24 for the Levite who returned in 537 BCE, and says the timeline does not allow the same Kadmiel in Neh 9:4-5 and 10:9, where a representative of his house is meant (entry kadmiel-levite-prayed-fast)."
 
@@ -236,7 +225,6 @@ sex = "male"
 region = "judah"
 refs = ["Neh 7:2"]
 tags = ["official"]
-importance = "minor"
 sources = ["Neh 7:2"]
 notes = "Nehemiah put him in charge of Jerusalem along with his brother Hanani (hanani-brother-of-nehemiah); the verse calls him the chief of the Fortress and a most trustworthy man who feared God more than many. The verse does not say he was Nehemiah's relative."
 

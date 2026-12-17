@@ -2,7 +2,7 @@
 use super::{Context, mentions, research::Research};
 use crate::{
    Diagnostic,
-   compiled::{Block, Inline, InlineNode},
+   compiled::{Block, Importance, Inline, InlineNode},
    index::Lang,
 };
 use serde::Deserialize;
@@ -11,6 +11,21 @@ use std::collections::{BTreeMap, BTreeSet};
 // A long biography (900 words) can move an otherwise unnamed person to
 // normal. Even 16,000 words add about 107 points alongside David's 899 verses.
 const WORDS_PER_VERSE: usize = 150;
+
+// Inclusive minima for normal and major. The frequency drops by more than
+// half from five to six verses. Fifteen isolates the top 4.4% by verses alone.
+const THRESHOLDS: (usize, usize) = (6, 15);
+
+pub(super) fn importance(score: usize) -> Importance {
+   let (normal, major) = THRESHOLDS;
+   if score >= major {
+      Importance::Major
+   } else if score >= normal {
+      Importance::Normal
+   } else {
+      Importance::Minor
+   }
+}
 
 #[derive(Deserialize)]
 struct Insight {
@@ -138,6 +153,15 @@ mod tests {
    use std::path::Path;
 
    #[test]
+   fn thresholds_are_inclusive() {
+      assert_eq!(importance(0), Importance::Minor);
+      assert_eq!(importance(5), Importance::Minor);
+      assert_eq!(importance(6), Importance::Normal);
+      assert_eq!(importance(14), Importance::Normal);
+      assert_eq!(importance(15), Importance::Major);
+   }
+
+   #[test]
    fn add_both_sources_before_comparing_with_thresholds() {
       assert_eq!(score(5, 0.5, 149) as usize, 5);
       assert_eq!(score(5, 1., 149), 6.);
@@ -158,6 +182,8 @@ mod tests {
          let counts = mentions::scores(&ctx).unwrap();
          let local = local_words(&research, &counts);
          let insight = insight().unwrap();
+         assert_eq!(local["sennacherib"], 221.75);
+         assert_eq!(insight["apostle-john"], 2160);
          let results = scores(&ctx, &research).unwrap();
          for (id, verses) in counts {
             let research = local.get(id).copied().unwrap_or_default();
@@ -166,7 +192,7 @@ mod tests {
             assert_eq!(results[id], total as usize);
             println!(
                "{id}\t{verses}\t{research}\t{wol}\t{total}\t{:?}",
-               mentions::importance(results[id])
+               importance(results[id])
             );
          }
       });

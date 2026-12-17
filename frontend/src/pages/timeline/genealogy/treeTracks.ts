@@ -193,26 +193,21 @@ export function marriageLines(a: Point, b: Point, lift = 0, reach = Infinity): S
    });
 }
 
-/**
- * A far marriage, as a faint fallback: each stroke rises from its dot within half a lane to the middle of the row
- * gap (`side` −1 above, 1 below), runs along it and comes down within half a lane of the other dot, so it passes no
- * one's dot on either row. To another row it bends softly down to the gap beside the other dot, and comes into it
- * from that row's gap.
- */
+/** Travel along a row gap, then change generations within a single lane gap.
+ * Keep horizontal tangents and offset the two marriage strokes on both axes. */
 export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side: number): Span[] {
-   const dir = Math.sign(b.x - a.x) || 1, down = Math.sign(b.y - a.y);
+   const dir = Math.sign(b.x - a.x), down = Math.sign(b.y - a.y);
    return [-2, 2].flatMap(offset => {
-      const start = point(a.x, a.y + offset), end = point(b.x, b.y + offset), y = a.y + side * rowH / 2 + offset;
+      const start = point(a.x, a.y + offset), end = point(b.x, b.y + offset);
+      const y = start.y + side * rowH / 2;
+      const gap = b.x - dir * (colW / 2 + down * offset);
       const rise = point(a.x + dir * colW / 2, y);
-      if (!down) {
-         const fall = point(b.x - dir * colW / 2, y);
-         return [bend(start, rise, 'x'), [rise, fall] as const, bend(fall, end, 'x')];
-      }
-      // The two strokes keep their sides. From the row gap one soft S-bend reaches the other row's gap, never a
-      // straight run up or down the tree (owner rule: no straight polylines).
-      const x = b.x - dir * colW / 2 - dir * down * offset;
-      const foot = point(x, b.y - down * rowH / 2 + offset);
-      return [bend(start, rise, 'x'), bend(rise, foot), bend(foot, end, 'x')];
+      if (!down) return bends([start, rise, point(gap, y), end], 'x');
+      // Keep the entire turn in the gap beside the partner. A single curve
+      // across several lanes can cut through unrelated people between rows.
+      const run = dir * colW / 8;
+      const turn = point(gap - run, y), foot = point(gap + run, end.y - down * rowH / 2);
+      return bends([start, ...Math.abs(b.x - a.x) > colW ? [rise] : [], turn, foot, end], 'x');
    });
 }
 

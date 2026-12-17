@@ -8,7 +8,8 @@ import { descendsFrom, drawTree } from './treeDrawing';
 import { fitZoom, limitOffset, openView, OPEN_REACH, treeLayout, type TreeNode } from './treeLayout';
 
 type CpuTime = { user: number; system: number };
-const { process: runtime } = globalThis as unknown as {
+const { process: runtime, console: output } = globalThis as unknown as {
+   console: { log(text: string): void };
    process: { env: { CI?: string; TREE_TIMING?: string }; threadCpuUsage(previous?: CpuTime): CpuTime };
 };
 
@@ -33,7 +34,9 @@ it('draws Adam’s whole tree with all descendants within the overview budget', 
    const result = draw();
    const { user, system } = runtime.threadCpuUsage(start);
    const elapsed = (user + system) / 1000;
-   expect(elapsed, `Adam / All / Descendants: ${elapsed.toFixed(1)} ms CPU`).toBeLessThan(runtime.env.CI ? 450 : 150);
+   const timing = `Adam / All / Descendants: ${elapsed.toFixed(1)} ms CPU`;
+   if (runtime.env.TREE_TIMING) output.log(timing);
+   expect(elapsed, timing).toBeLessThan(runtime.env.CI ? 450 : 150);
    expect(result.labels.has(target.id)).toBe(true);
    expect(result.labels.has('jesus')).toBe(true); // The far end of this highlighted tree.
 });
@@ -53,7 +56,7 @@ it('places the names of the largest phone trees at 80% and 64% within the zoom-s
       rows.push(`${selected} ${Math.round(view.k * 100)}%: ${elapsed.toFixed(1)} ms CPU`);
       expect(elapsed, rows.at(-1)).toBeLessThan(runtime.env.CI ? ZOOM_BUDGET * 3 : ZOOM_BUDGET);
    }
-   if (runtime.env.TREE_TIMING) (globalThis as unknown as { console: { log(text: string): void } }).console.log(rows.join('\n'));
+   if (runtime.env.TREE_TIMING) output.log(rows.join('\n'));
 }, 60_000);
 
 const everyone = new Map(([...mainPeople.people, ...minorPeople.people] as Person[]).map(person => [person.id, person]));
@@ -123,11 +126,10 @@ it('narrow: no line shown at rest runs over another person’s dot, even where i
    // Abraham's phone tree panned 40px right: Athaliah's line to Ahaziah ran down through Sarah, Ishmael and Levi.
    const panned = phoneView('abraham', 0, 40);
    expect(linesOverDots(drawView(panned, true), panned)).toEqual([]);
-   // A narrow window with a fine pointer (under 900px, over 760px): desktop names, with
-   // 11px stubs at reading scales (narrowStub), and the narrow rule. David at 80%, where the wide desktop keeps thin lines over dots (Bath-sheba's to Solomon down
-   // the trunk).
+   // David at 80% with a fine pointer. Both desktop and narrow fallbacks must now
+   // turn away from the trunk when there is no clear direct path to Solomon.
    const fine = phoneView('david', 1, 0, { w: 820, h: 700 });
-   expect(linesOverDots(drawView(fine, false, false), fine).length).toBeGreaterThan(0);
+   expect(linesOverDots(drawView(fine, false, false), fine)).toEqual([]);
    expect(linesOverDots(drawView(fine, false, true), fine)).toEqual([]);
 }, 60_000);
 
@@ -150,9 +152,9 @@ it.each([3, 4, 5])('phone overview keeps Athaliah’s link clear of dots after %
 });
 
 it.each([
-   ['jesus', 0, 'simeon-son-of-jacob', '+6', false],
+   ['jesus', 0, 'ithamar', '+4', false],
    ['david', 1, 'abiram-son-of-eliab', '+2', false],
-   ['david', 1, 'ethan', '+12', true],
+   ['david', 1, 'muppim', '+1', true],
 ] as const)('%s step %i keeps %s’s %s marker inside the drawing with its stem', (id, steps, child, count, phone) => {
    const view = phoneView(id, steps, 0, phone ? PHONE_BOX : { w: 699, h: 756 });
    const { viewport, k } = view;

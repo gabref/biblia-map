@@ -268,6 +268,16 @@ it('opens on as many highlighted people as the box holds, the person in it (revi
    expect(small.every(n => n.x + framed.x >= 0 && n.x + framed.x <= 560 && n.y + framed.y >= 0)).toBe(true);
 });
 
+it('keeps the last highlighted lane in a wide opening when its short names fit', () => {
+   const size = { w: 699, h: 756 };
+   const trunk = Array.from({ length: 15 }, (_, i) => ({ x: 1040, y: i * 28, lit: true }));
+   const partner = { x: 1456, y: 10 * 28, lit: true };
+   const side = { x: 832, y: 9 * 28, lit: false };
+   const view = openView([...trunk, partner, side], trunk.at(-1)!, size, 1, 'anc');
+   expect(partner.x + view.x).toBeLessThanOrEqual(size.w - 48);
+   expect(side.x + view.x).toBeGreaterThan(0);
+});
+
 it('opens without a highlighted dot in the strip at the right edge too narrow for its name (review #11)', () => {
    // A phone box beside the tool column: the selected person's line on the left, one highlighted partner far right.
    const size = { w: 337, h: 700 };

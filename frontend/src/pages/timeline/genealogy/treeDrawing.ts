@@ -69,8 +69,8 @@ interface Shared {
  * The drawing of the tree in the box. From 60% the names can be placed in two orders: the selection and the line's
  * ends, then the selected person's own stubs (David's sons in one named stub, Codex review 3), then the other names;
  * or the family too before those stubs. The drawing kept is the one that leaves the fewest of the selected person's
- * family without a name, then of the highlighted line, then the fewest thin lines over other people's dots, then out
- * of the box, then the fewest other people unnamed (Codex round 2 #3). Below 60% there are no stubs: one order.
+ * family without a name, then of the highlighted line, then the fewest thin lines out of
+ * the box, then the fewest other people unnamed (Codex round 2 #3). Below 60% there are no stubs: one order.
  * (Each order costs a whole placement. Every essential name before the stubs drew the same as the family alone, and
  * the highlighted line in its own order rather than the box's sides first never did better, in every census view:
  * those four orders made zooming a phone tree ten times slower for nothing.)
@@ -80,8 +80,7 @@ export function drawTree(...args: DrawArgs) {
    // (No one of the selected person's family unnamed comes first, whatever else: a drawing that names Bath-sheba beats
    // one with David's sons in their grouped stub, Codex round 3 #2. Then that stub: his relatives out of the box as a
    // band of thin lines.)
-   const score = ({ missing }: Drawing) => [missing.family, missing.band ? 1 : 0, missing.lit, missing.overDots,
-      missing.faint, missing.names];
+   const score = ({ missing }: Drawing) => [missing.family, missing.band ? 1 : 0, missing.lit, missing.faint, missing.names];
    const better = (a: Drawing, b: Drawing) => {
       const [x, y] = [score(a), score(b)], i = x.findIndex((v, j) => v !== y[j]);
       return i >= 0 && x[i] < y[i];
@@ -173,18 +172,13 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       }
       return false;
    }
-   function clearsDots(s: Span, a: string, b?: string) {
-      const radius = 10.25, other = (n: TreeNode) => n.id !== a && n.id !== b;
+   function clearsDots(s: Span, a: string, b?: string, radius = 10.25) {
+      const other = (n: TreeNode) => n.id !== a && n.id !== b;
       // (No dot but the two ends near the whole bend: no chord can touch one.)
       if (s.length > 2 && !someDot(bounds(s), radius, other)) return true;
       // Each chord inspects only the dots alongside it, so a long bend stays cheap.
       return !chords(s).some(chord => someDot(bounds(chord), radius, n => other(n) && hitsBox(chord, dotBox(n, radius))));
    }
-   // Whether a route visibly runs through another person's dot (its 4.5 radius, half a stroke more) in the box:
-   // narrow, such a line is not drawn at rest (Codex round 3 #1). Closer than a name's clearance is not enough: the
-   // thin lines past David's sons' dots read as theirs, and dropping them left the relationships unshown.
-   const crossesDots = (route: Span[], a: TreeNode, b: TreeNode) => route.some(s => chords(s).some(chord =>
-      someDot(bounds(chord), 5, n => n.id !== a.id && n.id !== b.id && seen(n) && hitsBox(chord, dotBox(n, 5)))));
    const clear = (s: Span, a: string, b?: string, pill?: string) => {
       const area = bounds(s);
       return clearsDots(s, a, b) &&
@@ -245,7 +239,7 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
          }
       }
       // Move a marker cut by the viewport with its stem, leaving room for its focus outline.
-      if (place && overlaps(viewport, place.box)) {
+      if (place && (seen(child) || overlaps(viewport, place.box))) {
          const x = Math.max(viewport.left + 2 / k, Math.min(place.box.left, viewport.right - 2 / k - w));
          const y = Math.max(viewport.top + 1, Math.min(place.box.top, viewport.bottom - 1 - pillHeight));
          if (x !== place.box.left || y !== place.box.top) {
@@ -690,9 +684,10 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       // Try the last phone slots before deferring to a hairline. Keep those names close enough to
       // their dots to leave the adjacent row available for a grouped stub.
       if (!label && isSeen && k >= 0.6 && (n.lit || essential) && !late) {
-         if (tight) {
+         if (phone && k <= 1) {
             // Just above a spouse's arch at the edge, with the name still nearest its own ring.
-            const above = labelBox(shortest, n.x - 10, n.y - 24, 'start', n.lit);
+            const shape = labelBox(shortest, 0, 0, 'start', n.lit);
+            const above = moveLabel(shape, n.x - shape.right / 2, n.y - 24, 'start');
             if (inBox(above) && inOrder(n, above.y) && free(above, false)) {
                label = above;
                shifted.push({ row: n.row, y: label.y });
@@ -848,7 +843,7 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
          ...texts && offscreen ? way ? [[80, 8], [80, 14], [80, 20], [96, 8], [96, 14], [96, 20]] : [[0, 14, 0, 0]] : [],
          // The last shared stub of a crowded corner: past the row gap just beside the dot (Codex round 3 #2: David's
          // sons named on the 360 and 430px phones' openings), then a longer lead into the next gutter.
-         ...texts && offscreen && straight && way ? [[16, 30], ...[78, 105, 127].flatMap(run => [8, 20, 32, 44].flatMap(rise =>
+         ...texts && offscreen && straight && way ? [[16, 30], ...[32, 48, 62, 78, 105, 127].flatMap(run => [8, 20, 32, 44, 56, 70].flatMap(rise =>
             [[run, rise], [run, rise, 34, 4], [run, rise, 55, 3]]))] : [],
       ];
       for (const name of tried) for (const [d, [way, riseDir]] of directions.entries()) {
@@ -859,13 +854,12 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
          }
       }
    }
-   function drawStubs(a: TreeNode, b: TreeNode, lit: boolean, link?: TreeLink, oneEnd = false) {
+   function drawStubs(a: TreeNode, b: TreeNode, lit: boolean, link?: TreeLink) {
       const aSeen = seen(a), bSeen = seen(b);
       const end = bSeen ? placeStub(b, a, lit, !link) : undefined;
       const start = aSeen ? placeStub(a, b, lit, !link, end) : undefined;
-      // Never replace a two-in-box relationship with a stub at just one end (`oneEnd`: but on a phone, rather than a
-      // thin line over other people's dots).
-      if (!start && !end || !oneEnd && (aSeen && !start || bSeen && !end)) return false;
+      // If either visible end cannot be named, draw a continuous fallback instead.
+      if (aSeen && !start || bSeen && !end || !aSeen && !bSeen) return false;
       for (const stub of [end, start]) {
          if (!stub) continue;
          const { label, stem, node, peer } = stub;
@@ -931,7 +925,7 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
    const parentRoutes = (a: TreeNode, b: TreeNode) => () => linkGaps(a, b, layout.rowH).slice(0, subpixelRows ? 1 : 12)
       .map(gap => linkBend(a, b, layout.rowH, gap));
    const fallbackRoute = (a: TreeNode, b: TreeNode) => leastCost('parent/' + a.id + '/' + b.id, parentRoutes(a, b), a, b);
-   // On a phone a thin line that can only run over other people's dots is not drawn: the people in the box get stubs,
+   // On narrow screens give stubs for obstructed routes priority,
    // placed before the names of people off the line (design round 2 I-B).
    // (Only other people's dots cost 1000, so the routes shared by every order answer it with their dots alone: the
    // same routes the fallback draws, Codex round 3.)
@@ -941,7 +935,6 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       return set.options.every((_, i) => dotsOf(set, i, a, b) > 0);
    };
    const fellBack = new Set<TreeLink>();
-   let faintOverDots = 0;
    function drawParentFallback(link: TreeLink) {
       if (fellBack.has(link)) return;
       fellBack.add(link);
@@ -950,22 +943,23 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       const id = a.id + '/' + b.id;
       if (stubPairs.has(id)) return;
       const [route, low] = fallbackRoute(a, b);
-      let fallback = route;
-      // Overview has no stubs. Carry a long link between lanes, turning away from each endpoint early.
-      if (narrow && k < 0.6 && low >= 1000 && b.y - a.y >= 2 * layout.rowH && crossesDots(route, a, b)) {
-         // With both ends in one lane, bow out by half a column instead.
-         const dx = (b.x - a.x) * 0.75;
-         const between: Span[] = [[a, b, point(a.x + (dx || layout.colW / 2), a.y), point(b.x + (-dx || layout.colW / 2), b.y)]];
-         if (!crossesDots(between, a, b)) fallback = between;
-      }
-      const faint = { ...link, id: `link/${links.length}`, dash: directDash(link), d: path(fallback), faint: true };
       // Someone in the box with several relatives outside it names them in shared stubs, placed once the others are.
       const shared = canStub && aSeen !== bSeen && (offscreenPeers.get((aSeen ? a : b).id)?.size ?? 0) > 1;
       // A thin line over other people's dots reads as their link (Athaliah's to Ahaziah down Japheth's lane): named
-      // stubs at both ends instead, whatever its length; on a phone at least one, at an end in the box.
-      const dropped = narrow && k >= 0.6 && low >= 1000 && crossesDots(route, a, b);
+      // stubs at both ends where possible, otherwise bend between lanes and rows.
       const stubbed = !shared && canStub && (aSeen !== bSeen || length === 'long' || low >= 1000) &&
-         (drawStubs(a, b, link.lit, link) || dropped && drawStubs(a, b, link.lit, link, true));
+         drawStubs(a, b, link.lit, link);
+      let fallback = route;
+      if (!stubbed && !subpixelRows && low >= 1000 && a.x !== b.x) {
+         // Stay with one bend. Aim both controls at the middle of the crossing,
+         // then toward either end when another lane occupies the middle.
+         for (const fraction of [0.5, 0.35, 0.8]) {
+            const x = a.x + (b.x - a.x) * fraction;
+            const curve: Span = [a, b, point(x, a.y + layout.rowH / 2), point(x, b.y - layout.rowH / 2)];
+            if (clearsDots(curve, a.id, b.id, 5)) { fallback = [curve]; break; }
+         }
+      }
+      const faint = { ...link, id: `link/${links.length}`, dash: directDash(link), d: path(fallback), faint: true };
       if (stubbed) stubPairs.add(id);
       else if (canStub && aSeen !== bSeen) {
          // No line runs out of the box: these relatives share one stub, placed once the single ones are.
@@ -978,14 +972,11 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
          if (!group.peers.includes(peer)) group.peers.push(peer);
          group.links.push(link);
          groups.set(key, group);
-         routes.set(link, route);
+         routes.set(link, fallback);
       }
       // Stale stub text is hidden during a drag or pinch, when this line shows instead. A link between two people
       // outside the box, or to one outside it, shows only while the tree is dragged.
-      // Narrow, a line that can only run over other people's dots, with no room for its stubs, is not drawn at rest
-      // either (Abraham's tree panned 40px: Athaliah's line down through Sarah and Ishmael, Codex round 3 #1).
-      const preview = stubbed || canStub && aSeen !== bSeen || !aSeen && !bSeen || dropped;
-      if (!preview && low >= 1000) faintOverDots++;
+      const preview = stubbed || canStub && aSeen !== bSeen || !aSeen && !bSeen;
       links.push(preview ? { ...faint, preview: true } : faint);
    }
    undrawn.filter(atTarget).forEach(drawParentFallback);
@@ -994,14 +985,14 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       // The nearest first: a parent before a remote ancestor, then the nearer lane.
       peers.sort((p, q) => Math.abs(p.row - n.row) - Math.abs(q.row - n.row) || Math.abs(p.lane - n.lane) - Math.abs(q.lane - n.lane));
       // Up to three names, then how many more (the title names them all); where even that does not fit, the
-      // nearest name and "…". Never the arrow alone. [text, names shown]
+      // nearest name with a compact count or "…". Never the arrow alone. [text, names shown]
       const list = (shown: number) => peers.slice(0, shown).map(shortName).join(', ');
       const options: Array<[string, number]> = [
          ...peers.length <= 3 ? [[list(peers.length), peers.length] as [string, number]] : [],
          ...[3, 2, 1].filter(shown => shown < peers.length).map((shown): [string, number] =>
             [list(shown) + ', ' + more(peers.length - shown), shown]),
-         ...peers.length > 1 ? [[list(1) + '…', 1] as [string, number]] : [],
       ];
+      if (peers.length > 1) options.push([`${list(1)} +${peers.length - 1}`, 1], [list(1) + '…', 1]);
       const texts = options.map(([text]) => text);
       const lit = group.some(l => l.lit), stub = placeStub(n, peers[0], lit, false, undefined, texts, straight);
       if (!stub) return false;
@@ -1064,12 +1055,6 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
          const placed = pill && pillPlacements.get(pill.p.id)!;
          const entry = placed && inBox(placed.box) && a.x === placed.entry.x ? placed.entry : undefined;
          const route = entry ? bends([a, entry]) : routes.get(link)!;
-         const over = !entry && narrow && crossesDots(route, a, b);
-         // (Narrow, with no room for a stub either: only its copy shown while dragging, Codex round 3 #1.)
-         if (over) {
-            drawStubs(a, b, link.lit, link, true);
-            continue;
-         }
          links.push({ ...link, id: `link/${links.length}`, dash: entry ? link.dash : directDash(link),
             d: path(route), routed: true, faint: !near || !!placed && !entry || undefined });
       }
@@ -1095,6 +1080,8 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
    // the other names: their family is always shown (review #3). David's sons in one named stub rather than faint
    // lines out of the box, then "= Michal ↗" rather than a gold line up the tree.
    const ownCouple = ({ from, to }: typeof marriageFallbacks[number]) => from === target || to === target;
+   // Like a name, a stub can cover a family line with its halo. Keep its own marriage clear.
+   overLines = true;
    placeGroups();
    marriageFallbacks.filter(ownCouple).forEach(drawMarriageFallback);
    for (const n of order) if (!first.has(n!) && essentials.has(n!)) placeName(n);
@@ -1106,6 +1093,7 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
    // marriages' stubs ("= Ruth ←" at Boaz), before the names of people off the line, which take the room left.
    undrawn.filter(link => !atTarget(link) && overDots(link)).forEach(drawParentFallback);
    placeGroups();
+   overLines = true;
    marriageFallbacks.filter(couple => !ownCouple(couple)).forEach(drawMarriageFallback);
    guardSlot = id => !labels.has(id);
    for (const n of order) if (!first.has(n!) && !essentials.has(n!)) placeName(n);
@@ -1117,9 +1105,9 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
    // What the choice between the orders weighs (only at 60% and over, where stubs are drawn).
    const unnamed = (list: Iterable<TreeNode | undefined>) => [...list].filter(n => n && seen(n) && !labels.has(n.id)).length;
    const offBox = links.filter(l => l.faint && !l.preview && seen(index.get(l.from!)!) !== seen(index.get(l.to!)!));
-   const missing = k < 0.6 ? { family: 0, band: 0, lit: 0, overDots: 0, faint: 0, names: 0 } : {
+   const missing = k < 0.6 ? { family: 0, band: 0, lit: 0, faint: 0, names: 0 } : {
       family: unnamed(family), band: offBox.filter(l => l.from === target.id || l.to === target.id).length,
-      lit: unnamed(lit), overDots: faintOverDots,
+      lit: unnamed(lit),
       faint: offBox.length + spouses.filter(l => l.faint && !l.preview).length, names: unnamed(layout.nodes) };
    const unnamedFamily = [...family].filter(n => seen(n) && !labels.has(n.id)).map(n => n.id);
    return { labels, pills, pillHeight, font, stubFont, declutter,

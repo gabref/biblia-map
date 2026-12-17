@@ -445,7 +445,7 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
    k: number, highlight: Highlight = 'anc', family: readonly Pick<TreeNode, 'x' | 'y'>[] = []): { x: number; y: number; k: number } {
    const lit = nodes.filter(node => (node as Partial<TreeNode>).lit);
    if (lit.length > 1) {
-      const margin = 16, right = size.w - OPEN_LABEL, bottom = size.h - OPEN_TOP;
+      const margin = 16, right = size.w - OPEN_LABEL;
       const meanX = lit.reduce((sum, node) => sum + node.x, 0) / lit.length;
       const ax = (meanX < target.x ? 0.65 : 0.35) * size.w, ay = (highlight === 'desc' ? 0.3 : highlight === 'anc' ? 0.6 : 0.5) * size.h;
       // Try offsets that put a highlighted person on an edge, subject to the selected person's range.
@@ -454,18 +454,24 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
       const above = Math.max(0, ...trunk.map(n => (target.y - n.y) * k));
       const below = Math.max(0, ...nodes.filter(n => Math.abs(n.x - target.x) * k <= size.w / 2)
          .map(n => (n.y - target.y) * k));
+      // A trunk ending at the last generation needs no space for a row of child
+      // markers below it. On a tall phone use that room for another ancestor.
+      const bottom = size.h - (size.h >= 2 * size.w && !below ? OPEN_TOP / 2 : OPEN_TOP);
       // When the selection ends a long vertical trunk, showing it lower can fill the box
       // with more of its ancestors instead of leaving unused space below it.
       const endY = above > size.h / 2 && below < OPEN_TOP ? Math.max(size.h * 2 / 3, bottom - below) : size.h * 2 / 3;
-      // (Or just past the right edge: a highlighted dot there with no room for its name reads as unnamed.)
-      const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right, size.w + 8, size.w - EDGE_NAME - 1 ].map(edge => edge + (target.x - n.x) * k)) ]
+      // (Or one full dot clearance past the right edge: a highlighted dot there with no room for its name reads as unnamed.)
+      const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right, size.w + 10, size.w - EDGE_NAME - 1 ].map(edge => edge + (target.x - n.x) * k)) ]
          .map(v => fit(v, size.w))) ];
       const ys = [ ...new Set([ ay, ...lit.flatMap(n => [ OPEN_TOP, bottom ].map(edge => edge + (target.y - n.y) * k)) ].map(v => fit(v, size.h, endY))) ];
       const inside = (set: readonly Pick<TreeNode, 'x' | 'y'>[], x: number, y: number) => {
+         // On a wide tree a short highlighted name fits beside the last
+         // lane. Count it before trading that entire branch for side names.
+         const limit = set === lit && size.w >= 4 * OPEN_LABEL ? size.w - EDGE_NAME : right;
          let count = 0;
          for (const n of set) {
             const px = n.x * k + x, py = n.y * k + y;
-            if (px >= margin - 0.5 && px <= right + 0.5 && py >= OPEN_TOP - 0.5 && py <= bottom + 0.5) count++;
+            if (px >= margin - 0.5 && px <= limit + 0.5 && py >= OPEN_TOP - 0.5 && py <= bottom + 0.5) count++;
          }
          return count;
       };

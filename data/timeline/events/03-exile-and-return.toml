@@ -1,6 +1,4 @@
 # Exile, return and rebuilding.
-# Seed entries typed from general knowledge of the chronology in JW publications; not yet
-# checked against Insight. See the header of 01-genesis-to-judges.toml.
 # The research batch exile-01 added sources, people and secular alternatives to the seed
 # entries (ids and preferred dates unchanged) and the events from daniel-taken-to-babylon on.
 # The fall of Jerusalem, Jehoiachin's exile and the kings are in 02-kingdom.toml. The Persian
@@ -13,10 +11,23 @@ confidence = "medium"
 [[events]]
 id = "babylonian-exile"
 title = { en = "Seventy years of desolation", it = "Settant’anni di desolazione" }
-when = "607-537 BCE"
 region = ["babylonia", "judah"]
 refs = ["Jer 25:11-12", "2 Chr 36:20-21", "Dan 9:2"]
 tags = ["anchor"]
+confidence = "high"
+sources = ["Jer 25:11-12", "2 Chr 36:20-23", "Dan 9:2", "2 Ki 25:25-26", "Ezra 1:1-3", "Ezra 3:1", { cite = "it-1 “Chronology”, “From 607 B.C.E. to return from exile”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
+notes = "The interval runs from the departure of those left in Judah to resettlement after Cyrus’ decree. The fall of Babylon in 539 BCE is a separate event."
+
+[events.when]
+from = "607 BCE"
+to = "537 BCE"
+
+[[events.when.alternatives]]
+from = { year = "586 BCE", chronology = "secular" }
+to = { year = "538 BCE", chronology = "secular" }
+chronology = "secular"
+sources = [{ cite = "Kenyon College, Rough Chronology of Ancient Israel, p. 1", url = "https://www2.kenyon.edu/Depts/Religion/Fac/Adler/Reln101/Ancient_Israel.pdf#page=1" }, { cite = "Livius, Nebuchadnezzar II, chronology", url = "https://www.livius.org/articles/person/nebuchadnezzar-ii/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Kenyon’s exile period ends with permission to return. Livius dates the capture of Jerusalem to 587 or 586 BCE. Insight “Chronology” reads Jer 25:11, 2 Chr 36:20-21 and Dan 9:2 as 70 years of desolation. It counts back from the seventh month of 537 BCE, when the returning Jews were settled, to the flight after Gedaliah’s death (537 + 70 = 607 BCE). Insight allows time for preparations and a four-month journey after Cyrus’ decree."
 
 [[events]]
 id = "fall-of-babylon"

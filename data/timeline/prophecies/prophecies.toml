@@ -22,16 +22,29 @@ by = ["daniel"]
 place = "babylon"
 importance = "major"
 tags = ["kingdom", "seven-times"]
+confidence = "medium"
+sources = ["Dan 4:4-8", "Dan 4:10-17", "Dan 4:19-26", "Dan 4:28-30", { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }, { cite = "dp chap. 6, pars. 24-28", url = "https://www.jw.org/en/library/books/Pay-Attention-to-Daniels-Prophecy/Unraveling-the-Mystery-of-the-Great-Tree/" }]
+notes = "Nebuchadnezzar recounts the dream and Daniel interprets it. The setting follows from the summons to the wise men of Babylon and the identification of the royal palace in verse 29."
 
 [[prophecies.fulfilments]]
 id = "tree-dream-nebuchadnezzar"
 kind = "partial"
 label = { en = "Nebuchadnezzar loses his sanity for seven years", it = "Nabucodonosor perde la ragione per sette anni" }
-when = { between = ["624 BCE", "582 BCE"] }
 people = ["nebuchadnezzar"]
 place = "babylon"
 refs = ["Dan 4:28-37"]
-notes = "Seven years somewhere within his reign; Daniel does not say which."
+confidence = "low"
+sources = ["Dan 4:25-26", "Dan 4:28-37", "2 Ki 25:8-9", { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }, { cite = "dp chap. 6, pars. 25-26", url = "https://www.jw.org/en/library/books/Pay-Attention-to-Daniels-Prophecy/Unraveling-the-Mystery-of-the-Great-Tree/" }]
+notes = "The bounds cover the regnal years in Insight. Daniel does not identify which seven years. The reading as years follows dp chap. 6, pars. 25-26."
+
+[prophecies.fulfilments.when]
+between = ["624 BCE", "582 BCE"]
+
+[[prophecies.fulfilments.when.alternatives]]
+between = ["605 BCE", "562 BCE"]
+chronology = "secular"
+sources = [{ cite = "Livius, Nebuchadnezzar II, chronology", url = "https://www.livius.org/articles/person/nebuchadnezzar-ii/" }, { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Livius gives accession to death. Insight “Chronology” reads Jer 25:11, 2 Chr 36:20-21 and Dan 9:2 as 70 years of desolation. It counts back from the seventh month of 537 BCE, when the returning Jews were settled, to the flight after Gedaliah’s death (537 + 70 = 607 BCE). Insight “Nebuchadnezzar” equates 607 with the 18th regnal year, making 607 + 17 = 624 BCE the first full year after accession in 625. Counting 43 years inclusively gives 624 − 42 = 582 BCE. Insight “Chronology” questions the transmission of Berossus and the much later compilation of Ptolemy’s canon."
 
 [[prophecies.fulfilments]]
 id = "tree-dream-gentile-times"
@@ -41,7 +54,8 @@ label = { en = "Seven times: 2,520 years", it = "Sette tempi: 2.520 anni" }
 when = "607 BCE - 1914 CE"
 refs = ["Luke 21:24", "Ezek 21:25-27", "Rev 12:6", "Rev 12:14"]
 confidence = "medium"
-notes = "607 BCE + 2,520 years (no year 0) = 1914 CE. A day for a year: Num 14:34; Ezek 4:6."
+sources = ["Dan 4:16-17", "Luke 21:24", "Ezek 21:25-27", "Rev 12:6", "Rev 12:14", "Num 14:34", "Ezek 4:6", "2 Ki 25:25-26", { cite = "dp chap. 6, pars. 24-28", url = "https://www.jw.org/en/library/books/Pay-Attention-to-Daniels-Prophecy/Unraveling-the-Mystery-of-the-Great-Tree/" }, { cite = "it-1 “Chronology”, “From 607 B.C.E. to return from exile”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "In the interpretation in dp chap. 6, three and a half times correspond to 1,260 days. Seven times give 2 × 1,260 = 2,520 days, counted as years. From 607 BCE to 1 BCE is 606 years. With no year zero, the remaining 2,520 − 606 = 1,914 years end in 1914 CE."
 
 [[prophecies]]
 id = "image-of-world-powers"
@@ -100,19 +114,27 @@ refs = ["Isa 44:28", "Isa 45:1-2"]
 by = ["isaiah"]
 region = "judah"
 importance = "major"
-notes = "Written about two centuries before Cyrus (Isaiah was completed after 732 BCE)."
+confidence = "medium"
+sources = ["Isa 1:1", "Isa 43:14", "Isa 44:28", "Isa 45:1-2", "Isa 45:13", { cite = "it-1 “Isaiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002205" }, { cite = "nwtsty Table of the Books of the Bible", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070071" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
+notes = "The nwtsty table places completion of Isaiah in Jerusalem after 732 BCE. Insight “Isaiah, Book of” reads the passages together as naming the conqueror of Babylon nearly two centuries in advance."
 
 [[prophecies.fulfilments]]
 id = "cyrus-takes-babylon"
 event = "fall-of-babylon"
 people = ["cyrus"]
 refs = ["Dan 5:30-31"]
+confidence = "high"
+sources = ["Dan 5:28", "Dan 5:30-31", "Isa 45:1-2", { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, { cite = "Metropolitan Museum of Art, Cyrus and the Judean Diaspora", url = "https://www.metmuseum.org/es/perspectives/cyrus-and-the-judean-diaspora" }]
+notes = "Daniel names Darius the Mede as recipient of the kingdom. Insight “Persia, Persians” identifies Cyrus as leader of the coalition that took Babylon in 539 BCE."
 
 [[prophecies.fulfilments]]
 id = "cyrus-frees-the-jews"
 event = "return-from-exile"
 people = ["cyrus"]
 refs = ["Ezra 1:1-4", "2 Chr 36:22-23"]
+confidence = "medium"
+sources = ["Ezra 1:1-4", "2 Chr 36:22-23", "Ezra 3:1", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
+notes = "The linked event dates the return in 537 BCE. Insight “Chronology” allows for Cyrus’ decree in late 538 or early 537 BCE and time for the journey."
 
 # ---------------------------------------------------------------------------------------------
 # Jeremiah
@@ -150,9 +172,12 @@ by = ["micah"]
 region = "judah"
 importance = "major"
 confidence = "medium"
+sources = ["Mic 1:1", "Mic 5:2", "Matt 2:1-6", { cite = "nwtsty Table of the Books of the Bible", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070071" }]
 
 [[prophecies.fulfilments]]
 id = "jesus-born-in-bethlehem"
 event = "jesus-born"
 people = ["jesus"]
 refs = ["Matt 2:1-6", "John 7:42"]
+confidence = "high"
+sources = ["Mic 5:2", "Matt 2:1-6", "Luke 2:4-7", "John 7:42", { cite = "it-2 “Mary”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002918" }, { cite = "it-2 “Jesus Christ”, chart pp. 63-66", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]

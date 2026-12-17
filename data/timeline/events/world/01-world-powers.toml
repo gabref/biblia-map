@@ -2,7 +2,6 @@
 # `scope = "world"` under `[defaults]` makes every entry here a world-history entry. Dates follow the
 # chronology of JW publications where it differs from secular dating; record the secular date
 # under `alternatives` (see fall-of-jerusalem in ../02-kingdom.toml).
-# Typed from memory, not checked yet: everything here starts as `unverified`.
 # Schema: docs/timeline/data-model.md#events
 
 [defaults]
@@ -17,7 +16,9 @@ region = "assyria"
 groups = ["medo-persian-empire"]
 refs = ["Dan 8:5-7", "Dan 8:20-21"]
 importance = "major"
-notes = "To verify against Insight “Alexander”; would close medo-persian-empire and open a Greek empire group."
+confidence = "high"
+sources = ["Dan 8:5-7", "Dan 8:20-21", { cite = "Encyclopaedia Iranica, “Gaugamela”, opening paragraphs", url = "https://www.iranicaonline.org/articles/gaugamela-/" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, { cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }]
+notes = "Iranica and Insight “Persia, Persians” both date the battle to 331 BCE. Assyria denotes the region east of the Tigris near Mosul. The exact battlefield is uncertain. Insight “Alexander” connects Daniel’s goat and ram with the Greek conquest of Medo-Persia."
 
 # ---------------------------------------------------------------------------------------------------------
 # Added by research batch world-01 (see docs/timeline/research-log/world-01.md). Each entry sets its own

@@ -279,14 +279,16 @@ refs = ["1 Ki 16:31"]
 tags = ["king-of-sidon"]
 confidence = "low"
 sources = ["1 Ki 16:31", { cite = "it-1 “Ethbaal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001436" }]
-notes = "1 Ki 16:31: king of the Sidonians, father of Jezebel, whom Ahab took as wife. it-1 “Ethbaal”: this was a political alliance; he is evidently the Ithobal whom Josephus quotes from Menander as a priest of Astarte who took the throne by killing Phelles, a descendant of Hiram of Tyre, and who ruled 32 of his 48 years (Against Apion I, 123). The article gives no year of his reign, and no secular source with years was opened, so the reign is derived (see the period)."
+notes = "1 Ki 16:31: king of the Sidonians, father of Jezebel, whom Ahab took as wife. it-1 “Ethbaal”: this was a political alliance; he is evidently the Ithobal whom Josephus quotes from Menander as a priest of Astarte who took the throne by killing Phelles, a descendant of Hiram of Tyre, and who ruled 32 of his 48 years (Against Apion I, 123). Insight gives no absolute years for the reign. The biblical synchronism and the secular reconstructions below disagree."
 
 [[people.periods]]
 region = "phoenicia"
 place = "sidon"
-when = { from = "c. 940 BCE" }
+when = { from = "c. 940 BCE", alternatives = [
+   { from = { year = "878 BCE", chronology = "secular" }, to = { year = "847 BCE", chronology = "secular" }, chronology = "secular", confidence = "low", sources = [{ cite = "A. Mederos Martín, SPAL 15 (2006), p. 179, table 11, Ittobaal I", url = "https://www.academia.edu/1136308/Fenicios_en_Huelva_en_el_siglo_X_AC_durante_el_reinado_de_H%C3%AEr%C3%A2m_I_de_Tiro" }, { cite = "it-1 “Chronology”, kingdom chart", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Ethbaal”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Ethbaal/" }, "1 Ki 16:29-31"], notes = "Several reconstructions in the Tyrian king table give 878–847, others 886–855, 887–856 or 880–850. The identification with Ithobal is probable. The existing estimate follows the marriage alliance narrated at the start of Ahab’s reign, dated about 940 BCE by Insight, outside all these spans." },
+] }
 role = "reigned"
 label = { en = "King of the Sidonians (attested)", it = "Re dei sidoni (attestato)" }
 confidence = "low"
 sources = ["1 Ki 16:29-31", { cite = "it-1 “Ethbaal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001436" }]
-notes = "Derived reign: he is first attested as king when his daughter marries Ahab, told with the start of Ahab’s reign (1 Ki 16:29-31; Ahab c. 940 BCE in this chronology, entry ahab), so the start is a first attestation, not an accession, which was earlier. No end is drawn: the 32 years of Menander (via Josephus, as reported in it-1 “Ethbaal”) are not tied to any year by a source opened, and nothing in the verses dates his death."
+notes = "Derived reign: he is first attested as king when his daughter marries Ahab, told with the start of Ahab’s reign (1 Ki 16:29-31; Ahab c. 940 BCE in this chronology, entry ahab), so the start is a first attestation, not an accession, which was earlier. No end is drawn: the 32 years reported by Menander cannot be counted from the marriage, and the verses do not date his death."

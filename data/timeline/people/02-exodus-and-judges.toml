@@ -127,7 +127,10 @@ notes = "Judged for life (1 Sam 7:15), on a yearly circuit to Bethel, Gilgal and
 
 [[people.periods]]
 region = "canaan"
-when = { to = "before 1078 BCE" }
+when = { from = "1117 BCE", to = "before 1078 BCE" }
+confidence = "low"
+sources = ["1 Sam 7:15-17", "1 Sam 10:1", "1 Sam 10:24", "1 Sam 16:13", "1 Sam 25:1", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Samuel was already active when Saul became king in 1117 BCE and later anointed David. The existing limit before 1078 BCE bounds his death. Neither limit dates his call."
 role = "prophesied"
 
 [[people]]
@@ -570,6 +573,7 @@ periods = [{ region = "galilee", when = { between = ["1467 BCE", "1173 BCE"] }, 
 [[people]]
 id = "eli"
 name = { en = "Eli", it = "Eli" }
+born = { year = "before 1235 BCE", confidence = "low", sources = ["1 Sam 4:15", "1 Sam 4:18", "1 Sam 7:2", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "From his death before 1137 BCE at 98, 1137 + 98 = 1235 BCE as the latest bound." }
 sex = "male"
 roles = ["priest", "judge"]
 died = { year = "before 1137 BCE", confidence = "low", notes = "1 Sam 7:2: 20 years passed from the Ark’s coming to Kiriath-jearim (after Eli’s death) until Israel sought Jehovah, then Mizpah, then the request for a king (1 Sam 8); Saul’s rule begins 1117 BCE (it-1 “Chronology”). So Eli’s death lies more than 20 years before 1117; this is an inference from the order of the text." }
@@ -578,7 +582,7 @@ refs = ["1 Sam 1-4"]
 tags = ["high-priest"]
 sources = ["1 Sam 4:15-18", "1 Sam 1:3", { cite = "it-1 “Eli, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001290" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 notes = "1 Sam 4:15-18: aged 98 and judged Israel 40 years when he died on hearing the Ark was taken. 1 Sam 1:3: served at Shiloh with sons Hophni and Phinehas. it-1 “Eli” (I) says he was evidently of Ithamar’s line and gives no BCE year. The Ithamar link is not written as a tie."
-periods = [{ place = "shiloh", when = { to = "before 1137 BCE" }, role = "judged", label = { en = "Judged Israel 40 years; high priest", it = "Giudicò Israele 40 anni; sommo sacerdote" }, confidence = "low", notes = "40 years of judging ended at his death (1 Sam 4:18); neither start nor end year is stated, only the bound before 1137 BCE explained under died." }]
+periods = [{ place = "shiloh", when = { from = "before 1177 BCE", to = "before 1137 BCE" }, sources = ["1 Sam 4:15", "1 Sam 4:18", "1 Sam 7:2", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], role = "judged", label = { en = "Judged Israel 40 years; high priest", it = "Giudicò Israele 40 anni; sommo sacerdote" }, confidence = "low", notes = "Eli judged 40 years until his death before 1137 BCE, so he began before 1137 + 40 = 1177 BCE. Both bounds are latest limits and the whole term may be earlier." }]
 
 [[people]]
 id = "hophni"

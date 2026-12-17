@@ -71,6 +71,24 @@ confidence = "high"
 sources = ["Luke 2:4-7", { cite = "it-2 “Mary”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002918" }]
 
 [[people.periods]]
+region = "egypt"
+when = { between = ["1 BCE", "1 CE"] }
+role = "lived"
+label = { en = "Flight to Egypt with Jesus", it = "Fuga in Egitto con Gesù" }
+confidence = "low"
+sources = ["Matt 2:13-15", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+notes = "The chart puts the flight and return in either 1 BCE or 1 CE."
+
+[[people.periods]]
+place = "nazareth"
+when = "1-12 CE"
+role = "lived"
+label = { en = "Family home in Nazareth", it = "Casa della famiglia a Nazaret" }
+confidence = "medium"
+sources = ["Matt 2:21-23", "Luke 2:39-42", "Luke 2:51", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+notes = "The later possible year of return is 1 CE. The family still lived in Nazareth at the Passover of 12 CE, when Jesus was twelve. The final year of residence is unknown."
+
+[[people.periods]]
 place = "jerusalem"
 when = "33 CE"
 label = { en = "With the apostles in the upper room", it = "Con gli apostoli nella stanza al piano di sopra" }
@@ -94,9 +112,28 @@ label = { en = "Registers in Bethlehem; Jesus born", it = "Si fa registrare a Be
 confidence = "high"
 sources = ["Luke 2:4-7"]
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1 BCE", "1 CE"] }
+role = "lived"
+label = { en = "Flight to Egypt with Jesus", it = "Fuga in Egitto con Gesù" }
+confidence = "low"
+sources = ["Matt 2:13-15", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+notes = "The chart puts the flight and return in either 1 BCE or 1 CE."
+
+[[people.periods]]
+place = "nazareth"
+when = "1-12 CE"
+role = "lived"
+label = { en = "Family home in Nazareth", it = "Casa della famiglia a Nazaret" }
+confidence = "medium"
+sources = ["Matt 2:21-23", "Luke 2:39-42", "Luke 2:51", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+notes = "The later possible year of return is 1 CE. The family still lived in Nazareth at the Passover of 12 CE, when Jesus was twelve. The final year of residence is unknown."
+
 [[people]]
 id = "john-the-baptist"
 name = { en = "John the Baptizer", it = "Giovanni Battista" }
+died = { year = "32 CE", confidence = "high", sources = ["Mark 6:27", { cite = "it-2 “Salome” No. 2", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Salome/" }], notes = "Insight dates the execution to shortly before Passover in 32 CE." }
 aliases = ["John the Baptist"]
 sex = "male"
 roles = ["prophet"]
@@ -113,7 +150,16 @@ role = "ministered"
 label = { en = "Preaches in the wilderness and at the Jordan", it = "Predica nel deserto e al Giordano" }
 confidence = "high"
 sources = ["Luke 3:1-3", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002489" }]
-notes = "Starts in spring of the 15th year of Tiberius; baptizes Jesus in the autumn. Insight gives no date for his death (Herod Antipas had him beheaded, Matt 14:1-12)."
+notes = "John began preaching in the spring of 29 CE and baptized Jesus in the autumn."
+
+[[people.periods]]
+region = "galilee"
+when = "30-32 CE"
+role = "imprisoned"
+label = { en = "Imprisoned by Herod Antipas", it = "Imprigionato da Erode Antipa" }
+confidence = "low"
+sources = ["John 3:22-24", "Luke 3:19-20", "Mark 6:17-19", "Mark 6:27", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “Salome” No. 2", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Salome/" }]
+notes = "Prison location inferred. The chart lists Tiberias for John’s imprisonment between Passovers 30 and 31. The verses leave the prison unnamed. The banquet in Tiberias and John’s execution took place shortly before Passover 32."
 
 [[people]]
 id = "zechariah-father-of-john"
@@ -132,6 +178,15 @@ label = { en = "Priest in the temple; Gabriel announces John’s birth", it = "S
 confidence = "high"
 sources = ["Luke 1:5-13", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
 
+[[people.periods]]
+region = "judah"
+when = "3-2 BCE"
+role = "lived"
+label = { en = "Home in the hill country of Judah", it = "Casa nella zona montuosa di Giuda" }
+confidence = "medium"
+sources = ["Luke 1:5-7", "Luke 1:13", "Luke 1:23-24", "Luke 1:39-40", "Luke 1:57", "Luke 1:59-60", "Luke 1:63", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+notes = "From Zechariah’s return home after the announcement in 3 BCE to the naming of John after his birth in 2 BCE. The town is unnamed."
+
 [[people]]
 id = "elizabeth"
 name = { en = "Elizabeth", it = "Elisabetta" }
@@ -139,6 +194,15 @@ sex = "female"
 spouses = ["zechariah-father-of-john"]
 region = "judah"
 refs = ["Luke 1:5-7", "Luke 1:24-25", "Luke 1:36", "Luke 1:57-60"]
+
+[[people.periods]]
+region = "judah"
+when = "3-2 BCE"
+role = "lived"
+label = { en = "Home in the hill country of Judah", it = "Casa nella zona montuosa di Giuda" }
+confidence = "medium"
+sources = ["Luke 1:5-7", "Luke 1:13", "Luke 1:23-24", "Luke 1:39-40", "Luke 1:57", "Luke 1:59-60", "Luke 1:63", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+notes = "From Zechariah’s return home after the announcement in 3 BCE to the naming of John after his birth in 2 BCE. The town is unnamed."
 
 [[people.periods]]
 region = "judah"
@@ -150,6 +214,7 @@ sources = ["Luke 1:57-58", { cite = "it-2 “Jesus Christ”", url = "https://wo
 [[people]]
 id = "peter"
 name = { en = "Peter", it = "Pietro" }
+sources = ["Matt 10:2-4", "Acts 1:11-13", "Matt 4:18-20", "Matt 16:17", "John 1:40-42", "1 Pet 1:1"]
 aliases = ["Simon", "Simone", "Cephas", "Cefa"]
 sex = "male"
 parents = ["jonah-father-of-peter"]
@@ -162,6 +227,9 @@ tags = ["apostle", "writer"]
 [[people.periods]]
 region = "galilee"
 when = "29-33 CE"
+confidence = "low"
+sources = ["Matt 4:18-20", "John 1:40-42", "Matt 10:2-4", "Acts 1:11-13", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The 29–33 CE limits frame Jesus’ ministry. Galilee was one field of activity. The Twelve were appointed in 31 CE, and the surviving apostles were in Jerusalem after the ascension."
 role = "ministered"
 label = { en = "Follows Jesus", it = "Segue Gesù" }
 
@@ -171,10 +239,13 @@ when = { from = "33 CE" }
 role = "served"
 label = { en = "Jerusalem congregation", it = "Congregazione di Gerusalemme" }
 confidence = "low"
+sources = ["Acts 1:12-14", "Acts 2:14", { cite = "it-1 “James” No. 4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }]
+notes = "Peter was with the Jerusalem congregation after the ascension and spoke at Pentecost in 33 CE."
 
 [[people]]
 id = "andrew"
 name = { en = "Andrew", it = "Andrea" }
+sources = ["Matt 10:2-4", "Acts 1:11-13", "Matt 4:18-20", "John 1:40-42"]
 sex = "male"
 roles = ["apostle"]
 relations = [{ person = "peter", kind = "sibling", label = { en = "brother", it = "fratello" } }]
@@ -188,7 +259,8 @@ when = "29-33 CE"
 role = "ministered"
 label = { en = "Follows Jesus", it = "Segue Gesù" }
 confidence = "low"
-notes = "The span of Jesus’ ministry as an outer bound. Insight “Jesus Christ” gives no year for the choosing of the twelve; Insight “James” says 31 CE."
+notes = "The 29–33 CE limits frame Jesus’ ministry. Galilee was one field of activity. The Twelve were appointed in 31 CE, and the surviving apostles were in Jerusalem after the ascension."
+sources = ["Matt 10:2-4", "Acts 1:11-13", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 
 [[people]]
 id = "james-son-of-zebedee"
@@ -196,7 +268,7 @@ name = { en = "James (son of Zebedee)", it = "Giacomo (figlio di Zebedeo)" }
 sex = "male"
 parents = ["zebedee"]
 roles = ["apostle"]
-died = { year = "44 CE", confidence = "medium", sources = ["Acts 12:1-2", { cite = "it-2 “James”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Herod Agrippa I had him executed, evidently in 44 CE." }
+died = { year = "44 CE", confidence = "medium", sources = ["Acts 12:1-2", { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Herod Agrippa I had him executed, evidently in 44 CE." }
 relations = [{ person = "apostle-john", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "galilee"
 refs = ["Matt 4:21-22", "Matt 10:2", "Acts 12:1-2"]
@@ -240,6 +312,7 @@ sources = [{ cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-
 [[people]]
 id = "matthew"
 name = { en = "Matthew", it = "Matteo" }
+sources = ["Matt 10:2-4", "Acts 1:11-13", "Matt 9:9", "Mark 2:14", { cite = "nwtsty “Introduction to Matthew”", url = "https://wol.jw.org/en/wol/bibledocument/r1/lp-e/nwtsty/40/introduction" }]
 aliases = ["Levi"]
 sex = "male"
 roles = ["apostle"]
@@ -247,9 +320,19 @@ region = "galilee"
 refs = ["Matt 9:9"]
 tags = ["apostle", "writer"]
 
+[[people.periods]]
+region = "galilee"
+when = "31-33 CE"
+role = "ministered"
+label = { en = "One of the Twelve", it = "Uno dei Dodici" }
+confidence = "medium"
+sources = ["Matt 10:2-4", "Acts 1:11-13", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "From the appointment of the Twelve in Galilee in 31 CE to the ascension in 33 CE. Matthew also travelled elsewhere with Jesus."
+
 [[people]]
 id = "philip-apostle"
 name = { en = "Philip (apostle)", it = "Filippo (apostolo)" }
+sources = ["Matt 10:2-4", "Acts 1:11-13", "John 1:43-44"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
@@ -262,11 +345,13 @@ when = "29-33 CE"
 role = "ministered"
 label = { en = "Follows Jesus", it = "Segue Gesù" }
 confidence = "low"
-notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+notes = "The 29–33 CE limits frame Jesus’ ministry. Galilee was one field of activity. The Twelve were appointed in 31 CE, and the surviving apostles were in Jerusalem after the ascension."
+sources = ["Matt 10:2-4", "Acts 1:11-13", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 
 [[people]]
 id = "bartholomew"
 name = { en = "Bartholomew", it = "Bartolomeo" }
+sources = ["Matt 10:2-4", "Acts 1:11-13"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
@@ -279,11 +364,13 @@ when = "29-33 CE"
 role = "ministered"
 label = { en = "Follows Jesus", it = "Segue Gesù" }
 confidence = "low"
-notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+notes = "The 29–33 CE limits frame Jesus’ ministry. Galilee was one field of activity. The Twelve were appointed in 31 CE, and the surviving apostles were in Jerusalem after the ascension."
+sources = ["Matt 10:2-4", "Acts 1:11-13", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 
 [[people]]
 id = "thomas"
 name = { en = "Thomas", it = "Tommaso" }
+sources = ["Matt 10:2-4", "Acts 1:11-13"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
@@ -296,7 +383,8 @@ when = "29-33 CE"
 role = "ministered"
 label = { en = "Follows Jesus", it = "Segue Gesù" }
 confidence = "low"
-notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+notes = "The 29–33 CE limits frame Jesus’ ministry. Galilee was one field of activity. The Twelve were appointed in 31 CE, and the surviving apostles were in Jerusalem after the ascension."
+sources = ["Matt 10:2-4", "Acts 1:11-13", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 
 [[people]]
 id = "james-son-of-alphaeus"
@@ -323,6 +411,7 @@ notes = "The span of Jesus’ ministry as an outer bound; Insight “James” gi
 [[people]]
 id = "thaddaeus"
 name = { en = "Thaddaeus", it = "Taddeo" }
+sources = ["Matt 10:2-4", "Acts 1:11-13"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
@@ -335,11 +424,13 @@ when = "29-33 CE"
 role = "ministered"
 label = { en = "Follows Jesus", it = "Segue Gesù" }
 confidence = "low"
-notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+notes = "The 29–33 CE limits frame Jesus’ ministry. Galilee was one field of activity. The Twelve were appointed in 31 CE, and the surviving apostles were in Jerusalem after the ascension."
+sources = ["Matt 10:2-4", "Acts 1:11-13", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 
 [[people]]
 id = "simon-the-cananaean"
 name = { en = "Simon the Cananaean", it = "Simone il cananeo" }
+sources = ["Matt 10:2-4", "Acts 1:11-13"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
@@ -352,7 +443,8 @@ when = "29-33 CE"
 role = "ministered"
 label = { en = "Follows Jesus", it = "Segue Gesù" }
 confidence = "low"
-notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+notes = "The 29–33 CE limits frame Jesus’ ministry. Galilee was one field of activity. The Twelve were appointed in 31 CE, and the surviving apostles were in Jerusalem after the ascension."
+sources = ["Matt 10:2-4", "Acts 1:11-13", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 
 [[people]]
 id = "judas-iscariot"
@@ -381,6 +473,15 @@ roles = ["apostle"]
 region = "judah"
 refs = ["Acts 1:15-26"]
 tags = ["apostle"]
+
+[[people.periods]]
+region = ["galilee", "judah"]
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Accompanies the disciples of Jesus", it = "Accompagna i discepoli di Gesù" }
+confidence = "low"
+sources = ["Acts 1:21-23", "Acts 1:26", "Acts 10:37-39", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The candidate had to accompany the group from Jesus’ baptism in 29 to the ascension in 33 CE. Galilee and Judea describe the ministry area. His individual itinerary is unknown."
 
 [[people.periods]]
 place = "jerusalem"
@@ -727,13 +828,22 @@ name = { en = "James (Jesus’ brother)", it = "Giacomo (fratello di Gesù)" }
 sex = "male"
 sources = [{ cite = "it-1 “Maria”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002918" }]
 roles = ["disciple"]
-died = { year = "c. 62 CE", confidence = "low", sources = [{ cite = "it-2 “James”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Josephus says the high priest Ananus had him stoned about 62 CE. Scripture records no death; an outside report." }
+died = { year = "c. 62 CE", confidence = "low", sources = [{ cite = "it-1 “James” No. 4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Josephus says the high priest Ananus had him stoned about 62 CE. Scripture records no death; an outside report." }
 parents = ["mary-mother-of-jesus", "joseph-husband-of-mary"]
 relations = [{ person = "jesus", kind = "sibling", label = { en = "half brother", it = "fratellastro" } }]
 region = "judah"
 refs = ["Gal 1:19", "Acts 15:13-21", "Matt 13:55"]
 tags = ["writer"]
 notes = "Insight “James”: not one of the Twelve, but apparently an apostle in the wider sense, of the Jerusalem congregation (it-1 “Giacomo”, no. 4: Gal 1:19, “other apostles, only James”); overseer in the Jerusalem congregation (Acts 12:17; Jas 1:1); did not believe during Jesus’ ministry (John 7:5). Matt 13:55: “his mother called Mary, and his brothers James and Joseph and Simon and Judas”. The sibling tie is stated there; that Mary and Joseph are his parents is inferred, as it-1 “Maria”, no. 1, draws it (Mary had more children after Jesus: Matt 13:55, 56; Mark 6:3)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { from = "c. 36 CE", to = "c. 49 CE" }
+role = "served"
+label = { en = "Active in the Jerusalem congregation", it = "Attivo nella congregazione di Gerusalemme" }
+confidence = "medium"
+sources = ["Gal 1:18-19", "Acts 15:13", { cite = "it-1 “James” No. 4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }]
+notes = "Paul met James about 36 CE and James spoke at the meeting about 49 CE, roughly 13 years later. His continuing association with the congregation is inferred."
 
 [[people.periods]]
 place = "jerusalem"

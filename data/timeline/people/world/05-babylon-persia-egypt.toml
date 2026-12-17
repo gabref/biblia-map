@@ -1,0 +1,351 @@
+# Selected rulers with dated reigns in Babylonia, Persia and Egypt.
+# The lists give political jurisdictions. They do not fix a ruler’s personal itinerary.
+[defaults]
+scope = "world"
+confidence = "high"
+
+[[people]]
+id = "ammi-ditana"
+name = { en = "Ammī-ditāna", it = "Ammī-ditāna" }
+sex = "male"
+region = "babylonia"
+roles = ["ruler"]
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+confidence = "low"
+notes = "First dynasty of Babylon. Absolute dates depend on the chronology used."
+
+[[people.periods]]
+region = "babylonia"
+when = { from = "1683 BCE", to = "1647 BCE", chronology = "secular" }
+role = "reigned"
+confidence = "low"
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+notes = "Pedersén gives these secular reign years, consistent with the standard Middle Chronology in Steinmeyer’s table 2. The absolute dates of this dynasty remain disputed."
+
+[[people]]
+id = "ammi-saduqa"
+name = { en = "Ammī-ṣaduqa", it = "Ammī-ṣaduqa" }
+sex = "male"
+region = "babylonia"
+roles = ["ruler"]
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+confidence = "low"
+notes = "First dynasty of Babylon. Absolute dates depend on the chronology used."
+
+[[people.periods]]
+region = "babylonia"
+when = { from = "1646 BCE", to = "1626 BCE", chronology = "secular" }
+role = "reigned"
+confidence = "low"
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+notes = "Pedersén gives these secular reign years, consistent with the standard Middle Chronology in Steinmeyer’s table 2. The absolute dates of this dynasty remain disputed."
+
+[[people]]
+id = "samsu-ditana"
+name = { en = "Samsu-ditāna", it = "Samsu-ditāna" }
+sex = "male"
+region = "babylonia"
+roles = ["ruler"]
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+confidence = "low"
+notes = "First dynasty of Babylon. Absolute dates depend on the chronology used."
+
+[[people.periods]]
+region = "babylonia"
+when = { from = "1625 BCE", to = "1595 BCE", chronology = "secular" }
+role = "reigned"
+confidence = "low"
+sources = [{ cite = "Olof Pedersén, Babylon. The Great City (2021), appendix Periods and Rulers, Old Babylonian", url = "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf#page=305" }, { cite = "Steinmeyer, A Study of Diviners in the Border Fortress of Dūr-Abīešuḫ, vol. 1, pp. 25-26, table 2", url = "https://www.academia.edu/155565780/A_Study_of_Diviners_in_the_Border_Fortress_of_Dur_Abiesuh_in_the_Late_Old_Babylonian_Period_Volume_1" }]
+notes = "Pedersén gives these secular reign years, consistent with the standard Middle Chronology in Steinmeyer’s table 2. The absolute dates of this dynasty remain disputed."
+
+[[people]]
+id = "darius-ii"
+name = { en = "Darius II", it = "Dario II" }
+sex = "male"
+region = "persia"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Achaemenid Kings, royal succession table", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+
+[[people.periods]]
+region = "persia"
+when = { from = "423 BCE", to = "404 BCE", chronology = "secular" }
+role = "reigned"
+of = "medo-persian-empire"
+confidence = "high"
+sources = [{ cite = "Livius, Achaemenid Kings, royal succession table", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+notes = "Secular reign at year precision. The succession table qualifies the exact day of accession."
+
+[[people]]
+id = "artaxerxes-ii"
+name = { en = "Artaxerxes II", it = "Artaserse II" }
+sex = "male"
+region = "persia"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Achaemenid Kings, royal succession table", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+
+[[people.periods]]
+region = "persia"
+when = { from = "404 BCE", to = "358 BCE", chronology = "secular" }
+role = "reigned"
+of = "medo-persian-empire"
+confidence = "high"
+sources = [{ cite = "Livius, Achaemenid Kings, royal succession table", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+notes = "Secular reign at year precision. The table gives 3 April 404 for accession and an end after January 358."
+
+[[people]]
+id = "artaxerxes-iii"
+name = { en = "Artaxerxes III", it = "Artaserse III" }
+sex = "male"
+region = "persia"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Achaemenid Kings, royal succession table", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+
+[[people.periods]]
+region = "persia"
+when = { from = "358 BCE", to = "338 BCE", chronology = "secular" }
+role = "reigned"
+of = "medo-persian-empire"
+confidence = "high"
+sources = [{ cite = "Livius, Achaemenid Kings, royal succession table", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+notes = "Secular reign at year precision. The succession table qualifies the exact day of accession."
+
+[[people]]
+id = "artaxerxes-iv"
+name = { en = "Artaxerxes IV", it = "Artaserse IV" }
+sex = "male"
+region = "persia"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Achaemenid Kings, royal succession table", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+
+[[people.periods]]
+region = "persia"
+when = { from = "338 BCE", to = "336 BCE", chronology = "secular" }
+role = "reigned"
+of = "medo-persian-empire"
+confidence = "high"
+sources = [{ cite = "Livius, Achaemenid Kings, royal succession table", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+notes = "Secular reign at year precision. The succession table qualifies the exact day of accession."
+
+[[people]]
+id = "ptolemy-i"
+name = { en = "Ptolemy I", it = "Tolomeo I" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemies, History", url = "https://www.livius.org/articles/dynasty/ptolemies" }, { cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }, { cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = { year = "323 BCE", chronology = "secular" }, to = "305 BCE" }
+role = "governed"
+of = "kingdom-of-egypt"
+label = { en = "Satrap of Egypt", it = "Satrapo d’Egitto" }
+confidence = "medium"
+sources = [{ cite = "Livius, Ptolemies, History", url = "https://www.livius.org/articles/dynasty/ptolemies" }, { cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }]
+notes = "The satrapy began after Alexander died in 323. It runs up to the royal title, 323 − 305 = 18 years using the JW date."
+
+[[people.periods]]
+region = "egypt"
+when = { from = { year = "305 BCE", alternatives = [{ year = "306 BCE", chronology = "secular", sources = [{ cite = "Livius, Ptolemies, History", url = "https://www.livius.org/articles/dynasty/ptolemies" }, { cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }], notes = "Daniel’s Prophecy identifies 305 with adoption of the royal title without explaining the one-year difference. Livius puts acceptance in 306." }] }, to = { year = "282 BCE", chronology = "secular" } }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "medium"
+sources = [{ cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }, { cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+notes = "The opening date is the royal title in Daniel’s Prophecy. Livius dates the end to 282 BCE."
+
+[[people]]
+id = "ptolemy-ii"
+name = { en = "Ptolemy II", it = "Tolomeo II" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "it-1 “Alexandria”, Septuagint", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Alexandria/" }, { cite = "Livius, Ptolemy Keraunos, succession of Philadelphus", url = "https://www.livius.org/articles/person/ptolemy-keraunos/" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = { year = "285 BCE", alternatives = [{ year = "282 BCE", chronology = "secular", sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }, { cite = "Livius, Ptolemy Keraunos, succession of Philadelphus", url = "https://www.livius.org/articles/person/ptolemy-keraunos/" }, { cite = "it-1 “Alexandria”, Septuagint", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Alexandria/" }], notes = "Insight begins in 285, consistent with the papyri for joint rule in 285–283. The succession list starts in 282, the year of the coronation." }] }, to = "246 BCE" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "it-1 “Alexandria”, Septuagint", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Alexandria/" }, { cite = "Livius, Ptolemy Keraunos, succession of Philadelphus", url = "https://www.livius.org/articles/person/ptolemy-keraunos/" }]
+notes = "The JW span includes the period of joint rule documented by papyri."
+
+[[people]]
+id = "ptolemy-iii"
+name = { en = "Ptolemy III", it = "Tolomeo III" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "246 BCE", to = "222 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people]]
+id = "ptolemy-iv"
+name = { en = "Ptolemy IV", it = "Tolomeo IV" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "222 BCE", to = "204 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+notes = "The list gives a latest limit in 204 for the end and already lists Ptolemy V in 205. The overlap is preserved."
+
+[[people]]
+id = "ptolemy-v"
+name = { en = "Ptolemy V", it = "Tolomeo V" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "205 BCE", to = "180 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+notes = "The succession table gives 205 even though the entry for Ptolemy IV runs into 204."
+
+[[people]]
+id = "ptolemy-vi"
+name = { en = "Ptolemy VI", it = "Tolomeo VI" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = { year = "180 BCE", alternatives = [{ year = "181 BCE", chronology = "secular", sources = [{ cite = "Livius, Pharaoh, Ptolemaic kings", url = "https://www.livius.org/articles/concept/pharaoh" }], notes = "Livius’ shorter pharaoh list starts a year earlier than its dynastic table." }] }, to = "145 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people]]
+id = "ptolemy-viii"
+name = { en = "Ptolemy VIII", it = "Tolomeo VIII" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "145 BCE", to = "116 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people]]
+id = "ptolemy-ix"
+name = { en = "Ptolemy IX", it = "Tolomeo IX" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "116 BCE", to = "107 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "88 BCE", to = "81 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people]]
+id = "ptolemy-x"
+name = { en = "Ptolemy X", it = "Tolomeo X" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "107 BCE", to = "88 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+notes = "The list records joint rule with Cleopatra III until 101 and continued rule until 88."
+
+[[people]]
+id = "ptolemy-xii"
+name = { en = "Ptolemy XII", it = "Tolomeo XII" }
+sex = "male"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "80 BCE", to = "58 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "55 BCE", to = "51 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people]]
+id = "berenice-iv"
+name = { en = "Berenice IV", it = "Berenice IV" }
+sex = "female"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = "58 BCE", to = "55 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "high"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }]
+
+[[people]]
+id = "cleopatra-vii"
+name = { en = "Cleopatra VII", it = "Cleopatra VII" }
+sex = "female"
+region = "egypt"
+roles = ["ruler"]
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }, { cite = "Livius, Pharaoh, Ptolemaic kings", url = "https://www.livius.org/articles/concept/pharaoh" }, { cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }]
+
+[[people.periods]]
+region = "egypt"
+when = { from = { year = "51 BCE", chronology = "secular" }, to = { year = "30 BCE", alternatives = [{ year = "31 BCE", chronology = "secular", confidence = "low", sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }, { cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }], notes = "The Livius succession table prints 30 August 31. The year may be a typographical error. Its Pharaoh list ends her reign in 30 BCE, when Daniel’s Prophecy dates the fall of Egypt to Rome." }] } }
+role = "reigned"
+of = "kingdom-of-egypt"
+confidence = "medium"
+sources = [{ cite = "Livius, Ptolemaic kings and queens, succession table", url = "https://www.livius.org/articles/dynasty/ptolemies/ptolemaic-kings-and-queens" }, { cite = "Livius, Pharaoh, Ptolemaic kings", url = "https://www.livius.org/articles/concept/pharaoh" }, { cite = "dp chap. 13 par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }]
+notes = "The succession table records joint reigns from 51. The Pharaoh list gives 44–30 for her final phase. Daniel’s Prophecy also dates the end of the dynasty to 30."

@@ -581,13 +581,13 @@ importance = "minor"
 notes = "1 Chr 3:16: 'The sons of Jehoiakim were Jeconiah his son and Zedekiah his son'. The verse (“Jeconiah his son and Zedekiah his son”) can be read as two sons of Jehoiakim or as Jeconiah’s son Zedekiah; it-2 “Sedechia”, no. 5 reads the second “his son” as Jeconiah’s, so he is linked to Jehoiachin (Jeconiah), and apparently not one of the seven born in Babylon (1 Chr 3:17-18). He is not King Zedekiah, a son of Josiah (1 Chr 3:15) and Jehoiachin’s uncle (2 Ki 24:17)."
 
 [[people.periods]]
-region = "judah"
+region = "babylonia"
 when = { between = ["610 BCE", "565 BCE"] }
 role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+label = { en = "Possible exile with Jeconiah", it = "Possibile esilio con Ieconia" }
 confidence = "low"
-sources = ["1 Chr 3:16"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 3:16", "Jer 22:24", "Jer 22:26-28", "2 Ki 24:15", { cite = "it-2 “Sedechia” No. 5", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004685" }]
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Jeremiah describes Coniah and his descendants cast into a foreign land. Babylon is inferred from the deportation of his household. According to Insight, Zedekiah apparently was not one of the seven sons born in Babylon. His own birthplace and whereabouts are uncertain."
 
 [[people]]
 id = "shealtiel"
@@ -600,13 +600,13 @@ importance = "minor"
 notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). Luke 3:27 calls Shealtiel “son of Neri”: it-2 “Sealtiel” says he may have married a daughter of Neri, through whom Luke traces Jesus’ line, so Neri is not a second biological father and is not linked. Zerubbabel (entry zerubbabel) is linked to Pedaiah (1 Chr 3:19; entry pedaiah-son-of-jeconiah) as his parent and to Shealtiel as a probable legal parent (Ezra 3:2, Matt 1:12); it-2 “Sealtiel” offers two explanations of his being called Shealtiel’s son (Shealtiel raising him, or Pedaiah’s son being Shealtiel’s legal heir by levirate marriage), without asserting which."
 
 [[people.periods]]
-region = "judah"
+region = "babylonia"
 when = { between = ["590 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27", "1 Chr 3:17-18", "2 Ki 24:12-15", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Insight places the seven sons of Jeconiah the prisoner in Babylon by birth. Residence there is inferred. The genealogy gives no individual birth year."
 
 [[people]]
 id = "malchiram"
@@ -618,13 +618,13 @@ importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel)."
 
 [[people.periods]]
-region = "judah"
+region = "babylonia"
 when = { between = ["610 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 3:17-18", "2 Ki 24:12-15", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Insight places the seven sons of Jeconiah the prisoner in Babylon by birth. Residence there is inferred. The genealogy gives no individual birth year."
 
 [[people]]
 id = "shenazzar"
@@ -636,13 +636,13 @@ importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel). Some read Shenazzar as Sheshbazzar (Ezra 1:8); no verse read says so."
 
 [[people.periods]]
-region = "judah"
+region = "babylonia"
 when = { between = ["610 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 3:17-18", "2 Ki 24:12-15", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Insight places the seven sons of Jeconiah the prisoner in Babylon by birth. Residence there is inferred. The genealogy gives no individual birth year."
 
 [[people]]
 id = "jekamiah-son-of-jeconiah"
@@ -654,13 +654,13 @@ importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel). Not Jekamiah son of Shallum (1 Chr 2:41)."
 
 [[people.periods]]
-region = "judah"
+region = "babylonia"
 when = { between = ["610 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 3:17-18", "2 Ki 24:12-15", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Insight places the seven sons of Jeconiah the prisoner in Babylon by birth. Residence there is inferred. The genealogy gives no individual birth year."
 
 [[people]]
 id = "hoshama"
@@ -672,13 +672,13 @@ importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel)."
 
 [[people.periods]]
-region = "judah"
+region = "babylonia"
 when = { between = ["610 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 3:17-18", "2 Ki 24:12-15", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Insight places the seven sons of Jeconiah the prisoner in Babylon by birth. Residence there is inferred. The genealogy gives no individual birth year."
 
 [[people]]
 id = "nedabiah"
@@ -690,13 +690,13 @@ importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel)."
 
 [[people.periods]]
-region = "judah"
+region = "babylonia"
 when = { between = ["610 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 3:17-18", "2 Ki 24:12-15", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Insight places the seven sons of Jeconiah the prisoner in Babylon by birth. Residence there is inferred. The genealogy gives no individual birth year."
 
 [[people]]
 id = "pedaiah-son-of-jeconiah"
@@ -708,13 +708,13 @@ importance = "minor"
 notes = "1 Chr 3:18: son of Jeconiah the prisoner; 1 Chr 3:19: the sons of Pedaiah were Zerubbabel and Shimei. Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, and Matt 1:12 says Shealtiel became father to Zerubbabel (see shealtiel). Zerubbabel (entry zerubbabel) is linked to him as his son (1 Chr 3:19). Why Ezra 3:2 and Hag 1:1 call Zerubbabel Shealtiel’s son is explained in it-2 “Sealtiel” as raising or as legal heirship, not asserted here (see shealtiel)."
 
 [[people.periods]]
-region = "judah"
+region = "babylonia"
 when = { between = ["590 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 3:18", "1 Chr 3:19"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 3:18", "1 Chr 3:19", "1 Chr 3:17-18", "2 Ki 24:12-15", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source. Insight places the seven sons of Jeconiah the prisoner in Babylon by birth. Residence there is inferred. The genealogy gives no individual birth year."
 
 [[people]]
 id = "shimei-son-of-pedaiah"

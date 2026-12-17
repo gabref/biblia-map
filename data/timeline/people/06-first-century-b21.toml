@@ -348,16 +348,25 @@ roles = ["ruler"]
 refs = ["2 Cor 11:32"]
 confidence = "medium"
 sources = ["2 Cor 11:32", { cite = "it-1 “Aretas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000356" }]
-notes = "Insight “Aretas”: the last of several Arabian kings of the name; gives no number or reign years. His Damascus rule falls after 37 CE, when Tiberius died and the campaign against him was called off; no year is given for Paul’s escape."
+notes = "Aretas IV ruled Nabataea. The dating of his governor’s activity in Damascus differs between Insight and the study Bible."
 
 [[people.periods]]
 place = "damascus"
-when = { from = "37 CE" }
+when = { from = "37 CE", alternatives = [{ between = ["34 CE", "36 CE"], confidence = "low", sources = [{ cite = "nwtsty “Coin Minted by King Aretas IV”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001072317" }, "2 Cor 11:32-33"], notes = "The study Bible places the Damascus episode about 34–36 CE and suggests a representative. Insight links control to Caligula after Tiberius died in 37. Paul names the governor without dating the incident." }] }
 role = "reigned"
 label = { en = "King whose governor guards Damascus", it = "Re il cui governatore sorveglia Damasco" }
 confidence = "low"
 sources = ["2 Cor 11:32", { cite = "it-1 “Aretas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000356" }]
-notes = "Window: open start at 37 CE, the year Insight “Aretas” gives for Tiberius’ death after which Caligula let Aretas rule Damascus. The end is not stated by any page opened; the scene of 2 Cor 11:32 is not dated by the verse."
+notes = "The existing 37 CE bound follows the change of emperor in Insight. The end of local authority is unknown. See the alternative for the study Bible chronology."
+
+[[people.periods]]
+region = "transjordan"
+when = { from = "c. 9 BCE", to = "c. 40 CE" }
+role = "reigned"
+label = { en = "King of Nabataea", it = "Re dei nabatei" }
+confidence = "medium"
+sources = [{ cite = "nwtsty “Coin Minted by King Aretas IV”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001072317" }, "2 Cor 11:32-33"]
+notes = "The study Bible dates Aretas IV’s rule and locates his capital Petra in modern Jordan south of the Dead Sea. Transjordan is a regional approximation."
 
 [[people]]
 id = "epaphroditus"

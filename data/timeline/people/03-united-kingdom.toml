@@ -92,6 +92,7 @@ notes = "Reign dated 1037 to 998 BCE in the article on Solomon; 40 years (1 Ki 1
 [[people]]
 id = "gad"
 name = { en = "Gad (prophet)", it = "Gad (profeta)" }
+sources = ["1 Sam 22:5", "2 Sam 24:11", "1 Chr 29:29"]
 region = "judah"
 refs = ["1 Sam 22:5", "2 Sam 24:11-19"]
 tags = ["prophet", "writer"]
@@ -102,10 +103,13 @@ when = { between = ["1090 BCE", "1037 BCE"] }
 role = "prophesied"
 label = { en = "Prophet in David's time", it = "Profeta al tempo di Davide" }
 confidence = "low"
+sources = ["1 Sam 22:5", "2 Sam 24:11", "1 Chr 29:29", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Gad advised David before he became king and later served as his visionary. The inherited 1090 start is conjectural within Saul’s reign (1117–1078 BCE). Solomon succeeded David in 1037 BCE. Neither limit dates Gad’s appointment or death."
 
 [[people]]
 id = "nathan"
 name = { en = "Nathan (prophet)", it = "Natan (profeta)" }
+sources = ["2 Sam 7:2", "1 Ki 1:22", "1 Ki 1:34", "1 Chr 29:29"]
 region = "judah"
 refs = ["2 Sam 7", "2 Sam 12:1-15", "1 Ki 1:22-45"]
 tags = ["prophet", "writer"]
@@ -116,10 +120,13 @@ when = { between = ["1070 BCE", "1037 BCE"] }
 role = "prophesied"
 label = { en = "Prophet in David's time", it = "Profeta al tempo di Davide" }
 confidence = "low"
+sources = ["2 Sam 7:2", "1 Ki 1:22", "1 Ki 1:34", "1 Chr 29:29", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The window uses David’s reign from Jerusalem (1070 BCE) to Solomon’s accession (1037 BCE). The years of individual service are unknown."
 
 [[people]]
 id = "asaph"
 name = { en = "Asaph", it = "Asaf" }
+sources = ["1 Chr 6:39", "1 Chr 16:4-5", "2 Chr 29:30", "1 Chr 15:16-19"]
 parents = ["berechiah-father-of-asaph"]
 region = "judah"
 refs = ["1 Chr 16:4-7", "1 Chr 6:39"]
@@ -132,10 +139,13 @@ when = { between = ["1070 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite musician under David", it = "Musicista levita sotto Davide" }
 confidence = "low"
+sources = ["1 Chr 6:39", "1 Chr 16:4-5", "2 Chr 29:30", "1 Chr 15:16-19", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The window uses David’s reign from Jerusalem (1070 BCE) to Solomon’s accession (1037 BCE). The years of individual service are unknown."
 
 [[people]]
 id = "heman"
 name = { en = "Heman", it = "Eman" }
+sources = ["1 Chr 6:33", "1 Chr 15:16-19"]
 region = "judah"
 refs = ["1 Chr 6:33", "1 Chr 15:17-19"]
 tags = ["levite", "musician"]
@@ -147,10 +157,13 @@ region = "judah"
 when = { between = ["1070 BCE", "1037 BCE"] }
 role = "served"
 confidence = "low"
+sources = ["1 Chr 6:33", "1 Chr 15:16-19", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The window uses David’s reign from Jerusalem (1070 BCE) to Solomon’s accession (1037 BCE). The years of individual service are unknown."
 
 [[people]]
 id = "ethan"
 name = { en = "Ethan", it = "Etan" }
+sources = ["1 Chr 6:44", "1 Chr 15:16-19"]
 parents = ["kishi"]
 region = "judah"
 refs = ["1 Chr 15:17-19", "1 Chr 6:44"]
@@ -162,10 +175,13 @@ region = "judah"
 when = { between = ["1070 BCE", "1037 BCE"] }
 role = "served"
 confidence = "low"
+sources = ["1 Chr 6:44", "1 Chr 15:16-19", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The window uses David’s reign from Jerusalem (1070 BCE) to Solomon’s accession (1037 BCE). The years of individual service are unknown."
 
 [[people]]
 id = "agur"
 name = { en = "Agur", it = "Agur" }
+sources = ["Prov 30:1"]
 parents = ["jakeh"]
 confidence = "low"
 refs = ["Prov 30:1"]
@@ -175,6 +191,7 @@ notes = "Placed on the timeline only through Proverbs 30 (see writings/20-prover
 [[people]]
 id = "lemuel"
 name = { en = "Lemuel", it = "Lemuel" }
+sources = ["Prov 31:1"]
 confidence = "low"
 refs = ["Prov 31:1"]
 tags = ["king", "writer"]

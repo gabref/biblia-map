@@ -45,6 +45,15 @@ confidence = "high"
 sources = ["Luke 3:1"]
 notes = "Luke 3:1 shows him ruling in the 15th year of Tiberius (29 CE); the start and end of his rule are not given in the sources opened."
 
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "governed"
+label = { en = "Rule in Galilee during Jesus’ ministry", it = "Governo della Galilea durante il ministero di Gesù" }
+confidence = "medium"
+sources = ["Luke 3:1-3", "Luke 23:6-8", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Herod held jurisdiction over Galilee at the beginning of John’s preaching in 29 and at Jesus’ trial in 33 CE (33 − 29 = 4 years between attestations)."
+
 [[people]]
 id = "herod-agrippa-i"
 name = { en = "Herod Agrippa I", it = "Erode Agrippa I" }
@@ -125,12 +134,13 @@ notes = "Insight “Felix”: most scholars date the start of his term to 52 CE;
 [[people]]
 id = "porcius-festus"
 name = { en = "Porcius Festus", it = "Porcio Festo" }
+died = { year = "c. 62 CE", confidence = "medium", sources = [{ cite = "it-1 “Festus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001512" }, { cite = "it-1 “James” No. 4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Festus died in office. Insight dates his death approximately in the account of James, citing Josephus." }
 aliases = ["Festus"]
 sex = "male"
 roles = ["ruler"]
 region = "judah"
 refs = ["Acts 24:27", "Acts 25:1-26:32"]
-notes = "Insight “Festus”: governor of Judea after Felix; died in office; historians tend to favour 58-61 CE for his term."
+notes = "The 58–61 range in Insight concerns possible years of accession. The article on James places Festus’ death around 62 CE."
 
 [[people.periods]]
 region = "judah"
@@ -139,7 +149,7 @@ role = "governed"
 label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
 confidence = "medium"
 sources = ["Acts 24:27", { cite = "it-1 “Festus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001512" }]
-notes = "Insight “Festus” credits Young’s Analytical Concordance to the Bible (p. 342) with 58 CE as the most likely year of his accession, and says the year is not definitely known (two schools put it at 54 or 61); the end of his term is not given."
+notes = "Insight favors 58 CE for the succession to Felix. The open term is bounded by the approximate death in office."
 
 [[people]]
 id = "gallio"

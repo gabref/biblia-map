@@ -128,12 +128,6 @@ export class Bands<T> {
          else this.rows.set(i, [entry]);
       }
    }
-   /** A copy that can be added to without changing this one. */
-   clone(): Bands<T> {
-      const copy = new Bands<T>();
-      for (const [i, list] of this.rows) copy.rows.set(i, [...list]);
-      return copy;
-   }
    some(box: Box, pad: number, test: (item: T, stored: Box) => boolean): boolean {
       const [first, last] = this.range(box, pad);
       for (let i = first; i <= last; i++) {
@@ -196,7 +190,7 @@ export function marriageLines(a: Point, b: Point, lift = 0, reach = Infinity): S
 /** Travel along a row gap, then change generations within a single lane gap.
  * Keep horizontal tangents and offset the two marriage strokes on both axes. */
 export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side: number): Span[] {
-   const dir = Math.sign(b.x - a.x), down = Math.sign(b.y - a.y);
+   const dir = Math.sign(b.x - a.x) || 1, down = Math.sign(b.y - a.y);
    return [-2, 2].flatMap(offset => {
       const start = point(a.x, a.y + offset), end = point(b.x, b.y + offset);
       const y = start.y + side * rowH / 2;
@@ -207,7 +201,18 @@ export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side
       // across several lanes can cut through unrelated people between rows.
       const run = dir * colW / 8;
       const turn = point(gap - run, y), foot = point(gap + run, end.y - down * rowH / 2);
-      return bends([start, ...Math.abs(b.x - a.x) > colW ? [rise] : [], turn, foot, end], 'x');
+      const before = bends([start, ...Math.abs(b.x - a.x) > colW ? [rise] : [], turn], 'x');
+      // Keep the corner radius independent of the number of generations crossed.
+      // One cubic for a tall turn would flatten both corners against the vertical.
+      if (Math.abs(foot.y - y) <= rowH) return [...before, ...bends([turn, foot, end], 'x')];
+      const radius = down * rowH / 2;
+      const top = point(gap - run / 4, y + radius), bottom = point(gap + run / 4, foot.y - radius);
+      const middle: Span[] = [
+         [turn, top, point(gap - run / 3, y), point(top.x, y + radius / 3)],
+         bend(top, bottom),
+         [bottom, foot, point(bottom.x, foot.y - radius / 3), point(gap + run / 3, foot.y)],
+      ];
+      return [...before, ...middle, bend(foot, end, 'x')];
    });
 }
 

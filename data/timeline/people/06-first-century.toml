@@ -241,7 +241,7 @@ sources = ["Luke 1:57-58", { cite = "it-2 “Jesus Christ”", url = "https://wo
 id = "peter"
 name = { en = "Peter", it = "Pietro" }
 sources = ["Matt 10:2-4", "Acts 1:11-13", "Matt 4:18-20", "Matt 16:17", "John 1:40-42", "1 Pet 1:1"]
-aliases = ["Simon", "Simone", "Cephas", "Cefa"]
+aliases = ["Simon", "Simone", "Simon Peter", "Simon Pietro", "Cephas", "Cefa"]
 sex = "male"
 parents = ["jonah-father-of-peter"]
 roles = ["apostle"]
@@ -250,7 +250,8 @@ region = "galilee"
 refs = [
    "Matt 4:18-20", "Matt 16:17", "Matt 17:24-25", "Mark 1:16", "Mark 1:29-30", "Mark 1:36",
    "Mark 3:16", "Mark 14:37", "Luke 4:38", "Luke 5:3-5", "Luke 5:8", "Luke 5:10", "Luke 6:14",
-   "Luke 22:31", "Luke 24:34", "John 1:41-42", "Acts 2", "Acts 10", "Acts 10:32",
+   "Luke 22:31", "Luke 24:34", "John 1:41-42", "John 6:8", "John 6:68", "John 13:6", "John 13:9",
+   "John 13:24", "John 13:36", "Acts 2", "Acts 10", "Acts 10:5", "Acts 10:18", "Acts 10:32", "Acts 11:13",
 ]
 review = "pending"
 tags = ["apostle", "writer"]
@@ -333,7 +334,7 @@ refs = [
    "Mark 9:2", "Mark 9:38", "Mark 10:35", "Mark 10:41", "Mark 13:3", "Mark 14:33", "Luke 5:10",
    "Luke 6:14", "Luke 8:51", "Luke 9:28", "Luke 9:49", "Luke 9:54", "Luke 22:8", "Acts 1:13",
    "Acts 3:1", "Acts 3:3-4", "Acts 3:11", "Acts 4:7", "Acts 4:13", "Acts 4:19", "Acts 8:14",
-   "Acts 12:2", "Gal 2:9", "1 John 1:1", "2 John 1:1", "3 John 1:1", "Rev 1:1-9", "Rev 22:8",
+   "Acts 12:2", "Gal 2:9", "Rev 1:1-9", "Rev 22:8",
 ]
 review = "pending"
 tags = ["apostle", "writer"]
@@ -457,14 +458,25 @@ confidence = "low"
 notes = "The span of Jesus’ ministry as an outer bound; Insight “James” gives no date for his death."
 
 [[people]]
+id = "james-father-of-judas"
+name = { en = "James (father of Judas)", it = "Giacomo (padre di Giuda)" }
+sex = "male"
+refs = ["Luke 6:16", "Acts 1:13"]
+sources = ["Luke 6:16", "Acts 1:13"]
+review = "pending"
+notes = "Both lists identify Judas by his father James. Neither identifies that father with either of the apostles named James."
+
+[[people]]
 id = "thaddaeus"
 name = { en = "Thaddaeus", it = "Taddeo" }
 sources = ["Matt 10:2-4", "Acts 1:11-13"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
-aliases = ["Judas"]
+aliases = ["Judas", "Giuda"]
+parents = ["james-father-of-judas"]
 refs = ["Matt 10:3", "Mark 3:18", "Luke 6:16", "John 14:22", "Acts 1:13"]
+notes = "Comparing the apostle lists identifies Thaddaeus (Matt 10:3, Mark 3:18) with Judas son of James (Luke 6:16, Acts 1:13). John 14:22 distinguishes this Judas from Iscariot."
 review = "pending"
 tags = ["apostle"]
 
@@ -926,7 +938,7 @@ roles = ["disciple"]
 parents = ["mary-mother-of-jesus", "joseph-husband-of-mary"]
 relations = [{ person = "jesus", kind = "sibling", label = { en = "half brother", it = "fratellastro" } }, { person = "james-brother-of-jesus", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "canaan"
-aliases = ["Judas"]
+aliases = ["Judas", "Giuda"]
 refs = ["Matt 13:55", "Mark 6:3", "Jude 1"]
 review = "pending"
 tags = ["writer"]

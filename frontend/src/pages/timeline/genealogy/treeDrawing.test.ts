@@ -120,7 +120,7 @@ function linesOverDots(result: ReturnType<typeof drawTree>, view: ReturnType<typ
    return hits;
 }
 const drawView = (view: ReturnType<typeof phoneView>, phone: boolean, narrow = phone) =>
-   drawTree(view.layout, view.byId, view.target, 'en', view.viewport, view.coverage, view.k, phone, undefined, undefined, narrow);
+   drawTree(view.layout, view.byId, view.target, 'en', view.viewport, view.coverage, view.k, phone, undefined, count => `${count} more`, narrow);
 
 it('narrow: no line shown at rest runs over another person’s dot, even where its stubs find no room (Codex round 3 #1)', () => {
    // Abraham's phone tree panned 40px right: Athaliah's line to Ahaziah ran down through Sarah, Ishmael and Levi.
@@ -169,6 +169,21 @@ it.each([
 // The stubs that name someone, from either end.
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
    stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));
+
+it('keeps continuation labels distinct from generation counts and attaches marriage stubs to named people', () => {
+   const drawing = drawView(phoneView('david'), true);
+   const names = new Set<string>();
+   expect(drawing.stubs.some(s => s.group && s.group.peers.length > 10)).toBe(true);
+   for (const stub of drawing.stubs) {
+      if (!stub.link) expect(drawing.labels.has(stub.node.id)).toBe(true);
+      expect(stub.label.name).not.toMatch(/\+\d|…/);
+      const shown = stub.group ? stub.group.parts.filter(p => !p.text.endsWith(' more')).map(p => p.peer.id) : [stub.peer.id];
+      for (const id of shown) {
+         expect(names.has(id), id).toBe(false);
+         names.add(id);
+      }
+   }
+});
 
 it('phone: names 12px, 11px below 75%; stubs 11px at every reading zoom, never smaller (Codex round 2 #4)', () => {
    const layout = treeLayout(everyone, { selected: 'david', level: 2, highlight: 'anc', line: null, open: new Set() });

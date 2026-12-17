@@ -1,15 +1,15 @@
 {
  "desktop en light ?sel=david opening": {
-  "labelHits": 27,
-  "pillHits": 6,
-  "offscreenFaint": 9,
+  "labelHits": 15,
+  "pillHits": 7,
+  "offscreenFaint": 10,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=david zoom-80%": {
-  "labelHits": 16,
+  "labelHits": 10,
   "pillHits": 7,
   "offscreenFaint": 25,
   "faintDotHits": 0,
@@ -18,11 +18,11 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=david zoom-64%": {
-  "labelHits": 37,
-  "pillHits": 8,
+  "labelHits": 24,
+  "pillHits": 7,
   "offscreenFaint": 17,
   "faintDotHits": 0,
-  "litUnnamed": 1,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
@@ -63,16 +63,16 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=jesus opening": {
-  "labelHits": 8,
-  "pillHits": 4,
-  "offscreenFaint": 1,
+  "labelHits": 9,
+  "pillHits": 5,
+  "offscreenFaint": 2,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=jesus zoom-80%": {
-  "labelHits": 13,
+  "labelHits": 9,
   "pillHits": 7,
   "offscreenFaint": 9,
   "faintDotHits": 0,
@@ -81,11 +81,11 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=jesus zoom-64%": {
-  "labelHits": 21,
-  "pillHits": 10,
+  "labelHits": 19,
+  "pillHits": 7,
   "offscreenFaint": 8,
   "faintDotHits": 0,
-  "litUnnamed": 2,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
@@ -117,7 +117,7 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=jesus whole": {
-  "labelHits": 1,
+  "labelHits": 0,
   "pillHits": 0,
   "offscreenFaint": 0,
   "faintDotHits": 0,
@@ -126,9 +126,9 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=abraham opening": {
-  "labelHits": 25,
+  "labelHits": 13,
   "pillHits": 8,
-  "offscreenFaint": 5,
+  "offscreenFaint": 9,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -144,9 +144,9 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=jacob opening": {
-  "labelHits": 27,
-  "pillHits": 5,
-  "offscreenFaint": 8,
+  "labelHits": 13,
+  "pillHits": 6,
+  "offscreenFaint": 16,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -162,9 +162,9 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=ruth opening": {
-  "labelHits": 21,
+  "labelHits": 11,
   "pillHits": 3,
-  "offscreenFaint": 7,
+  "offscreenFaint": 9,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -175,14 +175,14 @@
   "pillHits": 0,
   "offscreenFaint": 0,
   "faintDotHits": 0,
-  "litUnnamed": 12,
+  "litUnnamed": 11,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=moses opening": {
-  "labelHits": 31,
-  "pillHits": 9,
-  "offscreenFaint": 5,
+  "labelHits": 13,
+  "pillHits": 10,
+  "offscreenFaint": 9,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -198,7 +198,7 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=paul opening": {
-  "labelHits": 5,
+  "labelHits": 2,
   "pillHits": 1,
   "offscreenFaint": 0,
   "faintDotHits": 0,
@@ -216,7 +216,7 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?sel=noah opening": {
-  "labelHits": 8,
+  "labelHits": 5,
   "pillHits": 1,
   "offscreenFaint": 0,
   "faintDotHits": 0,
@@ -234,9 +234,9 @@
   "phoneOneEndedStub": 0
  },
  "desktop en light ?line=adam-to-jacob opening": {
-  "labelHits": 27,
-  "pillHits": 5,
-  "offscreenFaint": 8,
+  "labelHits": 12,
+  "pillHits": 6,
+  "offscreenFaint": 16,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -252,29 +252,29 @@
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=ahaziah-king-of-judah opening": {
-  "labelHits": 21,
+  "labelHits": 14,
   "pillHits": 6,
-  "offscreenFaint": 1,
+  "offscreenFaint": 7,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=ahaziah-king-of-judah zoom-80%": {
-  "labelHits": 16,
+  "labelHits": 8,
   "pillHits": 7,
-  "offscreenFaint": 2,
+  "offscreenFaint": 6,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=ahaziah-king-of-judah zoom-64%": {
-  "labelHits": 23,
-  "pillHits": 10,
-  "offscreenFaint": 6,
+  "labelHits": 18,
+  "pillHits": 9,
+  "offscreenFaint": 7,
   "faintDotHits": 0,
-  "litUnnamed": 2,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
@@ -288,7 +288,7 @@
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=jesus opening": {
-  "labelHits": 8,
+  "labelHits": 9,
   "pillHits": 2,
   "offscreenFaint": 1,
   "faintDotHits": 0,
@@ -297,20 +297,20 @@
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=jesus zoom-80%": {
-  "labelHits": 7,
+  "labelHits": 3,
   "pillHits": 5,
-  "offscreenFaint": 2,
+  "offscreenFaint": 3,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=jesus zoom-64%": {
-  "labelHits": 17,
-  "pillHits": 8,
-  "offscreenFaint": 7,
+  "labelHits": 16,
+  "pillHits": 6,
+  "offscreenFaint": 9,
   "faintDotHits": 0,
-  "litUnnamed": 2,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
@@ -319,32 +319,32 @@
   "pillHits": 0,
   "offscreenFaint": 0,
   "faintDotHits": 0,
-  "litUnnamed": 23,
+  "litUnnamed": 26,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=jacob opening": {
-  "labelHits": 25,
+  "labelHits": 12,
   "pillHits": 6,
-  "offscreenFaint": 2,
+  "offscreenFaint": 13,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=jacob zoom-80%": {
-  "labelHits": 17,
+  "labelHits": 12,
   "pillHits": 6,
-  "offscreenFaint": 4,
+  "offscreenFaint": 15,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=jacob zoom-64%": {
-  "labelHits": 30,
-  "pillHits": 8,
-  "offscreenFaint": 5,
+  "labelHits": 18,
+  "pillHits": 6,
+  "offscreenFaint": 9,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -355,34 +355,34 @@
   "pillHits": 0,
   "offscreenFaint": 0,
   "faintDotHits": 0,
-  "litUnnamed": 8,
+  "litUnnamed": 7,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=david opening": {
-  "labelHits": 26,
+  "labelHits": 14,
   "pillHits": 6,
-  "offscreenFaint": 4,
+  "offscreenFaint": 10,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=david zoom-80%": {
-  "labelHits": 17,
+  "labelHits": 10,
   "pillHits": 7,
-  "offscreenFaint": 5,
+  "offscreenFaint": 8,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "narrow en light ?sel=david zoom-64%": {
-  "labelHits": 29,
-  "pillHits": 8,
-  "offscreenFaint": 7,
+  "labelHits": 20,
+  "pillHits": 7,
+  "offscreenFaint": 8,
   "faintDotHits": 0,
-  "litUnnamed": 1,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
@@ -391,39 +391,39 @@
   "pillHits": 0,
   "offscreenFaint": 0,
   "faintDotHits": 0,
-  "litUnnamed": 13,
+  "litUnnamed": 11,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=david opening": {
-  "labelHits": 15,
+  "labelHits": 12,
   "pillHits": 3,
-  "offscreenFaint": 10,
+  "offscreenFaint": 21,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=david zoom-80%": {
-  "labelHits": 23,
-  "pillHits": 7,
-  "offscreenFaint": 22,
+  "labelHits": 17,
+  "pillHits": 5,
+  "offscreenFaint": 23,
   "faintDotHits": 0,
   "litUnnamed": 1,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=david zoom-64%": {
-  "labelHits": 37,
-  "pillHits": 8,
+  "labelHits": 23,
+  "pillHits": 5,
   "offscreenFaint": 21,
   "faintDotHits": 0,
-  "litUnnamed": 2,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=david zoom-51%": {
-  "labelHits": 25,
+  "labelHits": 21,
   "pillHits": 7,
   "offscreenFaint": 31,
   "faintDotHits": 0,
@@ -459,27 +459,27 @@
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=jesus opening": {
-  "labelHits": 6,
+  "labelHits": 10,
   "pillHits": 2,
-  "offscreenFaint": 3,
+  "offscreenFaint": 5,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=jesus zoom-80%": {
-  "labelHits": 14,
-  "pillHits": 6,
-  "offscreenFaint": 12,
+  "labelHits": 10,
+  "pillHits": 4,
+  "offscreenFaint": 13,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=jesus zoom-64%": {
-  "labelHits": 25,
-  "pillHits": 7,
-  "offscreenFaint": 19,
+  "labelHits": 18,
+  "pillHits": 4,
+  "offscreenFaint": 20,
   "faintDotHits": 0,
   "litUnnamed": 1,
   "selectedFamilyUnnamed": 0,
@@ -522,9 +522,9 @@
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=abraham opening": {
-  "labelHits": 13,
+  "labelHits": 16,
   "pillHits": 3,
-  "offscreenFaint": 6,
+  "offscreenFaint": 16,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -542,7 +542,7 @@
  "phone en light ?sel=jacob opening": {
   "labelHits": 15,
   "pillHits": 3,
-  "offscreenFaint": 6,
+  "offscreenFaint": 17,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -558,9 +558,9 @@
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=ruth opening": {
-  "labelHits": 7,
+  "labelHits": 8,
   "pillHits": 3,
-  "offscreenFaint": 6,
+  "offscreenFaint": 18,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -571,14 +571,14 @@
   "pillHits": 12,
   "offscreenFaint": 0,
   "faintDotHits": 0,
-  "litUnnamed": 24,
+  "litUnnamed": 23,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=moses opening": {
-  "labelHits": 20,
+  "labelHits": 12,
   "pillHits": 2,
-  "offscreenFaint": 13,
+  "offscreenFaint": 21,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -594,9 +594,9 @@
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=paul opening": {
-  "labelHits": 16,
+  "labelHits": 13,
   "pillHits": 1,
-  "offscreenFaint": 5,
+  "offscreenFaint": 16,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -612,9 +612,9 @@
   "phoneOneEndedStub": 0
  },
  "phone en light ?sel=noah opening": {
-  "labelHits": 18,
+  "labelHits": 10,
   "pillHits": 5,
-  "offscreenFaint": 5,
+  "offscreenFaint": 15,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -630,9 +630,9 @@
   "phoneOneEndedStub": 0
  },
  "desktop en dark ?sel=david opening": {
-  "labelHits": 27,
-  "pillHits": 6,
-  "offscreenFaint": 9,
+  "labelHits": 15,
+  "pillHits": 7,
+  "offscreenFaint": 10,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -648,16 +648,16 @@
   "phoneOneEndedStub": 0
  },
  "desktop en dark ?sel=jesus opening": {
-  "labelHits": 8,
-  "pillHits": 4,
-  "offscreenFaint": 1,
+  "labelHits": 9,
+  "pillHits": 5,
+  "offscreenFaint": 2,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop en dark ?sel=jesus whole": {
-  "labelHits": 1,
+  "labelHits": 0,
   "pillHits": 0,
   "offscreenFaint": 0,
   "faintDotHits": 0,
@@ -666,34 +666,34 @@
   "phoneOneEndedStub": 0
  },
  "desktop it light ?sel=david opening": {
-  "labelHits": 26,
+  "labelHits": 13,
   "pillHits": 7,
-  "offscreenFaint": 8,
+  "offscreenFaint": 9,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop it light ?sel=david zoom-80%": {
-  "labelHits": 14,
+  "labelHits": 8,
   "pillHits": 7,
   "offscreenFaint": 25,
   "faintDotHits": 0,
-  "litUnnamed": 1,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop it light ?sel=david zoom-64%": {
-  "labelHits": 38,
-  "pillHits": 8,
+  "labelHits": 24,
+  "pillHits": 7,
   "offscreenFaint": 17,
   "faintDotHits": 0,
-  "litUnnamed": 1,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop it light ?sel=david whole": {
-  "labelHits": 1,
+  "labelHits": 0,
   "pillHits": 0,
   "offscreenFaint": 0,
   "faintDotHits": 0,
@@ -702,8 +702,8 @@
   "phoneOneEndedStub": 0
  },
  "desktop it light ?sel=jesus opening": {
-  "labelHits": 8,
-  "pillHits": 4,
+  "labelHits": 9,
+  "pillHits": 5,
   "offscreenFaint": 1,
   "faintDotHits": 0,
   "litUnnamed": 0,
@@ -711,25 +711,25 @@
   "phoneOneEndedStub": 0
  },
  "desktop it light ?sel=jesus zoom-80%": {
-  "labelHits": 13,
+  "labelHits": 9,
   "pillHits": 7,
   "offscreenFaint": 9,
   "faintDotHits": 0,
-  "litUnnamed": 1,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop it light ?sel=jesus zoom-64%": {
-  "labelHits": 22,
-  "pillHits": 10,
+  "labelHits": 19,
+  "pillHits": 7,
   "offscreenFaint": 8,
   "faintDotHits": 0,
-  "litUnnamed": 2,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "desktop it light ?sel=jesus whole": {
-  "labelHits": 1,
+  "labelHits": 0,
   "pillHits": 0,
   "offscreenFaint": 0,
   "faintDotHits": 0,
@@ -738,29 +738,29 @@
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=david opening": {
-  "labelHits": 16,
+  "labelHits": 12,
   "pillHits": 3,
-  "offscreenFaint": 8,
+  "offscreenFaint": 19,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=david zoom-80%": {
-  "labelHits": 20,
-  "pillHits": 7,
-  "offscreenFaint": 20,
+  "labelHits": 15,
+  "pillHits": 5,
+  "offscreenFaint": 23,
   "faintDotHits": 0,
-  "litUnnamed": 0,
+  "litUnnamed": 1,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=david zoom-64%": {
-  "labelHits": 33,
-  "pillHits": 8,
-  "offscreenFaint": 20,
+  "labelHits": 23,
+  "pillHits": 6,
+  "offscreenFaint": 22,
   "faintDotHits": 0,
-  "litUnnamed": 2,
+  "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
@@ -774,29 +774,29 @@
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=jesus opening": {
-  "labelHits": 6,
+  "labelHits": 10,
   "pillHits": 2,
-  "offscreenFaint": 3,
+  "offscreenFaint": 4,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=jesus zoom-80%": {
-  "labelHits": 11,
-  "pillHits": 6,
-  "offscreenFaint": 12,
+  "labelHits": 9,
+  "pillHits": 4,
+  "offscreenFaint": 13,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=jesus zoom-64%": {
-  "labelHits": 24,
-  "pillHits": 7,
-  "offscreenFaint": 18,
+  "labelHits": 18,
+  "pillHits": 4,
+  "offscreenFaint": 20,
   "faintDotHits": 0,
-  "litUnnamed": 2,
+  "litUnnamed": 1,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
@@ -810,9 +810,9 @@
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=abraham opening": {
-  "labelHits": 16,
+  "labelHits": 18,
   "pillHits": 3,
-  "offscreenFaint": 6,
+  "offscreenFaint": 13,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -828,9 +828,9 @@
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=jacob opening": {
-  "labelHits": 16,
+  "labelHits": 15,
   "pillHits": 3,
-  "offscreenFaint": 6,
+  "offscreenFaint": 13,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -848,7 +848,7 @@
  "phone it dark ?sel=ruth opening": {
   "labelHits": 7,
   "pillHits": 3,
-  "offscreenFaint": 5,
+  "offscreenFaint": 18,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -864,9 +864,9 @@
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=moses opening": {
-  "labelHits": 18,
+  "labelHits": 13,
   "pillHits": 2,
-  "offscreenFaint": 10,
+  "offscreenFaint": 21,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -882,9 +882,9 @@
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=paul opening": {
-  "labelHits": 15,
+  "labelHits": 13,
   "pillHits": 1,
-  "offscreenFaint": 5,
+  "offscreenFaint": 13,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -900,9 +900,9 @@
   "phoneOneEndedStub": 0
  },
  "phone it dark ?sel=noah opening": {
-  "labelHits": 18,
+  "labelHits": 10,
   "pillHits": 5,
-  "offscreenFaint": 5,
+  "offscreenFaint": 14,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -918,268 +918,223 @@
   "phoneOneEndedStub": 0
  },
  "phone-360 en light ?sel=david opening": {
-  "labelHits": 19,
+  "labelHits": 12,
   "pillHits": 3,
-  "offscreenFaint": 10,
+  "offscreenFaint": 21,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 en light ?sel=jesus opening": {
-  "labelHits": 5,
+  "labelHits": 9,
   "pillHits": 2,
-  "offscreenFaint": 4,
+  "offscreenFaint": 3,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 en light ?sel=abraham opening": {
-  "labelHits": 13,
+  "labelHits": 16,
   "pillHits": 3,
-  "offscreenFaint": 7,
+  "offscreenFaint": 16,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 en light ?sel=jacob opening": {
-  "labelHits": 16,
+  "labelHits": 13,
   "pillHits": 4,
-  "offscreenFaint": 6,
+  "offscreenFaint": 17,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 en light ?sel=ruth opening": {
-  "labelHits": 9,
+  "labelHits": 8,
   "pillHits": 2,
-  "offscreenFaint": 6,
+  "offscreenFaint": 18,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 en light ?sel=moses opening": {
-  "labelHits": 23,
+  "labelHits": 14,
   "pillHits": 5,
-  "offscreenFaint": 11,
+  "offscreenFaint": 22,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 en light ?sel=paul opening": {
-  "labelHits": 15,
+  "labelHits": 11,
   "pillHits": 3,
-  "offscreenFaint": 11,
+  "offscreenFaint": 18,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 en light ?sel=noah opening": {
-  "labelHits": 15,
+  "labelHits": 12,
   "pillHits": 3,
-  "offscreenFaint": 4,
+  "offscreenFaint": 15,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 it dark ?sel=david opening": {
-  "labelHits": 18,
+  "labelHits": 13,
   "pillHits": 3,
-  "offscreenFaint": 9,
+  "offscreenFaint": 19,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 it dark ?sel=jesus opening": {
-  "labelHits": 5,
+  "labelHits": 9,
   "pillHits": 2,
-  "offscreenFaint": 4,
+  "offscreenFaint": 3,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 it dark ?sel=abraham opening": {
-  "labelHits": 16,
+  "labelHits": 17,
   "pillHits": 3,
-  "offscreenFaint": 7,
+  "offscreenFaint": 15,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 it dark ?sel=jacob opening": {
-  "labelHits": 16,
+  "labelHits": 14,
   "pillHits": 4,
-  "offscreenFaint": 5,
+  "offscreenFaint": 13,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 it dark ?sel=ruth opening": {
-  "labelHits": 9,
+  "labelHits": 7,
   "pillHits": 2,
-  "offscreenFaint": 5,
+  "offscreenFaint": 18,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 it dark ?sel=moses opening": {
-  "labelHits": 20,
-  "pillHits": 4,
-  "offscreenFaint": 9,
+  "labelHits": 15,
+  "pillHits": 5,
+  "offscreenFaint": 21,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 it dark ?sel=paul opening": {
-  "labelHits": 12,
+  "labelHits": 8,
   "pillHits": 3,
-  "offscreenFaint": 9,
+  "offscreenFaint": 19,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-360 it dark ?sel=noah opening": {
-  "labelHits": 15,
+  "labelHits": 13,
   "pillHits": 3,
-  "offscreenFaint": 4,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 en light ?sel=david opening": {
-  "labelHits": 26,
-  "pillHits": 5,
-  "offscreenFaint": 9,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 en light ?sel=jesus opening": {
-  "labelHits": 9,
-  "pillHits": 5,
-  "offscreenFaint": 2,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 en light ?sel=abraham opening": {
-  "labelHits": 24,
-  "pillHits": 5,
-  "offscreenFaint": 5,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 en light ?sel=jacob opening": {
-  "labelHits": 28,
-  "pillHits": 5,
-  "offscreenFaint": 8,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 en light ?sel=ruth opening": {
-  "labelHits": 14,
-  "pillHits": 3,
-  "offscreenFaint": 4,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 en light ?sel=moses opening": {
-  "labelHits": 30,
-  "pillHits": 4,
   "offscreenFaint": 12,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
+ "phone-430 en light ?sel=david opening": {
+  "labelHits": 17,
+  "pillHits": 5,
+  "offscreenFaint": 17,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 en light ?sel=jesus opening": {
+  "labelHits": 12,
+  "pillHits": 5,
+  "offscreenFaint": 11,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 en light ?sel=abraham opening": {
+  "labelHits": 20,
+  "pillHits": 6,
+  "offscreenFaint": 12,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 en light ?sel=jacob opening": {
+  "labelHits": 18,
+  "pillHits": 5,
+  "offscreenFaint": 27,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 en light ?sel=ruth opening": {
+  "labelHits": 11,
+  "pillHits": 3,
+  "offscreenFaint": 18,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 en light ?sel=moses opening": {
+  "labelHits": 12,
+  "pillHits": 4,
+  "offscreenFaint": 20,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
  "phone-430 en light ?sel=paul opening": {
-  "labelHits": 21,
+  "labelHits": 12,
   "pillHits": 1,
-  "offscreenFaint": 5,
+  "offscreenFaint": 15,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-430 en light ?sel=noah opening": {
-  "labelHits": 22,
+  "labelHits": 17,
   "pillHits": 4,
-  "offscreenFaint": 6,
+  "offscreenFaint": 17,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-430 it dark ?sel=david opening": {
-  "labelHits": 24,
-  "pillHits": 5,
-  "offscreenFaint": 6,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 it dark ?sel=jesus opening": {
-  "labelHits": 8,
-  "pillHits": 5,
-  "offscreenFaint": 2,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 it dark ?sel=abraham opening": {
-  "labelHits": 27,
-  "pillHits": 5,
-  "offscreenFaint": 5,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 it dark ?sel=jacob opening": {
-  "labelHits": 27,
-  "pillHits": 5,
-  "offscreenFaint": 6,
-  "faintDotHits": 0,
-  "litUnnamed": 0,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 it dark ?sel=ruth opening": {
-  "labelHits": 13,
-  "pillHits": 3,
-  "offscreenFaint": 4,
-  "faintDotHits": 0,
-  "litUnnamed": 1,
-  "selectedFamilyUnnamed": 0,
-  "phoneOneEndedStub": 0
- },
- "phone-430 it dark ?sel=moses opening": {
-  "labelHits": 31,
+  "labelHits": 17,
   "pillHits": 5,
   "offscreenFaint": 16,
   "faintDotHits": 0,
@@ -1187,19 +1142,64 @@
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
- "phone-430 it dark ?sel=paul opening": {
+ "phone-430 it dark ?sel=jesus opening": {
+  "labelHits": 12,
+  "pillHits": 5,
+  "offscreenFaint": 10,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 it dark ?sel=abraham opening": {
   "labelHits": 20,
+  "pillHits": 6,
+  "offscreenFaint": 11,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 it dark ?sel=jacob opening": {
+  "labelHits": 17,
+  "pillHits": 5,
+  "offscreenFaint": 23,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 it dark ?sel=ruth opening": {
+  "labelHits": 11,
+  "pillHits": 3,
+  "offscreenFaint": 18,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 it dark ?sel=moses opening": {
+  "labelHits": 14,
+  "pillHits": 5,
+  "offscreenFaint": 21,
+  "faintDotHits": 0,
+  "litUnnamed": 0,
+  "selectedFamilyUnnamed": 0,
+  "phoneOneEndedStub": 0
+ },
+ "phone-430 it dark ?sel=paul opening": {
+  "labelHits": 15,
   "pillHits": 1,
-  "offscreenFaint": 4,
+  "offscreenFaint": 13,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
   "phoneOneEndedStub": 0
  },
  "phone-430 it dark ?sel=noah opening": {
-  "labelHits": 23,
+  "labelHits": 17,
   "pillHits": 4,
-  "offscreenFaint": 6,
+  "offscreenFaint": 16,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,

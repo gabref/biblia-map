@@ -185,6 +185,10 @@ mod tests {
          assert_eq!(local["sennacherib"], 221.75);
          assert_eq!(insight["apostle-john"], 2160);
          let results = scores(&ctx, &research).unwrap();
+         assert_eq!(
+            importance(results["simon-father-of-judas-iscariot"]),
+            Importance::Minor
+         );
          for (id, verses) in counts {
             let research = local.get(id).copied().unwrap_or_default();
             let wol = insight.get(id).copied().unwrap_or_default();

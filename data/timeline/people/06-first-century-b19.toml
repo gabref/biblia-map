@@ -164,7 +164,8 @@ notes = "Window: held at the time of Jesus’ trial, Nisan 14, 33 CE (event jesu
 id = "simon-of-cyrene"
 name = { en = "Simon of Cyrene", it = "Simone di Cirene" }
 sex = "male"
-refs = ["Matt 27:32", "Mark 15:21"]
+refs = ["Matt 27:32", "Mark 15:21", "Luke 23:26"]
+review = "pending"
 confidence = "high"
 sources = ["Matt 27:32", "Mark 15:21"]
 notes = "Mark 15:21 names his sons Alexander and Rufus; Alexander is left out of this file (named only as his son, no time anchor); Rufus is entered (id rufus) because Rom 16:13 greets a Rufus in a dated letter, without saying he is the same man."

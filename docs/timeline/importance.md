@@ -14,7 +14,7 @@ The source is the 66 English NWT books in `frontend/public/generated/nwt/verse-t
 
 Unique names count throughout the text. For a shared name prefer the narrowest covering personal reference. Otherwise use the chapter span bounded by ranges or multiple references in the same book. A lone verse gives no wider span. Skip unclaimed mentions and ambiguous ties, except when there are enough name occurrences for all equally specific direct claims.
 
-For example, the references at Colossians 1:1 and 4:12 cover the intervening chapters for Jesus. The direct reference to Jesus called Justus at 4:11 takes priority there. The letters of John have no named verse for John, so references to their openings give him no extra points.
+For example, the references at Colossians 1:1 and 4:12 cover the intervening chapters for Jesus. The direct reference to Jesus called Justus at 4:11 takes priority there. The phrase “Simon Peter” takes precedence over a chapter span for Simon, the father of Judas. The letters of John credit their writer in the writings records. Their opening verses do not name John.
 
 Group and place names and common ambiguous words require personal references. For the tribal ancestors with references in Genesis 29–48, include this family narrative but stop before the tribal pronouncements. The compiler lists collective uses of Israel and Jacob inside the Genesis references separately. These rules can undercount people with sparse references.
 

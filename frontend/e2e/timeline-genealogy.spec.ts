@@ -227,7 +227,7 @@ test('real data: the two levels filter the tree and keep the selected person’s
    await page.unroute('**/generated/timeline/**');
    await gotoReady(page, '/timeline/genealogy?sel=jesus');
    if (isMobile) await page.getByRole('button', { name: /^Filters/ }).click();
-   await expect(page.locator('.gen-count')).toHaveText('205 people shown');
+   await expect(page.locator('.gen-count')).toHaveText('203 people shown');
    if (isMobile) await page.getByRole('button', { name: 'Done', exact: true }).click();
    await mainOnly(page, isMobile);
    if (isMobile) await page.getByRole('button', { name: /^Filters/ }).click();
@@ -463,6 +463,19 @@ test('real data: Boaz’s marriage stub names and selects Ruth', async ({ page }
    const mobile = isMobileProject(testInfo);
    if (mobile) await mainOnly(page, true);
    await scrollTreeSection(canvas, mobile);
+   if (mobile) {
+      // Make room for the continuation on the left while Ruth is still beyond that edge.
+      const box = (await canvas.boundingBox())!;
+      await page.mouse.move(box.x + 150, box.y + 370);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 210, box.y + 370, { steps: 5 });
+      await page.mouse.up();
+   } else {
+      // Both partners are in view initially. The arc becomes a stub once Ruth moves out.
+      await expect(canvas.locator('path.gen-spouse[data-from="boaz"][data-to="ruth"]:not([data-preview-link])')).toHaveCount(1);
+      await expect(canvas.getByRole('button', { name: 'Spouse of Boaz: Ruth' })).toHaveCount(0);
+      await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+   }
    const stub = canvas.getByRole('button', { name: 'Spouse of Boaz: Ruth' });
    await expect(stub.locator('text')).toHaveText(mobile ? '= Ruth ←' : '= Ruth →');
    if (mobile) await stub.locator('text').tap();
@@ -764,6 +777,7 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
 
 for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the trunk and David’s family in ${lang}`, async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 390, height: 844 });
    await page.unroute('**/generated/timeline/**');
    for (const id of ['david', 'jesus', 'jacob']) {
       await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=' + lang);
@@ -774,7 +788,24 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
          await out.click();
          await expect(canvas).not.toHaveAttribute('data-settling');
          await expect(name('judah-son-of-jacob')).toHaveText(lang === 'it' ? 'Giuda' : 'Judah');
+         if (step === 80 && id !== 'jesus') {
+            await expect(name('arpachshad')).toHaveText(lang === 'it' ? 'Arpacsad' : 'Arpachshad');
+            if (id === 'jacob') await expect(name('leah')).toHaveText(lang === 'it' ? 'Lea' : 'Leah');
+         }
          if (id === 'jacob') continue;
+         if (step === 64) {
+            await expect(name('abraham')).toHaveText(lang === 'it' ? 'Abraamo' : 'Abraham');
+            await expect(name('jacob')).toHaveText(lang === 'it' ? 'Giacobbe' : 'Jacob');
+         }
+         if (id === 'david' && step === 80) {
+            const son = canvas.locator('[data-person="absalom"]');
+            await expect(son.locator('text')).toBeVisible();
+            expect(await son.evaluate(el => {
+               const dot = el.querySelector('circle:last-of-type')!.getBoundingClientRect();
+               const label = el.querySelector('text')!.getBoundingClientRect();
+               return Math.abs(dot.y + dot.height / 2 - label.y - label.height / 2);
+            })).toBeLessThan(12);
+         }
          await expect(name('bath-sheba')).toHaveText(lang === 'it' ? 'Betsabea' : 'Bath-sheba');
          // Maacah is a minor shown as David's spouse only when his family is selected.
          if (id === 'jesus') await expect(canvas.locator('[data-person="maacah-wife-of-david"]')).toHaveCount(0);
@@ -782,16 +813,38 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
          if (id === 'jesus' && step === 64) {
             await expect(name('solomon')).toHaveText(lang === 'it' ? 'Salomone' : 'Solomon');
             await expect(name('rehoboam')).toHaveText(lang === 'it' ? 'Roboamo' : 'Rehoboam');
+            await expect(canvas.locator('[data-person="rehoboam"] .gen-name-leader')).toHaveCount(0);
+         }
+         if (id === 'david' && step === 64) {
+            // The direct curve from Athaliah to Ahaziah ran behind five names on the trunk.
+            for (const [from, to] of [['athaliah-queen-of-judah', 'ahaziah-king-of-judah'], ['ahaziah-king-of-judah', 'athaliah-queen-of-judah']]) {
+               await expect(canvas.locator(`.gen-stub path[data-from="${from}"][data-to="${to}"]`)).toHaveCount(1);
+            }
          }
          if (id === 'david') {
             const stub = canvas.locator('.gen-stub').filter({ has: page.locator('path[data-from="david"][data-peers~="amnon-son-of-david"]') });
-            const text = step === 80 ? ['Jerimoth, Amnon, 16 more', 'Ierimot, Amnon, altri 16'] :
-               ['Amnon, Adonijah, 15 more', 'Amnon, Adonia, altri 15'];
+            // A third Italian name fits in the available gap. Both languages account for the same children.
+            const text = step === 80 ? ['Jerimoth, Amnon, 16 more', 'Ierimot, Amnon, Adonia, altri 15'] :
+               ['Amnon, Adonijah, 15 more', 'Amnon, Adonia, Tamar, altri 14'];
             await expect(stub.locator('text')).toHaveText('↓ ' + text[lang === 'it' ? 1 : 0]);
             expect((await stub.locator('path').getAttribute('data-peers'))!.split(' ')).toHaveLength(step === 80 ? 18 : 17);
          }
       }
    }
+});
+
+for (const lang of ['en', 'it']) test(`desktop: Jacob and Bath-sheba stay named in Jesus’s tree at 64% in ${lang}`, async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width: 1440, height: 900 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus&lang=' + lang);
+   const out = page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true });
+   await out.click();
+   await out.click();
+   await expect(page.locator('.gen-viewport')).not.toHaveAttribute('data-settling');
+   await expect(page.locator('.gen-zoom')).toHaveText('64%');
+   await expect(page.locator('[data-person="jacob"] text')).toHaveText(lang === 'it' ? 'Giacobbe' : 'Jacob');
+   await expect(page.locator('[data-person="bath-sheba"] text')).toHaveText(lang === 'it' ? 'Betsabea' : 'Bath-sheba');
 });
 
 test('real data: highlighted names remain disjoint through the zoom ladder and Whole tree', async ({ page }, testInfo) => {
@@ -959,7 +1012,7 @@ test('real data: a pinch on the largest tree only transforms the live drawing un
    await page.getByRole('button', { name: 'Done', exact: true }).click();
    // The select lists everyone loaded (review #14), so it no longer counts the people shown: the count in the sheet does.
    await page.getByRole('button', { name: 'Filters, 1 active' }).click();
-   await expect(page.locator('.gen-count')).toHaveText(/^1,819 people shown$/);
+   await expect(page.locator('.gen-count')).toHaveText(/^1,821 people shown$/);
    await page.getByRole('button', { name: 'Done', exact: true }).click();
    const canvas = page.locator('.gen-viewport'), layer = canvas.locator('[data-tree-drawing]');
    await scrollTreeSection(canvas, true);

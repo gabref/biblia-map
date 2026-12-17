@@ -307,6 +307,15 @@ function inspectTree(parentsOf) {
       }
       return dots.some(other => other !== dot && nameDistance(other, b, baseline) < own - .1 / m.a);
    }).length;
+   // Nearest-dot checks alone miss a second name between a displaced label and its dot.
+   const textBoxes = [...layer.querySelectorAll('.gen-person text, .gen-stub text')].map(el => [el, box(el)]);
+   const interveningLabels = openingDots.filter(({ el, x, y }) => {
+      const text = el.querySelector('text');
+      if (!text || el.querySelector('.gen-name-leader')) return false;
+      const b = box(text);
+      const toward = [[x, y], [Math.min(b.r, Math.max(x, b.l)), text.y.baseVal.getItem(0).value]];
+      return textBoxes.some(([other, bounds]) => other !== text && cuts(toward, bounds));
+   }).length;
    const unnamed = openingDots.filter(({ el }) => !el.querySelector('text'));
    function inspectRelationships() {
       // Old comparisons predate endpoint metadata. Audit only their geometry.
@@ -538,6 +547,12 @@ function inspectTree(parentsOf) {
       const hasName = id => !!layer.querySelector(`.gen-person[data-person="${CSS.escape(id)}"] text`);
       // The selected person's parents, spouses and children in the box (from 60%, where every name is placed) each
       // have a name (design I2). A ratchet at 0 but where a crowded phone row leaves no place (see the ceilings).
+      // Reconstruct the main lane independently from the highlighted dots of the complete layout.
+      const lanes = new Map();
+      for (const n of layout.nodes) if (n.lit) lanes.set(n.lane, (lanes.get(n.lane) ?? 0) + 1);
+      const trunk = [...lanes].sort((a, b) => b[1] - a[1])[0]?.[0];
+      const sideNamed = layout.nodes.some(n => !n.lit && n.id !== selected?.id && !family.has(n.id) && inBox(n.id) && hasName(n.id));
+      const trunkUnnamedWithSide = sideNamed ? layout.nodes.filter(n => n.lit && n.lane === trunk && inBox(n.id) && !hasName(n.id)).length : 0;
       const selectedFamilyUnnamed = m.a < 0.6 ? 0 : [...family].filter(id => inBox(id) && !hasName(id)).length;
       // A marriage is a soft bend or a level double line, never a straight run up or down the tree (owner rule).
       // (A marriage stub's short stem, like a family stub's, may rise straight from the ring to its name.)
@@ -553,7 +568,7 @@ function inspectTree(parentsOf) {
          return false;
       }).length;
       return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
-         nameOrder, leaderCrossings, leaderDotHits, ambiguousLeaders, selectedFamilyUnnamed, straightMarriages,
+         nameOrder, leaderCrossings, leaderDotHits, ambiguousLeaders, trunkUnnamedWithSide, selectedFamilyUnnamed, straightMarriages,
          ...(selected && {
             leftNodes: layout.nodes.filter(left).length,
             rightNodes: layout.nodes.filter(right).length,
@@ -564,8 +579,8 @@ function inspectTree(parentsOf) {
    }
    return {
       ...inspectRelationships(),
-      misownedNames,
-      clippedMarkers: [...layer.querySelectorAll('.gen-pill rect')].map(box).filter(b => valid(clip(b)) &&
+      misownedNames, interveningLabels,
+      clippedMarkers: [...layer.querySelectorAll('.gen-pill rect, .gen-pill text')].map(box).filter(b => valid(clip(b)) &&
          (b.l < view.l - .1 || b.t < view.t - .1 || b.r > view.r + .1 || b.b > view.b + .1)).length,
       faintPaths: links.filter(link => link.faint && link.segments.some(s => cuts(s, view))).length,
       highlightedNames: openingDots.filter(({ el }) => el.matches('.gen-lit') && el.querySelector('text')).length,
@@ -601,10 +616,10 @@ const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'li
 const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
-   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
+   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'interveningLabels', 'trunkUnnamedWithSide', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
    'ambiguousLeaders', 'clippedMarkers', 'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages', 'openingFamilyUnnamed',
    ...ratchets.map(key => key + 'OverCeiling')];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ headless: true });
 try {
    for (const ref of refs) {
       const server = await revision(ref);
@@ -704,6 +719,7 @@ console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, 
    marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, labelHits, pillHits,
    offscreenFaint, faintDotHits, geometryIssues: ['overlaps', 'shared', 'detached',
       'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
+   interveningLabels: row.interveningLabels, trunkUnnamedWithSide: row.trunkUnnamedWithSide,
    solidDotHits: row.solidDotHits, nameOrder: row.nameOrder, leaderCrossings: row.leaderCrossings,
    noLeftBranch: row.noLeftBranch, missingCeiling: row.missingCeiling,
    overCeiling: ratchets.reduce((sum, key) => sum + (row[key + 'OverCeiling'] ?? 0), 0),

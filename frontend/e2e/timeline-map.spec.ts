@@ -314,7 +314,7 @@ test('real data: the picker groups people by attributed verses and keeps Marys s
    const main = picker.getByRole('region', { name: 'Main', exact: true });
    const secondary = picker.getByRole('region', { name: 'Secondary', exact: true });
    await expect(main.getByRole('checkbox')).toHaveCount(154);
-   await expect(secondary.getByRole('checkbox')).toHaveCount(177);
+   await expect(secondary.getByRole('checkbox')).toHaveCount(176);
    for (const name of ['David', 'Peter', 'Daniel', 'Isaiah', 'Mary', 'Boaz', 'Nehemiah']) {
       await expect(main.getByRole('checkbox', { name: new RegExp('^' + name + '\\b') })).toBeChecked();
    }

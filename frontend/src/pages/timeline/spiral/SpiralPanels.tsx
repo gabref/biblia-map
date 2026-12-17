@@ -11,6 +11,7 @@ import { chapterColor } from '../../../timeline/format/colors';
 import { formatDated, isSpan, whenAlternatives } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
+import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { SourceList } from '../../../timeline/ui/SourceList';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
@@ -113,6 +114,9 @@ export function EraPanel({ era, layout, params, heading = true, className = 'spi
       {heading && <h2>{txt(era.event.title, locale)}</h2>}
       <div>{spiralDate(era.event.when, locale)} · {t('timeline.spiral.span', { count: era.hi - era.lo })} <ReviewMark review={era.event.review} /></div>
       <UnverifiedLinksNote count={era.event.unverifiedLinks} />
+      {era.event.sources.length > 0 && <Disclosure label={t('timeline.entry.sources')}>
+         <SourceList sources={era.event.sources} params={params} />
+      </Disclosure>}
       <h3>{t('timeline.spiral.booksWritten')}</h3>
       <div className="tl-row-links">{[...era.books].map(([book, count]) => <span className="tl-badge" key={book}>
          <i className="spiral-swatch" style={{ background: chapterColor(book) }} />{bookName(book, locale)} · {count}</span>)}

@@ -216,6 +216,17 @@ it('enforces a safe layout floor for fixed chart gutters in tiny boxes', () => {
    }
 });
 
+it('remeasures the fan viewport on window resize when ResizeObserver is unavailable', () => {
+   vi.stubGlobal('ResizeObserver', undefined);
+   const box = document.createElement('div');
+   size(box, { client: 390 });
+   const { result } = renderHook(() => useDrawnWidth(() => box, 1100, true));
+   expect(result.current).toEqual({ width: 1100, box: 390 });
+   size(box, { client: 844 });
+   act(() => { window.dispatchEvent(new Event('resize')); });
+   expect(result.current).toEqual({ width: 1100, box: 844 });
+});
+
 it('coalesces resize notifications in a frame and catches the last sub-step change after settling', () => {
    mediaQuery(false);
    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });

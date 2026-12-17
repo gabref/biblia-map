@@ -243,6 +243,26 @@ test('phone: the year readout stays on screen with the lower axis in view, and a
    await page.mouse.up();
    await expect(readout).not.toContainText('625 B.C.E.');
 });
+test('phone: the people count follows the year slider outside Filters', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const note = page.locator('.main-well .main-year-count');
+   await expect(note).toBeVisible();
+   await expect(note).toHaveText('1 of 5 alive');
+   const slider = page.getByRole('slider', { name: 'Year line' });
+   await expect(slider).toHaveAttribute('aria-valuetext', '625 B.C.E.');
+   await expect(slider).toHaveAccessibleDescription('1 of 5 alive');
+   await slider.press('Home');
+   await expect(note).toHaveText('0 of 5 alive');
+   await page.getByRole('button', { name: /^Filters/ }).click();
+   const sheet = page.getByRole('dialog');
+   await expect(sheet).toBeVisible();
+   await expect(sheet.getByText(/alive/)).toHaveCount(0);
+   await sheet.getByRole('button', { name: 'Year line' }).click();
+   await sheet.getByRole('button', { name: 'Done' }).click();
+   await expect(note).toHaveCount(0);
+});
+
 test('phone: the year line is set on load at the selected chapter, and a tap on empty chart moves it', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await gotoReady(page, '/timeline');

@@ -4,7 +4,7 @@ import type { ArticleSummary, Lang, ResearchIndex } from '../../timeline/contrac
 import { research, seventyYears, seventyYearsBody } from '../../timeline/__fixtures__/all/research';
 import { ArticleBody } from './ArticleBody';
 import { groupEditions, ResearchSources } from './ResearchSources';
-import { articleKind, filterArticles, pickBodyLang, relatedArticles } from './researchList';
+import { ambiguousEntries, articleKind, filterArticles, pickBodyLang, relatedArticles } from './researchList';
 
 function withBodies(...languages: Lang[]): ArticleSummary {
    return { ...seventyYears, bodies: Object.fromEntries(languages.map(lang => [ lang, seventyYears.bodies.en ])) };
@@ -28,6 +28,16 @@ it('filters by first about kind and searches localized and English titles and su
    expect(articleKind({ ...seventyYears, about: ['end'] }, {
       ...research, entries: { end: { kind: 'fulfilment', name: { en: 'End' } } },
    })).toBe('prophecy');
+});
+
+it('disambiguates only the entries that share a title in the displayed language', () => {
+   const article = { ...seventyYears, about: [...seventyYears.about, 'exile'] };
+   const index: ResearchIndex = { ...research, entries: { ...research.entries,
+      exile: { kind: 'event', name: { en: 'Seventy years', it: 'Esilio' } },
+   } };
+   expect(ambiguousEntries(article, index, 'en')).toEqual(new Set(['seventy-years', 'exile']));
+   expect(ambiguousEntries(article, index, 'it')).toEqual(new Set());
+   expect(ambiguousEntries(seventyYears, index, 'en')).toEqual(new Set());
 });
 
 it('returns related articles once each in index order, excluding the current one', () => {

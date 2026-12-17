@@ -76,7 +76,7 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
          </Disclosure>
          <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />
       </>}
-      {options.yearLine && <SinkNote sink={yearNote} />}
+      {!inSheet && options.yearLine && <SinkNote sink={yearNote} />}
       <div className="main-row"><span className="eyebrow">{t('timeline.main.show')}</span>
          {(['modern', 'future', 'gap'] as const).map(zone => <button type="button" className="main-chip" key={zone}
             aria-pressed={!!zones.widths[zone]} disabled={zone === 'gap' && !zones.widths.modern} onClick={() => zones.toggle(zone)}>

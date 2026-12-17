@@ -35,6 +35,24 @@ test('the period strip sits directly above the fan', async ({ page }) => {
    expect(b.y - (a.y + a.height)).toBeLessThan(16);
 });
 
+test('the same fan fits the scroller after rotation in both directions', async ({ page }) => {
+   const fan = page.locator('.pf-fan');
+   const scroller = fan.locator('.tl-chart-scroll');
+   const svg = fan.locator('.pf-drawing > svg');
+   await expect(svg).toBeVisible();
+   let previous = 0;
+   for (const [width, height] of [[390, 844], [844, 390], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      await expect(scroller).toHaveAttribute('data-scroll', 'true');
+      // Desktop scrollbars take some of the viewport. The chart must use all remaining pixels.
+      const available = await scroller.evaluate(el => el.clientWidth);
+      expect(available).not.toBe(previous);
+      previous = available;
+      await expect(svg).toHaveAttribute('viewBox', new RegExp(`^0 0 ${available} `));
+      await expect.poll(() => scroller.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+   }
+});
+
 test('at All a phone shows the origin, both landings and the 1914 label together', { tag: '@full-data' }, async ({ page, isMobile }) => {
    test.skip(!isMobile);
    await gotoReady(page, '/timeline/prophecies?lang=it&sel=tree-dream');

@@ -27,6 +27,22 @@ it('settles 150ms after the last requested step even if the same view renders ag
    expect(draw).toHaveBeenLastCalledWith(step(0.512));
 });
 
+it('settles at the latest pan without restarting the zoom timer', () => {
+   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
+   onTestFinished(() => { vi.useRealTimers(); });
+   const { draw, rerender, result } = placement({ x: 0, y: 0, k: 1 });
+   rerender({ x: 0, y: 0, k: 0.8 });
+   rerender({ x: 0, y: 0, k: 0.64 });
+   act(() => { vi.advanceTimersByTime(100); });
+   const panned = { x: 30, y: -16, k: 0.64 };
+   rerender(panned);
+   expect(result.current.settling).toBe(true);
+   act(() => { vi.advanceTimersByTime(50); });
+   expect(result.current.settling).toBe(false);
+   expect(draw).toHaveBeenCalledTimes(3);
+   expect(draw).toHaveBeenLastCalledWith(panned);
+});
+
 it('distinguishes subpixel pans across a visibility boundary but reuses reciprocal zoom steps', () => {
    // On David’s 337 × 718 tree these offsets put different children in the grouped stub.
    const view = { x: -1634.2, y: 0, k: 1 };

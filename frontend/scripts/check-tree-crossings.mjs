@@ -522,6 +522,13 @@ function inspectTree(parentsOf) {
          const leader = dot.el.querySelector('.gen-name-leader');
          return leader && parse(leader.getAttribute('d')).some(s => dots.some(other => other !== dot && onSegment(s, other, 4.5)));
       }).length;
+      // A displaced name near another bare dot on the same row can read as that person's name.
+      const ambiguousLeaders = m.a < 0.6 ? 0 : openingDots.filter(({ el }) => {
+         if (!el.querySelector('.gen-name-leader')) return false;
+         const text = el.querySelector('text'), b = box(text), w = b.r - b.l;
+         return unnamed.some(dot => Math.abs(dot.y - text.y.baseVal.getItem(0).value) < layout.rowH * 0.49 &&
+            dot.x >= b.l - w && dot.x <= b.r + w);
+      }).length;
       // The selected person's parents, spouses and children are named wherever their dot shows at reading scale
       // (Astra review #3: present is not enough, they must read).
       const family = new Set([
@@ -546,7 +553,7 @@ function inspectTree(parentsOf) {
          return false;
       }).length;
       return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
-         nameOrder, leaderCrossings, leaderDotHits, selectedFamilyUnnamed, straightMarriages,
+         nameOrder, leaderCrossings, leaderDotHits, ambiguousLeaders, selectedFamilyUnnamed, straightMarriages,
          ...(selected && {
             leftNodes: layout.nodes.filter(left).length,
             rightNodes: layout.nodes.filter(right).length,
@@ -558,6 +565,8 @@ function inspectTree(parentsOf) {
    return {
       ...inspectRelationships(),
       misownedNames,
+      clippedMarkers: [...layer.querySelectorAll('.gen-pill rect')].map(box).filter(b => valid(clip(b)) &&
+         (b.l < view.l - .1 || b.t < view.t - .1 || b.r > view.r + .1 || b.b > view.b + .1)).length,
       faintPaths: links.filter(link => link.faint && link.segments.some(s => cuts(s, view))).length,
       highlightedNames: openingDots.filter(({ el }) => el.matches('.gen-lit') && el.querySelector('text')).length,
       sideNames: openingDots.filter(({ el }) => !el.matches('.gen-lit') && el.querySelector('text')).length,
@@ -593,7 +602,7 @@ const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
    'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
-   'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages', 'openingFamilyUnnamed',
+   'ambiguousLeaders', 'clippedMarkers', 'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages', 'openingFamilyUnnamed',
    ...ratchets.map(key => key + 'OverCeiling')];
 const browser = await chromium.launch();
 try {

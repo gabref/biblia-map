@@ -13,7 +13,6 @@ id = "zethar"
 name = { en = "Zethar", it = "Zetar" }
 region = "persia"
 refs = ["Esth 1:10"]
-importance = "minor"
 sources = ["Esth 1:10"]
 notes = "One of the seven court officials who were the king's personal attendants and were told to bring Queen Vashti (Esth 1:10-12). Batch 17 holds the other six named in the same verse (Mehuman, Biztha, Harbona, Bigtha, Abagtha, Carkas): their window should match this one."
 
@@ -31,7 +30,6 @@ id = "carshena"
 name = { en = "Carshena", it = "Carsena" }
 region = "persia"
 refs = ["Esth 1:14"]
-importance = "minor"
 sources = ["Esth 1:14"]
 notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
 
@@ -49,7 +47,6 @@ id = "shethar"
 name = { en = "Shethar (prince of Persia and Media)", it = "Setar (principe di Persia e di Media)" }
 region = "persia"
 refs = ["Esth 1:14"]
-importance = "minor"
 sources = ["Esth 1:14"]
 notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post. Another man named Shethar appears in Ezra 5:3 (shethar-bozenai, Batch 17); the verses do not connect them."
 
@@ -67,7 +64,6 @@ id = "admatha"
 name = { en = "Admatha", it = "Admata" }
 region = "persia"
 refs = ["Esth 1:14"]
-importance = "minor"
 sources = ["Esth 1:14"]
 notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
 
@@ -85,7 +81,6 @@ id = "tarshish-wise-man-persia"
 name = { en = "Tarshish (prince of Persia and Media)", it = "Tarsis (principe di Persia e di Media)" }
 region = "persia"
 refs = ["Esth 1:14"]
-importance = "minor"
 sources = ["Esth 1:14"]
 notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
 
@@ -103,7 +98,6 @@ id = "meres"
 name = { en = "Meres", it = "Meres" }
 region = "persia"
 refs = ["Esth 1:14"]
-importance = "minor"
 sources = ["Esth 1:14"]
 notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
 
@@ -121,7 +115,6 @@ id = "marsena"
 name = { en = "Marsena", it = "Marsena" }
 region = "persia"
 refs = ["Esth 1:14"]
-importance = "minor"
 sources = ["Esth 1:14"]
 notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
 
@@ -139,7 +132,6 @@ id = "memucan"
 name = { en = "Memucan", it = "Memucan" }
 region = "persia"
 refs = ["Esth 1:14"]
-importance = "minor"
 sources = ["Esth 1:14"]
 notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post. He speaks first and proposes the decree against Vashti (Esth 1:16-20)."
 
@@ -163,7 +155,6 @@ name = { en = "Hegai", it = "Egai" }
 sex = "male"
 region = "persia"
 refs = ["Esth 2:3", "Esth 2:8", "Esth 2:15"]
-importance = "minor"
 sources = ["Esth 2:3", "Esth 2:8", "Esth 2:15"]
 notes = "The king's eunuch and guardian of the women, in whose care the young women, Esther among them, were put (Esth 2:3, 8); Esther followed his advice for her turn (Esth 2:15)."
 
@@ -182,7 +173,6 @@ name = { en = "Shaashgaz", it = "Saasgaz" }
 sex = "male"
 region = "persia"
 refs = ["Esth 2:14"]
-importance = "minor"
 sources = ["Esth 2:14"]
 notes = "The king's eunuch and guardian of the concubines, in charge of the second house of the women where each young woman returned after her night with the king (Esth 2:14)."
 
@@ -201,7 +191,6 @@ name = { en = "Bigthan", it = "Bigtan" }
 aliases = ["Bigthana", "Bigtana"]
 region = "persia"
 refs = ["Esth 2:21-23", "Esth 6:2"]
-importance = "minor"
 sources = ["Esth 2:21", "Esth 2:23", "Esth 6:2"]
 notes = "One of two court officials, doorkeepers, who plotted against Ahasuerus; Mordecai reported it and both were hanged (Esth 2:21-23). The plot was recorded in the royal chronicle (Esth 2:23). Esth 6:2 names the same plot with “Bigthana and Teresh” (Italian “Bigtana e Teres”), a variant spelling of the name."
 
@@ -219,7 +208,6 @@ id = "teresh"
 name = { en = "Teresh", it = "Teres" }
 region = "persia"
 refs = ["Esth 2:21-23"]
-importance = "minor"
 sources = ["Esth 2:21", "Esth 2:23"]
 notes = "One of two court officials, doorkeepers, who plotted against Ahasuerus; Mordecai reported it and both were hanged (Esth 2:21-23). The plot was recorded in the royal chronicle (Esth 2:23)."
 
@@ -238,7 +226,6 @@ name = { en = "Hathach", it = "Atac" }
 sex = "male"
 region = "persia"
 refs = ["Esth 4:5-10"]
-importance = "minor"
 sources = ["Esth 4:5", "Esth 4:6"]
 notes = "One of the king's eunuchs, appointed to serve Esther; she sent him to Mordecai to learn what was happening (Esth 4:5-6)."
 
@@ -258,7 +245,6 @@ sex = "female"
 spouses = ["haman"]
 region = "persia"
 refs = ["Esth 5:10-14", "Esth 6:13"]
-importance = "minor"
 sources = ["Esth 5:10", "Esth 5:14"]
 notes = "Wife of Haman; with his friends she advised him to put up a 50-cubit stake for Mordecai (Esth 5:10-14), and spoke again when his fall began (Esth 6:13)."
 
@@ -278,7 +264,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:7", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:7", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -299,7 +284,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:7", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:7", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -320,7 +304,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:7", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:7", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -341,7 +324,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:8", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:8", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -362,7 +344,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:8", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:8", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -383,7 +364,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:8", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:8", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -404,7 +384,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:9", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:9", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -425,7 +404,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:9", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:9", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -446,7 +424,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:9", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:9", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -467,7 +444,6 @@ sex = "male"
 parents = ["haman"]
 region = "persia"
 refs = ["Esth 9:9", "Esth 9:10"]
-importance = "minor"
 died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
 sources = ["Esth 9:9", "Esth 9:10"]
 notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
@@ -489,7 +465,6 @@ parents = ["kareah"]
 relations = [{ person = "johanan-son-of-kareah", kind = "sibling" }]
 region = "judah"
 refs = ["Jer 40:8"]
-importance = "minor"
 sources = ["Jer 40:8"]
 notes = "One of the army chiefs who came to Gedaliah at Mizpah, named with his brother Johanan as sons of Kareah (Jer 40:7-8)."
 
@@ -509,7 +484,6 @@ sex = "male"
 roles = ["ruler"]
 region = "ammon"
 refs = ["Jer 40:14"]
-importance = "minor"
 sources = ["Jer 40:14"]
 notes = "King of the Ammonites, who according to Johanan sent Ishmael to kill Gedaliah (Jer 40:14); Ishmael fled to the Ammonites after the murder (Jer 41:15). The verse names no other fact about him and gives no reign dates."
 
@@ -529,7 +503,6 @@ sex = "male"
 parents = ["shaphan"]
 region = "judah"
 refs = ["Ezek 8:11", "2 Ki 22:3"]
-importance = "minor"
 sources = ["Ezek 8:11", { cite = "it-2 “Safan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003949" }]
 notes = "Seen in Ezekiel's vision standing among 70 elders of the house of Israel, each with a censer before images drawn on the wall (Ezek 8:10-12). Ezek 8:11 does not say which Shaphan; the link is to Shaphan the royal secretary (2 Ki 22:3) because it-2 “Safan” (opened) lists a son Jaazaniah, whose unfaithfulness it cites at Ezek 8:10, 11 among the sons of Shaphan. The article does not state the identification outright, so it is probable, not certain. Not Jaazaniah the son of the Maacathite (Jer 40:8, entry jaazaniah-son-of-maacathite)."
 
@@ -549,7 +522,6 @@ sex = "male"
 parents = ["azzur-father-prince-jaazaniah"]
 region = "judah"
 refs = ["Ezek 11:1"]
-importance = "minor"
 sources = ["Ezek 11:1"]
 notes = "One of the 25 men at the east gate of the temple whom Ezekiel saw in vision, called princes of the people, who schemed evil and gave wicked advice (Ezek 11:1-2). His father is Azzur (entry azzur-father-prince-jaazaniah, Ezek 11:1). Hananiah son of Azzur (Jer 28:1) is a separate entry: no verse says the two Azzurs are one man."
 
@@ -569,7 +541,6 @@ sex = "male"
 parents = ["benaiah-father-of-pelatiah"]
 region = "judah"
 refs = ["Ezek 11:1", "Ezek 11:13"]
-importance = "minor"
 sources = ["Ezek 11:1", "Ezek 11:13"]
 notes = "One of the princes of the people at the east gate; as Ezekiel prophesied, Pelatiah died (Ezek 11:13). This is reported inside the vision (Ezek 11:24), so no separate date of death is written. Benaiah his father is the entry benaiah-father-of-pelatiah (Ezek 11:1)."
 
@@ -588,7 +559,6 @@ name = { en = "Ashpenaz", it = "Aspenaz" }
 sex = "male"
 region = "babylonia"
 refs = ["Dan 1:3", "Dan 1:7", "Dan 1:18"]
-importance = "minor"
 sources = ["Dan 1:3", "Dan 1:7", "Dan 1:18"]
 notes = "Nebuchadnezzar's chief court official, told to bring some Israelites of royal and noble descent to be trained (Dan 1:3-5); the principal court official gave Daniel and his companions their Babylonian names (Dan 1:7) and brought them before the king at the end of the three years (Dan 1:18). Only Dan 1:3 names Ashpenaz; Dan 1:7 and 1:18 speak of the 'principal court official' without a name, and the identification with Ashpenaz is inferred from the context (the same official who had charge of the youths)."
 
@@ -607,7 +577,6 @@ name = { en = "Arioch (chief of the king's bodyguard)", it = "Arioc (capo della 
 sex = "male"
 region = "babylonia"
 refs = ["Dan 2:14-25"]
-importance = "minor"
 sources = ["Dan 2:14", "Dan 2:24"]
 notes = "Chief of Nebuchadnezzar's bodyguard, sent to destroy the wise men of Babylon; Daniel spoke to him and he took Daniel in before the king (Dan 2:14-25). Not Arioch king of Ellasar (arioch-king-of-ellasar, Gen 14:1)."
 
@@ -627,7 +596,6 @@ sex = "male"
 aliases = ["Helem", "Elem"]
 region = "judah"
 refs = ["Zech 6:10", "Zech 6:14"]
-importance = "minor"
 sources = ["Zech 6:10", "Zech 6:14", { cite = "it-1 “Elem”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001971" }]
 notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). Zech 6:14 names Helem (Italian Elem) in the same list; it-1 “Elem” (opened) says Chelem is also called Eldai (Zech 6:10, 11, 14), so Helem is an alternate name of the same man. Not the Heldai the Netophathite of David's time (heldai-commander-twelfth-month)."
 
@@ -646,7 +614,6 @@ name = { en = "Tobijah (came from Babylon)", it = "Tobia (venuto da Babilonia)" 
 sex = "male"
 region = "judah"
 refs = ["Zech 6:10", "Zech 6:14"]
-importance = "minor"
 sources = ["Zech 6:10", "Zech 6:14"]
 notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). The same name appears in Zech 6:14. Not Tobijah the Levite teacher of Jehoshaphat (tobijah-levite-teacher-jehoshaphat)."
 
@@ -665,7 +632,6 @@ name = { en = "Jedaiah (came from Babylon)", it = "Iedaia (venuto da Babilonia)"
 sex = "male"
 region = "judah"
 refs = ["Zech 6:10", "Zech 6:14"]
-importance = "minor"
 sources = ["Zech 6:10", "Zech 6:14"]
 notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). The same name appears in Zech 6:14."
 
@@ -685,7 +651,6 @@ sex = "male"
 parents = ["zephaniah-father-of-josiah"]
 region = "judah"
 refs = ["Zech 6:10"]
-importance = "minor"
 sources = ["Zech 6:10", { cite = "it-1 “Hen”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001984" }]
 notes = "Zechariah was told to go to his house on the appointed day, where those from Babylon were (Zech 6:10). Zephaniah his father is the entry zephaniah-father-of-josiah (Zech 6:10, 6:14). Probably the same man as Hen son of Zephaniah (Zech 6:14): it-1 “Hen” (opened) says Hen is probably the Josiah of Zech 6:10; the qualified wording and the verses leave it open, so the entries stay separate."
 
@@ -705,7 +670,6 @@ sex = "male"
 parents = ["zephaniah-father-of-josiah"]
 region = "judah"
 refs = ["Zech 6:14"]
-importance = "minor"
 sources = ["Zech 6:14", { cite = "it-1 “Hen”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001984" }]
 notes = "Named with Helem, Tobijah and Jedaiah as those for whom the crown would be a memorial in the temple (Zech 6:14). Possibly the same man as Josiah son of Zephaniah of Zech 6:10 (entry josiah-son-of-zephaniah), the name differing. Zephaniah is the entry zephaniah-father-of-josiah (Zech 6:14). it-1 “Hen” (opened) says Hen is probably the Josiah of Zech 6:10; “probably” leaves it open, so the entries stay separate."
 

@@ -12,7 +12,6 @@ name = { en = "Gehazi", it = "Gheazi" }
 sex = "male"
 region = "samaria"
 refs = ["2 Ki 4:12", "2 Ki 4:25", "2 Ki 5:20-27", "2 Ki 8:4-5"]
-importance = "minor"
 tags = ["servant"]
 sources = ["2 Ki 4:12", "2 Ki 5:20", "2 Ki 8:4"]
 relations = [{ person = "elisha", kind = "servant" }]
@@ -34,7 +33,6 @@ sex = "male"
 parents = ["isaiah"]
 region = "judah"
 refs = ["Isa 7:3"]
-importance = "minor"
 sources = ["Isa 7:3"]
 notes = "Isaiah's son, taken with him to meet Ahaz (Isa 7:3, 'your son'). The verse gives no age and no year; the name is the only other fact. His mother is not named in Isa 7:3."
 
@@ -54,7 +52,6 @@ sex = "male"
 parents = ["isaiah"]
 region = "judah"
 refs = ["Isa 8:1-4"]
-importance = "minor"
 sources = ["Isa 8:1", "Isa 8:3", "2 Ki 16:9", { cite = "it-2 “Maher-Shalal-Hash-Baz”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002848" }]
 notes = "Son born to Isaiah and 'the prophetess' (Isa 8:3, 'I had relations with the prophetess'; she is not named). The name was first written on a tablet (Isa 8:1) and given at his birth (Isa 8:3). Isa 8:4 says that before the boy can call 'My father', Damascus's resources and Samaria's spoil go before the king of Assyria."
 
@@ -74,7 +71,6 @@ sex = "male"
 parents = ["jeberechiah"]
 region = "judah"
 refs = ["Isa 8:2"]
-importance = "minor"
 sources = ["Isa 8:2"]
 notes = "Named with Uriah the priest as a faithful witness for the tablet of Isa 8:1. Nothing else is said of him; the verse does not identify him with any other Zechariah. His father Jeberechiah is linked as his parent (Isa 8:2, “son of Jeberechiah”)."
 
@@ -94,7 +90,6 @@ sex = "male"
 roles = ["priest"]
 region = "judah"
 refs = ["Jer 20:1-6"]
-importance = "minor"
 tags = ["priest"]
 relations = [{ person = "jeremiah", kind = "opponent" }]
 sources = ["Jer 20:1", "Jer 20:2"]
@@ -116,7 +111,6 @@ sex = "male"
 parents = ["malchijah-father-pashhur-sent"]
 region = "judah"
 refs = ["Jer 21:1-2", "Jer 38:1"]
-importance = "minor"
 relations = [{ person = "zedekiah", kind = "servant" }]
 sources = ["Jer 21:1", "Jer 38:1"]
 notes = "Sent by King Zedekiah, with the priest Zephaniah son of Maaseiah, to ask Jeremiah to inquire of Jehovah while Nebuchadnezzar was making war (Jer 21:1-2). A Pashhur son of Malchijah is also one of the four who heard Jeremiah in Jer 38:1; the same verse names the father of Gedaliah as another Pashhur. The verses do not call him a priest. His father Malchijah is linked as his parent. Possibly the priestly Pashhur son of Malchijah of 1 Chr 9:12 and Neh 11:12 (entry pashhur-father-of-jeroham); it-2 “Pasur”, no. 2 leaves it open, so the entries are kept apart."
@@ -138,7 +132,6 @@ parents = ["diblaim"]
 spouses = ["hosea"]
 region = "samaria"
 refs = ["Hos 1:2-9"]
-importance = "minor"
 sources = ["Hos 1:3", { cite = "it-1 “Osea, Libro di”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002087" }]
 notes = "Hosea married her at Jehovah's command (Hos 1:2-3) and she bore him a son, Jezreel (Hos 1:3, “bore him a son”); the next two children, a daughter and a son, are said only to have been born to her (Hos 1:6, 8, “gave birth”), without “him”, and Insight (it-1 “Osea, Libro di”) says they evidently came from her adultery after the marriage, so their father is not named. The verses give her father's name only, Diblaim, who has no entry. Not the Gomer of Gen 10:2."
 
@@ -158,7 +151,6 @@ sex = "male"
 parents = ["hosea", "gomer-daughter-of-diblaim"]
 region = "samaria"
 refs = ["Hos 1:3-5"]
-importance = "minor"
 sources = ["Hos 1:3", "Hos 1:4"]
 notes = "First child of Hosea and Gomer (Hos 1:3, “bore him a son”), named at Jehovah's command as a sign against the house of Jehu (Hos 1:4). The id carries 'son-of-hosea' because jezreel is already a place."
 
@@ -178,7 +170,6 @@ sex = "female"
 parents = ["gomer-daughter-of-diblaim"]
 region = "samaria"
 refs = ["Hos 1:6-7"]
-importance = "minor"
 sources = ["Hos 1:6", { cite = "it-1 “Osea, Libro di”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002087" }]
 notes = "Daughter of Gomer, born after Jezreel (Hos 1:6, “conceived again”); Hos 1:6 says she “gave birth to a daughter” without “him”, so Hosea is not named as her father (Insight, it-1 “Osea, Libro di”, says she evidently came from Gomer’s adultery). Her name means no mercy would be shown to the house of Israel."
 
@@ -198,7 +189,6 @@ sex = "male"
 parents = ["gomer-daughter-of-diblaim"]
 region = "samaria"
 refs = ["Hos 1:8-9"]
-importance = "minor"
 sources = ["Hos 1:8", "Hos 1:9", { cite = "it-1 “Osea, Libro di”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002087" }]
 notes = "Son of Gomer, born after Lo-ruhamah was weaned (Hos 1:8); the verse says only that she “gave birth to a son”, so Hosea is not named as his father (Insight, it-1 “Osea, Libro di”, says he evidently came from Gomer’s adultery). His name means “not my people”."
 
@@ -218,7 +208,6 @@ sex = "male"
 roles = ["priest"]
 region = "samaria"
 refs = ["Amos 7:10-17"]
-importance = "minor"
 tags = ["priest"]
 relations = [{ person = "amos", kind = "opponent" }]
 sources = ["Amos 7:10", "Amos 7:12"]

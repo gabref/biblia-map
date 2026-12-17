@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { TreeNode } from './treeLayout';
-import { bend, bounds, hitsBox, linkBend, linkGaps, marriageLines, path, point, sharesTrack, type Span } from './treeTracks';
+import { bend, bounds, hitsBox, linkBend, linkGaps, marriageArc, marriageLines, path, point, sharesTrack, type Span } from './treeTracks';
 
 const node = (lane: number, row: number): TreeNode => ({ ...point(80 + lane * 104, 26 + row * 28), lane, row } as TreeNode);
 
@@ -70,4 +70,19 @@ it('checks the sampled bend where its endpoint chord misses an obstacle', () => 
    expect(hitsBox(bend(a, b), box)).toBe(true);
    expect(sharesTrack(bend(a, b), bend(a, b))).toBe(true);
    expect(sharesTrack(bend(a, b), [a, b])).toBe(false);
+});
+
+it('keeps both strokes of a long marriage between occupied lanes and generations', () => {
+   const row = 28, col = 104;
+   for (const lanes of [1, 10]) {
+      const first = point(0, 0), last = point(lanes * col, 22 * row);
+      for (const [a, b] of [[first, last], [last, first]]) for (const side of [-1, 1]) {
+         const route = marriageArc(a, b, row, col, side);
+         for (let x = -col; x <= last.x + col; x += col) for (let y = 0; y <= last.y; y += row) {
+            if (x === first.x && y === first.y || x === last.x && y === last.y) continue;
+            const dot = { left: x - 5, right: x + 5, top: y - 5, bottom: y + 5 };
+            expect(route.some(span => hitsBox(span, dot))).toBe(false);
+         }
+      }
+   }
 });

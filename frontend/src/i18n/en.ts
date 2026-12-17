@@ -1403,6 +1403,7 @@ export const en = {
    'timeline.genealogy.stub.ancestor': 'Ancestor of {name}: {peer}',
    'timeline.genealogy.stub.descendant': 'Descendant of {name}: {peer}',
    'timeline.genealogy.stub.spouse': 'Spouse of {name}: {peer}',
+   'timeline.genealogy.stub.spouses': 'Spouses of {name}: {peers}',
    'timeline.genealogy.stub.children': 'Children of {name}: {peers}',
    'timeline.genealogy.stub.parents': 'Parents of {name}: {peers}',
    'timeline.genealogy.stub.descendants': 'Descendants of {name}: {peers}',

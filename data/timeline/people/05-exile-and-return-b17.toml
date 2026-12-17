@@ -5,7 +5,6 @@
 [[people]]
 id = "mithredath-treasurer-cyrus"
 name = { en = "Mithredath (treasurer of Cyrus)", it = "Mitredat (tesoriere di Ciro)" }
-importance = "minor"
 refs = ["Ezra 1:8"]
 tags = ["official"]
 confidence = "high"
@@ -25,7 +24,6 @@ notes = "Window: Ezra 1:1-8 sets the bringing out of the utensils in the first y
 id = "sheshbazzar"
 name = { en = "Sheshbazzar", it = "Sesbassar" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 1:8", "Ezra 1:11", "Ezra 5:14-16"]
 tags = ["governor"]
 confidence = "high"
@@ -44,7 +42,6 @@ notes = "Derived: Ezra 1:11 says he brought the utensils up when the exiles were
 [[people]]
 id = "bishlam"
 name = { en = "Bishlam", it = "Bislam" }
-importance = "minor"
 refs = ["Ezra 4:7"]
 tags = ["official"]
 confidence = "high"
@@ -63,7 +60,6 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "mithredath-persian-official-wrote"
 name = { en = "Mithredath (wrote to Artaxerxes)", it = "Mitredat (scrisse ad Artaserse)" }
-importance = "minor"
 refs = ["Ezra 4:7"]
 tags = ["official"]
 confidence = "high"
@@ -82,7 +78,6 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "tabeel-official-wrote-against"
 name = { en = "Tabeel (wrote to Artaxerxes)", it = "Tabeel (scrisse ad Artaserse)" }
-importance = "minor"
 refs = ["Ezra 4:7"]
 tags = ["official"]
 confidence = "high"
@@ -101,7 +96,6 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "rehum-chief-government-official"
 name = { en = "Rehum (chief government official)", it = "Reum (principale funzionario governativo)" }
-importance = "minor"
 refs = ["Ezra 4:8-23"]
 tags = ["official"]
 confidence = "high"
@@ -120,7 +114,6 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "shimshai"
 name = { en = "Shimshai (scribe)", it = "Simsai (scriba)" }
-importance = "minor"
 refs = ["Ezra 4:8-23"]
 tags = ["official"]
 confidence = "high"
@@ -139,7 +132,6 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "shethar-bozenai"
 name = { en = "Shethar-bozenai", it = "Setar-Bozenai" }
-importance = "minor"
 refs = ["Ezra 5:3", "Ezra 5:6", "Ezra 6:6", "Ezra 6:13"]
 tags = ["official"]
 confidence = "high"
@@ -158,7 +150,6 @@ notes = "Window: the event tattenai-inquiry-and-archive-search is stored as betw
 [[people]]
 id = "asaph-keeper-royal-park"
 name = { en = "Asaph (keeper of the Royal Park)", it = "Asaf (custode del Parco Reale)" }
-importance = "minor"
 refs = ["Neh 2:8"]
 tags = ["official"]
 confidence = "high"
@@ -178,7 +169,6 @@ notes = "Window: Neh 2:8 is Nehemiah’s request in the Nisan of the 20th year (
 id = "shemaiah-son-of-delaiah"
 name = { en = "Shemaiah (son of Delaiah)", it = "Semaia (figlio di Delaia)" }
 sex = "male"
-importance = "minor"
 relations = [{ person = "nehemiah", kind = "opponent" }]
 refs = ["Neh 6:10-14"]
 tags = ["opponent"]
@@ -199,7 +189,6 @@ notes = "Window: Neh 6:15 puts the end of the wall on the 25th of Elul, after 52
 id = "noadiah-prophetess-tried-frighten"
 name = { en = "Noadiah (prophetess)", it = "Noadia (profetessa)" }
 sex = "female"
-importance = "minor"
 relations = [{ person = "nehemiah", kind = "opponent" }]
 refs = ["Neh 6:14"]
 tags = ["opponent"]
@@ -220,7 +209,6 @@ notes = "Window: Neh 6:15 puts the end of the wall on the 25th of Elul, after 52
 id = "jehohanan-son-of-tobiah"
 name = { en = "Jehohanan (son of Tobiah)", it = "Ieoanan (figlio di Tobia)" }
 sex = "male"
-importance = "minor"
 parents = ["tobiah-ammonite-official-opposed"]
 refs = ["Neh 6:18"]
 tags = ["opponent"]
@@ -241,7 +229,6 @@ notes = "Window: Neh 6:17-18 (“in those days” after the wall, 455 BCE in eve
 id = "shecaniah-son-of-arah"
 name = { en = "Shecaniah (son of Arah)", it = "Secania (figlio di Ara)" }
 sex = "male"
-importance = "minor"
 relations = [{ person = "tobiah-ammonite-official-opposed", kind = "relative", label = { en = "father-in-law of Tobiah", it = "suocero di Tobia" } }]
 refs = ["Neh 6:18"]
 confidence = "high"
@@ -260,7 +247,6 @@ notes = "Window: Neh 6:17-18 (“in those days” after the wall, 455 BCE in eve
 [[people]]
 id = "anaiah"
 name = { en = "Anaiah", it = "Anaia" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -278,7 +264,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "hash-baddanah"
 name = { en = "Hash-baddanah", it = "As-Baddana" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -296,7 +281,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "hilkiah-stood-beside-ezra"
 name = { en = "Hilkiah (beside Ezra)", it = "Ilchia (accanto a Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -314,7 +298,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "maaseiah-stood-beside-ezra"
 name = { en = "Maaseiah (beside Ezra)", it = "Maaseia (accanto a Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -332,7 +315,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "malchijah-stood-ezras-left"
 name = { en = "Malchijah (left of Ezra)", it = "Malchia (a sinistra di Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -350,7 +332,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "mattithiah-stood-beside-ezra"
 name = { en = "Mattithiah (beside Ezra)", it = "Mattitia (accanto a Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -368,7 +349,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "meshullam-stood-beside-ezra"
 name = { en = "Meshullam (beside Ezra)", it = "Mesullam (accanto a Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -386,7 +366,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "mishael-stood-left-ezra"
 name = { en = "Mishael (left of Ezra)", it = "Misael (a sinistra di Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -404,7 +383,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "pedaiah-stood-beside-ezra"
 name = { en = "Pedaiah (beside Ezra)", it = "Pedaia (accanto a Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -422,7 +400,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "shema-stood-beside-ezra"
 name = { en = "Shema (beside Ezra)", it = "Sema (accanto a Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -440,7 +417,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "uriah-stood-beside-ezra"
 name = { en = "Uriah (beside Ezra)", it = "Uria (accanto a Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -458,7 +434,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "zechariah-stood-beside-ezra"
 name = { en = "Zechariah (beside Ezra)", it = "Zaccaria (accanto a Esdra)" }
-importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
 sources = ["Neh 8:4", "Neh 8:2"]
@@ -476,7 +451,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "akkub-levite-explained-law"
 name = { en = "Akkub (Levite)", it = "Accub (levita)" }
-importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -494,7 +468,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "azariah-levite-explained-law"
 name = { en = "Azariah (Levite)", it = "Azaria (levita)" }
-importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -513,7 +486,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 id = "bani-levite-explained-law"
 name = { en = "Bani (Levite, Neh 8:7; 9:4-5)", it = "Bani (levita, Neemia 8:7; 9:4-5)" }
 tags = ["levite"]
-importance = "minor"
 refs = ["Neh 8:7", "Neh 9:4", "Neh 9:5"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2", "Neh 9:4", "Neh 9:5", { cite = "it-1 “Bani”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000553" }]
@@ -540,7 +512,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "hanan-levite-explained-law"
 name = { en = "Hanan (Levite)", it = "Hanan (levita)" }
-importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -559,7 +530,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 id = "hodiah-levite-explained-law"
 name = { en = "Hodiah (Levite, Neh 8:7; 9:5)", it = "Odia (levita, Neemia 8:7; 9:5)" }
 tags = ["levite"]
-importance = "minor"
 refs = ["Neh 8:7", "Neh 9:5"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2", { cite = "it-1 “Hodiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002051" }, "Neh 9:5"]
@@ -586,7 +556,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "jamin-levite-explained-law"
 name = { en = "Jamin (Levite)", it = "Iamin (levita)" }
-importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -604,7 +573,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "jeshua-levite-explained-law"
 name = { en = "Jeshua (Levite, Neh 8:7; 9:4-5)", it = "Iesua (levita, Neemia 8:7; 9:4-5)" }
-importance = "minor"
 refs = ["Neh 8:7", "Neh 9:4", "Neh 9:5"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2", "Neh 9:4", "Neh 9:5", { cite = "it-1 “Iesua”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002446" }]
@@ -631,7 +599,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "jozabad-levite-explained-law"
 name = { en = "Jozabad (Levite)", it = "Iozabad (levita)" }
-importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -649,7 +616,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "maaseiah-levite-explained-law"
 name = { en = "Maaseiah (Levite)", it = "Maaseia (levita)" }
-importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -667,7 +633,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "pelaiah-levite-explained-law"
 name = { en = "Pelaiah (Levite)", it = "Pelaia (levita)" }
-importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -685,7 +650,6 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "bunni-levite-prayed-fast"
 name = { en = "Bunni (Levite)", it = "Bunni (levita)" }
-importance = "minor"
 refs = ["Neh 9:4"]
 confidence = "high"
 sources = ["Neh 9:4", "Neh 9:1"]
@@ -703,7 +667,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "chenani"
 name = { en = "Chenani (Levite)", it = "Chenani (levita)" }
-importance = "minor"
 refs = ["Neh 9:4"]
 confidence = "high"
 sources = ["Neh 9:4", "Neh 9:1"]
@@ -721,7 +684,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "shebaniah-levite-prayed-fast"
 name = { en = "Shebaniah (Levite)", it = "Sebania (levita)" }
-importance = "minor"
 refs = ["Neh 9:4", "Neh 9:5"]
 confidence = "high"
 sources = ["Neh 9:4", "Neh 9:1", "Neh 9:5"]
@@ -739,7 +701,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "hashabneiah-levite-prayed-fast"
 name = { en = "Hashabneiah (Levite)", it = "Asabneia (levita)" }
-importance = "minor"
 refs = ["Neh 9:5"]
 confidence = "high"
 sources = ["Neh 9:5", "Neh 9:1"]
@@ -758,7 +719,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 id = "hanan-son-of-zaccur"
 name = { en = "Hanan (son of Zaccur)", it = "Hanan (figlio di Zaccur)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 13:13"]
 confidence = "high"
 sources = ["Neh 13:13"]
@@ -776,7 +736,6 @@ notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Arta
 [[people]]
 id = "pedaiah-levite-put-over"
 name = { en = "Pedaiah (Levite over the storerooms)", it = "Pedaia (levita preposto ai depositi)" }
-importance = "minor"
 refs = ["Neh 13:13"]
 confidence = "high"
 sources = ["Neh 13:13"]
@@ -794,7 +753,6 @@ notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Arta
 [[people]]
 id = "shelemiah-priest-put-over"
 name = { en = "Shelemiah (priest over the storerooms)", it = "Selemia (sacerdote preposto ai depositi)" }
-importance = "minor"
 roles = ["priest"]
 refs = ["Neh 13:13"]
 confidence = "high"
@@ -813,7 +771,6 @@ notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Arta
 [[people]]
 id = "zadok-copyist-put-over"
 name = { en = "Zadok (copyist over the storerooms)", it = "Zadoc (copista preposto ai depositi)" }
-importance = "minor"
 refs = ["Neh 13:13"]
 confidence = "high"
 sources = ["Neh 13:13"]
@@ -831,7 +788,6 @@ notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Arta
 [[people]]
 id = "abagtha"
 name = { en = "Abagtha", it = "Abagta" }
-importance = "minor"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
@@ -850,7 +806,6 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "bigtha"
 name = { en = "Bigtha", it = "Bigta" }
-importance = "minor"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
@@ -869,7 +824,6 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "biztha"
 name = { en = "Biztha", it = "Bizta" }
-importance = "minor"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
@@ -888,7 +842,6 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "carkas"
 name = { en = "Carkas", it = "Carcas" }
-importance = "minor"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
@@ -907,7 +860,6 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "harbona"
 name = { en = "Harbona", it = "Arbona" }
-importance = "minor"
 refs = ["Esth 1:10", "Esth 7:9"]
 tags = ["court-official"]
 confidence = "high"
@@ -926,7 +878,6 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "mehuman"
 name = { en = "Mehuman", it = "Meuman" }
-importance = "minor"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"

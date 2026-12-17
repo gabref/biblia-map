@@ -33,7 +33,12 @@ sex = "male"
 roles = ["ruler"]
 parents = ["herod-the-great"]
 region = "galilee"
-refs = ["Luke 3:1", "Luke 3:19-20", "Luke 23:6-12", "Matt 14:1-12"]
+refs = [
+   "Matt 14:1-12", "Mark 6:14", "Mark 6:16-18", "Mark 6:20-22", "Mark 8:15", "Luke 3:1",
+   "Luke 3:19-20", "Luke 8:3", "Luke 9:7", "Luke 9:9", "Luke 13:31", "Luke 23:6-12", "Luke 23:15",
+   "Acts 4:27", "Acts 13:1",
+]
+review = "pending"
 notes = "Insight “Herod”: son of Herod the Great and Malthace, district ruler (tetrarch) of Galilee and Perea given by Augustus; banished by Gaius, and the article says he died in Spain. No dates given."
 
 [[people.periods]]
@@ -83,7 +88,6 @@ roles = ["king", "ruler"]
 died = { year = "c. 100 CE", confidence = "low", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Insight: about 100 CE, childless." }
 parents = ["herod-agrippa-i"]
 region = "judah"
-importance = "minor"
 refs = ["Acts 25:13-26:32"]
 
 [[people.periods]]

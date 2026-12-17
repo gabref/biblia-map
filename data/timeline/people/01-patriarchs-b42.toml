@@ -14,7 +14,6 @@ name = { en = "Bilhan", it = "Bilan" }
 sex = "male"
 parents = ["ezer-son-of-seir"]
 refs = ["Gen 36:27"]
-importance = "minor"
 sources = ["Gen 36:27"]
 
 [[people]]
@@ -23,7 +22,6 @@ name = { en = "Zaavan", it = "Zaavan" }
 sex = "male"
 parents = ["ezer-son-of-seir"]
 refs = ["Gen 36:27"]
-importance = "minor"
 sources = ["Gen 36:27"]
 
 [[people]]
@@ -32,7 +30,6 @@ name = { en = "Akan", it = "Acan" }
 sex = "male"
 parents = ["ezer-son-of-seir"]
 refs = ["Gen 36:27"]
-importance = "minor"
 sources = ["Gen 36:27"]
 
 [[people]]
@@ -41,7 +38,6 @@ name = { en = "Uz", it = "Uz" }
 sex = "male"
 parents = ["dishan"]
 refs = ["Gen 36:28"]
-importance = "minor"
 sources = ["Gen 36:28"]
 
 [[people]]
@@ -50,7 +46,6 @@ name = { en = "Aran", it = "Aran" }
 sex = "male"
 parents = ["dishan"]
 refs = ["Gen 36:28"]
-importance = "minor"
 sources = ["Gen 36:28"]
 
 [[people]]
@@ -61,7 +56,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 parents = ["beor-father-of-bela"]
 refs = ["Gen 36:32"]
-importance = "minor"
 sources = ["Gen 36:32"]
 notes = "Gen 36:32: the first king named; his city was Dinhabah. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, the first of the eight named."
 
@@ -74,7 +68,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 relations = [{ person = "bela-son-of-beor", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
 refs = ["Gen 36:33"]
-importance = "minor"
 sources = ["Gen 36:33"]
 notes = "Gen 36:33: son of Zerah, from Bozrah. Linked to Zerah the father of Jobab (zerah-father-of-jobab, 1 Chr 1:44); which other Zerah of Gen 36 he may be the verses do not say. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
 
@@ -86,7 +79,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 relations = [{ person = "jobab-king-of-edom", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
 refs = ["Gen 36:34"]
-importance = "minor"
 sources = ["Gen 36:34"]
 notes = "Gen 36:34: from the land of the Temanites. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
 
@@ -99,7 +91,6 @@ groups = ["kingdom-of-edom"]
 parents = ["bedad"]
 relations = [{ person = "husham", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
 refs = ["Gen 36:35"]
-importance = "minor"
 sources = ["Gen 36:35"]
 notes = "Gen 36:35: defeated the Midianites in the territory of Moab; his city was Avith. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
 
@@ -111,7 +102,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 relations = [{ person = "hadad-son-of-bedad", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
 refs = ["Gen 36:36"]
-importance = "minor"
 sources = ["Gen 36:36"]
 notes = "Gen 36:36: from Masrekah. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
 
@@ -123,7 +113,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 relations = [{ person = "samlah", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
 refs = ["Gen 36:37"]
-importance = "minor"
 sources = ["Gen 36:37"]
 notes = "Gen 36:37: from Rehoboth by the River. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
 
@@ -136,7 +125,6 @@ groups = ["kingdom-of-edom"]
 parents = ["achbor-father-of-king-baal-hanan"]
 relations = [{ person = "shaul-king-of-edom", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
 refs = ["Gen 36:38"]
-importance = "minor"
 sources = ["Gen 36:38"]
 notes = "Gen 36:38-39. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
 
@@ -149,7 +137,6 @@ groups = ["kingdom-of-edom"]
 spouses = ["mehetabel-wife-of-hadar"]
 relations = [{ person = "baal-hanan-son-of-achbor", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
 refs = ["Gen 36:39"]
-importance = "minor"
 sources = ["Gen 36:39"]
 notes = "Gen 36:39: reigned from the city Pau; his wife was Mehetabel. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
 
@@ -158,7 +145,6 @@ id = "beor-father-of-bela"
 name = { en = "Beor", it = "Beor" }
 sex = "male"
 refs = ["Gen 36:32"]
-importance = "minor"
 sources = ["Gen 36:32"]
 
 [[people]]
@@ -166,7 +152,6 @@ id = "bedad"
 name = { en = "Bedad", it = "Bedad" }
 sex = "male"
 refs = ["Gen 36:35"]
-importance = "minor"
 sources = ["Gen 36:35"]
 
 [[people]]
@@ -174,7 +159,6 @@ id = "achbor-father-of-king-baal-hanan"
 name = { en = "Achbor", it = "Acbor" }
 sex = "male"
 refs = ["Gen 36:38"]
-importance = "minor"
 sources = ["Gen 36:38"]
 
 [[people]]
@@ -184,7 +168,6 @@ sex = "female"
 parents = ["matred"]
 spouses = ["hadar"]
 refs = ["Gen 36:39"]
-importance = "minor"
 sources = ["Gen 36:39"]
 notes = "Gen 36:39: wife of Hadar; called daughter of Matred."
 
@@ -194,7 +177,6 @@ name = { en = "Matred", it = "Matred" }
 sex = "female"
 parents = ["mezahab"]
 refs = ["Gen 36:39"]
-importance = "minor"
 sources = ["Gen 36:39"]
 notes = "Gen 36:39: named as the daughter of Mezahab."
 
@@ -202,7 +184,6 @@ notes = "Gen 36:39: named as the daughter of Mezahab."
 id = "mezahab"
 name = { en = "Mezahab", it = "Mezaab" }
 refs = ["Gen 36:39"]
-importance = "minor"
 sources = ["Gen 36:39"]
 notes = "Gen 36:39: father or mother of Matred; the verse does not show which, so no sex is given."
 
@@ -213,7 +194,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:40"]
-importance = "minor"
 sources = ["Gen 36:40"]
 confidence = "medium"
 notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
@@ -225,7 +205,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:40"]
-importance = "minor"
 sources = ["Gen 36:40"]
 confidence = "medium"
 notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
@@ -237,7 +216,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:40"]
-importance = "minor"
 sources = ["Gen 36:40"]
 confidence = "medium"
 notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
@@ -249,7 +227,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:41"]
-importance = "minor"
 sources = ["Gen 36:41"]
 confidence = "medium"
 notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
@@ -261,7 +238,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:41"]
-importance = "minor"
 sources = ["Gen 36:41"]
 confidence = "medium"
 notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
@@ -273,7 +249,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:42"]
-importance = "minor"
 sources = ["Gen 36:42"]
 confidence = "medium"
 notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
@@ -285,7 +260,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:43"]
-importance = "minor"
 sources = ["Gen 36:43"]
 confidence = "medium"
 notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
@@ -297,7 +271,6 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:43"]
-importance = "minor"
 sources = ["Gen 36:43"]
 confidence = "medium"
 notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
@@ -308,7 +281,6 @@ name = { en = "Shua", it = "Sua" }
 sex = "male"
 relations = [{ person = "judah-son-of-jacob", kind = "relative", label = { en = "father of the woman Judah took as wife", it = "padre della donna che Giuda prese in moglie" } }]
 refs = ["Gen 38:2"]
-importance = "minor"
 sources = ["Gen 38:2"]
 confidence = "medium"
 notes = "Gen 38:2: a Canaanite whose daughter Judah took as wife. The verse gives no other fact; he is not tied by `parents`, so the estimator cannot place him."
@@ -319,7 +291,6 @@ name = { en = "Hanoch", it = "Anoc" }
 sex = "male"
 parents = ["reuben"]
 refs = ["Gen 46:9"]
-importance = "minor"
 sources = ["Gen 46:9"]
 
 [[people.periods]]
@@ -337,7 +308,6 @@ name = { en = "Pallu", it = "Pallu" }
 sex = "male"
 parents = ["reuben"]
 refs = ["Gen 46:9"]
-importance = "minor"
 sources = ["Gen 46:9"]
 
 [[people.periods]]
@@ -355,7 +325,6 @@ name = { en = "Hezron", it = "Ezron" }
 sex = "male"
 parents = ["reuben"]
 refs = ["Gen 46:9"]
-importance = "minor"
 sources = ["Gen 46:9"]
 
 [[people.periods]]
@@ -373,7 +342,6 @@ name = { en = "Carmi", it = "Carmi" }
 sex = "male"
 parents = ["reuben"]
 refs = ["Gen 46:9"]
-importance = "minor"
 sources = ["Gen 46:9"]
 
 [[people.periods]]
@@ -391,7 +359,6 @@ name = { en = "Jemuel", it = "Iemuel" }
 sex = "male"
 parents = ["simeon-son-of-jacob"]
 refs = ["Gen 46:10"]
-importance = "minor"
 sources = ["Gen 46:10"]
 
 [[people.periods]]
@@ -409,7 +376,6 @@ name = { en = "Jamin", it = "Iamin" }
 sex = "male"
 parents = ["simeon-son-of-jacob"]
 refs = ["Gen 46:10"]
-importance = "minor"
 sources = ["Gen 46:10"]
 
 [[people.periods]]
@@ -427,7 +393,6 @@ name = { en = "Ohad", it = "Oad" }
 sex = "male"
 parents = ["simeon-son-of-jacob"]
 refs = ["Gen 46:10"]
-importance = "minor"
 sources = ["Gen 46:10"]
 
 [[people.periods]]
@@ -445,7 +410,6 @@ name = { en = "Jachin", it = "Iachin" }
 sex = "male"
 parents = ["simeon-son-of-jacob"]
 refs = ["Gen 46:10"]
-importance = "minor"
 sources = ["Gen 46:10"]
 
 [[people.periods]]
@@ -463,7 +427,6 @@ name = { en = "Zohar", it = "Zohar" }
 sex = "male"
 parents = ["simeon-son-of-jacob"]
 refs = ["Gen 46:10"]
-importance = "minor"
 sources = ["Gen 46:10"]
 notes = "Spelled Zohar in Gen 46:10."
 
@@ -482,7 +445,6 @@ name = { en = "Shaul", it = "Saul" }
 sex = "male"
 parents = ["simeon-son-of-jacob"]
 refs = ["Gen 46:10"]
-importance = "minor"
 sources = ["Gen 46:10"]
 notes = "Gen 46:10: son of a Canaanite woman; her name is not given."
 
@@ -501,7 +463,6 @@ name = { en = "Gershon", it = "Gherson" }
 sex = "male"
 parents = ["levi-son-of-jacob"]
 refs = ["Gen 46:11"]
-importance = "minor"
 sources = ["Gen 46:11"]
 
 [[people.periods]]
@@ -519,7 +480,6 @@ name = { en = "Merari", it = "Merari" }
 sex = "male"
 parents = ["levi-son-of-jacob"]
 refs = ["Gen 46:11"]
-importance = "minor"
 sources = ["Gen 46:11"]
 
 [[people.periods]]
@@ -538,7 +498,6 @@ sex = "male"
 parents = ["perez"]
 born = { year = "before 1728 BCE", confidence = "medium", sources = ["Gen 46:12", "Gen 46:26-27"], notes = "Listed among those who came into Egypt with Jacob (1728 BCE)." }
 refs = ["Gen 46:12"]
-importance = "minor"
 sources = ["Gen 46:12"]
 notes = "Gen 46:12: one of the sons of Perez (with Hezron)."
 
@@ -557,7 +516,6 @@ name = { en = "Tola", it = "Tola" }
 sex = "male"
 parents = ["issachar"]
 refs = ["Gen 46:13"]
-importance = "minor"
 sources = ["Gen 46:13"]
 
 [[people.periods]]
@@ -575,7 +533,6 @@ name = { en = "Puvah", it = "Puva" }
 sex = "male"
 parents = ["issachar"]
 refs = ["Gen 46:13"]
-importance = "minor"
 sources = ["Gen 46:13"]
 
 [[people.periods]]
@@ -593,7 +550,6 @@ name = { en = "Iob", it = "Iob" }
 sex = "male"
 parents = ["issachar"]
 refs = ["Gen 46:13"]
-importance = "minor"
 sources = ["Gen 46:13"]
 notes = "Spelled Iob in Gen 46:13."
 
@@ -612,7 +568,6 @@ name = { en = "Shimron", it = "Simron" }
 sex = "male"
 parents = ["issachar"]
 refs = ["Gen 46:13"]
-importance = "minor"
 sources = ["Gen 46:13"]
 
 [[people.periods]]
@@ -630,7 +585,6 @@ name = { en = "Sered", it = "Sered" }
 sex = "male"
 parents = ["zebulun"]
 refs = ["Gen 46:14"]
-importance = "minor"
 sources = ["Gen 46:14"]
 
 [[people.periods]]
@@ -648,7 +602,6 @@ name = { en = "Elon", it = "Elon" }
 sex = "male"
 parents = ["zebulun"]
 refs = ["Gen 46:14"]
-importance = "minor"
 sources = ["Gen 46:14"]
 
 [[people.periods]]
@@ -666,7 +619,6 @@ name = { en = "Jahleel", it = "Ialeel" }
 sex = "male"
 parents = ["zebulun"]
 refs = ["Gen 46:14"]
-importance = "minor"
 sources = ["Gen 46:14"]
 
 [[people.periods]]
@@ -684,7 +636,6 @@ name = { en = "Ziphion", it = "Zifion" }
 sex = "male"
 parents = ["gad-son-of-jacob"]
 refs = ["Gen 46:16"]
-importance = "minor"
 sources = ["Gen 46:16"]
 
 [[people.periods]]
@@ -702,7 +653,6 @@ name = { en = "Haggi", it = "Agghi" }
 sex = "male"
 parents = ["gad-son-of-jacob"]
 refs = ["Gen 46:16"]
-importance = "minor"
 sources = ["Gen 46:16"]
 
 [[people.periods]]
@@ -720,7 +670,6 @@ name = { en = "Shuni", it = "Suni" }
 sex = "male"
 parents = ["gad-son-of-jacob"]
 refs = ["Gen 46:16"]
-importance = "minor"
 sources = ["Gen 46:16"]
 
 [[people.periods]]
@@ -738,7 +687,6 @@ name = { en = "Ezbon", it = "Ezbon" }
 sex = "male"
 parents = ["gad-son-of-jacob"]
 refs = ["Gen 46:16"]
-importance = "minor"
 sources = ["Gen 46:16"]
 
 [[people.periods]]
@@ -756,7 +704,6 @@ name = { en = "Eri", it = "Eri" }
 sex = "male"
 parents = ["gad-son-of-jacob"]
 refs = ["Gen 46:16"]
-importance = "minor"
 sources = ["Gen 46:16"]
 
 [[people.periods]]
@@ -774,7 +721,6 @@ name = { en = "Arodi", it = "Arodi" }
 sex = "male"
 parents = ["gad-son-of-jacob"]
 refs = ["Gen 46:16"]
-importance = "minor"
 sources = ["Gen 46:16"]
 
 [[people.periods]]
@@ -792,7 +738,6 @@ name = { en = "Areli", it = "Areli" }
 sex = "male"
 parents = ["gad-son-of-jacob"]
 refs = ["Gen 46:16"]
-importance = "minor"
 sources = ["Gen 46:16"]
 
 [[people.periods]]
@@ -810,7 +755,6 @@ name = { en = "Imnah", it = "Imna" }
 sex = "male"
 parents = ["asher"]
 refs = ["Gen 46:17"]
-importance = "minor"
 sources = ["Gen 46:17"]
 
 [[people.periods]]
@@ -828,7 +772,6 @@ name = { en = "Ishvah", it = "Isva" }
 sex = "male"
 parents = ["asher"]
 refs = ["Gen 46:17"]
-importance = "minor"
 sources = ["Gen 46:17"]
 
 [[people.periods]]
@@ -846,7 +789,6 @@ name = { en = "Ishvi", it = "Isvi" }
 sex = "male"
 parents = ["asher"]
 refs = ["Gen 46:17"]
-importance = "minor"
 sources = ["Gen 46:17"]
 
 [[people.periods]]
@@ -865,7 +807,6 @@ sex = "male"
 parents = ["asher"]
 born = { year = "before 1728 BCE", confidence = "medium", sources = ["Gen 46:17", "Gen 46:26-27"], notes = "Listed among those who came into Egypt with Jacob (1728 BCE)." }
 refs = ["Gen 46:17"]
-importance = "minor"
 sources = ["Gen 46:17"]
 
 [[people.periods]]
@@ -883,7 +824,6 @@ name = { en = "Serah", it = "Sera" }
 sex = "female"
 parents = ["asher"]
 refs = ["Gen 46:17", "Num 26:46"]
-importance = "minor"
 sources = ["Gen 46:17", "Num 26:46"]
 confidence = "medium"
 notes = "Num 26:46: “the name of Asher’s daughter was Serah”, so Asher is her father; Gen 46:17 names her as the sister of the sons of Asher."
@@ -904,7 +844,6 @@ sex = "male"
 parents = ["beriah-son-of-asher"]
 born = { year = "before 1728 BCE", confidence = "medium", sources = ["Gen 46:17", "Gen 46:26-27"], notes = "Listed among those who came into Egypt with Jacob (1728 BCE)." }
 refs = ["Gen 46:17"]
-importance = "minor"
 sources = ["Gen 46:17"]
 notes = "Gen 46:17: son of Beriah, grandson of Asher."
 
@@ -924,7 +863,6 @@ sex = "male"
 parents = ["beriah-son-of-asher"]
 born = { year = "before 1728 BCE", confidence = "medium", sources = ["Gen 46:17", "Gen 46:26-27"], notes = "Listed among those who came into Egypt with Jacob (1728 BCE)." }
 refs = ["Gen 46:17"]
-importance = "minor"
 sources = ["Gen 46:17"]
 notes = "Gen 46:17: son of Beriah, grandson of Asher."
 
@@ -943,7 +881,6 @@ name = { en = "Bela", it = "Bela" }
 sex = "male"
 parents = ["benjamin"]
 refs = ["Gen 46:21"]
-importance = "minor"
 sources = ["Gen 46:21"]
 
 [[people.periods]]
@@ -961,7 +898,6 @@ name = { en = "Becher", it = "Becher" }
 sex = "male"
 parents = ["benjamin"]
 refs = ["Gen 46:21"]
-importance = "minor"
 sources = ["Gen 46:21"]
 
 [[people.periods]]
@@ -979,7 +915,6 @@ name = { en = "Ashbel", it = "Asbel" }
 sex = "male"
 parents = ["benjamin"]
 refs = ["Gen 46:21"]
-importance = "minor"
 sources = ["Gen 46:21"]
 
 [[people.periods]]
@@ -996,7 +931,6 @@ id = "gera-son-of-benjamin"
 name = { en = "Gera", it = "Ghera" }
 sex = "male"
 refs = ["Gen 46:21", "1 Chr 8:3"]
-importance = "minor"
 sources = ["Gen 46:21", "1 Chr 8:3", { cite = "it-1 “Ghera”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001656" }]
 parents = ["bela-son-of-benjamin"]
 notes = "Gen 46:21 lists him among the sons of Benjamin; 1 Chr 8:3 lists a Gera among the sons of Bela, Benjamin’s son, so the two lists are read as one man (“son of” reaching the descendant) and Bela is linked as his father. it-1 “Ghera”, no. 1 says “sons” in Gen 46:21 apparently includes grandchildren, which fits reading the two lists as one man. The second Gera of the list of Bela’s sons (1 Chr 8:5) is a separate entry (gera-son-of-bela); the Gera of 1 Chr 8:7, a son of Ehud, is entry gera-son-of-ehud."
@@ -1015,7 +949,6 @@ id = "naaman-son-of-benjamin"
 name = { en = "Naaman", it = "Naaman" }
 sex = "male"
 refs = ["Gen 46:21", "Num 26:40", "1 Chr 8:4"]
-importance = "minor"
 sources = ["Gen 46:21", "Num 26:40", "1 Chr 8:4"]
 parents = ["bela-son-of-benjamin"]
 notes = "Gen 46:21 lists him among the sons of Benjamin; Num 26:40 says “the sons of Bela were Ard and Naaman”, so Bela is his father and Benjamin his grandfather (“son of” reaching the descendant)."
@@ -1035,7 +968,6 @@ name = { en = "Ehi", it = "Ehi" }
 sex = "male"
 parents = ["benjamin"]
 refs = ["Gen 46:21"]
-importance = "minor"
 sources = ["Gen 46:21"]
 notes = "Gen 46:21 lists Ehi among the sons of Benjamin; the parallel lists give Ahiram (Num 26:38) and Aharah (1 Chr 8:1) in that place, and 1 Chr 7:12 names Aher (entry aher). These may be spellings of one man; the verses do not say so, so no entries are merged."
 
@@ -1054,7 +986,6 @@ name = { en = "Rosh", it = "Ros" }
 sex = "male"
 parents = ["benjamin"]
 refs = ["Gen 46:21"]
-importance = "minor"
 sources = ["Gen 46:21"]
 
 [[people.periods]]
@@ -1073,7 +1004,6 @@ sex = "male"
 parents = ["bela-son-of-benjamin"]
 aliases = ["Shephuphan", "Shephupham", "Sefufam", "Shuppim", "Sefufan", "Sufam", "Suppim"]
 refs = ["Gen 46:21", "Num 26:39", "1 Chr 8:5", "1 Chr 7:12"]
-importance = "minor"
 sources = ["Gen 46:21", "Num 26:39", "1 Chr 8:5", { cite = "it-2 “Suppim”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004100" }]
 notes = "Gen 46:21 Muppim, Num 26:39 Shephupham and 1 Chr 8:5 Shephuphan are one man: it-2 “Suppim”, no. 1 says Suppim is called Muppim in Gen 46:21 and Sefufan in 1 Chr 8:5; the entry shephuphan is merged here. 1 Chr 8:5 gives him as a son of Bela, so Bela is the parent and Benjamin an ancestor; it-2 says he possibly (“forse”) descends “through Bela and Ir”, and 1 Chr 7:12 has the Shuppim as sons of Ir, which is not made a third father. 1 Chr 7:12 has “the Shuppim” as the sons of Ir, a plural family name that Insight ties to the same Suppim."
 [[people.periods]]
@@ -1091,7 +1021,6 @@ name = { en = "Huppim", it = "Uppim" }
 sex = "male"
 parents = ["benjamin"]
 refs = ["Gen 46:21", "Num 26:39"]
-importance = "minor"
 sources = ["Gen 46:21", "Num 26:39"]
 aliases = ["Hupham", "Ufam"]
 notes = "Gen 46:21 lists Huppim among the sons of Benjamin; Num 26:38-39 lists Hupham among the sons of Benjamin in the same place, so he is probably the same man. 1 Chr 8:5 lists a Huram among the sons of Bela (entry huram) and 1 Chr 7:12 a Huppim among the sons of Ir; whether these are the same man is not stated, so no entries are merged."
@@ -1110,7 +1039,6 @@ id = "ard"
 name = { en = "Ard", it = "Ard" }
 sex = "male"
 refs = ["Gen 46:21", "Num 26:40"]
-importance = "minor"
 sources = ["Gen 46:21", "Num 26:40"]
 parents = ["bela-son-of-benjamin"]
 notes = "Gen 46:21 lists him among the sons of Benjamin; Num 26:40 says “the sons of Bela were Ard and Naaman”, so Bela is his father and Benjamin his grandfather (“son of” reaching the descendant)."
@@ -1130,7 +1058,6 @@ name = { en = "Hushim", it = "Usim" }
 sex = "male"
 parents = ["dan-son-of-jacob"]
 refs = ["Gen 46:23"]
-importance = "minor"
 sources = ["Gen 46:23"]
 
 [[people.periods]]
@@ -1148,7 +1075,6 @@ name = { en = "Jahzeel", it = "Iazeel" }
 sex = "male"
 parents = ["naphtali"]
 refs = ["Gen 46:24"]
-importance = "minor"
 sources = ["Gen 46:24"]
 
 [[people.periods]]
@@ -1166,7 +1092,6 @@ name = { en = "Guni", it = "Guni" }
 sex = "male"
 parents = ["naphtali"]
 refs = ["Gen 46:24"]
-importance = "minor"
 sources = ["Gen 46:24"]
 
 [[people.periods]]
@@ -1184,7 +1109,6 @@ name = { en = "Jezer", it = "Iezer" }
 sex = "male"
 parents = ["naphtali"]
 refs = ["Gen 46:24"]
-importance = "minor"
 sources = ["Gen 46:24"]
 
 [[people.periods]]
@@ -1202,7 +1126,6 @@ name = { en = "Shillem", it = "Sillem" }
 sex = "male"
 parents = ["naphtali"]
 refs = ["Gen 46:24"]
-importance = "minor"
 sources = ["Gen 46:24"]
 
 [[people.periods]]

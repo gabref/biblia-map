@@ -15,6 +15,7 @@ fn person(out: &Output, file: &str, id: &str) -> Value {
 }
 
 const PEOPLE: &str = "all/people.json";
+const MINOR: &str = "all/people-minor.json";
 
 #[test]
 fn person_shape_and_colour() {
@@ -47,7 +48,7 @@ name = "Solomon"
    assert_eq!(p["color"], "c3");
    assert_eq!(p["sex"], "male");
    assert_eq!(p["scope"], "world");
-   assert_eq!(p["importance"], "normal");
+   assert_eq!(p["importance"], "major");
    assert_eq!(p["confidence"], "medium");
    assert_eq!(p["sources"][0]["cite"], "Gen 1:1");
    assert_eq!(p["born"]["lo"], -1106);
@@ -76,7 +77,7 @@ parents = { person = "solomon", kind = "legal", label = "Heir", confidence = "hi
 ancestors = [{ person = "david", label = "Descendant", refs = "Matt 1:1" }]
 "#,
    )]);
-   let child = person(&out, PEOPLE, "child");
+   let child = person(&out, MINOR, "child");
    let parent = &child["parents"][0];
    assert_shape(parent, "ParentLink");
    assert_eq!(parent["confidence"], "high");
@@ -111,10 +112,10 @@ people = [
 "#,
    )]);
    assert_eq!(
-      person(&out, PEOPLE, "partner")["spouses"],
+      person(&out, MINOR, "partner")["spouses"],
       json!(["zed", "alpha"])
    );
-   assert_eq!(person(&out, PEOPLE, "alpha")["spouses"], json!(["partner"]));
+   assert_eq!(person(&out, MINOR, "alpha")["spouses"], json!(["partner"]));
 }
 
 #[test]
@@ -128,7 +129,7 @@ name="Student"
 relations=[{person="david",kind="disciple",label="Pupil"}]
 "#,
    )]);
-   let relation = &person(&out, PEOPLE, "student")["relations"][0];
+   let relation = &person(&out, MINOR, "student")["relations"][0];
    assert_shape(relation, "Relation");
    let reverse = &person(&out, PEOPLE, "david")["relatedFrom"][0];
    assert_shape(reverse, "RelatedFrom");
@@ -163,14 +164,14 @@ periods=[{region="north",when="10-20 CE"}]
 "#,
       ),
    ]);
-   let p = person(&out, PEOPLE, "traveller");
+   let p = person(&out, MINOR, "traveller");
    assert_eq!(p["region"], "north");
    let period = &p["periods"][1];
    assert_shape(period, "Period");
    assert_eq!(period["regions"], json!(["judah"]));
    assert_eq!(period["role"], "lived");
    assert!(period["journey"].is_null());
-   assert_eq!(person(&out, PEOPLE, "resident")["region"], "judah");
+   assert_eq!(person(&out, MINOR, "resident")["region"], "judah");
 }
 
 #[test]
@@ -257,7 +258,7 @@ legs=[{from="jerusalem",to="hill",by="land"}]
       person(&out, PEOPLE, "solomon")["periods"][0]["when"]["label"]["en"],
       "Departure"
    );
-   assert_eq!(person(&out, PEOPLE, "absent")["periods"], json!([]));
+   assert_eq!(person(&out, MINOR, "absent")["periods"], json!([]));
 }
 
 #[test]
@@ -284,17 +285,26 @@ refs="Matt 1:1"
    assert_shape(lineage, "Lineage");
    assert_eq!(lineage["through"], json!(["solomon"]));
    assert_eq!(lineage["path"], json!(["david", "solomon", "heir"]));
-   for id in ["david", "solomon", "heir"] {
-      assert_eq!(person(&out, PEOPLE, id)["lineages"], json!(["royal-line"]));
+   for (file, id) in [(PEOPLE, "david"), (PEOPLE, "solomon"), (MINOR, "heir")] {
+      assert_eq!(person(&out, file, id)["lineages"], json!(["royal-line"]));
    }
 }
 
 #[test]
-fn minor_people_go_to_the_minor_file() {
-   let out = compile_fixture(&[(
-      "people/minor.toml",
-      "people=[{id='minor',name='Minor',importance='minor'}]",
+fn person_importance_cannot_be_overridden() {
+   let (_, report) = common::load(&[(
+      "people/override.toml",
+      "people=[{id='minor',name='Minor',importance='major'}]",
    )]);
+   assert!(common::has(
+      &common::strings(&report.errors),
+      "person `minor` cannot set `importance`"
+   ));
+}
+
+#[test]
+fn unmentioned_people_go_to_the_minor_file_by_default() {
+   let out = compile_fixture(&[("people/minor.toml", "people=[{id='minor',name='Minor'}]")]);
    assert_eq!(
       person(&out, "all/people-minor.json", "minor")["importance"],
       "minor"
@@ -314,7 +324,7 @@ fn checked_person_loses_a_pending_parent_and_counts_it() {
 people=[{id="child",name="Child",parents="david",review="checked",reviewedBy="Editor"}]
 "#,
    )]);
-   let child = person(&out, "checked/people.json", "child");
+   let child = person(&out, "checked/people-minor.json", "child");
    assert_eq!(child["parents"], json!([]));
    assert_eq!(child["unverifiedLinks"], 1);
    for path in ["checked/people.json", "checked/people-minor.json"] {
@@ -345,7 +355,7 @@ periods=[
 "#,
       ),
    ]);
-   let p = person(&out, "checked/people.json", "resident");
+   let p = person(&out, "checked/people-minor.json", "resident");
    assert_eq!(p["periods"].as_array().unwrap().len(), 1);
    assert_eq!(p["periods"][0]["places"], json!([]));
    assert!(p["periods"][0]["of"].is_null());
@@ -708,4 +718,70 @@ fulfilments=[{id="later",future=true,people="abraham",review="pending"}]
    assert_eq!(list[2]["refs"], json!([[1002000, 1002000]]));
    assert!(!passages(&out, "all", "david").is_null());
    assert!(passages(&out, "checked", "david").is_null());
+}
+
+#[test]
+fn pending_namesakes_still_disambiguate_checked_people() {
+   let out = compile_fixture(&[(
+      "people/marys.toml",
+      r#"
+[[people]]
+id = "mother"
+name = "Mary"
+refs = ["Matt 1:18-25", "Luke 1:26-56", "Luke 2:1-7", "Acts 1:14"]
+
+[[people]]
+id = "bethany"
+name = "Mary (of Bethany)"
+refs = ["Luke 10:39", "John 11:1-2", "John 12:3"]
+review = "checked"
+
+[[people]]
+id = "rome"
+name = "Mary"
+refs = "Rom 16:6"
+"#,
+   )]);
+   assert_eq!(person(&out, PEOPLE, "mother")["importance"], "major");
+   assert_eq!(person(&out, MINOR, "rome")["importance"], "minor");
+   assert_eq!(person(&out, PEOPLE, "bethany")["importance"], "normal");
+   // Without the pending namesakes the remaining Mary would get all 45 verses.
+   assert_eq!(
+      person(&out, "checked/people.json", "bethany")["importance"],
+      "normal"
+   );
+}
+
+#[test]
+fn research_credit_uses_english_words_and_unique_people_across_languages() {
+   // Four people share 3,600 words. One only appears in a translation.
+   // Another is referenced by both metadata and a link under an old id.
+   let meta = "id='work'\ntitle='Article'\nsummary='Summary'\nabout=['a','b','jerusalem']\nupdated='2026-12-01'";
+   let people = r#"
+people = [
+   {id='a',name='Aaa',formerIds=['old-a']},
+   {id='b',name='Bbb'},
+   {id='c',name='Ccc'},
+   {id='d',name='Ddd'},
+   {id='e',name='Eee'}
+]"#;
+   for (extra, file, grade) in [(0, MINOR, "minor"), (1, PEOPLE, "normal")] {
+      let body = format!(
+         "## **[[old-a]]**\n\n> - [[c]] [[c]] `[[e]]`\n\n{}",
+         "word ".repeat(3595 + extra)
+      );
+      let out = compile_fixture(&[
+         ("people/extra.toml", people),
+         ("research/work/meta.toml", meta),
+         ("research/work/en.md", &body),
+         (
+            "research/work/it.md",
+            "[[d]] [[a]] additional translation words",
+         ),
+      ]);
+      for id in ["a", "b", "c", "d"] {
+         assert_eq!(person(&out, file, id)["importance"], grade);
+      }
+      assert_eq!(person(&out, MINOR, "e")["importance"], "minor");
+   }
 }

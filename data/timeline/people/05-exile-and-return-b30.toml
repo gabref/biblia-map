@@ -5,7 +5,6 @@
 [[people]]
 id = "zedekiah-sealed-agreement"
 name = { en = "Zedekiah (Neh 10:1)", it = "Sedechia (Neemia 10:1)" }
-importance = "minor"
 refs = ["Neh 10:1"]
 tags = ["covenant"]
 confidence = "high"
@@ -26,7 +25,6 @@ id = "seraiah-priest-sealed-agreement"
 name = { en = "Seraiah (priest, Neh 10:2)", it = "Seraia (sacerdote, Neemia 10:2)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:2"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -47,7 +45,6 @@ id = "azariah-priest-sealed-agreement"
 name = { en = "Azariah (priest, Neh 10:2)", it = "Azaria (sacerdote, Neemia 10:2)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:2"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -68,7 +65,6 @@ id = "jeremiah-priest-sealed-agreement"
 name = { en = "Jeremiah (priest, Neh 10:2)", it = "Geremia (sacerdote, Neemia 10:2)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:2"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -89,7 +85,6 @@ id = "amariah-priest-sealed-agreement"
 name = { en = "Amariah (priest, Neh 10:3)", it = "Amaria (sacerdote, Neemia 10:3)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:3"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -110,7 +105,6 @@ id = "malchijah-priest-sealed-agreement"
 name = { en = "Malchijah (priest, Neh 10:3)", it = "Malchia (sacerdote, Neemia 10:3)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:3"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -131,7 +125,6 @@ id = "pashhur-priest-sealed-agreement"
 name = { en = "Pashhur (priest, Neh 10:3)", it = "Pasur (sacerdote, Neemia 10:3)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:3"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -152,7 +145,6 @@ id = "hattush-priest-sealed-agreement"
 name = { en = "Hattush (priest, Neh 10:4)", it = "Attus (sacerdote, Neemia 10:4)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:4"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -173,7 +165,6 @@ id = "malluch-priest-sealed-agreement"
 name = { en = "Malluch (priest, Neh 10:4)", it = "Malluc (sacerdote, Neemia 10:4)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:4"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -194,7 +185,6 @@ id = "shebaniah-priest-sealed-agreement"
 name = { en = "Shebaniah (priest, Neh 10:4)", it = "Sebania (sacerdote, Neemia 10:4)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:4"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -215,7 +205,6 @@ id = "meremoth-priest-sealed-agreement"
 name = { en = "Meremoth (priest, Neh 10:5)", it = "Meremot (sacerdote, Neemia 10:5)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:5"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -236,7 +225,6 @@ id = "obadiah-priest-sealed-agreement"
 name = { en = "Obadiah (priest, Neh 10:5)", it = "Abdia (sacerdote, Neemia 10:5)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:5"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -257,7 +245,6 @@ id = "baruch-priest-sealed-agreement"
 name = { en = "Baruch (priest, Neh 10:6)", it = "Baruc (sacerdote, Neemia 10:6)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:6"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -278,7 +265,6 @@ id = "ginnethon"
 name = { en = "Ginnethon (priest, Neh 10:6)", it = "Ghinneton (sacerdote, Neemia 10:6)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:6"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -299,7 +285,6 @@ id = "meshullam-priest-sealed-agreement"
 name = { en = "Meshullam (priest, Neh 10:7)", it = "Mesullam (sacerdote, Neemia 10:7)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:7"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -320,7 +305,6 @@ id = "bilgai"
 name = { en = "Bilgai (priest, Neh 10:8)", it = "Bilgai (sacerdote, Neemia 10:8)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:8"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -341,7 +325,6 @@ id = "shemaiah-priest-sealed-agreement"
 name = { en = "Shemaiah (priest, Neh 10:8)", it = "Semaia (sacerdote, Neemia 10:8)" }
 sex = "male"
 roles = ["priest"]
-importance = "minor"
 refs = ["Neh 10:8"]
 tags = ["covenant", "priest"]
 confidence = "high"
@@ -361,7 +344,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "jeshua-son-of-azaniah"
 name = { en = "Jeshua (Levite, son of Azaniah)", it = "Iesua (levita, figlio di Azania)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:9"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -381,7 +363,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hanan-levite-sealed-agreement"
 name = { en = "Hanan (Levite, Neh 10:10)", it = "Hanan (levita, Neemia 10:10)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:10"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -401,7 +382,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hashabiah-levite-sealed-agreement"
 name = { en = "Hashabiah (Levite, Neh 10:11)", it = "Asabia (levita, Neemia 10:11)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:11"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -421,7 +401,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "mica-levite-sealed-agreement"
 name = { en = "Mica (Levite, Neh 10:11)", it = "Mica (levita, Neemia 10:11)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:11"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -441,7 +420,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "zaccur-levite-sealed-agreement"
 name = { en = "Zaccur (Levite, Neh 10:12)", it = "Zaccur (levita, Neemia 10:12)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:12"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -461,7 +439,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "beninu"
 name = { en = "Beninu (Levite, Neh 10:13)", it = "Beninu (levita, Neemia 10:13)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:13"]
 tags = ["covenant", "levite"]
 confidence = "high"
@@ -481,7 +458,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "bani-leader-sealed-agreement"
 name = { en = "Bani (head of the people, Neh 10:14)", it = "Bani (capo del popolo, Neemia 10:14)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:14"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -501,7 +477,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "bunni-leader-sealed-agreement"
 name = { en = "Bunni (head of the people, Neh 10:15)", it = "Bunni (capo del popolo, Neemia 10:15)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:15"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -521,7 +496,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "adonijah-leader-sealed-agreement"
 name = { en = "Adonijah (head of the people, Neh 10:16)", it = "Adonia (capo del popolo, Neemia 10:16)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:16"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -541,7 +515,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "azzur-leader-sealed-agreement"
 name = { en = "Azzur (head of the people, Neh 10:17)", it = "Azzur (capo del popolo, Neemia 10:17)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:17"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -561,7 +534,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hezekiah-leader-sealed-agreement"
 name = { en = "Hezekiah (head of the people, Neh 10:17)", it = "Ezechia (capo del popolo, Neemia 10:17)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:17"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -581,7 +553,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hodiah-leader-sealed-agreement"
 name = { en = "Hodiah (head of the people, Neh 10:18)", it = "Odia (capo del popolo, Neemia 10:18)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:18"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -601,7 +572,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "nebai"
 name = { en = "Nebai (head of the people, Neh 10:19)", it = "Nebai (capo del popolo, Neemia 10:19)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:19"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -621,7 +591,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hezir-leader-sealed-agreement"
 name = { en = "Hezir (head of the people, Neh 10:20)", it = "Ezir (capo del popolo, Neemia 10:20)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:20"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -641,7 +610,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "magpiash"
 name = { en = "Magpiash (head of the people, Neh 10:20)", it = "Magpias (capo del popolo, Neemia 10:20)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:20"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -661,7 +629,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "meshullam-leader-sealed-agreement"
 name = { en = "Meshullam (head of the people, Neh 10:20)", it = "Mesullam (capo del popolo, Neemia 10:20)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:20"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -681,7 +648,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "jaddua-leader-sealed-agreement"
 name = { en = "Jaddua (head of the people, Neh 10:21)", it = "Iaddua (capo del popolo, Neemia 10:21)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:21"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -701,7 +667,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hanan-2"
 name = { en = "Hanan (head of the people, Neh 10:22)", it = "Hanan (capo del popolo, Neemia 10:22)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:22"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -721,7 +686,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "pelatiah-leader-sealed-agreement"
 name = { en = "Pelatiah (head of the people, Neh 10:22)", it = "Pelatia (capo del popolo, Neemia 10:22)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:22"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -741,7 +705,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hasshub-leader-sealed-agreement"
 name = { en = "Hasshub (head of the people, Neh 10:23)", it = "Assub (capo del popolo, Neemia 10:23)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:23"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -761,7 +724,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hoshea-leader-sealed-agreement"
 name = { en = "Hoshea (head of the people, Neh 10:23)", it = "Osea (capo del popolo, Neemia 10:23)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:23"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -781,7 +743,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "pilha"
 name = { en = "Pilha (head of the people, Neh 10:24)", it = "Pilha (capo del popolo, Neemia 10:24)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:24"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -801,7 +762,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "shobek"
 name = { en = "Shobek (head of the people, Neh 10:24)", it = "Sobec (capo del popolo, Neemia 10:24)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:24"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -821,7 +781,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hashabnah"
 name = { en = "Hashabnah (head of the people, Neh 10:25)", it = "Asabna (capo del popolo, Neemia 10:25)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:25"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -841,7 +800,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "maaseiah-leader-sealed-agreement"
 name = { en = "Maaseiah (head of the people, Neh 10:25)", it = "Maaseia (capo del popolo, Neemia 10:25)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:25"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -861,7 +819,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "rehum-leader-sealed-agreement"
 name = { en = "Rehum (head of the people, Neh 10:25)", it = "Reum (capo del popolo, Neemia 10:25)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:25"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -881,7 +838,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "ahijah-leader-sealed-agreement"
 name = { en = "Ahijah (head of the people, Neh 10:26)", it = "Ahia (capo del popolo, Neemia 10:26)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:26"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -901,7 +857,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "anan"
 name = { en = "Anan (head of the people, Neh 10:26)", it = "Anan (capo del popolo, Neemia 10:26)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:26"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -921,7 +876,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "hanan-3"
 name = { en = "Hanan (head of the people, Neh 10:26)", it = "Hanan (capo del popolo, Neemia 10:26)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:26"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -941,7 +895,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "baanah-leader-sealed-agreement"
 name = { en = "Baanah (head of the people, Neh 10:27)", it = "Baana (capo del popolo, Neemia 10:27)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:27"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
@@ -961,7 +914,6 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "malluch-leader-sealed-agreement"
 name = { en = "Malluch (head of the people, Neh 10:27)", it = "Malluc (capo del popolo, Neemia 10:27)" }
 sex = "male"
-importance = "minor"
 refs = ["Neh 10:27"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"

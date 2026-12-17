@@ -9,7 +9,6 @@ name = { en = "Dodai the Ahohite", it = "Dodai l’aoita" }
 sex = "male"
 refs = ["1 Chr 27:4", "2 Sam 23:9", "1 Chr 11:12"]
 tags = ["officer"]
-importance = "minor"
 sources = ["1 Chr 27:4", "2 Sam 23:9", "1 Chr 11:12"]
 aliases = ["Dodo", "Dodo l’aoita", "Dodai"]
 ancestors = [{ person = "ahohi", refs = "2 Sam 23:9" }]
@@ -30,7 +29,6 @@ name = { en = "Mikloth", it = "Miclot" }
 sex = "male"
 refs = ["1 Chr 27:4"]
 tags = ["officer"]
-importance = "minor"
 sources = ["1 Chr 27:4"]
 
 [[people.periods]]
@@ -49,7 +47,6 @@ sex = "male"
 parents = ["benaiah-son-of-jehoiada"]
 refs = ["1 Chr 27:6"]
 tags = ["officer"]
-importance = "minor"
 sources = ["1 Chr 27:6"]
 
 [[people.periods]]
@@ -68,7 +65,6 @@ sex = "male"
 parents = ["asahel-son-of-zeruiah"]
 refs = ["1 Chr 27:7"]
 tags = ["officer"]
-importance = "minor"
 sources = ["1 Chr 27:7"]
 
 [[people.periods]]
@@ -86,7 +82,6 @@ name = { en = "Shamhuth the Izrahite", it = "Samut l’izraita" }
 sex = "male"
 refs = ["1 Chr 27:8"]
 tags = ["officer"]
-importance = "minor"
 sources = ["1 Chr 27:8"]
 notes = "Probably the same man as shammah-the-harodite (2 Sam 23:25; 1 Chr 11:27 Shammoth the Harorite), listed by it-2 “Samma” no. 5 with the commander of the fifth month; not stated by the verses, so not merged."
 
@@ -105,7 +100,6 @@ name = { en = "Heldai the Netophathite", it = "Eldai il netofatita" }
 sex = "male"
 refs = ["1 Chr 27:15"]
 tags = ["officer"]
-importance = "minor"
 sources = ["1 Chr 27:15"]
 notes = "Probably the Heled/Heleb son of Baanah the Netophathite of 1 Chr 11:30 and 2 Sam 23:29 (entry heleb): the same Netophathite, in the twelfth month; not stated, so not merged."
 
@@ -125,7 +119,6 @@ sex = "male"
 parents = ["zichri-father-of-eliezer"]
 refs = ["1 Chr 27:16"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:16"]
 
 [[people.periods]]
@@ -143,7 +136,6 @@ name = { en = "Shephatiah (son of Maacah)", it = "Sefatia (figlio di Maaca)" }
 sex = "male"
 refs = ["1 Chr 27:16"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:16"]
 
 [[people.periods]]
@@ -162,7 +154,6 @@ sex = "male"
 parents = ["kemuel-father-of-hashabiah"]
 refs = ["1 Chr 27:17"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:17"]
 
 [[people.periods]]
@@ -181,7 +172,6 @@ sex = "male"
 parents = ["michael-father-of-omri"]
 refs = ["1 Chr 27:18"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:18"]
 
 [[people.periods]]
@@ -200,7 +190,6 @@ sex = "male"
 parents = ["obadiah-father-of-ishmaiah"]
 refs = ["1 Chr 27:19"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:19"]
 
 [[people.periods]]
@@ -219,7 +208,6 @@ sex = "male"
 parents = ["azriel-father-of-jerimoth"]
 refs = ["1 Chr 27:19"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:19"]
 
 [[people.periods]]
@@ -238,7 +226,6 @@ sex = "male"
 parents = ["azaziah-father-of-hoshea"]
 refs = ["1 Chr 27:20"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:20"]
 
 [[people.periods]]
@@ -257,7 +244,6 @@ sex = "male"
 parents = ["pedaiah-father-of-joel"]
 refs = ["1 Chr 27:20"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:20"]
 
 [[people.periods]]
@@ -276,7 +262,6 @@ sex = "male"
 parents = ["zechariah-father-of-iddo"]
 refs = ["1 Chr 27:21"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:21"]
 notes = "His office was over the half-tribe of Manasseh in Gilead (1 Chr 27:21), east of the Jordan."
 
@@ -295,7 +280,6 @@ name = { en = "Jaasiel (son of Abner)", it = "Iaasiel (figlio di Abner)" }
 sex = "male"
 refs = ["1 Chr 27:21"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:21"]
 parents = ["abner"]
 notes = "1 Chr 27:21: “of Benjamin, Jaasiel the son of Abner”; Abner is linked as his father (it-1 “Iaasiel” no. 2, not opened here, takes this Abner as Saul’s relative); the identification with Abner son of Ner follows the name alone."
@@ -316,7 +300,6 @@ sex = "male"
 parents = ["jeroham-father-of-azarel"]
 refs = ["1 Chr 27:22"]
 tags = ["tribal-leader"]
-importance = "minor"
 sources = ["1 Chr 27:22"]
 
 [[people.periods]]
@@ -335,7 +318,6 @@ sex = "male"
 parents = ["adiel-father-of-azmaveth"]
 refs = ["1 Chr 27:25"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:25"]
 
 [[people.periods]]
@@ -354,7 +336,6 @@ sex = "male"
 parents = ["uzziah-father-of-jonathan"]
 refs = ["1 Chr 27:25"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:25", { cite = "it-2 “Jonathan” (No. 6)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
 
 [[people.periods]]
@@ -373,7 +354,6 @@ sex = "male"
 parents = ["chelub-father-of-ezri"]
 refs = ["1 Chr 27:26"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:26"]
 
 [[people.periods]]
@@ -391,7 +371,6 @@ name = { en = "Shimei the Ramathite", it = "Simei il ramatita" }
 sex = "male"
 refs = ["1 Chr 27:27"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:27"]
 
 [[people.periods]]
@@ -409,7 +388,6 @@ name = { en = "Zabdi the Shiphmite", it = "Zabdi il sifmita" }
 sex = "male"
 refs = ["1 Chr 27:27"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:27"]
 
 [[people.periods]]
@@ -427,7 +405,6 @@ name = { en = "Baal-hanan the Gederite", it = "Baal-Hanan il ghederita" }
 sex = "male"
 refs = ["1 Chr 27:28"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:28"]
 
 [[people.periods]]
@@ -445,7 +422,6 @@ name = { en = "Joash (over the oil supplies)", it = "Ioas (responsabile dei depo
 sex = "male"
 refs = ["1 Chr 27:28"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:28"]
 
 [[people.periods]]
@@ -464,7 +440,6 @@ sex = "male"
 parents = ["adlai"]
 refs = ["1 Chr 27:29"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:29"]
 
 [[people.periods]]
@@ -482,7 +457,6 @@ name = { en = "Shitrai the Sharonite", it = "Sitrai il saronita" }
 sex = "male"
 refs = ["1 Chr 27:29"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:29"]
 
 [[people.periods]]
@@ -500,7 +474,6 @@ name = { en = "Obil the Ishmaelite", it = "Obil l’ismaelita" }
 sex = "male"
 refs = ["1 Chr 27:30"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:30"]
 
 [[people.periods]]
@@ -518,7 +491,6 @@ name = { en = "Jehdeiah the Meronothite", it = "Iedeia il meronotita" }
 sex = "male"
 refs = ["1 Chr 27:30"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:30"]
 
 [[people.periods]]
@@ -536,7 +508,6 @@ name = { en = "Jaziz the Hagrite", it = "Iaziz l’agareno" }
 sex = "male"
 refs = ["1 Chr 27:31"]
 tags = ["king-property"]
-importance = "minor"
 sources = ["1 Chr 27:31"]
 
 [[people.periods]]
@@ -555,7 +526,6 @@ sex = "male"
 parents = ["hachmoni"]
 refs = ["1 Chr 27:32"]
 tags = ["officer"]
-importance = "minor"
 sources = ["1 Chr 27:32"]
 
 [[people.periods]]
@@ -574,7 +544,6 @@ sex = "male"
 parents = ["benaiah-father-of-jehoiada"]
 refs = ["1 Chr 27:34"]
 tags = ["officer"]
-importance = "minor"
 sources = ["1 Chr 27:34", { cite = "it-1 “Jehoiada” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
 
 [[people.periods]]

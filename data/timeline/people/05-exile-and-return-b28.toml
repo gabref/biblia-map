@@ -6,7 +6,6 @@
 id = "jeremoth-of-bani"
 name = { en = "Jeremoth (house of Bani)", it = "Ieremot (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:29"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -26,7 +25,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "malluch-of-bani"
 name = { en = "Malluch (house of Bani)", it = "Malluc (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:29"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -46,7 +44,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "meshullam-of-bani"
 name = { en = "Meshullam (house of Bani)", it = "Mesullam (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:29"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -66,7 +63,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "sheal"
 name = { en = "Sheal (house of Bani)", it = "Seal (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:29"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -86,7 +82,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "adna-of-pahath-moab"
 name = { en = "Adna (house of Pahath-moab)", it = "Adna (casa di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:30"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -106,7 +101,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "benaiah-of-pahath-moab"
 name = { en = "Benaiah (house of Pahath-moab)", it = "Benaia (casa di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:30"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -126,7 +120,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "bezalel-of-pahath-moab"
 name = { en = "Bezalel (house of Pahath-moab)", it = "Bezalel (casa di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:30"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -146,7 +139,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "binnui-of-pahath-moab"
 name = { en = "Binnui (house of Pahath-moab)", it = "Binnui (casa di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:30"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -166,7 +158,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "chelal"
 name = { en = "Chelal (house of Pahath-moab)", it = "Chelal (casa di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:30"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -186,7 +177,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "maaseiah-of-pahath-moab"
 name = { en = "Maaseiah (house of Pahath-moab)", it = "Maaseia (casa di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:30"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -206,7 +196,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "manasseh-of-pahath-moab"
 name = { en = "Manasseh (house of Pahath-moab)", it = "Manasse (casa di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:30"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -226,7 +215,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "mattaniah-of-pahath-moab"
 name = { en = "Mattaniah (house of Pahath-moab)", it = "Mattania (casa di Paat-Moab)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:30"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -246,7 +234,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "eliezer-of-harim"
 name = { en = "Eliezer (house of Harim)", it = "Eliezer (casa di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:31"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -266,7 +253,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "isshijah"
 name = { en = "Isshijah (house of Harim)", it = "Issia (casa di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:31"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -286,7 +272,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "malchijah-of-harim-married"
 name = { en = "Malchijah (house of Harim)", it = "Malchia (casa di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:31"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -306,7 +291,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shemaiah-of-harim"
 name = { en = "Shemaiah (house of Harim)", it = "Semaia (casa di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:31"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -326,7 +310,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shimeon"
 name = { en = "Shimeon (house of Harim)", it = "Simeone (casa di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:31"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -346,7 +329,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "benjamin-married-foreign-wife"
 name = { en = "Benjamin (house of Harim)", it = "Beniamino (casa di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:32"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -366,7 +348,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "malluch-married-foreign-wife"
 name = { en = "Malluch (house of Harim)", it = "Malluc (casa di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:32"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -386,7 +367,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shemariah-of-harim"
 name = { en = "Shemariah (house of Harim)", it = "Semaria (casa di Arim)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:32"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -406,7 +386,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "eliphelet-of-hashum"
 name = { en = "Eliphelet (house of Hashum)", it = "Elifelet (casa di Asum)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:33"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -426,7 +405,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "jeremai"
 name = { en = "Jeremai (house of Hashum)", it = "Ieremai (casa di Asum)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:33"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -446,7 +424,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "manasseh-of-hashum"
 name = { en = "Manasseh (house of Hashum)", it = "Manasse (casa di Asum)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:33"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -466,7 +443,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "mattattah"
 name = { en = "Mattattah (house of Hashum)", it = "Mattatta (casa di Asum)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:33"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -486,7 +462,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "mattenai-of-hashum"
 name = { en = "Mattenai (house of Hashum)", it = "Mattenai (casa di Asum)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:33"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -506,7 +481,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shimei-of-hashum"
 name = { en = "Shimei (house of Hashum)", it = "Simei (casa di Asum)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:33"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -526,7 +500,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "zabad-of-hashum"
 name = { en = "Zabad (house of Hashum)", it = "Zabad (casa di Asum)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:33"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -546,7 +519,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "amram-of-bani"
 name = { en = "Amram (house of Bani)", it = "Amram (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:34"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -566,7 +538,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "maadai"
 name = { en = "Maadai (house of Bani)", it = "Maadai (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:34"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -586,7 +557,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "uel"
 name = { en = "Uel (house of Bani)", it = "Uel (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:34"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -606,7 +576,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "bedeiah"
 name = { en = "Bedeiah (house of Bani)", it = "Bedeia (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:35"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -626,7 +595,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "benaiah-of-bani"
 name = { en = "Benaiah (house of Bani)", it = "Benaia (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:35"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -646,7 +614,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "cheluhi"
 name = { en = "Cheluhi (house of Bani)", it = "Chelui (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:35"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -666,7 +633,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "eliashib-of-bani"
 name = { en = "Eliashib (house of Bani)", it = "Eliasib (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:36"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -686,7 +652,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "meremoth-of-bani"
 name = { en = "Meremoth (house of Bani)", it = "Meremot (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:36"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -706,7 +671,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "vaniah"
 name = { en = "Vaniah (house of Bani)", it = "Vania (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:36"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -726,7 +690,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "jaasu"
 name = { en = "Jaasu (house of Bani)", it = "Iaasu (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:37"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -746,7 +709,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "mattaniah-of-bani"
 name = { en = "Mattaniah (house of Bani)", it = "Mattania (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:37"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -766,7 +728,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "mattenai-of-bani"
 name = { en = "Mattenai (house of Bani)", it = "Mattenai (casa di Bani)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:37"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -786,7 +747,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shimei-of-binnui"
 name = { en = "Shimei (house of Binnui)", it = "Simei (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:38"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -806,7 +766,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shelemiah-of-binnui"
 name = { en = "Shelemiah (house of Binnui, Ezra 10:39)", it = "Selemia (casa di Binnui, Esdra 10:39)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:39"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -826,7 +785,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "nathan-married-foreign-wife"
 name = { en = "Nathan (house of Binnui)", it = "Natan (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:39"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -846,7 +804,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "adaiah-married-foreign-wife"
 name = { en = "Adaiah (house of Binnui)", it = "Adaia (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:39"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -866,7 +823,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "machnadebai"
 name = { en = "Machnadebai (house of Binnui)", it = "Macnadebai (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:40"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -886,7 +842,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "sharai"
 name = { en = "Sharai (house of Binnui)", it = "Sarai (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:40"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -906,7 +861,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shashai"
 name = { en = "Shashai (house of Binnui)", it = "Sasai (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:40"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -926,7 +880,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "azarel-house-of-binnui"
 name = { en = "Azarel (house of Binnui)", it = "Azarel (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:41"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -946,7 +899,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shelemiah-house-of-binnui"
 name = { en = "Shelemiah (house of Binnui, Ezra 10:41)", it = "Selemia (casa di Binnui, Esdra 10:41)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:41"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -966,7 +918,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shemariah-house-of-binnui"
 name = { en = "Shemariah (house of Binnui)", it = "Semaria (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:41"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -986,7 +937,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "shallum-married-foreign-wife"
 name = { en = "Shallum (house of Binnui)", it = "Sallum (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:42"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1006,7 +956,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "amariah-married-foreign-wife"
 name = { en = "Amariah (house of Binnui)", it = "Amaria (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:42"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1026,7 +975,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "joseph-house-of-binnui"
 name = { en = "Joseph (house of Binnui)", it = "Giuseppe (casa di Binnui)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:42"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1046,7 +994,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "benaiah-of-nebo"
 name = { en = "Benaiah (house of Nebo)", it = "Benaia (casa di Nebo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:43"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1066,7 +1013,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "jaddai"
 name = { en = "Jaddai (house of Nebo)", it = "Iaddai (casa di Nebo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:43"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1086,7 +1032,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "jeiel-of-nebo"
 name = { en = "Jeiel (house of Nebo)", it = "Ieiel (casa di Nebo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:43"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1106,7 +1051,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "joel-of-nebo"
 name = { en = "Joel (house of Nebo)", it = "Gioele (casa di Nebo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:43"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1126,7 +1070,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "mattithiah-of-nebo"
 name = { en = "Mattithiah (house of Nebo)", it = "Mattitia (casa di Nebo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:43"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1146,7 +1089,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "zabad-of-nebo"
 name = { en = "Zabad (house of Nebo)", it = "Zabad (casa di Nebo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:43"]
 tags = ["foreign-wives"]
 confidence = "high"
@@ -1166,7 +1108,6 @@ notes = "Window: the inquiry opened on the 1st day of the 10th month and ended b
 id = "zebina"
 name = { en = "Zebina (house of Nebo)", it = "Zebina (casa di Nebo)" }
 sex = "male"
-importance = "minor"
 refs = ["Ezra 10:43"]
 tags = ["foreign-wives"]
 confidence = "high"

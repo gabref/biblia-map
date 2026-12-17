@@ -632,8 +632,12 @@ function stubNode(id: string, lane: number, x: number, row: number, italian = id
    };
 }
 
+// A clear route now gets a stroke. Put a third dot in the middle of
+// the only available bend so these tests exercise the paired continuations.
+const obstructingDot = { ...stubNode('Bystander', 2, 350, 0), y: 40, lit: false };
+
 it('draws reciprocal named stubs for a highlighted long link and uses the person selection action', () => {
-   const nodes = [stubNode('Rahab', 4, 570, 0), stubNode('Boaz', 0, 130, 1)];
+   const nodes = [stubNode('Rahab', 4, 570, 0), stubNode('Boaz', 0, 130, 1), obstructingDot];
    const select = vi.fn();
    const { container } = render(<TreeCanvas layout={{ width: 800, height: 140, colW: 110, rowH: 28, nodes,
       links: [{ from: 'Rahab', to: 'Boaz', kind: 'blood', via: 'parent', hiddenCount: 0, dash: 'none', lit: true }],
@@ -672,7 +676,7 @@ it.each([
    ['it', 'Joseph', 'Jesus', 0, 'legal', ['Padre legale di Gesù: Giuseppe', 'Figlio o figlia di Giuseppe: Gesù · Per legge']],
 ] as const)('uses %s wording for the relationship between %s and %s', (locale, from, to, hiddenCount, kind, titles) => {
    const nodes = [stubNode(from, 4, 570, 0, from === 'Joseph' ? 'Giuseppe' : from),
-      stubNode(to, 0, 130, 1, to === 'Jesus' ? 'Gesù' : to)];
+      stubNode(to, 0, 130, 1, to === 'Jesus' ? 'Gesù' : to), obstructingDot];
    setLocale(locale);
    try {
       render(<TreeCanvas layout={{ width: 800, height: 140, colW: 110, rowH: 28, nodes,

@@ -13,7 +13,6 @@ name = { en = "Beera", it = "Beera" }
 sex = "male"
 parents = ["zophah"]
 refs = ["1 Chr 7:37"]
-importance = "minor"
 sources = ["1 Chr 7:37"]
 notes = "1 Chr 7:37: one of the sons of Zophah, of the tribe of Asher (7:40 closes the list: all these were of Asher)."
 
@@ -23,7 +22,6 @@ name = { en = "Hod", it = "Hod" }
 sex = "male"
 parents = ["zophah"]
 refs = ["1 Chr 7:37"]
-importance = "minor"
 sources = ["1 Chr 7:37"]
 notes = "1 Chr 7:37: one of the sons of Zophah, of the tribe of Asher (7:40 closes the list: all these were of Asher)."
 
@@ -33,7 +31,6 @@ name = { en = "Ithran", it = "Itran" }
 sex = "male"
 parents = ["zophah"]
 refs = ["1 Chr 7:37"]
-importance = "minor"
 sources = ["1 Chr 7:37"]
 notes = "1 Chr 7:37: one of the sons of Zophah, of the tribe of Asher (7:40 closes the list: all these were of Asher). Jether of 7:38 (entry jether-father-of-jephunneh) may be him (a variant of the same name, the list following without a break); the verses do not say so, so the two are kept apart."
 
@@ -43,7 +40,6 @@ name = { en = "Shamma", it = "Samma" }
 sex = "male"
 parents = ["zophah"]
 refs = ["1 Chr 7:37"]
-importance = "minor"
 sources = ["1 Chr 7:37"]
 notes = "1 Chr 7:37: one of the sons of Zophah, of the tribe of Asher (7:40 closes the list: all these were of Asher)."
 
@@ -53,7 +49,6 @@ name = { en = "Shilshah", it = "Silsa" }
 sex = "male"
 parents = ["zophah"]
 refs = ["1 Chr 7:37"]
-importance = "minor"
 sources = ["1 Chr 7:37"]
 notes = "1 Chr 7:37: one of the sons of Zophah, of the tribe of Asher (7:40 closes the list: all these were of Asher)."
 
@@ -63,7 +58,6 @@ name = { en = "Ara", it = "Ara" }
 sex = "male"
 parents = ["jether-father-of-jephunneh"]
 refs = ["1 Chr 7:38"]
-importance = "minor"
 sources = ["1 Chr 7:38"]
 notes = "1 Chr 7:38: \"the sons of Jether were Jephunneh, Pispah and Ara\"."
 
@@ -73,7 +67,6 @@ name = { en = "Jephunneh", it = "Iefunne" }
 sex = "male"
 parents = ["jether-father-of-jephunneh"]
 refs = ["1 Chr 7:38"]
-importance = "minor"
 sources = ["1 Chr 7:38"]
 notes = "1 Chr 7:38: \"the sons of Jether were Jephunneh, Pispah and Ara\"."
 
@@ -82,7 +75,6 @@ id = "jether-father-of-jephunneh"
 name = { en = "Jether", it = "Ieter" }
 sex = "male"
 refs = ["1 Chr 7:38"]
-importance = "minor"
 sources = ["1 Chr 7:38"]
 notes = "1 Chr 7:38: father of Jephunneh, Pispah and Ara; the verse names no parent. He may be Ithran of 7:37 (a variant of the same name), but the verses do not say so, so the two are kept apart."
 
@@ -92,7 +84,6 @@ name = { en = "Pispah", it = "Pispa" }
 sex = "male"
 parents = ["jether-father-of-jephunneh"]
 refs = ["1 Chr 7:38"]
-importance = "minor"
 sources = ["1 Chr 7:38"]
 notes = "1 Chr 7:38: \"the sons of Jether were Jephunneh, Pispah and Ara\"."
 
@@ -102,7 +93,6 @@ name = { en = "Arah", it = "Ara" }
 sex = "male"
 parents = ["ulla"]
 refs = ["1 Chr 7:39"]
-importance = "minor"
 sources = ["1 Chr 7:39"]
 notes = "1 Chr 7:39: \"the sons of Ulla were Arah, Hanniel and Rizia\"."
 
@@ -112,7 +102,6 @@ name = { en = "Hanniel", it = "Anniel" }
 sex = "male"
 parents = ["ulla"]
 refs = ["1 Chr 7:39"]
-importance = "minor"
 sources = ["1 Chr 7:39"]
 notes = "1 Chr 7:39: \"the sons of Ulla were Arah, Hanniel and Rizia\"."
 
@@ -122,7 +111,6 @@ name = { en = "Rizia", it = "Rizia" }
 sex = "male"
 parents = ["ulla"]
 refs = ["1 Chr 7:39"]
-importance = "minor"
 sources = ["1 Chr 7:39"]
 notes = "1 Chr 7:39: \"the sons of Ulla were Arah, Hanniel and Rizia\"."
 
@@ -131,7 +119,6 @@ id = "ulla"
 name = { en = "Ulla", it = "Ulla" }
 sex = "male"
 refs = ["1 Chr 7:39"]
-importance = "minor"
 sources = ["1 Chr 7:39"]
 notes = "1 Chr 7:39: father of Arah, Hanniel and Rizia, of Asher; the verse names no parent."
 
@@ -141,7 +128,6 @@ name = { en = "Nohah", it = "Noha" }
 sex = "male"
 parents = ["benjamin"]
 refs = ["1 Chr 8:2"]
-importance = "minor"
 sources = ["1 Chr 8:2"]
 notes = "1 Chr 8:1-2: Benjamin became father to Bela the firstborn, Ashbel, Aharah, Nohah and Rapha; he is the fourth son named."
 
@@ -160,7 +146,6 @@ name = { en = "Rapha", it = "Rafa" }
 sex = "male"
 parents = ["benjamin"]
 refs = ["1 Chr 8:2"]
-importance = "minor"
 sources = ["1 Chr 8:2"]
 notes = "1 Chr 8:1-2: Benjamin became father to Bela the firstborn, Ashbel, Aharah, Nohah and Rapha; he is the fifth son named."
 
@@ -179,7 +164,6 @@ name = { en = "Abihud", it = "Abiud" }
 sex = "male"
 parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 8:3"]
-importance = "minor"
 sources = ["1 Chr 8:3"]
 notes = "1 Chr 8:3: one of the sons of Bela (Addar, Gera, Abihud)."
 
@@ -198,7 +182,6 @@ name = { en = "Ahoah", it = "Aoa" }
 sex = "male"
 parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 8:4"]
-importance = "minor"
 sources = ["1 Chr 8:4"]
 notes = "1 Chr 8:4: one of the sons of Bela (Abishua, Naaman, Ahoah)."
 
@@ -217,7 +200,6 @@ name = { en = "Gera", it = "Ghera" }
 sex = "male"
 ancestors = [{ person = "bela-son-of-benjamin", refs = "1 Chr 8:5" }]
 refs = ["1 Chr 8:5"]
-importance = "minor"
 sources = ["1 Chr 8:5", { cite = "it-1 “Ghera”, no. 2", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001656" }]
 notes = "1 Chr 8:5 names a Gera among the sons of Bela (Gera, Shephuphan, Huram), after the Gera of 8:3 (entry gera-son-of-benjamin). it-1 “Ghera”, no. 2 calls him evidently another descendant of Bela, a Benjaminite, and says he may be the Gera of 1 Chr 8:7 (entry gera-son-of-ehud), so a match is possible, not certain, and the entries are kept apart. Bela is linked as an ancestor, not a parent, because Insight says “descendant”."
 
@@ -226,7 +208,6 @@ id = "gera-son-of-ehud"
 name = { en = "Gera", it = "Ghera" }
 sex = "male"
 refs = ["1 Chr 8:7"]
-importance = "minor"
 sources = ["1 Chr 8:6", "1 Chr 8:7"]
 notes = "1 Chr 8:6-7: among the sons of Ehud, heads of the paternal houses of Geba, Naaman, Ahijah and Gera; \"he was the one who took them into exile and he became father to Uzza and Ahihud\". The Ehud of 8:6 is not shown to be any Ehud in the data (ehud-son-of-bilhan, 1 Chr 7:10, is not said to be him), so no parent link is made. Possibly the same Gera as the one of 8:5 (entry gera-son-of-bela): it-1 “Ghera”, no. 2 says tentatively that he may be; kept apart. Not the Gera of 8:3 (entry gera-son-of-benjamin). Split from gera-son-of-benjamin-exiler."
 
@@ -236,7 +217,6 @@ name = { en = "Huram", it = "Uram" }
 sex = "male"
 parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 8:5"]
-importance = "minor"
 sources = ["1 Chr 8:5"]
 notes = "1 Chr 8:5: one of the sons of Bela (Gera, Shephuphan, Huram)."
 
@@ -255,7 +235,6 @@ name = { en = "Ahihud", it = "Aiud" }
 sex = "male"
 parents = ["gera-son-of-ehud"]
 refs = ["1 Chr 8:7"]
-importance = "minor"
 sources = ["1 Chr 8:7"]
 notes = "1 Chr 8:7: Gera \"became father to Uzza and Ahihud\"."
 
@@ -264,7 +243,6 @@ id = "ahijah-son-of-ehud"
 name = { en = "Ahijah", it = "Ahia" }
 sex = "male"
 refs = ["1 Chr 8:7"]
-importance = "minor"
 sources = ["1 Chr 8:7"]
 notes = "1 Chr 8:6-7: \"these were the sons of Ehud ... Naaman, Ahijah, and Gera\", heads of the paternal houses of Geba. The Ehud of 8:6 is not shown to be Ehud son of Bilhan (1 Chr 7:10, entry ehud-son-of-bilhan), so no parent link is made; the checklist had read him as a son of Bela with a question mark."
 
@@ -274,7 +252,6 @@ name = { en = "Uzza", it = "Uzza" }
 sex = "male"
 parents = ["gera-son-of-ehud"]
 refs = ["1 Chr 8:7"]
-importance = "minor"
 sources = ["1 Chr 8:7"]
 notes = "1 Chr 8:7: Gera \"became father to Uzza and Ahihud\"."
 
@@ -284,7 +261,6 @@ name = { en = "Baara", it = "Baara" }
 sex = "female"
 spouses = ["shaharaim"]
 refs = ["1 Chr 8:8"]
-importance = "minor"
 sources = ["1 Chr 8:8"]
 notes = "1 Chr 8:8: \"Hushim and Baara were his wives\" (8:8); no children are named for her."
 
@@ -294,7 +270,6 @@ name = { en = "Hushim", it = "Usim" }
 sex = "female"
 spouses = ["shaharaim"]
 refs = ["1 Chr 8:8", "1 Chr 8:11"]
-importance = "minor"
 sources = ["1 Chr 8:8", "1 Chr 8:11"]
 notes = "1 Chr 8:8, 8:11: one of Shaharaim's two wives (8:8); \"by Hushim he became father to Abitub and Elpaal\" (8:11). Not the Hushim of 1 Chr 7:12 or Hushim son of Dan unless a source says so."
 
@@ -303,7 +278,6 @@ id = "shaharaim"
 name = { en = "Shaharaim", it = "Saaraim" }
 sex = "male"
 refs = ["1 Chr 8:8"]
-importance = "minor"
 sources = ["1 Chr 8:8"]
 notes = "1 Chr 8:8: became father to children in the territory of Moab after he sent them away; Hushim and Baara were his wives, Hodesh another wife (8:9). The verses name no parent."
 
@@ -313,7 +287,6 @@ name = { en = "Hodesh", it = "Odes" }
 sex = "female"
 spouses = ["shaharaim"]
 refs = ["1 Chr 8:9"]
-importance = "minor"
 sources = ["1 Chr 8:9"]
 notes = "1 Chr 8:9: Shaharaim's wife, by whom he fathered Jobab, Zibia, Mesha, Malcam, Jeuz, Sachia and Mirmah (8:9-10)."
 
@@ -323,7 +296,6 @@ name = { en = "Jobab", it = "Iobab" }
 sex = "male"
 parents = ["shaharaim", "hodesh"]
 refs = ["1 Chr 8:9"]
-importance = "minor"
 sources = ["1 Chr 8:9"]
 notes = "1 Chr 8:9-10: Shaharaim fathered him by Hodesh his wife; one of the heads of paternal houses (8:10)."
 
@@ -333,7 +305,6 @@ name = { en = "Malcam", it = "Malcam" }
 sex = "male"
 parents = ["shaharaim", "hodesh"]
 refs = ["1 Chr 8:9"]
-importance = "minor"
 sources = ["1 Chr 8:9"]
 notes = "1 Chr 8:9-10: Shaharaim fathered him by Hodesh his wife; one of the heads of paternal houses (8:10)."
 
@@ -343,7 +314,6 @@ name = { en = "Mesha", it = "Mesa" }
 sex = "male"
 parents = ["shaharaim", "hodesh"]
 refs = ["1 Chr 8:9"]
-importance = "minor"
 sources = ["1 Chr 8:9"]
 notes = "1 Chr 8:9-10: Shaharaim fathered him by Hodesh his wife; one of the heads of paternal houses (8:10)."
 
@@ -353,7 +323,6 @@ name = { en = "Zibia", it = "Zibia" }
 sex = "male"
 parents = ["shaharaim", "hodesh"]
 refs = ["1 Chr 8:9"]
-importance = "minor"
 sources = ["1 Chr 8:9"]
 notes = "1 Chr 8:9-10: Shaharaim fathered him by Hodesh his wife; one of the heads of paternal houses (8:10)."
 
@@ -363,7 +332,6 @@ name = { en = "Jeuz", it = "Ieuz" }
 sex = "male"
 parents = ["shaharaim", "hodesh"]
 refs = ["1 Chr 8:10"]
-importance = "minor"
 sources = ["1 Chr 8:10"]
 notes = "1 Chr 8:9-10: Shaharaim fathered him by Hodesh his wife; one of the heads of paternal houses (8:10)."
 
@@ -373,7 +341,6 @@ name = { en = "Mirmah", it = "Mirma" }
 sex = "male"
 parents = ["shaharaim", "hodesh"]
 refs = ["1 Chr 8:10"]
-importance = "minor"
 sources = ["1 Chr 8:10"]
 notes = "1 Chr 8:9-10: Shaharaim fathered him by Hodesh his wife; one of the heads of paternal houses (8:10)."
 
@@ -383,7 +350,6 @@ name = { en = "Sachia", it = "Sachia" }
 sex = "male"
 parents = ["shaharaim", "hodesh"]
 refs = ["1 Chr 8:10"]
-importance = "minor"
 sources = ["1 Chr 8:10"]
 notes = "1 Chr 8:9-10: Shaharaim fathered him by Hodesh his wife; one of the heads of paternal houses (8:10)."
 
@@ -393,7 +359,6 @@ name = { en = "Abitub", it = "Abitub" }
 sex = "male"
 parents = ["shaharaim", "hushim-wife-of-shaharaim"]
 refs = ["1 Chr 8:11"]
-importance = "minor"
 sources = ["1 Chr 8:11"]
 notes = "1 Chr 8:11: Shaharaim fathered him by Hushim."
 
@@ -403,7 +368,6 @@ name = { en = "Elpaal", it = "Elpaal" }
 sex = "male"
 parents = ["shaharaim", "hushim-wife-of-shaharaim"]
 refs = ["1 Chr 8:11", "1 Chr 8:12", "1 Chr 8:18"]
-importance = "minor"
 sources = ["1 Chr 8:11", "1 Chr 8:12", "1 Chr 8:18"]
 notes = "1 Chr 8:11: Shaharaim fathered him by Hushim."
 
@@ -413,7 +377,6 @@ name = { en = "Eber", it = "Eber" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:12"]
-importance = "minor"
 sources = ["1 Chr 8:12"]
 notes = "1 Chr 8:12: \"the sons of Elpaal were Eber, Misham and Shemed\"."
 
@@ -423,7 +386,6 @@ name = { en = "Misham", it = "Misam" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:12"]
-importance = "minor"
 sources = ["1 Chr 8:12"]
 notes = "1 Chr 8:12: \"the sons of Elpaal were Eber, Misham and Shemed\"."
 
@@ -433,7 +395,6 @@ name = { en = "Shemed", it = "Semed" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:12"]
-importance = "minor"
 sources = ["1 Chr 8:12"]
 notes = "1 Chr 8:12: \"the sons of Elpaal were Eber, Misham and Shemed\". Shemed built Ono and Lod with its dependent towns."
 
@@ -443,7 +404,6 @@ name = { en = "Beriah", it = "Beria" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:13", "1 Chr 8:16"]
-importance = "minor"
 sources = ["1 Chr 8:13", "1 Chr 8:16"]
 notes = "1 Chr 8:12-13: \"the sons of Elpaal were Eber, Misham, Shemed ... Beriah, and Shema\"; Beriah and Shema were heads of paternal houses of the inhabitants of Aijalon, who drove out the inhabitants of Gath. Not Beriah son of Ephraim or of Asher."
 
@@ -453,7 +413,6 @@ name = { en = "Shema", it = "Sema" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:13"]
-importance = "minor"
 sources = ["1 Chr 8:13"]
 notes = "1 Chr 8:12-13: \"the sons of Elpaal were Eber, Misham, Shemed ... Beriah, and Shema\"; Beriah and Shema were heads of paternal houses of the inhabitants of Aijalon."
 
@@ -463,7 +422,6 @@ name = { en = "Ahio", it = "Ahio" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:14"]
-importance = "minor"
 sources = ["1 Chr 8:14"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -473,7 +431,6 @@ name = { en = "Jeremoth", it = "Ieremot" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:14"]
-importance = "minor"
 sources = ["1 Chr 8:14"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -483,7 +440,6 @@ name = { en = "Shashak", it = "Sasac" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:14", "1 Chr 8:25"]
-importance = "minor"
 sources = ["1 Chr 8:14", "1 Chr 8:25"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -493,7 +449,6 @@ name = { en = "Arad", it = "Arad" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:15"]
-importance = "minor"
 sources = ["1 Chr 8:15"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -503,7 +458,6 @@ name = { en = "Eder", it = "Eder" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:15"]
-importance = "minor"
 sources = ["1 Chr 8:15"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -513,7 +467,6 @@ name = { en = "Zebadiah", it = "Zebadia" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:15"]
-importance = "minor"
 sources = ["1 Chr 8:15"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -523,7 +476,6 @@ name = { en = "Ishpah", it = "Ispa" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:16"]
-importance = "minor"
 sources = ["1 Chr 8:16"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -533,7 +485,6 @@ name = { en = "Joha", it = "Ioha" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:16"]
-importance = "minor"
 sources = ["1 Chr 8:16"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -543,7 +494,6 @@ name = { en = "Michael", it = "Michele" }
 sex = "male"
 parents = ["beriah-head-house-aijalon"]
 refs = ["1 Chr 8:16"]
-importance = "minor"
 sources = ["1 Chr 8:16"]
 notes = "1 Chr 8:14-16: listed among the sons of Beriah (8:16 \"these were the sons of Beriah\")."
 
@@ -553,7 +503,6 @@ name = { en = "Heber", it = "Heber" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:17"]
-importance = "minor"
 sources = ["1 Chr 8:17"]
 notes = "1 Chr 8:17-18: \"the sons of Elpaal\" (Zebadiah, Meshullam, Hizki, Heber, Ishmerai, Izliah, Jobab)."
 
@@ -563,7 +512,6 @@ name = { en = "Hizki", it = "Izchi" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:17"]
-importance = "minor"
 sources = ["1 Chr 8:17"]
 notes = "1 Chr 8:17-18: \"the sons of Elpaal\" (Zebadiah, Meshullam, Hizki, Heber, Ishmerai, Izliah, Jobab)."
 
@@ -573,7 +521,6 @@ name = { en = "Meshullam", it = "Mesullam" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:17"]
-importance = "minor"
 sources = ["1 Chr 8:17"]
 notes = "1 Chr 8:17-18: \"the sons of Elpaal\" (Zebadiah, Meshullam, Hizki, Heber, Ishmerai, Izliah, Jobab)."
 
@@ -583,7 +530,6 @@ name = { en = "Zebadiah", it = "Zebadia" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:17"]
-importance = "minor"
 sources = ["1 Chr 8:17"]
 notes = "1 Chr 8:17-18: \"the sons of Elpaal\" (Zebadiah, Meshullam, Hizki, Heber, Ishmerai, Izliah, Jobab)."
 
@@ -593,7 +539,6 @@ name = { en = "Ishmerai", it = "Ismerai" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:18"]
-importance = "minor"
 sources = ["1 Chr 8:18"]
 notes = "1 Chr 8:17-18: \"the sons of Elpaal\" (Zebadiah, Meshullam, Hizki, Heber, Ishmerai, Izliah, Jobab)."
 
@@ -603,7 +548,6 @@ name = { en = "Izliah", it = "Izlia" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:18"]
-importance = "minor"
 sources = ["1 Chr 8:18"]
 notes = "1 Chr 8:17-18: \"the sons of Elpaal\" (Zebadiah, Meshullam, Hizki, Heber, Ishmerai, Izliah, Jobab)."
 
@@ -613,7 +557,6 @@ name = { en = "Jobab", it = "Iobab" }
 sex = "male"
 parents = ["elpaal"]
 refs = ["1 Chr 8:18"]
-importance = "minor"
 sources = ["1 Chr 8:18"]
 notes = "1 Chr 8:17-18: \"the sons of Elpaal\" (Zebadiah, Meshullam, Hizki, Heber, Ishmerai, Izliah, Jobab)."
 
@@ -623,7 +566,6 @@ name = { en = "Jakim", it = "Iachim" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:19"]
-importance = "minor"
 sources = ["1 Chr 8:19"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -633,7 +575,6 @@ name = { en = "Zabdi", it = "Zabdi" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:19"]
-importance = "minor"
 sources = ["1 Chr 8:19"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -643,7 +584,6 @@ name = { en = "Zichri", it = "Zicri" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:19"]
-importance = "minor"
 sources = ["1 Chr 8:19"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -653,7 +593,6 @@ name = { en = "Eliel", it = "Eliel" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:20"]
-importance = "minor"
 sources = ["1 Chr 8:20"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -663,7 +602,6 @@ name = { en = "Elienai", it = "Elienai" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:20"]
-importance = "minor"
 sources = ["1 Chr 8:20"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -673,7 +611,6 @@ name = { en = "Zillethai", it = "Zilletai" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:20"]
-importance = "minor"
 sources = ["1 Chr 8:20"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -683,7 +620,6 @@ name = { en = "Adaiah", it = "Adaia" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:21"]
-importance = "minor"
 sources = ["1 Chr 8:21"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -693,7 +629,6 @@ name = { en = "Beraiah", it = "Beraia" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:21"]
-importance = "minor"
 sources = ["1 Chr 8:21"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -702,7 +637,6 @@ id = "shimei-father-of-adaiah"
 name = { en = "Shimei", it = "Simei" }
 sex = "male"
 refs = ["1 Chr 8:21"]
-importance = "minor"
 sources = ["1 Chr 8:21"]
 notes = "1 Chr 8:19-21: father of Jakim, Zichri, Zabdi, Elienai, Zillethai, Eliel, Adaiah, Beraiah and Shimrath; the verses name no parent. "
 
@@ -712,7 +646,6 @@ name = { en = "Shimrath", it = "Simrat" }
 sex = "male"
 parents = ["shimei-father-of-adaiah"]
 refs = ["1 Chr 8:21"]
-importance = "minor"
 sources = ["1 Chr 8:21"]
 notes = "1 Chr 8:19-21: listed among the sons of Shimei (8:21 \"all these were the sons of Shimei\")."
 
@@ -722,7 +655,6 @@ name = { en = "Eber", it = "Eber" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:22"]
-importance = "minor"
 sources = ["1 Chr 8:22"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -732,7 +664,6 @@ name = { en = "Eliel", it = "Eliel" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:22"]
-importance = "minor"
 sources = ["1 Chr 8:22"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -742,7 +673,6 @@ name = { en = "Ishpan", it = "Ispan" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:22"]
-importance = "minor"
 sources = ["1 Chr 8:22"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -752,7 +682,6 @@ name = { en = "Abdon", it = "Abdon" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:23"]
-importance = "minor"
 sources = ["1 Chr 8:23"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\"). The checklist id and description took him for a son of Shimei; 8:22-25 gives Abdon with the sons of Shashak, so the id is renamed."
 
@@ -762,7 +691,6 @@ name = { en = "Hanan", it = "Hanan" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:23"]
-importance = "minor"
 sources = ["1 Chr 8:23"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -772,7 +700,6 @@ name = { en = "Zichri", it = "Zicri" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:23"]
-importance = "minor"
 sources = ["1 Chr 8:23"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -782,7 +709,6 @@ name = { en = "Anthothijah", it = "Antotia" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:24"]
-importance = "minor"
 sources = ["1 Chr 8:24"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -792,7 +718,6 @@ name = { en = "Elam", it = "Elam" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:24"]
-importance = "minor"
 sources = ["1 Chr 8:24"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -802,7 +727,6 @@ name = { en = "Hananiah", it = "Hanania" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:24"]
-importance = "minor"
 sources = ["1 Chr 8:24"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -812,7 +736,6 @@ name = { en = "Iphdeiah", it = "Ifdeia" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:25"]
-importance = "minor"
 sources = ["1 Chr 8:25"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -822,7 +745,6 @@ name = { en = "Penuel", it = "Penuel" }
 sex = "male"
 parents = ["shashak"]
 refs = ["1 Chr 8:25"]
-importance = "minor"
 sources = ["1 Chr 8:25"]
 notes = "1 Chr 8:22-25: listed among the sons of Shashak (8:25 \"these were the sons of Shashak\")."
 
@@ -832,7 +754,6 @@ name = { en = "Athaliah", it = "Atalia" }
 sex = "male"
 parents = ["jeroham-benjamite"]
 refs = ["1 Chr 8:26"]
-importance = "minor"
 sources = ["1 Chr 8:26"]
 notes = "1 Chr 8:26-27: listed among the sons of Jeroham (8:27 \"these were the sons of Jeroham\"). A man; not Queen Athaliah."
 
@@ -842,7 +763,6 @@ name = { en = "Shamsherai", it = "Samserai" }
 sex = "male"
 parents = ["jeroham-benjamite"]
 refs = ["1 Chr 8:26"]
-importance = "minor"
 sources = ["1 Chr 8:26"]
 notes = "1 Chr 8:26-27: listed among the sons of Jeroham (8:27 \"these were the sons of Jeroham\")."
 
@@ -852,7 +772,6 @@ name = { en = "Shehariah", it = "Searia" }
 sex = "male"
 parents = ["jeroham-benjamite"]
 refs = ["1 Chr 8:26"]
-importance = "minor"
 sources = ["1 Chr 8:26"]
 notes = "1 Chr 8:26-27: listed among the sons of Jeroham (8:27 \"these were the sons of Jeroham\")."
 
@@ -862,7 +781,6 @@ name = { en = "Elijah", it = "Elia" }
 sex = "male"
 parents = ["jeroham-benjamite"]
 refs = ["1 Chr 8:27"]
-importance = "minor"
 sources = ["1 Chr 8:27"]
 notes = "1 Chr 8:26-27: listed among the sons of Jeroham (8:27 \"these were the sons of Jeroham\")."
 
@@ -872,7 +790,6 @@ name = { en = "Jaareshiah", it = "Iaaresia" }
 sex = "male"
 parents = ["jeroham-benjamite"]
 refs = ["1 Chr 8:27"]
-importance = "minor"
 sources = ["1 Chr 8:27"]
 notes = "1 Chr 8:26-27: listed among the sons of Jeroham (8:27 \"these were the sons of Jeroham\")."
 
@@ -881,7 +798,6 @@ id = "jeroham-benjamite"
 name = { en = "Jeroham", it = "Ieroam" }
 sex = "male"
 refs = ["1 Chr 8:27"]
-importance = "minor"
 sources = ["1 Chr 8:27"]
 notes = "1 Chr 8:26-27 : father of Shamsherai, Shehariah, Athaliah, Jaareshiah, Elijah and Zichri, heads of paternal houses who lived in Jerusalem (8:28); the verse names no parent. "
 
@@ -891,7 +807,6 @@ name = { en = "Zichri", it = "Zicri" }
 sex = "male"
 parents = ["jeroham-benjamite"]
 refs = ["1 Chr 8:27"]
-importance = "minor"
 sources = ["1 Chr 8:27"]
 notes = "1 Chr 8:26-27: listed among the sons of Jeroham (8:27 \"these were the sons of Jeroham\")."
 
@@ -901,7 +816,6 @@ name = { en = "Abishua", it = "Abisua" }
 sex = "male"
 parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 8:4"]
-importance = "minor"
 sources = ["1 Chr 8:4"]
 notes = "1 Chr 8:4: one of the sons of Bela (Abishua, Naaman, Ahoah). No checklist row; in 1 Chr 7:37-8:27. Not Abishua the priest (`abishua`)."
 
@@ -920,6 +834,5 @@ name = { en = "Bezer", it = "Bezer" }
 sex = "male"
 parents = ["zophah"]
 refs = ["1 Chr 7:37"]
-importance = "minor"
 sources = ["1 Chr 7:37"]
 notes = "1 Chr 7:37: first of the six names (Bezer, Hod, Shamma, Shilshah, Ithran, Beera) that follow the sons of Zophah (7:36). No checklist row; in 1 Chr 7:37-8:27."

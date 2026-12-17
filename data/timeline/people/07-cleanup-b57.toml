@@ -13,7 +13,6 @@ sex = "male"
 parents = ["jehohanan-father-of-ishmael"]
 region = "judah"
 refs = ["2 Chr 23:1"]
-importance = "minor"
 tags = ["military", "temple"]
 confidence = "high"
 sources = ["2 Chr 23:1"]
@@ -35,7 +34,6 @@ sex = "male"
 parents = ["amasai-father-of-mahath-hezekiah"]
 region = "judah"
 refs = ["2 Chr 29:12", "2 Chr 31:13"]
-importance = "minor"
 tags = ["levite"]
 sources = ["2 Chr 29:12", "2 Chr 31:13", { cite = "it-2 “Maat”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002845" }]
 notes = "2 Chr 29:12: of the Kohathites, Mahath the son of Amasai, one of the Levites who rose to work when Hezekiah called them together; 2 Chr 31:13 names a Mahath among the ten commissioners who assisted Conaniah and his brother Shimei by order of Hezekiah. it-2 “Maat” (opened), entry 2, says the Levite of the cleansing is “evidently the same” as the commissioner under Conaniah and Shimei, citing 2 Chr 31:12, 13; the wording is qualified, so the identity is probable, not certain, and the two Hezekiah-era appearances are one entry. Not shown to be the Mahath son of Amasai of 1 Chr 6:35 (entry mahath-son-of-amasai), a name in a genealogy of the same family; the two are not merged."
@@ -54,7 +52,6 @@ id = "amasai-father-of-mahath-hezekiah"
 name = { en = "Amasai (father of Mahath)", it = "Amasai" }
 sex = "male"
 refs = ["2 Chr 29:12"]
-importance = "minor"
 sources = ["2 Chr 29:12"]
 notes = "2 Chr 29:12: father of Mahath, a Kohathite Levite in the time of Hezekiah. Not shown to be the Amasai of 1 Chr 6:35 (entry amasai-son-of-elkanah)."
 
@@ -65,7 +62,6 @@ sex = "male"
 parents = ["zimmah-father-of-joah-hezekiah"]
 region = "judah"
 refs = ["2 Chr 29:12"]
-importance = "minor"
 tags = ["levite"]
 sources = ["2 Chr 29:12"]
 notes = "2 Chr 29:12: of the Gershonites, Joah the son of Zimmah and Eden the son of Joah, Levites who rose to work in Hezekiah’s time. Not shown to be the Joah son of Zimmah of 1 Chr 6:21 (entry joah-gershonite-levite), a Gershonite named in a genealogy; the two are not merged."
@@ -84,7 +80,6 @@ id = "zimmah-father-of-joah-hezekiah"
 name = { en = "Zimmah (father of Joah)", it = "Zimma" }
 sex = "male"
 refs = ["2 Chr 29:12"]
-importance = "minor"
 sources = ["2 Chr 29:12"]
 notes = "2 Chr 29:12: father of Joah, a Gershonite Levite in the time of Hezekiah. Not shown to be the Zimmah of 1 Chr 6:20 (entry zimmah)."
 
@@ -95,7 +90,6 @@ sex = "male"
 parents = ["ur-father-of-eliphal"]
 region = "judah"
 refs = ["1 Chr 11:35"]
-importance = "minor"
 tags = ["military"]
 sources = ["1 Chr 11:35", { cite = "it-1 “Elifal”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001312" }]
 notes = "1 Chr 11:35: Eliphal the son of Ur, named among the mighty warriors of David’s military forces (11:26). Possibly Eliphelet son of Ahasbai (entry eliphelet-son-of-ahasbai, 2 Sam 23:34) in the parallel list: it-1 “Elifal” (opened) says Eliphal “could be” that Eliphelet. The father differs (Ur / Ahasbai), so the entries are not merged."
@@ -107,7 +101,6 @@ sex = "male"
 parents = ["ezbai"]
 region = "judah"
 refs = ["1 Chr 11:37"]
-importance = "minor"
 tags = ["military"]
 sources = ["1 Chr 11:37", { cite = "it-2 “Naarai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003153" }]
 notes = "1 Chr 11:37: Naarai the son of Ezbai, named among the mighty warriors of David’s military forces (11:26). Possibly Paarai the Arbite (entry paarai, 2 Sam 23:35) in the parallel list: it-2 “Naarai” (opened) says he “may be identical” with Paarai in what seems to be a parallel list (1 Chr 11:37 “Hezro … Naarai”, 2 Sam 23:35 “Hezro … Paarai”). The wording is tentative, so the entries are not merged."

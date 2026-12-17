@@ -52,7 +52,6 @@ sex = "male"
 parents = ["moses", "zipporah"]
 region = "midian"
 refs = ["Ex 2:22", "Ex 18:3-5"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 2:22", "Ex 18:1-5", "Ex 4:20"]
 notes = "Born in Midian (Ex 2:22). Zipporah is the mother (Ex 18:2-3). The year of birth is not stated."
@@ -73,7 +72,6 @@ sex = "male"
 parents = ["moses", "zipporah"]
 region = "midian"
 refs = ["Ex 18:4", "Ex 18:3-5"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 18:4", "Ex 18:1-5", "Ex 4:20"]
 notes = "Named in Ex 18:4 as the second son of Moses; he was among the sons Moses took back toward Egypt (Ex 4:20). Zipporah is the mother (Ex 18:2-3). The year of birth is not stated."
@@ -135,7 +133,6 @@ sex = "male"
 parents = ["hur-firstborn-of-ephrathah"]
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of Bezalel, who worked on the tabernacle in 1513-1512 BCE (Ex 31:2; 40:17). Only an upper bound: no source dates this person’s birth, and the verses do not say whether he was alive then." }
 refs = ["Ex 31:2", "1 Chr 2:20", "1 Chr 2:19-20"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 31:2", "1 Chr 2:20", "1 Chr 2:19-20"]
 notes = "Father of Bezalel, son of Hur of Judah (Ex 31:2; 1 Chr 2:20). 1 Chr 2:19-20: “she bore Hur” and “Hur became father to Uri”, so Uri links to Hur son of Caleb (entry hur-firstborn-of-ephrathah); whether that Hur is Moses’ companion (entry hur-friend-of-moses) is a probable identification (it-1 “Hur”), not a certainty. Sinai belongs to Bezalel’s work (Ex 31:2), not to Uri."
@@ -176,7 +173,6 @@ name = { en = "Ahisamach", it = "Aisamac" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of Oholiab, who worked on the tabernacle in 1513-1512 BCE (Ex 31:6; 40:17). Only an upper bound: no source dates this person’s birth." }
 refs = ["Ex 31:6"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 31:6"]
 notes = "Of Dan; father of Oholiab (Ex 31:6). Named only in that line."
@@ -187,7 +183,6 @@ name = { en = "Nun", it = "Nun" }
 sex = "male"
 born = { year = "before 1513 BCE", confidence = "low", notes = "Father of Joshua, who already fought Amalek in 1513 BCE (Ex 17:9-13; entry amalek-defeated-at-rephidim). Only an upper bound: no source dates this person’s birth." }
 refs = ["Ex 33:11", "Num 13:8", "1 Chr 7:26-27"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 33:11", "Num 13:8", "Num 13:16", "1 Chr 7:26-27"]
 parents = ["elishama-son-of-ammihud"]
@@ -199,7 +194,6 @@ name = { en = "Dibri", it = "Dibri" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of Shelomith, who was in the camp at Sinai (Lev 24:11) before the departure in 1512 BCE (Num 10:11). Only an upper bound: no source dates this person’s birth." }
 refs = ["Lev 24:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Lev 24:11"]
 notes = "Of the tribe of Dan; father of Shelomith (Lev 24:11). Named only there."
@@ -211,7 +205,6 @@ sex = "female"
 parents = ["dibri"]
 region = "sinai"
 refs = ["Lev 24:10-11"]
-importance = "minor"
 confidence = "high"
 sources = ["Lev 24:10-11"]
 notes = "Of Dan, daughter of Dibri; her son, by an Egyptian father, blasphemed the Name in the camp and was brought to Moses (Lev 24:10-11)."
@@ -232,7 +225,6 @@ sex = "male"
 roles = ["prophet"]
 region = "sinai"
 refs = ["Num 11:26-29"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 11:26-29"]
 notes = "One of the elders whose names had been written down; he stayed in the camp and began to behave as a prophet when the spirit rested on him (Num 11:26-29). Paired with Medad in the same verse."
@@ -253,7 +245,6 @@ sex = "male"
 roles = ["prophet"]
 region = "sinai"
 refs = ["Num 11:26-29"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 11:26-29"]
 notes = "One of the elders whose names had been written down; he stayed in the camp and began to behave as a prophet when the spirit rested on him (Num 11:26-29). Paired with Eldad in the same verse."
@@ -274,7 +265,6 @@ sex = "male"
 parents = ["zaccur-father-of-shammua"]
 region = "sinai"
 refs = ["Num 13:4"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:4", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Reuben (Num 13:4). "
@@ -294,7 +284,6 @@ name = { en = "Zaccur", it = "Zaccur" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:4; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:4"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:4"]
 notes = "Named only as the father of the spy Shammua (Num 13:4)."
@@ -306,7 +295,6 @@ sex = "male"
 parents = ["hori-father-of-shaphat"]
 region = "sinai"
 refs = ["Num 13:5"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:5", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Simeon (Num 13:5). "
@@ -326,7 +314,6 @@ name = { en = "Hori", it = "Ori" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:5; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:5"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:5"]
 notes = "Named only as the father of the spy Shaphat (Num 13:5)."
@@ -337,7 +324,6 @@ name = { en = "Jephunneh", it = "Iefunne" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:6; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:6"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:6"]
 notes = "Named only as the father of the spy Caleb (caleb-son-of-jephunneh) (Num 13:6)."
@@ -348,7 +334,6 @@ name = { en = "Igal", it = "Igal" }
 sex = "male"
 region = "sinai"
 refs = ["Num 13:7"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:7", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Issachar (Num 13:7). His father is called Joseph; this is not the patriarch (the tribe is Issachar), and no separate entry is made for the father, so no parent link is written."
@@ -369,7 +354,6 @@ sex = "male"
 parents = ["raphu"]
 region = "sinai"
 refs = ["Num 13:9"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:9", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Benjamin (Num 13:9). "
@@ -389,7 +373,6 @@ name = { en = "Raphu", it = "Rafu" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:9; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:9"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:9"]
 notes = "Named only as the father of the spy Palti (Num 13:9)."
@@ -401,7 +384,6 @@ sex = "male"
 parents = ["sodi"]
 region = "sinai"
 refs = ["Num 13:10"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:10", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Zebulun (Num 13:10). "
@@ -421,7 +403,6 @@ name = { en = "Sodi", it = "Sodi" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:10; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:10"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:10"]
 notes = "Named only as the father of the spy Gaddiel (Num 13:10)."
@@ -433,7 +414,6 @@ sex = "male"
 parents = ["susi"]
 region = "sinai"
 refs = ["Num 13:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:11", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Manasseh (Num 13:11). The verse puts him under the tribe of Joseph, for Manasseh."
@@ -453,7 +433,6 @@ name = { en = "Susi", it = "Susi" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:11; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:11"]
 notes = "Named only as the father of the spy Gaddi (Num 13:11)."
@@ -465,7 +444,6 @@ sex = "male"
 parents = ["gemalli"]
 region = "sinai"
 refs = ["Num 13:12"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:12", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Dan (Num 13:12). "
@@ -485,7 +463,6 @@ name = { en = "Gemalli", it = "Ghemalli" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:12; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:12"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:12"]
 notes = "Named only as the father of the spy Ammiel (Num 13:12)."
@@ -497,7 +474,6 @@ sex = "male"
 parents = ["michael-father-of-sethur"]
 region = "sinai"
 refs = ["Num 13:13"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:13", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Asher (Num 13:13). "
@@ -517,7 +493,6 @@ name = { en = "Michael", it = "Michele" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:13; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:13"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:13"]
 notes = "Named only as the father of the spy Sethur (Num 13:13)."
@@ -529,7 +504,6 @@ sex = "male"
 parents = ["vophsi"]
 region = "sinai"
 refs = ["Num 13:14"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:14", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Naphtali (Num 13:14). "
@@ -549,7 +523,6 @@ name = { en = "Vophsi", it = "Vofsi" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:14; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:14"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:14"]
 notes = "Named only as the father of the spy Nahbi (Num 13:14)."
@@ -561,7 +534,6 @@ sex = "male"
 parents = ["machi"]
 region = "sinai"
 refs = ["Num 13:15"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:15", "Num 13:1-3"]
 notes = "One of the twelve chieftains sent to spy out Canaan, for the tribe of Gad (Num 13:15). "
@@ -581,7 +553,6 @@ name = { en = "Machi", it = "Machi" }
 sex = "male"
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of a spy sent out c. 1512 BCE (Num 13:15; entry twelve-spies-sent-into-canaan). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 13:15"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:15"]
 notes = "Named only as the father of the spy Geuel (Num 13:15)."
@@ -594,7 +565,6 @@ ancestors = [{ person = "anak", kind = "blood", refs = "Josh 15:14" }]
 region = "judah"
 refs = ["Num 13:22", "Josh 15:14"]
 tags = ["anakim"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:22", "Josh 15:13-14", "Judg 1:10"]
 notes = "One of the Anakim living at Hebron when the spies came (Num 13:22); Josh 15:14 calls the three sons (descendants) of Anak. "
@@ -616,7 +586,6 @@ ancestors = [{ person = "anak", kind = "blood", refs = "Josh 15:14" }]
 region = "judah"
 refs = ["Num 13:22", "Josh 15:14"]
 tags = ["anakim"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:22", "Josh 15:13-14", "Judg 1:10"]
 notes = "One of the Anakim living at Hebron when the spies came (Num 13:22); Josh 15:14 calls the three sons (descendants) of Anak. The id has no father suffix: the verse says descendant, not son."
@@ -638,7 +607,6 @@ ancestors = [{ person = "anak", kind = "blood", refs = "Josh 15:14" }]
 region = "judah"
 refs = ["Num 13:22", "Josh 15:14"]
 tags = ["anakim"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:22", "Josh 15:13-14", "Judg 1:10"]
 notes = "One of the Anakim living at Hebron when the spies came (Num 13:22); Josh 15:14 calls the three sons (descendants) of Anak. "
@@ -661,7 +629,6 @@ born = { year = "before 1512 BCE", confidence = "low", notes = "Ancestor of Anak
 region = "judah"
 refs = ["Num 13:33", "Josh 15:13"]
 tags = ["anakim"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 13:33", "Josh 15:13-14"]
 notes = "Forefather of the Anakim; his father was Arba (Josh 15:13). The spies called the Anakim the sons of Anak (Num 13:33)."
@@ -713,7 +680,6 @@ sex = "male"
 parents = ["pallu"]
 born = { year = "before 1474 BCE", confidence = "low", notes = "Father of Dathan and Abiram, who rebelled between 1512 and 1474 BCE (entry korah-rebellion). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 26:8-9"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:8-9", "Num 16:1"]
 notes = "Of Reuben, son of Pallu; father of Dathan, Abiram and Nemuel (Num 26:8-9)."
@@ -734,7 +700,6 @@ sex = "male"
 parents = ["peleth-father-of-on"]
 region = "sinai"
 refs = ["Num 16:1"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 16:1-3"]
 notes = "Of Reuben, son of Peleth; joined Korah, Dathan and Abiram against Moses (Num 16:1-3). Named only in Num 16:1; the later account in Num 26 does not name him."
@@ -754,7 +719,6 @@ name = { en = "Peleth", it = "Pelet" }
 sex = "male"
 born = { year = "before 1474 BCE", confidence = "low", notes = "Father of On, who joined the rebellion between 1512 and 1474 BCE (entry korah-rebellion). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 16:1"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 16:1"]
 notes = "Of Reuben; father of On (Num 16:1)."
@@ -765,7 +729,6 @@ name = { en = "Zippor", it = "Zippor" }
 sex = "male"
 born = { year = "before 1474 BCE", confidence = "low", notes = "Father of Balak, who was king when Balaam was summoned (entry balaam-and-balak, window 1474-1473 BCE). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 22:2"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 22:2", "Num 22:4"]
 notes = "Father of Balak, king of Moab (Num 22:2,4). Named only as his father."
@@ -776,7 +739,6 @@ name = { en = "Beor", it = "Beor" }
 sex = "male"
 born = { year = "before 1474 BCE", confidence = "low", notes = "Father of Balaam, summoned in the window 1474-1473 BCE (entry balaam-and-balak). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 22:5", "Deut 23:4"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 22:5", "Deut 23:4", "Josh 13:22"]
 notes = "Father of Balaam of Pethor (Num 22:5; Deut 23:4)."
@@ -787,7 +749,6 @@ name = { en = "Salu", it = "Salu" }
 sex = "male"
 born = { year = "before 1474 BCE", confidence = "low", notes = "Father of Zimri, put to death in the window 1474-1473 BCE (Num 25). Only an upper bound: no source dates this person’s birth." }
 refs = ["Num 25:14"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 25:14"]
 notes = "Of Simeon; father of Zimri, the Israelite put to death with Cozbi (Num 25:14)."
@@ -839,7 +800,6 @@ sex = "male"
 born = { year = "before 1474 BCE", confidence = "low", notes = "Father of Cozbi, put to death in the window 1474-1473 BCE (Num 25). Only an upper bound: no source dates this person’s birth." }
 region = "midian"
 refs = ["Num 25:15", "Num 31:8", "Josh 13:21"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 25:15", "Num 31:8", "Josh 13:21", { cite = "it-2 “Zur”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004771" }]
 notes = "Leader of the clans of a paternal house in Midian; father of Cozbi (Num 25:15). Num 31:8 names a Zur among the five kings of Midian killed later in the war of Num 31, and Josh 13:21 calls him a chieftain of Midian and vassal of Sihon. it-2 “Zur” (opened) identifies the father of Cozbi with this king, who was killed when Israel punished Midian; so one entry holds both scenes, the war being a separate attested scene (1474-1473 BCE)."
@@ -868,7 +828,6 @@ sex = "male"
 roles = ["ruler"]
 region = "midian"
 refs = ["Num 31:8", "Josh 13:21"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 31:8", "Josh 13:21"]
 notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8); Josh 13:21 calls them Midianite chieftains, vassals of Sihon."
@@ -889,7 +848,6 @@ sex = "male"
 roles = ["ruler"]
 region = "midian"
 refs = ["Num 31:8", "Josh 13:21"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 31:8", "Josh 13:21"]
 notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). Not the Hur who helped Moses (entry hur-friend-of-moses): the name is the same in the NWT, the id carries the distinction."

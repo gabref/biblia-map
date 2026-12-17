@@ -17,7 +17,6 @@ name = { en = "Jeiel (father of Gibeon)", it = "Ieiel" }
 sex = "male"
 spouses = ["maacah-wife-of-jeiel"]
 refs = ["1 Chr 8:29", "1 Chr 9:35"]
-importance = "minor"
 sources = ["1 Chr 8:29", "1 Chr 9:35", { cite = "it-1 “Abiel”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000034" }]
 notes = "1 Chr 8:29 and 9:35: the father of Gibeon, a Benjamite who lived in Gibeon; the verses give no father for him. His wife was Maacah. it-1 “Abiel”, no. 1 says there is “reason to believe” that Abiel (1 Sam 9:1; 14:51; entry abiel) is called Jeiel in Chronicles, so he is probably the father of Ner and Kish; the verses do not say so, so the entries are kept apart."
 
@@ -27,7 +26,6 @@ name = { en = "Maacah (wife of Jeiel)", it = "Maaca" }
 sex = "female"
 spouses = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:29", "1 Chr 9:35"]
-importance = "minor"
 sources = ["1 Chr 8:29", "1 Chr 9:35"]
 notes = "1 Chr 8:29 and 9:35: the wife of Jeiel, the father of Gibeon."
 
@@ -37,7 +35,6 @@ name = { en = "Abdon (son of Jeiel)", it = "Abdon" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:30", "1 Chr 9:36"]
-importance = "minor"
 sources = ["1 Chr 8:30", "1 Chr 9:36"]
 notes = "1 Chr 8:30 and 9:36: the firstborn of Jeiel. The verses do not say whether Maacah was his mother, so only Jeiel is given as parent."
 
@@ -47,7 +44,6 @@ name = { en = "Zur (son of Jeiel)", it = "Zur" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:30", "1 Chr 9:36"]
-importance = "minor"
 sources = ["1 Chr 8:30", "1 Chr 9:36"]
 notes = "1 Chr 8:30 and 9:36: a son of Jeiel, listed after Abdon the firstborn."
 
@@ -57,7 +53,6 @@ name = { en = "Kish (son of Jeiel)", it = "Chis" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:30", "1 Chr 9:36"]
-importance = "minor"
 sources = ["1 Chr 8:30", "1 Chr 9:36"]
 notes = "1 Chr 8:30 and 9:36: a son of Jeiel. Not the same man as Kish the father of Saul (1 Chr 8:33), whose father the verses call Ner; this Kish is Ner’s brother (it-1 “Chis”, no. 2)."
 
@@ -67,7 +62,6 @@ name = { en = "Baal (son of Jeiel)", it = "Baal" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:30", "1 Chr 9:36"]
-importance = "minor"
 sources = ["1 Chr 8:30", "1 Chr 9:36"]
 notes = "1 Chr 8:30 and 9:36: a son of Jeiel."
 
@@ -77,7 +71,6 @@ name = { en = "Nadab (son of Jeiel)", it = "Nadab" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:30", "1 Chr 9:36"]
-importance = "minor"
 sources = ["1 Chr 8:30", "1 Chr 9:36"]
 notes = "1 Chr 8:30 and 9:36: a son of Jeiel."
 
@@ -87,7 +80,6 @@ name = { en = "Gedor (son of Jeiel)", it = "Ghedor" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:31", "1 Chr 9:37"]
-importance = "minor"
 sources = ["1 Chr 8:31", "1 Chr 9:37"]
 notes = "1 Chr 8:31 and 9:37: a son of Jeiel."
 
@@ -97,7 +89,6 @@ name = { en = "Ahio (son of Jeiel)", it = "Ahio" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:31", "1 Chr 9:37"]
-importance = "minor"
 sources = ["1 Chr 8:31", "1 Chr 9:37"]
 notes = "1 Chr 8:31 and 9:37: a son of Jeiel."
 
@@ -108,7 +99,6 @@ sex = "male"
 aliases = ["Zechariah", "Zaccaria"]
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:31", "1 Chr 9:37"]
-importance = "minor"
 tags = ["benjamite"]
 sources = ["1 Chr 8:31", "1 Chr 9:37"]
 notes = "1 Chr 8:31 calls him Zecher and 1 Chr 9:37 Zechariah (Italian Zaccaria); the two lists put him in the same place among the sons of Jeiel the father of Gibeon, so he is one man with two spellings. The entry zechariah-son-of-jeiel was merged into this one."
@@ -119,7 +109,6 @@ name = { en = "Mikloth (son of Jeiel)", it = "Miclot" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:32", "1 Chr 9:37"]
-importance = "minor"
 sources = ["1 Chr 8:32", "1 Chr 9:37"]
 notes = "1 Chr 9:37 lists him last among Jeiel's sons; 1 Chr 8:32 names him as father of Shimeah. Not the Mikloth of 1 Chr 27:4."
 
@@ -129,7 +118,6 @@ name = { en = "Shimeah (Shimeam, son of Mikloth)", it = "Simea" }
 sex = "male"
 parents = ["mikloth-son-of-jeiel"]
 refs = ["1 Chr 8:32", "1 Chr 9:38"]
-importance = "minor"
 sources = ["1 Chr 8:32", "1 Chr 9:38"]
 notes = "1 Chr 8:32 calls him Shimeah and 1 Chr 9:38 Shimeam (Italian Simeam); Mikloth became his father. 1 Chr 8:32 adds that they all lived near their brothers in Jerusalem."
 
@@ -139,7 +127,6 @@ name = { en = "Abinadab (son of Saul)", it = "Abinadab" }
 sex = "male"
 parents = ["saul"]
 refs = ["1 Chr 8:33", "1 Chr 9:39", "1 Sam 31:2-6", "1 Chr 10:2-6"]
-importance = "minor"
 sources = ["1 Chr 8:33", "1 Chr 9:39", "1 Sam 31:2", "1 Chr 10:2"]
 notes = "1 Chr 8:33 and 9:39: one of the sons of Saul, with Jonathan, Malchi-shua and Eshbaal. 1 Sam 31:2 tells that the Philistines killed him with Jonathan and Malchi-shua at Gilboa."
 
@@ -158,7 +145,6 @@ name = { en = "Pithon", it = "Piton" }
 sex = "male"
 parents = ["mica-son-of-merib-baal"]
 refs = ["1 Chr 8:35", "1 Chr 9:41"]
-importance = "minor"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal."
 
@@ -177,7 +163,6 @@ name = { en = "Melech (son of Micah)", it = "Melec" }
 sex = "male"
 parents = ["mica-son-of-merib-baal"]
 refs = ["1 Chr 8:35", "1 Chr 9:41"]
-importance = "minor"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal."
 
@@ -196,7 +181,6 @@ name = { en = "Tarea (Tahrea)", it = "Tarea" }
 sex = "male"
 parents = ["mica-son-of-merib-baal"]
 refs = ["1 Chr 8:35", "1 Chr 9:41"]
-importance = "minor"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 spells the name Tarea and 1 Chr 9:41 Tahrea; a son of Micah, the son of Merib-baal."
 
@@ -215,7 +199,6 @@ name = { en = "Ahaz (son of Micah)", it = "Acaz" }
 sex = "male"
 parents = ["mica-son-of-merib-baal"]
 refs = ["1 Chr 8:35", "1 Chr 9:41"]
-importance = "minor"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal, and father of Jehoaddah. Not the king Ahaz of Judah."
 
@@ -234,7 +217,6 @@ name = { en = "Jehoaddah (Jarah, son of Ahaz)", it = "Ieoadda" }
 sex = "male"
 parents = ["ahaz-son-of-micah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
-importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 calls him Jehoaddah and 1 Chr 9:42 Jarah (Italian Iara); the two lists put him in the same place, so he is taken as one man with two spellings. Father of Alemeth, Azmaveth and Zimri."
 
@@ -254,7 +236,6 @@ sex = "male"
 born = { between = ["1040 BCE", "880 BCE"], confidence = "low", sources = ["1 Chr 8:36", "1 Chr 9:42"], notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
-importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah)."
 
@@ -265,7 +246,6 @@ sex = "male"
 born = { between = ["1040 BCE", "880 BCE"], confidence = "low", sources = ["1 Chr 8:36", "1 Chr 9:42"], notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
-importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah)."
 
@@ -276,7 +256,6 @@ sex = "male"
 born = { between = ["1040 BCE", "880 BCE"], confidence = "low", sources = ["1 Chr 8:36", "1 Chr 9:42"], notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
-importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah) and father of Moza. Not king Zimri of Israel."
 
@@ -287,7 +266,6 @@ sex = "male"
 born = { between = ["1030 BCE", "830 BCE"], confidence = "low", sources = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"], notes = "Estimated: 5 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["zimri-son-of-jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
-importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
 notes = "1 Chr 8:36-37 and 9:42-43: Zimri became father to Moza, and Moza to Binea. Not the Moza of 1 Chr 2:46."
 
@@ -298,7 +276,6 @@ sex = "male"
 born = { between = ["1020 BCE", "780 BCE"], confidence = "low", sources = ["1 Chr 8:37", "1 Chr 9:43"], notes = "Estimated: 6 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["moza-son-of-zimri"]
 refs = ["1 Chr 8:37", "1 Chr 9:43"]
-importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "1 Chr 8:37 and 9:43: a son of Moza."
 
@@ -308,7 +285,6 @@ name = { en = "Raphah (Rephaiah, son of Binea)", it = "Rafa" }
 sex = "male"
 parents = ["binea"]
 refs = ["1 Chr 8:37", "1 Chr 9:43"]
-importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "1 Chr 8:37 calls him Raphah and 1 Chr 9:43 Rephaiah (Italian Refaia), in the same place of the line, so he is taken as one man with two spellings; he is Binea's son."
 
@@ -318,7 +294,6 @@ name = { en = "Eleasah (son of Raphah)", it = "Eleasa" }
 sex = "male"
 parents = ["raphah"]
 refs = ["1 Chr 8:37", "1 Chr 9:43"]
-importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "1 Chr 8:37 and 9:43: the son of Raphah (Rephaiah) and father of Azel. Not the Eleasah of 1 Chr 2:39."
 
@@ -328,7 +303,6 @@ name = { en = "Azel (son of Eleasah)", it = "Azel" }
 sex = "male"
 parents = ["eleasah-son-of-raphah"]
 refs = ["1 Chr 8:37", "1 Chr 8:38", "1 Chr 9:43", "1 Chr 9:44"]
-importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 8:38", "1 Chr 9:43", "1 Chr 9:44"]
 notes = "1 Chr 8:37-38 and 9:43-44: the son of Eleasah, with six sons."
 
@@ -338,7 +312,6 @@ name = { en = "Azrikam (son of Azel)", it = "Azricam" }
 sex = "male"
 parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
-importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
 notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 
@@ -348,7 +321,6 @@ name = { en = "Bocheru (son of Azel)", it = "Bocheru" }
 sex = "male"
 parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
-importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
 notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 
@@ -358,7 +330,6 @@ name = { en = "Ishmael (son of Azel)", it = "Ismaele" }
 sex = "male"
 parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
-importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
 notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 
@@ -368,7 +339,6 @@ name = { en = "Sheariah (son of Azel)", it = "Searia" }
 sex = "male"
 parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
-importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
 notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 
@@ -378,7 +348,6 @@ name = { en = "Obadiah (son of Azel)", it = "Abdia" }
 sex = "male"
 parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
-importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
 notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 
@@ -388,7 +357,6 @@ name = { en = "Hanan (son of Azel)", it = "Hanan" }
 sex = "male"
 parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
-importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
 notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 
@@ -398,7 +366,6 @@ name = { en = "Eshek", it = "Esec" }
 sex = "male"
 ancestors = [{ person = "saul", refs = "1 Chr 8:33-39" }]
 refs = ["1 Chr 8:39"]
-importance = "minor"
 sources = ["1 Chr 8:39"]
 notes = "1 Chr 8:39: a brother of Azel; the verse gives no father for either. 1 Chr 8:33-39 traces Saul’s line down to “Azel his son” and then names “his brother Eshek”, so he is linked to Saul as a descendant (ancestors), with no direct father asserted."
 
@@ -408,7 +375,6 @@ name = { en = "Ulam (son of Eshek)", it = "Ulam" }
 sex = "male"
 parents = ["eshek"]
 refs = ["1 Chr 8:39", "1 Chr 8:40"]
-importance = "minor"
 sources = ["1 Chr 8:39", "1 Chr 8:40"]
 notes = "1 Chr 8:39: the firstborn of Eshek. 1 Chr 8:40: his sons were mighty warriors and archers, with 150 sons and grandsons; they are not named."
 
@@ -418,7 +384,6 @@ name = { en = "Jeush (son of Eshek)", it = "Ieus" }
 sex = "male"
 parents = ["eshek"]
 refs = ["1 Chr 8:39"]
-importance = "minor"
 sources = ["1 Chr 8:39"]
 notes = "1 Chr 8:39: the second son of Eshek."
 
@@ -428,7 +393,6 @@ name = { en = "Eliphelet (son of Eshek)", it = "Elifelet" }
 sex = "male"
 parents = ["eshek"]
 refs = ["1 Chr 8:39"]
-importance = "minor"
 sources = ["1 Chr 8:39"]
 notes = "1 Chr 8:39: the third son of Eshek."
 
@@ -438,7 +402,6 @@ name = { en = "Bani (of the descendants of Perez)", it = "Bani" }
 sex = "male"
 ancestors = [{ person = "perez", refs = "1 Chr 9:4" }]
 refs = ["1 Chr 9:4"]
-importance = "minor"
 sources = ["1 Chr 9:4"]
 notes = "1 Chr 9:4: the forefather of Imri, of the descendants of Perez. Not the Bani of 1 Chr 6:46 (a Levite)."
 
@@ -457,7 +420,6 @@ name = { en = "Imri (son of Bani)", it = "Imri" }
 sex = "male"
 parents = ["bani-father-of-imri"]
 refs = ["1 Chr 9:4"]
-importance = "minor"
 sources = ["1 Chr 9:4"]
 notes = "1 Chr 9:4: Imri son of Bani, father of Omri."
 
@@ -476,7 +438,6 @@ name = { en = "Omri (son of Imri)", it = "Omri" }
 sex = "male"
 parents = ["imri-son-of-bani"]
 refs = ["1 Chr 9:4"]
-importance = "minor"
 sources = ["1 Chr 9:4"]
 notes = "1 Chr 9:4: Omri son of Imri, father of Ammihud. Renamed from the checklist id omri-father-of-imri, which reverses the verse. Not king Omri of Israel."
 
@@ -495,7 +456,6 @@ name = { en = "Ammihud (father of Uthai)", it = "Ammiud" }
 sex = "male"
 parents = ["omri-son-of-imri"]
 refs = ["1 Chr 9:4"]
-importance = "minor"
 sources = ["1 Chr 9:4"]
 notes = "1 Chr 9:4: Ammihud son of Omri, father of Uthai."
 
@@ -514,7 +474,6 @@ name = { en = "Uthai (son of Ammihud)", it = "Utai" }
 sex = "male"
 parents = ["ammihud-father-of-uthai"]
 refs = ["1 Chr 9:3", "1 Chr 9:4"]
-importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:3", "1 Chr 9:4"]
 notes = "1 Chr 9:3-4: among the descendants of Judah who settled in Jerusalem. Uthai son of Ammihud son of Omri son of Imri son of Bani, of the descendants of Perez. The Neh 11 list names a different line (Athaiah, Neh 11:4); no verse says they are one man. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -525,7 +484,6 @@ name = { en = "Asaiah (firstborn of the Shilonites)", it = "Asaia" }
 sex = "male"
 ancestors = [{ person = "shelah-son-of-judah", refs = "1 Chr 9:5" }]
 refs = ["1 Chr 9:3", "1 Chr 9:5"]
-importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:3", "1 Chr 9:5"]
 notes = "1 Chr 9:5: the firstborn of the Shilonites, who settled in Jerusalem with his sons. The Shilonites are Shelah's line (Num 26:20 names the clan); only the clan is stated here. Not the Levite Asaiah of 1 Chr 6:30 (no verse ties them). No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -536,7 +494,6 @@ name = { en = "Jeuel (of the sons of Zerah)", it = "Ieuel" }
 sex = "male"
 ancestors = [{ person = "zerah-son-of-judah", refs = "1 Chr 9:6" }]
 refs = ["1 Chr 9:3", "1 Chr 9:6"]
-importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:3", "1 Chr 9:6"]
 notes = "1 Chr 9:6: of the sons of Zerah, settled in Jerusalem with 690 of his brothers. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -547,7 +504,6 @@ name = { en = "Hassenuah (of Benjamin)", it = "Assenua" }
 sex = "male"
 ancestors = [{ person = "benjamin", refs = "1 Chr 9:7" }]
 refs = ["1 Chr 9:7", "Neh 11:9"]
-importance = "minor"
 sources = ["1 Chr 9:7", "Neh 11:9"]
 notes = "1 Chr 9:7: the forefather of Sallu's line, of the descendants of Benjamin. Neh 11:9 names Judah son of Hassenuah."
 
@@ -566,7 +522,6 @@ name = { en = "Hodaviah (son of Hassenuah)", it = "Odavia" }
 sex = "male"
 parents = ["hassenuah"]
 refs = ["1 Chr 9:7"]
-importance = "minor"
 sources = ["1 Chr 9:7"]
 notes = "1 Chr 9:7: Hodaviah son of Hassenuah, father of Meshullam. Renamed from the checklist id hodaviah-father-of-hassenuah, which reverses the verse."
 
@@ -585,7 +540,6 @@ name = { en = "Meshullam (father of Sallu)", it = "Mesullam" }
 sex = "male"
 parents = ["hodaviah-son-of-hassenuah"]
 refs = ["1 Chr 9:7"]
-importance = "minor"
 sources = ["1 Chr 9:7"]
 notes = "1 Chr 9:7: Meshullam son of Hodaviah, father of Sallu. Neh 11:7 calls Sallu's father Meshullam son of Joed: the two lines differ in the earlier names (Hodaviah in 9:7, Joed in Neh 11:7). Sallu is the same man in both lists and the entry sallu links to this Meshullam, so Meshullam is probably the same father, with the differing earlier names left unresolved (it-2 “Mesullam” was not opened)."
 
@@ -604,7 +558,6 @@ name = { en = "Jeroham (father of Ibneiah, Benjamin)", it = "Ieroam" }
 sex = "male"
 ancestors = [{ person = "benjamin", refs = "1 Chr 9:7" }]
 refs = ["1 Chr 9:8"]
-importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: named only as the father of Ibneiah. Not in the checklist; added because the verse links Ibneiah to him. Not the priest Jeroham of 1 Chr 9:12."
 
@@ -623,7 +576,6 @@ name = { en = "Ibneiah (son of Jeroham)", it = "Ibneia" }
 sex = "male"
 parents = ["jeroham-father-of-ibneiah"]
 refs = ["1 Chr 9:7", "1 Chr 9:8"]
-importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:7", "1 Chr 9:8"]
 notes = "1 Chr 9:8: Ibneiah son of Jeroham, of the Benjamites who settled in Jerusalem. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -634,7 +586,6 @@ name = { en = "Michri", it = "Micri" }
 sex = "male"
 ancestors = [{ person = "benjamin", refs = "1 Chr 9:7" }]
 refs = ["1 Chr 9:8"]
-importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: the father of Uzzi, of Benjamin."
 
@@ -653,7 +604,6 @@ name = { en = "Uzzi (father of Elah)", it = "Uzzi" }
 sex = "male"
 parents = ["michri"]
 refs = ["1 Chr 9:8"]
-importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: Uzzi son of Michri, father of Elah."
 
@@ -672,7 +622,6 @@ name = { en = "Elah (son of Uzzi)", it = "Ela" }
 sex = "male"
 parents = ["uzzi-father-of-elah"]
 refs = ["1 Chr 9:7", "1 Chr 9:8"]
-importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:7", "1 Chr 9:8"]
 notes = "1 Chr 9:8: Elah son of Uzzi son of Michri, of the Benjamites who settled in Jerusalem. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -683,7 +632,6 @@ name = { en = "Ibnijah", it = "Ibnia" }
 sex = "male"
 ancestors = [{ person = "benjamin", refs = "1 Chr 9:7" }]
 refs = ["1 Chr 9:8"]
-importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: the father of Reuel, of Benjamin."
 
@@ -702,7 +650,6 @@ name = { en = "Reuel (father of Shephatiah)", it = "Reuel" }
 sex = "male"
 parents = ["ibnijah"]
 refs = ["1 Chr 9:8"]
-importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: Reuel son of Ibnijah, father of Shephatiah. Not Reuel the Midianite priest."
 
@@ -721,7 +668,6 @@ name = { en = "Shephatiah (son of Reuel)", it = "Sefatia" }
 sex = "male"
 parents = ["reuel-father-of-shephatiah"]
 refs = ["1 Chr 9:8"]
-importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: Shephatiah son of Reuel, father of Meshullam."
 
@@ -740,7 +686,6 @@ name = { en = "Meshullam (son of Shephatiah)", it = "Mesullam" }
 sex = "male"
 parents = ["shephatiah-son-of-reuel"]
 refs = ["1 Chr 9:7", "1 Chr 9:8"]
-importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:7", "1 Chr 9:8"]
 notes = "1 Chr 9:8: Meshullam son of Shephatiah son of Reuel son of Ibnijah, of the Benjamites who settled in Jerusalem. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -751,7 +696,6 @@ name = { en = "Jehoiarib (priest)", it = "Ieoiarib" }
 sex = "male"
 roles = ["priest"]
 refs = ["1 Chr 9:10"]
-importance = "minor"
 tags = ["jerusalem-resident", "priest"]
 sources = ["1 Chr 9:10"]
 notes = "1 Chr 9:10: named among the priests, with Jedaiah and Jachin; no father is given. 1 Chr 24:7 names a Jehoiarib as head of the first priestly division; whether he is that man or a descendant the verses do not say. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse. The name may also stand for the priestly house of 1 Chr 24:7 rather than one man; the verses do not say."
@@ -762,7 +706,6 @@ name = { en = "Jedaiah (priest)", it = "Iedaia" }
 sex = "male"
 roles = ["priest"]
 refs = ["1 Chr 9:10"]
-importance = "minor"
 tags = ["jerusalem-resident", "priest"]
 sources = ["1 Chr 9:10"]
 notes = "1 Chr 9:10: named among the priests; no father is given. Neh 11:10 names a Jedaiah son of Joiarib (entry jedaiah-son-of-joiarib); the verses do not say whether they are one man. 1 Chr 9:10 also lists Jehoiarib (entry jehoiarib) beside him, while Neh 11:10 makes Jedaiah son of Joiarib. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse. The name may also stand for the priestly house (1 Chr 24:7, 24:17-18 list divisions), so no individual resident is assumed."
@@ -773,7 +716,6 @@ name = { en = "Jachin (priest)", it = "Iachin" }
 sex = "male"
 roles = ["priest"]
 refs = ["1 Chr 9:10"]
-importance = "minor"
 tags = ["jerusalem-resident", "priest"]
 sources = ["1 Chr 9:10"]
 notes = "1 Chr 9:10: named among the priests; no father is given. Neh 11:10 also names a Jachin (entry jachin-priest); no verse says they are one man. 1 Chr 24:17 has a Jachin heading the 21st division. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse. The name may also stand for a priestly house (1 Chr 24:17, the 21st division), so no single dated individual is assumed; the Jachin of Neh 11:10 may be the same or not."
@@ -784,7 +726,6 @@ name = { en = "Malchijah (priest)", it = "Malchia" }
 sex = "male"
 roles = ["priest"]
 refs = ["1 Chr 9:12"]
-importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12", { cite = "it-2 “Malchia”, no. 3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002866" }]
 notes = "1 Chr 9:12: the father of Pashhur, forefather of Adaiah. Not the Malchijah of 1 Chr 6:40. it-2 “Malchia”, no. 3 groups Pashhur son of Malchijah of 1 Chr 9:12 with the Malchijah of Jer 21:1 and 38:1 (entry malchijah-father-pashhur-sent) under one entry without stating the identity outright, so it is probable, not certain, and the entries are kept apart. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -796,7 +737,6 @@ sex = "male"
 roles = ["priest"]
 parents = ["malchijah-priest-father-pashhur"]
 refs = ["1 Chr 9:12"]
-importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12", { cite = "it-2 “Pasur”, no. 2", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003396" }]
 notes = "1 Chr 9:12: Pashhur son of Malchijah, father of Jeroham. Renamed from the checklist id pashhur-father-of-malchijah, which reverses the verse (the plain id pashhur-son-of-malchijah is already the Pashhur of Jer 21:1; no verse says they are one man). Possibly the Pashhur son of Malchijah of Jer 21:1 and 38:1 (entry pashhur-son-of-malchijah): it-2 “Pasur”, no. 2 only says that, if the prince Pashhur was a priest, the “sons of Pashhur” may have taken their name from him, so the identification is not made; the dated Jeremiah scene stays on that entry. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -808,7 +748,6 @@ sex = "male"
 ancestors = [{ person = "pashhur-father-of-jeroham", refs = "1 Chr 9:12" }]
 roles = ["priest"]
 refs = ["1 Chr 9:12", "Neh 11:12"]
-importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12", "Neh 11:12"]
 notes = "1 Chr 9:12: Jeroham son of Pashhur, father of Adaiah. Neh 11:12 gives the fuller line Jeroham son of Pelaliah son of Amzi son of Zechariah son of Pashhur, so Pashhur is an ancestor (ancestors link), not the direct father."
@@ -819,7 +758,6 @@ name = { en = "Immer (priest)", it = "Immer" }
 sex = "male"
 roles = ["priest"]
 refs = ["1 Chr 9:12"]
-importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: the forefather of Meshillemith. 1 Chr 24:14 has an Immer heading the 16th division; the verses do not say how they are related. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -831,7 +769,6 @@ sex = "male"
 roles = ["priest"]
 parents = ["immer-priest-of-1-chr-9"]
 refs = ["1 Chr 9:12"]
-importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Meshillemith son of Immer, father of Meshullam. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -843,7 +780,6 @@ sex = "male"
 roles = ["priest"]
 parents = ["meshillemith"]
 refs = ["1 Chr 9:12"]
-importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Meshullam son of Meshillemith, father of Jahzerah. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -855,7 +791,6 @@ sex = "male"
 roles = ["priest"]
 parents = ["meshullam-son-of-meshillemith"]
 refs = ["1 Chr 9:12"]
-importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Jahzerah son of Meshullam, father of Adiel. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -867,7 +802,6 @@ sex = "male"
 roles = ["priest"]
 parents = ["jahzerah"]
 refs = ["1 Chr 9:12"]
-importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Adiel son of Jahzerah, father of Maasai. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -879,7 +813,6 @@ sex = "male"
 roles = ["priest"]
 parents = ["adiel-father-of-maasai"]
 refs = ["1 Chr 9:12"]
-importance = "minor"
 tags = ["jerusalem-resident", "priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Maasai son of Adiel, of the priests who settled in Jerusalem. Neh 11:13 gives Amashsai son of Azarel, and no verse says they are one man. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -890,7 +823,6 @@ name = { en = "Azrikam (son of Hashabiah)", it = "Azricam" }
 sex = "male"
 parents = ["hashabiah-father-of-azrikam"]
 refs = ["1 Chr 9:14", "Neh 11:15"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:14", "Neh 11:15"]
 notes = "1 Chr 9:14: Azrikam son of Hashabiah, father of Hasshub. Renamed from the checklist id azrikam-father-of-hashabiah, which reverses the verse. Not the Azrikam of 1 Chr 8:38."
@@ -910,7 +842,6 @@ name = { en = "Hashabiah (Merarite)", it = "Asabia" }
 sex = "male"
 ancestors = [{ person = "merari", refs = "1 Chr 9:14" }]
 refs = ["1 Chr 9:14", "Neh 11:15"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:14", "Neh 11:15"]
 notes = "1 Chr 9:14: the father of Azrikam, from the descendants of Merari. Renamed from the checklist id hashabiah-father-of-shemaiah: the verse makes him the father of Azrikam, not of Shemaiah."
@@ -930,7 +861,6 @@ name = { en = "Hasshub (Merarite)", it = "Assub" }
 sex = "male"
 parents = ["azrikam-son-of-hashabiah"]
 refs = ["1 Chr 9:14"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:14"]
 notes = "1 Chr 9:14: Hasshub son of Azrikam, father of Shemaiah."
@@ -949,7 +879,6 @@ id = "bakbakkar"
 name = { en = "Bakbakkar (Levite)", it = "Bacbaccar" }
 sex = "male"
 refs = ["1 Chr 9:15"]
-importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:15"]
 notes = "1 Chr 9:15: named among the Levites who settled in Jerusalem; no father is given. Neh 11:17 has Bakbukiah; no verse says they are one man. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -959,7 +888,6 @@ id = "heresh"
 name = { en = "Heresh (Levite)", it = "Eres" }
 sex = "male"
 refs = ["1 Chr 9:15"]
-importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:15"]
 notes = "1 Chr 9:15: named among the Levites who settled in Jerusalem; no father is given. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -970,7 +898,6 @@ name = { en = "Jeduthun", it = "Iedutun" }
 sex = "male"
 region = "judah"
 refs = ["1 Chr 16:41", "1 Chr 16:42", "1 Chr 25:1", "1 Chr 25:3", "1 Chr 25:6", "1 Chr 9:16"]
-importance = "minor"
 tags = ["levite", "musician"]
 sources = ["1 Chr 16:41-42", "1 Chr 25:1", "1 Chr 25:3", "1 Chr 25:6", "1 Chr 9:16"]
 notes = "Levite singer of David's time: with Heman he sounded the instruments (1 Chr 16:41-42), and his six sons prophesied with the harp under his direction, under the king's direction (1 Chr 25:1, 3, 6). 1 Chr 9:16 names a Galal “son of Jeduthun” among the resettled Levites; read there as a descendant (entry galal-son-of-jeduthun, ancestors link). No verse gives his own father."
@@ -989,7 +916,6 @@ id = "galal"
 name = { en = "Galal", it = "Galal" }
 sex = "male"
 refs = ["1 Chr 9:15"]
-importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:15"]
 notes = "1 Chr 9:15: Galal, among the Levites who settled in Jerusalem, with Bakbakkar, Heresh and Mattaniah; no father is given. Not shown to be the Galal of 9:16, son of Jeduthun and grandfather of Obadiah, who settled at the same time (entry galal-son-of-jeduthun): a man two generations above a resettled Levite is not counted here as one of the resettled, so the two are kept apart. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -999,7 +925,6 @@ name = { en = "Galal (son of Jeduthun)", it = "Galal (figlio di Iedutun)" }
 sex = "male"
 ancestors = [{ person = "jeduthun", refs = "1 Chr 9:16" }]
 refs = ["1 Chr 9:16"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun; the father of Shemaiah. Not shown to be the Galal of 9:15 who settled in Jerusalem (entry galal). Split from galal, which held both verses."
@@ -1010,7 +935,6 @@ name = { en = "Shemaiah (son of Galal)", it = "Semaia" }
 sex = "male"
 parents = ["galal-son-of-jeduthun"]
 refs = ["1 Chr 9:16"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun. Not Shemaiah son of Hasshub (1 Chr 9:14). Linked to Galal son of Jeduthun as the verse states (entry galal-son-of-jeduthun); the Galal of 9:15, who settled in Jerusalem in Obadiah's generation, is a separate entry (galal)."
@@ -1022,7 +946,6 @@ sex = "male"
 aliases = ["Abda"]
 parents = ["shemaiah-father-of-obadiah"]
 refs = ["1 Chr 9:16", "Neh 11:17"]
-importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:16", "Neh 11:17", { cite = "it-1 “Abda”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000012" }]
 notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun, among the Levites who settled in Jerusalem. Neh 11:17 has Abda son of Shammua son of Galal son of Jeduthun in the same place of the parallel list (among the 284 Levites in the holy city, Neh 11:18). it-1 “Abda” (opened), entry 2, says the Levite Abda must be the Obadiah of 1 Chr 9:16, so the two are one man, merged here (the former entry abda-son-of-shammua). The two lists give his father’s name differently, Shemaiah (1 Chr 9:16) and Shammua (Neh 11:17); the article gives no father, so the parent link follows 1 Chr 9:16 and Shammua is recorded here as the other form of the name."
@@ -1044,7 +967,6 @@ sex = "male"
 aliases = ["Zabdi", "Zaccur"]
 ancestors = [{ person = "asaph", refs = "1 Chr 9:15" }]
 refs = ["1 Chr 9:15"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:15", { cite = "it-2 “Mica”, no. 3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003031" }]
 notes = "1 Chr 9:15: Zichri son of Asaph, father of Mica. Neh 11:17 has Zabdi in the same place of the line; no verse says they are one man. Asaph lived in David's time and Mattaniah after the exile, so “son of Asaph” is read as a descendant (ancestors), not a son. it-2 “Mica”, no. 3 says Zicri is also called Zabdi (Neh 11:17) and Zaccur, a son of Asaph in 1 Chr 25:1-2 (entry zaccur-son-of-asaph); Zicri “son of Asaph” is a descendant, so Zaccur’s direct link to Asaph (1 Chr 25:2) and this entry’s ancestors link may skip generations. The two entries are kept apart because the Zaccur entry is a David-era record in another file; the identification is Insight’s."
@@ -1056,7 +978,6 @@ sex = "male"
 aliases = ["Micaiah", "Micaia"]
 parents = ["zichri-ancestor-mica-levite"]
 refs = ["1 Chr 9:15", "Neh 11:17", "Neh 11:22", "Neh 12:35"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:15", "Neh 11:17", { cite = "it-2 “Mica”, no. 3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003031" }]
 notes = "1 Chr 9:15: Mica son of Zichri, father of Mattaniah. Neh 11:17 and 11:22 have Mattaniah son of Mica, and Neh 12:35 has Mattaniah son of Micaiah; Micaiah is the same name in another form. Not the Mica son of Merib-baal (1 Chr 8:34)."
@@ -1066,7 +987,6 @@ id = "elkanah-ancestor-berechiah-levite"
 name = { en = "Elkanah (father of Asa)", it = "Elcana" }
 sex = "male"
 refs = ["1 Chr 9:16"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: the father of Asa, forefather of Berechiah, a Levite. The many other Elkanahs of 1 Chr 6 are not linked: no verse says which, if any, he is. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -1077,7 +997,6 @@ name = { en = "Asa (son of Elkanah)", it = "Asa" }
 sex = "male"
 parents = ["elkanah-ancestor-berechiah-levite"]
 refs = ["1 Chr 9:16"]
-importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: Asa son of Elkanah, father of Berechiah. Not King Asa of Judah. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
@@ -1088,7 +1007,6 @@ name = { en = "Berechiah (son of Asa)", it = "Berechia" }
 sex = "male"
 parents = ["asa-father-of-berechiah"]
 refs = ["1 Chr 9:16"]
-importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: Berechiah son of Asa son of Elkanah, who lived in the settlements of the Netophathites (the verse’s only named residence; it does not say Jerusalem for him). No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
@@ -1098,7 +1016,6 @@ id = "ahiman-gatekeeper-levi"
 name = { en = "Ahiman (gatekeeper)", it = "Ahiman" }
 sex = "male"
 refs = ["1 Chr 9:17"]
-importance = "minor"
 tags = ["levite", "gatekeeper"]
 sources = ["1 Chr 9:17"]
 notes = "1 Chr 9:17: one of the gatekeepers, with Shallum, Akkub and Talmon. Not Ahiman the Anakite (Num 13:22). No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."

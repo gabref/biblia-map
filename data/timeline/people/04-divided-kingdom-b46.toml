@@ -14,7 +14,6 @@ name = { en = "Helez", it = "Elez" }
 sex = "male"
 parents = ["azariah-son-of-jehu"]
 refs = ["1 Chr 2:39"]
-importance = "minor"
 notes = "1 Chr 2:39: Azariah became father to Helez; Helez became father to Eleasah. Not Helez the Paltite of David's thirty (helez-paltite-davids-thirty): no verse connects them."
 
 [[people]]
@@ -23,7 +22,6 @@ name = { en = "Sismai", it = "Sismai" }
 sex = "male"
 parents = ["eleasah-son-of-helez"]
 refs = ["1 Chr 2:40"]
-importance = "minor"
 notes = "1 Chr 2:40: Eleasah became father to Sismai; Sismai became father to Shallum."
 
 [[people]]
@@ -32,7 +30,6 @@ name = { en = "Shallum", it = "Sallum" }
 sex = "male"
 parents = ["sismai"]
 refs = ["1 Chr 2:40", "1 Chr 2:41"]
-importance = "minor"
 notes = "1 Chr 2:40-41: Sismai became father to Shallum; Shallum became father to Jekamiah."
 
 [[people]]
@@ -41,7 +38,6 @@ name = { en = "Jekamiah", it = "Iecamia" }
 sex = "male"
 parents = ["shallum-son-of-sismai"]
 refs = ["1 Chr 2:41"]
-importance = "minor"
 notes = "1 Chr 2:41: Shallum became father to Jekamiah; Jekamiah became father to Elishama. Not Jekamiah son of Jeconiah (1 Chr 3:18)."
 
 [[people]]
@@ -50,7 +46,6 @@ name = { en = "Elishama", it = "Elisama" }
 sex = "male"
 parents = ["jekamiah-son-of-shallum"]
 refs = ["1 Chr 2:41"]
-importance = "minor"
 notes = "1 Chr 2:41: Jekamiah became father to Elishama. Not a son of David or the secretary of the same name: no verse connects them."
 
 [[people]]
@@ -60,7 +55,6 @@ sex = "male"
 sources = [{ cite = "it-2 “Mesa”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003006" }]
 parents = ["caleb-son-of-hezron"]
 refs = ["1 Chr 2:42"]
-importance = "minor"
 notes = "1 Chr 2:42: among the sons of Caleb, the brother of Jerahmeel, Mesha his firstborn, who was the father of Ziph. Id renamed from the checklist mesha-brother-of-jerahmeel: the verse calls Caleb, not Mesha, the brother of Jerahmeel. Caleb is read as caleb-son-of-hezron because Jerahmeel is Hezron's firstborn (1 Chr 2:25, entry jerahmeel-son-of-hezron). “Father of Ziph” (1 Ch 2:42): it-2 “Mesa” calls him the father, or founder, of Ziph, a town, so no person Ziph is entered."
 
 [[people.periods]]
@@ -78,7 +72,6 @@ name = { en = "Mareshah", it = "Maresa" }
 sex = "male"
 ancestors = [{ person = "caleb-son-of-hezron", refs = "1 Chr 2:42" }]
 refs = ["1 Chr 2:42"]
-importance = "minor"
 notes = "1 Chr 2:42: named in the list of the sons of Caleb as 'the sons of Mareshah the father of Hebron'. The verse does not say outright that Mareshah is a son of Caleb, so the tie is an ancestor link, not a parent link. The checklist row (firstborn of Caleb) is Mesha's description in the verse, not Mareshah's."
 
 [[people]]
@@ -87,7 +80,6 @@ name = { en = "Hebron", it = "Ebron" }
 sex = "male"
 parents = ["mareshah"]
 refs = ["1 Chr 2:42", "1 Chr 2:43"]
-importance = "minor"
 notes = "1 Chr 2:42: Mareshah the father of Hebron; 2:43 lists the sons of Hebron. The id carries 'son-of-mareshah' to keep it apart from the place Hebron."
 
 [[people]]
@@ -96,7 +88,6 @@ name = { en = "Korah", it = "Cora" }
 sex = "male"
 parents = ["hebron-son-of-mareshah"]
 refs = ["1 Chr 2:43"]
-importance = "minor"
 notes = "1 Chr 2:43: the sons of Hebron were Korah, Tappuah, Rekem and Shema. Not Korah son of Esau or of Izhar."
 
 [[people]]
@@ -105,7 +96,6 @@ name = { en = "Rekem", it = "Rechem" }
 sex = "male"
 parents = ["hebron-son-of-mareshah"]
 refs = ["1 Chr 2:43", "1 Chr 2:44"]
-importance = "minor"
 notes = "1 Chr 2:43: son of Hebron; 2:44: Rekem became father to Shammai. Not Rekem the Midianite king (rekem-king-of-midian)."
 
 [[people]]
@@ -114,7 +104,6 @@ name = { en = "Shema", it = "Sema" }
 sex = "male"
 parents = ["hebron-son-of-mareshah"]
 refs = ["1 Chr 2:43", "1 Chr 2:44"]
-importance = "minor"
 notes = "1 Chr 2:43: son of Hebron; 2:44: Shema became father to Raham."
 
 [[people]]
@@ -123,7 +112,6 @@ name = { en = "Raham", it = "Raam" }
 sex = "male"
 parents = ["shema-son-of-hebron"]
 refs = ["1 Chr 2:44"]
-importance = "minor"
 notes = "1 Chr 2:44: Shema became father to Raham the father of Jorkeam. Raham may also be a place name; the verse reads as a person."
 
 [[people]]
@@ -132,7 +120,6 @@ name = { en = "Jorkeam", it = "Iorcheam" }
 sex = "male"
 parents = ["raham"]
 refs = ["1 Chr 2:44"]
-importance = "minor"
 notes = "1 Chr 2:44: Raham the father of Jorkeam. Jorkeam may also be a place name; the verse reads 'father of'."
 
 [[people]]
@@ -141,7 +128,6 @@ name = { en = "Shammai", it = "Sammai" }
 sex = "male"
 parents = ["rekem-son-of-hebron"]
 refs = ["1 Chr 2:44", "1 Chr 2:45"]
-importance = "minor"
 notes = "1 Chr 2:44: Rekem became father to Shammai; 2:45: the son of Shammai was Maon. Not Shammai son of Onam (shammai-son-of-onam, 1 Chr 2:28): no verse connects them."
 
 [[people]]
@@ -150,7 +136,6 @@ name = { en = "Maon", it = "Maon" }
 sex = "male"
 parents = ["shammai-son-of-rekem"]
 refs = ["1 Chr 2:45"]
-importance = "minor"
 notes = "1 Chr 2:45: the son of Shammai was Maon; Maon was the father of Beth-zur (a town). Maon is also a town name; the verse reads as a man."
 
 [[people]]
@@ -158,7 +143,6 @@ id = "ephah-concubine-caleb"
 name = { en = "Ephah", it = "Efa" }
 sex = "female"
 refs = ["1 Chr 2:46"]
-importance = "minor"
 notes = "1 Chr 2:46: Caleb's concubine Ephah gave birth to Haran, Moza and Gazez. The verse states no marriage, so no spouse link; her children list Caleb as father. The checklist Italian name read 'Caleb' by mistake; the verse has Efa."
 
 [[people]]
@@ -167,7 +151,6 @@ name = { en = "Haran", it = "Haran" }
 sex = "male"
 parents = ["caleb-son-of-hezron", "ephah-concubine-caleb"]
 refs = ["1 Chr 2:46"]
-importance = "minor"
 notes = "1 Chr 2:46: Caleb's concubine Ephah gave birth to Haran; Haran became father to Gazez. Not Haran son of Terah (haran-son-of-terah)."
 
 [[people.periods]]
@@ -185,7 +168,6 @@ name = { en = "Moza", it = "Moza" }
 sex = "male"
 parents = ["caleb-son-of-hezron", "ephah-concubine-caleb"]
 refs = ["1 Chr 2:46"]
-importance = "minor"
 notes = "1 Chr 2:46: Caleb's concubine Ephah gave birth to Moza."
 
 [[people.periods]]
@@ -203,7 +185,6 @@ name = { en = "Gazez (son of Ephah)", it = "Gazez (figlio di Efa)" }
 sex = "male"
 parents = ["caleb-son-of-hezron", "ephah-concubine-caleb"]
 refs = ["1 Chr 2:46"]
-importance = "minor"
 sources = ["1 Chr 2:46", { cite = "it-1 “Gazez”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001624" }]
 notes = "1 Chr 2:46: Caleb’s concubine Ephah gave birth to Haran, Moza and Gazez. The same verse then says “Haran became father to Gazez” (entry gazez). it-1 “Gazez” says there may have been two men of the name (a son and a grandson of Caleb) or one man, if the second phrase only clarifies the first; the identification is not settled, so the two entries are kept apart."
 
@@ -223,7 +204,6 @@ sex = "male"
 sources = ["1 Chr 2:46", { cite = "it-1 “Gazez”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001624" }]
 parents = ["haran-son-of-caleb"]
 refs = ["1 Chr 2:46"]
-importance = "minor"
 notes = "1 Chr 2:46 names Gazez twice: Ephah gave birth to Haran, Moza and Gazez, and Haran became father to Gazez. The verse does not say whether these are one man or two (a son and a grandson of Ephah). This entry is the son of Haran (“Haran became father to Gazez”). it-1 “Gazez” offers two readings: two men, a son and a grandson of Caleb, or one man, the son of Haran; so Ephah’s own child Gazez is entered separately (entry gazez-son-of-ephah), and the two are not merged."
 
 [[people.periods]]
@@ -240,7 +220,6 @@ id = "jahdai"
 name = { en = "Jahdai", it = "Iadai" }
 sex = "male"
 refs = ["1 Chr 2:47"]
-importance = "minor"
 notes = "1 Chr 2:47: the sons of Jahdai were Regem, Jotham, Geshan, Pelet, Ephah and Shaaph. The verse gives him no father and no tie to Caleb."
 
 [[people]]
@@ -249,7 +228,6 @@ name = { en = "Regem", it = "Reghem" }
 sex = "male"
 parents = ["jahdai"]
 refs = ["1 Chr 2:47"]
-importance = "minor"
 notes = "1 Chr 2:47: listed among the sons of Jahdai."
 
 [[people]]
@@ -258,7 +236,6 @@ name = { en = "Jotham", it = "Iotam" }
 sex = "male"
 parents = ["jahdai"]
 refs = ["1 Chr 2:47"]
-importance = "minor"
 notes = "1 Chr 2:47: listed among the sons of Jahdai. Not King Jotham."
 
 [[people]]
@@ -267,7 +244,6 @@ name = { en = "Geshan", it = "Ghesan" }
 sex = "male"
 parents = ["jahdai"]
 refs = ["1 Chr 2:47"]
-importance = "minor"
 notes = "1 Chr 2:47: listed among the sons of Jahdai."
 
 [[people]]
@@ -276,7 +252,6 @@ name = { en = "Pelet", it = "Pelet" }
 sex = "male"
 parents = ["jahdai"]
 refs = ["1 Chr 2:47"]
-importance = "minor"
 notes = "1 Chr 2:47: listed among the sons of Jahdai. Not Pelet son of Azmaveth (pelet-son-of-azmaveth)."
 
 [[people]]
@@ -285,7 +260,6 @@ name = { en = "Ephah", it = "Efa" }
 sex = "male"
 parents = ["jahdai"]
 refs = ["1 Chr 2:47"]
-importance = "minor"
 notes = "1 Chr 2:47: listed among the sons of Jahdai. Not Ephah the concubine of Caleb (2:46) nor Ephah son of Midian."
 
 [[people]]
@@ -294,7 +268,6 @@ name = { en = "Shaaph", it = "Saaf" }
 sex = "male"
 parents = ["jahdai"]
 refs = ["1 Chr 2:47"]
-importance = "minor"
 notes = "1 Chr 2:47: listed among the sons of Jahdai. Not Shaaph son of Caleb and Maacah (shaaph-son-of-caleb, 2:49): two men of the same name in the same chapter unless a verse says otherwise."
 
 [[people]]
@@ -302,7 +275,6 @@ id = "maacah-concubine-caleb"
 name = { en = "Maacah", it = "Maaca" }
 sex = "female"
 refs = ["1 Chr 2:48", "1 Chr 2:49"]
-importance = "minor"
 notes = "1 Chr 2:48: Caleb's concubine Maacah gave birth to Sheber and Tirhanah; 2:49 'in time she bore' Shaaph and Sheva. No marriage is stated, so no spouse link. The checklist Italian name read 'Caleb' by mistake; the verse has Maaca."
 
 [[people]]
@@ -311,7 +283,6 @@ name = { en = "Sheber", it = "Seber" }
 sex = "male"
 parents = ["caleb-son-of-hezron", "maacah-concubine-caleb"]
 refs = ["1 Chr 2:48"]
-importance = "minor"
 notes = "1 Chr 2:48: Caleb's concubine Maacah gave birth to Sheber."
 
 [[people.periods]]
@@ -329,7 +300,6 @@ name = { en = "Tirhanah", it = "Tirana" }
 sex = "male"
 parents = ["caleb-son-of-hezron", "maacah-concubine-caleb"]
 refs = ["1 Chr 2:48"]
-importance = "minor"
 notes = "1 Chr 2:48: Caleb's concubine Maacah gave birth to Tirhanah."
 
 [[people.periods]]
@@ -348,7 +318,6 @@ sex = "male"
 sources = [{ cite = "it-2 “Madmannah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002824" }]
 parents = ["caleb-son-of-hezron", "maacah-concubine-caleb"]
 refs = ["1 Chr 2:49"]
-importance = "minor"
 notes = "1 Chr 2:49: 'in time she bore Shaaph the father of Madmannah' (she = Caleb's concubine Maacah, 2:48). Distinct from Shaaph son of Jahdai (2:47) unless a verse says otherwise. “Father of Madmannah” (1 Chr 2:49): it-2 “Madmannah” takes Madmannah as a town and Shaaph as its founder or rebuilder, so no person Madmannah is entered."
 
 [[people.periods]]
@@ -366,7 +335,6 @@ name = { en = "Sheva", it = "Seva" }
 sex = "male"
 parents = ["caleb-son-of-hezron", "maacah-concubine-caleb"]
 refs = ["1 Chr 2:49"]
-importance = "minor"
 notes = "1 Chr 2:49: Maacah bore Shaaph and Sheva; Sheva the father of Machbenah and Gibea. The checklist row says son of Shaaph; the verse has both borne by Maacah, so the parent is Caleb and Maacah."
 
 [[people.periods]]
@@ -384,7 +352,6 @@ name = { en = "Machbenah", it = "Macbena" }
 sex = "male"
 parents = ["sheva"]
 refs = ["1 Chr 2:49"]
-importance = "minor"
 notes = "1 Chr 2:49: Sheva the father of Machbenah. Also a town-like name; the verse reads 'father of'."
 
 [[people.periods]]
@@ -402,7 +369,6 @@ name = { en = "Gibea", it = "Ghibea" }
 sex = "male"
 parents = ["sheva"]
 refs = ["1 Chr 2:49"]
-importance = "minor"
 notes = "1 Chr 2:49: Sheva the father of Gibea. Also a town-like name; the verse reads 'father of'."
 
 [[people.periods]]
@@ -420,7 +386,6 @@ name = { en = "Hur", it = "Hur" }
 sex = "male"
 parents = ["caleb-son-of-hezron", "ephrath"]
 refs = ["1 Chr 2:19", "1 Chr 2:50", "1 Chr 4:4"]
-importance = "minor"
 notes = "1 Chr 2:19: Caleb married Ephrath, and she bore Hur to him. 1 Chr 2:50: 'These were the descendants of Caleb. The sons of Hur the firstborn of Ephrathah were Shobal, Salma and Hareph'; 4:4 also calls him the firstborn of Ephrathah and the father of Bethlehem. Ephrath (2:19) and Ephrathah (2:50, 4:4) are two spellings of the mother's name, so the Hur of 2:19 is this man and his parents are linked as 2:19 states. Uri (entry uri-son-of-hur) links to him as his son (1 Chr 2:19-20, with Ex 31:2). Whether he is hur-friend-of-moses (Ex 17) is a probable identification (it-1 “Hur”), not a certainty, so the two entries are kept apart."
 
 [[people.periods]]
@@ -439,7 +404,6 @@ sex = "male"
 sources = [{ cite = "it-2 “Menuot”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002982" }]
 parents = ["hur-firstborn-of-ephrathah"]
 refs = ["1 Chr 2:50", "1 Chr 2:52", "1 Chr 4:1"]
-importance = "minor"
 notes = "1 Chr 2:50: son of Hur, the father of Kiriath-jearim; 2:52 Shobal had sons Haroeh and half of the Menuhoth. 1 Chr 4:1 lists Shobal among the sons of Judah (with Perez, Hezron, Carmi, Hur): a compressed list, not read here as a second father. Not Shobal son of Seir (shobal-son-of-seir). “Half of the Menuhoth” (1 Chr 2:52) is a family descended from Judah through Shobal (it-2 “Menuot”), not one man, so it is not entered as a person."
 
 [[people.periods]]
@@ -457,7 +421,6 @@ name = { en = "Salma", it = "Salma" }
 sex = "male"
 parents = ["hur-firstborn-of-ephrathah"]
 refs = ["1 Chr 2:51", "1 Chr 2:54"]
-importance = "minor"
 notes = "1 Chr 2:51: son of Hur, the father of Bethlehem; 2:54 lists the sons of Salma."
 
 [[people.periods]]
@@ -475,7 +438,6 @@ name = { en = "Hareph", it = "Aref" }
 sex = "male"
 parents = ["hur-firstborn-of-ephrathah"]
 refs = ["1 Chr 2:51"]
-importance = "minor"
 notes = "1 Chr 2:51: son of Hur, the father of Beth-gader."
 
 [[people.periods]]
@@ -493,7 +455,6 @@ name = { en = "Haroeh", it = "Haroe" }
 sex = "male"
 parents = ["shobal-son-of-hur"]
 refs = ["1 Chr 2:52"]
-importance = "minor"
 notes = "1 Chr 2:52: Shobal had sons Haroeh and half of the Menuhoth. 1 Chr 4:2 names Reaiah as a son of Shobal (entry reaiah-son-of-shobal); Haroeh and Reaiah may be two names of one man, but no verse says so, so they are kept apart."
 
 [[people.periods]]
@@ -510,7 +471,6 @@ id = "hammath"
 name = { en = "Hammath", it = "Ammat" }
 sex = "male"
 refs = ["1 Chr 2:55"]
-importance = "minor"
 sources = ["1 Chr 2:55"]
 notes = "1 Chr 2:55: the Kenites who came from Hammath, the father of the house of Rechab. No parent or child tie is stated to a person with an entry. “Father of the house of Rechab”: the household named in 1 Chr 2:55 stands under Hammath; it is not a man Rechab, and it is not equated with Jehonadab’s father Rechab (2 Ki 10:15)."
 
@@ -522,7 +482,6 @@ sources = [{ cite = "it-1 “Elifelet”", url = "https://wol.jw.org/it/wol/d/r6
 aliases = ["Elpelet"]
 parents = ["david"]
 refs = ["1 Chr 3:6", "1 Chr 14:5"]
-importance = "minor"
 notes = "1 Chr 3:6: the first of two sons of David named Eliphelet in the list of the nine born after the four (3:8 gives the second). 1 Chr 14:5 has the name Elpelet in the same position of its list (Ibhar, Elishua, Elpelet, Nogah); it-1 “Elifelet” says the Eliphelet of 1 Chr 3:5-6 is also called Elpelet in 14:5, so Elpelet is an alias here. The last of the sons, the second Eliphelet (3:8; 14:7; 2 Sam 5:16), is the entry eliphelet-son-of-david. Id renamed from the checklist eliphelet-also-called-elpelet."
 
 [[people.periods]]
@@ -540,7 +499,6 @@ name = { en = "Nogah", it = "Noga" }
 sex = "male"
 parents = ["david"]
 refs = ["1 Chr 3:7", "1 Chr 14:6"]
-importance = "minor"
 notes = "1 Chr 3:7 and 14:6: Nogah among David's sons born in Jerusalem; absent from the 2 Sam 5:14-16 list."
 
 [[people.periods]]
@@ -558,7 +516,6 @@ name = { en = "Johanan", it = "Ioanan" }
 sex = "male"
 parents = ["josiah"]
 refs = ["1 Chr 3:15"]
-importance = "minor"
 notes = "1 Chr 3:15: the firstborn of Josiah; the others are Jehoiakim, Zedekiah and Shallum."
 
 [[people.periods]]
@@ -577,7 +534,6 @@ sex = "male"
 sources = ["1 Chr 3:16", { cite = "it-2 “Sedechia”, no. 5", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004685" }]
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:16"]
-importance = "minor"
 notes = "1 Chr 3:16: 'The sons of Jehoiakim were Jeconiah his son and Zedekiah his son'. The verse (“Jeconiah his son and Zedekiah his son”) can be read as two sons of Jehoiakim or as Jeconiah’s son Zedekiah; it-2 “Sedechia”, no. 5 reads the second “his son” as Jeconiah’s, so he is linked to Jehoiachin (Jeconiah), and apparently not one of the seven born in Babylon (1 Chr 3:17-18). He is not King Zedekiah, a son of Josiah (1 Chr 3:15) and Jehoiachin’s uncle (2 Ki 24:17)."
 
 [[people.periods]]
@@ -596,7 +552,6 @@ sex = "male"
 sources = [{ cite = "it-2 “Sealtiel”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003967" }]
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27"]
-importance = "minor"
 notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). Luke 3:27 calls Shealtiel “son of Neri”: it-2 “Sealtiel” says he may have married a daughter of Neri, through whom Luke traces Jesus’ line, so Neri is not a second biological father and is not linked. Zerubbabel (entry zerubbabel) is linked to Pedaiah (1 Chr 3:19; entry pedaiah-son-of-jeconiah) as his parent and to Shealtiel as a probable legal parent (Ezra 3:2, Matt 1:12); it-2 “Sealtiel” offers two explanations of his being called Shealtiel’s son (Shealtiel raising him, or Pedaiah’s son being Shealtiel’s legal heir by levirate marriage), without asserting which."
 
 [[people.periods]]
@@ -614,7 +569,6 @@ name = { en = "Malchiram", it = "Malchiram" }
 sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:18"]
-importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel)."
 
 [[people.periods]]
@@ -632,7 +586,6 @@ name = { en = "Shenazzar", it = "Senassar" }
 sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:18"]
-importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel). Some read Shenazzar as Sheshbazzar (Ezra 1:8); no verse read says so."
 
 [[people.periods]]
@@ -650,7 +603,6 @@ name = { en = "Jekamiah", it = "Iecamia" }
 sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:18"]
-importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel). Not Jekamiah son of Shallum (1 Chr 2:41)."
 
 [[people.periods]]
@@ -668,7 +620,6 @@ name = { en = "Hoshama", it = "Osama" }
 sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:18"]
-importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel)."
 
 [[people.periods]]
@@ -686,7 +637,6 @@ name = { en = "Nedabiah", it = "Nedabia" }
 sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:18"]
-importance = "minor"
 notes = "1 Chr 3:17-18: listed among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin, see shealtiel)."
 
 [[people.periods]]
@@ -704,7 +654,6 @@ name = { en = "Pedaiah", it = "Pedaia" }
 sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:18", "1 Chr 3:19"]
-importance = "minor"
 notes = "1 Chr 3:18: son of Jeconiah the prisoner; 1 Chr 3:19: the sons of Pedaiah were Zerubbabel and Shimei. Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, and Matt 1:12 says Shealtiel became father to Zerubbabel (see shealtiel). Zerubbabel (entry zerubbabel) is linked to him as his son (1 Chr 3:19). Why Ezra 3:2 and Hag 1:1 call Zerubbabel Shealtiel’s son is explained in it-2 “Sealtiel” as raising or as legal heirship, not asserted here (see shealtiel)."
 
 [[people.periods]]
@@ -722,7 +671,6 @@ name = { en = "Shimei", it = "Simei" }
 sex = "male"
 parents = ["pedaiah-son-of-jeconiah"]
 refs = ["1 Chr 3:19"]
-importance = "minor"
 notes = "1 Chr 3:19: the sons of Pedaiah were Zerubbabel and Shimei."
 
 [[people.periods]]
@@ -740,7 +688,6 @@ name = { en = "Meshullam", it = "Mesullam" }
 sex = "male"
 parents = ["zerubbabel"]
 refs = ["1 Chr 3:19"]
-importance = "minor"
 notes = "1 Chr 3:19: the sons of Zerubbabel were Meshullam and Hananiah, and Shelomith was their sister."
 
 [[people.periods]]
@@ -758,7 +705,6 @@ name = { en = "Hananiah", it = "Hanania" }
 sex = "male"
 parents = ["zerubbabel"]
 refs = ["1 Chr 3:19", "1 Chr 3:21"]
-importance = "minor"
 notes = "1 Chr 3:19: son of Zerubbabel; 3:21: the sons of Hananiah were Pelatiah and Jeshaiah."
 
 [[people.periods]]
@@ -776,7 +722,6 @@ name = { en = "Shelomith", it = "Selomit" }
 sex = "female"
 parents = ["zerubbabel"]
 refs = ["1 Chr 3:19"]
-importance = "minor"
 notes = "1 Chr 3:19: Shelomith was the sister of Meshullam and Hananiah, sons of Zerubbabel. Not Shelomith daughter of Dibri or child of Rehoboam."
 
 [[people.periods]]
@@ -794,7 +739,6 @@ name = { en = "Hashubah", it = "Asuba" }
 sex = "male"
 parents = ["zerubbabel"]
 refs = ["1 Chr 3:20"]
-importance = "minor"
 notes = "1 Chr 3:20: one of 'five other sons' listed after Meshullam and Hananiah, read as sons of Zerubbabel (the sentence of 3:19-20 is about the sons of Zerubbabel)."
 
 [[people.periods]]
@@ -812,7 +756,6 @@ name = { en = "Ohel", it = "Oel" }
 sex = "male"
 parents = ["zerubbabel"]
 refs = ["1 Chr 3:20"]
-importance = "minor"
 notes = "1 Chr 3:20: one of 'five other sons' listed after Meshullam and Hananiah, read as sons of Zerubbabel (the sentence of 3:19-20 is about the sons of Zerubbabel)."
 
 [[people.periods]]
@@ -830,7 +773,6 @@ name = { en = "Berechiah", it = "Berechia" }
 sex = "male"
 parents = ["zerubbabel"]
 refs = ["1 Chr 3:20"]
-importance = "minor"
 notes = "1 Chr 3:20: one of 'five other sons' listed after Meshullam and Hananiah, read as sons of Zerubbabel (the sentence of 3:19-20 is about the sons of Zerubbabel)."
 
 [[people.periods]]
@@ -848,7 +790,6 @@ name = { en = "Hasadiah", it = "Asadia" }
 sex = "male"
 parents = ["zerubbabel"]
 refs = ["1 Chr 3:20"]
-importance = "minor"
 notes = "1 Chr 3:20: one of 'five other sons' listed after Meshullam and Hananiah, read as sons of Zerubbabel (the sentence of 3:19-20 is about the sons of Zerubbabel)."
 
 [[people.periods]]
@@ -866,7 +807,6 @@ name = { en = "Jushab-hesed", it = "Iusab-Esed" }
 sex = "male"
 parents = ["zerubbabel"]
 refs = ["1 Chr 3:20"]
-importance = "minor"
 notes = "1 Chr 3:20: one of 'five other sons' listed after Meshullam and Hananiah, read as sons of Zerubbabel (the sentence of 3:19-20 is about the sons of Zerubbabel)."
 
 [[people.periods]]
@@ -884,7 +824,6 @@ name = { en = "Pelatiah", it = "Pelatia" }
 sex = "male"
 parents = ["hananiah-son-of-zerubbabel"]
 refs = ["1 Chr 3:21"]
-importance = "minor"
 notes = "1 Chr 3:21: the sons of Hananiah were Pelatiah and Jeshaiah."
 
 [[people.periods]]
@@ -902,7 +841,6 @@ name = { en = "Jeshaiah", it = "Isaia" }
 sex = "male"
 parents = ["hananiah-son-of-zerubbabel"]
 refs = ["1 Chr 3:21"]
-importance = "minor"
 notes = "1 Chr 3:21: son of Hananiah; the son of Jeshaiah was Rephaiah."
 
 [[people.periods]]
@@ -920,7 +858,6 @@ name = { en = "Rephaiah", it = "Refaia" }
 sex = "male"
 parents = ["jeshaiah-son-of-hananiah"]
 refs = ["1 Chr 3:21"]
-importance = "minor"
 notes = "1 Chr 3:21: the son of Jeshaiah was Rephaiah; the son of Rephaiah was Arnan."
 
 [[people.periods]]
@@ -938,7 +875,6 @@ name = { en = "Arnan", it = "Arnan" }
 sex = "male"
 parents = ["rephaiah-son-of-jeshaiah"]
 refs = ["1 Chr 3:21"]
-importance = "minor"
 notes = "1 Chr 3:21: the son of Rephaiah was Arnan; the son of Arnan was Obadiah."
 
 [[people.periods]]
@@ -956,7 +892,6 @@ name = { en = "Obadiah", it = "Abdia" }
 sex = "male"
 parents = ["arnan"]
 refs = ["1 Chr 3:21"]
-importance = "minor"
 notes = "1 Chr 3:21: the son of Arnan was Obadiah; the son of Obadiah was Shecaniah."
 
 [[people.periods]]
@@ -974,7 +909,6 @@ name = { en = "Shecaniah", it = "Secania" }
 sex = "male"
 parents = ["obadiah-son-of-arnan"]
 refs = ["1 Chr 3:21", "1 Chr 3:22"]
-importance = "minor"
 notes = "1 Chr 3:21: the son of Obadiah was Shecaniah; 3:22: the sons of Shecaniah were Shemaiah (and his sons). Not the other Shecaniahs already in the data (Ezra 10:2; Neh 6:18)."
 
 [[people.periods]]
@@ -992,7 +926,6 @@ name = { en = "Shemaiah", it = "Semaia" }
 sex = "male"
 parents = ["shecaniah-son-of-obadiah"]
 refs = ["1 Chr 3:22"]
-importance = "minor"
 notes = "1 Chr 3:22: the sons of Shecaniah were Shemaiah; the sons of Shemaiah were Hattush, Igal, Bariah, Neariah and Shaphat, six in all (with Shemaiah). Id renamed from the checklist shemaiah-son-shecaniah-descendant. Neh 3:29 names a Shemaiah son of Shecaniah, keeper of the East Gate (shemaiah-son-shecaniah-keeper): the same man is possible, no verse says so."
 
 [[people]]
@@ -1001,7 +934,6 @@ name = { en = "Hattush", it = "Attus" }
 sex = "male"
 parents = ["shemaiah-son-of-shecaniah"]
 refs = ["1 Chr 3:22"]
-importance = "minor"
 notes = "1 Chr 3:22: one of the sons of Shemaiah. Ezra 8:2 has 'of the sons of David, Hattush' (hattush-sons-david-returned) and the checklist lists it as an other ref; no verse says it is this Hattush, so it is not written here as a ref or link. A possible same-person pair."
 
 [[people]]
@@ -1010,7 +942,6 @@ name = { en = "Igal", it = "Igal" }
 sex = "male"
 parents = ["shemaiah-son-of-shecaniah"]
 refs = ["1 Chr 3:22"]
-importance = "minor"
 notes = "1 Chr 3:22: one of the sons of Shemaiah."
 
 [[people]]
@@ -1019,7 +950,6 @@ name = { en = "Bariah", it = "Baria" }
 sex = "male"
 parents = ["shemaiah-son-of-shecaniah"]
 refs = ["1 Chr 3:22"]
-importance = "minor"
 notes = "1 Chr 3:22: one of the sons of Shemaiah."
 
 [[people]]
@@ -1028,7 +958,6 @@ name = { en = "Neariah", it = "Nearia" }
 sex = "male"
 parents = ["shemaiah-son-of-shecaniah"]
 refs = ["1 Chr 3:22", "1 Chr 3:23"]
-importance = "minor"
 notes = "1 Chr 3:22: one of the sons of Shemaiah. 3:23: the sons of Neariah were Elioenai, Hizkiah and Azrikam."
 
 [[people]]
@@ -1037,7 +966,6 @@ name = { en = "Shaphat", it = "Safat" }
 sex = "male"
 parents = ["shemaiah-son-of-shecaniah"]
 refs = ["1 Chr 3:22"]
-importance = "minor"
 notes = "1 Chr 3:22: one of the sons of Shemaiah."
 
 [[people]]
@@ -1046,7 +974,6 @@ name = { en = "Elioenai", it = "Elioenai" }
 sex = "male"
 parents = ["neariah-son-of-shemaiah"]
 refs = ["1 Chr 3:23", "1 Chr 3:24"]
-importance = "minor"
 notes = "1 Chr 3:23: one of the three sons of Neariah. 3:24: the sons of Elioenai were Hodaviah, Eliashib, Pelaiah, Akkub, Johanan, Delaiah and Anani."
 
 [[people]]
@@ -1055,7 +982,6 @@ name = { en = "Hizkiah", it = "Izchia" }
 sex = "male"
 parents = ["neariah-son-of-shemaiah"]
 refs = ["1 Chr 3:23"]
-importance = "minor"
 notes = "1 Chr 3:23: one of the three sons of Neariah."
 
 [[people]]
@@ -1064,7 +990,6 @@ name = { en = "Azrikam", it = "Azricam" }
 sex = "male"
 parents = ["neariah-son-of-shemaiah"]
 refs = ["1 Chr 3:23"]
-importance = "minor"
 notes = "1 Chr 3:23: one of the three sons of Neariah. Not Azrikam in charge of the palace (azrikam-over-the-palace, 2 Chr 28:7): no verse connects them."
 
 [[people]]
@@ -1073,7 +998,6 @@ name = { en = "Hodaviah", it = "Odavia" }
 sex = "male"
 parents = ["elioenai-son-of-neariah"]
 refs = ["1 Chr 3:24"]
-importance = "minor"
 notes = "1 Chr 3:24: one of the seven sons of Elioenai."
 
 [[people]]
@@ -1082,7 +1006,6 @@ name = { en = "Eliashib", it = "Eliasib" }
 sex = "male"
 parents = ["elioenai-son-of-neariah"]
 refs = ["1 Chr 3:24"]
-importance = "minor"
 notes = "1 Chr 3:24: one of the seven sons of Elioenai. Not the high priest Eliashib of Neh 3:1 (eliashib-high-priest): no verse connects them."
 
 [[people]]
@@ -1091,7 +1014,6 @@ name = { en = "Pelaiah", it = "Pelaia" }
 sex = "male"
 parents = ["elioenai-son-of-neariah"]
 refs = ["1 Chr 3:24"]
-importance = "minor"
 notes = "1 Chr 3:24: one of the seven sons of Elioenai."
 
 [[people]]
@@ -1100,7 +1022,6 @@ name = { en = "Akkub", it = "Accub" }
 sex = "male"
 parents = ["elioenai-son-of-neariah"]
 refs = ["1 Chr 3:24"]
-importance = "minor"
 notes = "1 Chr 3:24: one of the seven sons of Elioenai. Not the Levite gatekeeper Akkub (akkub-gatekeeper)."
 
 [[people]]
@@ -1109,7 +1030,6 @@ name = { en = "Johanan", it = "Ioanan" }
 sex = "male"
 parents = ["elioenai-son-of-neariah"]
 refs = ["1 Chr 3:24"]
-importance = "minor"
 notes = "1 Chr 3:24: one of the seven sons of Elioenai."
 
 [[people]]
@@ -1118,7 +1038,6 @@ name = { en = "Delaiah", it = "Delaia" }
 sex = "male"
 parents = ["elioenai-son-of-neariah"]
 refs = ["1 Chr 3:24"]
-importance = "minor"
 notes = "1 Chr 3:24: one of the seven sons of Elioenai."
 
 [[people]]
@@ -1127,5 +1046,4 @@ name = { en = "Anani", it = "Anani" }
 sex = "male"
 parents = ["elioenai-son-of-neariah"]
 refs = ["1 Chr 3:24"]
-importance = "minor"
 notes = "1 Chr 3:24: one of the seven sons of Elioenai."

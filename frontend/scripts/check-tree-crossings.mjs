@@ -44,8 +44,9 @@ const distance2 = (x, y, a, b, px, py) => {
 
 function crossings({ nodes, links, colW, rowH }) {
    const byId = new Map(nodes.map(n => [n.id, n]));
-   const cells = new Map(nodes.map(n => [n.row * 10000 + n.lane, n]));
-   const min = nodes[0], rowOf = y => min.row + (y - min.y) / rowH, laneOf = x => min.lane + (x - min.x) / colW;
+   const min = nodes[0], rowOf = y => 2 * (y - min.y) / rowH, laneOf = x => min.lane + (x - min.x) / colW;
+   // Index by half-rows. Continuations can add 1 or 1½ rows of space.
+   const cells = new Map(nodes.map(n => [rowOf(n.y) * 10000 + n.lane, n]));
    let vertical = 0, any = 0;
    for (const link of links) {
       const from = byId.get(link.from), to = byId.get(link.to);
@@ -151,7 +152,7 @@ const profiles = [
    ['narrow', { viewport: { width: 827, height: 942 } }, 'en', 'light', ['ahaziah-king-of-judah', 'jesus', 'jacob', 'david']],
    ['phone', mobile, 'en', 'light', featured],
    ['desktop', desktop, 'en', 'dark', ['david', 'jesus']],
-   ['desktop', desktop, 'it', 'light', ['david', 'jesus']],
+   ['desktop', desktop, 'it', 'light', ['david', 'jesus', 'jacob']],
    ['phone', mobile, 'it', 'dark', featured],
    // Openings in narrower and wider phones' drawings (about 307 and 377px across), where David's family competes with
    // his grouped stub (Codex round 3 #2).
@@ -307,6 +308,15 @@ function inspectTree(parentsOf) {
       }
       return dots.some(other => other !== dot && nameDistance(other, b, baseline) < own - .1 / m.a);
    }).length;
+   // Nearest-dot checks alone miss a second name between a displaced label and its dot.
+   const textBoxes = [...layer.querySelectorAll('.gen-person text, .gen-stub text')].map(el => [el, box(el)]);
+   const interveningLabels = openingDots.filter(({ el, x, y }) => {
+      const text = el.querySelector('text');
+      if (!text || el.querySelector('.gen-name-leader')) return false;
+      const b = box(text);
+      const toward = [[x, y], [Math.min(b.r, Math.max(x, b.l)), text.y.baseVal.getItem(0).value]];
+      return textBoxes.some(([other, bounds]) => other !== text && cuts(toward, bounds));
+   }).length;
    const unnamed = openingDots.filter(({ el }) => !el.querySelector('text'));
    function inspectRelationships() {
       // Old comparisons predate endpoint metadata. Audit only their geometry.
@@ -381,8 +391,10 @@ function inspectTree(parentsOf) {
          } else if (stub) {
             const text = stub.querySelector('text'), tip = endsAt(segments);
             const x = Number(text.getAttribute('x')), y = Number(text.getAttribute('y'));
-            if (!toDot || subpaths.length !== 1 || !startsAtDot(segments, from) ||
-               !near(tip, { x: x + (text.getAttribute('text-anchor') === 'end' ? 3 : -3) / m.a, y })) badEndpoints++;
+            const anchor = text.getAttribute('text-anchor');
+            const expected = anchor === 'middle' ? { x: fromDot.x + Math.sign(x - fromDot.x) * 4 / m.a, y: y + Math.sign(fromDot.y - y) * 10 / m.a } :
+               { x: x + (anchor === 'end' ? 3 : -3) / m.a, y };
+            if (!toDot || subpaths.length !== 1 || !startsAtDot(segments, from) || !near(tip, expected)) badEndpoints++;
          } else if (byPill.has(track)) {
             if (subpaths.length !== 1 || !starts(segments) || to !== byPill.get(track).pill.child ||
                !atPill(starts(segments), track, to)) badEndpoints++;
@@ -501,11 +513,17 @@ function inspectTree(parentsOf) {
          const [a, b] = key.split('/');
          if (inBox(a) && inBox(b) && ends.size !== 2) count('oneEndedStub', a, b);
       }
+      let misownedStubs = 0;
       for (const stub of stubs) {
          const { from, to } = stub.querySelector('path').dataset;
          if (!nodes.has(from) || !nodes.has(to)) continue;
          if (!inBox(from)) count('outsideStub', from, to);
          const text = stub.querySelector('text'), b = box(text);
+         // Compare the entire line of text, just as for a person's name. A long label
+         // has its arrow at the near end, so the centre of its box is not its anchor.
+         const baseline = text.y.baseVal.getItem(0).value;
+         const own = nameDistance(nodes.get(from), b, baseline);
+         if (openingDots.some(d => nameDistance(d, b, baseline) < own - .1 / m.a)) misownedStubs++;
          if (b.l < view.l - .1 || b.r > view.r + .1 || b.t < view.t - .1 || b.b > view.b + .1) count('clippedStubs', from, to);
          if (Number(text.getAttribute('font-size')) * m.a < 9 - .01) count('tinyStubs', from, to);
       }
@@ -536,8 +554,15 @@ function inspectTree(parentsOf) {
             .map(l => l.from === selected.id ? l.to : l.from),
          ...(selected?.person.spouses ?? []).filter(id => nodes.has(id))]);
       const hasName = id => !!layer.querySelector(`.gen-person[data-person="${CSS.escape(id)}"] text`);
-      // The selected person's parents, spouses and children in the box (from 60%, where every name is placed) each
-      // have a name (design I2). A ratchet at 0 but where a crowded phone row leaves no place (see the ceilings).
+      // Count distinct offscreen relatives at reading scales. A group represents
+      // every peer in its list, including the ones in the localized count.
+      const familyWithoutStub = m.a < 0.6 || !selected || !inBox(selected.id) ? 0 : [...family].filter(id => {
+         const key = unordered(selected.id, id);
+         return !inBox(id) && !stubEnds.get(key)?.has(selected.id) && !marriageEnds.get(key)?.has(selected.id);
+      }).length;
+      // Every visible highlighted ancestor has priority over ordinary side names.
+      const sideNamed = layout.nodes.some(n => !n.lit && n.id !== selected?.id && !family.has(n.id) && inBox(n.id) && hasName(n.id));
+      const trunkUnnamedWithSide = sideNamed ? layout.nodes.filter(n => n.lit && inBox(n.id) && !hasName(n.id)).length : 0;
       const selectedFamilyUnnamed = m.a < 0.6 ? 0 : [...family].filter(id => inBox(id) && !hasName(id)).length;
       // A marriage is a soft bend or a level double line, never a straight run up or down the tree (owner rule).
       // (A marriage stub's short stem, like a family stub's, may rise straight from the ring to its name.)
@@ -553,7 +578,7 @@ function inspectTree(parentsOf) {
          return false;
       }).length;
       return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
-         nameOrder, leaderCrossings, leaderDotHits, ambiguousLeaders, selectedFamilyUnnamed, straightMarriages,
+         nameOrder, leaderCrossings, leaderDotHits, ambiguousLeaders, misownedStubs, familyWithoutStub, trunkUnnamedWithSide, selectedFamilyUnnamed, straightMarriages,
          ...(selected && {
             leftNodes: layout.nodes.filter(left).length,
             rightNodes: layout.nodes.filter(right).length,
@@ -564,8 +589,8 @@ function inspectTree(parentsOf) {
    }
    return {
       ...inspectRelationships(),
-      misownedNames,
-      clippedMarkers: [...layer.querySelectorAll('.gen-pill rect')].map(box).filter(b => valid(clip(b)) &&
+      misownedNames, interveningLabels,
+      clippedMarkers: [...layer.querySelectorAll('.gen-pill rect, .gen-pill text')].map(box).filter(b => valid(clip(b)) &&
          (b.l < view.l - .1 || b.t < view.t - .1 || b.r > view.r + .1 || b.b > view.b + .1)).length,
       faintPaths: links.filter(link => link.faint && link.segments.some(s => cuts(s, view))).length,
       highlightedNames: openingDots.filter(({ el }) => el.matches('.gen-lit') && el.querySelector('text')).length,
@@ -597,14 +622,14 @@ function inspectTree(parentsOf) {
 const ceilings = JSON.parse(readFileSync(new URL('./tree-crossing-ceilings.json', import.meta.url), 'utf8'));
 // (A phone may name a link at one end only, where its line could only run over other people's dots: design round 2
 // I-B. On a desktop that fails, as `oneEndedStub`.)
-const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'litUnnamed', 'selectedFamilyUnnamed', 'phoneOneEndedStub'];
+const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'litUnnamed', 'selectedFamilyUnnamed', 'phoneOneEndedStub', 'familyWithoutStub'];
 const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
-   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
+   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'misownedStubs', 'interveningLabels', 'trunkUnnamedWithSide', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
    'ambiguousLeaders', 'clippedMarkers', 'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages', 'openingFamilyUnnamed',
    ...ratchets.map(key => key + 'OverCeiling')];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ headless: true });
 try {
    for (const ref of refs) {
       const server = await revision(ref);
@@ -674,9 +699,10 @@ try {
                // The zoom ladder in English; in Italian its first two steps (80% and 64%), where the longer names are
                // the tightest fit (Codex round 2, census).
                const steps = form === 'narrow' ? 2 : lang === 'en' && theme === 'light' ? 5 : lang === 'it' ? 2 : 0;
-               if (steps && (form === 'narrow' || ['?sel=david', '?sel=jesus'].includes(url))) {
+               const familySteps = form === 'phone' && ['?sel=jacob', '?sel=abraham'].includes(url);
+               if (steps && (familySteps || form === 'narrow' || ['?sel=david', '?sel=jesus'].includes(url))) {
                   const zoomOut = page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true });
-                  for (let step = 1; step <= steps && await zoomOut.isEnabled(); step++) {
+                  for (let step = 1; step <= (familySteps ? 2 : steps) && await zoomOut.isEnabled(); step++) {
                      await zoomOut.click();
                      // (A step soon after another one keeps the last names until the tree settles.)
                      await page.locator('.gen-viewport:not([data-settling])').waitFor();
@@ -704,6 +730,8 @@ console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, 
    marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, labelHits, pillHits,
    offscreenFaint, faintDotHits, geometryIssues: ['overlaps', 'shared', 'detached',
       'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
+   misownedStubs: row.misownedStubs, familyWithoutStub: row.familyWithoutStub,
+   interveningLabels: row.interveningLabels, trunkUnnamedWithSide: row.trunkUnnamedWithSide,
    solidDotHits: row.solidDotHits, nameOrder: row.nameOrder, leaderCrossings: row.leaderCrossings,
    noLeftBranch: row.noLeftBranch, missingCeiling: row.missingCeiling,
    overCeiling: ratchets.reduce((sum, key) => sum + (row[key + 'OverCeiling'] ?? 0), 0),

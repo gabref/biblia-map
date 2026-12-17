@@ -15,7 +15,6 @@ sex = "male"
 born = { between = ["3895 BCE", "3650 BCE"], confidence = "low", sources = ["Gen 4:17"], notes = "Estimated: 2 generations below adam (reference year 4026 BCE, from its born), 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["cain"]
 refs = ["Gen 4:17"]
-importance = "minor"
 notes = "Gen 4:17: Cain named the city he built after his son Enoch. Not the same man as Enoch son of Jared (Gen 5:18), who is a different line."
 
 [[people]]
@@ -25,7 +24,6 @@ sex = "male"
 born = { between = ["3830 BCE", "3465 BCE"], confidence = "low", sources = ["Gen 4:18"], notes = "Estimated: 3 generations below adam (reference year 4026 BCE, from its born), 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["enoch-son-of-cain"]
 refs = ["Gen 4:18"]
-importance = "minor"
 notes = "Gen 4:18: Irad was born to Enoch (Cain's son)."
 
 [[people]]
@@ -35,7 +33,6 @@ sex = "male"
 born = { between = ["3765 BCE", "3275 BCE"], confidence = "low", sources = ["Gen 4:18"], notes = "Estimated: 4 generations below adam (reference year 4026 BCE, from its born), 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["irad"]
 refs = ["Gen 4:18"]
-importance = "minor"
 notes = "Gen 4:18: Irad became father to Mehujael."
 
 [[people]]
@@ -45,7 +42,6 @@ sex = "male"
 born = { between = ["3700 BCE", "3090 BCE"], confidence = "low", sources = ["Gen 4:18"], notes = "Estimated: 5 generations below adam (reference year 4026 BCE, from its born), 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["mehujael"]
 refs = ["Gen 4:18"]
-importance = "minor"
 notes = "Gen 4:18: Mehujael became father to Methushael. Not Methuselah (Gen 5:21), who is in Seth's line."
 
 [[people]]
@@ -56,7 +52,6 @@ born = { between = ["3630 BCE", "2900 BCE"], confidence = "low", sources = ["Gen
 parents = ["methushael"]
 spouses = ["adah-wife-of-lamech", "zillah"]
 refs = ["Gen 4:18-24"]
-importance = "minor"
 notes = "Gen 4:18: Methushael became father to Lamech; Gen 4:19: he took two wives, Adah and Zillah. Not Lamech father of Noah (Gen 5:25-31), who is in Seth's line (`lamech-father-of-noah`)."
 
 [[people]]
@@ -66,7 +61,6 @@ sex = "female"
 born = { between = ["3650 BCE", "2880 BCE"], confidence = "low", sources = ["Gen 4:19-20", "Gen 4:23"], notes = "Estimated: through the spouse lamech-son-of-methushael, 6 generations below adam (reference year 4026 BCE, from its born), 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 spouses = ["lamech-son-of-methushael"]
 refs = ["Gen 4:19-20", "Gen 4:23"]
-importance = "minor"
 notes = "Gen 4:19: Lamech's first wife. No parents are named."
 
 [[people]]
@@ -76,7 +70,6 @@ sex = "female"
 born = { between = ["3650 BCE", "2880 BCE"], confidence = "low", sources = ["Gen 4:19", "Gen 4:22-23"], notes = "Estimated: through the spouse lamech-son-of-methushael, 6 generations below adam (reference year 4026 BCE, from its born), 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 spouses = ["lamech-son-of-methushael"]
 refs = ["Gen 4:19", "Gen 4:22-23"]
-importance = "minor"
 notes = "Gen 4:19: Lamech's second wife. No parents are named."
 
 [[people]]
@@ -85,7 +78,6 @@ name = { en = "Jabal", it = "Iabal" }
 sex = "male"
 parents = ["lamech-son-of-methushael", "adah-wife-of-lamech"]
 refs = ["Gen 4:20"]
-importance = "minor"
 notes = "Gen 4:20: Adah gave birth to Jabal; Adah is Lamech's wife (Gen 4:19), so Lamech is the father."
 
 [[people]]
@@ -95,7 +87,6 @@ sex = "male"
 parents = ["lamech-son-of-methushael", "adah-wife-of-lamech"]
 relations = [{ person = "jabal", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["Gen 4:21", "Gen 4:19-20"]
-importance = "minor"
 notes = "Gen 4:21: “His brother”, after Jabal, son of Lamech and Adah. Gen 4:19-21: Adah bore Jabal, and the account next names Jubal as “his brother”, so Adah is linked as his mother together with Lamech."
 
 [[people]]
@@ -104,7 +95,6 @@ name = { en = "Tubal-cain", it = "Tubal-Cain" }
 sex = "male"
 parents = ["lamech-son-of-methushael", "zillah"]
 refs = ["Gen 4:22"]
-importance = "minor"
 notes = "Gen 4:22: Zillah gave birth to Tubal-cain; Zillah is Lamech's wife (Gen 4:19), so Lamech is the father."
 
 [[people]]
@@ -114,7 +104,6 @@ sex = "female"
 parents = ["lamech-son-of-methushael", "zillah"]
 relations = [{ person = "tubal-cain", kind = "sibling", label = { en = "sister", it = "sorella" } }]
 refs = ["Gen 4:22", "Gen 4:19"]
-importance = "minor"
 notes = "Gen 4:22: “the sister of Tubal-cain”, son of Lamech and Zillah. Gen 4:19, 22: Zillah bore Tubal-cain and the account then names his sister Naamah, so Zillah is linked as her mother together with Lamech. Not Naamah wife of Solomon."
 
 [[people]]
@@ -124,7 +113,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2-3"]
-importance = "minor"
 notes = "Gen 10:2: a son of Japheth."
 
 [[people]]
@@ -134,7 +122,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
-importance = "minor"
 notes = "Gen 10:2: a son of Japheth."
 
 [[people]]
@@ -144,7 +131,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
-importance = "minor"
 notes = "Gen 10:2: a son of Japheth."
 
 [[people]]
@@ -154,7 +140,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2", "Gen 10:4"]
-importance = "minor"
 notes = "Gen 10:2: a son of Japheth."
 
 [[people]]
@@ -164,7 +149,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
-importance = "minor"
 notes = "Gen 10:2: a son of Japheth. Not Tubal-cain of Cain's line (Gen 4:22)."
 
 [[people]]
@@ -174,7 +158,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
-importance = "minor"
 notes = "Gen 10:2: a son of Japheth."
 
 [[people]]
@@ -184,7 +167,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
-importance = "minor"
 notes = "Gen 10:2: a son of Japheth."
 
 [[people]]
@@ -194,7 +176,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2190 BCE"], confidence = "low", sources = ["Gen 10:3"], notes = "Estimated: 2 generations below japheth (reference year 2470 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at gomer-son-of-japheth: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["gomer-son-of-japheth"]
 refs = ["Gen 10:3"]
-importance = "minor"
 notes = "Gen 10:3: a son of Gomer."
 
 [[people]]
@@ -204,7 +185,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2190 BCE"], confidence = "low", sources = ["Gen 10:3"], notes = "Estimated: 2 generations below japheth (reference year 2470 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at gomer-son-of-japheth: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["gomer-son-of-japheth"]
 refs = ["Gen 10:3"]
-importance = "minor"
 notes = "Gen 10:3: a son of Gomer."
 
 [[people]]
@@ -214,7 +194,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2190 BCE"], confidence = "low", sources = ["Gen 10:3"], notes = "Estimated: 2 generations below japheth (reference year 2470 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at gomer-son-of-japheth: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["gomer-son-of-japheth"]
 refs = ["Gen 10:3"]
-importance = "minor"
 notes = "Gen 10:3: a son of Gomer."
 
 [[people]]
@@ -224,7 +203,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2190 BCE"], confidence = "low", sources = ["Gen 10:4"], notes = "Estimated: 2 generations below japheth (reference year 2470 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at javan: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["javan"]
 refs = ["Gen 10:4"]
-importance = "minor"
 notes = "Gen 10:4: a son of Javan."
 
 [[people]]
@@ -234,7 +212,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2190 BCE"], confidence = "low", sources = ["Gen 10:4"], notes = "Estimated: 2 generations below japheth (reference year 2470 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at javan: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["javan"]
 refs = ["Gen 10:4"]
-importance = "minor"
 notes = "Gen 10:4: a son of Javan."
 
 [[people]]
@@ -244,7 +221,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2190 BCE"], confidence = "low", sources = ["Gen 10:4"], notes = "Estimated: 2 generations below japheth (reference year 2470 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at javan: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["javan"]
 refs = ["Gen 10:4"]
-importance = "minor"
 notes = "Gen 10:4: a son of Javan."
 
 [[people]]
@@ -255,7 +231,6 @@ aliases = ["Rodanim"]
 born = { between = ["2340 BCE", "2190 BCE"], confidence = "low", sources = ["Gen 10:4"], notes = "Estimated: 2 generations below japheth (reference year 2470 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at javan: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["javan"]
 refs = ["Gen 10:4"]
-importance = "minor"
 notes = "Gen 10:4: a son of Javan."
 
 [[people]]
@@ -265,7 +240,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Ham (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["ham"]
 refs = ["Gen 10:6-8"]
-importance = "minor"
 notes = "Gen 10:6: a son of Ham; Gen 10:8: Cush became father to Nimrod."
 
 [[people.periods]]
@@ -284,7 +258,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Ham (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["ham"]
 refs = ["Gen 10:6", "Gen 10:13"]
-importance = "minor"
 notes = "Gen 10:6: a son of Ham."
 
 [[people]]
@@ -294,7 +267,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Ham (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["ham"]
 refs = ["Gen 10:6"]
-importance = "minor"
 notes = "Gen 10:6: a son of Ham."
 
 [[people]]
@@ -304,7 +276,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2090 BCE"], confidence = "low", sources = ["Gen 10:7"], notes = "Estimated: 3 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; at cush: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["cush"]
 refs = ["Gen 10:7"]
-importance = "minor"
 notes = "Gen 10:7: a son of Cush."
 
 [[people]]
@@ -314,7 +285,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2090 BCE"], confidence = "low", sources = ["Gen 10:7"], notes = "Estimated: 3 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; at cush: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["cush"]
 refs = ["Gen 10:7"]
-importance = "minor"
 notes = "Gen 10:7: a son of Cush. Another Havilah is a son of Joktan (Gen 10:29): two men in the table, kept apart."
 
 [[people]]
@@ -324,7 +294,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2090 BCE"], confidence = "low", sources = ["Gen 10:7"], notes = "Estimated: 3 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; at cush: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["cush"]
 refs = ["Gen 10:7"]
-importance = "minor"
 notes = "Gen 10:7: a son of Cush."
 
 [[people]]
@@ -334,7 +303,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2090 BCE"], confidence = "low", sources = ["Gen 10:7"], notes = "Estimated: 3 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; at cush: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["cush"]
 refs = ["Gen 10:7"]
-importance = "minor"
 notes = "Gen 10:7: a son of Cush."
 
 [[people]]
@@ -344,7 +312,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2090 BCE"], confidence = "low", sources = ["Gen 10:7"], notes = "Estimated: 3 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; at cush: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["cush"]
 refs = ["Gen 10:7"]
-importance = "minor"
 notes = "Gen 10:7: a son of Cush."
 
 [[people]]
@@ -354,7 +321,6 @@ sex = "male"
 born = { between = ["2310 BCE", "2000 BCE"], confidence = "low", sources = ["Gen 10:7"], notes = "Estimated: 4 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; at cush: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["raamah"]
 refs = ["Gen 10:7"]
-importance = "minor"
 notes = "Gen 10:7: a son of Raamah. Another Sheba is a son of Joktan (Gen 10:28): two men in this table, kept apart."
 
 [[people]]
@@ -364,7 +330,6 @@ sex = "male"
 born = { between = ["2310 BCE", "2000 BCE"], confidence = "low", sources = ["Gen 10:7"], notes = "Estimated: 4 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; at cush: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["raamah"]
 refs = ["Gen 10:7"]
-importance = "minor"
 notes = "Gen 10:7: a son of Raamah."
 
 [[people]]
@@ -375,7 +340,6 @@ parents = ["cush"]
 roles = ["ruler"]
 region = ["babylonia", "assyria"]
 refs = ["Gen 10:8-12"]
-importance = "minor"
 notes = "Gen 10:8: Cush became father to Nimrod. Gen 10:10: the beginning of his kingdom was Babel, Erech, Accad and Calneh, in the land of Shinar (region `babylonia`); Gen 10:11: from that land he went into Assyria and built Nineveh, Rehoboth-Ir and Calah (region `assyria`). The text gives no time for him except that he is of Cush's generation line; his date comes only from the estimator."
 
 [[people.periods]]
@@ -394,7 +358,6 @@ sex = "male"
 parents = ["canaan-son-of-ham"]
 region = "canaan"
 refs = ["Gen 10:15"]
-importance = "minor"
 notes = "Gen 10:15: Canaan became father to Sidon, his firstborn, and Heth. Gen 10:18-19: the families of the Canaanites spread out, and their boundary ran from Sidon to Gerar near Gaza and to Sodom and Gomorrah (region `canaan`). The region `canaan` is the land of the Canaanite families that descended from him; the verses do not say where he himself lived."
 
 [[people.periods]]
@@ -413,7 +376,6 @@ sex = "male"
 parents = ["canaan-son-of-ham"]
 region = "canaan"
 refs = ["Gen 10:15"]
-importance = "minor"
 notes = "Gen 10:15: Canaan's firstborn. Id has a qualifier because `sidon` is the city. Gen 10:18-19: the families of the Canaanites spread out, and their boundary ran from Sidon to Gerar near Gaza and to Sodom and Gomorrah (region `canaan`). The region `canaan` is the land of the Canaanite families that descended from him; the verses do not say where he himself lived."
 
 [[people.periods]]
@@ -432,7 +394,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Shem (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["shem"]
 refs = ["Gen 10:22"]
-importance = "minor"
 notes = "Gen 10:22: a son of Shem."
 
 [[people]]
@@ -442,7 +403,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Shem (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["shem"]
 refs = ["Gen 10:22"]
-importance = "minor"
 notes = "Gen 10:22: a son of Shem."
 
 [[people]]
@@ -452,7 +412,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Shem (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["shem"]
 refs = ["Gen 10:22"]
-importance = "minor"
 notes = "Gen 10:22: a son of Shem."
 
 [[people]]
@@ -462,7 +421,6 @@ sex = "male"
 born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Shem (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["shem"]
 refs = ["Gen 10:22-23"]
-importance = "minor"
 notes = "Gen 10:22: a son of Shem."
 
 [[people]]
@@ -472,7 +430,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2185 BCE"], confidence = "low", sources = ["Gen 10:23"], notes = "Estimated: 2 generations below shem (reference year 2468 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at aram-son-of-shem: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["aram-son-of-shem"]
 refs = ["Gen 10:23"]
-importance = "minor"
 notes = "Gen 10:23: a son of Aram."
 
 [[people]]
@@ -482,7 +439,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2185 BCE"], confidence = "low", sources = ["Gen 10:23"], notes = "Estimated: 2 generations below shem (reference year 2468 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at aram-son-of-shem: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["aram-son-of-shem"]
 refs = ["Gen 10:23"]
-importance = "minor"
 notes = "Gen 10:23: a son of Aram."
 
 [[people]]
@@ -492,7 +448,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2185 BCE"], confidence = "low", sources = ["Gen 10:23"], notes = "Estimated: 2 generations below shem (reference year 2468 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at aram-son-of-shem: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["aram-son-of-shem"]
 refs = ["Gen 10:23"]
-importance = "minor"
 notes = "Gen 10:23: a son of Aram."
 
 [[people]]
@@ -502,7 +457,6 @@ sex = "male"
 born = { between = ["2340 BCE", "2185 BCE"], confidence = "low", sources = ["Gen 10:23"], notes = "Estimated: 2 generations below shem (reference year 2468 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at aram-son-of-shem: narrowed to its stated birth (after 2370 BCE). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["aram-son-of-shem"]
 refs = ["Gen 10:23"]
-importance = "minor"
 notes = "Gen 10:23: a son of Aram."
 
 [[people]]
@@ -513,7 +467,6 @@ born = { between = ["2275 BCE", "2210 BCE"], confidence = "low", sources = ["Gen
 parents = ["eber-father-of-peleg"]
 relations = [{ person = "peleg", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["Gen 10:25-29"]
-importance = "minor"
 notes = "Gen 10:25: two sons were born to Eber, Peleg and his brother Joktan."
 
 [[people]]
@@ -523,7 +476,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:26"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:26"]
-importance = "minor"
 notes = "Gen 10:26: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -533,7 +485,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:26"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:26"]
-importance = "minor"
 notes = "Gen 10:26: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -543,7 +494,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:26"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:26"]
-importance = "minor"
 notes = "Gen 10:26: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -553,7 +503,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:26"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:26"]
-importance = "minor"
 notes = "Gen 10:26: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -563,7 +512,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:27"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:27"]
-importance = "minor"
 notes = "Gen 10:27: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -573,7 +521,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:27"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:27"]
-importance = "minor"
 notes = "Gen 10:27: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -583,7 +530,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:27"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:27"]
-importance = "minor"
 notes = "Gen 10:27: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -593,7 +539,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:28"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:28"]
-importance = "minor"
 notes = "Gen 10:28: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -603,7 +548,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:28"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:28"]
-importance = "minor"
 notes = "Gen 10:28: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -613,7 +557,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:28"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:28"]
-importance = "minor"
 notes = "Gen 10:28: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -623,7 +566,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:29"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:29"]
-importance = "minor"
 notes = "Gen 10:29: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -633,7 +575,6 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:29"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:29"]
-importance = "minor"
 notes = "Gen 10:29: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."
 
 [[people]]
@@ -643,5 +584,4 @@ sex = "male"
 born = { between = ["2245 BCE", "2115 BCE"], confidence = "low", sources = ["Gen 10:29"], notes = "Estimated: 2 generations below eber-father-of-peleg (reference year 2303 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["joktan"]
 refs = ["Gen 10:29"]
-importance = "minor"
 notes = "Gen 10:29: Joktan became father to the sons listed in Gen 10:26-29; Gen 10:29 closes: all of these were sons of Joktan."

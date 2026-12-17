@@ -8,7 +8,6 @@ name = { en = "Libni", it = "Libni" }
 sex = "male"
 parents = ["gershon"]
 refs = ["Ex 6:17", "Num 3:18"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:17", "Num 3:18"]
 notes = "Ex 6:17 and Num 3:18: son of Gershon, by his family; Num 3:21: head of the Libnite family. Num 26:58 lists the Libnites among the Levite families. 1 Chr 23:7 gives Ladan in Libni’s place (entry ladan-son-of-gershon): probably the same man; not stated, so not merged."
@@ -28,7 +27,6 @@ name = { en = "Shimei", it = "Simei" }
 sex = "male"
 parents = ["gershon"]
 refs = ["Ex 6:17", "Num 3:18"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:17", "Num 3:18"]
 notes = "Ex 6:17 and Num 3:18: son of Gershon; Num 3:21 gives the Shimeite family. Not the same entry as other Shimeis of the data."
@@ -48,7 +46,6 @@ name = { en = "Izhar", it = "Izar" }
 sex = "male"
 parents = ["kohath"]
 refs = ["Ex 6:18", "Num 3:19"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:18", "Num 3:19"]
 notes = "Ex 6:18 and Num 3:19: son of Kohath; father of Korah, Nepheg and Zichri (Ex 6:21). Num 3:27: the Izharite family. 1 Chr 6:22 lists Amminadab in the place Ex 6:21 gives to Izhar (Amminadab his son, Korah his son); Amminadab may be another name of Izhar (entry amminadab-son-of-kohath), but no verse says so, so the two entries stay apart."
@@ -68,7 +65,6 @@ name = { en = "Uzziel", it = "Uzziel" }
 sex = "male"
 parents = ["kohath"]
 refs = ["Ex 6:18", "Num 3:19", "Lev 10:4"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:18", "Num 3:19", "Lev 10:4"]
 notes = "Ex 6:18 and Num 3:19: son of Kohath; Lev 10:4 calls him Aaron's uncle; father of Mishael, Elzaphan and Sithri (Ex 6:22)."
@@ -88,7 +84,6 @@ name = { en = "Mahli", it = "Mahli" }
 sex = "male"
 parents = ["merari"]
 refs = ["Ex 6:19", "Num 3:20"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:19", "Num 3:20"]
 notes = "Ex 6:19 and Num 3:20: son of Merari; Num 3:33: the Mahlite family."
@@ -108,7 +103,6 @@ name = { en = "Mushi", it = "Musi" }
 sex = "male"
 parents = ["merari"]
 refs = ["Ex 6:19", "Num 3:20"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:19", "Num 3:20"]
 notes = "Ex 6:19 and Num 3:20: son of Merari; Num 3:33: the Mushite family."
@@ -128,7 +122,6 @@ name = { en = "Korah", it = "Cora" }
 sex = "male"
 parents = ["izhar-son-of-kohath"]
 refs = ["Ex 6:21", "Num 16:1", "Num 26:9-11"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:21", "Num 16:1", "Num 26:9-11"]
 notes = "Ex 6:21: son of Izhar; Ex 6:24: father of Assir, Elkanah and Abiasaph. Num 16:1-3 and 26:9-10: led the group that fought Moses and Aaron and died when fire consumed 250 men; Num 26:11: his sons did not die. Num 3:27 and 26:58 name the Korahite family. The checklist lists him as the Korah of Jude 1:11; that verse was not read here."
@@ -148,7 +141,6 @@ name = { en = "Nepheg", it = "Nefeg" }
 sex = "male"
 parents = ["izhar-son-of-kohath"]
 refs = ["Ex 6:21"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:21"]
 notes = "Ex 6:21: son of Izhar."
@@ -168,7 +160,6 @@ name = { en = "Zichri", it = "Zicri" }
 sex = "male"
 parents = ["izhar-son-of-kohath"]
 refs = ["Ex 6:21"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:21"]
 notes = "Ex 6:21: son of Izhar."
@@ -189,7 +180,6 @@ aliases = ["Elzaphan", "Elzafan"]
 sex = "male"
 parents = ["uzziel-son-of-kohath"]
 refs = ["Ex 6:22", "Lev 10:4", "Num 3:30"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:22", "Lev 10:4", "Num 3:30"]
 notes = "Ex 6:22 and Lev 10:4 spell the name Elzaphan; Num 3:30 spells it Elizaphan; one man by the same father in all three. Num 3:30: chieftain of the paternal house of the Kohathite families. Lev 10:4: with his brother Mishael carried Nadab and Abihu out of the camp."
@@ -209,7 +199,6 @@ name = { en = "Mishael", it = "Misael" }
 sex = "male"
 parents = ["uzziel-son-of-kohath"]
 refs = ["Ex 6:22", "Lev 10:4"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:22", "Lev 10:4"]
 notes = "Ex 6:22: son of Uzziel. Lev 10:4: with Elzaphan carried the bodies of Nadab and Abihu out of the camp."
@@ -229,7 +218,6 @@ name = { en = "Sithri", it = "Sitri" }
 sex = "male"
 parents = ["uzziel-son-of-kohath"]
 refs = ["Ex 6:22"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:22"]
 notes = "Ex 6:22: son of Uzziel."
@@ -249,7 +237,6 @@ name = { en = "Nadab", it = "Nadab" }
 sex = "male"
 parents = ["aaron", "elisheba"]
 refs = ["Ex 6:23", "Ex 24:1", "Lev 10:1-2", "Num 3:2-4"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:23", "Ex 24:1", "Lev 10:1-2", "Num 3:2-4"]
 notes = "Ex 6:23: son of Aaron and Elisheba; went up the mountain with Moses and Aaron (Ex 24:1,9); installed as priest; died before Jehovah for offering unauthorized fire, leaving no sons (Lev 10:1-2; Num 3:4; 26:61)."
@@ -269,7 +256,6 @@ name = { en = "Abihu", it = "Abiu" }
 sex = "male"
 parents = ["aaron", "elisheba"]
 refs = ["Ex 6:23", "Ex 24:1", "Lev 10:1-2", "Num 3:2-4"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:23", "Ex 24:1", "Lev 10:1-2", "Num 3:2-4"]
 notes = "Ex 6:23: son of Aaron and Elisheba; went up the mountain with Moses and Aaron (Ex 24:1,9); installed as priest; died before Jehovah for offering unauthorized fire, leaving no sons (Lev 10:1-2; Num 3:4; 26:61)."
@@ -289,7 +275,6 @@ name = { en = "Ithamar", it = "Itamar" }
 sex = "male"
 parents = ["aaron", "elisheba"]
 refs = ["Ex 6:23", "Ex 38:21", "Num 3:4", "Num 4:28"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:23", "Ex 38:21", "Num 3:4", "Num 4:28"]
 notes = "Ex 6:23: son of Aaron and Elisheba. Ex 38:21: the Levites inventoried the tabernacle under his direction; Num 3:4: served as priest with Aaron after Nadab and Abihu died; Num 4:28: the Gershonites worked under his direction."
@@ -310,7 +295,6 @@ sex = "male"
 aliases = ["Ebiasaph", "Ebiasaf"]
 parents = ["elkanah-son-of-assir"]
 refs = ["Ex 6:24", "1 Chr 6:23", "1 Chr 6:37"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:24", "1 Chr 6:23", "1 Chr 6:37", { cite = "it-1 “Abiasaf”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000029" }]
 notes = "Ex 6:24: Abiasaph among the sons of Korah. 1 Chr 6:37 gives Ebiasaph as son of Korah (“son of Asir son of Ebiasaph son of Korah”); it-1 “Abiasaf” says he is “apparently” called Ebiasaph there, so the entry ebiasaph is merged here. 1 Chr 6:22-24 gives the same line with the generations between: Korah, Assir, Elkanah (entry elkanah-son-of-assir), Ebiasaph his son, then Assir and Tahath; the Assir and Tahath after him are the same in 6:24 and 6:37, so the 6:23 Ebiasaph is read as the same man, and he is linked to Elkanah as his father, with Korah reached through Assir and Elkanah (“son of” in Ex 6:24 and 6:37 reaching the descendant). it-1 says only “perhaps” for the Ebiasaph of 6:23 and 9:19, so this identification is probable, not certain."
@@ -330,7 +314,6 @@ name = { en = "Assir", it = "Assir" }
 sex = "male"
 parents = ["korah-son-of-izhar"]
 refs = ["Ex 6:24"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:24"]
 notes = "Ex 6:24: son of Korah. The checklist also cites 1 Chr 6:22; that chain is another batch's."
@@ -350,7 +333,6 @@ name = { en = "Elkanah", it = "Elcana" }
 sex = "male"
 parents = ["korah-son-of-izhar"]
 refs = ["Ex 6:24"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:24"]
 notes = "Ex 6:24: son of Korah. Not the Elkanah of 1 Chr 6 or of Samuel's family (those are separate entries); no verse read here says so."
@@ -370,7 +352,6 @@ name = { en = "Putiel", it = "Putiel" }
 sex = "male"
 relations = [{ person = "eleazar-son-of-aaron", kind = "relative", label = { en = "father of Eleazar's wife", it = "padre della moglie di Eleazaro" } }]
 refs = ["Ex 6:25"]
-importance = "minor"
 confidence = "high"
 sources = ["Ex 6:25"]
 notes = "Ex 6:25: Eleazar took one of Putiel's daughters as his wife; she bore Phinehas. The daughter is not named, so no parent link can be written for her; the tie is recorded as a relation."
@@ -381,7 +362,6 @@ name = { en = "Elizur", it = "Elizur" }
 sex = "male"
 parents = ["shedeur"]
 refs = ["Num 1:5", "Num 2:10", "Num 7:30", "Num 10:18"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:5", "Num 2:10", "Num 7:30", "Num 10:18"]
 notes = "Chieftain of the tribe of Reuben, son of shedeur (Num 1:5-16)."
@@ -401,7 +381,6 @@ name = { en = "Shelumiel", it = "Selumiel" }
 sex = "male"
 parents = ["zurishaddai"]
 refs = ["Num 1:6", "Num 2:12", "Num 7:36", "Num 10:19"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:6", "Num 2:12", "Num 7:36", "Num 10:19"]
 notes = "Chieftain of the tribe of Simeon, son of zurishaddai (Num 1:5-16)."
@@ -421,7 +400,6 @@ name = { en = "Nethanel", it = "Netanel" }
 sex = "male"
 parents = ["zuar"]
 refs = ["Num 1:8", "Num 2:5", "Num 7:18", "Num 10:15"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:8", "Num 2:5", "Num 7:18", "Num 10:15"]
 notes = "Chieftain of the tribe of Issachar, son of zuar (Num 1:5-16)."
@@ -441,7 +419,6 @@ name = { en = "Eliab", it = "Eliab" }
 sex = "male"
 parents = ["helon"]
 refs = ["Num 1:9", "Num 2:7", "Num 7:24", "Num 10:16"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:9", "Num 2:7", "Num 7:24", "Num 10:16"]
 notes = "Chieftain of the tribe of Zebulun, son of helon (Num 1:5-16)."
@@ -461,7 +438,6 @@ name = { en = "Elishama", it = "Elisama" }
 sex = "male"
 parents = ["ammihud-father-of-elishama"]
 refs = ["Num 1:10", "Num 2:18", "Num 7:48", "Num 10:22"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:10", "Num 2:18", "Num 7:48", "Num 10:22"]
 notes = "Chieftain of the tribe of Ephraim, son of ammihud-father-of-elishama (Num 1:5-16)."
@@ -481,7 +457,6 @@ name = { en = "Gamaliel", it = "Gamaliele" }
 sex = "male"
 parents = ["pedahzur"]
 refs = ["Num 1:10", "Num 2:20", "Num 7:54", "Num 10:23"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:10", "Num 2:20", "Num 7:54", "Num 10:23"]
 notes = "Chieftain of the tribe of Manasseh, son of pedahzur (Num 1:5-16)."
@@ -501,7 +476,6 @@ name = { en = "Abidan", it = "Abidan" }
 sex = "male"
 parents = ["gideoni"]
 refs = ["Num 1:11", "Num 2:22", "Num 7:60", "Num 10:24"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:11", "Num 2:22", "Num 7:60", "Num 10:24"]
 notes = "Chieftain of the tribe of Benjamin, son of gideoni (Num 1:5-16)."
@@ -521,7 +495,6 @@ name = { en = "Ahiezer", it = "Ahiezer" }
 sex = "male"
 parents = ["ammishaddai"]
 refs = ["Num 1:12", "Num 2:25", "Num 7:66", "Num 10:25"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:12", "Num 2:25", "Num 7:66", "Num 10:25"]
 notes = "Chieftain of the tribe of Dan, son of ammishaddai (Num 1:5-16)."
@@ -541,7 +514,6 @@ name = { en = "Pagiel", it = "Paghiel" }
 sex = "male"
 parents = ["ochran"]
 refs = ["Num 1:13", "Num 2:27", "Num 7:72", "Num 10:26"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:13", "Num 2:27", "Num 7:72", "Num 10:26"]
 notes = "Chieftain of the tribe of Asher, son of ochran (Num 1:5-16)."
@@ -561,7 +533,6 @@ name = { en = "Eliasaph", it = "Eliasaf" }
 sex = "male"
 parents = ["deuel"]
 refs = ["Num 1:14", "Num 2:14", "Num 7:42", "Num 10:20"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:14", "Num 2:14", "Num 7:42", "Num 10:20"]
 notes = "Chieftain of the tribe of Gad, son of deuel (Num 1:5-16)."
@@ -581,7 +552,6 @@ name = { en = "Ahira", it = "Aira" }
 sex = "male"
 parents = ["enan"]
 refs = ["Num 1:15", "Num 2:29", "Num 7:78", "Num 10:27"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:15", "Num 2:29", "Num 7:78", "Num 10:27"]
 notes = "Chieftain of the tribe of Naphtali, son of enan (Num 1:5-16)."
@@ -600,7 +570,6 @@ id = "shedeur"
 name = { en = "Shedeur", it = "Sedeur" }
 sex = "male"
 refs = ["Num 1:5"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:5"]
 notes = "Named only as the father of Elizur, chieftain of Reuben (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -610,7 +579,6 @@ id = "zurishaddai"
 name = { en = "Zurishaddai", it = "Zurisaddai" }
 sex = "male"
 refs = ["Num 1:6"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:6"]
 notes = "Named only as the father of Shelumiel, chieftain of Simeon (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -620,7 +588,6 @@ id = "zuar"
 name = { en = "Zuar", it = "Zuar" }
 sex = "male"
 refs = ["Num 1:8"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:8"]
 notes = "Named only as the father of Nethanel, chieftain of Issachar (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -630,7 +597,6 @@ id = "helon"
 name = { en = "Helon", it = "Helon" }
 sex = "male"
 refs = ["Num 1:9"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:9"]
 notes = "Named only as the father of Eliab, chieftain of Zebulun (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -640,7 +606,6 @@ id = "ammihud-father-of-elishama"
 name = { en = "Ammihud", it = "Ammiud" }
 sex = "male"
 refs = ["Num 1:10"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:10"]
 notes = "Named only as the father of Elishama, chieftain of Ephraim (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -659,7 +624,6 @@ id = "pedahzur"
 name = { en = "Pedahzur", it = "Pedazur" }
 sex = "male"
 refs = ["Num 1:10"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:10"]
 notes = "Named only as the father of Gamaliel, chieftain of Manasseh (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -669,7 +633,6 @@ id = "gideoni"
 name = { en = "Gideoni", it = "Ghideoni" }
 sex = "male"
 refs = ["Num 1:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:11"]
 notes = "Named only as the father of Abidan, chieftain of Benjamin (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -679,7 +642,6 @@ id = "ammishaddai"
 name = { en = "Ammishaddai", it = "Ammisaddai" }
 sex = "male"
 refs = ["Num 1:12"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:12"]
 notes = "Named only as the father of Ahiezer, chieftain of Dan (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -689,7 +651,6 @@ id = "ochran"
 name = { en = "Ochran", it = "Ocran" }
 sex = "male"
 refs = ["Num 1:13"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:13"]
 notes = "Named only as the father of Pagiel, chieftain of Asher (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -699,7 +660,6 @@ id = "deuel"
 name = { en = "Deuel", it = "Deuel" }
 sex = "male"
 refs = ["Num 1:14", "Num 2:14"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:14", "Num 2:14"]
 aliases = ["Reuel"]
@@ -710,7 +670,6 @@ id = "enan"
 name = { en = "Enan", it = "Enan" }
 sex = "male"
 refs = ["Num 1:15"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 1:15"]
 notes = "Named only as the father of Ahira, chieftain of Naphtali (Num 1:5-16); the verse states no tie to the tribal forefather."
@@ -721,7 +680,6 @@ name = { en = "Eliasaph", it = "Eliasaf" }
 sex = "male"
 parents = ["lael"]
 refs = ["Num 3:24"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 3:24"]
 notes = "Num 3:24: chieftain of the paternal house of the Gershonites, son of Lael. A different man from Eliasaph son of Deuel of Gad."
@@ -740,7 +698,6 @@ id = "lael"
 name = { en = "Lael", it = "Lael" }
 sex = "male"
 refs = ["Num 3:24"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 3:24"]
 notes = "Named only as the father of the Gershonite chieftain Eliasaph (Num 3:24). Num 3:21 makes the Gershonite families descend from Gershon, but the verse does not say how Lael is related to him."
@@ -751,7 +708,6 @@ name = { en = "Zuriel", it = "Zuriel" }
 sex = "male"
 parents = ["abihail-father-of-zuriel"]
 refs = ["Num 3:35"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 3:35"]
 notes = "Num 3:35: chieftain of the paternal house of the Merarite families, son of Abihail; camped on the north side of the tabernacle."
@@ -770,7 +726,6 @@ id = "abihail-father-of-zuriel"
 name = { en = "Abihail", it = "Abiail" }
 sex = "male"
 refs = ["Num 3:35"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 3:35"]
 notes = "Named only as the father of Zuriel (Num 3:35)."
@@ -781,7 +736,6 @@ name = { en = "Hobab", it = "Obab" }
 sex = "male"
 parents = ["jethro"]
 refs = ["Num 10:29", "Judg 4:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 10:29", "Judg 4:11", { cite = "it-2 “Jethro”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002454" }]
 notes = "Num 10:29: son of Reuel the Midianite, Moses' father-in-law (the verse's grammar can apply the title to Reuel or Hobab); Moses asked him to come with Israel and guide them. The parent link rests on it-2 \"Jethro\", which says Reuel is another name of Jethro and calls Hobab his son; the existing entry jethro carries Reuel as an alias. it-2 does not state it in so many words and notes the difficulty of Judg 4:11 (which also calls Hobab Moses' father-in-law)."
@@ -801,7 +755,6 @@ name = { en = "Nemuel", it = "Nemuel" }
 sex = "male"
 parents = ["eliab-son-of-pallu"]
 refs = ["Num 26:9"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:9"]
 notes = "Num 26:9: son of Eliab of Reuben, brother of Dathan and Abiram. A different man from Nemuel of Simeon (Num 26:12, the Jemuel of Gen 46:10 in batch 42)."
@@ -821,7 +774,6 @@ name = { en = "Gilead", it = "Galaad" }
 sex = "male"
 parents = ["machir-son-of-manasseh"]
 refs = ["Num 26:29", "Num 27:1"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:29", "Num 27:1"]
 notes = "Num 26:29: Machir became father to Gilead; Gilead is the head of the Gileadite family. Num 27:1 names him in the chain Zelophehad, Hepher, Gilead, Machir, Manasseh. Not Gilead father of Jephthah (separate entry; no verse read links them)."
@@ -842,7 +794,6 @@ aliases = ["Iezer", "Iezer"]
 sex = "male"
 parents = ["gilead-son-of-machir"]
 refs = ["Num 26:30", "Josh 17:2"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:30", "Josh 17:2", { cite = "it-1 “Abi-ezer”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000035" }]
 notes = "Num 26:30 names Iezer among the sons of Gilead; Josh 17:2 names Abi-ezer in the Manassite families beside Helek, Asriel, Shechem, Hepher and Shemida. it-1 \"Abi-ezer\" (opened) says Iezer is the shortened form of Abi-ezer, so one man; it calls him a family head and an ancestor of Gideon. The article also mentions an Abi-ezer of 1 Chr 7:18 (son of Hammolecheth) whom some take for the same man; it does not decide, and that is left to batch 50."
@@ -862,7 +813,6 @@ name = { en = "Helek", it = "Helec" }
 sex = "male"
 parents = ["gilead-son-of-machir"]
 refs = ["Num 26:30", "Josh 17:2"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:30", "Josh 17:2"]
 notes = "Num 26:30: son of Gilead, head of the Helekite family."
@@ -882,7 +832,6 @@ name = { en = "Asriel", it = "Asriel" }
 sex = "male"
 parents = ["gilead-son-of-machir"]
 refs = ["Num 26:31", "Josh 17:2"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:31", "Josh 17:2"]
 notes = "Num 26:31: son of Gilead, head of the Asrielite family. 1 Chr 7:14 (batch 50) has an Asriel in the Manasseh line; whether it is the same man was not checked."
@@ -902,7 +851,6 @@ name = { en = "Shechem", it = "Sichem" }
 sex = "male"
 parents = ["gilead-son-of-machir"]
 refs = ["Num 26:31", "Josh 17:2"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:31", "Josh 17:2"]
 notes = "Num 26:31: son of Gilead, head of the Shechemite family. Not Shechem son of Hamor."
@@ -922,7 +870,6 @@ name = { en = "Hepher", it = "Hefer" }
 sex = "male"
 parents = ["gilead-son-of-machir"]
 refs = ["Num 26:32", "Num 26:33", "Num 27:1"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:32", "Num 26:33", "Num 27:1"]
 notes = "Num 26:32: son of Gilead, head of the Hepherite family; Num 26:33: father of Zelophehad."
@@ -942,7 +889,6 @@ name = { en = "Shemida", it = "Semida" }
 sex = "male"
 parents = ["gilead-son-of-machir"]
 refs = ["Num 26:32", "Josh 17:2"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:32", "Josh 17:2"]
 notes = "Num 26:32: son of Gilead, head of the Shemidaite family."
@@ -962,7 +908,6 @@ name = { en = "Zelophehad", it = "Zelofead" }
 sex = "male"
 parents = ["hepher-son-of-gilead"]
 refs = ["Num 26:33", "Num 27:1", "Josh 17:3"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:33", "Num 27:1", "Josh 17:3"]
 notes = "Num 26:33: son of Hepher; had no sons, only five daughters. Num 27:1 and Josh 17:3 give the chain Hepher, Gilead, Machir, Manasseh."
@@ -982,7 +927,6 @@ name = { en = "Mahlah", it = "Mala" }
 sex = "female"
 parents = ["zelophehad"]
 refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
 notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
@@ -1002,7 +946,6 @@ name = { en = "Noah", it = "Noa" }
 sex = "female"
 parents = ["zelophehad"]
 refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
 notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
@@ -1022,7 +965,6 @@ name = { en = "Hoglah", it = "Ogla" }
 sex = "female"
 parents = ["zelophehad"]
 refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
 notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
@@ -1042,7 +984,6 @@ name = { en = "Milcah", it = "Milca" }
 sex = "female"
 parents = ["zelophehad"]
 refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
 notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
@@ -1062,7 +1003,6 @@ name = { en = "Tirzah", it = "Tirza" }
 sex = "female"
 parents = ["zelophehad"]
 refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
 notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
@@ -1082,7 +1022,6 @@ name = { en = "Shuthelah", it = "Sutela" }
 sex = "male"
 parents = ["ephraim"]
 refs = ["Num 26:35", "Num 26:36", "1 Chr 7:20"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:35", "Num 26:36", "1 Chr 7:20"]
 notes = "Num 26:35: son of Ephraim, head of the Shuthelahite family; Num 26:36: father of Eran. 1 Chr 7:20 names “Shuthelah, Bered his son” in Ephraim’s line: the first Shuthelah of that verse is this man (the entry bered links to him); the Shuthelah of 1 Chr 7:21 is a later man of the same name."
@@ -1102,7 +1041,6 @@ name = { en = "Becher", it = "Becher" }
 sex = "male"
 parents = ["ephraim"]
 refs = ["Num 26:35"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:35"]
 notes = "Num 26:35: son of Ephraim, head of the Becherite family. Not Becher son of Benjamin (Gen 46:21, batch 42)."
@@ -1122,7 +1060,6 @@ name = { en = "Tahan", it = "Taan" }
 sex = "male"
 parents = ["ephraim"]
 refs = ["Num 26:35"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:35"]
 notes = "Num 26:35: son of Ephraim, head of the Tahanite family."
@@ -1142,7 +1079,6 @@ name = { en = "Eran", it = "Eran" }
 sex = "male"
 parents = ["shuthelah-son-of-ephraim"]
 refs = ["Num 26:36"]
-importance = "minor"
 confidence = "high"
 sources = ["Num 26:36"]
 notes = "Num 26:36: son of Shuthelah, head of the Eranite family."

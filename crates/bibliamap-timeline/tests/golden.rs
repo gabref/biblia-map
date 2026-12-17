@@ -73,7 +73,6 @@ short = { en = "Heir", it = "Erede" }
 born = "990 BCE"
 sex = "male"
 roles = ["king", "ruler"]
-importance = "minor"
 parents = [{ person = "solomon", kind = "legal", label = { en = "Legal heir", it = "Erede legale" } }]
 
 [[people]]

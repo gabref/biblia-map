@@ -15,7 +15,6 @@ id = "ammihud-father-of-shemuel"
 name = { en = "Ammihud", it = "Ammiud" }
 sex = "male"
 refs = ["Num 34:20"]
-importance = "minor"
 notes = "Num 34:20: father of Shemuel, the chieftain of the tribe of Simeon named to divide the land. Nothing else is said of him."
 
 [[people]]
@@ -24,7 +23,6 @@ name = { en = "Shemuel", it = "Semuel" }
 sex = "male"
 parents = ["ammihud-father-of-shemuel"]
 refs = ["Num 34:20"]
-importance = "minor"
 notes = "Num 34:20: Shemuel, son of Ammihud, named as the chieftain of the tribe of Simeon among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
 
 [[people.periods]]
@@ -41,7 +39,6 @@ id = "chislon"
 name = { en = "Chislon", it = "Chislon" }
 sex = "male"
 refs = ["Num 34:21"]
-importance = "minor"
 notes = "Num 34:21: father of Elidad, the chieftain of the tribe of Benjamin named to divide the land. Nothing else is said of him."
 
 [[people]]
@@ -50,7 +47,6 @@ name = { en = "Elidad", it = "Elidad" }
 sex = "male"
 parents = ["chislon"]
 refs = ["Num 34:21"]
-importance = "minor"
 notes = "Num 34:21: Elidad, son of Chislon, named as the chieftain of the tribe of Benjamin among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
 
 [[people.periods]]
@@ -68,7 +64,6 @@ name = { en = "Bukki", it = "Bucchi" }
 sex = "male"
 parents = ["jogli"]
 refs = ["Num 34:22"]
-importance = "minor"
 notes = "Num 34:22: Bukki, son of Jogli, named as the chieftain of the tribe of Dan among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
 
 [[people.periods]]
@@ -85,7 +80,6 @@ id = "jogli"
 name = { en = "Jogli", it = "Iogli" }
 sex = "male"
 refs = ["Num 34:22"]
-importance = "minor"
 notes = "Num 34:22: father of Bukki, the chieftain of the tribe of Dan named to divide the land. Nothing else is said of him."
 
 [[people]]
@@ -93,7 +87,6 @@ id = "ephod"
 name = { en = "Ephod", it = "Efod" }
 sex = "male"
 refs = ["Num 34:23"]
-importance = "minor"
 notes = "Num 34:23: father of Hanniel, the chieftain of the tribe of Manasseh named to divide the land. Nothing else is said of him."
 
 [[people]]
@@ -102,7 +95,6 @@ name = { en = "Hanniel", it = "Anniel" }
 sex = "male"
 parents = ["ephod"]
 refs = ["Num 34:23"]
-importance = "minor"
 notes = "Num 34:23: Hanniel, son of Ephod, named as the chieftain of the tribe of Manasseh among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
 
 [[people.periods]]
@@ -120,7 +112,6 @@ name = { en = "Kemuel", it = "Chemuel" }
 sex = "male"
 parents = ["shiphtan"]
 refs = ["Num 34:24"]
-importance = "minor"
 notes = "Num 34:24: Kemuel, son of Shiphtan, named as the chieftain of the tribe of Ephraim among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
 
 [[people.periods]]
@@ -137,7 +128,6 @@ id = "shiphtan"
 name = { en = "Shiphtan", it = "Siftan" }
 sex = "male"
 refs = ["Num 34:24"]
-importance = "minor"
 notes = "Num 34:24: father of Kemuel, the chieftain of the tribe of Ephraim named to divide the land. Nothing else is said of him."
 
 [[people]]
@@ -146,7 +136,6 @@ name = { en = "Elizaphan", it = "Elizafan" }
 sex = "male"
 parents = ["parnach"]
 refs = ["Num 34:25"]
-importance = "minor"
 notes = "Num 34:25: Elizaphan, son of Parnach, named as the chieftain of the tribe of Zebulun among the men who were to divide the land of Canaan (Num 34:17-18, 29). Not the Elizaphan son of Uzziel of the Kohathites (Num 3:30)."
 
 [[people.periods]]
@@ -163,7 +152,6 @@ id = "parnach"
 name = { en = "Parnach", it = "Parnac" }
 sex = "male"
 refs = ["Num 34:25"]
-importance = "minor"
 notes = "Num 34:25: father of Elizaphan, the chieftain of the tribe of Zebulun named to divide the land. Nothing else is said of him."
 
 [[people]]
@@ -171,7 +159,6 @@ id = "azzan"
 name = { en = "Azzan", it = "Azzan" }
 sex = "male"
 refs = ["Num 34:26"]
-importance = "minor"
 notes = "Num 34:26: father of Paltiel, the chieftain of the tribe of Issachar named to divide the land. Nothing else is said of him."
 
 [[people]]
@@ -180,7 +167,6 @@ name = { en = "Paltiel", it = "Paltiel" }
 sex = "male"
 parents = ["azzan"]
 refs = ["Num 34:26"]
-importance = "minor"
 notes = "Num 34:26: Paltiel, son of Azzan, named as the chieftain of the tribe of Issachar among the men who were to divide the land of Canaan (Num 34:17-18, 29). Do not confuse him with Palti son of Laish (1 Sam 25:44), also called Paltiel (2 Sam 3:15)."
 
 [[people.periods]]
@@ -198,7 +184,6 @@ name = { en = "Ahihud", it = "Aiud" }
 sex = "male"
 parents = ["shelomi"]
 refs = ["Num 34:27"]
-importance = "minor"
 notes = "Num 34:27: Ahihud, son of Shelomi, named as the chieftain of the tribe of Asher among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
 
 [[people.periods]]
@@ -215,7 +200,6 @@ id = "shelomi"
 name = { en = "Shelomi", it = "Selomi" }
 sex = "male"
 refs = ["Num 34:27"]
-importance = "minor"
 notes = "Num 34:27: father of Ahihud, the chieftain of the tribe of Asher named to divide the land. Nothing else is said of him."
 
 [[people]]
@@ -223,7 +207,6 @@ id = "ammihud-father-of-pedahel"
 name = { en = "Ammihud", it = "Ammiud" }
 sex = "male"
 refs = ["Num 34:28"]
-importance = "minor"
 notes = "Num 34:28: father of Pedahel, the chieftain of the tribe of Naphtali named to divide the land. Nothing else is said of him. A different Ammihud from the father of Shemuel (Num 34:20): the same name, another tribe."
 
 [[people]]
@@ -232,7 +215,6 @@ name = { en = "Pedahel", it = "Pedahel" }
 sex = "male"
 parents = ["ammihud-father-of-pedahel"]
 refs = ["Num 34:28"]
-importance = "minor"
 notes = "Num 34:28: Pedahel, son of Ammihud, named as the chieftain of the tribe of Naphtali among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
 
 [[people.periods]]
@@ -250,7 +232,6 @@ name = { en = "Zabdi", it = "Zabdi" }
 sex = "male"
 parents = ["zerah-son-of-judah"]
 refs = ["Josh 7:1", "Josh 7:17-18"]
-importance = "minor"
 notes = "Josh 7:1, 18: Achan was the son of Carmi, son of Zabdi, son of Zerah of the tribe of Judah. Josh 7:17: the family of the Zerahites was selected, then Zabdi (the household of Zabdi, Josh 7:18). The checklist reads him as the Zimri of 1 Chr 2:6, where Zimri is the first son of Zerah; no verse says so, and 1 Chr 2:7 names Carmi as father of Achar without naming Zimri, so no alias is written. The link to Zerah son of Judah rests on Josh 7:1, 17 with Num 26:20 (the Zerahites descend from Zerah)."
 
 [[people.periods]]
@@ -268,7 +249,6 @@ name = { en = "Arba", it = "Arba" }
 sex = "male"
 refs = ["Josh 14:15", "Josh 15:13"]
 tags = ["anakim"]
-importance = "minor"
 notes = "Josh 15:13: Arba was the father of Anak; Kiriath-arba (Hebron) was named after him. Josh 14:15 calls him the great man among the Anakim. The verses give no other relative."
 
 [[people]]
@@ -278,7 +258,6 @@ sex = "female"
 parents = ["caleb-son-of-jephunneh"]
 spouses = ["othniel"]
 refs = ["Josh 15:16-17", "Judg 1:12-13", "1 Chr 2:49"]
-importance = "minor"
 notes = "Daughter of Caleb, whom he promised to the man who took Kiriath-sepher; Othniel took it and received her as wife (Josh 15:16-17; Judg 1:12-13). 1 Chr 2:49 also names Caleb's daughter Achsah, in a list of the descendants of Caleb son of Hezron; whether that is the same Caleb is not decided here, so the parent link follows Josh 15 and Judg 1."
 
 [[people.periods]]
@@ -295,7 +274,6 @@ id = "kenaz-father-of-othniel"
 name = { en = "Kenaz", it = "Chenaz" }
 sex = "male"
 refs = ["Josh 15:17", "Judg 1:13", "Judg 3:9", "1 Chr 4:13"]
-importance = "minor"
 notes = "Othniel the son of Kenaz (Josh 15:17; Judg 1:13; 3:9); 1 Chr 4:13 gives Kenaz the sons Othniel and Seraiah. Judg 1:13 and 3:9 call Othniel “the younger brother of Caleb”; the phrase can be read of Othniel or of Kenaz, and it-2 “Othniel” (not opened here) takes Othniel as Caleb’s nephew, so no verse states Kenaz’s tie to Caleb and none is written. Not the Kenaz son of Eliphaz (Gen 36:11) nor the Kenaz son of Elah (1 Chr 4:15)."
 
 [[people.periods]]
@@ -312,7 +290,6 @@ id = "dodo-grandfather-of-tola"
 name = { en = "Dodo", it = "Dodo" }
 sex = "male"
 refs = ["Judg 10:1"]
-importance = "minor"
 notes = "Judg 10:1: Tola was the son of Puah, the son of Dodo, a man of Issachar. Nothing else is said of him."
 
 [[people.periods]]
@@ -330,7 +307,6 @@ name = { en = "Elihu", it = "Eliu" }
 sex = "male"
 parents = ["tohu"]
 refs = ["1 Sam 1:1", "1 Chr 6:27", "1 Chr 6:34"]
-importance = "minor"
 aliases = ["Eliab", "Eliel"]
 sources = ["1 Sam 1:1", { cite = "it-1 “Eliu”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001306" }]
 notes = "1 Sam 1:1: Elkanah (father of Samuel), son of Jeroham, son of Elihu, son of Tohu. it-1 “Eliu” (opened, https://wol.jw.org/it/wol/d/r6/lp-i/1200001306) says he is also called Eliab and Eliel in 1 Chr 6:27 and 6:34, so the three names are one man. Jeroham (id jeroham-father-of-elkanah) is already in the data."
@@ -352,7 +328,6 @@ sources = ["1 Sam 1:1", "1 Chr 6:34", "1 Chr 6:26", { cite = "it-2 “Naat”", 
 aliases = ["Toah", "Toa", "Nahath", "Naat"]
 parents = ["zuph"]
 refs = ["1 Sam 1:1", "1 Chr 6:34", "1 Chr 6:26"]
-importance = "minor"
 notes = "1 Sam 1:1: Elkanah, son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite. 1 Chr 6:34-35: Elkanah son of Jeroham son of Eliel son of Toah son of Zuph. 1 Sam 1:1 Tohu, 1 Chr 6:34 Toah: the same man in the two lists (same father Zuph, same line down to Jeroham and Elkanah); the entry toah was merged into this one. In the parallel line 1 Chr 6:26 Nahath stands in this place; it-2 “Naat” says it “seems” he is also called Tohu and Toa, so the entry nahath-son-of-zophai is merged here (not certain, shown by the same place in the line)."
 
 [[people.periods]]
@@ -369,7 +344,6 @@ id = "zuph"
 name = { en = "Zuph", it = "Zuf" }
 sex = "male"
 refs = ["1 Sam 1:1", "1 Chr 6:26", "1 Chr 6:35"]
-importance = "minor"
 parents = ["elkanah-son-of-mahath"]
 aliases = ["Zophai"]
 notes = "1 Sam 1:1: the earliest father named in the line of Elkanah; 1 Chr 6:33-35 gives the same line as Kohathite Levites, Zuph being the son of Elkanah, and it-2 “Zuf” (opened) calls him a Kohathite Levite, ancestor of Samuel, also called Zophai (1 Chr 6:26). “An Ephraimite” in 1 Sam 1:1 is the family’s residence in Ephraim, not a tribal descent; Elkanah (entry elkanah-son-of-mahath) is linked as his father."
@@ -390,7 +364,6 @@ sex = "male"
 sources = [{ cite = "it-1 “Abiel”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000034" }]
 parents = ["zeror"]
 refs = ["1 Sam 9:1", "1 Sam 14:51"]
-importance = "minor"
 notes = "1 Sam 9:1: Kish, Saul's father, was the son of Abiel, son of Zeror. 1 Sam 14:51: Ner, the father of Abner, was the son of Abiel. 1 Chr 8:33, however, says Ner became father to Kish. The entry kish-father-of-saul (outside this file) gives Ner as Kish's father; the sources are not reconciled here, and the links to Abiel's sons are left to be added outside this file. it-1 “Abiel” (opened) says there is reason to think Abiel is called Jeiel in Chronicles and that he was Ner’s father, so he is probably jeiel-father-of-gibeon; not merged here. Ner is the immediate father of Abner’s line and of Kish, Saul’s father in 1 Chr 9:36-39; 1 Sam 9:1 skips a generation, so the two men named Kish should not be confused."
 
 [[people.periods]]
@@ -407,7 +380,6 @@ id = "aphiah"
 name = { en = "Aphiah", it = "Afia" }
 sex = "male"
 refs = ["1 Sam 9:1"]
-importance = "minor"
 notes = "1 Sam 9:1: Kish the Benjaminite was the son of Abiel, son of Zeror, son of Becorath, son of Aphiah. Aphiah is the earliest of them; his own father is not named. Italian Afia (1 Sam 9:1)."
 
 [[people.periods]]
@@ -425,7 +397,6 @@ name = { en = "Becorath", it = "Becorat" }
 sex = "male"
 parents = ["aphiah"]
 refs = ["1 Sam 9:1"]
-importance = "minor"
 notes = "1 Sam 9:1: son of Aphiah and father of Zeror, in the line of Kish."
 
 [[people.periods]]
@@ -443,7 +414,6 @@ name = { en = "Zeror", it = "Zeror" }
 sex = "male"
 parents = ["becorath"]
 refs = ["1 Sam 9:1"]
-importance = "minor"
 notes = "1 Sam 9:1: son of Becorath and father of Abiel, in the line of Kish."
 
 [[people.periods]]
@@ -460,7 +430,6 @@ id = "bedan-who-rescued-israel"
 name = { en = "Bedan", it = "Bedan" }
 sex = "male"
 refs = ["1 Sam 12:11"]
-importance = "minor"
 notes = "1 Sam 12:11: Samuel names Jerubbaal, Bedan, Jephthah and Samuel as those Jehovah sent to rescue Israel from its enemies. The verse says nothing else of Bedan: no father, tribe, place or time. Not the Bedan of 1 Chr 7:17, a descendant of Manasseh (1 Chr 7:14-17, “the son of Ulam was Bedan”, a son of Gilead son of Machir). No Insight page was opened, so no identification is offered."
 
 [[people.periods]]
@@ -477,7 +446,6 @@ id = "ahitub-father-of-ahimelech"
 name = { en = "Ahitub", it = "Ahitub" }
 sex = "male"
 refs = ["1 Sam 14:3", "1 Sam 22:9", "1 Sam 22:11-12"]
-importance = "minor"
 parents = ["phinehas-son-of-eli"]
 relations = [{ person = "ichabod", kind = "sibling" }]
 notes = "1 Sam 14:3: father of Ahijah the priest; 1 Sam 22:9, 11: father of Ahimelech the priest of Nob. 1 Sam 14:3 also names Ichabod, son of Phinehas, son of Eli; it-1 “Ichabod” takes Ahitub as Ichabod’s brother, so Phinehas, son of Eli, is linked as his father. A different Ahitub is the father of Zadok (2 Sam 8:17)."
@@ -496,7 +464,6 @@ id = "ahimaaz-father-of-ahinoam"
 name = { en = "Ahimaaz", it = "Ahimaaz" }
 sex = "male"
 refs = ["1 Sam 14:50"]
-importance = "minor"
 notes = "1 Sam 14:50: father of Ahinoam, the wife of Saul. Not the Ahimaaz son of Zadok (2 Sam 15:27) nor the Ahimaaz of Naphtali (1 Ki 4:15)."
 
 [[people.periods]]
@@ -513,7 +480,6 @@ id = "laish"
 name = { en = "Laish", it = "Lais" }
 sex = "male"
 refs = ["1 Sam 25:44", "2 Sam 3:15"]
-importance = "minor"
 notes = "1 Sam 25:44; 2 Sam 3:15: father of Palti (Paltiel), who was given Michal."
 
 [[people.periods]]
@@ -530,7 +496,6 @@ id = "maoch"
 name = { en = "Maoch", it = "Maoc" }
 sex = "male"
 refs = ["1 Sam 27:2", "1 Ki 2:39"]
-importance = "minor"
 aliases = ["Maacah", "Maaca"]
 sources = ["1 Sam 27:2", "1 Ki 2:39", { cite = "it-1 “Achis”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000078" }]
 notes = "1 Sam 27:2: father of Achish, king of Gath; 1 Ki 2:39 gives the father of the king of Gath as Maacah. it-1 “Achis” (opened) says Achish was the son of Maoch or Maacah, so the two are variant forms of one name. A man, not the women named Maacah. His son is entry achish-son-of-maoch (the king of 1 Sam 27:2 and 1 Ki 2:39). Merged from maacah-father-of-achish."
@@ -549,7 +514,6 @@ id = "aiah-father-of-rizpah"
 name = { en = "Aiah", it = "Aia" }
 sex = "male"
 refs = ["2 Sam 3:7", "2 Sam 21:8"]
-importance = "minor"
 notes = "2 Sam 3:7; 21:8: father of Rizpah, Saul's concubine. Not the Aiah son of Zibeon of Edom (Gen 36:24)."
 
 [[people.periods]]
@@ -566,7 +530,6 @@ id = "rimmon"
 name = { en = "Rimmon", it = "Rimmon" }
 sex = "male"
 refs = ["2 Sam 4:2", "2 Sam 4:5", "2 Sam 4:9"]
-importance = "minor"
 notes = "2 Sam 4:2, 5, 9: a Beerothite, of Benjamin, father of Baanah and Rechab, the two raiding-band leaders who killed Ish-bosheth."
 
 [[people]]
@@ -574,7 +537,6 @@ id = "ahilud"
 name = { en = "Ahilud", it = "Ailud" }
 sex = "male"
 refs = ["2 Sam 8:16", "1 Ki 4:12"]
-importance = "minor"
 notes = "2 Sam 8:16; 20:24: father of Jehoshaphat the recorder; 1 Ki 4:12: father of Baana, Solomon's deputy. The two verses give the same father's name; Jehoshaphat’s father is certain (2 Sam 8:16); that Baana’s father is the same Ahilud is probable, not established (the verses give only the same name), and one entry serves for both."
 
 [[people.periods]]
@@ -592,7 +554,6 @@ name = { en = "Ahitub", it = "Ahitub" }
 sex = "male"
 parents = ["amariah-son-of-meraioth"]
 refs = ["2 Sam 8:17", "1 Chr 18:16", "1 Chr 6:7-8"]
-importance = "minor"
 notes = "2 Sam 8:17; 1 Chr 18:16: father of Zadok the priest. 1 Chr 6:7-8: Amariah became father to Ahitub, and Ahitub to Zadok: this Ahitub. Not the later Ahitub son of Amariah of 1 Chr 6:11-12 (ahitub-son-amariah-father), father of a later Zadok."
 
 [[people.periods]]
@@ -609,7 +570,6 @@ id = "jehoiada-father-of-benaiah"
 name = { en = "Jehoiada", it = "Ieoiada" }
 sex = "male"
 refs = ["2 Sam 8:18", "1 Ki 1:8", "1 Ki 4:4"]
-importance = "minor"
 notes = "2 Sam 8:18; 1 Ki 4:4: father of Benaiah, over the Cherethites and Pelethites and later over the army. Not the priest Jehoiada of Joash's day (entry jehoiada-the-priest)."
 
 [[people.periods]]
@@ -626,7 +586,6 @@ id = "ammiel-father-of-machir"
 name = { en = "Ammiel", it = "Ammiel" }
 sex = "male"
 refs = ["2 Sam 9:4"]
-importance = "minor"
 notes = "2 Sam 9:4: father of Machir of Lo-debar, in whose house Mephibosheth stayed. Not the Ammiel of 2 Sam 11 and 1 Chr 3:5 (see eliam-father-of-bath-sheba)."
 
 [[people.periods]]
@@ -644,7 +603,6 @@ name = { en = "Eliam", it = "Eliam" }
 aliases = ["Ammiel"]
 sex = "male"
 refs = ["2 Sam 11:3", "1 Chr 3:5"]
-importance = "minor"
 notes = "2 Sam 11:3: Bath-sheba the daughter of Eliam; 1 Chr 3:5 gives her father as Ammiel. 2 Sam 23:34 names an Eliam son of Ahithophel the Gilonite (entry eliam-son-of-ahithophel); no verse says he is the same man."
 
 [[people.periods]]
@@ -661,7 +619,6 @@ id = "ammihud-father-of-talmai"
 name = { en = "Ammihud", it = "Ammiud" }
 sex = "male"
 refs = ["2 Sam 13:37"]
-importance = "minor"
 notes = "2 Sam 13:37: father of Talmai, king of Geshur, to whom Absalom fled. Not the Ammihud of Num 34 (two entries in this file)."
 
 [[people.periods]]
@@ -680,7 +637,6 @@ sex = "female"
 parents = ["nahash-father-of-abigail"]
 relations = [{ person = "zeruiah", kind = "sibling", label = { en = "sister", it = "sorella" } }]
 refs = ["2 Sam 17:25", "1 Chr 2:16-17"]
-importance = "minor"
 notes = "2 Sam 17:25: daughter of Nahash and sister of Zeruiah, with whom Ithra had relations; she was the mother of Amasa (1 Chr 2:17). The verse states no marriage, so no spouse is written. Not Abigail the wife of Nabal and David (entry abigail-wife-of-nabal)."
 
 [[people.periods]]
@@ -698,7 +654,6 @@ name = { en = "Ithra", it = "Itra" }
 aliases = ["Jether", "Ieter"]
 sex = "male"
 refs = ["2 Sam 17:25", "1 Chr 2:17"]
-importance = "minor"
 notes = "2 Sam 17:25: Amasa was the son of Ithra the Israelite who had relations with Abigail. 1 Chr 2:17 and 1 Ki 2:5 name Amasa's father Jether (Jether the Ishmaelite in the Hebrew of 1 Chr 2:17); the checklist treats Ithra and Jether as one man, since both are Amasa's father. 1 Chr 2:17 says Jether the Ishmaelite while 2 Sam 17:25 says Israelite: the verses differ on his descent and no group is written. No marriage is stated."
 
 [[people.periods]]
@@ -715,7 +670,6 @@ id = "nahash-father-of-abigail"
 name = { en = "Nahash", it = "Naas" }
 sex = "male"
 refs = ["2 Sam 17:25"]
-importance = "minor"
 notes = "2 Sam 17:25: father of Abigail, who is called the sister of Zeruiah; the verse names Nahash only as Abigail's father, so no parent is written for Zeruiah. 1 Chr 2:16 calls Zeruiah and Abigail the sisters of Jesse's sons, which fits neither a father Nahash nor a father Jesse without explanation; the two verses are not reconciled here. Not Nahash king of Ammon (entry nahash-king-of-ammon), and nothing says he is."
 
 [[people]]
@@ -723,7 +677,6 @@ id = "bichri"
 name = { en = "Bichri", it = "Bicri" }
 sex = "male"
 refs = ["2 Sam 20:1"]
-importance = "minor"
 notes = "2 Sam 20:1: father of Sheba, the Benjaminite troublemaker. The verse calls Sheba a Benjaminite; it does not state Bichri's tribe."
 
 [[people.periods]]
@@ -740,7 +693,6 @@ id = "jaare-oregim"
 name = { en = "Jaare-oregim", it = "Iaare-Oreghim" }
 sex = "male"
 refs = ["2 Sam 21:19", "1 Chr 20:5"]
-importance = "minor"
 aliases = ["Jair", "Iair"]
 sources = ["2 Sam 21:19", "1 Chr 20:5", { cite = "it-1 “Iair”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002305" }]
 notes = "2 Sam 21:19 reads Jaare-oregim as the father of Elhanan the Bethlehemite, who struck down Goliath the Gittite; 1 Chr 20:5 reads Jair as the father of Elhanan, who struck down Lahmi, the brother of Goliath. it-1 “Iair” (opened) takes the 1 Chr 20:5 form as the original and says 2 Sam 21:19 must contain a copying error, so Jaare-oregim and Jair are one name; both readings are kept here, and Lahmi is not Goliath. Merged from jair-father-of-elhanan."
@@ -759,7 +711,6 @@ id = "ahohi"
 name = { en = "Ahohi", it = "Aoi" }
 sex = "male"
 refs = ["2 Sam 23:9"]
-importance = "minor"
 notes = "2 Sam 23:9: Eleazar was the son of Dodo, the son of an Ahohi (Ahohite). The Hebrew name may be that of a man or of a clan; Ahoah son of Bela (1 Chr 8:4, batch 51) may be the same name. No verse settles it."
 
 [[people]]
@@ -767,7 +718,6 @@ id = "agee"
 name = { en = "Agee", it = "Aghee" }
 sex = "male"
 refs = ["2 Sam 23:11"]
-importance = "minor"
 notes = "2 Sam 23:11: father of Shammah the Hararite, one of David's mighty warriors. 1 Chr 11:34 names Shagee the Hararite as father of Jonathan; the names are close, but no verse says it is the same man."
 
 [[people.periods]]
@@ -784,7 +734,6 @@ id = "ikkesh"
 name = { en = "Ikkesh", it = "Icches" }
 sex = "male"
 refs = ["2 Sam 23:26", "1 Chr 11:28", "1 Chr 27:9"]
-importance = "minor"
 notes = "2 Sam 23:26; 1 Chr 11:28; 27:9: father of Ira the Tekoite, one of David's thirty."
 
 [[people.periods]]
@@ -801,7 +750,6 @@ id = "baanah-the-netophathite"
 name = { en = "Baanah", it = "Baana" }
 sex = "male"
 refs = ["2 Sam 23:29", "1 Chr 11:30"]
-importance = "minor"
 notes = "2 Sam 23:29; 1 Chr 11:30: a Netophathite, father of Heleb (Heled), one of David's thirty. Not Baanah son of Rimmon (2 Sam 4:2)."
 
 [[people.periods]]
@@ -818,7 +766,6 @@ id = "ribai"
 name = { en = "Ribai", it = "Ribai" }
 sex = "male"
 refs = ["2 Sam 23:29", "1 Chr 11:31"]
-importance = "minor"
 notes = "2 Sam 23:29; 1 Chr 11:31: of Gibeah of the Benjaminites, father of Ittai (Ithai), one of David's thirty."
 
 [[people.periods]]
@@ -836,7 +783,6 @@ name = { en = "Jashen", it = "Iasen" }
 aliases = ["Hashem", "Asem"]
 sex = "male"
 refs = ["2 Sam 23:32"]
-importance = "minor"
 notes = "2 Sam 23:32: the sons of Jashen, Jonathan, among David's thirty. 1 Chr 11:34 reads Hashem the Gizonite, and then Jonathan son of Shagee the Hararite; the lists are not reconciled here, Jonathan is not Jashen’s son: 1 Chr 11:34 names Jonathan as the son of Shagee, and “sons of Hashem” is the parallel of “sons of Jashen” in the list. No parent link to Jonathan is written."
 
 [[people.periods]]
@@ -854,7 +800,6 @@ name = { en = "Sharar", it = "Sarar" }
 aliases = ["Sacar"]
 sex = "male"
 refs = ["2 Sam 23:33", "1 Chr 11:35"]
-importance = "minor"
 notes = "2 Sam 23:33: a Hararite, father of Ahiam, one of David's thirty; 1 Chr 11:35 reads Sacar the Hararite. Not Sacar the son of Obed-edom (entry sacar)."
 
 [[people.periods]]
@@ -871,7 +816,6 @@ id = "ahasbai"
 name = { en = "Ahasbai", it = "Aasbai" }
 sex = "male"
 refs = ["2 Sam 23:34"]
-importance = "minor"
 notes = "2 Sam 23:34: father of Eliphelet, one of David's thirty; the verse adds that he was the son of the Maacathite (a man of Maacah)."
 
 [[people.periods]]
@@ -888,7 +832,6 @@ id = "nathan-of-zobah"
 name = { en = "Nathan", it = "Natan" }
 sex = "male"
 refs = ["2 Sam 23:36"]
-importance = "minor"
 notes = "2 Sam 23:36: father of Igal, one of David's thirty, of Zobah. Not Nathan the prophet nor Nathan the son of David."
 
 [[people.periods]]
@@ -905,7 +848,6 @@ id = "shisha"
 name = { en = "Shisha", it = "Sisa" }
 sex = "male"
 refs = ["1 Ki 4:3"]
-importance = "minor"
 notes = "1 Ki 4:3: father of Elihoreph and Ahijah, Solomon's secretaries. 2 Sam 20:25 (Sheva) and 1 Chr 18:16 (Shavsha) name the secretary of David’s time; Shisha may be the same name, and the secretary Seraiah (entry seraiah-secretary) may be the same man under another form, but no verse says so, so no identification is made."
 
 [[people.periods]]
@@ -922,7 +864,6 @@ id = "abda-father-of-adoniram"
 name = { en = "Abda", it = "Abda" }
 sex = "male"
 refs = ["1 Ki 4:6"]
-importance = "minor"
 notes = "1 Ki 4:6: father of Adoniram, over the forced labor. Not Abda son of Shammua (Neh 11:17)."
 
 [[people.periods]]
@@ -939,7 +880,6 @@ id = "deker"
 name = { en = "Deker", it = "Decher" }
 sex = "male"
 refs = ["1 Ki 4:9"]
-importance = "minor"
 notes = "1 Ki 4:9: the verse names Solomon's deputy for Makaz, Shaalbim, Beth-shemesh and Elon-beth-hanan only as the son of Deker; the deputy's own name is not given in the text, so no child is in the data."
 
 [[people]]
@@ -947,7 +887,6 @@ id = "hesed"
 name = { en = "Hesed", it = "Hesed" }
 sex = "male"
 refs = ["1 Ki 4:10"]
-importance = "minor"
 notes = "1 Ki 4:10: the verse names Solomon's deputy for Arubboth, Socoh and Hepher only as the son of Hesed; his own name is not given, so no child is in the data."
 
 [[people]]
@@ -955,7 +894,6 @@ id = "abinadab-father-of-an-official"
 name = { en = "Abinadab", it = "Abinadab" }
 sex = "male"
 refs = ["1 Ki 4:11"]
-importance = "minor"
 notes = "1 Ki 4:11: the verse names Solomon's deputy for the slopes of Dor, husband of Taphath, only as the son of Abinadab. His own name is not given; Taphath is in the data (entry taphath). Not Abinadab of Kiriath-jearim, nor Abinadab son of Jesse or of Saul."
 
 [[people]]
@@ -963,7 +901,6 @@ id = "iddo-father-of-ahinadab"
 name = { en = "Iddo", it = "Iddo" }
 sex = "male"
 refs = ["1 Ki 4:14"]
-importance = "minor"
 notes = "1 Ki 4:14: father of Ahinadab, Solomon's deputy at Mahanaim."
 
 [[people.periods]]
@@ -980,7 +917,6 @@ id = "paruah"
 name = { en = "Paruah", it = "Parua" }
 sex = "male"
 refs = ["1 Ki 4:17"]
-importance = "minor"
 notes = "1 Ki 4:17: father of Jehoshaphat, Solomon's deputy in Issachar."
 
 [[people.periods]]
@@ -997,7 +933,6 @@ id = "ela"
 name = { en = "Ela", it = "Ela" }
 sex = "male"
 refs = ["1 Ki 4:18"]
-importance = "minor"
 notes = "1 Ki 4:18: father of Shimei, Solomon's deputy in Benjamin. Not Elah king of Israel."
 
 [[people.periods]]
@@ -1014,7 +949,6 @@ id = "uri-father-of-geber"
 name = { en = "Uri", it = "Uri" }
 sex = "male"
 refs = ["1 Ki 4:19"]
-importance = "minor"
 notes = "1 Ki 4:19: father of Geber, Solomon's deputy in Gilead. Not Uri son of Hur (Ex 31:2)."
 
 [[people.periods]]
@@ -1032,7 +966,6 @@ name = { en = "Calcol", it = "Calcol" }
 sex = "male"
 parents = ["mahol"]
 refs = ["1 Ki 4:31", "1 Chr 2:6"]
-importance = "minor"
 notes = "1 Ki 4:31: a son of Mahol. 1 Chr 2:6 lists a Calcol among the sons of Zerah (son of Judah): the two may be one man, with Mahol perhaps a name or a title of the line, but the verses do not say. Only the link the verse states in 1 Ki 4:31 is written; if the two are one man the generations differ by centuries."
 
 [[people]]
@@ -1042,7 +975,6 @@ aliases = ["Dara"]
 sex = "male"
 parents = ["mahol"]
 refs = ["1 Ki 4:31", "1 Chr 2:6"]
-importance = "minor"
 notes = "1 Ki 4:31: a son of Mahol. 1 Chr 2:6 lists a Dara among the sons of Zerah; same question as for Calcol, and the same choice: only 1 Ki 4:31 is followed."
 
 [[people]]
@@ -1050,5 +982,4 @@ id = "mahol"
 name = { en = "Mahol", it = "Maol" }
 sex = "male"
 refs = ["1 Ki 4:31"]
-importance = "minor"
 notes = "1 Ki 4:31: father of Heman, Calcol and Darda, men Solomon surpassed in wisdom. Heman is not in this batch."

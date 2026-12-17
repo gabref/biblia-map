@@ -15,7 +15,12 @@ roles = ["king"]
 died = { year = "1078 BCE", confidence = "medium", notes = "Stored value kept. 1117 + 40 years of reign (Acts 13:21), counted inclusively: 1117 - 40 + 1 = 1078 BCE." }
 parents = ["kish-father-of-saul"]
 region = "canaan"
-refs = ["1 Sam 9-31", "1 Chr 8:33", "1 Chr 9:39"]
+refs = [
+   "1 Sam 9-31", "2 Sam 1:1", "2 Sam 22:1", "1 Chr 5:10", "1 Chr 8:33", "1 Chr 9:39",
+   "1 Chr 10:2-8", "1 Chr 10:11-13", "1 Chr 11:2", "1 Chr 12:1-2", "1 Chr 12:19", "1 Chr 12:23",
+   "1 Chr 12:29", "1 Chr 13:3", "1 Chr 15:29", "1 Chr 26:28", "Acts 13:21",
+]
+review = "pending"
 tags = ["king", "king-of-israel"]
 
 [[people.periods]]

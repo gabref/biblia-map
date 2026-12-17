@@ -268,6 +268,16 @@ it('opens on as many highlighted people as the box holds, the person in it (revi
    expect(small.every(n => n.x + framed.x >= 0 && n.x + framed.x <= 560 && n.y + framed.y >= 0)).toBe(true);
 });
 
+it('keeps the last highlighted lane in a wide opening when its short names fit', () => {
+   const size = { w: 699, h: 756 };
+   const trunk = Array.from({ length: 15 }, (_, i) => ({ x: 1040, y: i * 28, lit: true }));
+   const partner = { x: 1456, y: 10 * 28, lit: true };
+   const side = { x: 832, y: 9 * 28, lit: false };
+   const view = openView([...trunk, partner, side], trunk.at(-1)!, size, 1, 'anc');
+   expect(partner.x + view.x).toBeLessThanOrEqual(size.w - 48);
+   expect(side.x + view.x).toBeGreaterThan(0);
+});
+
 it('opens without a highlighted dot in the strip at the right edge too narrow for its name (review #11)', () => {
    // A phone box beside the tool column: the selected person's line on the left, one highlighted partner far right.
    const size = { w: 337, h: 700 };
@@ -320,6 +330,13 @@ it('draws named vertical stubs only when their text fits the viewport and no equ
    b.y = a.y + 5 * layout.rowH;
    const box = { left: 0, right: layout.width, top: 0, bottom: b.y + 50 };
    const draw = (viewport = box, k = 1) => drawTree(layout, nodes, b, 'en', viewport, box, k, false);
+   // Clear in-frame connections use a stroke even across more than four rows.
+   expect(draw().stubs).toHaveLength(0);
+   expect(draw().links).toEqual([expect.objectContaining({ from: parent, to: child, faint: true })]);
+   // Block the lane so the two-ended stub checks below exercise a genuine obstruction.
+   const blocker = { ...a, id: 'blocker', row: a.row + 2, y: a.y + 2 * layout.rowH, lit: false };
+   layout.nodes.push(blocker);
+   nodes.set(blocker.id, blocker);
    const { stubs } = draw();
    expect(stubs.map(s => s.label.name).sort()).toEqual(['↑ Parent', '↓ Child']);
    expect(stubs.find(s => s.node === b)?.label.bottom).toBeLessThan(b.y);

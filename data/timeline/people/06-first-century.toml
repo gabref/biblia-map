@@ -16,8 +16,16 @@ born = { year = "2 BCE", label = { en = "Autumn, about 1 October", it = "Autunno
 died = { year = "33 CE", label = { en = "Nisan 14", it = "14 nisan" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
 parents = ["mary-mother-of-jesus", { person = "joseph-husband-of-mary", kind = "legal" }]
 region = "galilee"
-importance = "major"
-refs = ["Matt 1-28", "Mark 1-16", "Luke 1-24", "John 1-21"]
+refs = [
+   "Matt 1-28", "Mark 1-16", "Luke 1-24", "John 1-21", "Acts 1:1", "Acts 28:31", "Rom 1:1",
+   "Rom 16:27", "1 Cor 1:1", "1 Cor 16:24", "2 Cor 1:1", "2 Cor 13:14", "Gal 1:1", "Gal 6:18",
+   "Eph 1:1", "Eph 6:24", "Phil 1:1", "Phil 4:23", "Col 1:1", "Col 4:12", "1 Thess 1:1",
+   "1 Thess 5:28", "2 Thess 1:1", "2 Thess 3:18", "1 Tim 1:1", "1 Tim 6:14", "2 Tim 1:1", "2 Tim 4:1",
+   "Titus 1:1", "Titus 3:6", "Phlm 1:1", "Phlm 1:25", "Heb 2:9", "Heb 13:21", "Jas 1:1", "Jas 2:1",
+   "1 Pet 1:1", "1 Pet 4:11", "2 Pet 1:1", "2 Pet 3:18", "1 John 1:3", "1 John 5:20", "2 John 1:3",
+   "2 John 1:7", "Jude 1:1", "Jude 1:25", "Rev 1:1", "Rev 22:21",
+]
+review = "pending"
 tags = ["messiah"]
 notes = "Role prophet: Insight has a heading on Jesus as the outstanding prophet; no other role in the vocabulary fits."
 
@@ -61,7 +69,11 @@ parents = [{ person = "heli", kind = "blood", confidence = "low", label = { en =
 roles = ["disciple"]
 relations = [{ person = "elizabeth", kind = "relative", label = { en = "relative", it = "parente" } }]
 region = "judah"
-refs = ["Matt 1:18-25", "Luke 1:26-56", "Luke 2:1-7", "Acts 1:14"]
+refs = [
+   "Matt 1:16", "Matt 1:18-25", "Matt 2:11", "Matt 13:55", "Mark 6:3", "Luke 1:26-56",
+   "Luke 2:1-7", "Luke 2:16", "Luke 2:19", "Luke 2:34", "Acts 1:14",
+]
+review = "pending"
 
 [[people.periods]]
 place = "bethlehem"
@@ -103,7 +115,11 @@ sex = "male"
 parents = ["jacob-father-of-joseph"]
 spouses = ["mary-mother-of-jesus"]
 region = "galilee"
-refs = ["Matt 1:18-25", "Matt 2:13-23", "Luke 2:1-7", "Matt 1:16"]
+refs = [
+   "Matt 1:16", "Matt 1:18-25", "Matt 2:13-23", "Luke 2:1-7", "Luke 2:16", "Luke 3:23",
+   "Luke 4:22", "John 1:45", "John 6:42",
+]
+review = "pending"
 
 [[people.periods]]
 place = "bethlehem"
@@ -141,7 +157,16 @@ born = { year = "2 BCE", label = { en = "Spring", it = "Primavera" }, confidence
 parents = ["zechariah-father-of-john", "elizabeth"]
 relations = [{ person = "jesus", kind = "relative", label = { en = "relative; about six months older", it = "parente; più grande di circa sei mesi" } }]
 region = "judah"
-refs = ["Matt 3:1-17", "Luke 1:5-25", "Luke 1:57-80", "Luke 3:1-22", "Mark 1:4"]
+refs = [
+   "Matt 3:1-17", "Matt 4:12", "Matt 9:14", "Matt 11:2", "Matt 11:18", "Matt 14:3-4",
+   "Matt 14:10", "Matt 21:25-26", "Matt 21:32", "Mark 1:4", "Mark 1:6", "Mark 1:9", "Mark 1:14",
+   "Mark 2:18", "Mark 6:16-18", "Mark 6:20", "Mark 6:27", "Mark 11:30", "Mark 11:32", "Luke 1:5-25",
+   "Luke 1:57-80", "Luke 3:1-22", "Luke 5:33", "Luke 7:18-20", "Luke 7:33", "Luke 9:7", "Luke 9:9",
+   "Luke 11:1", "Luke 16:16", "Luke 20:4", "Luke 20:6", "John 1:6", "John 1:40", "John 3:23-27",
+   "John 4:1", "John 5:33", "John 5:36", "John 10:40-41", "Acts 1:5", "Acts 1:22", "Acts 10:37",
+   "Acts 11:16", "Acts 13:24-25", "Acts 18:25", "Acts 19:3-4",
+]
+review = "pending"
 
 [[people.periods]]
 region = "judah"
@@ -168,7 +193,8 @@ sex = "male"
 roles = ["priest"]
 spouses = ["elizabeth"]
 region = "judah"
-refs = ["Luke 1:5-25", "Luke 1:57-79"]
+refs = ["Luke 1:5-25", "Luke 1:57-79", "Luke 3:2"]
+review = "pending"
 
 [[people.periods]]
 place = "jerusalem"
@@ -215,13 +241,19 @@ sources = ["Luke 1:57-58", { cite = "it-2 “Jesus Christ”", url = "https://wo
 id = "peter"
 name = { en = "Peter", it = "Pietro" }
 sources = ["Matt 10:2-4", "Acts 1:11-13", "Matt 4:18-20", "Matt 16:17", "John 1:40-42", "1 Pet 1:1"]
-aliases = ["Simon", "Simone", "Cephas", "Cefa"]
+aliases = ["Simon", "Simone", "Simon Peter", "Simon Pietro", "Cephas", "Cefa"]
 sex = "male"
 parents = ["jonah-father-of-peter"]
 roles = ["apostle"]
 relations = [{ person = "andrew", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "galilee"
-refs = ["Matt 4:18-20", "Acts 2", "Acts 10", "Matt 16:17"]
+refs = [
+   "Matt 4:18-20", "Matt 16:17", "Matt 17:24-25", "Mark 1:16", "Mark 1:29-30", "Mark 1:36",
+   "Mark 3:16", "Mark 14:37", "Luke 4:38", "Luke 5:3-5", "Luke 5:8", "Luke 5:10", "Luke 6:14",
+   "Luke 22:31", "Luke 24:34", "John 1:41-42", "John 6:8", "John 6:68", "John 13:6", "John 13:9",
+   "John 13:24", "John 13:36", "Acts 2", "Acts 10", "Acts 10:5", "Acts 10:18", "Acts 10:32", "Acts 11:13",
+]
+review = "pending"
 tags = ["apostle", "writer"]
 
 [[people.periods]]
@@ -271,7 +303,12 @@ roles = ["apostle"]
 died = { year = "44 CE", confidence = "medium", sources = ["Acts 12:1-2", { cite = "it-1 “James” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Herod Agrippa I had him executed, evidently in 44 CE." }
 relations = [{ person = "apostle-john", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "galilee"
-refs = ["Matt 4:21-22", "Matt 10:2", "Acts 12:1-2"]
+refs = [
+   "Matt 4:21-22", "Matt 10:2", "Matt 17:1", "Mark 1:19", "Mark 1:29", "Mark 3:17", "Mark 5:37",
+   "Mark 9:2", "Mark 10:35", "Mark 10:41", "Mark 13:3", "Mark 14:33", "Luke 5:10", "Luke 6:14",
+   "Luke 8:51", "Luke 9:28", "Luke 9:54", "Acts 1:13", "Acts 12:1-2",
+]
+review = "pending"
 tags = ["apostle"]
 
 [[people.periods]]
@@ -292,7 +329,14 @@ died = "c. 100 CE"
 confidence = "low"
 relations = [{ person = "james-son-of-zebedee", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "asia-minor"
-refs = ["Matt 4:21-22", "Rev 1:9"]
+refs = [
+   "Matt 4:21-22", "Matt 10:2", "Matt 17:1", "Mark 1:19", "Mark 1:29", "Mark 3:17", "Mark 5:37",
+   "Mark 9:2", "Mark 9:38", "Mark 10:35", "Mark 10:41", "Mark 13:3", "Mark 14:33", "Luke 5:10",
+   "Luke 6:14", "Luke 8:51", "Luke 9:28", "Luke 9:49", "Luke 9:54", "Luke 22:8", "Acts 1:13",
+   "Acts 3:1", "Acts 3:3-4", "Acts 3:11", "Acts 4:7", "Acts 4:13", "Acts 4:19", "Acts 8:14",
+   "Acts 12:2", "Gal 2:9", "Rev 1:1-9", "Rev 22:8",
+]
+review = "pending"
 tags = ["apostle", "writer"]
 notes = "Death c. 100 CE at Ephesus under Trajan is tradition (Insight “John”, it-2)."
 
@@ -336,7 +380,11 @@ sources = ["Matt 10:2-4", "Acts 1:11-13", "John 1:43-44"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
-refs = ["Matt 10:3", "John 1:43-46", "Acts 1:13"]
+refs = [
+   "Matt 10:3", "Mark 3:18", "Luke 6:14", "John 1:43-46", "John 1:48", "John 6:5", "John 6:7",
+   "John 12:21-22", "John 14:8-9", "Acts 1:13",
+]
+review = "pending"
 tags = ["apostle"]
 
 [[people.periods]]
@@ -396,7 +444,8 @@ sources = ["Mark 15:40", { cite = "NWT “Marco — Approfondimenti al capitolo 
 roles = ["apostle"]
 born = { year = "before 33 CE", confidence = "medium", sources = ["Mark 15:40"], notes = "At Jesus' death (33 CE) his mother is already called by his name, so he was born by then." }
 region = "galilee"
-refs = ["Matt 10:3", "Mark 3:18", "Acts 1:13", "Mark 15:40"]
+refs = ["Matt 10:3", "Matt 27:56", "Mark 3:18", "Mark 15:40", "Mark 16:1", "Luke 6:15", "Acts 1:13"]
+review = "pending"
 tags = ["apostle"]
 notes = "Matt 10:3, Mark 3:18 and Acts 1:13 name James the son of Alphaeus among the Twelve; Mark 15:40 names “James the Less”, whose mother is Mary. The NWT note on Mark 3:18 says “evidently” the same disciple, so the two are merged here and the identity is probable, not stated by a verse. Merged from james-the-less; his mother is entry mary-mother-of-james-and-joses."
 
@@ -409,13 +458,27 @@ confidence = "low"
 notes = "The span of Jesus’ ministry as an outer bound; Insight “James” gives no date for his death."
 
 [[people]]
+id = "james-father-of-judas"
+confidence = "high"
+name = { en = "James (father of Judas)", it = "Giacomo (padre di Giuda)" }
+sex = "male"
+refs = ["Luke 6:16", "Acts 1:13"]
+sources = ["Luke 6:16", "Acts 1:13"]
+review = "pending"
+notes = "Both lists identify Judas by his father James. Neither identifies that father with either of the apostles named James."
+
+[[people]]
 id = "thaddaeus"
 name = { en = "Thaddaeus", it = "Taddeo" }
 sources = ["Matt 10:2-4", "Acts 1:11-13"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
-refs = ["Matt 10:3", "Mark 3:18", "Acts 1:13"]
+aliases = ["Judas", "Giuda"]
+parents = ["james-father-of-judas"]
+refs = ["Matt 10:3", "Mark 3:18", "Luke 6:16", "John 14:22", "Acts 1:13"]
+notes = "Comparing the apostle lists identifies Thaddaeus (Matt 10:3, Mark 3:18) with Judas son of James (Luke 6:16, Acts 1:13). John 14:22 distinguishes this Judas from Iscariot."
+review = "pending"
 tags = ["apostle"]
 
 [[people.periods]]
@@ -434,7 +497,8 @@ sources = ["Matt 10:2-4", "Acts 1:11-13"]
 sex = "male"
 roles = ["apostle"]
 region = "galilee"
-refs = ["Matt 10:4", "Mark 3:18", "Acts 1:13"]
+refs = ["Matt 10:4", "Mark 3:18", "Luke 6:15", "Acts 1:13"]
+review = "pending"
 tags = ["apostle"]
 
 [[people.periods]]
@@ -454,7 +518,12 @@ parents = ["simon-father-of-judas-iscariot"]
 roles = ["apostle"]
 died = { year = "33 CE", confidence = "medium", sources = ["Matt 27:3-5", "Acts 1:16-20"], notes = "Derived: he took his life after Jesus was condemned (Matt 27:3-5), so in 33 CE; Peter speaks of his replacement before Pentecost 33 (Acts 1:15-26)." }
 region = "judah"
-refs = ["Matt 10:4", "Matt 26:14-16", "Matt 27:3-5", "Acts 1:16-20", "John 6:71"]
+refs = [
+   "Matt 10:4", "Matt 26:14-16", "Matt 26:25", "Matt 26:47", "Matt 27:3-5", "Mark 14:43",
+   "Luke 6:16", "Luke 22:3", "Luke 22:47-48", "John 6:71", "John 13:26-27", "John 13:29",
+   "John 18:2-3", "John 18:5", "Acts 1:16-20", "Acts 1:25",
+]
+review = "pending"
 tags = ["apostle"]
 
 [[people.periods]]
@@ -540,8 +609,11 @@ sex = "male"
 roles = ["apostle"]
 died = { year = "c. 65 CE", confidence = "low", sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Two statements: Insight “Paul” has the second imprisonment at c. 65 CE with a likely martyrdom shortly after; Insight “Chronology” puts the second imprisonment and the execution shortly after the fire of July 64 CE. No page opened states a year of death; c. 65 was already in the files and stays, as a low-confidence estimate." }
 region = "greco-roman-world"
-importance = "major"
-refs = ["Acts 9", "Acts 13-28"]
+refs = [
+   "Acts 7:58", "Acts 8:1", "Acts 8:3", "Acts 9", "Acts 11:25", "Acts 11:30", "Acts 12:25",
+   "Acts 13:9", "Acts 13-28",
+]
+review = "pending"
 tags = ["apostle", "writer"]
 
 [[people.periods]]
@@ -832,7 +904,11 @@ died = { year = "c. 62 CE", confidence = "low", sources = [{ cite = "it-1 “Jam
 parents = ["mary-mother-of-jesus", "joseph-husband-of-mary"]
 relations = [{ person = "jesus", kind = "sibling", label = { en = "half brother", it = "fratellastro" } }]
 region = "judah"
-refs = ["Gal 1:19", "Acts 15:13-21", "Matt 13:55"]
+refs = [
+   "Matt 13:55", "Mark 6:3", "Acts 12:17", "Acts 15:13-21", "Acts 21:18", "Gal 1:19", "Gal 2:9",
+   "Gal 2:12", "Jas 1:1", "Jude 1:1",
+]
+review = "pending"
 tags = ["writer"]
 notes = "Insight “James”: not one of the Twelve, but apparently an apostle in the wider sense, of the Jerusalem congregation (it-1 “Giacomo”, no. 4: Gal 1:19, “other apostles, only James”); overseer in the Jerusalem congregation (Acts 12:17; Jas 1:1); did not believe during Jesus’ ministry (John 7:5). Matt 13:55: “his mother called Mary, and his brothers James and Joseph and Simon and Judas”. The sibling tie is stated there; that Mary and Joseph are his parents is inferred, as it-1 “Maria”, no. 1, draws it (Mary had more children after Jesus: Matt 13:55, 56; Mark 6:3)."
 
@@ -863,7 +939,9 @@ roles = ["disciple"]
 parents = ["mary-mother-of-jesus", "joseph-husband-of-mary"]
 relations = [{ person = "jesus", kind = "sibling", label = { en = "half brother", it = "fratellastro" } }, { person = "james-brother-of-jesus", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "canaan"
-refs = ["Jude 1", "Matt 13:55"]
+aliases = ["Judas", "Giuda"]
+refs = ["Matt 13:55", "Mark 6:3", "Jude 1"]
+review = "pending"
 tags = ["writer"]
 notes = "Insight “James” lists him among Mary’s sons (Matt 13:55) and gives no dates for him. Jude 1 gives “brother of James”; Matt 13:55 names Judas among Jesus’ brothers. The sibling tie to Jesus is stated there; that Mary and Joseph are his parents is inferred (it-1 “Maria”, no. 1)."
 

@@ -456,7 +456,6 @@ roles = ["ruler"]
 region = "greece"
 born = "356 BCE"
 died = "323 BCE"
-importance = "major"
 refs = ["Dan 8:5-8", "Dan 8:21", "Dan 11:3-4"]
 sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }]
 notes = "Not named in the Bible; Insight reads the 'king of Greece' with the 'great horn' (Dan 8:21) as him and the mighty king of Dan 11:3-4. Born at Pella in 356 BCE, died in 323 BCE aged 32 (Insight); Livius: died 11 June 323. The Italian name is the title of the Italian Insight article “Alessandro Magno”."

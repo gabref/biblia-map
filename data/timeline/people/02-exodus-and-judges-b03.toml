@@ -139,7 +139,6 @@ name = { en = "Carmi", it = "Carmi" }
 sex = "male"
 parents = ["zabdi-son-of-zerah"]
 refs = ["Josh 7:1", "1 Chron 2:7"]
-importance = "minor"
 sources = ["Josh 7:1", "1 Chron 2:7"]
 notes = "Father of Achan (Josh 7:1), called Achar in 1 Chron 2:7. Zabdi (entry zabdi-son-of-zerah) is linked as his father (Josh 7:1). The verses do not say where Carmi lived."
 
@@ -159,7 +158,6 @@ sex = "male"
 roles = ["ruler"]
 region = "judah"
 refs = ["Josh 10:1", "Josh 10:3", "Josh 10:5", "Josh 10:10-11", "Josh 10:22-27"]
-importance = "minor"
 sources = ["Josh 10:1", "Josh 10:3", "Josh 10:10-11", "Josh 10:22-27"]
 notes = "King of Jerusalem; led the five Amorite kings against Gibeon and was defeated and put to death with the four other kings (Josh 10:1-5, 10-11, 22-27). it-1 “Adoni-zedek” (opened) gives no date."
 
@@ -180,7 +178,6 @@ sex = "male"
 roles = ["ruler"]
 region = "judah"
 refs = ["Josh 10:3", "Josh 10:5"]
-importance = "minor"
 sources = ["Josh 10:3", "Josh 10:5"]
 notes = "King of Hebron, one of the five kings (Josh 10:3, 5)."
 
@@ -201,7 +198,6 @@ sex = "male"
 roles = ["ruler"]
 region = "judah"
 refs = ["Josh 10:3", "Josh 10:5"]
-importance = "minor"
 sources = ["Josh 10:3", "Josh 10:5"]
 notes = "King of Jarmuth, one of the five kings (Josh 10:3, 5)."
 
@@ -222,7 +218,6 @@ sex = "male"
 roles = ["ruler"]
 region = "judah"
 refs = ["Josh 10:3", "Josh 10:5"]
-importance = "minor"
 sources = ["Josh 10:3", "Josh 10:5"]
 notes = "King of Lachish, one of the five kings (Josh 10:3, 5)."
 
@@ -243,7 +238,6 @@ sex = "male"
 roles = ["ruler"]
 region = "judah"
 refs = ["Josh 10:3", "Josh 10:5"]
-importance = "minor"
 sources = ["Josh 10:3", "Josh 10:5"]
 notes = "King of Eglon, one of the five kings (Josh 10:3, 5). Not the town Debir."
 
@@ -264,7 +258,6 @@ sex = "male"
 roles = ["ruler"]
 region = "canaan"
 refs = ["Josh 10:33"]
-importance = "minor"
 sources = ["Josh 10:33"]
 notes = "King of Gezer, killed with his people when he came to help Lachish (Josh 10:33)."
 
@@ -285,7 +278,6 @@ sex = "male"
 roles = ["ruler"]
 region = "galilee"
 refs = ["Josh 11:1"]
-importance = "minor"
 sources = ["Josh 11:1"]
 notes = "King of Hazor who called the northern kings against Israel (Josh 11:1). A different person from Jabin of Judg 4 (entry jabin-king-of-canaan), who ruled from Hazor in the time of Deborah: the data does not say they are one man, and neither does this entry."
 
@@ -306,7 +298,6 @@ sex = "male"
 roles = ["ruler"]
 region = "galilee"
 refs = ["Josh 11:1"]
-importance = "minor"
 sources = ["Josh 11:1"]
 notes = "King of Madon, summoned by Jabin of Hazor (Josh 11:1). No other mention read."
 
@@ -327,7 +318,6 @@ sex = "male"
 roles = ["ruler"]
 region = "canaan"
 refs = ["Judg 1:4-7"]
-importance = "minor"
 sources = ["Judg 1:5", { cite = "it-1 “Adoni-bezek”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000109" }]
 notes = "Defeated at Bezek by Judah and Simeon; it-1 “Adoni-bezek” (opened) says the fighting came soon after Joshua’s death, that he was captured and taken to Jerusalem where he died, and gives no date."
 
@@ -348,7 +338,6 @@ sex = "male"
 roles = ["ruler"]
 region = "mesopotamia"
 refs = ["Judg 3:8-10"]
-importance = "minor"
 sources = ["Judg 3:8", { cite = "it-1 “Cushan-rishathaim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001091" }]
 notes = "King of Mesopotamia; Israel served him eight years until Othniel (Judg 3:8-10). it-1 “Cushan-rishathaim” (opened) gives no BCE date and says nothing about when the eight years began."
 
@@ -367,7 +356,6 @@ id = "gera-father-of-ehud"
 name = { en = "Gera", it = "Ghera" }
 sex = "male"
 refs = ["Judg 3:15"]
-importance = "minor"
 sources = ["Judg 3:15"]
 notes = "Benjaminite, father of the judge Ehud (Judg 3:15). The verse does not say where he lived."
 
@@ -385,7 +373,6 @@ id = "anath"
 name = { en = "Anath", it = "Anat" }
 sex = "male"
 refs = ["Judg 3:31"]
-importance = "minor"
 sources = ["Judg 3:31"]
 notes = "Father of the judge Shamgar (Judg 3:31). The verse does not say where he lived."
 
@@ -403,7 +390,6 @@ id = "abinoam"
 name = { en = "Abinoam", it = "Abinoam" }
 sex = "male"
 refs = ["Judg 4:6"]
-importance = "minor"
 sources = ["Judg 4:6"]
 notes = "Father of Barak (Judg 4:6); the verse gives Kedesh-naphtali as Barak’s place, not his father’s."
 
@@ -422,7 +408,6 @@ name = { en = "Puah", it = "Pua" }
 sex = "male"
 parents = ["dodo-grandfather-of-tola"]
 refs = ["Judg 10:1"]
-importance = "minor"
 sources = ["Judg 10:1"]
 notes = "Father of the judge Tola; Tola is also called son of Dodo, listed there as Puah’s father (Judg 10:1). Dodo (entry dodo-grandfather-of-tola) is linked as his father. Judg 10:1 says Tola, not Puah, lived in Shamir."
 
@@ -442,7 +427,6 @@ sex = "male"
 spouses = ["deborah"]
 region = "canaan"
 refs = ["Judg 4:4"]
-importance = "minor"
 sources = ["Judg 4:4"]
 notes = "Husband of the prophetess Deborah (Judg 4:4). No other mention."
 
@@ -463,7 +447,6 @@ sex = "male"
 spouses = ["jael"]
 region = "galilee"
 refs = ["Judg 4:11", "Judg 4:17"]
-importance = "minor"
 sources = ["Judg 4:11", "Judg 4:17"]
 ancestors = [{ person = "hobab", refs = "Judg 4:11" }]
 notes = "A Kenite, descendant of Hobab, Moses’ father-in-law, who had separated from the other Kenites and pitched his tent near Kedesh; Jael was his wife (Judg 4:11, 17). There was peace between Jabin of Hazor and his house."
@@ -484,7 +467,6 @@ name = { en = "Joash (father of Gideon)", it = "Ioas (padre di Gedeone)" }
 sex = "male"
 region = "canaan"
 refs = ["Judg 6:11", "Judg 6:29-31"]
-importance = "minor"
 sources = ["Judg 6:11", "Judg 6:29-31"]
 notes = "An Abiezrite of Ophrah, owner of the tree where Jehovah’s angel sat; Gideon was his son (Judg 6:11)."
 
@@ -505,7 +487,6 @@ sex = "male"
 relations = [{ person = "gideon", kind = "servant", label = { en = "Gideon’s attendant", it = "servitore di Gedeone" } }]
 region = "canaan"
 refs = ["Judg 7:10"]
-importance = "minor"
 sources = ["Judg 7:10"]
 notes = "Gideon’s attendant, who went with him to the Midianite camp (Judg 7:10)."
 
@@ -525,7 +506,6 @@ name = { en = "Oreb", it = "Oreb" }
 sex = "male"
 region = "midian"
 refs = ["Judg 7:25", "Judg 8:3"]
-importance = "minor"
 sources = ["Judg 7:25", "Judg 8:3"]
 notes = "A prince of Midian captured and killed at the rock of Oreb (Judg 7:25)."
 
@@ -545,7 +525,6 @@ name = { en = "Zeeb", it = "Zeeb" }
 sex = "male"
 region = "midian"
 refs = ["Judg 7:25", "Judg 8:3"]
-importance = "minor"
 sources = ["Judg 7:25", "Judg 8:3"]
 notes = "A prince of Midian captured and killed at the winepress of Zeeb (Judg 7:25)."
 
@@ -566,7 +545,6 @@ sex = "male"
 roles = ["ruler"]
 region = "midian"
 refs = ["Judg 8:5", "Judg 8:12", "Judg 8:18-21"]
-importance = "minor"
 sources = ["Judg 8:5", "Judg 8:12"]
 notes = "One of the two kings of Midian pursued, captured and killed by Gideon (Judg 8:5, 12, 18-21)."
 
@@ -587,7 +565,6 @@ sex = "male"
 roles = ["ruler"]
 region = "midian"
 refs = ["Judg 8:5", "Judg 8:12", "Judg 8:18-21"]
-importance = "minor"
 sources = ["Judg 8:5", "Judg 8:12"]
 notes = "One of the two kings of Midian pursued, captured and killed by Gideon (Judg 8:5, 12, 18-21)."
 
@@ -608,7 +585,6 @@ sex = "male"
 parents = ["gideon"]
 region = "canaan"
 refs = ["Judg 8:20"]
-importance = "minor"
 sources = ["Judg 8:20"]
 notes = "Gideon’s firstborn, still a young man, who did not draw his sword against the Midianite kings (Judg 8:20)."
 
@@ -627,7 +603,6 @@ id = "ebed-father-of-gaal"
 name = { en = "Ebed", it = "Ebed" }
 sex = "male"
 refs = ["Judg 9:26", "Judg 9:28"]
-importance = "minor"
 sources = ["Judg 9:26", "Judg 9:28"]
 notes = "Father of Gaal (Judg 9:26, 28). Gaal came to Shechem (Judg 9:26), but the verses do not say where Ebed lived."
 
@@ -648,7 +623,6 @@ parents = ["ebed-father-of-gaal"]
 relations = [{ person = "abimelech-son-of-gideon", kind = "opponent", label = { en = "rebelled against Abimelech", it = "si ribellò ad Abimelec" } }]
 region = "samaria"
 refs = ["Judg 9:26-41"]
-importance = "minor"
 sources = ["Judg 9:26-41"]
 notes = "Son of Ebed; the leaders of Shechem trusted him and he spoke against Abimelech (Judg 9:26-28)."
 
@@ -669,7 +643,6 @@ sex = "male"
 relations = [{ person = "abimelech-son-of-gideon", kind = "servant", label = { en = "his commissioner at Shechem", it = "suo rappresentante a Sichem" } }]
 region = "samaria"
 refs = ["Judg 9:28", "Judg 9:30-41"]
-importance = "minor"
 sources = ["Judg 9:28", "Judg 9:30-41"]
 notes = "Abimelech’s commissioner at Shechem, who told Abimelech of Gaal’s revolt (Judg 9:28, 30)."
 
@@ -689,7 +662,6 @@ name = { en = "Gilead (father of Jephthah)", it = "Galaad (padre di Iefte)" }
 sex = "male"
 region = "transjordan"
 refs = ["Judg 11:1"]
-importance = "minor"
 sources = ["Judg 11:1", { cite = "it-1 “Gilead”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001694" }]
 notes = "Judg 11:1: Gilead was Jephthah’s father. it-1 “Gilead” (opened) lists him as a person, separate from Gilead son of Machir, and does not link the two."
 
@@ -708,7 +680,6 @@ name = { en = "Hillel", it = "Hillel" }
 sex = "male"
 region = "canaan"
 refs = ["Judg 12:13"]
-importance = "minor"
 sources = ["Judg 12:13"]
 notes = "A Pirathonite, father of the judge Abdon (Judg 12:13)."
 
@@ -727,7 +698,6 @@ name = { en = "Micah (of Ephraim)", it = "Mica (di Efraim)" }
 sex = "male"
 region = "canaan"
 refs = ["Judg 17:1-13", "Judg 18:1-31"]
-importance = "minor"
 sources = ["Judg 17:1-13", "Judg 18:1-31"]
 notes = "A man of the mountainous region of Ephraim who made a carved image and took a Levite as priest; the Danites took the image and the priest (Judg 17-18). Not the prophet Micah (entry micah). Judg 17:6 and 18:1 say there was no king in Israel."
 
@@ -747,7 +717,6 @@ sex = "male"
 roles = ["priest"]
 region = "canaan"
 refs = ["Judg 17:7-13", "Judg 18:30"]
-importance = "minor"
 sources = ["Judg 18:30", { cite = "it-2 “Jonathan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
 parents = ["gershom-son-of-moses"]
 notes = "A young Levite, priest to Micah and then to the tribe of Dan. Judg 18:30 (NWT) calls him son of Gershom, son of Moses. it-2 “Jonathan” (opened) reads “until the day the inhabitants of the land went into exile” as running to the capture of the Ark (1 Sam 4) and rejects a link with the northern exile; it gives no date and says nothing of the reading Moses/Manasseh. Gershom is linked as his father (entry gershom-son-of-moses). The Ark-capture reading of Judg 18:30 is an endpoint for the family’s priesthood at Dan, not for Jonathan himself."
@@ -770,7 +739,6 @@ parents = ["elimelech", "naomi"]
 spouses = ["ruth"]
 region = "transjordan"
 refs = ["Ruth 1:2", "Ruth 4:10"]
-importance = "minor"
 sources = ["Ruth 1:2", "Ruth 4:10"]
 notes = "Son of Elimelech and Naomi; he died in Moab, and Ruth was his wife (Ruth 1:2-5; 4:10)."
 
@@ -790,7 +758,6 @@ sex = "male"
 parents = ["elimelech", "naomi"]
 region = "transjordan"
 refs = ["Ruth 1:2", "Ruth 1:5"]
-importance = "minor"
 sources = ["Ruth 1:2", "Ruth 1:5"]
 notes = "Son of Elimelech and Naomi; he died in Moab (Ruth 1:2, 5)."
 
@@ -810,7 +777,6 @@ sex = "female"
 relations = [{ person = "naomi", kind = "relative", label = { en = "daughter-in-law of Naomi", it = "nuora di Naomi" } }]
 region = "transjordan"
 refs = ["Ruth 1:4", "Ruth 1:14", "Ruth 1:2", "Ruth 4:10"]
-importance = "minor"
 sources = ["Ruth 1:4", "Ruth 1:14"]
 spouses = ["chilion"]
 notes = "A Moabite woman married to one of Naomi’s sons (Ruth 1:4); she turned back to her people (Ruth 1:14). Ruth 1:2-4 names Mahlon and Chilion and the two wives, and Ruth 4:10 says Ruth was Mahlon’s wife, so Orpah is taken as Chilion’s wife (it-2 “Orpa”)."
@@ -830,7 +796,6 @@ name = { en = "Jeroham", it = "Ieroam" }
 sex = "male"
 parents = ["elihu-ancestor-of-samuel"]
 refs = ["1 Sam 1:1"]
-importance = "minor"
 sources = ["1 Sam 1:1"]
 notes = "Father of Elkanah, Samuel’s father (1 Sam 1:1). Elihu (entry elihu-ancestor-of-samuel) is linked as his father. 1 Sam 1:1 gives Ramathaim-zophim as Elkanah’s home, not Jeroham’s."
 
@@ -850,7 +815,6 @@ sex = "female"
 spouses = ["elkanah-father-of-samuel"]
 region = "canaan"
 refs = ["1 Sam 1:2", "1 Sam 1:4-6"]
-importance = "minor"
 sources = ["1 Sam 1:2", "1 Sam 1:4-6"]
 notes = "One of Elkanah’s two wives, who had children while Hannah had none (1 Sam 1:2)."
 
@@ -871,7 +835,6 @@ born = { year = "before 1137 BCE", confidence = "low", notes = "Born on the day 
 parents = ["phinehas-son-of-eli"]
 region = "canaan"
 refs = ["1 Sam 4:19-22", "1 Sam 14:3"]
-importance = "minor"
 sources = ["1 Sam 4:19-22", "1 Sam 14:3"]
 relations = [{ person = "ahitub-father-of-ahimelech", kind = "sibling" }]
 notes = "Son of Phinehas; his mother named him when the Ark was captured (1 Sam 4:21); 1 Sam 14:3 calls Ahitub “the brother of Ichabod, the son of Phinehas, the son of Eli” (it-1 “Ichabod”: Ahitub is Ichabod’s brother and Ahijah’s father)."
@@ -892,7 +855,6 @@ name = { en = "Joshua (of Beth-shemesh)", it = "Giosuè (di Bet-Semes)" }
 sex = "male"
 region = "judah"
 refs = ["1 Sam 6:14"]
-importance = "minor"
 sources = ["1 Sam 6:14"]
 notes = "Owner of the field at Beth-shemesh where the wagon with the Ark stopped (1 Sam 6:14)."
 
@@ -912,7 +874,6 @@ name = { en = "Abinadab (of Kiriath-jearim)", it = "Abinadab (di Chiriat-Iearim)
 sex = "male"
 region = "judah"
 refs = ["1 Sam 7:1", "2 Sam 6:3"]
-importance = "minor"
 sources = ["1 Sam 7:1", "2 Sam 6:3"]
 notes = "The Ark was taken to his house on the hill at Kiriath-jearim, and his son Eleazar was sanctified to guard it (1 Sam 7:1)."
 
@@ -933,7 +894,6 @@ sex = "male"
 parents = ["abinadab-of-kiriath-jearim"]
 region = "judah"
 refs = ["1 Sam 7:1"]
-importance = "minor"
 sources = ["1 Sam 7:1"]
 notes = "Sanctified to guard the Ark of Jehovah in his father’s house (1 Sam 7:1). Not the priest Eleazar son of Aaron."
 

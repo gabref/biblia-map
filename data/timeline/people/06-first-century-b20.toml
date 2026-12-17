@@ -9,7 +9,6 @@ id = "prochorus"
 name = { en = "Prochorus", it = "Procoro" }
 sex = "male"
 refs = ["Acts 6:5"]
-importance = "minor"
 sources = ["Acts 6:5"]
 notes = "Named in the list of the seven men chosen in Acts 6:5; the verses say nothing more about him."
 confidence = "high"
@@ -28,7 +27,6 @@ id = "timon"
 name = { en = "Timon", it = "Timone" }
 sex = "male"
 refs = ["Acts 6:5"]
-importance = "minor"
 sources = ["Acts 6:5"]
 notes = "Named in the list of the seven men chosen in Acts 6:5; the verses say nothing more about him."
 confidence = "high"
@@ -48,7 +46,6 @@ name = { en = "Simon", it = "Simone" }
 aliases = ["Simon the sorcerer", "Simone il mago"]
 sex = "male"
 refs = ["Acts 8:9", "Acts 8:13-24"]
-importance = "minor"
 sources = ["Acts 8:9"]
 notes = "Not the apostle Simon: a man of Samaria who had practised magic (Acts 8:9) and asked to buy the power to give holy spirit (Acts 8:18-19)."
 confidence = "high"
@@ -68,7 +65,6 @@ name = { en = "Ananias", it = "Anania" }
 sex = "male"
 roles = ["disciple"]
 refs = ["Acts 9:10-17", "Acts 22:12"]
-importance = "minor"
 sources = ["Acts 9:10-17"]
 notes = "A disciple at Damascus (Acts 9:10); not the high priest Ananias (Acts 23:2) nor Ananias husband of Sapphira."
 confidence = "high"
@@ -86,7 +82,6 @@ notes = "Window: instant of the event saul-conversion (c. 34 CE, medium); Acts 9
 id = "judas-of-damascus"
 name = { en = "Judas", it = "Giuda" }
 refs = ["Acts 9:11"]
-importance = "minor"
 sources = ["Acts 9:11"]
 notes = "Named only as the owner of the house where Saul stayed; not stated to be a believer."
 confidence = "high"
@@ -105,7 +100,6 @@ id = "aeneas"
 name = { en = "Aeneas", it = "Enea" }
 sex = "male"
 refs = ["Acts 9:33-34"]
-importance = "minor"
 sources = ["Acts 9:33-34"]
 notes = "Acts 9:33: paralyzed eight years, healed at Lydda; the verse gives no more about him."
 confidence = "high"
@@ -125,7 +119,6 @@ name = { en = "Tabitha", it = "Tabita" }
 aliases = ["Dorcas", "Gazzella"]
 sex = "female"
 refs = ["Acts 9:36-41"]
-importance = "minor"
 sources = ["Acts 9:36-41"]
 notes = "Acts 9:36: Tabitha, translated Dorcas in the English text; the Italian text renders the meaning as “Gazzella”."
 confidence = "high"
@@ -142,8 +135,8 @@ notes = "Window: Peter’s tour of Lydda and Joppa (Acts 9:32-43) comes after Sa
 [[people]]
 id = "simon-tanner"
 name = { en = "Simon", it = "Simone" }
-refs = ["Acts 9:43", "Acts 10:6"]
-importance = "minor"
+refs = ["Acts 9:43", "Acts 10:6", "Acts 10:17", "Acts 10:32"]
+review = "pending"
 sources = ["Acts 9:43"]
 notes = "Not Simon Peter; Peter stayed with him “for quite a few days” (Acts 9:43); his house is by the sea (Acts 10:6)."
 confidence = "high"
@@ -162,7 +155,6 @@ id = "agabus"
 name = { en = "Agabus", it = "Agabo" }
 roles = ["prophet"]
 refs = ["Acts 11:27-28", "Acts 21:10-11"]
-importance = "minor"
 sources = ["Acts 11:27-28", "Acts 21:10-11", { cite = "it-1 “Agabus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000129" }]
 notes = "A prophet who came down from Jerusalem to Antioch (Acts 11:27) and, later, from Judea to Caesarea (Acts 21:10). The verses describe where he traveled from; the page opened (it-1 “Agabus”) states nothing of his origin, family or death."
 confidence = "high"
@@ -190,7 +182,6 @@ id = "mary-mother-of-john-mark"
 name = { en = "Mary", it = "Maria" }
 sex = "female"
 refs = ["Acts 12:12"]
-importance = "minor"
 sources = ["Acts 12:12"]
 notes = "Mother of John called Mark (Acts 12:12). The link to the entry mark is not stated in this file (see report)."
 confidence = "high"
@@ -209,7 +200,6 @@ id = "rhoda"
 name = { en = "Rhoda", it = "Roda" }
 sex = "female"
 refs = ["Acts 12:13-15"]
-importance = "minor"
 sources = ["Acts 12:13-15"]
 confidence = "high"
 
@@ -226,7 +216,6 @@ notes = "Window: instant of the event herod-agrippa-kills-james-peter-freed (44 
 id = "blastus"
 name = { en = "Blastus", it = "Blasto" }
 refs = ["Acts 12:20"]
-importance = "minor"
 sources = ["Acts 12:20"]
 notes = "Man in charge of the king’s household affairs (Acts 12:20); the king is Herod Agrippa I. The delegation of Tyre and Sidon, after persuading Blastus, asks for peace (Acts 12:20); Blastus is not the one who sues for peace. Caesarea is where Acts 12:19 puts Herod."
 confidence = "high"
@@ -245,7 +234,6 @@ id = "lucius-of-cyrene"
 name = { en = "Lucius of Cyrene", it = "Lucio di Cirene" }
 roles = ["prophet"]
 refs = ["Acts 13:1"]
-importance = "minor"
 sources = ["Acts 13:1"]
 notes = "Named among the prophets and teachers of Antioch (Acts 13:1)."
 confidence = "high"
@@ -264,7 +252,6 @@ id = "manaen"
 name = { en = "Manaen", it = "Manaen" }
 roles = ["prophet"]
 refs = ["Acts 13:1"]
-importance = "minor"
 sources = ["Acts 13:1"]
 notes = "Named among the prophets and teachers of Antioch (Acts 13:1). He had been educated with Herod the district ruler."
 confidence = "high"
@@ -284,7 +271,6 @@ name = { en = "Symeon", it = "Simeone" }
 aliases = ["Symeon called Niger", "Simeon", "Niger", "Simeone chiamato Niger"]
 roles = ["prophet"]
 refs = ["Acts 13:1"]
-importance = "minor"
 sources = ["Acts 13:1"]
 notes = "Named among the prophets and teachers of Antioch (Acts 13:1); the verse calls him Symeon “who was called Niger”, which tells him apart from other men named Symeon."
 confidence = "high"
@@ -304,7 +290,6 @@ name = { en = "Bar-Jesus", it = "Bar-Gesù" }
 aliases = ["Elymas", "Elima"]
 sex = "male"
 refs = ["Acts 13:6-12"]
-importance = "minor"
 sources = ["Acts 13:6-12", { cite = "it-1 “Elima”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001345" }]
 notes = "A Jewish sorcerer and false prophet; Acts 13:8 gives “Elymas the sorcerer” and says that is how his name is translated; it-1 “Elima” (opened) treats Elymas (Elima) as a byname or title meaning sorcerer, not the translation of the name Bar-Jesus; struck blind."
 confidence = "high"
@@ -325,7 +310,6 @@ sex = "male"
 aliases = ["Judas Barsabbas", "Giuda Barsabba"]
 roles = ["prophet"]
 refs = ["Acts 15:22", "Acts 15:27", "Acts 15:32"]
-importance = "minor"
 sources = ["Acts 15:22"]
 notes = "One of the leading men sent with Paul and Barnabas; Acts 15:32 calls him a prophet. Not Judas Iscariot or the apostle Judas."
 confidence = "high"
@@ -343,7 +327,6 @@ notes = "Window: instant of the event jerusalem-council (c. 49 CE, medium); Acts
 id = "jason"
 name = { en = "Jason", it = "Giasone" }
 refs = ["Acts 17:5-9"]
-importance = "minor"
 sources = ["Acts 17:5-9"]
 notes = "Acts 17:5-9: the mob attacked his house and he was brought before the city rulers. Not stated to be the Jason of Rom 16:21."
 confidence = "high"
@@ -362,7 +345,6 @@ id = "damaris"
 name = { en = "Damaris", it = "Damaride" }
 sex = "female"
 refs = ["Acts 17:34"]
-importance = "minor"
 sources = ["Acts 17:34"]
 confidence = "high"
 
@@ -380,7 +362,6 @@ id = "dionysius"
 name = { en = "Dionysius", it = "Dionisio" }
 sex = "male"
 refs = ["Acts 17:34"]
-importance = "minor"
 sources = ["Acts 17:34"]
 notes = "A judge of the court of the Areopagus (Acts 17:34)."
 confidence = "high"
@@ -399,7 +380,6 @@ id = "titius-justus"
 name = { en = "Titius Justus", it = "Tizio Giusto" }
 sex = "male"
 refs = ["Acts 18:7"]
-importance = "minor"
 sources = ["Acts 18:7"]
 confidence = "high"
 
@@ -416,7 +396,6 @@ notes = "Window: Paul’s stay at Corinth, autumn 50 to spring 52 CE (event paul
 id = "crispus"
 name = { en = "Crispus", it = "Crispo" }
 refs = ["Acts 18:8", "1 Cor 1:14"]
-importance = "minor"
 sources = ["Acts 18:8"]
 notes = "Acts 18:8: presiding officer of the synagogue at Corinth, who believed with his household. Paul says he baptized Crispus (1 Cor 1:14)."
 confidence = "high"
@@ -435,7 +414,6 @@ id = "sosthenes"
 name = { en = "Sosthenes", it = "Sostene" }
 sex = "male"
 refs = ["Acts 18:17"]
-importance = "minor"
 sources = ["Acts 18:17"]
 notes = "Whether he is the Sosthenes of 1 Cor 1:1 is not stated in Acts and is not asserted here."
 confidence = "high"
@@ -453,7 +431,6 @@ notes = "Window: Gallio’s term at Corinth, c. 51-c. 52 CE (entry gallio, mediu
 id = "tyrannus"
 name = { en = "Tyrannus", it = "Tiranno" }
 refs = ["Acts 19:9"]
-importance = "minor"
 sources = ["Acts 19:9"]
 notes = "Named only for his school (Acts 19:9); the verse does not say whether he was a believer."
 confidence = "high"
@@ -472,7 +449,6 @@ id = "erastus"
 name = { en = "Erastus", it = "Erasto" }
 sex = "male"
 refs = ["Acts 19:22"]
-importance = "minor"
 sources = ["Acts 19:22"]
 notes = "One of those who ministered to Paul (Acts 19:22). Not merged with the Erastus of Rom 16:23 or 2 Tim 4:20; the verses do not say they are the same man."
 confidence = "high"
@@ -491,7 +467,6 @@ id = "demetrius-silversmith"
 name = { en = "Demetrius", it = "Demetrio" }
 sex = "male"
 refs = ["Acts 19:24-27"]
-importance = "minor"
 sources = ["Acts 19:24-27"]
 notes = "Silversmith making shrines of Artemis (Acts 19:24); different from the Demetrius of 3 John 12."
 confidence = "high"
@@ -510,7 +485,6 @@ id = "aristarchus"
 name = { en = "Aristarchus", it = "Aristarco" }
 sex = "male"
 refs = ["Acts 19:29", "Acts 20:4", "Acts 27:2"]
-importance = "minor"
 sources = ["Acts 19:29"]
 notes = "A Macedonian of Thessalonica (Acts 19:29; 20:4; 27:2)."
 confidence = "high"
@@ -537,7 +511,6 @@ notes = "Window: the voyage c. 58-c. 59 CE (event paul-voyage-and-shipwreck, med
 id = "gaius-the-macedonian"
 name = { en = "Gaius", it = "Gaio" }
 refs = ["Acts 19:29"]
-importance = "minor"
 sources = ["Acts 19:29"]
 notes = "A Macedonian, traveling companion of Paul (Acts 19:29). The text calls Gaius of Derbe (Acts 20:4) a man from another place; the verses do not say whether they are the same."
 confidence = "high"
@@ -555,7 +528,6 @@ notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey),
 id = "alexander-of-ephesus"
 name = { en = "Alexander", it = "Alessandro" }
 refs = ["Acts 19:33-34"]
-importance = "minor"
 sources = ["Acts 19:33-34"]
 notes = "Acts 19:33-34: a man the Jews put forward in the theater; he was shouted down. Not identified with other men named Alexander (Acts 4:6; 1 Tim 1:20; 2 Tim 4:14)."
 confidence = "high"
@@ -575,7 +547,6 @@ name = { en = "Sopater", it = "Sopatro" }
 sex = "male"
 parents = ["pyrrhus"]
 refs = ["Acts 20:4"]
-importance = "minor"
 sources = ["Acts 20:4"]
 notes = "Named in the list of Paul’s companions (Acts 20:4). Son of Pyrrhus of Beroea."
 confidence = "high"
@@ -593,7 +564,6 @@ notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure a
 id = "secundus"
 name = { en = "Secundus", it = "Secondo" }
 refs = ["Acts 20:4"]
-importance = "minor"
 sources = ["Acts 20:4"]
 notes = "Named in the list of Paul’s companions (Acts 20:4). Of the Thessalonians."
 confidence = "high"
@@ -611,7 +581,6 @@ notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure a
 id = "trophimus"
 name = { en = "Trophimus", it = "Trofimo" }
 refs = ["Acts 20:4", "Acts 21:29", "2 Tim 4:20"]
-importance = "minor"
 sources = ["Acts 20:4"]
 notes = "Named in the list of Paul’s companions (Acts 20:4). From the province of Asia; Acts 21:29 calls him the Ephesian; 2 Tim 4:20 says he was left sick at Miletus (not dated here)."
 confidence = "high"
@@ -629,7 +598,6 @@ notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure a
 id = "tychicus"
 name = { en = "Tychicus", it = "Tichico" }
 refs = ["Acts 20:4", "Eph 6:21", "Col 4:7", "Titus 3:12", "2 Tim 4:12"]
-importance = "minor"
 sources = ["Acts 20:4", "Eph 6:21", "Col 4:7", "Titus 3:12", "2 Tim 4:12"]
 notes = "Named in the list of Paul’s companions (Acts 20:4). From the province of Asia; also named in Eph 6:21, Col 4:7, Titus 3:12, 2 Tim 4:12 (not dated here)."
 confidence = "high"
@@ -648,7 +616,6 @@ id = "eutychus"
 name = { en = "Eutychus", it = "Eutico" }
 sex = "male"
 refs = ["Acts 20:9-12"]
-importance = "minor"
 sources = ["Acts 20:9-12"]
 notes = "A young man (Acts 20:9)."
 confidence = "high"
@@ -666,7 +633,6 @@ notes = "Window: Acts 20:6-7 follows the Days of Unleavened Bread of the year Pa
 id = "mnason"
 name = { en = "Mnason", it = "Mnasone" }
 refs = ["Acts 21:16"]
-importance = "minor"
 sources = ["Acts 21:16"]
 notes = "Of Cyprus, “an early disciple” (Acts 21:16)."
 confidence = "high"
@@ -703,7 +669,6 @@ notes = "it-1 “Ananias” says he was high priest from about 48 to 58 CE, appo
 id = "claudius-lysias"
 name = { en = "Claudius Lysias", it = "Claudio Lisia" }
 refs = ["Acts 23:26", "Acts 21:31-22:30"]
-importance = "minor"
 sources = ["Acts 23:26"]
 notes = "Named as the author of the letter to Felix (Acts 23:26); Acts 21:31 calls him the commander of the army unit."
 confidence = "high"
@@ -722,7 +687,6 @@ id = "tertullus"
 name = { en = "Tertullus", it = "Tertullo" }
 sex = "male"
 refs = ["Acts 24:1-9"]
-importance = "minor"
 sources = ["Acts 24:1-9"]
 confidence = "high"
 
@@ -791,7 +755,6 @@ notes = "it-1 “Bernice” gives 65 CE for this event; the page does not say wh
 id = "julius"
 name = { en = "Julius", it = "Giulio" }
 refs = ["Acts 27:1", "Acts 27:3", "Acts 27:43"]
-importance = "minor"
 sources = ["Acts 27:1"]
 notes = "Army officer of the unit of Augustus (Acts 27:1)."
 confidence = "high"
@@ -809,7 +772,6 @@ notes = "Window: the voyage c. 58-c. 59 CE (event paul-voyage-and-shipwreck, med
 id = "publius"
 name = { en = "Publius", it = "Publio" }
 refs = ["Acts 28:7-8"]
-importance = "minor"
 sources = ["Acts 28:7-8"]
 notes = "Acts 28:8: his father was sick with fever and Paul healed him."
 confidence = "high"
@@ -828,7 +790,6 @@ id = "phoebe"
 name = { en = "Phoebe", it = "Febe" }
 sex = "female"
 refs = ["Rom 16:1-2"]
-importance = "minor"
 sources = ["Rom 16:1-2"]
 notes = "Called “our sister” and a minister of the congregation at Cenchreae (Rom 16:1)."
 confidence = "high"
@@ -846,7 +807,6 @@ notes = "Window: the letter to the Romans, written c. 56 CE (writing romans, hig
 id = "epaenetus"
 name = { en = "Epaenetus", it = "Epeneto" }
 refs = ["Rom 16:5"]
-importance = "minor"
 sources = ["Rom 16:5"]
 notes = "Named only in Paul’s greetings (Rom 16:5). “A firstfruits of Asia for Christ.”"
 confidence = "high"
@@ -865,7 +825,6 @@ id = "mary-of-rome"
 name = { en = "Mary", it = "Maria" }
 sex = "female"
 refs = ["Rom 16:6"]
-importance = "minor"
 sources = ["Rom 16:6"]
 notes = "Named only in Paul’s greetings (Rom 16:6)."
 confidence = "high"
@@ -884,7 +843,6 @@ id = "andronicus"
 name = { en = "Andronicus", it = "Andronico" }
 relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
 refs = ["Rom 16:7"]
-importance = "minor"
 sources = ["Rom 16:7"]
 notes = "Named only in Paul’s greetings (Rom 16:7). Paul says he and Junias have been in union with Christ longer than he has and are well known to the apostles. “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
 confidence = "high"
@@ -903,7 +861,6 @@ id = "junias"
 name = { en = "Junias", it = "Giunia" }
 relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
 refs = ["Rom 16:7"]
-importance = "minor"
 sources = ["Rom 16:7"]
 notes = "Named only in Paul’s greetings (Rom 16:7). Paul says he and Andronicus have been in union with Christ longer than he has and are well known to the apostles. The verse gives no sex. “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
 confidence = "high"
@@ -921,7 +878,6 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 id = "ampliatus"
 name = { en = "Ampliatus", it = "Ampliato" }
 refs = ["Rom 16:8"]
-importance = "minor"
 sources = ["Rom 16:8"]
 notes = "Named only in Paul’s greetings (Rom 16:8)."
 confidence = "high"
@@ -939,7 +895,6 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 id = "stachys"
 name = { en = "Stachys", it = "Stachi" }
 refs = ["Rom 16:9"]
-importance = "minor"
 sources = ["Rom 16:9"]
 notes = "Named only in Paul’s greetings (Rom 16:9)."
 confidence = "high"
@@ -957,7 +912,6 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 id = "urbanus"
 name = { en = "Urbanus", it = "Urbano" }
 refs = ["Rom 16:9"]
-importance = "minor"
 sources = ["Rom 16:9"]
 notes = "Named only in Paul’s greetings (Rom 16:9)."
 confidence = "high"
@@ -975,7 +929,6 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 id = "apelles"
 name = { en = "Apelles", it = "Apelle" }
 refs = ["Rom 16:10"]
-importance = "minor"
 sources = ["Rom 16:10"]
 notes = "Named only in Paul’s greetings (Rom 16:10)."
 confidence = "high"
@@ -994,7 +947,6 @@ id = "herodion"
 name = { en = "Herodion", it = "Erodione" }
 relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
 refs = ["Rom 16:11"]
-importance = "minor"
 sources = ["Rom 16:11"]
 notes = "Named only in Paul’s greetings (Rom 16:11). “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
 confidence = "high"

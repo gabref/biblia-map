@@ -1927,6 +1927,12 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
    let at = src.at(&person.id);
    let id = person.id.get_ref().as_str();
    let what = format!("person `{id}`");
+   if person.importance.is_some() {
+      checker.error(
+         at,
+         format!("{what} cannot set `importance`. Remove it. The compiler derives the grade from named verses and article length."),
+      );
+   }
 
    checker.check_text(&person.name, &format!("{what} name"), at);
    if let Some(short) = &person.short {
@@ -3013,7 +3019,6 @@ id = "josiah"
 name = { en = "Josiah", it = "Giosia" }
 born = "667 BCE"
 died = "628 BCE"
-importance = "major"
 groups = ["kingdom-of-judah"]
 relations = [{ person = "jeremiah", kind = "companion" }]
 

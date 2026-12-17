@@ -197,7 +197,14 @@ it.each([['jacob', 1], ['abraham', 2], ['david', 0]] as const)(
          expect(labels.has(node.id), node.id).toBe(true);
          const distance = (n: TreeNode) => Math.hypot(n.y - label.y, Math.max(0, label.left - n.x, n.x - label.right));
          for (const dot of dots) expect(distance(node), label.name).toBeLessThanOrEqual(distance(dot));
+         const toEdge = (n: TreeNode) => Math.hypot(Math.max(0, label.left + 1 / k - n.x, n.x - label.right + 1 / k),
+            Math.max(0, label.top - n.y, n.y - label.bottom));
+         for (const dot of dots) if (dot !== node) expect(toEdge(dot), label.name).toBeGreaterThanOrEqual(1.5 * toEdge(node));
          if (node !== target) continue;
+         if (group?.kind === 'children') expect(label.top).toBeGreaterThan(node.y);
+         if (group?.kind === 'spouses') for (const spouse of group.peers) {
+            expect(label.name.endsWith(spouse.x < node.x ? '←' : '→')).toBe(true);
+         }
          expect(distance(node) * k).toBeLessThanOrEqual(40);
          for (const p of group?.peers ?? [peer]) peers.add(p.id);
       }

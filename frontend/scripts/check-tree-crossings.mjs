@@ -392,7 +392,7 @@ function inspectTree(parentsOf) {
             const text = stub.querySelector('text'), tip = endsAt(segments);
             const x = Number(text.getAttribute('x')), y = Number(text.getAttribute('y'));
             const anchor = text.getAttribute('text-anchor');
-            const expected = anchor === 'middle' ? { x: fromDot.x + Math.sign(x - fromDot.x) * 4 / m.a, y: y + Math.sign(fromDot.y - y) * 10 / m.a } :
+            const expected = anchor === 'middle' ? { x: fromDot.x + Math.sign(x - fromDot.x) * 2.5 / m.a, y: y + Math.sign(fromDot.y - y) * 10 / m.a } :
                { x: x + (anchor === 'end' ? 3 : -3) / m.a, y };
             if (!toDot || subpaths.length !== 1 || !startsAtDot(segments, from) || !near(tip, expected)) badEndpoints++;
          } else if (byPill.has(track)) {
@@ -513,7 +513,7 @@ function inspectTree(parentsOf) {
          const [a, b] = key.split('/');
          if (inBox(a) && inBox(b) && ends.size !== 2) count('oneEndedStub', a, b);
       }
-      let misownedStubs = 0;
+      let misownedStubs = 0, ambiguousStubs = 0;
       for (const stub of stubs) {
          const { from, to } = stub.querySelector('path').dataset;
          if (!nodes.has(from) || !nodes.has(to)) continue;
@@ -524,6 +524,11 @@ function inspectTree(parentsOf) {
          const baseline = text.y.baseVal.getItem(0).value;
          const own = nameDistance(nodes.get(from), b, baseline);
          if (openingDots.some(d => nameDistance(d, b, baseline) < own - .1 / m.a)) misownedStubs++;
+         // A stub ambiguous between two dots can still pass the baseline check.
+         // Measure each centre to the nearest point of the rendered SVG text.
+         const distance = ({ x, y }) => Math.hypot(Math.max(0, b.l - x, x - b.r), Math.max(0, b.t - y, y - b.b));
+         const source = nodes.get(from), min = 1.5 * distance(source);
+         if (dots.some(d => d.el.dataset.person !== from && distance(d) < min)) ambiguousStubs++;
          if (b.l < view.l - .1 || b.r > view.r + .1 || b.t < view.t - .1 || b.b > view.b + .1) count('clippedStubs', from, to);
          if (Number(text.getAttribute('font-size')) * m.a < 9 - .01) count('tinyStubs', from, to);
       }
@@ -578,7 +583,7 @@ function inspectTree(parentsOf) {
          return false;
       }).length;
       return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
-         nameOrder, leaderCrossings, leaderDotHits, ambiguousLeaders, misownedStubs, familyWithoutStub, trunkUnnamedWithSide, selectedFamilyUnnamed, straightMarriages,
+         nameOrder, leaderCrossings, leaderDotHits, ambiguousLeaders, misownedStubs, ambiguousStubs, familyWithoutStub, trunkUnnamedWithSide, selectedFamilyUnnamed, straightMarriages,
          ...(selected && {
             leftNodes: layout.nodes.filter(left).length,
             rightNodes: layout.nodes.filter(right).length,
@@ -626,7 +631,7 @@ const ratchets = ['labelHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'li
 const measured = {};
 const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
-   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'misownedStubs', 'interveningLabels', 'trunkUnnamedWithSide', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
+   'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'misownedStubs', 'ambiguousStubs', 'interveningLabels', 'trunkUnnamedWithSide', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
    'ambiguousLeaders', 'clippedMarkers', 'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages', 'openingFamilyUnnamed',
    ...ratchets.map(key => key + 'OverCeiling')];
 const browser = await chromium.launch({ headless: true });
@@ -730,7 +735,7 @@ console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, 
    marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, labelHits, pillHits,
    offscreenFaint, faintDotHits, geometryIssues: ['overlaps', 'shared', 'detached',
       'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
-   misownedStubs: row.misownedStubs, familyWithoutStub: row.familyWithoutStub,
+   misownedStubs: row.misownedStubs, ambiguousStubs: row.ambiguousStubs, familyWithoutStub: row.familyWithoutStub,
    interveningLabels: row.interveningLabels, trunkUnnamedWithSide: row.trunkUnnamedWithSide,
    solidDotHits: row.solidDotHits, nameOrder: row.nameOrder, leaderCrossings: row.leaderCrossings,
    noLeftBranch: row.noLeftBranch, missingCeiling: row.missingCeiling,

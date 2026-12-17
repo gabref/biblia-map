@@ -23,7 +23,9 @@ export const overlaps = (a: Box, b: Box, pad = 0): boolean =>
 export function bend(a: Point, b: Point, axis: 'y' | 'x' = 'y'): Span {
    if (a.x === b.x || a.y === b.y) return [a, b];
    const reach = (b[axis] - a[axis]) / 2;
-   return [a, b, { ...a, [axis]: a[axis] + reach }, { ...b, [axis]: b[axis] - reach }];
+   return axis === 'y'
+      ? [a, b, point(a.x, a.y + reach), point(b.x, b.y - reach)]
+      : [a, b, point(a.x + reach, a.y), point(b.x - reach, b.y)];
 }
 
 export function bends(points: readonly Point[], axis: 'y' | 'x' = 'y'): Span[] {
@@ -58,7 +60,7 @@ export function chords(span: Span): readonly Segment[] {
    let start = a;
    for (let i = 1; i < steps; i++) {
       const t = i / steps, u = 1 - t;
-      const au = u ** 3, cu = 3 * u ** 2 * t, dt = 3 * u * t ** 2, bt = t ** 3;
+      const au = u * u * u, cu = 3 * (u * u) * t, dt = 3 * u * (t * t), bt = t * t * t;
       const end = point(au * a.x + cu * c.x + dt * d.x + bt * b.x,
          au * a.y + cu * c.y + dt * d.y + bt * b.y);
       lines.push([start, end]);
@@ -70,10 +72,13 @@ export function chords(span: Span): readonly Segment[] {
 }
 
 export function hitsBox(span: Span, box: Box, pad = 0): boolean {
-   return span.length === 2 ? cutsBox(span, box, pad) : chords(span).some(s => cutsBox(s, box, pad));
+   if (span.length === 2) return cutsBox(span, box, pad);
+   for (const chord of chords(span)) if (cutsBox(chord, box, pad)) return true;
+   return false;
 }
 
-function cutsBox([a, b]: Segment, box: Box, pad: number): boolean {
+function cutsBox(line: Segment, box: Box, pad: number): boolean {
+   const a = line[0], b = line[1];
    const left = box.left - pad, right = box.right + pad, top = box.top - pad, bottom = box.bottom + pad;
    if (Math.max(a.x, b.x) <= left || Math.min(a.x, b.x) >= right ||
       Math.max(a.y, b.y) <= top || Math.min(a.y, b.y) >= bottom) return false;
@@ -91,13 +96,10 @@ export function sharesTrack(a: Span, b: Span): boolean {
    // track where the chords overlap along x and y.
    if (a[0].x === a[1].x || b[0].x === b[1].x || a[0].y === a[1].y || b[0].y === b[1].y) return false;
    if (!overlaps(bounds(a), bounds(b))) return false;
-   const ordered = (span: Span) => {
-      const lines = chords(span);
-      return span[0].x < span[1].x ? lines : [...lines].reverse();
-   };
-   const left = ordered(a), right = ordered(b);
+   const left = chords(a), right = chords(b);
+   const forwardA = a[0].x < a[1].x, forwardB = b[0].x < b[1].x;
    for (let i = 0, j = 0; i < left.length && j < right.length;) {
-      const s = left[i], t = right[j];
+      const s = left[forwardA ? i : left.length - 1 - i], t = right[forwardB ? j : right.length - 1 - j];
       if (collinear(s, t)) return true;
       if (Math.max(s[0].x, s[1].x) < Math.max(t[0].x, t[1].x)) i++;
       else j++;
@@ -105,7 +107,8 @@ export function sharesTrack(a: Span, b: Span): boolean {
    return false;
 }
 
-function collinear([a, b]: Segment, [c, d]: Segment): boolean {
+function collinear(s: Segment, t: Segment): boolean {
+   const a = s[0], b = s[1], c = t[0], d = t[1];
    const dx = b.x - a.x, dy = b.y - a.y;
    const cross = (p: Point) => (p.x - a.x) * dy - (p.y - a.y) * dx;
    if (Math.abs(cross(c)) > 1e-6 || Math.abs(cross(d)) > 1e-6) return false;
@@ -132,6 +135,8 @@ export class Bands<T> {
       const [first, last] = this.range(box, pad);
       for (let i = first; i <= last; i++) {
          for (const entry of this.rows.get(i) ?? []) {
+            // A tall item is indexed in every band it spans. Test it only on first encounter.
+            if (i !== first && entry.box.top < i * 28) continue;
             if (overlaps(box, entry.box, pad) && test(entry.item, entry.box)) return true;
          }
       }

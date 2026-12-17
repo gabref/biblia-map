@@ -261,7 +261,25 @@ role = "reigned"
 label = { en = "King of Babylon when he sent envoys to Hezekiah", it = "Re di Babilonia quando mandò messaggeri a Ezechia" }
 confidence = "medium"
 sources = [{ cite = "it-2 “Merodach-baladan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003002" }, { cite = "Livius, Babylonian Empire", url = "https://www.livius.org/articles/place/babylonian-empire/" }]
-notes = "Only the moment the Bible shows him is drawn (14th year of Hezekiah = 732 BCE or shortly after, per Insight). The reign (about 12 years) has no absolute dates in Insight. Secular history dates his reigns in Babylon differently: Livius, Babylonian Empire, gives Marduk-apla-iddin (the biblical Merodach-baladan) 721-710 and again 703."
+notes = "The embassy is dated by Hezekiah’s 14th year in Insight. It falls outside both secular reigns recorded separately."
+
+[[people.periods]]
+place = "babylon"
+when = { from = "721 BCE", to = "710 BCE", chronology = "secular" }
+role = "reigned"
+label = { en = "King of Babylon (secular chronology)", it = "Re di Babilonia (cronologia secolare)" }
+confidence = "high"
+sources = [{ cite = "Livius, Babylonian Empire, Marduk-apla-iddin", url = "https://www.livius.org/articles/place/babylonian-empire/" }, { cite = "it-2 “Merodach-baladan”, Sends Delegation to Hezekiah", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003002" }, "Isa 39:1"]
+notes = "Livius dates the two reigns to 721–710 and 703 BCE. Insight dates the embassy to about 732 from Hezekiah’s 14th year and gives no absolute years for the reigns. Neither secular reign contains the JW date of the embassy."
+
+[[people.periods]]
+place = "babylon"
+when = { year = "703 BCE", chronology = "secular" }
+role = "reigned"
+label = { en = "King of Babylon (secular chronology)", it = "Re di Babilonia (cronologia secolare)" }
+confidence = "high"
+sources = [{ cite = "Livius, Babylonian Empire, Marduk-apla-iddin", url = "https://www.livius.org/articles/place/babylonian-empire/" }, { cite = "it-2 “Merodach-baladan”, Sends Delegation to Hezekiah", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003002" }, "Isa 39:1"]
+notes = "Livius dates the two reigns to 721–710 and 703 BCE. Insight dates the embassy to about 732 from Hezekiah’s 14th year and gives no absolute years for the reigns. Neither secular reign contains the JW date of the embassy."
 
 [[people]]
 id = "evil-merodach"
@@ -312,16 +330,17 @@ died = "539 BCE"
 refs = ["Dan 5:1-30", "Dan 7:1", "Dan 8:1"]
 parents = ["nabonidus"]
 sources = [{ cite = "it-1 “Belshazzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000628" }, "Dan 5:30"]
-notes = "Insight: firstborn son and coregent of Nabonidus in the last years of the Babylonian Empire; killed the night Babylon fell, 5 October 539 BCE. Livius calls him only the possible leader of the coup that brought Nabonidus to the throne and does not call him king. His start as coregent is open: the Insight article ties it to Nabonidus's 3rd year (Tema) but the year is not drawn."
+notes = "Nabonidus’ son and coregent. Daniel dates visions by his regnal years. The first such year is used here as the start of recorded rule."
 
 [[people.periods]]
 place = "babylon"
-when = { to = "539 BCE" }
+when = { from = "553 BCE", to = "539 BCE" }
+confidence = "medium"
 role = "reigned"
 of = "babylonian-empire"
 label = { en = "Coregent with Nabonidus", it = "Coreggente con Nabonedo" }
-sources = [{ cite = "it-1 “Belshazzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000628" }, "Dan 5:1"]
-notes = "End from Dan 5:30 and Insight; start unknown."
+sources = ["Dan 7:1", "Dan 8:1", "Dan 5:30", { cite = "gwt book 27 pars. 9-11 and box 27-B", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1102026527" }]
+notes = "The handbook dates the visions of the first and third years to 553 and 551 BCE (553 − 2 = 551). The span runs from the first attested year to his death in 539, without dating the delegation of power."
 
 # ---------------------------------------------------------------- Medo-Persia
 

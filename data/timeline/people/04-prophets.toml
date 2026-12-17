@@ -133,6 +133,15 @@ confidence = "medium"
 sources = ["1 Ki 12:22-24"]
 notes = "Derived: the word came when the kingdom was divided (997 BCE, event kingdom-divided)."
 
+[[people.periods]]
+place = "jerusalem"
+when = "993 BCE"
+role = "prophesied"
+label = { en = "Warns Rehoboam during Shishak’s invasion", it = "Avverte Roboamo durante l’invasione di Sisac" }
+confidence = "high"
+sources = ["2 Chr 12:2", "2 Chr 12:5", "2 Chr 12:7", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Chronology dates Shishak’s invasion in Rehoboam’s fifth year to 993 BCE."
+
 [[people]]
 id = "iddo-visionary-wrote-about"
 name = { en = "Iddo (visionary)", it = "Iddo (visionario)" }
@@ -441,6 +450,15 @@ confidence = "medium"
 sources = ["2 Ki 22:3", "2 Ki 22:12-14"]
 notes = "Derived from the 18th year of Josiah (642 in event josiah-finds-the-law-book)."
 
+[[people.periods]]
+place = "jerusalem"
+when = "c. 628 BCE"
+role = "served"
+label = { en = "Protects Jeremiah at the temple", it = "Protegge Geremia al tempio" }
+confidence = "low"
+sources = ["Jer 26:1-2", "Jer 26:10", "Jer 26:24", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The account places the hearing at the beginning of Jehoiakim’s reign, which began in 628 BCE. Its exact year is unknown."
+
 [[people]]
 id = "baruch-son-of-neriah"
 name = { en = "Baruch", it = "Baruc" }
@@ -464,13 +482,22 @@ sources = ["Jer 36:1-4", { cite = "it-1 “Baruch”", url = "https://wol.jw.org
 notes = "Insight dates the writing to the 4th year of Jehoiakim, 625 BCE, and the public reading to 624 (Jer 36:9-10, the fifth year)."
 
 [[people.periods]]
+region = "judah"
+when = "625-607 BCE"
+role = "served"
+label = { en = "Jeremiah’s secretary in Judah", it = "Segretario di Geremia in Giuda" }
+confidence = "medium"
+sources = ["Jer 36:4", "Jer 36:9-10", "Jer 32:1-2", "Jer 32:12", "Jer 43:5-7", { cite = "w06 8/15 pp. 16-19", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006604?p=par&q=Egypt" }]
+notes = "The Watchtower places both men together for the last 18 years of Judah, 607 + 18 = 625 BCE. The last location recorded for Baruch is Tahpanhes in Egypt."
+
+[[people.periods]]
 place = "tahpanhes"
 when = { from = "607 BCE" }
 role = "lived"
 label = { en = "Taken to Egypt with Jeremiah", it = "Portato in Egitto con Geremia" }
 confidence = "medium"
-sources = ["Jer 43:5-7"]
-notes = "Derived: Johanan took Baruch and Jeremiah to Egypt as far as Tahpanhes after Gedaliah's murder (Jer 41:1-2; 43:6-7), which falls in 607 (event gedaliah-governor-and-murder). Insight does not date it."
+sources = ["Jer 43:5-7", { cite = "w06 8/15 pp. 16-19", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006604?p=par&q=Egypt" }]
+notes = "Derived: Johanan took Baruch and Jeremiah to Egypt as far as Tahpanhes after Gedaliah's murder (Jer 41:1-2; 43:6-7), which falls in 607 (event gedaliah-governor-and-murder). The Watchtower places this flight in 607 and identifies Tahpanhes as the last recorded location. Later whereabouts are unknown."
 
 [[people]]
 id = "seraiah-son-of-neriah"

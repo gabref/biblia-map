@@ -276,10 +276,12 @@ notes = "Earlier value 647-607 kept; the start is stated and the end is derived 
 
 [[people.periods]]
 region = "egypt"
-when = { from = "607 BCE" }
+when = { from = "607 BCE", to = "580 BCE" }
+confidence = "medium"
+sources = ["Jer 43:5-8", "Jer 44:1", "Jer 52:31", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "si book 24 pars. 1-2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990085" }]
 role = "prophesied"
 label = { en = "Taken to Egypt by the remnant", it = "Portato in Egitto dal rimanente" }
-notes = "Arrival in Egypt was shortly after 607 BCE (Jer 43:5-7); end date unknown."
+notes = "The remnant fled in 607 BCE. Jeremiah prophesied in Egypt and finished the book in 580 BCE, 607 − 580 = 27 years later. Continued residence is inferred. The endpoint marks completion, not his death."
 
 [[people]]
 id = "jehoiakim"
@@ -441,6 +443,7 @@ notes = "Age 32 at accession and 8 years (2 Ki 8:17). Co-regency: 2 Ki 8:16 date
 [[people]]
 id = "ahaziah-king-of-judah"
 name = { en = "Ahaziah (son of Jehoram)", it = "Acazia (figlio di Ieoram)" }
+born = { year = "c. 928 BCE", confidence = "medium", sources = ["2 Ki 8:26", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "About 906 BCE at accession + 22 years = about 928 BCE." }
 sex = "male"
 roles = ["king"]
 parents = ["jehoram-king-of-judah", "athaliah-queen-of-judah"]
@@ -630,6 +633,7 @@ notes = "Age 22 and 2 years (2 Ki 21:19); 661-660 BCE per the article."
 [[people]]
 id = "jehoahaz-son-of-josiah"
 name = { en = "Jehoahaz (son of Josiah)", it = "Ioacaz (figlio di Giosia)" }
+born = { year = "c. 651 BCE", confidence = "medium", sources = ["2 Ki 23:31", { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "628 BCE at accession + 23 years = about 651 BCE." }
 aliases = ["Shallum", "Sallum"]
 sex = "male"
 roles = ["king"]
@@ -668,6 +672,15 @@ label = { en = "King of Judah for 3 months and 10 days", it = "Re di Giuda per 3
 confidence = "medium"
 sources = ["2 Ki 24:8", "2 Chr 36:9", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 notes = "Age 18 and three months (2 Ki 24:8; 2 Chr 36:9 adds ten days). The article gives only the end: he surrendered to Nebuchadnezzar in 617 BCE, after Jehoiakim rebelled in 618; the start in 618 BCE is from the chronology chart (as read) and from the end of Jehoiakim. The three months and ten days fall in parts of two calendar years, hence 618-617. Derived age of his father: Jehoiachin was 18 in 618, born c. 636, when Jehoiakim (born c. 653) was about 17; the figures follow the verses."
+
+[[people.periods]]
+place = "babylon"
+when = "617-580 BCE"
+role = "exiled"
+label = { en = "From deportation to release from prison", it = "Dalla deportazione alla scarcerazione" }
+confidence = "medium"
+sources = ["2 Ki 24:12-15", "Jer 52:31-34", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "Insight places the surrender in 617 BCE and release in the 37th year of exile, evidently 580 BCE. He continued to receive support in Babylon after release."
 
 [[people]]
 id = "nadab-son-of-jeroboam"

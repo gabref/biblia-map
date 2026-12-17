@@ -93,6 +93,15 @@ notes = "Insight “Herodias”: granddaughter of Herod the Great; first wife of
 
 [[people.periods]]
 region = "galilee"
+when = "30-32 CE"
+role = "lived"
+label = { en = "At the court of Herod Antipas", it = "Alla corte di Erode Antipa" }
+confidence = "low"
+sources = ["Mark 6:17-19", "Mark 6:21", "Mark 6:24", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “Salome” No. 2", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Salome/" }]
+notes = "The marriage already occasioned John’s imprisonment, placed by the chart after Passover 30 and before Passover 31. Herodias was at the banquet in Tiberias in 32. Galilee is an inferred base."
+
+[[people.periods]]
+region = "galilee"
 when = "32 CE"
 role = "lived"
 label = { en = "John the Baptist is put to death", it = "Giovanni Battista viene messo a morte" }
@@ -642,6 +651,15 @@ label = { en = "Visits Jesus by night", it = "Visita Gesù di notte" }
 confidence = "low"
 sources = ["John 2:13", "John 2:23", "John 3:1-2"]
 notes = "Window: the visit follows Jesus’ stay at Jerusalem for the Passover (John 2:23), the one of 30 CE (event first-temple-cleansing)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "30-33 CE"
+role = "served"
+label = { en = "A ruler of the Jews in Jerusalem", it = "Un capo dei giudei a Gerusalemme" }
+confidence = "low"
+sources = ["John 2:23", "John 3:1-2", "John 7:45", "John 7:50-52", "John 19:39", { cite = "it-2 “Jesus Christ”, chart of earthly life", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “Chronology”, kingdom chart and synchronisms", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The visit after Passover 30, his intervention before the Pharisees and his help with the burial in 33 suggest ongoing activity in Jerusalem."
 
 [[people.periods]]
 place = "jerusalem"

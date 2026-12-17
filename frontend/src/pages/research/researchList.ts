@@ -14,6 +14,12 @@ export function articleKind(summary: ArticleSummary, index: ResearchIndex): Excl
    }
 }
 
+/** An article can link to an event and a prophecy with the same translated title. */
+export function ambiguousEntries(article: ArticleSummary, index: ResearchIndex, lang: Lang): Set<string> {
+   const name = (id: string) => index.entries[id].name[lang] ?? index.entries[id].name.en;
+   return new Set(article.about.filter(id => article.about.some(other => other !== id && name(other) === name(id))));
+}
+
 function fold(text: string): string {
    return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }

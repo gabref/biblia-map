@@ -97,27 +97,11 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const chart = useChartScroll();
    const liveWindow = useLiveWindow();
    const drawing = chart.host;
-   const svg = useRef<SVGSVGElement>(null);
-   /**
-    * The drawing's width in viewBox units: FAN.W, or the box's own width where that is narrower (font-aware layout), so
-    * the 11-unit text prints at 11 px or more and the labels are packed at that size. The zones keep their share of it.
-    */
-   const { width, box } = useDrawnWidth(() => svg.current, FAN.W, true);
-   // Measure the scroller, not its fixed-width child. At All, recompute the fan in screen pixels so
-   // every landing fits without shrinking the text or the touch targets.
+   // Measure the scroller on every resize. Its child has a fixed width in scroll mode:
+   // the overview fits the available pixels, while zoomed windows retain their natural width.
+   const { width, box } = useDrawnWidth(() => chart.api.current?.scroller ?? null, FAN.W, true);
    const overview = scroll && mode === 'fan' && !win;
-   const [available, setAvailable] = useState(0);
-   useLayoutEffect(() => {
-      const el = chart.api.current?.scroller;
-      if (!scroll || !el) return;
-      const measure = () => setAvailable(el.clientWidth);
-      measure();
-      if (typeof ResizeObserver === 'undefined') return;
-      const observer = new ResizeObserver(measure);
-      observer.observe(el);
-      return () => observer.disconnect();
-   }, [scroll, chart.api]);
-   const W = overview && available ? Math.min(available, width) : width;
+   const W = overview ? Math.min(box, width) : width;
    const { modern: modernWidth, future: futureWidth } = filters;
    const modern = modernWidth * W / FAN.W, future = futureWidth * W / FAN.W;
    const widths = useMemo(() => fanWidths(modern, future), [modern, future]);
@@ -333,7 +317,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
          onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); },
          onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
       }}>
-         <svg ref={svg} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}>
+         <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}>
             <defs><marker id={arrow} viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
                <path d="M0 0L6 3L0 6Z" fill="var(--ink-2)" /></marker></defs>
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd}>

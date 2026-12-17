@@ -103,6 +103,9 @@
       padding-inline: var(--gutter-start) var(--gutter-end);
    }
    .main-well > .tl-period { margin-top: 0; }
+   .main-yearline label { display: flex; flex: 1; align-items: center; gap: var(--space-2); }
+   .main-yearline input { flex: 1; min-width: 80px; width: 0; }
+   .main-year-count { display: block; color: var(--ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
    /* Chapter in focus: links as stacked rows; fulfilments as stacked blocks, not three columns. */
    .main-detail { padding: var(--space-4); }
    .main-detail-links { display: grid; gap: 0; }

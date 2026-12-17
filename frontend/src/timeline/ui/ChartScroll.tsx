@@ -207,13 +207,20 @@ export function useDrawnWidth(measure: () => Element | null, natural: number, ex
    useLayoutEffect(() => {
       const el = latest.current();
       if (!el) return;
-      const read = () => (exact && el.getBoundingClientRect().width) || el.clientWidth;
-      setBox(read());
-      if (scroll || typeof ResizeObserver === 'undefined') return;
+      // The fan needs the exact box even in scroll mode, where the available width is clientWidth.
+      const read = () => (exact && !scroll && el.getBoundingClientRect().width) || el.clientWidth;
+      const measureBox = () => setBox(read());
+      measureBox();
+      if (scroll && !exact) return;
+      if (typeof ResizeObserver === 'undefined') {
+         window.addEventListener('resize', measureBox);
+         return () => window.removeEventListener('resize', measureBox);
+      }
       let frame = 0, settle = 0;
       const observer = new ResizeObserver(() => {
+         if (scroll) return measureBox();
          clearTimeout(settle);
-         settle = window.setTimeout(() => setBox(read()), DRAWN_SETTLE_MS);
+         settle = window.setTimeout(measureBox, DRAWN_SETTLE_MS);
          if (frame) return;
          frame = requestAnimationFrame(() => {
             frame = 0;

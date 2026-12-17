@@ -12,7 +12,7 @@ N = len(M)
 T = dict(
     bg="#0d1015", sunken="#080a0e", surface="#151920", ink="#e9ebef", ink2="#b4bac6", ink3="#8a92a1",
     line="rgba(233,235,239,.10)", line_strong="rgba(233,235,239,.22)",
-    accent="#8faef5", gilt="#e2b44c", rubric="#e2b44c",
+    accent="#8faef5", gilt="#e2b44c",
 )
 SECTIONS = [  # (key, label, colour, first book idx, last idx inclusive) 0-based
     ("law", "Law", "#d9a05b", 0, 4),
@@ -94,7 +94,7 @@ body{{font-family:'Instrument Sans Variable',sans-serif;color:{T['ink']};-webkit
 .tag{{font-family:'Literata Variable',serif;font-weight:500;line-height:1.15;color:{T['ink']};letter-spacing:-.01em}}
 .sub{{color:{T['ink2']};font-weight:500}}
 .eyebrow{{font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:{T['ink3']}}}
-.eyebrow::before{{content:'';display:inline-block;width:.55em;height:.55em;background:{T['rubric']};transform:rotate(45deg);margin-right:.6em;vertical-align:.12em}}
+.eyebrow::before{{content:'';display:inline-block;width:.55em;height:.55em;background:{T['gilt']};transform:rotate(45deg);margin-right:.6em;vertical-align:.12em}}
 .legend{{display:grid;color:{T['ink2']};font-weight:500}}
 .legend span{{white-space:nowrap}}
 .legend i{{display:inline-block;border-radius:3px;margin-right:9px;vertical-align:-1px}}
@@ -113,7 +113,7 @@ def wide():
 .card{{width:1200px;height:630px}}
 svg.chord{{position:absolute;left:0;top:0}}
 .rule{{position:absolute;left:60px;top:64px;bottom:64px;width:2px;background:{T['line_strong']}}}
-.notch{{position:absolute;left:58px;top:92px;width:6px;height:96px;background:{T['rubric']};border-radius:0 3px 3px 0}}
+.notch{{position:absolute;left:58px;top:92px;width:6px;height:96px;background:{T['gilt']};border-radius:0 3px 3px 0}}
 .left{{position:absolute;left:92px;top:64px;bottom:64px;width:540px;display:flex;flex-direction:column}}
 .brand{{display:flex;align-items:center;gap:22px;margin-top:20px;margin-bottom:34px}}
 .brand .ic{{width:100px;height:100px;flex:none}}
@@ -141,7 +141,7 @@ def square():
 .card{{width:600px;height:600px}}
 svg.chord{{position:absolute;left:0;top:0}}
 .ic{{position:absolute;left:260px;top:156px;width:80px;height:80px;border-radius:18px;box-shadow:0 0 0 6px {T['sunken']}}}
-.notch{{position:absolute;left:280px;top:386px;width:40px;height:4px;background:{T['rubric']};border-radius:2px}}
+.notch{{position:absolute;left:280px;top:386px;width:40px;height:4px;background:{T['gilt']};border-radius:2px}}
 .bottom{{position:absolute;left:0;right:0;top:402px;text-align:center}}
 .name{{font-size:58px;margin-bottom:8px}}
 .tag{{font-size:25px}}

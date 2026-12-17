@@ -232,8 +232,8 @@ type YearLine = Pick<ReturnType<typeof useYearLine>, 'year' | 'pinned' | 'onMove
  * The year line's slider and pin button. Touch or narrow (`touch`): always shown, and the slider stays usable while the
  * year is set. From 900px with a mouse the row is kept for the keyboard only: hidden until it holds the focus (M-1).
  */
-function YearLineControls({ line, scale, store, window, touch }: {
-   line: YearLine; scale: TimeScale; store: TimelineStore; window: MainWindow; touch: boolean;
+function YearLineControls({ line, scale, store, window, touch, peopleCount }: {
+   line: YearLine; scale: TimeScale; store: TimelineStore; window: MainWindow; touch: boolean; peopleCount: string | null;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const axis = store.core().axis;
@@ -250,15 +250,19 @@ function YearLineControls({ line, scale, store, window, touch }: {
    // The keyboard row is hidden until focused, except while a pinned year is outside the window (code m-3): then it says
    // so and offers "Release year".
    return <div className={'main-row main-yearline' + (touch || outside ? '' : ' main-yearline--keyboard')}>
-      <label>{t('timeline.yearLine.label')} <input type="range" min={outside ? year : lo} max={outside ? year : max}
-         value={!outside && year > hi ? year - skipped : year} aria-valuetext={valueText} disabled={line.pinned && !touch}
-         onFocus={() => { if (!touch) line.onMove(year); }} onChange={e => {
-            const position = e.currentTarget.valueAsNumber;
-            line.onMove(position > hi ? position + skipped : position);
-         }} /></label>
+      <label>
+         <span>{t('timeline.yearLine.label')}{peopleCount && <span className="main-year-count">{peopleCount}</span>}</span>
+         <input type="range" aria-label={t('timeline.yearLine.label')} aria-description={peopleCount ?? undefined}
+            min={outside ? year : lo} max={outside ? year : max}
+            value={!outside && year > hi ? year - skipped : year} aria-valuetext={valueText} disabled={line.pinned && !touch}
+            onFocus={() => { if (!touch) line.onMove(year); }} onChange={e => {
+               const position = e.currentTarget.valueAsNumber;
+               line.onMove(position > hi ? position + skipped : position);
+            }} />
+      </label>
       <button type="button" className="main-mini" onClick={() => line.pinned ? line.release() : line.onClick(year)}>
          {t(line.pinned ? 'timeline.main.releaseYear' : 'timeline.main.pinYear')}</button>
-      <output>{outside && valueText}</output>
+      {outside && <output>{valueText}</output>}
    </div>;
 }
 
@@ -567,7 +571,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       return alive(lo === null ? null : lo - tolerance, hi === null ? null : hi + tolerance);
    }).map(e => e.event.id));
    const liveKey = [...liveEvents, '|', ...livePeople].join(' ');
-   const yearNote = yearX === null || year === null ? '' : t('timeline.main.yearLineNote', { year: formatYear(year, locale), count: livePeople.size });
+   const yearNote = narrow || yearX === null || year === null ? '' : t('timeline.main.yearLineNote', { year: formatYear(year, locale), count: livePeople.size });
    useEffect(() => { onYearNote?.(yearNote); }, [yearNote, onYearNote]);
 
    // Era names, then zone names, in one pass; the ones under the year flag are dropped (M-8).
@@ -869,7 +873,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    [bible, world, people, powers, offsets, scale, hot, peopleHot, selected, locale, liveKey, handlers]);
    return <>
       {[peopleFile, eventsFile].map((file, i) => file.status === 'error' && <ErrorState key={i} title={t('timeline.error.title')} error={file.error} onRetry={file.retry} />)}
-      {options.yearLine && <YearLineControls {...{ line, scale, store, window, touch }} />}
+      {options.yearLine && <YearLineControls {...{ line, scale, store, window, touch }}
+         peopleCount={narrow && yearX !== null && people.length ? t('timeline.main.yearCount', { count: livePeople.size, total: people.length }) : null} />}
       <div className="main-period-head">
       <VisibleStrip sink={visibleSink} segments={segments} window={window} liveWindow={liveWindow} onWindow={props.onWindow} yearMark={year} />
       {/* Touch (design I-4): the year sticks to the top of the screen under the period strip, also with the lower axis

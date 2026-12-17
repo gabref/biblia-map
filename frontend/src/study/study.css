@@ -459,7 +459,7 @@
    }
 
    .study-note__count.is-near-limit {
-      color: var(--danger);
+      color: var(--gilt-ink);
    }
 
    /* ================= Save button + popover ================= */

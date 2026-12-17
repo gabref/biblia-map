@@ -28,10 +28,11 @@ import { setViewParams, useViewParam } from '../../timeline/urlState';
 import { FIRST_FILES } from '../../timeline/views';
 import { ArticleBody } from './ArticleBody';
 import { ResearchSources } from './ResearchSources';
-import { articleKind, bodyLanguages, filterArticles, pickBodyLang, relatedArticles, type ResearchKindFilter } from './researchList';
+import { ambiguousEntries, articleKind, bodyLanguages, filterArticles, pickBodyLang, relatedArticles, type ResearchKindFilter } from './researchList';
 import './research.css';
 
 interface ArticleProps {
+   index: ResearchIndex;
    article: ArticleSummary;
    params: RouteParams;
 }
@@ -103,7 +104,7 @@ function ArticleList({ index, article, params }: { index: ResearchIndex; article
    </section>;
 }
 
-function ResearchArticle({ article, params, set }: ArticleProps & { set: SetId }): React.ReactElement {
+function ResearchArticle({ article, index, params, set }: ArticleProps & { set: SetId }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const requested = useViewParam('body');
    const { lang, fallback } = pickBodyLang(article, locale, bodyLanguages.find(lang => lang === requested) ?? null);
@@ -132,7 +133,8 @@ function ResearchArticle({ article, params, set }: ArticleProps & { set: SetId }
       <ContributedBy ids={article.contributedBy} />
       {body.error && <ErrorState title={t('timeline.error.title')} error={body.error} onRetry={() => setAttempt(n => n + 1)} />}
       {body.isLoading && <div aria-busy="true"><Skeleton lines={4} /></div>}
-      {body.data && <ArticleBody blocks={body.data.blocks} lang={body.data.lang} params={params} />}
+      {body.data && <ArticleBody blocks={body.data.blocks} lang={body.data.lang} params={params}
+         ambiguous={ambiguousEntries(article, index, body.data.lang)} />}
       <UnverifiedLinksNote count={article.unverifiedLinks} />
    </article>;
 }
@@ -145,12 +147,13 @@ function BackLink({ params }: { params: RouteParams }): React.ReactElement {
    </AppLink>;
 }
 
-function ArticleAside({ index, article, params }: ArticleProps & { index: ResearchIndex }): React.ReactElement {
+function ArticleAside({ index, article, params }: ArticleProps): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const ambiguous = ambiguousEntries(article, index, locale);
    const related = relatedArticles(index, article.id);
    return <aside className="research-aside">
       <section className="panel">
-         <h2 className="eyebrow">{t('timeline.entry.sources')}</h2>
+         <h2 className="eyebrow">{t('research.references')}</h2>
          <ResearchSources key={article.id} sources={article.sources} params={params} />
          <details className="research-id">
             <summary>{t('research.details')}</summary>
@@ -161,7 +164,9 @@ function ArticleAside({ index, article, params }: ArticleProps & { index: Resear
          <h2 className="eyebrow">{t('research.open')}</h2>
          {article.about.map(id => {
             const entry = index.entries[id];
-            return <AppLink key={id} href={entryHref(id, entry.kind, params)}>{txt(entry.name, locale)}</AppLink>;
+            return <AppLink key={id} href={entryHref(id, entry.kind, params)}>
+               {txt(entry.name, locale)}{ambiguous.has(id) && ` (${t(entryKindKey(entry.kind))})`}
+            </AppLink>;
          })}
       </section>}
       <section className="panel">
@@ -214,7 +219,7 @@ export function ResearchPage({ articleId, params }: ResearchPageProps): React.Re
             if (phone) return <>
                <BackLink params={params} />
                <div className="research-columns">
-                  <ResearchArticle article={article} params={params} set={store.set} />
+                  <ResearchArticle index={index} article={article} params={params} set={store.set} />
                   <ArticleAside index={index} article={article} params={params} />
                </div>
             </>;
@@ -227,7 +232,7 @@ export function ResearchPage({ articleId, params }: ResearchPageProps): React.Re
                </ol>}
                <div className="research-columns">
                   <ArticleList index={index} article={article} params={params} />
-                  <ResearchArticle article={article} params={params} set={store.set} />
+                  <ResearchArticle index={index} article={article} params={params} set={store.set} />
                   <ArticleAside index={index} article={article} params={params} />
                </div>
             </>;

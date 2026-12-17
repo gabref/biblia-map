@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { jerusalemFiles } from './fixtures/jerusalem';
 import { gotoReady } from './support';
 import { serveTimelineFixture } from './timelineFixture';
 
@@ -64,9 +65,33 @@ test.describe('phone', () => {
    });
 });
 
-test('the published Jerusalem article leads with Italian editions and folds translations and the ID', async ({ page }) => {
-   await page.unroute('**/generated/timeline/**');
-   await gotoReady(page, '/research/jerusalem-607-or-587?lang=it');
+async function openJerusalem(page: Page, lang: 'it' | 'en') {
+   await page.route('**/generated/timeline/all/research/**', route => {
+      const file = new URL(route.request().url()).pathname.split('/').pop()!;
+      return route.fulfill({ json: jerusalemFiles[file] });
+   });
+   await gotoReady(page, '/research/jerusalem-607-or-587?lang=' + lang);
+}
+
+for (const [lang, heading, title, event, prophecy] of [
+   ['it', 'Fonti', 'Settant’anni di desolazione', 'Evento', 'Profezia'],
+   ['en', 'Sources', 'Seventy years of desolation', 'Event', 'Prophecy'],
+] as const) {
+   test(`one sources heading and distinct event and prophecy links in ${lang}`, async ({ page }) => {
+      await openJerusalem(page, lang);
+      await expect(page.getByRole('article').getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: heading, exact: true })).toHaveCount(1);
+      for (const section of [page.getByRole('article'), page.locator('.research-aside')]) {
+         await expect(section.getByRole('link', { name: `${title} (${event})`, exact: true }))
+            .toHaveAttribute('href', '/timeline?sel=babylonian-exile&lang=' + lang);
+         await expect(section.getByRole('link', { name: `${title} (${prophecy})`, exact: true }))
+            .toHaveAttribute('href', '/timeline/prophecies?sel=seventy-years&lang=' + lang);
+      }
+   });
+}
+
+test('the Jerusalem article leads with Italian editions and folds translations and the ID', async ({ page }) => {
+   await openJerusalem(page, 'it');
    const article = page.getByRole('article');
    await expect(article.getByRole('heading', { name: /Gerusalemme: 607 o 587/ }).first()).toBeVisible();
    const aside = page.locator('.research-aside');

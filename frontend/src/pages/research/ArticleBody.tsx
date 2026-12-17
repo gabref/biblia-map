@@ -1,13 +1,15 @@
 import { Fragment } from 'react';
+import { useT } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
 import type { RouteParams } from '../../routing/routes';
 import type { Block, Inline, Lang } from '../../timeline/contract';
-import { entryHref } from '../../timeline/format/entries';
+import { entryHref, entryKindKey } from '../../timeline/format/entries';
 import { verseRangeHref } from '../../timeline/format/verses';
 
-export function ArticleBody({ blocks, params, lang }: {
-   blocks: readonly Block[]; params: RouteParams; lang: Lang;
+export function ArticleBody({ blocks, params, lang, ambiguous }: {
+   blocks: readonly Block[]; params: RouteParams; lang: Lang; ambiguous?: ReadonlySet<string>;
 }): React.ReactElement {
+   const t = useT();
    function inlines(nodes: Inline[]): React.ReactNode {
       return nodes.map((node, i) => {
          if (typeof node === 'string') return node;
@@ -18,7 +20,9 @@ export function ArticleBody({ blocks, params, lang }: {
             case 'break': return <br key={i} />;
             case 'link': return <Fragment key={i}><a href={node.href} target="_blank" rel="noreferrer">
                {inlines(node.children)}</a> [{node.host}]</Fragment>;
-            case 'entry': return <AppLink key={i} href={entryHref(node.id, node.kind, params)}>{inlines(node.children)}</AppLink>;
+            case 'entry': return <AppLink key={i} href={entryHref(node.id, node.kind, params)}>
+               {inlines(node.children)}{ambiguous?.has(node.id) && ` (${t(entryKindKey(node.kind))})`}
+            </AppLink>;
             case 'verse': return <AppLink key={i} href={verseRangeHref(node.refs[0], params)}>{inlines(node.children)}</AppLink>;
          }
       });

@@ -14,7 +14,7 @@ import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
 import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, type Highlight, type TreeLayout, type TreePill } from './treeLayout';
 
-import { drawTree, type MeasureName } from './treeDrawing';
+import { drawTree, familyIds, type MeasureName } from './treeDrawing';
 import { usePlacement } from './usePlacement';
 
 interface TreeCoverage { left: number; right: number; top: number; bottom: number }
@@ -146,11 +146,11 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const { fit, min, max } = fitZoom(layout, size);
    // Keep a screen-space gutter for left-facing names in a compact overview.
    const wholeFit = fit < 0.6 ? Math.min(fit, (size.w - Math.min(144, size.w * 0.29)) / layout.width) : fit;
-   // A short opening band: the box shrinks to it (desktop; the phone tree has its own short box), review I-9.
-   const boxHeight = useMemo(() => phone ? undefined : openHeight(layout.nodes, layout.nodes.find(n => n.id === selected)!, size.w, highlight),
-      [phone, layout, selected, size.w, highlight]);
    const byId = useMemo(() => new Map(layout.nodes.map(n => [n.id, n])), [layout]);
    const target = byId.get(selected)!;
+   // A short opening band: the box shrinks to it (desktop; the phone tree has its own short box), review I-9.
+   const boxHeight = useMemo(() => phone ? undefined : openHeight(layout.nodes, target, size.w, highlight),
+      [phone, layout, target, size.w, highlight]);
    function centred(k: number): PanZoomView {
       return { k, x: size.w / 2 - target.x * k, y: size.h / 2 - target.y * k };
    }
@@ -158,8 +158,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    // The selected person's parents, spouses and children off the highlighted line (the line has its own rule): the
    // opening view keeps them clear of the right edge, where their names would not fit.
    const family = useMemo(() => {
-      const ids = new Set([...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected || l.to === selected))
-         .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
+      const ids = familyIds(layout, selected);
       return layout.nodes.filter(n => ids.has(n.id) && n.id !== selected && !n.lit);
    }, [layout, selected]);
    function opened(k: number): PanZoomView { return openView(layout.nodes, target, size, k, highlight, family); }

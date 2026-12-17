@@ -38,7 +38,8 @@ export function descendsFrom(people: ReadonlyMap<string, Person>, id: string, an
    return false;
 }
 
-const directDash = (link: TreeLink) => link.via === 'ancestor' || link.hiddenCount > 0 ?
+const skips = (l: TreeLink) => l.via === 'ancestor' || l.hiddenCount > 0;
+const directDash = (link: TreeLink) => skips(link) ?
    (link.kind === 'legal' ? '1 3' : '5 3') : link.dash;
 const firstRow = bisector(([y]: [number, TreeNode[]]) => y).left;
 const firstDot = bisector((n: TreeNode) => n.x).left;
@@ -46,6 +47,15 @@ const firstDot = bisector((n: TreeNode) => n.x).left;
 const BOTH_SIDES = [1, -1];
 interface Pill { p: TreePill; box: Box; left: number; w: number; y: number }
 interface Couple { from: TreeNode; to: TreeNode; stroke: Omit<Stroke, 'd'> }
+
+/** Direct relatives in this layout, excluding links across hidden generations. */
+export function familyIds(layout: TreeLayout, id: string) {
+   return new Set([
+      ...layout.links.filter(l => !skips(l) && (l.from === id || l.to === id))
+         .map(l => l.from === id ? l.to : l.from),
+      ...layout.spouses.flatMap(({ a, b }) => a === id ? [b] : b === id ? [a] : []),
+   ]);
+}
 
 /** Place the selected family and highlighted line before spending the remaining room on continuations and side names. */
 export function drawTree(
@@ -164,7 +174,8 @@ export function drawTree(
    const distance = (n: TreeNode) => Math.abs(n.row - target.row);
    const nearbyBranch = (n: TreeNode) => distance(n) <= 8 && (n.person.children.length > 1 || n.person.importance === 'major');
    const sideParent = (n: TreeNode) => Number(n.person.sex === 'female' && n.person.importance !== 'major');
-   const directFamily = new Set(layout.links.filter(l => l.lit && (l.from === target.id || l.to === target.id))
+   const atTarget = (link: TreeLink) => link.from === target.id || link.to === target.id;
+   const directFamily = new Set(layout.links.filter(l => l.lit && atTarget(l))
       .map(l => l.from === target.id ? l.to : l.from));
    // Fit scale has room for only part of the highlight. The selected person's own line (the lane most of the
    // highlight runs down) and the people within three generations name first; then the immediate family and
@@ -185,11 +196,8 @@ export function drawTree(
          (nearbyBranch(a) && nearbyBranch(b) ? txt(b.person.name, locale).length - txt(a.person.name, locale).length : 0)) ||
       distance(a) - distance(b));
    // At reading scale, prioritize parents and spouses, then the highlighted trunk, children and other highlighted names.
-   const family = new Set(k < 0.6 ? [] : [
-      ...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === target.id || l.to === target.id))
-         .map(l => index.get(l.from === target.id ? l.to : l.from)),
-      ...layout.spouses.filter(({ a, b }) => a === target.id || b === target.id).map(({ a, b }) => index.get(a === target.id ? b : a)),
-   ].filter((n): n is TreeNode => !!n && n !== target)
+   const family = new Set(k < 0.6 ? [] : [...familyIds(layout, target.id)].map(id => index.get(id))
+      .filter((n): n is TreeNode => !!n && n !== target)
       // The one nearest the side of the box has the fewest places for a name: it chooses first (Maacah at the left
       // edge beside Bath-sheba).
       .sort((a, b) => Math.min(a.x - viewport.left, viewport.right - a.x) - Math.min(b.x - viewport.left, viewport.right - b.x)));
@@ -585,12 +593,12 @@ export function drawTree(
          !shifted.some(other => outOfOrder(n.row, b.y, other.row, other.y)) && freeName(b, (k < 0.6 ? 0.75 : 2) / k) &&
          !dots.some(b, 0, other => other !== n) && ownsName(n, b, sideGutter) &&
          !(marriage && ownMarriage(n.id, b));
+      const noOwnDot = (b: Label) => !overlaps(b, dotBox(n, n === target ? 10 : 5));
       // At fit scale several rows can sit inside a single screen-space name: the selection and the line ends look
       // beyond the immediate dot band. (`overOwnMarriage`: they keep a name even over their own marriage line; from
       // 60% only once every other place has been tried, and never one of the family's, design I2.)
       const ringSearch = (overOwnMarriage: boolean, rings = 8) => {
          const name = shortest;
-         const noOwnDot = (b: Label) => !overlaps(b, dotBox(n, n === target ? 10 : 5));
          for (let ring = 1; ring <= rings; ring++) {
             for (let dx = -ring; dx <= ring; dx++) for (let dy = -ring; dy <= ring; dy++) {
                if (Math.max(Math.abs(dx), Math.abs(dy)) !== ring) continue;
@@ -649,7 +657,6 @@ export function drawTree(
             const left = Math.max(viewport.left + 2 / k, Math.min(b.left, viewport.right - 2 / k - (b.right - b.left)));
             return labelBox(b.name, b.x + left - b.left, b.y, b.anchor, n.lit);
          });
-         const noOwnDot = (b: Label) => !overlaps(b, dotBox(n, n === target ? 10 : 5));
          label = moved.find(b => inBox(b) && noOwnDot(b) && free(b));
          if (!label) {
             for (const offset of [-0.5, 0.5, -0.85, 0.85]) {
@@ -758,7 +765,6 @@ export function drawTree(
    // box's edge: Terah does not repeat the sons that Jacob's stub names. Only when that parent really descends from
    // the ancestor: Lois is Timothy's grandmother through Eunice, whose parents are not recorded, so her link stays.
    // (The census checks the same thing on its own.)
-   const skips = (l: TreeLink) => l.via === 'ancestor' || l.hiddenCount > 0;
    const rank = (l: TreeLink) => {
       const a = index.get(l.from)!, b = index.get(l.to)!;
       return [-a.row, Number(skips(l)), Math.abs(a.lane - b.lane)];
@@ -817,7 +823,14 @@ export function drawTree(
          return { label, stem, node: n, peer, name };
       };
       for (const name of texts ?? [shortName(peer)]) {
-         const shape = labelBox(marriage ? `= ${name} ${arrow}` : `${arrow} ${name}`, 0, 0, 'start', lit, stubFont, true);
+         // Instrument Sans has ↑ and ↓ only. Give other arrows a fixed advance so a different
+         // system fallback cannot displace a whole continuation in a tight gap.
+         const text = marriage ? `= ${name} ${arrow}` : `${arrow} ${name}`;
+         const shape = labelBox(text.replace(/[←→↖-↙]/, ''), 0, 0, 'start', lit, stubFont, true);
+         if (shape.name !== text) {
+            shape.name = text;
+            shape.right += stubFont * (lit || !dy ? 1 : 0.8);
+         }
          const sign = marriage || dy < 0 ? -1 : 1;
          for (const side of dx < 0 ? [-1, 1] : BOTH_SIDES) {
             for (const rise of [sign, -sign]) for (const [run, height] of [
@@ -852,6 +865,8 @@ export function drawTree(
       Math.hypot(a.x - b.x, a.y - b.y) > Math.min(viewport.right - viewport.left, viewport.bottom - viewport.top);
    function addStub(stub: NonNullable<ReturnType<typeof placeStub>>, lit: boolean, link?: TreeLink, group?: Stub['group']) {
       const { label, stem, node, peer } = stub;
+      // Fit the actual glyphs to the placed box, excluding its two 1px gutters.
+      label.textLength = label.right - label.left - 2 / k;
       reserve(stem);
       names.add(label, label);
       const id = (link ? 'parent/' : 'spouse/') + node.id + '/' + peer.id;
@@ -870,7 +885,6 @@ export function drawTree(
       }
       return true;
    }
-   const atTarget = (link: TreeLink) => link.from === target.id || link.to === target.id;
    const bundleSize = (link: TreeLink) => offscreenPeers.get(offscreenOrigin.get(link) ?? '')?.size ?? 0;
    undrawn.sort((a, b) => Number(b.lit) - Number(a.lit) || Number(skips(b)) - Number(skips(a)) || bundleSize(b) - bundleSize(a));
    const stubPairs = new Set<string>();

@@ -4,6 +4,7 @@ import { useLocale, useT, type TranslateFn } from '../../../i18n';
 import type { Chapter, EntryMeta, SetId } from '../../../timeline/contract';
 import { useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
+import { formatDated } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -114,7 +115,8 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
                   return <Fragment key={e.event.id}>
                      <button type="button" onClick={() => pickEra(e)}
                         {...phone ? { 'aria-expanded': open, 'aria-controls': open ? accordionId + i : undefined } : { 'aria-pressed': e === era }}>
-                        <span><strong>{txt(e.event.title, locale)}</strong><small>{spiralDate(e.event.when, locale)}</small>
+                        <span><strong>{txt(e.event.title, locale)}</strong>
+                           <small>{phone ? formatDated(e.event.when, locale) : spiralDate(e.event.when, locale)}</small>
                            <small>{e.chapters.length ? t('timeline.spiral.chapters', { count: e.chapters.length }) : t('timeline.spiral.noChapter')}</small></span>
                         <small>{reviewText(e.event, t)}</small>
                      </button>

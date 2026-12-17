@@ -8,7 +8,7 @@ import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data
 import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
 import { chapters as checkedChapters } from '../../../timeline/__fixtures__/checked/chapters';
-import { year } from '../../../timeline/__fixtures__/all/core';
+import { span, year } from '../../../timeline/__fixtures__/all/core';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { people } from '../../../timeline/__fixtures__/all/people';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
@@ -474,6 +474,24 @@ it('on a tablet, an era’s expanded lists do not follow it to another era and b
    fireEvent.click(screen.getByRole('button', { name: /^Exile/ }));
    expect(within(alive()).getAllByRole('listitem')).toHaveLength(8);
    vi.unstubAllGlobals();
+});
+
+it('keeps alternative dates and sources in the phone era details, out of the accordion heading', async () => {
+   phone();
+   const when = { ...span(-606, -536), alt: [{ ...span(-585, -537), chronology: 'secular' }] };
+   const sources = [{ cite: 'Jer 25:11', verses: [[24025011, 24025011]] }];
+   renderView('?era=era-patriarchs', { 'all/events.json': { events: events.events.map(e =>
+      e.id === 'era-exile' ? { ...e, when, sources } : e) } });
+   const row = await screen.findByRole('button', { name: /^Exile/ });
+   expect(row).toHaveTextContent('607–537 B.C.E.');
+   expect(row).not.toHaveTextContent('586–538');
+   fireEvent.click(row);
+   const details = within(document.getElementById(row.getAttribute('aria-controls')!)!);
+   expect(details.getByText(/586–538 B.C.E. · secular chronology/)).toBeVisible();
+   const toggle = details.getByRole('button', { name: 'Sources' });
+   expect(toggle).toHaveAttribute('aria-expanded', 'false');
+   fireEvent.click(toggle);
+   expect(details.getByRole('link', { name: 'Jer 25:11' })).toBeVisible();
 });
 
 it('starts with the era folded on a landscape phone, then shows two rows with access to the rest', async () => {

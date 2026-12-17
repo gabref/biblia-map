@@ -360,6 +360,22 @@ it('counts each filter that differs from its default, and "Verified only"', () =
    expect(filterCount({ ...DEFAULT_FILTERS, zones: ['bible'] }, 'checked')).toBe(3);
 });
 
+it('switches the fan measurement from SVG to scroller and back across the narrow breakpoint', async () => {
+   const narrow = Object.assign(new EventTarget(), { matches: false });
+   vi.stubGlobal('matchMedia', (query: string) => query === '(width < 900px)' ? narrow : Object.assign(new EventTarget(), { matches: false }));
+   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => narrow.matches ? 390 : 1000);
+   vi.spyOn(SVGSVGElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 951.75, 400));
+   try {
+      renderView('?sel=statue-dream');
+      const chart = await screen.findByRole('img', { name: /The statue dream/ });
+      expect(chart.getAttribute('viewBox')).toMatch(/^0 0 944 /);
+      act(() => { narrow.matches = true; narrow.dispatchEvent(new Event('change')); });
+      expect(chart.getAttribute('viewBox')).toMatch(/^0 0 390 /);
+      act(() => { narrow.matches = false; narrow.dispatchEvent(new Event('change')); });
+      expect(chart.getAttribute('viewBox')).toMatch(/^0 0 944 /);
+   } finally { vi.unstubAllGlobals(); }
+});
+
 it('fits the whole fan at All, keeps the full-size zoomed drawing and restores the overview', async () => {
    mockNarrow();
    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(390);

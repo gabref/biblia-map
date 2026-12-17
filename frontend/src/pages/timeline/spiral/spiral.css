@@ -33,7 +33,7 @@
 .spiral-panel ul, .spiral-panel ol { padding: 0; list-style: none; }
 .spiral-panel li + li { margin-block-start: 6px; }
 .spiral-eras { display: grid; gap: 4px; }
-.spiral-eras button {
+.spiral-eras > button {
    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; text-align: start;
    color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px; cursor: pointer;
 }
@@ -84,10 +84,10 @@
    .spiral-event-row > span:first-child { color: var(--ink-2); font-size: var(--text-sm); }
 }
 @media (max-width: 760px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-   .spiral-eras button { min-height: var(--tap-min); padding: var(--space-2); border-radius: var(--radius-sm); }
-   .spiral-eras button[aria-expanded="true"] { background: var(--select-soft); border-color: var(--select); }
+   .spiral-eras > button { min-height: var(--tap-min); padding: var(--space-2); border-radius: var(--radius-sm); }
+   .spiral-eras > button[aria-expanded="true"] { background: var(--select-soft); border-color: var(--select); }
    /* --ink-3 at 12px falls under 4.5:1 on --select-soft (as for pressed buttons in timeline.css). */
-   .spiral-eras button[aria-expanded="true"] small { color: var(--ink-2); }
+   .spiral-eras > button[aria-expanded="true"] small { color: var(--ink-2); }
    .spiral-era-body { padding: var(--space-2) var(--space-2) var(--space-4); border-bottom: 1px solid var(--line); }
 }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {

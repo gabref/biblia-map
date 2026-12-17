@@ -498,17 +498,29 @@ test('Regions separates the mouse flag row from the Period strip', async ({ page
    expect(gap).toBeGreaterThanOrEqual(4);
 });
 
-test('Regions keeps Egypt compact with the full wrapped name available', async ({ page }, testInfo) => {
-   test.skip(isMobileProject(testInfo));
-   await page.unroute('**/generated/timeline/**');
-   await page.setViewportSize({ width: 1130, height: 900 });
-   await gotoReady(page, '/timeline/regions');
-   await page.locator('.regions-axis').scrollIntoViewIfNeeded();
-   const egypt = page.getByRole('img', { name: /^Egypt ·/ });
-   await expect(egypt.locator('.regions-period title').filter({ hasText: 'Johanan (son of Kareah)' })).toHaveCount(1);
-   const familyHeight = await egypt.evaluate(svg => Number(svg.getAttribute('viewBox')!.split(' ')[3]));
-   expect(familyHeight).toBeLessThan(300);
-});
+// Owner-side ruling 2026-12-17: in the default overview Egypt's ten label rows are full (Jacob's sons' stays,
+// Gen 46-49), so Johanan's long label knowingly yields there; his bar stays. Selecting him gives his name
+// priority at the same scale. The selected view sits near the height limit (295.6 of 300): a failure there
+// means the label packing changed, not flakiness.
+for (const [ query, name ] of [ [ '', 'Jesus' ], [ '?sel=johanan-son-of-kareah', 'Johanan (son of Kareah)' ] ]) {
+   test(`Regions keeps Egypt compact with the full wrapped name available${query ? ' on selection' : ''}`, async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo));
+      await page.unroute('**/generated/timeline/**');
+      await page.setViewportSize({ width: 1130, height: 900 });
+      await gotoReady(page, '/timeline/regions' + query);
+      await page.locator('.regions-axis').scrollIntoViewIfNeeded();
+      const egypt = page.getByRole('img', { name: /^Egypt ·/ });
+      const period = egypt.locator('.regions-period').filter({ has: page.locator('title', { hasText: name }) });
+      await expect(period).toHaveCount(1);
+      await expect(period.locator('.regions-name')).toBeVisible();
+      await expect(period.locator('.regions-name')).toHaveText(name);
+      const gap = await period.evaluate(mark => mark.querySelector('.regions-bar')!.getBoundingClientRect().top
+         - mark.querySelector('.regions-name')!.getBoundingClientRect().bottom);
+      expect(gap).toBeGreaterThanOrEqual(0);
+      const familyHeight = await egypt.evaluate(svg => (svg as SVGSVGElement).viewBox.baseVal.height);
+      expect(familyHeight).toBeLessThan(300);
+   });
+}
 
 // At exactly 900px the bar's view links and the in-page view switcher must not both be hidden (design M9 I3).
 for (const width of [ 899, 900, 901 ]) {

@@ -199,13 +199,13 @@ export function drawnWidth(box: number, natural: number, scroll: boolean): numbe
    // Fixed gutters still need space in a very small embedded box.
    return Math.max(Math.ceil(natural * 0.6 / DRAWN_STEP), Math.floor(box / DRAWN_STEP)) * DRAWN_STEP;
 }
-export function useDrawnWidth(measure: () => Element | null, natural: number, exact = false) {
+export function useDrawnWidth(measure: (scroll: boolean) => Element | null, natural: number, exact = false) {
    const scroll = useTimelineScroll();
    const [ box, setBox ] = useState(0);
    const latest = useRef(measure);
    useLayoutEffect(() => { latest.current = measure; });
    useLayoutEffect(() => {
-      const el = latest.current();
+      const el = latest.current(scroll);
       if (!el) return;
       // The fan needs the exact box even in scroll mode, where the available width is clientWidth.
       const read = () => (exact && !scroll && el.getBoundingClientRect().width) || el.clientWidth;

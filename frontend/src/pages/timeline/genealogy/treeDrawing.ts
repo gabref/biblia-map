@@ -9,7 +9,7 @@ import { Bands, bends, bounds, chords, hitsBox, inLinkRange, linkBend, linkGaps,
 
 export type MeasureName = (text: string, px: number, bold: boolean, italic?: boolean) => { width: number; height: number };
 
-interface Label extends Box { name: string; x: number; y: number; anchor: 'start' | 'end'; leader?: string }
+interface Label extends Box { name: string; x: number; y: number; anchor: 'start' | 'end'; leader?: string; textLength?: number }
 interface Ink { lit: boolean; dash: string }
 interface Stroke extends Ink {
    id: string; d: string; from: string; to?: string; routed?: boolean; faint?: boolean; preview?: boolean;
@@ -122,6 +122,7 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
    // Narrow mouse views also need readable stubs to replace lines that would cross dots at reading scales.
    const narrowStub = narrow && !phone && k >= 0.6 && k < 1;
    const stubFont = phone && k > 0.2 || narrowStub ? 11 / k : font * 11 / 12;
+   const tight = phone && k >= 0.6 && k < 1;
    const declutter = phone && layout.rowH * k < 13.2;
    const overview = !phone && k < 0.6;
    const subpixelRows = layout.rowH * k < 1;
@@ -224,7 +225,9 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
             tracks.some(box, 1, s => hitsBox(s, box, 1))) return;
          const centre = (box.left + box.right) / 2;
          for (const exitX of [Math.min(box.right - 4, Math.max(box.left + 4, child.x)), centre, box.left + 4]) {
-            const exit = point(exitX, box.bottom);
+            // At the top edge the marker may have to sit beside the child.
+            const exit = child.y < box.bottom ? point(child.x < centre ? box.left : box.right, (box.top + box.bottom) / 2) :
+               point(exitX, box.bottom);
             const stem = bends([exit, child]);
             if (stem.every(s => !hitsBox(s, box) && clear(s, child.id))) {
                return { box, stem, entry: point(p.side ? exitX : centre, box.top) };
@@ -234,10 +237,24 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       let place = placement(0, 0);
       // A finite set of nearby row gaps first, then an outward horizontal scan.
       for (let step = 1; !place && step <= 16; step++) {
-         for (const direction of p.side ? [-1, 1] : [1, -1]) {
+         // Keep consecutive markers on the left of the highlighted lane to leave space for names on the right.
+         for (const direction of p.side || tight && child.lit ? [-1, 1] : [1, -1]) {
             place = placement(direction * step * 6, 0) ?? placement(direction * step * 6, 3) ??
                placement(direction * step * 6, -3);
             if (place) break;
+         }
+      }
+      // Move a marker cut by the viewport with its stem, leaving room for its focus outline.
+      if (place && overlaps(viewport, place.box)) {
+         const x = Math.max(viewport.left + 2 / k, Math.min(place.box.left, viewport.right - 2 / k - w));
+         const y = Math.max(viewport.top + 1, Math.min(place.box.top, viewport.bottom - 1 - pillHeight));
+         if (x !== place.box.left || y !== place.box.top) {
+            search: for (const shift of [0, -14, 14, -28, 28, -42, 42]) {
+               for (let d = 0; d <= 96; d += 6) for (const dir of BOTH_SIDES) {
+                  const moved = placement(x - left + dir * d, y - top + shift);
+                  if (moved && inBox(moved.box)) { place = moved; break search; }
+               }
+            }
          }
       }
       if (!place) {
@@ -538,7 +555,9 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       return count.set(name, (count.get(name) ?? 0) + 1);
    }, new Map<string, number>());
    let overviewMisses = 0;
-   const overviewDeadline = k < 0.6 ? performance.now() + 25 : Infinity;
+   // Small highlights have bounded work. A wall clock cutoff there dropped different names on busy devices.
+   // Keep the time guard for large descendant sets in addition to the consecutive miss limit.
+   const overviewDeadline = k < 0.6 && lit.length > 100 ? performance.now() + 25 : Infinity;
    // From 60%, the highlighted and essential names with no room beside their dot, for the hairlines and the places
    // above or below a dot, tried once every name that fits beside its own dot is placed (design round 2 I-A).
    const pending: TreeNode[] = [];
@@ -599,9 +618,10 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
          // (Below 60% a name may sit over its own hairline marriage line, as over any other line.)
          // (The selected line staggers to the right, the mothers' lanes to the left.)
          const way = own?.[0] ?? (n.lit && onTrunk(n) ? 1 : -1);
-         for (let gap = 4; gap <= 112 && !label; gap += 2) {
-            label = variants.map(name => labelBox(name, n.x + way * gap / k, n.y, way < 0 ? 'end' : 'start', n.lit))
-               .find(b => inBox(b) && free(b, false, false));
+         const shapes = variants.map(name => labelBox(name, 0, 0, 'start', n.lit));
+         stagger: for (let gap = 4; gap <= 112; gap += 2) for (const shape of shapes) {
+            const b = moveLabel(shape, n.x + way * gap / k, n.y, way < 0 ? 'end' : 'start');
+            if (inBox(b) && free(b, false, false)) { label = b; break stagger; }
          }
       }
       if (!label && search && isSeen) {
@@ -630,8 +650,9 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
                if (label) break;
             }
          }
-         // (From 60%, a step of a name's height away is still beside the dot; further only once the others are placed.)
-         if (!label && essential) label = ringSearch(k < 0.6, k < 0.6 || late ? 8 : 1);
+         // On tight rows a spouse should try beside the ring before taking the grouped stub’s space.
+         // Keep the early search for children, or Jacob's whole drawing needs another pass for Judah.
+         if (!label && essential && (!tight || late || !married.has(n.id))) label = ringSearch(k < 0.6, k < 0.6 || late ? 8 : 1);
       }
       // A name near the selection or on its line with no room on its row: a hairline to it, on the same row (so
       // names still read in generation order). Within three generations of the selection the name may also sit
@@ -666,12 +687,28 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
             if (label) break;
          }
       }
-      // Still none: a hairline from the dot to the nearest free spot on its row, or half a line above or below it.
-      // (A family name off the line within 84px and half a row: a long or steep hairline reads as a line of its own.)
+      // Try the last phone slots before deferring to a hairline. Keep those names close enough to
+      // their dots to leave the adjacent row available for a grouped stub.
       if (!label && isSeen && k >= 0.6 && (n.lit || essential) && !late) {
-         pending.push(n);
-         return;
+         if (tight) {
+            // Just above a spouse's arch at the edge, with the name still nearest its own ring.
+            const above = labelBox(shortest, n.x - 10, n.y - 24, 'start', n.lit);
+            if (inBox(above) && inOrder(n, above.y) && free(above, false)) {
+               label = above;
+               shifted.push({ row: n.row, y: label.y });
+            }
+            // Keep the 11px height in a narrow gap between dots. Fit the SVG run to its measured box.
+            if (!label && k < 0.75) for (const left of sides) {
+               const b = labelBox(shortest, n.x + (left ? -8 : 8), n.y, left ? 'end' : 'start', n.lit);
+               b.textLength = (b.right - b.left - 2 / k) * 0.85;
+               if (left) b.left = b.x - b.textLength - 1 / k;
+               else b.right = b.x + b.textLength + 1 / k;
+               if (inBox(b) && free(b, false)) { label = b; break; }
+            }
+         }
+         if (!label) { pending.push(n); return; }
       }
+      // A family name off the line stays within 84px and half a row.
       if (!label && isSeen && k >= 0.6 && (n.lit || essential)) label = labelWithLeader(n, shortest, n.lit ? 180 : 84, true, !n.lit);
       // Still none: centred over the dot, or under it, in the gap to the next row (Bath-sheba between Maacah and David
       // on a phone at 64%), where it is nearer its own dot than any other.
@@ -913,7 +950,15 @@ function drawTreeOnce(namesFirst: NamesFirst, edgeNamesFirst: boolean, shared: S
       const id = a.id + '/' + b.id;
       if (stubPairs.has(id)) return;
       const [route, low] = fallbackRoute(a, b);
-      const faint = { ...link, id: `link/${links.length}`, dash: directDash(link), d: path(route), faint: true };
+      let fallback = route;
+      // Overview has no stubs. Carry a long link between lanes, turning away from each endpoint early.
+      if (narrow && k < 0.6 && low >= 1000 && b.y - a.y >= 2 * layout.rowH && crossesDots(route, a, b)) {
+         // With both ends in one lane, bow out by half a column instead.
+         const dx = (b.x - a.x) * 0.75;
+         const between: Span[] = [[a, b, point(a.x + (dx || layout.colW / 2), a.y), point(b.x + (-dx || layout.colW / 2), b.y)]];
+         if (!crossesDots(between, a, b)) fallback = between;
+      }
+      const faint = { ...link, id: `link/${links.length}`, dash: directDash(link), d: path(fallback), faint: true };
       // Someone in the box with several relatives outside it names them in shared stubs, placed once the others are.
       const shared = canStub && aSeen !== bSeen && (offscreenPeers.get((aSeen ? a : b).id)?.size ?? 0) > 1;
       // A thin line over other people's dots reads as their link (Athaliah's to Ahaziah down Japheth's lane): named

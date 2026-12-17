@@ -142,6 +142,28 @@ it.each([[ahaziah, 1], [ahaziah, 2], ['jesus', 1], ['jesus', 2], ['jacob', 2]] a
       expect(linesOverDots(drawing, view)).toEqual([]);
    });
 
+it.each([3, 4, 5])('phone overview keeps Athaliah’s link clear of dots after %i zoom steps', steps => {
+   const view = phoneView('david', steps);
+   const drawing = drawView(view, true);
+   expect(drawing.links.some(l => l.from === athaliah && l.to === ahaziah && !l.preview)).toBe(true);
+   expect(linesOverDots(drawing, view)).toEqual([]);
+});
+
+it.each([
+   ['jesus', 0, 'simeon-son-of-jacob', '+6', false],
+   ['david', 1, 'abiram-son-of-eliab', '+2', false],
+   ['david', 1, 'ethan', '+12', true],
+] as const)('%s step %i keeps %s’s %s marker inside the drawing with its stem', (id, steps, child, count, phone) => {
+   const view = phoneView(id, steps, 0, phone ? PHONE_BOX : { w: 699, h: 756 });
+   const { viewport, k } = view;
+   const { pills, links } = drawView(view, phone);
+   const marker = pills.find(({ p }) => p.child === child && p.label === count)!;
+   expect(links.some(link => link.id === marker.p.id && link.to === child && !link.preview)).toBe(true);
+   const { left, top, right, bottom } = marker.box;
+   expect(Math.min(left - viewport.left, viewport.right - right) * k).toBeGreaterThanOrEqual(1);
+   expect(Math.min(top - viewport.top, viewport.bottom - bottom)).toBeGreaterThanOrEqual(1);
+});
+
 // The stubs that name someone, from either end.
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
    stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));

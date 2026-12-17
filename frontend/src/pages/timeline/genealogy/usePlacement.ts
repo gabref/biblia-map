@@ -20,10 +20,10 @@ export function usePlacement(view: PanZoomView, inputs: readonly unknown[], draw
    // Ignore reciprocal zoom noise, but keep subpixel pans that move a dot across the viewport edge.
    const step = (v: PanZoomView) => v.k.toFixed(10);
    const key = (v: PanZoomView) => `${step(v)}/${+v.x.toFixed(9)}/${+v.y.toFixed(9)}`;
-   const now = performance.now(), last = cache.placed, requested = key(view);
-   const zoomed = !!last && step(last) !== step(view);
+   const now = performance.now(), last = cache.placed, requested = step(view);
+   const zoomed = !!last && step(last) !== requested;
    // A zoom step soon after another one, not drawn before: the last placement, at the new scale.
-   const defer = zoomed && now - cache.zoomedAt < placementTiming.settleMs && !cache.drawings.has(requested);
+   const defer = zoomed && now - cache.zoomedAt < placementTiming.settleMs && !cache.drawings.has(key(view));
    if (zoomed && requested !== cache.requested) cache.zoomedAt = now;
    cache.requested = requested;
    const at = defer ? last! : view, { drawings } = cache;

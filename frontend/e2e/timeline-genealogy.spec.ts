@@ -303,6 +303,7 @@ test('held stubs and markers stop accepting input during a zoom burst', async ({
    await page.getByRole('button', { name: 'Zoom in', exact: true }).dispatchEvent('click');
    await out.dispatchEvent('click');
    const marker = canvas.locator('.gen-pill[tabindex="0"]').first();
+   const id = await marker.getAttribute('data-marker');
    await marker.focus();
    await expect(marker).toBeFocused();
    for (let i = 0; i < 3; i++) await out.dispatchEvent('click');
@@ -311,8 +312,41 @@ test('held stubs and markers stop accepting input during a zoom burst', async ({
    for (const selector of ['.gen-stub', '.gen-pill']) await expect(canvas.locator(selector).first()).toHaveCSS('pointer-events', 'none');
    await page.clock.runFor(200);
    await expect(canvas).not.toHaveAttribute('data-settling');
-   await expect(canvas).toBeFocused();
-   if (!isMobileProject(testInfo)) await expect(canvas.locator('.gen-pill')).toHaveCount(0);
+   if (isMobileProject(testInfo)) {
+      await expect(canvas.locator(`[data-marker="${id}"]`)).toBeFocused();
+   } else {
+      await expect(canvas.locator('.gen-pill')).toHaveCount(0);
+      await expect(canvas).toBeFocused();
+   }
+});
+
+test('zoom settlement restores the same marker and respects focus moved outside the drawing', async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=jesus');
+   const canvas = page.locator('.gen-viewport');
+   const out = page.getByRole('button', { name: 'Zoom out', exact: true });
+   await page.evaluate(() => document.fonts.ready);
+   await page.clock.install({ time: 1000 });
+   await page.clock.pauseAt(2000);
+   await out.dispatchEvent('click');
+   const marker = canvas.locator('.gen-pill[tabindex="0"]').first();
+   const id = await marker.getAttribute('data-marker');
+   await marker.focus();
+   await out.dispatchEvent('click');
+   await expect(canvas).toHaveAttribute('data-settling');
+   await page.clock.runFor(200);
+   await expect(canvas.locator(`[data-marker="${id}"]`)).toBeFocused();
+
+   // Back through both cached steps, then burst into a previously unseen larger scale.
+   const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true });
+   await zoomIn.dispatchEvent('click');
+   await zoomIn.dispatchEvent('click');
+   await canvas.locator('.gen-pill[tabindex="0"]').first().focus();
+   await zoomIn.dispatchEvent('click');
+   await expect(canvas).toHaveAttribute('data-settling');
+   await out.focus();
+   await page.clock.runFor(200);
+   await expect(out).toBeFocused();
 });
 
 test('a marker’s card opened with Enter gives its first action the focus once it is shown', async ({ page }, testInfo) => {
@@ -638,6 +672,32 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
          expect(await crossesBox(marriage('bath-sheba', 'uriah-husband-of-bath-sheba'))).toBe(true);
          expect(await nameCannotFit(uriah, 'Uriah')).toBe(true);
          await expect(dotFor(canvas, 'Bath-sheba').locator('..').locator('text')).toHaveText(/^Bath-sheba/);
+      }
+   }
+});
+
+test('phone: crowded reading steps name the trunk and David’s family in both languages', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   for (const lang of ['en', 'it']) for (const id of ['david', 'jesus']) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=' + lang);
+      const canvas = page.locator('.gen-viewport');
+      const out = page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true });
+      const name = (person: string) => canvas.locator(`[data-person="${person}"] text`);
+      for (const step of [80, 64]) {
+         await out.click();
+         await expect(canvas).not.toHaveAttribute('data-settling');
+         await expect(name('judah-son-of-jacob')).toHaveText(lang === 'it' ? 'Giuda' : 'Judah');
+         await expect(name('maacah-wife-of-david')).toHaveText(lang === 'it' ? 'Maaca' : 'Maacah');
+         if (id === 'jesus' && step === 64) {
+            await expect(name('solomon')).toHaveText(lang === 'it' ? 'Salomone' : 'Solomon');
+            await expect(name('rehoboam')).toHaveText(lang === 'it' ? 'Roboamo' : 'Rehoboam');
+         }
+         if (id === 'david' && step === 64) {
+            const stub = canvas.locator('.gen-stub').filter({ has: page.locator('path[data-from="david"][data-peers~="amnon-son-of-david"]') });
+            await expect(stub.locator('text')).toContainText(lang === 'it' ? 'Amnon, altri 16' : 'Amnon, 16 more');
+            expect((await stub.locator('path').getAttribute('data-peers'))!.split(' ')).toHaveLength(17);
+         }
       }
    }
 });

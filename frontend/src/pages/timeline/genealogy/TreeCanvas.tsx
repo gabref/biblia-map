@@ -210,9 +210,17 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
          measureName, more, narrow));
    const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } = drawing;
    // Keep the focused marker at tabindex -1 until focus moves here. Removing tabindex first blurs it to the body.
-   // The marker itself can disappear entirely when the overview settles.
+   // Return to the same visible marker after the burst unless the user has moved focus elsewhere.
+   const heldMarker = useRef<string>(undefined);
    useLayoutEffect(() => {
-      if (settling && layer.current?.querySelector('.gen-pill:focus, .gen-stub:focus')) ref.current?.focus({ preventScroll: true });
+      const canvas = ref.current;
+      if (settling) {
+         const active = layer.current?.querySelector<SVGElement>('.gen-pill:focus, .gen-stub:focus');
+         heldMarker.current = active?.dataset.marker;
+         if (active) canvas?.focus({ preventScroll: true });
+      } else if (heldMarker.current && canvas === document.activeElement) {
+         canvas?.querySelector<SVGElement>(`[data-marker="${CSS.escape(heldMarker.current)}"][tabindex]`)?.focus({ preventScroll: true });
+      }
    }, [settling]);
    const closeBelow = new Set(layout.pills.filter(p => p.kind === 'close').map(p => p.child));
    // Delay the single click only where a double click has a second meaning.
@@ -310,7 +318,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                            stroke={hollow ? color : 'var(--bg-sunken)'} strokeWidth={hollow ? (active ? 2.8 : 1.8) : 1} />
                      </>}
                      {label && <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={font} strokeWidth={3 / k}>{label.name}</text>}
+                        fontSize={font} textLength={label.textLength} lengthAdjust="spacingAndGlyphs" strokeWidth={3 / k}>{label.name}</text>}
                   </g>;
                })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}

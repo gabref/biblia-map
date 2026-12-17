@@ -77,7 +77,7 @@ const ZOOM_BUDGET = 150;
 const PHONE_BOX = { w: 337, h: 718 };
 function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX) {
    // (The tree as the page first shows it: level 1.)
-   const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale: 'en' });
+   const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale: 'en', phone: box === PHONE_BOX });
    const byId = new Map(layout.nodes.map(n => [n.id, n])), target = byId.get(selected)!;
    const ids = new Set([...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected || l.to === selected))
       .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
@@ -271,7 +271,7 @@ it('drops a remote ancestor’s link that a nearer parent descending from him sh
 
 // Small, uncrowded layouts isolate the distance and priority rules from the
 // particular people and marker positions in the full timeline.
-function junction(x: number, rows: number, spouse: boolean, width = 900, trunk = 40, lit?: boolean) {
+function junction(x: number, rows: number, spouse: boolean, width = 900, trunk = 40, lit?: boolean, height = 900, phone = false) {
    const node = (id: string, x: number, row: number): TreeNode => ({
       id, person: everyone.get(id)!, x, row, y: 120 + 28 * row, lane: Math.round(x / 104), onTimeline: false, lit: id === 'noah',
    });
@@ -281,19 +281,22 @@ function junction(x: number, rows: number, spouse: boolean, width = 900, trunk =
       first.lit = second.lit = true;
       nodes.push(node('jacob', 340, 0));
    }
-   const frame = { left: 0, right: width, top: 0, bottom: 900 };
+   const frame = { left: 0, right: width, top: 0, bottom: height };
    return drawTree({
       nodes, width: 1200, height: 900, rowH: 28, colW: 104, pills: [], runs: [],
       links: spouse ? [] : [{ from: first.id, to: second.id, via: 'parent', kind: 'blood', hiddenCount: 0, dash: '', lit: !!lit }],
       spouses: spouse || lit !== undefined ? [{ a: spouse ? first.id : 'jacob', b: second.id }] : [],
-   }, new Map(nodes.map(n => [n.id, n])), target, 'en', frame, frame, 1, false);
+   }, new Map(nodes.map(n => [n.id, n])), target, 'en', frame, frame, 1, phone);
 }
 
-it.each([false, true])('uses half the short side as the cutoff for a visible pair (marriage %s)', spouse => {
-   const length = Math.hypot(416, 28);
-   const near = junction(556, 1, spouse, 2 * length + 1);
-   const far = junction(556, 1, spouse, 2 * length - 1);
-   expect(junction(556, 1, spouse, 2 * length).stubs).toHaveLength(2);
+it.each([false, true])('draws a visible pair through half the frame height (marriage %s)', spouse => {
+   const limit = 2 * 12 * 28;
+   const pair = (height: number) => junction(556, 12, spouse, 900, 40, undefined, height);
+   const near = pair(limit + 1);
+   const far = pair(limit - 1);
+   expect(pair(limit).stubs).toHaveLength(0);
+   // A long but nearly horizontal connection stays continuous.
+   expect(junction(556, 1, spouse, 2 * Math.hypot(416, 28) - 1).stubs).toHaveLength(0);
    expect(near.stubs).toHaveLength(0);
    expect((spouse ? near.spouses : near.links).filter(s => !s.preview)).toHaveLength(1);
    expect(far.stubs.map(s => s.node.id).sort()).toEqual(['laban', 'rachel']);
@@ -304,11 +307,11 @@ it('keeps named ends on opposite sides of the trunk even below the distance cuto
    expect(junction(556, 1, false, 900, 348).stubs).toHaveLength(2);
 });
 
-it('reserves named marriage ends beyond twelve rows even in a tall viewport', () => {
-   const near = junction(244, 12, true);
+it('reserves named marriage ends beyond twelve rows on a phone', () => {
+   const near = junction(244, 12, true, 390, 40, undefined, 900, true);
    expect(near.spouses.filter(s => !s.preview)).toHaveLength(1);
    expect(near.stubs).toHaveLength(0);
-   expect(junction(244, 13, true).stubs).toHaveLength(2);
+   expect(junction(244, 13, true, 390, 40, undefined, 900, true).stubs).toHaveLength(2);
 });
 
 it.each([true, false])('only a highlighted parent preempts a distant spouse for the same offscreen relative (lit %s)', lit => {

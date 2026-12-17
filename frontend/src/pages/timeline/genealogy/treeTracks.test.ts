@@ -30,6 +30,22 @@ it('counts each obstacle once even when the query starts halfway down a long tra
    expect(hits).toEqual(['long', 'lower']);
 });
 
+it('visits an obstacle once on either side of a fractional band boundary', () => {
+   const tracks = new Bands<string>();
+   const edge = 28 * 7;
+   for (const delta of [-1e-13, 0, 1e-13]) {
+      tracks.add({ left: 0, right: 20, top: edge + delta, bottom: edge + 30 }, String(delta));
+   }
+   for (const top of [edge - 28, edge, edge + 28]) {
+      const hits: string[] = [];
+      tracks.some({ left: 10, right: 15, top, bottom: edge + 40 }, 0, id => {
+         hits.push(id);
+         return false;
+      });
+      expect(hits).toEqual(['-1e-13', '0', '1e-13']);
+   }
+});
+
 it('draws a same-lane link as one straight vertical', () => {
    expect(path(linkBend(node(0, 0), node(0, 3), 28))).toBe('M80,26L80,110');
 });

@@ -962,6 +962,7 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
             const michal = canvas.locator('.gen-stub').filter({ has: page.locator('.gen-spouse[data-from="david"][data-to="michal"]') });
             await expect(michal.locator('text')).toHaveText(lang === 'it' ? '= Mical ↖' : '= Michal ↖');
          }
+         if (step === 64 && (id === 'jacob' || id === 'david')) await expectNamedEnds(canvas, 'esau', 'oholibamah-wife-of-esau');
          if (id === 'jacob' && step === 64) {
             await expectStubOwnership(canvas, id);
             const rachel = canvas.locator('.gen-stub').filter({ has: page.locator('.gen-spouse[data-from="jacob"][data-to="rachel"]') });
@@ -1274,4 +1275,69 @@ test('real data: a pinch on the largest tree only transforms the live drawing un
    expect(await geometry()).not.toBe(original);
    await page.getByRole('button', { name: 'Whole tree' }).click();
    await expect(canvas.locator('.gen-stub')).toHaveCount(0);
+});
+
+for (const lang of ['en', 'it']) {
+   test(`distant marriages have named ends beyond the featured trees in ${lang}`, async ({ page }, testInfo) => {
+      const mobile = isMobileProject(testInfo);
+      await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 });
+      await page.unroute('**/generated/timeline/**');
+      const selections = mobile ? ['bath-sheba', 'joseph', 'rachel'] : ['bath-sheba', 'joseph', 'keturah', 'moses'];
+      for (const id of selections) {
+         await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=' + lang);
+         const [from, to, name] = id === 'keturah' ? ['esau', 'oholibamah-wife-of-esau', lang === 'it' ? 'Oolibama' : 'Oholibamah'] :
+            id === 'bath-sheba' ? ['bath-sheba', 'david', lang === 'it' ? 'Davide' : 'David'] :
+            ['david', 'michal', lang === 'it' ? 'Mical' : 'Michal'];
+         await expect(page.locator('.gen-zoom')).toHaveText('100%');
+         const stub = page.locator('.gen-stub').filter({ has: page.locator(`.gen-spouse[data-from="${from}"][data-to="${to}"]`) });
+         await expect(stub.locator('text')).toContainText(name);
+         await expect(page.locator(`path.gen-spouse:not(.gen-stub-stem):not([data-preview-link]):is([data-from="${from}"][data-to="${to}"],[data-from="${to}"][data-to="${from}"])`)).toHaveCount(0);
+      }
+      if (!mobile) {
+         await gotoReady(page, '/timeline/genealogy?sel=isaac&lang=' + lang);
+         const canvas = page.locator('.gen-viewport');
+         for (const zoom of ['80%', '64%']) {
+            await page.getByRole('button', { name: /^(Zoom out|Riduci)$/ }).click();
+            await expect(page.locator('.gen-zoom')).toHaveText(zoom);
+            await expect(canvas).not.toHaveAttribute('data-settling');
+         }
+         await expectNamedEnds(canvas, 'moses', 'zipporah');
+      }
+   });
+
+   test(`tapping each visible child in Bath-sheba’s grouped stub selects that child in ${lang}`, async ({ page }, testInfo) => {
+      test.skip(!isMobileProject(testInfo));
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.unroute('**/generated/timeline/**');
+      for (const [id, name] of [['solomon', 'Salomone'], ['nathan-son-of-david', 'Natan'], ['shammua-son-of-david', 'Sammua']]) {
+         await gotoReady(page, '/timeline/genealogy?sel=bath-sheba&lang=' + lang);
+         const word = lang === 'it' ? name : id.split('-')[0];
+         const part = page.locator('.gen-stub text tspan').filter({ hasText: word });
+         await expect(part).toBeVisible();
+         await part.tap();
+         await expect(page.locator('[data-tree-drawing]')).toHaveAttribute('data-selected', id);
+      }
+   });
+}
+
+test('Tab into the tree clears the sticky header and reaches a visible marker', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 390, height: 844 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=bath-sheba&lang=it');
+   const canvas = page.locator('.gen-viewport');
+   await canvas.focus();
+   await page.keyboard.press('Shift+Tab');
+   await expect(page.locator('.ui-input:focus')).toBeVisible();
+   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+   const header = (await page.locator('.sidebar').boundingBox())!;
+   const bottom = header.y + header.height;
+   expect((await canvas.boundingBox())!.y).toBeLessThan(bottom);
+   await page.keyboard.press('Tab');
+   await expect(canvas).toBeFocused();
+   await expect.poll(async () => (await canvas.boundingBox())!.y).toBeGreaterThanOrEqual(bottom);
+   await page.keyboard.press('Tab');
+   const marker = canvas.locator('.gen-pill:focus');
+   await expect(marker).toBeInViewport({ ratio: 1 });
+   expect((await marker.boundingBox())!.y).toBeGreaterThanOrEqual(bottom);
 });

@@ -62,7 +62,7 @@ function TreeLegend(): React.ReactElement {
  * The phone tree on phones and on every touch screen (design 1.2, 5.11): the drawing between the top bar and the tab
  * bar, the tools in a column of their own beside it, no bar above it; markers and stubs get a 44px target.
  */
-const PHONE = '(max-width: 760px), (pointer: coarse)';
+export const PHONE = '(max-width: 760px), (pointer: coarse)';
 const initialSize = { w: 800, h: 700 };
 function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): React.ReactElement {
    const t = useT(), locale = useLocale();

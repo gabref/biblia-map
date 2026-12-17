@@ -232,7 +232,27 @@ function inspectTree(parentsOf) {
       const b = el.getBBox();
       return rect(b.x, b.y, b.x + b.width, b.y + b.height);
    };
-   const names = [...layer.querySelectorAll('.gen-person text, .gen-stub text')].map(el => clip(box(el))).filter(valid);
+   const texts = [...layer.querySelectorAll('.gen-person text, .gen-stub text')].filter(el => valid(clip(box(el))));
+   const names = texts.map(el => clip(box(el)));
+   // Use actual browser font fallback, SVG shaping and the translated group, including arrows.
+   let compressed = 0, closeLabels = 0;
+   const boxes = texts.map(el => el.getBoundingClientRect());
+   for (const [i, el] of texts.entries()) {
+      if (el.hasAttribute('textLength')) {
+         const copy = el.cloneNode(true);
+         copy.removeAttribute('textLength');
+         copy.removeAttribute('lengthAdjust');
+         el.parentNode.append(copy);
+         if (Number(el.getAttribute('textLength')) < 0.8 * copy.getComputedTextLength()) compressed++;
+         copy.remove();
+      }
+      const a = boxes[i];
+      for (let j = 0; j < i; j++) {
+         const b = boxes[j];
+         if (Math.hypot(Math.max(0, b.left - a.right, a.left - b.right),
+            Math.max(0, b.top - a.bottom, a.top - b.bottom)) < 2) closeLabels++;
+      }
+   }
    const pills = [...layer.querySelectorAll('.gen-pill rect')].map(el => clip(box(el))).filter(valid);
    const paths = [...layer.querySelectorAll('path.gen-link, path.gen-spouse')].map(el => ({
       el, segments: parse(el.getAttribute('d')),
@@ -265,7 +285,7 @@ function inspectTree(parentsOf) {
       }
       return lines;
    }
-   function cuts([[x, y], [a, b]], r) {
+   function cuts([[x, y], [a, b]], r, extent) {
       let start = 0, end = 1;
       for (const [at, d, min, max] of [[x, a - x, r.l + 0.12, r.r - 0.12], [y, b - y, r.t + 0.12, r.b - 0.12]]) {
          if (!d) { if (at <= min || at >= max) return false; }
@@ -276,6 +296,7 @@ function inspectTree(parentsOf) {
             if (end <= start) return false;
          }
       }
+      if (extent) extent.push(y + start * (b - y), y + end * (b - y));
       return true;
    }
    function shared([[x, y], [a, b]], [p, q]) {
@@ -356,6 +377,7 @@ function inspectTree(parentsOf) {
       };
       const edge = (a, b) => a + '/' + b;
       const unordered = (a, b) => a < b ? edge(a, b) : edge(b, a);
+      const tall = [];
       const lines = new Map(), marriages = new Map(), stubEnds = new Map(), marriageEnds = new Map(), markers = new Set();
       const onSegment = ([[x, y], [a, b]], dot, radius) => {
          const dx = a - x, dy = b - y;
@@ -440,6 +462,12 @@ function inspectTree(parentsOf) {
                map.set(key, ends);
             }
          } else if (el.matches('.gen-spouse')) {
+            // Clip both dimensions. A long arc can leave through a side before it gets tall.
+            if (!el.matches('.gen-lit') && [80, 100].includes(Math.round(m.a * 100))) {
+               const ys = [];
+               for (const s of segments) cuts(s, view, ys);
+               if (Math.max(...ys) - Math.min(...ys) > (view.b - view.t) / 2) tall.push(unordered(from, to));
+            }
             marriages.set(unordered(from, to), faint ? 'marriageFaint' : 'marriageLine');
          } else if (!track || track.startsWith('link/')) {
             const key = edge(from, to);
@@ -591,7 +619,7 @@ function inspectTree(parentsOf) {
          }
          return false;
       }).length;
-      return { ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
+      return { tall, named: [...marriageEnds.keys()], ...routeCounts, badEndpoints, marriageDotHits, offscreenFaint, longOffscreenFaint, solidDotHits, faintDotHits,
          nameOrder, leaderCrossings, leaderDotHits, ambiguousLeaders, misownedStubs, ambiguousStubs, familyWithoutStub, trunkUnnamedWithSide, selectedFamilyUnnamed, straightMarriages,
          ...(selected && {
             leftNodes: layout.nodes.filter(left).length,
@@ -602,7 +630,7 @@ function inspectTree(parentsOf) {
          looseChildren: [...loose].filter(id => !connected.has(id)).length };
    }
    return {
-      ...inspectRelationships(),
+      ...inspectRelationships(), compressed, closeLabels,
       misownedNames, interveningLabels,
       clippedMarkers: [...layer.querySelectorAll('.gen-pill rect, .gen-pill text')].map(box).filter(b => valid(clip(b)) &&
          (b.l < view.l - .1 || b.t < view.t - .1 || b.r > view.r + .1 || b.b > view.b + .1)).length,
@@ -639,14 +667,16 @@ const ceilings = JSON.parse(readFileSync(new URL('./tree-crossing-ceilings.json'
 // I-B. On a desktop that fails, as `oneEndedStub`.)
 const ratchets = ['labelHits', 'faintGoldStubHits', 'pillHits', 'offscreenFaint', 'faintDotHits', 'litUnnamed', 'selectedFamilyUnnamed', 'phoneOneEndedStub', 'familyWithoutStub'];
 const measured = {};
-const failures = ['overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
+const failures = ['compressed', 'closeLabels', 'tallMarriages', 'overlaps', 'shared', 'detached', 'clippedStubs', 'unshown',
    'childrenMissingParent', 'marriageUnshown', 'couplesDisconnected', 'outsideStub', 'oneEndedStub', 'tinyStubs',
    'looseChildren', 'badEndpoints', 'marriageDotHits', 'misownedNames', 'misownedStubs', 'ambiguousStubs', 'highlightedStubHits', 'interveningLabels', 'trunkUnnamedWithSide', 'solidDotHits', 'leaderCrossings', 'leaderDotHits',
    'ambiguousLeaders', 'clippedMarkers', 'nameOrder', 'noLeftBranch', 'missingCeiling', 'straightMarriages', 'openingFamilyUnnamed',
    ...ratchets.map(key => key + 'OverCeiling')];
 const browser = await chromium.launch({ headless: true });
 try {
-   for (const ref of refs) {
+   // The named ends on main are the baseline even in a worktree-only run.
+   const namedOnMain = new Map();
+   for (const ref of refs.includes('worktree') ? new Set(['main', ...refs]) : refs) {
       const server = await revision(ref);
       try {
          const groups = new Map();
@@ -685,6 +715,11 @@ try {
                   counts.phoneOneEndedStub = phone ? counts.oneEndedStub ?? 0 : 0;
                   if (phone) counts.oneEndedStub = 0;
                   const name = [form, lang, theme, url, zoom].join(' '), ceiling = ceilings[name];
+                  if (ref === 'main') namedOnMain.set(name, new Set(counts.named));
+                  if (ref === 'worktree' && !namedOnMain.has(name)) throw Error('Missing main view ' + name);
+                  counts.tallMarriages = (counts.tall ?? []).filter(pair => namedOnMain.get(name)?.has(pair)).length;
+                  delete counts.tall;
+                  delete counts.named;
                   if (ref === 'worktree') measured[name] = Object.fromEntries(ratchets.map(key => [key, counts[key]]));
                   // Other refs are compared, not gated.
                   counts.missingCeiling = Number(ref === 'worktree' && ratchets.some(key => typeof ceiling?.[key] !== 'number'));
@@ -745,6 +780,7 @@ console.table(browserRows.map(({ ref, view, cases, line, faint, pillOnly, stub, 
    marriageStub, marriageUnshown, couplesDisconnected, marriageDotHits, misownedNames, badEndpoints, labelHits, pillHits,
    offscreenFaint, faintDotHits, geometryIssues: ['overlaps', 'shared', 'detached',
       'clippedStubs', 'outsideStub', 'oneEndedStub', 'tinyStubs'].reduce((sum, key) => sum + (row[key] ?? 0), 0),
+   compressed: row.compressed, closeLabels: row.closeLabels, tallMarriages: row.tallMarriages,
    highlightedStubHits: row.highlightedStubHits, faintGoldStubHits: row.faintGoldStubHits,
    misownedStubs: row.misownedStubs, ambiguousStubs: row.ambiguousStubs, familyWithoutStub: row.familyWithoutStub,
    interveningLabels: row.interveningLabels, trunkUnnamedWithSide: row.trunkUnnamedWithSide,

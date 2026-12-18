@@ -210,7 +210,7 @@ export function marriageLines(a: Point, b: Point, lift = 0, reach = Infinity): S
 
 /** Travel along a row gap, then change generations within a single lane gap.
  * Keep horizontal tangents and offset the two marriage strokes on both axes. */
-export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side: number): Span[] {
+export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side: number, detour = false): Span[] {
    const dir = Math.sign(b.x - a.x) || 1, down = Math.sign(b.y - a.y);
    return [-2, 2].flatMap(offset => {
       const start = point(a.x, a.y + offset), end = point(b.x, b.y + offset);
@@ -222,18 +222,28 @@ export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side
       // across several lanes can cut through unrelated people between rows.
       const run = dir * colW / 8;
       const turn = point(gap - run, y), foot = point(gap + run, end.y - down * rowH / 2);
-      const before = bends([start, ...Math.abs(b.x - a.x) > colW ? [rise] : [], turn], 'x');
+      const approach = () => bends([start, ...Math.abs(b.x - a.x) > colW ? [rise] : [], turn], 'x');
       // Keep the corner radius independent of the number of generations crossed.
       // One cubic for a tall turn would flatten both corners against the vertical.
-      if (Math.abs(foot.y - y) <= rowH) return [...before, ...bends([turn, foot, end], 'x')];
+      if (Math.abs(foot.y - y) <= rowH) return [...approach(), ...bends([turn, foot, end], 'x')];
       const radius = down * rowH / 2;
       const top = point(gap - run / 4, y + radius), bottom = point(gap + run / 4, foot.y - radius);
-      const middle: Span[] = [
-         [turn, top, point(gap - run / 3, y), point(top.x, y + radius / 3)],
-         bend(top, bottom),
+      // For a group just below the first partner, take the neighbouring
+      // lane only past that label, then return to the original gap.
+      let before: Span[];
+      if (detour) {
+         const x = a.x + dir * (colW * 0.84 - down * offset);
+         const back = start.y + down * rowH * 1.6;
+         const outer = point(x, start.y), join = point(top.x, back);
+         const shoulder = point(x, y), corner = point(x, back);
+         before = [[start, outer, shoulder, shoulder], [outer, join, corner, corner], bend(join, bottom)];
+      } else {
+         before = approach();
+         before.push([turn, top, point(gap - run / 3, y), point(top.x, y + radius / 3)], bend(top, bottom));
+      }
+      return [...before,
          [bottom, foot, point(bottom.x, foot.y - radius / 3), point(gap + run / 3, foot.y)],
-      ];
-      return [...before, ...middle, bend(foot, end, 'x')];
+         bend(foot, end, 'x')];
    });
 }
 

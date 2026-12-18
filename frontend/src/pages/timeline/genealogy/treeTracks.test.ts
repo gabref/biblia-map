@@ -114,3 +114,16 @@ it('keeps both strokes of a long marriage between occupied lanes and generations
       }
    }
 });
+
+it('bends around the group at the first partner and returns to the lane gap', () => {
+   const route = marriageArc(point(0, 0), point(-104, 686), 28, 104, -1, true);
+   const children = { left: -83, right: 82, top: 12, bottom: 31 };
+   const trunkNames = { left: -156, right: -112, top: -10, bottom: 670 };
+   for (const span of route) {
+      expect(hitsBox(span, children)).toBe(false);
+      expect(hitsBox(span, trunkNames)).toBe(false);
+      if (span.length === 2) expect(span[0].y).toBe(span[1].y);
+   }
+   const lane = { left: -60, right: -44, top: 60, bottom: 62 };
+   expect(route.filter(span => hitsBox(span, lane))).toHaveLength(2);
+});

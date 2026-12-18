@@ -12,10 +12,9 @@
  */
 import { NAVIGATE_EVENT, navigate } from '../routing/routes';
 import { datasetStorageKey, readStoredValue, writeStoredValue } from '../utils/storage';
+import { LOCALES, type Locale } from './locales';
 
-export type Locale = 'en' | 'it';
-
-export const LOCALES: readonly Locale[] = [ 'en', 'it' ];
+export { LOCALES, type Locale };
 export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_STORAGE_KEY = 'bibliamap-lang';
 

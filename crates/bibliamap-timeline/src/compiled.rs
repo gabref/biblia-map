@@ -580,6 +580,7 @@ pub struct Person {
    pub sex: Option<Sex>,
    pub scope: Scope,
    pub importance: Importance,
+   pub importance_score: f64,
    pub roles: Vec<PersonRole>,
    pub color: PersonColor,
    pub born: Option<Instant>,

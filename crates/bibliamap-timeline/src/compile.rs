@@ -138,7 +138,7 @@ fn axis() -> Axis {
 
 fn compile_set(
    ctx: &Context,
-   scores: &BTreeMap<&str, usize>,
+   scores: &BTreeMap<&str, f64>,
    (mut articles, article_bodies): research::Research,
 ) -> Result<SetFiles, Vec<Diagnostic>> {
    let mut files = Output::new();

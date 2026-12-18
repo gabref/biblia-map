@@ -113,6 +113,8 @@ const tracksSource = new URL('../src/pages/timeline/genealogy/treeTracks.ts', im
 const tracksURL = 'data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(readFileSync(tracksSource, 'utf8')));
 const { drawTree } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(
    readFileSync(drawingSource, 'utf8')
+      .replace("'../../../i18n/locales'", JSON.stringify(new URL('src/i18n/locales.ts', folder).href))
+      .replace("'../../../timeline/person'", JSON.stringify(new URL('src/timeline/person.ts', folder).href))
       .replace("'d3-array'", JSON.stringify(import.meta.resolve('d3-array')))
       .replace("'./treeUtils'", JSON.stringify(utilsURL))
       .replace("'./treeTracks'", JSON.stringify(tracksURL))

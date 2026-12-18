@@ -131,19 +131,18 @@ fn score(verses: usize, local: f64, insight: usize) -> f64 {
 pub(super) fn scores<'a>(
    ctx: &'a Context,
    research: &Research,
-) -> Result<BTreeMap<&'a str, usize>, Vec<Diagnostic>> {
-   let mut scores = mentions::scores(ctx)?;
-   let local = local_words(research, &scores);
+) -> Result<BTreeMap<&'a str, f64>, Vec<Diagnostic>> {
+   let mentions = mentions::scores(ctx)?;
+   let local = local_words(research, &mentions);
    let insight = insight()?;
-   for (id, value) in &mut scores {
-      // Only whole points matter for the two inclusive integer thresholds.
-      *value = score(
-         *value,
-         *local.get(id).unwrap_or(&0.),
-         *insight.get(*id).unwrap_or(&0),
-      ) as usize;
-   }
-   Ok(scores)
+   Ok(mentions
+      .into_iter()
+      .map(|(id, verses)| {
+         let words = local.get(id).copied().unwrap_or_default();
+         let article = insight.get(id).copied().unwrap_or_default();
+         (id, score(verses, words, article))
+      })
+      .collect())
 }
 
 #[cfg(test)]
@@ -186,17 +185,17 @@ mod tests {
          assert_eq!(insight["apostle-john"], 2160);
          let results = scores(&ctx, &research).unwrap();
          assert_eq!(
-            importance(results["simon-father-of-judas-iscariot"]),
+            importance(results["simon-father-of-judas-iscariot"] as usize),
             Importance::Minor
          );
          for (id, verses) in counts {
             let research = local.get(id).copied().unwrap_or_default();
             let wol = insight.get(id).copied().unwrap_or_default();
             let total = score(verses, research, wol);
-            assert_eq!(results[id], total as usize);
+            assert_eq!(results[id], total);
             println!(
                "{id}\t{verses}\t{research}\t{wol}\t{total}\t{:?}",
-               importance(results[id])
+               importance(results[id] as usize)
             );
          }
       });

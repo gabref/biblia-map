@@ -17,7 +17,8 @@ import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
-import { importanceRank, onTimeline, type Highlight, type Level, type TreePill } from './treeLayout';
+import { importanceRank, onTimeline } from '../../../timeline/person';
+import type { Highlight, Level, TreePill } from './treeLayout';
 
 const levelKeys = ['main', 'secondary', 'all'] as const;
 type People = ReadonlyMap<string, Person>;

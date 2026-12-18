@@ -1,7 +1,11 @@
 import { translate, type Locale } from '../../../i18n';
 import { txt } from '../../../timeline/format/text';
 import type { DescentKind, Lineage, Person } from '../../../timeline/contract';
-import { clampPosition, groupBy, MAX_SPOUSE_ROWS, ROW } from './treeTracks';
+import { importanceRank, onTimeline } from '../../../timeline/person';
+import { groupBy, kinIds, reach } from './treeUtils';
+import { clampPosition, MAX_SPOUSE_ROWS } from './treeTracks';
+
+const ROW = 28;
 
 export type Highlight = 'anc' | 'desc' | 'both';
 export type Level = 0 | 1 | 2;
@@ -36,19 +40,9 @@ interface Options {
 }
 type People = ReadonlyMap<string, Person>;
 type Edge = Pick<TreeLink, 'from' | 'to' | 'kind' | 'via'> & { run: string[] };
-export const importanceRank = { major: 0, normal: 1, minor: 2 };
 
 export function relatives(people: People, selected: string, direction: 'anc' | 'desc'): Set<string> {
-   const seen = new Set([selected]);
-   // Set iteration visits newly added relatives once, even in a cycle.
-   for (const id of seen) {
-      const p = people.get(id);
-      if (!p) continue;
-      const kin = direction === 'anc' ? [...p.parents, ...p.ancestors] : [...p.children, ...p.descendants];
-      for (const { person } of kin) if (people.has(person)) seen.add(person);
-   }
-   seen.delete(selected);
-   return seen;
+   return reach(selected, id => kinIds(people.get(id), direction).filter(person => people.has(person)));
 }
 
 /** The person's recorded parents, spouses and children (direct links only, not remote ancestors or descendants). */
@@ -180,10 +174,9 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
    function descendants(id: string) {
       const cached = totals.get(id);
       if (cached !== undefined) return cached;
-      const seen = new Set([id]);
-      for (const parent of seen) for (const child of allChildren.get(parent) ?? []) seen.add(child);
-      totals.set(id, seen.size - 1);
-      return seen.size - 1;
+      const count = reach(id, parent => allChildren.get(parent) ?? []).size;
+      totals.set(id, count);
+      return count;
    }
    const children = new Map<string, Edge[]>();
    for (const [id, edges] of down) {
@@ -255,8 +248,6 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
    const compact = new Map(lanes.map((lane, i) => [lane, i]));
    for (const n of nodes.values()) n.lane = compact.get(n.lane)!;
 }
-
-export const onTimeline = (person: Person) => !!(person.born || person.died || person.periods.length);
 
 export function treeLayout(people: People, options: Options): TreeLayout {
    const { selected, level, line, highlight, open, locale = 'en' } = options;

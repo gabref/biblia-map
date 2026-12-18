@@ -279,14 +279,14 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       return phone ? <IconButton variant="secondary" {...{ label, onClick, disabled }}><Icon size={20} aria-hidden="true" /></IconButton> :
          <button type="button" aria-label={symbol ? label : undefined} disabled={disabled} onClick={onClick}>{symbol ?? label}</button>;
    }
-   const zoomIn = tool(t('verse.graph.zoomIn'), () => zoom(1.25), Plus, '+', k >= max);
-   const zoomOut = tool(t('verse.graph.zoomOut'), () => zoom(0.8), Minus, '−', k <= min);
-   const whole = tool(t('timeline.genealogy.wholeTree'), wholeTree, Maximize);
-   const centre = tool(t('timeline.genealogy.centre'), () => pan.setView(centred(k)), LocateFixed);
-   const level = <output className={cx('gen-zoom', phone && 'gen-zoom-float')} aria-label={t('timeline.zoom.level')}>{Math.round(k * 100)}%</output>;
+   const zoomInButton = tool(t('verse.graph.zoomIn'), () => zoom(1.25), Plus, '+', k >= max);
+   const zoomOutButton = tool(t('verse.graph.zoomOut'), () => zoom(0.8), Minus, '−', k <= min);
+   const wholeTreeButton = tool(t('timeline.genealogy.wholeTree'), wholeTree, Maximize);
+   const centreButton = tool(t('timeline.genealogy.centre'), () => pan.setView(centred(k)), LocateFixed);
+   const zoomReadout = <output className={cx('gen-zoom', phone && 'gen-zoom-float')} aria-label={t('timeline.zoom.level')}>{Math.round(k * 100)}%</output>;
    return <>
       {!phone && <div className="tl-zoom gen-viewbar">
-         {zoomOut}{level}{zoomIn}{whole}{centre}
+         {zoomOutButton}{zoomReadout}{zoomInButton}{wholeTreeButton}{centreButton}
       </div>}
       {/* A short opening band: the box shrinks to it, never under MIN_BOX (review I-9, prototype hv). */}
       <div className="gen-well"><div className="gen-viewport" ref={bind} tabIndex={0} role="region" aria-label={t('timeline.genealogy.title')}
@@ -389,7 +389,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
          </svg>
       </div>
       {activeCard && <PillCard pill={activeCard}
-         name={txt(byId.get(activeCard.child)?.person.name, locale)} drawn={pills.find(item => item.p.id === card)} view={pan.view}
+         name={txt(byId.get(activeCard.child)?.person.name, locale)} drawn={pills.find(item => item.p.id === activeCard.id)} view={pan.view}
          size={size} pillHeight={pillHeight} cardRef={cardRef} toggleRun={toggleRun}
          onRun={p => { refocus.current = { child: p.child, run: p.run, kind: p.kind === 'close' ? 'hidden' : 'close' }; }}
          onClose={(focus = true) => {
@@ -399,9 +399,9 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       {/* Phones: the tools in a column of their own beside the drawing, so they never cover a name (review #11). The
           column is outside the pan area: a finger there still scrolls the page past the tree. */}
       {phone && <div className="gen-tool-column">
-         {level}
+         {zoomReadout}
          <div className="gen-tools">
-            {zoomIn}{zoomOut}{whole}{centre}
+            {zoomInButton}{zoomOutButton}{wholeTreeButton}{centreButton}
          </div>
       </div>}
       </div>

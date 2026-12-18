@@ -12,9 +12,13 @@ const budgetsKb = {
    // What the first paint really waits for: initialJs + the larger core dictionary (main.tsx awaits initI18n()).
    firstRenderJs: 100, // 105 until the per-route dictionary split (2026-12-10) brought it to ~95
    initialCss: 20, // design system (tokens, ui, shell, pages) as of Sprint 1
+   // The route cap went from 26 to 27 KB for stub ownership, directional spouse groups and
+   // marker-safe routing (26,862 B). Protecting highlighted strokes brought it to 27,261 B.
+   // Total JS grew for the Timeline (seven views, research and review), then from 400 → 425 → 440 KB
+   // for its design pass and 440 → 450 KB for the Astra review fixes. The views load lazily.
    // Owner approved 27 → 28 KB per route and 450 → 452 KB total on 2026-12-18.
    // Tree cleanup, gzip -9, before → after in bytes
-   // GenealogyView 27,637 → 27,339 and total JS 460,782 → 460,459.
+   // GenealogyView 27,637 → 27,480 and total JS 460,782 → 460,643.
    routeChunk: 28,
    totalJs: 452,
 };

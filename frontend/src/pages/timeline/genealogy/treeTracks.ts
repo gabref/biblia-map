@@ -1,19 +1,7 @@
 import type { TreeLink, TreeNode } from './treeLayout';
 
-/** Layout and collision bands use the same generation height. */
-export const ROW = 28;
 /** Beyond this many generations, reserve space for a distant spouse's name. */
 export const MAX_SPOUSE_ROWS = 12;
-
-export function groupBy<T, K>(items: Iterable<T>, key: (item: T) => K) {
-   const groups = new Map<K, T[]>();
-   for (const item of items) {
-      const k = key(item), group = groups.get(k);
-      if (group) group.push(item);
-      else groups.set(k, [item]);
-   }
-   return groups;
-}
 
 export interface Point { x: number; y: number }
 export interface Box { left: number; top: number; right: number; bottom: number }
@@ -134,11 +122,13 @@ function collinear(s: Segment, t: Segment): boolean {
       Math.max(Math.min(a[axis], b[axis]), Math.min(c[axis], d[axis])) > 1e-6;
 }
 
-/** Index by generation band. Routes and label placement only inspect the bands they touch. */
+const BAND = 28;
+
+/** Index by vertical band. Routes and label placement only inspect the bands they touch. */
 export class Bands<T> {
    private readonly rows = new Map<number, Array<{ box: Box; item: T; first: number }>>();
    private range(box: Box, pad: number) {
-      return [Math.floor((box.top - pad) / ROW), Math.floor((box.bottom + pad) / ROW)];
+      return [Math.floor((box.top - pad) / BAND), Math.floor((box.bottom + pad) / BAND)];
    }
    add(box: Box, item: T) {
       const [first, last] = this.range(box, 0), entry = { box, item, first };
@@ -147,6 +137,14 @@ export class Bands<T> {
          if (list) list.push(entry);
          else this.rows.set(i, [entry]);
       }
+   }
+   // Test a box against indexed spans or a span against indexed boxes. Negative
+   // padding shrinks the exact test only, never the band lookup.
+   intersects(this: Bands<Span>, box: Box, pad?: number): boolean;
+   intersects(span: Span, pad?: number, area?: Box): boolean;
+   intersects(shape: Box | Span, pad = 1, area = 'left' in shape ? shape : bounds(shape)) {
+      return this.some(area, Math.max(0, pad), (item, box) =>
+         'left' in shape ? hitsBox(item as Span, shape, pad) : hitsBox(shape, box, pad));
    }
    some(box: Box, pad: number, test: (item: T, stored: Box) => boolean = () => true): boolean {
       const [first, last] = this.range(box, pad);

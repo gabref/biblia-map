@@ -16,7 +16,7 @@ import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { GenealogyFilters, GenealogyPanels, PersonSearch, usePersonChoices } from './GenealogyPanels';
-import { TreeCanvas } from './TreeCanvas';
+import { PHONE, TreeCanvas } from './TreeCanvas';
 import { filterCount, relatives, startHighlight, treeLayout, type Highlight, type Level, type TreePill } from './treeLayout';
 import './genealogy.css';
 
@@ -56,9 +56,10 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
    const choices = usePersonChoices(people);
    // treeLayout translates its labels: `t` renews when a dictionary part arrives late, so those labels refresh too
    // (final review m-7).
-   const layout = useMemo(() => treeLayout(people, { selected, level, highlight, open, line, locale }),
+   const phone = useMediaQuery(PHONE);
+   const layout = useMemo(() => treeLayout(people, { selected, level, highlight, open, line, locale, phone }),
       // eslint-disable-next-line react-hooks/exhaustive-deps -- `t` only marks the messages version
-      [people, selected, level, highlight, open, line, locale, t]);
+      [people, selected, level, highlight, open, line, locale, phone, t]);
    const counts = useMemo(() => {
       const anc = relatives(people, selected, 'anc'), desc = relatives(people, selected, 'desc');
       return { anc: anc.size, desc: desc.size, shownAnc: layout.nodes.filter(n => anc.has(n.id)).length,

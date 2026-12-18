@@ -12,7 +12,9 @@ const budgetsKb = {
    // What the first paint really waits for: initialJs + the larger core dictionary (main.tsx awaits initI18n()).
    firstRenderJs: 100, // 105 until the per-route dictionary split (2026-12-10) brought it to ~95
    initialCss: 20, // design system (tokens, ui, shell, pages) as of Sprint 1
-   routeChunk: 26, // any single lazily loaded chunk (page or vendor such as d3); 25 -> 26 for the family-tree zoom cache (Astra fixes)
+   // GenealogyView grew to 26,862 B gzip (26,624 B cap) for stub ownership, directional spouse groups
+   // and marker-safe routing. With highlighted strokes protected it uses 27,261 of 27,648 B.
+   routeChunk: 27,
    // Raised for the Timeline (7 views, research, review), then 400 -> 425 -> 440 for its design pass (~428 once merged), 440 -> 450 for the Astra review fixes:
    // lazy view chunks, never on the first render; initialJs, firstRenderJs and routeChunk still guard what a reader downloads.
    totalJs: 450,

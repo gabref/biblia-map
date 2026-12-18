@@ -31,7 +31,7 @@ export interface TreeLayout {
    people?: People;
 }
 interface Options {
-   selected: string; level: Level; highlight: Highlight; line: Lineage | null; open: ReadonlySet<string>; locale?: Locale;
+   selected: string; level: Level; highlight: Highlight; line: Lineage | null; open: ReadonlySet<string>; locale?: Locale; phone?: boolean;
 }
 type People = ReadonlyMap<string, Person>;
 type Edge = Pick<TreeLink, 'from' | 'to' | 'kind' | 'via'> & { run: string[] };
@@ -312,17 +312,22 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    // continuations. Keep the generation numbers intact for link and kinship tests.
    const focus = nodes.get(selected);
    const bands = new Map<number, number>();
+   const { phone } = options;
+   // Extra space in layout pixels. At 64% two rows alone leave less than
+   // 36px for two names, the intervening stub and its ownership margin.
    if (focus && focus.person.children.length > 5) {
-      bands.set(focus.row, 1);
-      bands.set(focus.row - 1, 1);
+      bands.set(focus.row, phone ? 30 : rowH);
+      bands.set(focus.row - 1, phone && focus.person.spouses.length > 4 ? 31 : rowH);
    }
-   // Leave a continuation band below a distant partner with hidden parents.
-   // Their generation marker takes the gap above them.
-   for (const e of edges) if (e.run.length || e.to === selected) {
+   for (const e of edges) {
       const n = nodes.get(e.to)!;
-      if (n.person.spouses.some(id => n.row - (nodes.get(id)?.row ?? n.row) > 12)) bands.set(n.row, 1.5);
+      if (!n.person.spouses.some(id => n.row - (nodes.get(id)?.row ?? n.row) > 12)) continue;
+      // A marker takes the gap above a distant spouse. Otherwise use the
+      // existing two-row gap above, with a little more room for the label.
+      if (e.run.length || e.to === selected) bands.set(n.row, phone ? 39 : 42);
+      else if (phone && n.row - nodes.get(e.from)!.row === 2 && !bands.has(n.row - 1)) bands.set(n.row - 1, 3);
    }
-   const yAt = (row: number) => 26 + (row + [...bands].reduce((sum, [i, extra]) => i < row ? sum + extra : sum, 0)) * rowH;
+   const yAt = (row: number) => 26 + row * rowH + [...bands].reduce((sum, [i, extra]) => i < row ? sum + extra : sum, 0);
    const runs: TreePill[] = [];
    const yOffset = rowH / 2;
    function marker(edge: Edge, kind: TreePill['kind']): TreePill {
@@ -411,6 +416,10 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const width = Math.max(800, 30 + lanes * colW, inset + (lanes - 1) * colW + right + 4);
    for (const n of list) {
       n.x = inset + n.lane * colW;
+      if (phone && focus && n.row === focus.row && focus.person.spouses.length > 2) {
+         if (n.lane < focus.lane) n.x -= Math.min(44, inset - 8);
+         if (n.lane > focus.lane && focus.person.spouses.length > 4) n.x += 20;
+      }
       n.y = yAt(n.row);
    }
    for (const p of pills) p.x += nodes.get(p.child)!.x;
@@ -546,7 +555,8 @@ function clearEdges(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<Tr
    if (!onEdge(y)) return y;
    const half = ROW * k / 2;
    const inside = (v: number) => target.y * k + v >= OPEN_TOP / 2 && target.y * k + v <= size.h - OPEN_TOP / 2;
-   return [y + half, y - half].find(v => !onEdge(v) && inside(v)) ?? [y + half, y - half].find(inside) ?? y;
+   // A half-row shift can put the opposite edge on another dot. Try just clearing the six-pixel margin.
+   return [y + half, y - half, y + 6, y - 6].find(v => !onEdge(v) && inside(v)) ?? [y + half, y - half].find(inside) ?? y;
 }
 
 /**

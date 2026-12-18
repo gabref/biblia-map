@@ -632,12 +632,13 @@ function stubNode(id: string, lane: number, x: number, row: number, italian = id
    };
 }
 
-// A clear route now gets a stroke. Put a third dot in the middle of
-// the only available bend so these tests exercise the paired continuations.
+// A short bend gets a stroke unless it crosses the highlighted trunk.
+// Keep the original obstruction and put the trunk between the same ends.
+const trunk = [stubNode('Ancestor', 1, 260, 0), stubNode('Descendant', 1, 260, 2)];
 const obstructingDot = { ...stubNode('Bystander', 2, 350, 0), y: 40, lit: false };
 
 it('draws reciprocal named stubs for a highlighted long link and uses the person selection action', () => {
-   const nodes = [stubNode('Rahab', 4, 570, 0), stubNode('Boaz', 0, 130, 1), obstructingDot];
+   const nodes = [stubNode('Rahab', 4, 570, 0), stubNode('Boaz', 0, 130, 1), obstructingDot, ...trunk];
    const select = vi.fn();
    const { container } = render(<TreeCanvas layout={{ width: 800, height: 140, colW: 110, rowH: 28, nodes,
       links: [{ from: 'Rahab', to: 'Boaz', kind: 'blood', via: 'parent', hiddenCount: 0, dash: 'none', lit: true }],
@@ -676,7 +677,7 @@ it.each([
    ['it', 'Joseph', 'Jesus', 0, 'legal', ['Padre legale di Gesù: Giuseppe', 'Figlio o figlia di Giuseppe: Gesù · Per legge']],
 ] as const)('uses %s wording for the relationship between %s and %s', (locale, from, to, hiddenCount, kind, titles) => {
    const nodes = [stubNode(from, 4, 570, 0, from === 'Joseph' ? 'Giuseppe' : from),
-      stubNode(to, 0, 130, 1, to === 'Jesus' ? 'Gesù' : to), obstructingDot];
+      stubNode(to, 0, 130, 1, to === 'Jesus' ? 'Gesù' : to), obstructingDot, ...trunk];
    setLocale(locale);
    try {
       render(<TreeCanvas layout={{ width: 800, height: 140, colW: 110, rowH: 28, nodes,
@@ -806,4 +807,29 @@ it('keys every mark the tree draws, each with a drawn sample (review #4), and sa
    expect(entries).toHaveLength(12);
    for (const entry of entries) expect(entry.querySelector('svg')?.childElementCount).toBeGreaterThan(0);
    expect(screen.getByText(/^One row per step, from top to bottom/)).toBeVisible();
+});
+
+it.each(['en', 'it'] as const)('counts only hidden spouses and selects the first hidden one in %s', locale => {
+   const select = vi.fn();
+   const target = stubNode('A', 1, 500, 3);
+   const peers = ['X', 'Second spouse', 'Third spouse name'].map((id, i) =>
+      ({ ...stubNode(id, 12 + i, 1800 + 104 * i, 3, ['X', 'Seconda', 'Terza'][i]), lit: false }));
+   target.person = { ...target.person, spouses: peers.map(p => p.id) };
+   const nodes = [target, ...peers, ...[2, 3, 4].map(row => stubNode('Neighbour' + row, 2, 574, row))];
+   const spouses = peers.map(p => ({ a: target.id, b: p.id }));
+   setLocale(locale);
+   try {
+      const { container } = render(<TreeCanvas layout={{ width: 2400, height: 300, colW: 104, rowH: 28, nodes,
+         links: [], pills: [], runs: [], spouses }} selected="A" name="A" summary="Spouses" select={select} toggleRun={vi.fn()} />);
+      const stub = container.querySelector('.gen-stub')!;
+      expect(stub.querySelector('text')).toHaveTextContent('= X +2 →');
+      const title = locale === 'en' ? 'Spouses of A: X, Second spouse, Third spouse name' : 'Coniugi di A: X, Seconda, Terza';
+      expect(stub.querySelector('title')?.textContent).toBe(title);
+      expect(stub).toHaveAttribute('aria-label', title);
+      fireEvent.click(within(stub as HTMLElement).getByText(/\+2/));
+      expect(select).toHaveBeenCalledWith('Second spouse', 'stub');
+   } finally {
+      cleanup();
+      setLocale('en');
+   }
 });

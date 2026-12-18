@@ -42,7 +42,7 @@
 .gen-strip span, .gen-main > .caption { color: var(--ink-2); font-size: .83rem; }
 .gen-zoom { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
 .gen-well { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-sunken); }
-.gen-viewport { height: min(872px, calc(100dvh - 9rem)); overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
+.gen-viewport { scroll-margin-top: calc(var(--topbar-h) + 4px); height: min(872px, calc(100dvh - 9rem)); overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
 .gen-viewport:active { cursor: grabbing; }
 .gen-viewport svg { display: block; overflow: hidden; }
 /* Contrast on --bg-sunken (review #10: 3:1 for meaningful marks), as opaque mixes of the existing tokens, one per theme:

@@ -791,6 +791,89 @@ async function expectChildren(canvas: Locator, id: string, name: string, count: 
       label!.y + label!.height / 2 - dot!.y - dot!.height / 2)).toBeLessThanOrEqual(40);
 }
 
+async function expectStubOwnership(canvas: Locator, id: string) {
+   const stubs = canvas.locator('.gen-stub').filter({ has: canvas.page().locator(`path[data-from="${id}"]`) });
+   await expect(stubs.locator('.gen-spouse').first()).toBeAttached();
+   expect(await stubs.evaluateAll((groups, id) => groups.flatMap(group => {
+      const label = group.querySelector('text')!, box = label.getBoundingClientRect();
+      const svg = group.closest('svg')!;
+      const distance = (dot: Element) => {
+         const r = dot.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+         return Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
+      };
+      const own = svg.querySelector(`[data-person="${id}"] circle:last-of-type`)!;
+      const issues = [...svg.querySelectorAll('.gen-person circle:last-of-type')].filter(dot =>
+         dot !== own && distance(dot) < 1.5 * distance(own)).map(dot => label.textContent + ' near ' + dot.parentElement!.dataset.person);
+      if (group.querySelector('.gen-spouse')) {
+         for (const path of svg.querySelectorAll<SVGPathElement>('path:is(.gen-link.gen-lit, .gen-spouse):not(.gen-faint, [data-preview-link])')) {
+            const matrix = path.getScreenCTM()!, length = path.getTotalLength();
+            for (let i = 0; i <= length; i++) {
+               const { x, y } = path.getPointAtLength(i).matrixTransform(matrix);
+               if (x > box.left && x < box.right && y > box.top && y < box.bottom) {
+                  issues.push(label.textContent + ' on highlighted line');
+                  break;
+               }
+            }
+         }
+      }
+      return issues;
+   }), id)).toEqual([]);
+}
+
+async function expectRachelGap(canvas: Locator) {
+   const bethuel = canvas.locator('[data-person="bethuel"] text');
+   await expect(bethuel).toBeVisible();
+   await expect(canvas.locator('[data-person="laban"] text')).toBeVisible();
+   const stub = canvas.locator('.gen-stub').filter({ has: canvas.page().locator('path[data-from="laban"][data-to="rachel"]') });
+   if (!await stub.count()) {
+      // Beside the right edge a continuous link is the only way to leave Bethuel's row clear.
+      const line = canvas.locator('path.gen-link[data-track][data-from="laban"][data-to="rachel"]:not([data-preview-link])');
+      await expect(line).toHaveCount(1);
+      const box = (await bethuel.boundingBox())!;
+      expect(await line.evaluate((el, b) => {
+         const path = el as SVGPathElement, matrix = path.getScreenCTM()!, length = path.getTotalLength();
+         for (let i = 0; i <= length; i++) {
+            const { x, y } = path.getPointAtLength(i).matrixTransform(matrix);
+            if (x > b.x && x < b.x + b.width && y > b.y && y < b.y + b.height) return true;
+         }
+         return false;
+      }, box)).toBe(false);
+      return;
+   }
+   const a = (await bethuel.boundingBox())!, b = (await stub.locator('text').boundingBox())!;
+   expect(Math.max(Math.abs(a.y - b.y), b.x - a.x - a.width, a.x - b.x - b.width)).toBeGreaterThanOrEqual(7);
+}
+
+// Long pairs have two named ends at reading zoom. In the overview the
+// underlying path must still join the same people when the stubs disappear.
+async function expectOverviewStrokes(canvas: Locator, pairs: string[][]) {
+   const page = canvas.page();
+   const out = page.getByRole('button', { name: /^(Zoom out|Riduci)$/ });
+   for (const step of ['80%', '64%', '51%']) {
+      await out.click();
+      await expect(page.locator('.gen-zoom')).toHaveText(step);
+      await expect(canvas).not.toHaveAttribute('data-settling');
+      if (step === '64%') await expectNamedEnds(canvas, 'esau', 'oholibamah-wife-of-esau');
+   }
+   for (const [from, to] of pairs) await expectStroke(canvas, from, to);
+}
+
+async function expectNamedEnds(canvas: Locator, from: string, to: string) {
+   for (const [a, b] of [[from, to], [to, from]]) {
+      const stub = canvas.locator('.gen-stub').filter({ has: canvas.page().locator(`path[data-from="${a}"][data-to="${b}"]`) });
+      await expect(stub.locator('text')).toBeVisible();
+      await expect(stub.locator('text')).toHaveText(/\p{L}/u);
+      await expect(canvas.locator(`path[data-from="${a}"][data-to="${b}"]:not(.gen-stub-stem, [data-preview-link])`)).toHaveCount(0);
+   }
+}
+
+async function expectStroke(canvas: Locator, from: string, to: string) {
+   await expect(canvas.locator(`[data-track][data-from="${from}"][data-to="${to}"]:not([data-preview-link])`)).toHaveCount(1);
+   for (const [a, b] of [[from, to], [to, from]]) {
+      await expect(canvas.locator(`.gen-stub path[data-from="${a}"]:is([data-to="${b}"],[data-peers~="${b}"])`)).toHaveCount(0);
+   }
+}
+
 for (const lang of ['en', 'it']) test(`desktop: Jacob’s children and distant family links stay named in ${lang}`, async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await page.setViewportSize({ width: 1440, height: 900 });
@@ -800,11 +883,32 @@ for (const lang of ['en', 'it']) test(`desktop: Jacob’s children and distant f
    await expect(page.locator('.gen-zoom')).toHaveText('100%');
    await expectChildren(canvas, 'jacob', lang === 'it' ? 'Simeone' : 'Simeon', 7);
    await expect(canvas.locator('.gen-stub path[data-from="moses"][data-to="zipporah"]')).toHaveCount(1);
+   await expectNamedEnds(canvas, 'rachel', 'joseph');
+   await expectStroke(canvas, 'jacob', 'judah-son-of-jacob');
+   await expectOverviewStrokes(canvas, [['rachel', 'joseph']]);
+   await gotoReady(page, '/timeline/genealogy?sel=abraham&lang=' + lang);
+   await expect(canvas.locator('.gen-stub path[data-from="moses"][data-to="zipporah"]')).toHaveCount(1);
+   await expectNamedEnds(canvas, 'keturah', 'jokshan');
+   await expectNamedEnds(canvas, 'rachel', 'joseph');
+   await expectStroke(canvas, 'jacob', 'judah-son-of-jacob');
+   await expectOverviewStrokes(canvas, [['keturah', 'jokshan'], ['rachel', 'joseph']]);
    await gotoReady(page, '/timeline/genealogy?sel=david&lang=' + lang);
    await expect(canvas.locator('[data-person="ahinoam-wife-of-david"] text')).toHaveText(lang === 'it' ? 'Ahinoam di Izreel' : 'Ahinoam of Jezreel');
+   const ahinoam = canvas.locator('[data-person="ahinoam-wife-of-david"]');
+   const ring = (await ahinoam.locator('circle:last-of-type').boundingBox())!;
+   const label = (await ahinoam.locator('text').boundingBox())!;
+   expect(Math.abs(label.y + label.height / 2 - ring.y - ring.height / 2)).toBeLessThan(3);
+   expect(Math.min(Math.abs(label.x - ring.x - ring.width), Math.abs(ring.x - label.x - label.width))).toBeLessThan(8);
    await page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true }).click();
    await expect(canvas).not.toHaveAttribute('data-settling');
    await expect(canvas.locator('.gen-stub path[data-from="ahaziah-king-of-judah"][data-to="athaliah-queen-of-judah"]')).toHaveCount(1);
+   const esau = canvas.locator('.gen-stub path[data-from="esau"][data-to="oholibamah-wife-of-esau"]');
+   await expect(esau).toHaveCount(1);
+   await page.getByRole('button', { name: /^(Zoom out|Riduci)$/ }).click();
+   await expect(page.locator('.gen-zoom')).toHaveText('64%');
+   await expect(canvas).not.toHaveAttribute('data-settling');
+   await expect(esau).toHaveCount(1);
+   await expect(canvas.locator('[data-person="jehozadak-son-of-seraiah"] text')).toBeVisible();
 });
 
 async function expectAchan(canvas: Locator, lang: string) {
@@ -862,22 +966,59 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
          await out.click();
          await expect(canvas).not.toHaveAttribute('data-settling');
          if (step === 64) await expect(canvas.locator('.gen-stub path[data-from="moses"][data-to="zipporah"]')).toHaveCount(1);
+         if (step === 80 && id !== 'david') {
+            const michal = canvas.locator('.gen-stub').filter({ has: page.locator('.gen-spouse[data-from="david"][data-to="michal"]') });
+            await expect(michal.locator('text')).toHaveText(lang === 'it' ? '= Mical ↖' : '= Michal ↖');
+         }
+         if (step === 64 && id !== 'david') await expect(name('meraioth-son-of-zerahiah')).toBeVisible();
+         if (id === 'jacob' && step === 80) await expect(name('abijah-son-of-rehoboam')).toBeVisible();
+         if (id === 'david') {
+            const count = canvas.locator('.gen-stub').filter({ has: page.locator('[data-to="michal"]') });
+            await expect(count.locator('text')).toHaveText(lang === 'it' ? '= Mical +1 →' : '= Michal +1 →');
+         }
+         if (step === 64 && (id === 'jacob' || id === 'david')) await expectNamedEnds(canvas, 'esau', 'oholibamah-wife-of-esau');
+         if (id === 'jacob' && step === 64) {
+            await expectStubOwnership(canvas, id);
+            const rachel = canvas.locator('.gen-stub').filter({ has: page.locator('.gen-spouse[data-from="jacob"][data-to="rachel"]') });
+            await expect(rachel.locator('text')).toHaveText(lang === 'it' ? '= Rachele →' : '= Rachel →');
+         }
          if (id === 'abraham') {
+            await expectNamedEnds(canvas, 'esau', 'oholibamah-wife-of-esau');
+            await expectStubOwnership(canvas, id);
+            const children = canvas.locator('.gen-stub').filter({ has: page.locator('path[data-from="abraham"][data-peers~="zimran"]') });
+            expect((await children.locator('text').boundingBox())!.y).toBeGreaterThan((await name(id).boundingBox())!.y);
             if (step === 64) {
                await expectChildren(canvas, id, 'Zimran', 4);
+               await expect(name('ahab')).toBeVisible();
+               if (lang === 'it') {
+                  const enos = (await name('enosh').boundingBox())!;
+                  const ieoram = (await name('jehoram-king-of-israel').boundingBox())!;
+                  expect(Math.max(Math.abs(ieoram.y - enos.y), ieoram.x - enos.x - enos.width)).toBeGreaterThanOrEqual(7);
+               }
+               await expect(canvas.locator('.gen-stub path[data-from="esau"][data-to="oholibamah-wife-of-esau"]')).toHaveCount(1);
                await expect(canvas.locator('.gen-stub path[data-from="athaliah-queen-of-judah"][data-to="ahaziah-king-of-judah"]')).toHaveCount(1);
             }
             continue;
          }
          if (id === 'jacob' && step === 80) {
             await expectChildren(canvas, id, lang === 'it' ? 'Beniamino' : 'Benjamin', 10);
+            await expectStubOwnership(canvas, id);
+            const spouses = canvas.locator('.gen-stub').filter({ has: page.locator('.gen-spouse[data-from="jacob"]') });
+            await expect(spouses).toHaveCount(2);
+            await expect(spouses.filter({ has: page.locator('[data-peers~="bilhah"][data-peers~="zilpah"]') }).locator('text'))
+               .toHaveText(lang === 'it' ? '= Zilpa, Bila ←' : '= Zilpah, Bilhah ←');
+            await expect(spouses.filter({ has: page.locator('[data-to="rachel"]') }).locator('text'))
+               .toHaveText(lang === 'it' ? '= Rachele →' : '= Rachel →');
             await expectAchan(canvas, lang);
          }
+         if (id === 'david' && step === 80 || id === 'jesus' && step === 64) await expectRachelGap(canvas);
          if (id === 'david') {
+            await expectStubOwnership(canvas, id);
             for (const king of ['rehoboam', 'abijah-son-of-rehoboam']) await expect(name(king)).toBeVisible();
             if (step === 80) for (const person of ['laban', 'bethuel']) await expect(name(person)).toBeVisible();
          }
          if (id === 'jesus') {
+            if (step === 80) await expect(name('aaron')).toBeVisible();
             if (step === 64) await expect(name('nahor-son-of-terah')).toBeVisible();
             const joseph = canvas.locator('[data-person="joseph-husband-of-mary"]');
             expect((await joseph.locator('text').boundingBox())!.x).toBeGreaterThan((await joseph.locator('circle:last-of-type').boundingBox())!.x);
@@ -911,6 +1052,7 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
             await expect(canvas.locator('[data-person="rehoboam"] .gen-name-leader')).toHaveCount(0);
          }
          if (id === 'david' && step === 64) {
+            if (lang === 'it') await expect(name('abel')).toHaveText('Abele');
             // The direct curve from Athaliah to Ahaziah ran behind five names on the trunk.
             for (const [from, to] of [['athaliah-queen-of-judah', 'ahaziah-king-of-judah'], ['ahaziah-king-of-judah', 'athaliah-queen-of-judah']]) {
                await expect(canvas.locator(`.gen-stub path[data-from="${from}"][data-to="${to}"]`)).toHaveCount(1);
@@ -930,6 +1072,12 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
          await expect(canvas).not.toHaveAttribute('data-settling');
          await expect(page.locator('.gen-zoom')).toHaveText('51%');
          await expect(name('abraham')).toHaveText(lang === 'it' ? 'Abraamo' : 'Abraham');
+         if (id === 'jesus' && lang === 'en') {
+            await canvas.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+            const header = (await page.locator('.sidebar').boundingBox())!;
+            expect((await canvas.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height);
+            expect((await name('athaliah-queen-of-judah').boundingBox())!.y).toBeGreaterThan(header.y + header.height);
+         }
          for (const length of await canvas.locator('.gen-name-leader').evaluateAll(lines => lines.map(line => {
             const box = line.getBoundingClientRect();
             return Math.hypot(box.width, box.height);
@@ -1141,4 +1289,69 @@ test('real data: a pinch on the largest tree only transforms the live drawing un
    expect(await geometry()).not.toBe(original);
    await page.getByRole('button', { name: 'Whole tree' }).click();
    await expect(canvas.locator('.gen-stub')).toHaveCount(0);
+});
+
+for (const lang of ['en', 'it']) {
+   test(`distant marriages have named ends beyond the featured trees in ${lang}`, async ({ page }, testInfo) => {
+      const mobile = isMobileProject(testInfo);
+      await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 });
+      await page.unroute('**/generated/timeline/**');
+      const selections = mobile ? ['bath-sheba', 'joseph', 'rachel'] : ['bath-sheba', 'joseph', 'keturah', 'moses'];
+      for (const id of selections) {
+         await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=' + lang);
+         const [from, to, name] = id === 'keturah' ? ['esau', 'oholibamah-wife-of-esau', lang === 'it' ? 'Oolibama' : 'Oholibamah'] :
+            id === 'bath-sheba' ? ['bath-sheba', 'david', lang === 'it' ? 'Davide' : 'David'] :
+            ['david', 'michal', lang === 'it' ? 'Mical' : 'Michal'];
+         await expect(page.locator('.gen-zoom')).toHaveText('100%');
+         const stub = page.locator('.gen-stub').filter({ has: page.locator(`.gen-spouse[data-from="${from}"][data-to="${to}"]`) });
+         await expect(stub.locator('text')).toContainText(name);
+         await expect(page.locator(`path.gen-spouse:not(.gen-stub-stem):not([data-preview-link]):is([data-from="${from}"][data-to="${to}"],[data-from="${to}"][data-to="${from}"])`)).toHaveCount(0);
+      }
+      if (!mobile) {
+         await gotoReady(page, '/timeline/genealogy?sel=isaac&lang=' + lang);
+         const canvas = page.locator('.gen-viewport');
+         for (const zoom of ['80%', '64%']) {
+            await page.getByRole('button', { name: /^(Zoom out|Riduci)$/ }).click();
+            await expect(page.locator('.gen-zoom')).toHaveText(zoom);
+            await expect(canvas).not.toHaveAttribute('data-settling');
+         }
+         await expectNamedEnds(canvas, 'moses', 'zipporah');
+      }
+   });
+
+   test(`tapping each visible child in Bath-sheba’s grouped stub selects that child in ${lang}`, async ({ page }, testInfo) => {
+      test.skip(!isMobileProject(testInfo));
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.unroute('**/generated/timeline/**');
+      for (const [id, name] of [['solomon', 'Salomone'], ['nathan-son-of-david', 'Natan'], ['shammua-son-of-david', 'Sammua']]) {
+         await gotoReady(page, '/timeline/genealogy?sel=bath-sheba&lang=' + lang);
+         const word = lang === 'it' ? name : id.split('-')[0];
+         const part = page.locator('.gen-stub text tspan').filter({ hasText: word });
+         await expect(part).toBeVisible();
+         await part.tap();
+         await expect(page.locator('[data-tree-drawing]')).toHaveAttribute('data-selected', id);
+      }
+   });
+}
+
+test('Tab into the tree clears the sticky header and reaches a visible marker', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 390, height: 844 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=bath-sheba&lang=it');
+   const canvas = page.locator('.gen-viewport');
+   await canvas.focus();
+   await page.keyboard.press('Shift+Tab');
+   await expect(page.locator('.ui-input:focus')).toBeVisible();
+   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+   const header = (await page.locator('.sidebar').boundingBox())!;
+   const bottom = header.y + header.height;
+   expect((await canvas.boundingBox())!.y).toBeLessThan(bottom);
+   await page.keyboard.press('Tab');
+   await expect(canvas).toBeFocused();
+   await expect.poll(async () => (await canvas.boundingBox())!.y).toBeGreaterThanOrEqual(bottom);
+   await page.keyboard.press('Tab');
+   const marker = canvas.locator('.gen-pill:focus');
+   await expect(marker).toBeInViewport({ ratio: 1 });
+   expect((await marker.boundingBox())!.y).toBeGreaterThanOrEqual(bottom);
 });

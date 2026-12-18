@@ -77,7 +77,7 @@ const ZOOM_BUDGET = 150;
 const PHONE_BOX = { w: 337, h: 718 };
 function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX) {
    // (The tree as the page first shows it: level 1.)
-   const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale: 'en' });
+   const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale: 'en', phone: box === PHONE_BOX });
    const byId = new Map(layout.nodes.map(n => [n.id, n])), target = byId.get(selected)!;
    const ids = new Set([...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected || l.to === selected))
       .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
@@ -197,7 +197,14 @@ it.each([['jacob', 1], ['abraham', 2], ['david', 0]] as const)(
          expect(labels.has(node.id), node.id).toBe(true);
          const distance = (n: TreeNode) => Math.hypot(n.y - label.y, Math.max(0, label.left - n.x, n.x - label.right));
          for (const dot of dots) expect(distance(node), label.name).toBeLessThanOrEqual(distance(dot));
+         const toEdge = (n: TreeNode) => Math.hypot(Math.max(0, label.left + 1 / k - n.x, n.x - label.right + 1 / k),
+            Math.max(0, label.top - n.y, n.y - label.bottom));
+         for (const dot of dots) if (dot !== node) expect(toEdge(dot), label.name).toBeGreaterThanOrEqual(1.5 * toEdge(node));
          if (node !== target) continue;
+         if (group?.kind === 'children') expect(label.top).toBeGreaterThan(node.y);
+         if (group?.kind === 'spouses') for (const spouse of group.peers) {
+            expect(label.name.endsWith(spouse.x < node.x ? '←' : '→')).toBe(true);
+         }
          expect(distance(node) * k).toBeLessThanOrEqual(40);
          for (const p of group?.peers ?? [peer]) peers.add(p.id);
       }
@@ -213,7 +220,11 @@ it('keeps continuation labels distinct from generation counts and attaches marri
    expect(drawing.stubs.some(s => s.group && s.group.peers.length > 10)).toBe(true);
    for (const stub of drawing.stubs) {
       if (!stub.link) expect(drawing.labels.has(stub.node.id)).toBe(true);
-      expect(stub.label.name).not.toMatch(/\+\d|…/);
+      // A spouse count follows the first name. It never replaces a name as a marker would.
+      if (stub.group?.kind === 'spouses' && stub.peer.id === 'michal') {
+         expect(stub.label.name).toBe('= Michal +2 →');
+         expect(stub.group.peers).toHaveLength(3);
+      } else expect(stub.label.name).not.toMatch(/\+\d|…/);
       const shown = stub.group ? stub.group.parts.filter(p => !p.text.endsWith(' more')).map(p => p.peer.id) : [stub.peer.id];
       for (const id of shown) {
          expect(names.has(id), id).toBe(false);
@@ -260,4 +271,97 @@ it('drops a remote ancestor’s link that a nearer parent descending from him sh
    });
    expect(naming(result.stubs, 'issachar').length).toBeGreaterThan(0);
    expect(naming(result.stubs, 'issachar').filter(s => s.node.id === 'terah' || s.peer.id === 'terah')).toEqual([]);
+});
+
+// Small, uncrowded layouts isolate the distance and priority rules from the
+// particular people and marker positions in the full timeline.
+function junction(x: number, rows: number, spouse: boolean, width = 900, trunk = 40, lit?: boolean, height = 900, phone = false) {
+   const node = (id: string, x: number, row: number): TreeNode => ({
+      id, person: everyone.get(id)!, x, row, y: 120 + 28 * row, lane: Math.round(x / 104), onTimeline: false, lit: id === 'noah',
+   });
+   const first = node('laban', 140, 0), second = node('rachel', x, rows), target = node('noah', trunk, 22);
+   const nodes = [target, first, second];
+   if (lit !== undefined) {
+      first.lit = second.lit = true;
+      nodes.push(node('jacob', 340, 0));
+   }
+   const frame = { left: 0, right: width, top: 0, bottom: height };
+   return drawTree({
+      nodes, width: 1200, height: 900, rowH: 28, colW: 104, pills: [], runs: [],
+      links: spouse ? [] : [{ from: first.id, to: second.id, via: 'parent', kind: 'blood', hiddenCount: 0, dash: '', lit: !!lit }],
+      spouses: spouse || lit !== undefined ? [{ a: spouse ? first.id : 'jacob', b: second.id }] : [],
+   }, new Map(nodes.map(n => [n.id, n])), target, 'en', frame, frame, 1, phone);
+}
+
+it.each([false, true])('draws a visible pair through half the frame height (marriage %s)', spouse => {
+   const limit = 2 * 12 * 28;
+   const pair = (height: number) => junction(556, 12, spouse, 900, 40, undefined, height);
+   const near = pair(limit + 1);
+   const far = pair(limit - 1);
+   expect(pair(limit).stubs).toHaveLength(0);
+   // A long but nearly horizontal connection stays continuous.
+   expect(junction(556, 1, spouse, 2 * Math.hypot(416, 28) - 1).stubs).toHaveLength(0);
+   expect(near.stubs).toHaveLength(0);
+   expect((spouse ? near.spouses : near.links).filter(s => !s.preview)).toHaveLength(1);
+   expect(far.stubs.map(s => s.node.id).sort()).toEqual(['laban', 'rachel']);
+   expect((spouse ? far.spouses : far.links).filter(s => !s.preview)).toHaveLength(0);
+});
+
+it('keeps named ends on opposite sides of the trunk even below the distance cutoff', () => {
+   expect(junction(556, 1, false, 900, 348).stubs).toHaveLength(2);
+});
+
+it('reserves named marriage ends beyond twelve rows on a phone', () => {
+   const near = junction(244, 12, true, 390, 40, undefined, 900, true);
+   expect(near.spouses.filter(s => !s.preview)).toHaveLength(1);
+   expect(near.stubs).toHaveLength(0);
+   expect(junction(244, 13, true, 390, 40, undefined, 900, true).stubs).toHaveLength(2);
+});
+
+it.each([true, false])('only a highlighted parent preempts a distant spouse for the same offscreen relative (lit %s)', lit => {
+   const drawing = junction(972, 13, false, 900, 40, lit);
+   expect(drawing.stubs.map(s => [s.node.id, s.peer.id])).toEqual([[lit ? 'laban' : 'jacob', 'rachel']]);
+});
+
+it('keeps a thirteen-row marriage continuous when it fits a tall desktop', () => {
+   // The phone's twelve-row cutoff does not force stubs on a tall desktop.
+   const scene = junction(244, 13, true);
+   expect(scene.stubs).toHaveLength(0);
+   expect(scene.spouses.filter(s => !s.preview)).toHaveLength(1);
+});
+
+it('draws a one-lane exit faintly but keeps a vertical exit solid on a spread phone row', () => {
+   const node = (id: string, lane: number, row: number): TreeNode => ({
+      id, person: everyone.get(id)!, x: 104 * lane, y: 80 + row * 28, row, lane, lit: false, onTimeline: false,
+   });
+   const target = node('david', 1, 0);
+   const nodes = [target, node('isaac', 1, 1), node('jacob', 2, 2), node('jesse', 3, 1), node('solomon', 3, 2)];
+   const links = [['isaac', 'jacob'], ['jesse', 'solomon']].map(([from, to]) => ({
+      from, to, via: 'parent' as const, kind: 'blood' as const, hiddenCount: 0, dash: '', lit: false,
+   }));
+   const frame = { top: 0, bottom: 110, left: 0, right: 350 };
+   const drawing = drawTree({ width: 800, height: 900, rowH: 28, colW: 104, nodes, links, pills: [], runs: [], spouses: [] },
+      new Map(nodes.map(n => [n.id, n])), target, 'en', frame, frame, 1, true);
+   const ink = drawing.links.filter(l => !l.preview);
+   expect(ink.find(l => l.from === 'isaac')).toMatchObject({ faint: true });
+   expect(ink.find(l => l.from === 'jesse')).toBeDefined();
+   expect(ink.find(l => l.from === 'jesse')!.faint).toBeFalsy();
+});
+
+it('keeps at least two screen pixels between stub text and all other text in crowded families', () => {
+   for (const id of ['david', 'abraham', 'jacob']) for (const step of [0, 1, 2]) {
+      const { layout, byId, target, viewport, coverage, k } = phoneView(id, step);
+      // Supply known glyph bounds. The collision boxes already include half
+      // a pixel above and below each text run, and one at each horizontal end.
+      const { stubs, labels } = drawTree(layout, byId, target, 'en', viewport, coverage, k, true,
+         (text, px, bold) => ({ width: textWidth(text, px, bold ? 650 : 400), height: 14 }), n => n + ' more');
+      expect(stubs.length).toBeGreaterThan(0);
+      const texts = [...labels.values(), ...stubs.map(s => s.label)];
+      for (const { label: a } of stubs) for (const b of texts) {
+         if (a === b) continue;
+         const x = Math.max(0, Math.max(a.left - b.right, b.left - a.right) * k + 2);
+         const y = Math.max(0, Math.abs(a.y - b.y) * k - 14);
+         expect(Math.hypot(x, y), a.name + ' / ' + b.name).toBeGreaterThanOrEqual(2);
+      }
+   }
 });

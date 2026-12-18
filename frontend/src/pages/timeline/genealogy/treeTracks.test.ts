@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { TreeNode } from './treeLayout';
-import { bend, bounds, hitsBox, linkBend, linkGaps, marriageArc, marriageLines, path, point, sharesTrack, type Span } from './treeTracks';
+import { Bands, bend, bounds, hitsBox, linkBend, linkGaps, marriageArc, marriageLines, path, point, sharesTrack, type Span } from './treeTracks';
 
 const node = (lane: number, row: number): TreeNode => ({ ...point(80 + lane * 104, 26 + row * 28), lane, row } as TreeNode);
 
@@ -17,6 +17,34 @@ function expectSmooth(track: Span[]) {
       expect(dx * (out.x - b.x) + dy * (out.y - b.y)).toBeGreaterThan(0);
    }
 }
+
+it('counts each obstacle once even when the query starts halfway down a long track', () => {
+   const tracks = new Bands<string>();
+   tracks.add({ left: 0, right: 20, top: -30, bottom: 100 }, 'long');
+   tracks.add({ left: 0, right: 20, top: 56, bottom: 92 }, 'lower');
+   const hits: string[] = [];
+   tracks.some({ left: 10, right: 15, top: 35, bottom: 94 }, 1, id => {
+      hits.push(id);
+      return false;
+   });
+   expect(hits).toEqual(['long', 'lower']);
+});
+
+it('visits an obstacle once on either side of a fractional band boundary', () => {
+   const tracks = new Bands<string>();
+   const edge = 28 * 7;
+   for (const delta of [-1e-13, 0, 1e-13]) {
+      tracks.add({ left: 0, right: 20, top: edge + delta, bottom: edge + 30 }, String(delta));
+   }
+   for (const top of [edge - 28, edge, edge + 28]) {
+      const hits: string[] = [];
+      tracks.some({ left: 10, right: 15, top, bottom: edge + 40 }, 0, id => {
+         hits.push(id);
+         return false;
+      });
+      expect(hits).toEqual(['-1e-13', '0', '1e-13']);
+   }
+});
 
 it('draws a same-lane link as one straight vertical', () => {
    expect(path(linkBend(node(0, 0), node(0, 3), 28))).toBe('M80,26L80,110');

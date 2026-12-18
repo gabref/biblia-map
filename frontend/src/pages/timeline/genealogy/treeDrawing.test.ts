@@ -75,9 +75,9 @@ const ZOOM_BUDGET = 150;
 // The phone tree's drawing as it opens on someone (box 337×718, as on a 390×844 phone), panned by `dx` screen pixels
 // and zoomed `steps` times by 0.8 around the − button’s pivot (two thirds down on phones).
 const PHONE_BOX = { w: 337, h: 718 };
-function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX) {
+function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX, locale: 'en' | 'it' = 'en') {
    // (The tree as the page first shows it: level 1.)
-   const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale: 'en', phone: box === PHONE_BOX });
+   const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale, phone: box === PHONE_BOX });
    const byId = new Map(layout.nodes.map(n => [n.id, n])), target = byId.get(selected)!;
    const ids = new Set([...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected || l.to === selected))
       .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
@@ -89,7 +89,7 @@ function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX) {
    }
    const x = v.x + dx, k = v.k, area = (m: number) => ({ left: (-x - box.w * m) / k, right: (box.w * (1 + m) - x) / k,
       top: (-v.y - box.h * m) / k, bottom: (box.h * (1 + m) - v.y) / k });
-   return { layout, byId, target, viewport: area(0), coverage: area(1), k };
+   return { layout, byId, target, viewport: area(0), coverage: area(1), k, locale };
 }
 // The people whose dots a drawn line, shown at rest, passes over (other than its own two ends), as "from>to: id".
 function linesOverDots(result: ReturnType<typeof drawTree>, view: ReturnType<typeof phoneView>) {
@@ -121,7 +121,8 @@ function linesOverDots(result: ReturnType<typeof drawTree>, view: ReturnType<typ
    return hits;
 }
 const drawView = (view: ReturnType<typeof phoneView>, phone: boolean, narrow = phone) =>
-   drawTree(view.layout, view.byId, view.target, 'en', view.viewport, view.coverage, view.k, phone, undefined, count => `${count} more`, narrow);
+   drawTree(view.layout, view.byId, view.target, view.locale, view.viewport, view.coverage, view.k, phone, undefined,
+      count => view.locale === 'en' ? `${count} more` : count === 1 ? 'altro 1' : 'altri ' + count, narrow);
 
 it('narrow: no line shown at rest runs over another person’s dot, even where its stubs find no room (Codex round 3 #1)', () => {
    // Abraham's phone tree panned 40px right: Athaliah's line to Ahaziah ran down through Sarah, Ishmael and Levi.
@@ -261,6 +262,13 @@ it('keeps a grandmother’s link when the parent shown does not descend from her
       naming(result.stubs, 'lois').some(s => s.node.id === 'timothy')).toBe(true);
 });
 
+it('counts visited people when limiting an ancestry search', () => {
+   expect(descendsFrom(everyone, 'jacob', 'isaac', 0)).toBe(false);
+   expect(descendsFrom(everyone, 'jacob', 'isaac', 1)).toBe(true);
+   expect(descendsFrom(everyone, 'jacob', 'terah', 1)).toBe(false);
+   expect(descendsFrom(everyone, 'jacob', 'jacob')).toBe(false);
+});
+
 it('drops a remote ancestor’s link that a nearer parent descending from him shows (Terah → Jacob’s sons)', () => {
    expect(descendsFrom(everyone, 'jacob', 'terah')).toBe(true);
    // Terah's and Jacob's rows in the box, Jacob's sons just below it.
@@ -357,6 +365,82 @@ it('uses the elevated desktop parent slot at 64% and the side slot above a selec
    const spouse = drawView(phoneView('david'), true).stubs.find(s => s.node.id === 'david' && s.peer.id === 'michal')!;
    expect(spouse.label.x - spouse.node.x).toBeCloseTo(9);
    expect(spouse.node.y - spouse.label.y).toBeCloseTo(22);
+});
+
+it('names Jehoiachin and Zerubbabel once per visible end across blood and legal links', () => {
+   const layout = treeLayout(everyone, { selected: 'jesus', level: 0, highlight: 'anc', line: null, open: new Set() });
+   const links = layout.links.filter(l => l.from === 'jehoiachin' && l.to === 'zerubbabel');
+   expect(links.map(l => l.kind).sort()).toEqual(['blood', 'legal']);
+
+   // Isolate this pair across a wide gap, first with Jehoiachin outside the viewport.
+   const node = (id: string, x: number, y: number, row: number, lane: number): TreeNode =>
+      ({ id, person: everyone.get(id)!, x, y, row, lane, lit: true, onTimeline: false });
+   const target = node('jesus', 370, 220, 7, 3);
+   const box = { left: 0, top: 0, right: 800, bottom: 400 };
+   for (const x of [-200, 120]) {
+      const nodes = [node('jehoiachin', x, 70, 1, 1), node('zerubbabel', 620, 340, 10, 6), target];
+      const pair = { ...layout, nodes, links, pills: [], runs: [], spouses: [] };
+      const drawing = drawTree(pair, new Map(nodes.map(n => [n.id, n])), target, 'en', box, box, 1, false);
+      const stubs = drawing.stubs.map(stub => stub.id);
+      const expected = ['parent/zerubbabel/jehoiachin'];
+      if (x >= box.left) expected.push('parent/jehoiachin/zerubbabel');
+      expect(stubs).toEqual(expected);
+      // Preview paths only appear during gestures. A second resting line would duplicate the stubs.
+      expect(drawing.links.filter(link => !link.preview)).toEqual([]);
+      const keys = [...stubs, ...drawing.links.map(link => link.id)];
+      expect(new Set(keys).size).toBe(keys.length);
+   }
+});
+
+// The grouped spouse count and Oolibama both use a centred text anchor.
+// Measure the run to the edge of the text, inside the one-pixel box gutter.
+it('keeps the Zilpah group in slot [3, 27] beside Jacob at desktop 80%', () => {
+   const view = phoneView('jacob', 1, 0, { w: 699, h: 676 });
+   const stub = drawView(view, false).stubs.find(s => s.node.id === 'jacob' && s.peer.id === 'zilpah')!;
+   expect(stub.label.name).toBe('= Zilpah +1 ←');
+   expect((stub.node.x - stub.label.right) * view.k + 1).toBeCloseTo(3);
+   expect((stub.node.y - stub.label.y) * view.k).toBeCloseTo(27);
+});
+
+it('fits Oolibama in slot [0.5, 14] beside Esau at desktop 64%', () => {
+   const view = phoneView('jesus', 2, 0, { w: 699, h: 756 }, 'it');
+   const { k } = view;
+   const drawing = drawView(view, false);
+   const stub = drawing.stubs.find(s => s.node.id === 'esau' && s.peer.id === 'oholibamah-wife-of-esau')!;
+   expect(stub.label.name).toBe('= Oolibama ↖');
+   expect((stub.node.x - stub.label.right) * k + 1).toBeCloseTo(0.5);
+   expect((stub.node.y - stub.label.y) * k).toBeCloseTo(14);
+});
+
+it.each(['david', 'jacob'])('leaves the Abiu dot unnamed over a protected marriage at phone 80%% for %s', selected => {
+   const view = phoneView(selected, 1, 0, PHONE_BOX, 'it');
+   const { layout, byId, viewport } = view;
+   const drawing = drawView(view, true);
+   const dot = byId.get('abihu')!;
+   expect(drawing.visible.has(dot.id)).toBe(true);
+   expect(dot.x).toBeGreaterThan(viewport.left);
+   expect(dot.x).toBeLessThan(viewport.right);
+   expect(dot.y).toBeGreaterThan(viewport.top);
+   expect(dot.y).toBeLessThan(viewport.bottom);
+   expect(drawing.labels.has(dot.id)).toBe(false);
+
+   // Both marriages cross this slot on David's tree. With the lines removed the low slot fits.
+   const spouses = layout.spouses.filter(({ a, b }) =>
+      !(a === 'boaz' && b === 'ruth') && !(a === 'elkanah-father-of-samuel' && b === 'hannah'));
+   const clear = drawView({ ...view, layout: { ...layout, spouses } }, true);
+   const label = clear.labels.get(dot.id)!;
+   expect(label.name).toBe('Abiu');
+   expect((label.y - dot.y) * view.k).toBeCloseTo(8);
+});
+
+it('names Labano with a leader at Jacob phone 80%', () => {
+   const view = phoneView('jacob', 1, 0, PHONE_BOX, 'it');
+   const { byId } = view;
+   const drawing = drawView(view, true);
+   const label = drawing.labels.get('laban')!;
+   expect(label).toMatchObject({ name: 'Labano', anchor: 'end' });
+   expect(label.right).toBeLessThan(byId.get('laban')!.x);
+   expect(label.leader).toBeDefined();
 });
 
 it('draws a one-lane exit faintly but keeps a vertical exit solid on a spread phone row', () => {

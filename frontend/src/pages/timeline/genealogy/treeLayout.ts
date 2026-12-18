@@ -1,6 +1,11 @@
 import { translate, type Locale } from '../../../i18n';
 import { txt } from '../../../timeline/format/text';
 import type { DescentKind, Lineage, Person } from '../../../timeline/contract';
+import { importanceRank, onTimeline } from '../../../timeline/person';
+import { groupBy, kinIds, reach } from './treeUtils';
+import { clampPosition, MAX_SPOUSE_ROWS } from './treeTracks';
+
+const ROW = 28;
 
 export type Highlight = 'anc' | 'desc' | 'both';
 export type Level = 0 | 1 | 2;
@@ -35,24 +40,9 @@ interface Options {
 }
 type People = ReadonlyMap<string, Person>;
 type Edge = Pick<TreeLink, 'from' | 'to' | 'kind' | 'via'> & { run: string[] };
-const rank = { major: 0, normal: 1, minor: 2 };
 
 export function relatives(people: People, selected: string, direction: 'anc' | 'desc'): Set<string> {
-   const seen = new Set([selected]);
-   const queue = [selected];
-   for (let i = 0; i < queue.length; i++) {
-      const p = people.get(queue[i]);
-      if (!p) continue;
-      const kin = direction === 'anc' ? [...p.parents, ...p.ancestors] : [...p.children, ...p.descendants];
-      for (const { person } of kin) {
-         if (!seen.has(person) && people.has(person)) {
-            seen.add(person);
-            queue.push(person);
-         }
-      }
-   }
-   seen.delete(selected);
-   return seen;
+   return reach(selected, id => kinIds(people.get(id), direction).filter(person => people.has(person)));
 }
 
 /** The person's recorded parents, spouses and children (direct links only, not remote ancestors or descendants). */
@@ -124,16 +114,6 @@ function connections(people: People, visible: (id: string) => boolean, line: Lin
    return edges;
 }
 
-function byEndpoint(edges: Edge[], end: 'from' | 'to'): Map<string, Edge[]> {
-   const index = new Map<string, Edge[]>();
-   for (const edge of edges) {
-      const list = index.get(edge[end]);
-      if (list) list.push(edge);
-      else index.set(edge[end], [edge]);
-   }
-   return index;
-}
-
 function generations(nodes: Map<string, TreeNode>, up: Map<string, Edge[]>, down: Map<string, Edge[]>) {
    const remaining = new Map<string, number>();
    const queue: TreeNode[] = [];
@@ -194,14 +174,9 @@ function assignLanes(people: People, nodes: Map<string, TreeNode>, { selected, l
    function descendants(id: string) {
       const cached = totals.get(id);
       if (cached !== undefined) return cached;
-      const seen = new Set([id]), pending = [id];
-      for (let i = 0; i < pending.length; i++) {
-         for (const to of allChildren.get(pending[i]) ?? []) {
-            if (!seen.has(to)) { seen.add(to); pending.push(to); }
-         }
-      }
-      totals.set(id, seen.size - 1);
-      return seen.size - 1;
+      const count = reach(id, parent => allChildren.get(parent) ?? []).size;
+      totals.set(id, count);
+      return count;
    }
    const children = new Map<string, Edge[]>();
    for (const [id, edges] of down) {
@@ -281,10 +256,10 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    // son Obed and first husband Mahlon are "minor"). Further relatives follow the level.
    const family = immediateFamily(people, selected);
    const basic = (id: string) => id === selected || family.has(id) || id === line?.from || id === line?.to ||
-      rank[people.get(id)!.importance] <= level;
+      importanceRank[people.get(id)!.importance] <= level;
    const visible = (id: string) => basic(id) || open.has(id);
    const edges = connections(people, visible, line);
-   const up = byEndpoint(edges, 'to'), down = byEndpoint(edges, 'from');
+   const up = groupBy(edges, e => e.to), down = groupBy(edges, e => e.from);
    const ancestors = relatives(people, selected, 'anc'), descendants = relatives(people, selected, 'desc');
    const nodes = new Map<string, TreeNode>();
    for (const person of people.values()) {
@@ -292,7 +267,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       if (!visible(id) || (id !== selected && !path.has(id) && !up.has(id) && !down.has(id) &&
          !person.spouses.some(s => people.has(s) && visible(s)))) continue;
       nodes.set(id, { id, person, x: 0, y: 0, row: 0, lane: 0,
-         onTimeline: !!(person.born || person.died || person.periods.length),
+         onTimeline: onTimeline(person),
          lit: line ? path.has(id) : id === selected || (highlight !== 'desc' && ancestors.has(id)) ||
             (highlight !== 'anc' && descendants.has(id)) });
    }
@@ -307,7 +282,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const list = [...nodes.values()];
    const lanes = Math.max(0, ...list.map(n => n.lane)) + 1;
    const maxRow = Math.max(0, ...list.map(n => n.row));
-   const rowH = 28;
+   const rowH = ROW;
    // A large family needs space on either side of the selected generation for
    // continuations. Keep the generation numbers intact for link and kinship tests.
    const focus = nodes.get(selected);
@@ -321,7 +296,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    }
    for (const e of edges) {
       const n = nodes.get(e.to)!;
-      if (!n.person.spouses.some(id => n.row - (nodes.get(id)?.row ?? n.row) > 12)) continue;
+      if (!n.person.spouses.some(id => n.row - (nodes.get(id)?.row ?? n.row) > MAX_SPOUSE_ROWS)) continue;
       // A marker takes the gap above a distant spouse. Otherwise use the
       // existing two-row gap above, with a little more room for the label.
       if (e.run.length || e.to === selected) bands.set(n.row, phone ? 39 : 42);
@@ -330,9 +305,12 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const yAt = (row: number) => 26 + row * rowH + [...bands].reduce((sum, [i, extra]) => i < row ? sum + extra : sum, 0);
    const runs: TreePill[] = [];
    const yOffset = rowH / 2;
+   const runKey = (p: TreePill) => JSON.stringify([...new Set(p.run)].sort());
+   const markerLabel = (kind: TreePill['kind'], count: number) => kind === 'gap' ? '⋯' :
+      translate(locale, kind === 'hidden' ? 'timeline.genealogy.hiddenShort' : 'timeline.genealogy.closeRun', { count });
    function marker(edge: Edge, kind: TreePill['kind']): TreePill {
       const count = edge.run.length, child = nodes.get(edge.to)!;
-      const label = kind === 'gap' ? '⋯' : translate(locale, kind === 'hidden' ? 'timeline.genealogy.hiddenShort' : 'timeline.genealogy.closeRun', { count });
+      const label = markerLabel(kind, count);
       const title = kind === 'hidden' ? translate(locale, 'timeline.genealogy.hidden', { count }) : label;
       return { kind, run: edge.run, child: edge.to, parent: edge.from, label, title, w: kind === 'hidden' ? 32 : 24,
          x: 0, y: yAt(child.row) - yOffset, id: [kind, edge.from, edge.to, runs.length].join('/'),
@@ -368,23 +346,17 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    function merge(group: TreePill[]): TreePill {
       const first = group[0];
       if (group.length === 1) return first;
-      const unique = new Map(group.map(p => [JSON.stringify([...new Set(p.run)].sort()), p]));
+      const unique = new Map(group.map(p => [runKey(p), p]));
       const run = [...new Set(group.flatMap(p => p.run))];
       // One number (review #5): the people the marker hides (or shows), each once; "+4 / +5" read as a range. The
       // runs are named in its card. A gap marker stays "⋯".
-      const label = first.kind === 'gap' ? first.label : translate(locale,
-         first.kind === 'close' ? 'timeline.genealogy.closeRun' : 'timeline.genealogy.hiddenShort', { count: run.length });
+      const label = markerLabel(first.kind, run.length);
       return { ...first, label, title: group.map(p => p.title).join(' / '),
          w: Math.max(first.w, label.length * 6 + 8), run, parents: group.flatMap(p => p.parents ?? [p.parent]),
          dash: group.every(p => p.dash !== 'none') ? first.dash : 'none',
          parts: unique.size > 1 && first.kind !== 'gap' ? [...unique.values()] : undefined };
    }
-   const byChild = new Map<string, TreePill[]>();
-   for (const run of [...runs, ...gaps.values()]) {
-      const group = byChild.get(run.child) ?? [];
-      if (!byChild.has(run.child)) byChild.set(run.child, group);
-      group.push(run);
-   }
+   const byChild = groupBy([...runs, ...gaps.values()], p => p.child);
    const pills: TreePill[] = [];
    for (const group of byChild.values()) {
       // Only a run from the dot immediately above the child can cover its lane.
@@ -393,8 +365,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       const inlineKind = inline[0]?.kind;
       const inlineRuns = inline.filter(p => p.kind === inlineKind);
       const side = group.filter(p => !inlineRuns.includes(p));
-      const key = (p: TreePill) => JSON.stringify([...new Set(p.run)].sort());
-      const sameRun = side.filter(p => inlineRuns.some(q => q.kind === p.kind && key(q) === key(p)));
+      const sameRun = side.filter(p => inlineRuns.some(q => q.kind === p.kind && runKey(q) === runKey(p)));
       let previous: TreePill | undefined;
       if (inlineRuns.length) {
          previous = merge([...inlineRuns, ...sameRun]);
@@ -452,6 +423,9 @@ export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }):
 export const OPEN_TOP = 48;
 /** Screen width of a name beside its dot, for `openView`'s band. */
 const OPEN_LABEL = 140;
+type Position = Pick<TreeNode, 'x' | 'y'> & Partial<Pick<TreeNode, 'lit'>>;
+const openingBand = (nodes: readonly Position[], x: number, k: number, width: number) =>
+   nodes.filter(n => n.x * k + x >= -OPEN_LABEL && n.x * k + x <= width);
 /** Room for a short 12px name right of a dot ("Sarah"): a highlighted dot closer to the right edge reads as unnamed. */
 const EDGE_NAME = 48;
 /** The same for the selected person's family, whose names may be longer ("Ishmael"): they are always named. */
@@ -465,9 +439,9 @@ const EDGE_FAMILY = 72;
  * than `OPEN_TOP` (a short family in a tall box leaves the top half empty), the view moves up until they start there;
  * the person stays in view because they are part of the band.
  */
-export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
-   k: number, highlight: Highlight = 'anc', family: readonly Pick<TreeNode, 'x' | 'y'>[] = []): { x: number; y: number; k: number } {
-   const lit = nodes.filter(node => (node as Partial<TreeNode>).lit);
+export function openView(nodes: readonly Position[], target: Position, size: { w: number; h: number },
+   k: number, highlight: Highlight = 'anc', family: readonly Position[] = []): { x: number; y: number; k: number } {
+   const lit = nodes.filter(node => node.lit);
    if (lit.length > 1) {
       const margin = 16, right = size.w - OPEN_LABEL;
       const meanX = lit.reduce((sum, node) => sum + node.x, 0) / lit.length;
@@ -489,7 +463,7 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
       const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right, size.w + 10, size.w - EDGE_NAME - 1 ].map(edge => edge + (target.x - n.x) * k)) ]
          .map(v => fit(v, size.w))) ];
       const ys = [ ...new Set([ ay, ...lit.flatMap(n => [ OPEN_TOP, bottom ].map(edge => edge + (target.y - n.y) * k)) ].map(v => fit(v, size.h, endY))) ];
-      const inside = (set: readonly Pick<TreeNode, 'x' | 'y'>[], x: number, y: number) => {
+      const inside = (set: readonly Position[], x: number, y: number) => {
          // On a wide tree a short highlighted name fits beside the last
          // lane. Count it before trading that entire branch for side names.
          const limit = set === lit && size.w >= 4 * OPEN_LABEL ? size.w - EDGE_NAME : right;
@@ -502,7 +476,7 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
       };
       // Highlighted dots in the strip at the right edge too narrow for a name (a phone's tools take a column), and the
       // selected person's family in a wider one.
-      const strip = (set: readonly Pick<TreeNode, 'x' | 'y'>[], width: number, x: number, y: number) => set.filter(n => {
+      const strip = (set: readonly Position[], width: number, x: number, y: number) => set.filter(n => {
          const px = n.x * k + x, py = n.y * k + y;
          return px > size.w - width && px <= size.w && py >= 0 && py <= size.h;
       }).length;
@@ -532,25 +506,23 @@ export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pi
    }
    const x = size.w / 2 - target.x * k;
    // A name is drawn to the right of its dot: a person just off the left edge still shows theirs.
-   const band = nodes.filter(node => node.x * k + x >= -OPEN_LABEL && node.x * k + x <= size.w);
+   const band = openingBand(nodes, x, k, size.w);
    const top = Math.min(target.y, ...band.map(node => node.y));
    const y = Math.min(size.h / 2 - target.y * k, OPEN_TOP - top * k);
    return { x, y: clearEdges(nodes, target, size, k, x, y), k };
 }
 
-/** Rows are this far apart (`treeLayout`'s rowH): half of it moves the rows off a box edge. */
-const ROW = 28;
 /**
  * The opening view's vertical offset, moved half a row when a dot in the box's width sits on its top or bottom edge
  * (within 6px). Such a person is both in the box and out of it: no room for a name, and no room for the stub that
  * names a parent beyond the edge (Ruth at 1440 × 900: the box is 27 rows tall and her place at a third of it put
  * Peleg on the top edge and Amon on the bottom one). The way that clears both edges and keeps the person in wins.
  */
-function clearEdges(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
+function clearEdges(nodes: readonly Position[], target: Position, size: { w: number; h: number },
    k: number, x: number, y: number): number {
    // (Zoomed out, every edge has a row near it and names are sparse: nothing to gain.)
    if (ROW * k < 20) return y;
-   const across = nodes.filter(n => n.x * k + x >= -OPEN_LABEL && n.x * k + x <= size.w);
+   const across = openingBand(nodes, x, k, size.w);
    const onEdge = (v: number) => across.some(n => [0, size.h].some(edge => Math.abs(n.y * k + v - edge) < 6));
    if (!onEdge(y)) return y;
    const half = ROW * k / 2;
@@ -567,7 +539,7 @@ function clearEdges(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<Tr
  */
 export function limitOffset(value: number, available: number, scaled: number, reach = available / 2): number {
    const extra = available - scaled;
-   return extra >= 0 ? extra / 2 : Math.max(Math.min(reach, available / 2) - scaled, Math.min(available / 2, value));
+   return extra >= 0 ? extra / 2 : clampPosition(value, Math.min(reach, available / 2) - scaled, available / 2);
 }
 /** Vertical `reach` of `limitOffset`: the last generation may rise to this far from the top of the box. */
 export const OPEN_REACH = 2 * OPEN_TOP;
@@ -580,12 +552,12 @@ export const MAX_BOX = 872;
  * at that view, top to bottom, with `OPEN_TOP` above and below; never under `MIN_BOX` nor over `MAX_BOX`. A line that
  * runs across rather than down then fills a short box instead of leaving most of a tall one empty.
  */
-export function openHeight(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, width: number,
+export function openHeight(nodes: readonly Position[], target: Position, width: number,
    highlight: Highlight = 'anc'): number {
    const view = openView(nodes, target, { w: width, h: MAX_BOX }, 1, highlight);
-   const band = nodes.filter(node => (node as Partial<TreeNode>).lit !== false && node.x + view.x >= -OPEN_LABEL && node.x + view.x <= width).map(node => node.y);
+   const band = openingBand(nodes, view.x, 1, width).filter(node => node.lit !== false).map(node => node.y);
    const extent = Math.max(...band, target.y) - Math.min(...band, target.y);
-   return Math.max(MIN_BOX, Math.min(MAX_BOX, Math.ceil(extent + 3 * OPEN_TOP)));
+   return clampPosition(Math.ceil(extent + 3 * OPEN_TOP), MIN_BOX, MAX_BOX);
 }
 
 /**
@@ -594,8 +566,7 @@ export function openHeight(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: 
  */
 export function twinRuns(pills: readonly Pick<TreePill, 'id' | 'parent' | 'child' | 'dash' | 'run'>[]):
    Map<string, { kind: 'blood' | 'legal' } | { via: string }> {
-   const groups = new Map<string, typeof pills[number][]>();
-   for (const p of pills) groups.set(p.parent + '>' + p.child, [ ...groups.get(p.parent + '>' + p.child) ?? [], p ]);
+   const groups = groupBy(pills, p => p.parent + '>' + p.child);
    const out = new Map<string, { kind: 'blood' | 'legal' } | { via: string }>();
    for (const group of groups.values()) {
       if (group.length < 2) continue;

@@ -31,6 +31,9 @@ async function load(ref) {
       `import { en } from ${dictionary}; const translate = (_, key, vars) =>
          (en[key] ?? key).replaceAll('{count}', vars?.count).replaceAll('{name}', vars?.name);`)
       .replace(/^import .* from '\.\.\/\.\.\/\.\.\/timeline\/format\/text';$/m, 'const txt = value => value?.en ?? "";')
+      .replace("'./treeUtils'", JSON.stringify(utilsURL))
+      .replace("'./treeTracks'", JSON.stringify(tracksURL))
+      .replace("'../../../timeline/person'", JSON.stringify(new URL('src/timeline/person.ts', folder).href))
       .replace("'d3-shape'", JSON.stringify(import.meta.resolve('d3-shape'))));
    return (await import('data:text/javascript,' + encodeURIComponent(js))).treeLayout;
 }
@@ -105,11 +108,13 @@ const args = process.argv.slice(2).filter(arg => arg !== '--browser-only');
 const refs = args.length ? args : ['main', 'bf6c4bfb', 'worktree'];
 const folder = new URL('../', import.meta.url);
 const drawingSource = new URL('../src/pages/timeline/genealogy/treeDrawing.ts', import.meta.url);
+const utilsURL = new URL('src/pages/timeline/genealogy/treeUtils.ts', folder).href;
 const tracksSource = new URL('../src/pages/timeline/genealogy/treeTracks.ts', import.meta.url);
 const tracksURL = 'data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(readFileSync(tracksSource, 'utf8')));
 const { drawTree } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(
    readFileSync(drawingSource, 'utf8')
       .replace("'d3-array'", JSON.stringify(import.meta.resolve('d3-array')))
+      .replace("'./treeUtils'", JSON.stringify(utilsURL))
       .replace("'./treeTracks'", JSON.stringify(tracksURL))
       .replace("'../../../timeline/format/text'", JSON.stringify(new URL('src/timeline/format/text.ts', folder).href))
       .replace("'../../../timeline/scale/packing'", JSON.stringify(new URL('src/timeline/scale/packing.ts', folder).href))

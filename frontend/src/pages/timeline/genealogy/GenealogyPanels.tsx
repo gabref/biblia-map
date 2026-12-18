@@ -17,8 +17,10 @@ import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
+import { importanceRank, onTimeline } from '../../../timeline/person';
 import type { Highlight, Level, TreePill } from './treeLayout';
 
+const levelKeys = ['main', 'secondary', 'all'] as const;
 type People = ReadonlyMap<string, Person>;
 
 /** The tree's filters: inline from 900px as before; when narrow, the content of the filters sheet (design §5.11). */
@@ -32,16 +34,15 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
    const [more, setMore] = useState(false);
    const legal = useMemo(() => [...people.values()].filter(p =>
       [...p.parents, ...p.ancestors].some(link => link.kind === 'legal')), [people]);
-   const runs = pills.map(pill => ({ pill, text: pill.listText ?? pill.title, label: pill.title }));
    const closeOpened = open.size > 0 && <button type="button" onClick={onCloseOpened}>{t('timeline.genealogy.closeOpened')}</button>;
    // What the label says (review #5): the people still hidden, each counted once; a run opened from the list stays
    // in it as its "−n" entry but no longer counts.
    const hiddenPeople = new Set(pills.filter(p => p.kind === 'hidden').flatMap(p => p.run)).size;
    // Closed by default on every screen (G-1): the list grows with the data and would push the tree down the page.
-   const hidden = runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: hiddenPeople })}>
-      <HiddenRuns runs={runs} toggleRun={toggleRun} />
+   const hidden = pills.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: hiddenPeople })}>
+      <HiddenRuns runs={pills} toggleRun={toggleRun} />
    </Disclosure>;
-   const levels = <div className="tl-seg">{(['main', 'secondary', 'all'] as const).map((key, i) =>
+   const levels = <div className="tl-seg">{levelKeys.map((key, i) =>
       <button type="button" key={key} aria-pressed={i === level} onClick={() => onLevel(i as Level)}>
          {t(`timeline.genealogy.level.${key}`)}</button>)}
       {!narrow && closeOpened}
@@ -77,7 +78,7 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
          <FilterGroup title={t('timeline.genealogy.lightUp')} inline>{lightUp}</FilterGroup>
          {count}
          <Disclosure label={t('timeline.genealogy.moreFilters')}
-            summary={<span className="gen-filter-summary"> · {t(`timeline.genealogy.level.${(['main', 'secondary', 'all'] as const)[level]}`)}
+            summary={<span className="gen-filter-summary"> · {t(`timeline.genealogy.level.${levelKeys[level]}`)}
                {open.size > 0 && <> · {t('timeline.genealogy.openedCount', { count: open.size })}</>}</span>}>
             <div className="gen-more-filters">
                <FilterGroup title={t('timeline.genealogy.show')}>{levels}{hidden && <div className="gen-hidden">{hidden}</div>}</FilterGroup>
@@ -94,7 +95,6 @@ function FilterGroup({ title, children, inline }: { title: string; children: Rea
 }
 
 export interface PersonChoice { id: string; label: string; key: string; rank: number }
-const importanceRank = { major: 0, normal: 1, minor: 2 } as const;
 /**
  * Everyone loaded, by name, for the person select and search (review #14). A name several people share gets the
  * person's dates, else a recorded relative ("Eber · son of Shelah", "Maacah · wife of David"), else their role,
@@ -103,14 +103,17 @@ const importanceRank = { major: 0, normal: 1, minor: 2 } as const;
 export function usePersonChoices(people: People): PersonChoice[] {
    const t = useT(), locale = useLocale();
    return useMemo(() => {
-      const named = [...people.values()].map(p => ({ p, name: txt(p.name, locale) }));
-      const uses = new Map<string, number>();
-      for (const { name } of named) uses.set(name, (uses.get(name) ?? 0) + 1);
+      const named = [...people.values()].map(p => ({ p, label: txt(p.name, locale) }));
+      const duplicates = (list: { label: string }[]) => {
+         const seen = new Set<string>(), repeated = new Set<string>();
+         for (const { label } of list) (seen.has(label) ? repeated : seen).add(label);
+         return repeated;
+      };
+      const uses = duplicates(named);
       const collator = new Intl.Collator(locale, { sensitivity: 'base' });
       const nameOf = (id: string) => { const other = people.get(id); return other && txt(other.name, locale); };
-      const choices = named.map(({ p, name }) => {
-         let label = name;
-         if ((uses.get(name) ?? 0) > 1) {
+      const choices = named.map(({ p, label }) => {
+         if (uses.has(label)) {
             const parent = p.parents.map(link => nameOf(link.person)).find(Boolean);
             const spouse = p.spouses.map(nameOf).find(Boolean);
             const child = p.children.map(link => nameOf(link.person)).find(Boolean);
@@ -127,15 +130,14 @@ export function usePersonChoices(people: People): PersonChoice[] {
       // Two still alike ("Maacah · wife of David" twice is not possible, two kings of one name are): the passage too,
       // unless the label already ends with it; then, still alike (two Jozabads in one verse), which of them: "1st",
       // "2nd" (Codex round 2).
-      const count = (list: ReadonlyArray<{ label: string }>) => list.reduce((map, { label }) => map.set(label, (map.get(label) ?? 0) + 1), new Map<string, number>());
-      const twice = count(choices);
+      const twice = duplicates(choices);
       const passages = choices.map(({ p, label }) => {
          const ref = p.refs[0] && verseRangeLabel(p.refs[0], locale);
-         return { p, label: (twice.get(label) ?? 0) > 1 && ref && !label.endsWith(' · ' + ref) ? label + ' · ' + ref : label };
+         return { p, label: twice.has(label) && ref && !label.endsWith(' · ' + ref) ? label + ' · ' + ref : label };
       });
-      const still = count(passages), seen = new Map<string, number>();
+      const still = duplicates(passages), seen = new Map<string, number>();
       return passages.sort((a, b) => a.p.id.localeCompare(b.p.id)).map(({ p, label }) => {
-         if ((still.get(label) ?? 0) > 1) {
+         if (still.has(label)) {
             const n = (seen.get(label) ?? 0) + 1;
             seen.set(label, n);
             label += ' · ' + t('timeline.genealogy.pick.nth', { n });
@@ -156,22 +158,24 @@ export function PersonSearch({ choices, select }: { choices: readonly PersonChoi
    const [query, setQuery] = useState('');
    const [focused, setFocused] = useState(false);
    const [activeIndex, setActiveIndex] = useState(0);
+   function changeQuery(value: string) {
+      setQuery(value);
+      setActiveIndex(0);
+   }
    const inputRef = useRef<HTMLInputElement>(null);
    const listId = useId();
    const needle = fold(query.trim());
    const found = useMemo(() => {
       if (!needle) return [];
-      const starts = choices.filter(c => c.key.startsWith(needle)), within = choices.filter(c => !c.key.startsWith(needle) && c.key.includes(needle));
-      const byRank = (list: PersonChoice[]) => [...list].sort((a, b) => a.rank - b.rank);
-      return [...byRank(starts), ...byRank(within)];
+      return choices.filter(c => c.key.includes(needle)).sort((a, b) =>
+         Number(b.key.startsWith(needle)) - Number(a.key.startsWith(needle)) || a.rank - b.rank);
    }, [choices, needle]);
    const options = found.slice(0, 8);
    const expanded = focused && !!needle;
    const active = options[Math.min(activeIndex, options.length - 1)];
    function pick(id: string) {
       select(id);
-      setQuery('');
-      setActiveIndex(0);
+      changeQuery('');
       inputRef.current?.focus({ preventScroll: true });
    }
    return <div className="gen-person-search">
@@ -179,7 +183,7 @@ export function PersonSearch({ choices, select }: { choices: readonly PersonChoi
          role="combobox" aria-label={t('timeline.genealogy.findPerson')} aria-controls={listId} aria-expanded={expanded}
          aria-autocomplete="list" aria-activedescendant={expanded && active ? `${listId}-${active.id}` : undefined}
          autoComplete="off" spellCheck={false}
-         onChange={event => { setQuery(event.target.value); setActiveIndex(0); }}
+         onChange={event => changeQuery(event.target.value)}
          onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
          onKeyDown={event => {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -192,8 +196,7 @@ export function PersonSearch({ choices, select }: { choices: readonly PersonChoi
                pick(active.id);
             } else if (event.key === 'Escape' && query) {
                event.preventDefault();
-               setQuery('');
-               setActiveIndex(0);
+               changeQuery('');
             }
          }} />
       <p className="visually-hidden" role="status">{!needle ? '' : found.length ?
@@ -216,12 +219,12 @@ function fold(text: string) { return text.normalize('NFD').replace(/\p{M}/gu, ''
 
 /** The buttons that open or close hidden generations, with a search field first when there are more than 12. */
 function HiddenRuns({ runs, toggleRun }: {
-   runs: Array<{ pill: TreePill; label: string; text: string }>; toggleRun(pill: TreePill): void;
+   runs: TreePill[]; toggleRun(pill: TreePill): void;
 }): React.ReactElement {
    const t = useT();
    const [query, setQuery] = useState('');
    const needle = fold(query.trim());
-   const shown = needle ? runs.filter(run => fold(run.label).includes(needle)) : runs;
+   const shown = needle ? runs.filter(run => fold(run.title).includes(needle)) : runs;
    // A shown run leaves the list: keep the keyboard where it was, on the next run (or the search, or the list itself).
    const box = useRef<HTMLDivElement>(null), search = useRef<HTMLInputElement>(null), opened = useRef<number | null>(null);
    useLayoutEffect(() => {
@@ -239,8 +242,8 @@ function HiddenRuns({ runs, toggleRun }: {
       <p className={shown.length ? 'visually-hidden' : 'gen-run-empty'} role="status">{!needle ? ''
          : shown.length ? t('timeline.genealogy.hiddenMatches', { count: shown.length }) : t('timeline.genealogy.hiddenNoMatch')}</p>
       {shown.length > 0 && <div className="gen-run-list">
-         {shown.map(({ pill, label, text }, i) => <button key={pill.id} type="button" aria-label={label}
-            onClick={() => { opened.current = i; toggleRun(pill); }}>{text}</button>)}
+         {shown.map((pill, i) => <button key={pill.id} type="button" aria-label={pill.title}
+            onClick={() => { opened.current = i; toggleRun(pill); }}>{pill.listText ?? pill.title}</button>)}
       </div>}
    </div>;
 }
@@ -274,7 +277,6 @@ function KinRows({ direct, distant, people, select, up }: {
 export function GenealogyPanels({ store, people, person, params, counts, select }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const name = txt(person.name, locale);
-   const onTimeline = !!(person.born || person.died || person.periods.length);
    const index = store.researchIndex();
    const ties = [...person.parents, ...person.children, ...person.relations].filter(link => link.label && people.has(link.person));
    const dates = person.born || person.died ? formatDated({ from: person.born, to: person.died }, locale) : t('timeline.genealogy.noDates');
@@ -295,7 +297,7 @@ export function GenealogyPanels({ store, people, person, params, counts, select 
          {!index ? <Skeleton lines={1} /> : research ? <ResearchCards store={store} id={person.id} params={params} /> :
             <p className="gen-no-research">{t('timeline.genealogy.noResLine', { name })}</p>}
          <div className="tl-row-links">
-            {onTimeline ? <AppLink href={timelineHref('regions', params, [['sel', person.id]])}>{t('timeline.genealogy.seeInTimeline')}</AppLink> :
+            {onTimeline(person) ? <AppLink href={timelineHref('regions', params, [['sel', person.id]])}>{t('timeline.genealogy.seeInTimeline')}</AppLink> :
                <span className="caption">{t('timeline.genealogy.notInTimeline')}</span>}
             <AppLink href={researchHref(undefined, params)}>{t('timeline.genealogy.allResearch')}</AppLink>
          </div>

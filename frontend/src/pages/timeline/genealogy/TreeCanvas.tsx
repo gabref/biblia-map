@@ -16,9 +16,8 @@ import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, type Highlight,
 
 import { drawTree, familyIds, type MeasureName } from './treeDrawing';
 import { usePlacement } from './usePlacement';
-
-interface TreeCoverage { left: number; right: number; top: number; bottom: number }
-function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): TreeCoverage {
+import { clampPosition, type Box } from './treeTracks';
+function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): Box {
    return { left: (-x - w * margin) / k, right: (w * (1 + margin) - x) / k,
       top: (-y - h * margin) / k, bottom: (h * (1 + margin) - y) / k };
 }
@@ -125,7 +124,7 @@ function useNameMeasure(ref: React.RefObject<HTMLDivElement | null>): MeasureNam
 
 function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, highlight = 'anc' }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
-   const phone = useMediaQuery(PHONE), tap = phone;
+   const phone = useMediaQuery(PHONE);
    // Narrow, a tap on a name opens the selection sheet at once: a second tap would land on its scrim.
    const narrow = useTimelineNarrow();
    const ref = useRef<HTMLDivElement | null>(null);
@@ -267,17 +266,27 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    // Touch: a transparent 44px target behind each pill that opens or closes generations. It is drawn
    // under the people, so a tap on a dot or a name next to the pill still selects that person.
    const hit = 44 / k;
+   const activeCard = card && layout.pills.find(p => p.id === card);
+   function activateKey(event: React.KeyboardEvent, action: () => void) {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (!event.repeat) action();
+   }
    // On a tall phone, keep an end-of-line selection in the lower part of
    // the frame as the buttons reveal earlier generations.
    const zoom = (factor: number) => pan.zoomBy(factor, phone && highlight === 'anc' ? [size.w / 2, size.h * 2 / 3] : undefined);
-   const zoomOut = () => zoom(0.8), zoomIn = () => zoom(1.25), centre = () => pan.setView(centred(k));
+   function tool(label: string, onClick: () => void, Icon: typeof Plus, symbol?: string, disabled?: boolean) {
+      return phone ? <IconButton variant="secondary" {...{ label, onClick, disabled }}><Icon size={20} aria-hidden="true" /></IconButton> :
+         <button type="button" aria-label={symbol ? label : undefined} disabled={disabled} onClick={onClick}>{symbol ?? label}</button>;
+   }
+   const zoomInButton = tool(t('verse.graph.zoomIn'), () => zoom(1.25), Plus, '+', k >= max);
+   const zoomOutButton = tool(t('verse.graph.zoomOut'), () => zoom(0.8), Minus, '−', k <= min);
+   const wholeTreeButton = tool(t('timeline.genealogy.wholeTree'), wholeTree, Maximize);
+   const centreButton = tool(t('timeline.genealogy.centre'), () => pan.setView(centred(k)), LocateFixed);
+   const zoomReadout = <output className={cx('gen-zoom', phone && 'gen-zoom-float')} aria-label={t('timeline.zoom.level')}>{Math.round(k * 100)}%</output>;
    return <>
       {!phone && <div className="tl-zoom gen-viewbar">
-         <button type="button" aria-label={t('verse.graph.zoomOut')} disabled={k <= min} onClick={zoomOut}>−</button>
-         <output className="gen-zoom" aria-label={t('timeline.zoom.level')}>{Math.round(k * 100)}%</output>
-         <button type="button" aria-label={t('verse.graph.zoomIn')} disabled={k >= max} onClick={zoomIn}>+</button>
-         <button type="button" onClick={wholeTree}>{t('timeline.genealogy.wholeTree')}</button>
-         <button type="button" onClick={centre}>{t('timeline.genealogy.centre')}</button>
+         {zoomOutButton}{zoomReadout}{zoomInButton}{wholeTreeButton}{centreButton}
       </div>}
       {/* A short opening band: the box shrinks to it, never under MIN_BOX (review I-9, prototype hv). */}
       <div className="gen-well"><div className="gen-viewport" ref={bind} tabIndex={0} role="region" aria-label={t('timeline.genealogy.title')}
@@ -293,14 +302,14 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                {spouses.map(pair => <path key={pair.id} className={cx('gen-spouse', pair.faint && 'gen-faint', pair.lit && 'gen-lit')}
                   d={pair.d} data-preview-link={pair.preview || undefined} data-from={pair.from} data-to={pair.to} />)}
                {!settling && stubs.map(({ id, label, peer }) => {
-                  const height = tap ? hit : 24 / k, width = Math.max(height, label.right - label.left);
-                  const left = Math.max(-x / k, Math.min((label.left + label.right - width) / 2, (size.w - x) / k - width));
-                  const top = Math.max(-y / k, Math.min(label.y - height / 2, (size.h - y) / k - height));
+                  const height = phone ? hit : 24 / k, width = Math.max(height, label.right - label.left);
+                  const left = clampPosition((label.left + label.right - width) / 2, -x / k, (size.w - x) / k - width);
+                  const top = clampPosition(label.y - height / 2, -y / k, (size.h - y) / k - height);
                   return <rect key={id} className="gen-stub-hit" aria-hidden="true"
                      x={left} y={top} width={width} height={height}
                      onClick={() => clickStub(peer.id)} />;
                })}
-               {!settling && tap && pills.map(({ p, w, left, y }) => p.kind !== 'gap' && <rect key={p.id} className="gen-pill-hit"
+               {!settling && phone && pills.map(({ p, w, left, y }) => p.kind !== 'gap' && <rect key={p.id} className="gen-pill-hit"
                   x={left + w / 2 - Math.max(w, hit) / 2} y={y - hit / 2} width={Math.max(w, hit)} height={hit} onClick={() => clickPill(p)} />)}
                {layout.nodes.map(n => {
                   const active = n.id === selected;
@@ -335,12 +344,10 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      y * k + pan.view.y >= 0 && y * k + pan.view.y <= size.h ? 0 : undefined}
                   aria-haspopup={p.parts ? 'dialog' : undefined}
                   onClick={() => clickPill(p)} onKeyDown={event => {
-                     if (p.kind === 'gap' || (event.key !== 'Enter' && event.key !== ' ')) return;
-                     event.preventDefault();
-                     if (!event.repeat) {
+                     if (p.kind !== 'gap') activateKey(event, () => {
                         activatePill(p);
                         if (!p.parts) ref.current?.focus({ preventScroll: true });
-                     }
+                     });
                   }}>
                   <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : p.title}</title>
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
@@ -363,11 +370,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      });
                   return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                      aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
-                     onClick={() => clickStub(peer.id)} onKeyDown={e => {
-                        if (e.key !== 'Enter' && e.key !== ' ') return;
-                        e.preventDefault();
-                        if (!e.repeat) clickStub(peer.id);
-                     }}>
+                     onClick={() => clickStub(peer.id)} onKeyDown={event => activateKey(event, () => clickStub(peer.id))}>
                      <title>{title}</title>
                      <path className={cx(link ? 'gen-link' : 'gen-spouse', 'gen-stub-stem', lit && 'gen-lit')} d={d}
                         data-from={node.id} data-to={peer.id}
@@ -385,8 +388,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
             </g>
          </svg>
       </div>
-      {card && <PillCard pill={layout.pills.find(p => p.id === card)}
-         name={txt(byId.get(layout.pills.find(p => p.id === card)?.child ?? '')?.person.name, locale)} drawn={pills.find(item => item.p.id === card)} view={pan.view}
+      {activeCard && <PillCard pill={activeCard}
+         name={txt(byId.get(activeCard.child)?.person.name, locale)} drawn={pills.find(item => item.p.id === activeCard.id)} view={pan.view}
          size={size} pillHeight={pillHeight} cardRef={cardRef} toggleRun={toggleRun}
          onRun={p => { refocus.current = { child: p.child, run: p.run, kind: p.kind === 'close' ? 'hidden' : 'close' }; }}
          onClose={(focus = true) => {
@@ -396,16 +399,9 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       {/* Phones: the tools in a column of their own beside the drawing, so they never cover a name (review #11). The
           column is outside the pan area: a finger there still scrolls the page past the tree. */}
       {phone && <div className="gen-tool-column">
-         <output className="gen-zoom gen-zoom-float" aria-label={t('timeline.zoom.level')}>{Math.round(k * 100)}%</output>
+         {zoomReadout}
          <div className="gen-tools">
-            <IconButton variant="secondary" label={t('verse.graph.zoomIn')} disabled={k >= max} onClick={zoomIn}>
-               <Plus size={20} aria-hidden="true" /></IconButton>
-            <IconButton variant="secondary" label={t('verse.graph.zoomOut')} disabled={k <= min} onClick={zoomOut}>
-               <Minus size={20} aria-hidden="true" /></IconButton>
-            <IconButton variant="secondary" label={t('timeline.genealogy.wholeTree')} onClick={wholeTree}>
-               <Maximize size={20} aria-hidden="true" /></IconButton>
-            <IconButton variant="secondary" label={t('timeline.genealogy.centre')} onClick={centre}>
-               <LocateFixed size={20} aria-hidden="true" /></IconButton>
+            {zoomInButton}{zoomOutButton}{wholeTreeButton}{centreButton}
          </div>
       </div>}
       </div>
@@ -422,7 +418,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
  * It sits under the marker inside the tree's box, closes with its X, Escape, a click elsewhere or any change of tree.
  */
 function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRun, onClose, onRun }: {
-   pill: TreePill | undefined; name: string; drawn: { left: number; w: number; y: number } | undefined; view: PanZoomView;
+   pill: TreePill; name: string; drawn: { left: number; w: number; y: number } | undefined; view: PanZoomView;
    size: { w: number; h: number }; pillHeight: number; cardRef: React.RefObject<HTMLDivElement | null>;
    toggleRun(pill: TreePill): void; onClose(focus?: boolean): void; onRun(pill: TreePill): void;
 }): React.ReactElement | null {
@@ -460,7 +456,7 @@ function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRu
       };
    }, []);
    const width = Math.min(300, size.w - 16);
-   const left = drawn ? Math.max(8, Math.min((drawn.left + drawn.w / 2) * view.k + view.x - width / 2, size.w - width - 8)) : 8;
+   const left = drawn ? clampPosition((drawn.left + drawn.w / 2) * view.k + view.x - width / 2, 8, size.w - width - 8) : 8;
    const markerTop = drawn ? (drawn.y - pillHeight / 2) * view.k + view.y : 0;
    const markerBottom = drawn ? (drawn.y + pillHeight / 2) * view.k + view.y : 0;
    useLayoutEffect(() => {
@@ -477,7 +473,7 @@ function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRu
       const height = card.scrollHeight, room = Math.max(0, roomBottom - roomTop);
       const below = Math.max(roomTop, markerBottom + 6), above = markerTop - 6 - height;
       const top = below + height <= roomBottom ? below : above >= roomTop ? above :
-         Math.max(roomTop, Math.min(below, roomBottom - height));
+         clampPosition(below, roomTop, roomBottom - height);
       const maxHeight = height > room ? room : undefined;
       setPlace(old => old && old.top === top && old.maxHeight === maxHeight ? old : { top, maxHeight });
    }, [cardRef, markerTop, markerBottom, size.h, pill, moved]);
@@ -495,7 +491,7 @@ function PillCard({ pill, name, drawn, view, size, pillHeight, cardRef, toggleRu
       if (at.bottom > shown.bottom) card.scrollTop += at.bottom - shown.bottom;
       else if (at.top < shown.top) card.scrollTop -= shown.top - at.top;
    }, [place, cardRef]);
-   if (!pill?.parts) return null;
+   if (!pill.parts) return null;
    const parts = pill.parts;
    const closing = pill.kind === 'close';
    function run(target: TreePill) {

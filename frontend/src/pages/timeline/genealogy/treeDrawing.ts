@@ -1,4 +1,5 @@
 import { bisector } from 'd3-array';
+import { importanceRank } from '../../../timeline/person';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { Locale } from '../../../i18n';
@@ -10,7 +11,7 @@ import { Bands, bends, bounds, chords, clampPosition, hitsBox, inLinkRange, link
 
 export type MeasureName = (text: string, px: number, bold: boolean, italic?: boolean) => { width: number; height: number };
 
-interface Label extends Box { stub?: boolean; name: string; x: number; y: number; anchor: 'start' | 'end' | 'middle'; leader?: string; textLength?: number }
+interface Label extends Box { stub?: boolean; font?: number; name: string; x: number; y: number; anchor: 'start' | 'end' | 'middle'; leader?: string; textLength?: number }
 interface Ink { lit: boolean; dash: string }
 interface Stroke extends Ink {
    id: string; d: string; from: string; to?: string; routed?: boolean; faint?: boolean; preview?: boolean;
@@ -45,6 +46,7 @@ const branchSlots = [
    [11, 17], [18, 0], [22, 0], [0, 19], [0, 17], [0, 15.5], [0, 16.5], [0, 16], [0, 21], [6, 17], [-2, 16.2], [-1.25, 16.1], [4, 16.3], [4, 17], [5, 15.7], [3, 15.5],
    [13, 0], [11, 0], [9, 0], [8, 0], [9, 12], [13, 8], [14, 4], [12, 4],
 ];
+const childSlots = [...branchSlots, [2, 17]];
 // Reserve the fine search for selected relatives, marriages and two visible ends.
 const stubSlots = [
    [0, 35.5], [9, 22], [3, 27], ...branchSlots, [18, 11], [3, 18], [3, 17], [3, 16], [3, 15], [6, 16], [7, 17],
@@ -52,6 +54,8 @@ const stubSlots = [
    [6, 11], [4, 11], [9, 17], [8, 16], [7, 16], [8, 18],
    [-5, 16.5], [-10, 17], [-16, 17], [-11, 34], [0, 23.7], [0.5, 14],
 ];
+
+const countSlots = [...stubSlots, [1.75, 16]];
 
 // Vertical leader offsets in lines, starting near the dot and extending past the outer rows.
 const nearOffsets = [0, -0.5, 0.5];
@@ -243,7 +247,8 @@ export function drawTree(
       return !someDot(b, nearest + margin, other => other !== n && nameDistance(b, other) < nearest + margin);
    }
    const bareName = (name: string) => name.replace(/ \([^()]+\)$/, '');
-   const shortName = (p: TreeNode) => txt(p.person.short, locale) || bareName(txt(p.person.name, locale));
+   const shortIn = (p: TreeNode, language: Locale) => txt(p.person.short, language) || bareName(txt(p.person.name, language));
+   const shortName = (p: TreeNode) => shortIn(p, locale);
    // Keep a small allowance above 80% for the difference between
    // hinted canvas advances and the browser's shaped SVG glyphs.
    function condense(b: Label) {
@@ -756,7 +761,10 @@ export function drawTree(
                touchPills = false;
                // The low slot can land on the double line. A leader below it
                // would take the next generation’s name slot instead.
-               if (label && tight && !important && dy === 8 && protectedLines.hasSpanHitting(b, 0)) return;
+               if (label && reading && !important && dy === 8 && protectedLines.hasSpanHitting(b, 0)) {
+                  if (tight) return;
+                  label = undefined;
+               }
             }
          }
       }
@@ -834,11 +842,15 @@ export function drawTree(
       texts?: string[], straight = false) {
       if (namedPeers.has(peer.id) || !labels.has(n.id)) return;
       const own = n === target && !seen(peer), dx = Math.sign(peer.x - n.x), dy = Math.sign(peer.y - n.y);
+      // A group leaving the last lane can sit below its parent over a plain link.
+      const edgeGroup = tight && !own && !marriage && dy > 0 && (texts?.length ?? 0) > 1 &&
+         n.row === target.row && n.x + colW > viewport.right;
       const flexible = own || marriage || seen(peer);
       const child = own && !marriage && dy > 0;
       const sign = marriage || dy < 0 ? -1 : 1;
-      const sides = own && marriage && dx && manySpouses ? [dx] : dx < 0 ? LEFT_FIRST : BOTH_SIDES;
+      const sides = dx < 0 ? LEFT_FIRST : BOTH_SIDES;
       const rises = child ? [1] : [sign, -sign];
+      const arrowSlots = flexible ? stubSlots : dy > 0 ? childSlots : branchSlots;
       const arrow = marriage && (!dy || own && dx) ? dx < 0 ? '←' : '→' :
          dy < 0 ? straight || !dx ? '↑' : dx < 0 ? '↖' : '↗' : straight || !dx ? '↓' : dx < 0 ? '↙' : '↘';
       // Compare nearest edges, including both ends of a long group. Allow for
@@ -847,7 +859,7 @@ export function drawTree(
          Math.max(0, b.top - d.y, d.y - b.bottom));
       const place = (label: Label, name: string) => {
          label.stub = true;
-         if (!inBox(label) || !freeName(label, flexible) || someDot(label, 10 + 1 / k, d => d !== n && distance(label, d) < 10 + 1 / k) ||
+         if (!inBox(label) || !freeName(label, flexible || edgeGroup) || someDot(label, 10 + 1 / k, d => d !== n && distance(label, d) < 10 + 1 / k) ||
             other && (overlaps(label, other.label, 0.25 / k) || other.stem.some(s => hitsBox(s, label, 1)))) return;
          // Side arrows can overhang the text advance. Leave extra room at
          // their far end for a neighbouring dot.
@@ -858,7 +870,7 @@ export function drawTree(
          if (someDot(label, min, d => d !== n && distance(label, d) < min) ||
             protectedLines.hasSpanHitting(label)) return;
          if (phone && !own && stubs.filter(s => Math.abs(s.label.left + s.label.right - label.left - label.right) * k < 280 &&
-            Math.abs(s.label.y - label.y) * k < 50).length >= 3) return;
+            Math.abs(s.label.y - label.y) * k < 50).length >= (edgeGroup ? 4 : 3)) return;
          const tip = label.anchor === 'middle' ? point(n.x + Math.sign(label.x - n.x) * 2.5 / k, label.y + Math.sign(n.y - label.y) * 10 / k) :
             point(label.x + (label.anchor === 'end' ? 3 : -3) / k, label.y);
          const stem = bends([n, tip]);
@@ -870,13 +882,29 @@ export function drawTree(
          // Instrument Sans has ↑ and ↓ only. Give other arrows a fixed advance so a different
          // system fallback cannot displace a whole continuation in a tight gap.
          const text = marriage ? `= ${name} ${arrow}` : `${arrow} ${name}`;
-         const shape = labelBox(text.replace(/[←→↖-↙]/, ''), 0, 0, 'start', lit, stubFont, true);
-         if (shape.name !== text) shape.right += stubFont;
-         shape.name = text;
+         const shapeAt = (size: number) => {
+            const shape = labelBox(text.replace(/[←→↖-↙]/, ''), 0, 0, 'start', lit, size, true);
+            if (shape.name !== text) shape.right += size;
+            shape.name = text;
+            return shape;
+         };
+         const shape = shapeAt(stubFont);
+         // Keep a partner’s row clear for the double line. A child can
+         // sit above the outer end of the arc, away from the selection.
+         if (!flexible && !phone && k === 1 && dy > 0 && n.row === target.row && married.has(n.id)) {
+            const left = n.x < target.x;
+            const above = moveLabel(shape, n.x + (left ? -4 : 4), n.y - 23, left ? 'end' : 'start');
+            const result = place(above, name);
+            if (result) return result;
+         }
          let fallback;
          // Give the count and arrow their full advance wherever the whole group fits.
          const widths = marriage && name.includes('+') ? [false, true] : [true];
-         for (const squeeze of widths) for (const side of sides) for (const rise of rises) for (const [run, height] of flexible ? stubSlots : branchSlots) {
+         for (const squeeze of widths) for (const side of sides) for (const rise of rises) for (const [run, height] of squeeze ? arrowSlots : countSlots) {
+            // A count on the opposite side needs a level stem and measured
+            // glyphs so its arrow doesn't point back into the selection.
+            const opposite = own && marriage && dx !== 0 && manySpouses && side !== dx;
+            if (opposite && (squeeze || height || narrow || !measure)) continue;
             // A negative run tucks an elevated spouse label back across
             // the dot at the edge of the frame. Children get the gap below
             // the name, centred on the dot or clear of its stem on either side.
@@ -889,7 +917,9 @@ export function drawTree(
             // A pan can leave less than a row at the bottom. Then allow a
             // shallower stem down to the side, still below the parent.
             if (child && (!height || height < 15 && n.y + 22 / k < viewport.bottom || run && run < 8)) continue;
-            const b = moveLabel(shape, n.x + side * run / k, n.y + rise * height / k, run && side < 0 ? 'end' : 'start');
+            const x = n.x + side * run / k, y = n.y + rise * height / k;
+            const anchor = run && side < 0 ? 'end' : 'start';
+            let b = moveLabel(shape, x, y, anchor);
             if (!run) {
                if (height <= 16.5 || high || own && (shape.right > colW * 2 - 30 / k || !manySpouses && k < 0.75)) condense(b);
                const w = b.right - b.left;
@@ -898,6 +928,14 @@ export function drawTree(
                b.left = b.x - w / 2;
                b.right = b.x + w / 2;
             } else if (marriage && run <= 11 && squeeze) condense(b);
+            // A long diagonal may reach the next lane even after condensation.
+            // Remeasure at the minimum reading size instead of squeezing it further.
+            if (run === 0.5 && !phone && k < 0.75 && !seen(peer) && b.textLength && b.textLength > colW - 8 / k) {
+               // Inset the smaller glyphs half a pixel from the parent line.
+               b = moveLabel(shapeAt(9 / k), x + side * 0.5 / k, y - rise * 0.5 / k, anchor);
+               b.font = 9 / k;
+               condense(b);
+            }
             if (run < 8) {
                b.anchor = 'middle';
                b.x = (b.left + b.right) / 2;
@@ -905,7 +943,7 @@ export function drawTree(
             const result = place(b, name);
             if (!result) continue;
             // Save a slot over a secondary line only until we find a clear one.
-            if (!flexible || !(own && marriage && height < 9) && !lines.hasSpanHitting(b, -3 / k)) return result;
+            if (!flexible || !(own && marriage && height < 9 && !opposite) && !lines.hasSpanHitting(b, -3 / k)) return result;
             fallback ??= result;
          }
          if (fallback) return fallback;
@@ -1062,12 +1100,30 @@ export function drawTree(
    }
    function placeSide(list: Group[]) {
       if (list.length > 1 && drawGroup(merge(list), true)) return;
-      // Skip only the exact single-link attempt. A later peer changes
-      // the group text, so that diagonal still needs measuring.
-      const rest = list.filter(group => group.links.length === 1 && triedDiagonal.has(group.links[0]) || !drawGroup(group, false));
+      // When single children on opposite sides compete for the last
+      // slot, try the most important first, in a language-independent order.
+      const competing = list.length > 1 && list[0].kind === 'children' && list.every(g => g.peers.length === 1);
+      if (competing) {
+         list.sort(({ peers: [a] }, { peers: [b] }) =>
+            importanceRank[a.person.importance] - importanceRank[b.person.importance] || a.id.localeCompare(b.id, 'en'));
+      }
+      let keepFirst = false;
+      const rest = list.filter(group => {
+         // A later peer changes the group text. Skip only the exact single-link attempt.
+         if (keepFirst || group.links.length === 1 && triedDiagonal.has(group.links[0])) return true;
+         if (drawGroup(group, false)) return false;
+         if (competing && group === list[0]) {
+            // A translation that fits in only one language must not switch
+            // the named child. Probe the other spelling without reserving it.
+            const { n, peers: [child], links } = group;
+            const other = shortIn(child, locale === 'en' ? 'it' : 'en');
+            keepFirst = other !== shortName(child) && !!placeStub(n, child, links.some(l => l.lit), false, undefined, [other]);
+         }
+         return true;
+      });
       if (!rest.length) return;
       const left = merge(rest);
-      if ((list.length === 1 || rest.length < list.length) && drawGroup(left, true)) return;
+      if (!keepFirst && (list.length === 1 || rest.length < list.length) && drawGroup(left, true)) return;
       // At a crowded edge with no room for a stub: a link to the next generation close by carries on out of the
       // box, like the trunk; anything further keeps its faint line, the last resort.
       for (const link of left.links) {

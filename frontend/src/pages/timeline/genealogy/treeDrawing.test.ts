@@ -172,6 +172,15 @@ it.each([
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
    stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));
 
+it('switches to the other child only when neither spelling of the first fits', () => {
+   const { layout, byId, target, viewport, coverage, k } = phoneView('david', 1);
+   const sons = (tooWide: RegExp) => drawTree(layout, byId, target, 'en', viewport, coverage, k, true,
+      (text, px, bold) => ({ width: tooWide.test(text) ? 400 : textWidth(text, px, bold ? 650 : 400), height: 14 }),
+      count => count + ' more').stubs.filter(s => s.node.id === 'bath-sheba' && s.link).map(s => s.peer.id);
+   expect(sons(/Shammua/)).not.toContain('shobab-son-of-david');
+   expect(sons(/Shammua|Sammua/)).toContain('shobab-son-of-david');
+});
+
 it('keeps continuation boxes and stems fixed across arrow fallback widths', () => {
    const { layout, byId, target, viewport, coverage, k } = phoneView('jacob', 1);
    const draw = (arrowWidth: number) => drawTree(layout, byId, target, 'en', viewport, coverage, k, true,

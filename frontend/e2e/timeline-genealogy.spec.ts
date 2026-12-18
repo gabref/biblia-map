@@ -961,7 +961,41 @@ test('a late marriage turn clears the selected parent’s group', async ({ page 
       if (mobile || step !== 80) {
          await expect(group).toBeVisible();
          expect(await groupStrokes(group)).not.toContain('protected');
+         if (step < 100) {
+            const marriage = canvas.locator('path.gen-spouse[data-from="david"][data-to="bath-sheba"]:not([data-preview-link])');
+            for (const id of ['seth', 'enosh']) {
+               await expectClearOfLine(canvas.locator(`[data-person="${id}"] text`), marriage);
+            }
+         }
       }
+   }
+});
+
+test('desktop: the turn around Esau’s children clears Judith', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width: 1440, height: 900 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=esau&lang=it');
+   const canvas = page.locator('.gen-viewport');
+   await expectClearOfLine(canvas.locator('[data-person="judith"] text'),
+      canvas.locator('path.gen-spouse[data-from="jacob"][data-to="leah"]:not([data-preview-link])'));
+   const children = canvas.locator('.gen-stub text', { hasText: 'Ialam, Cora' });
+   await expect(children).toBeVisible();
+   expect(await groupStrokes(children)).not.toContain('protected');
+});
+
+test('phone: upward spouse labels leave the incoming column clear at 80%', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 390, height: 844 });
+   await page.unroute('**/generated/timeline/**');
+   const canvas = page.locator('.gen-viewport');
+   for (const [id, arrow] of [['hagar', '↑'], ['bilhah', '↗']]) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=en');
+      await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
+      await expect(canvas).not.toHaveAttribute('data-settling');
+      const label = canvas.locator('.gen-stub text', { hasText: '= Oholibamah ' + arrow });
+      await expect(label).toBeVisible();
+      expect(await groupStrokes(label)).toEqual([]);
    }
 });
 
@@ -1004,6 +1038,10 @@ test('desktop: the English spouse count stays full width and the diagonal clears
       await zoomOut();
       await expect(page.locator('.gen-zoom')).toHaveText('64%');
       await expectReadableDiagonal(canvas);
+      const name = await canvas.locator('[data-person="esau"] text').evaluate(el => el.getBoundingClientRect().top);
+      const spouse = await canvas.locator('.gen-stub text', { hasText: '= Oholibamah ↖' })
+         .evaluate(el => el.getBoundingClientRect().bottom);
+      expect(name - spouse).toBeGreaterThanOrEqual(3.49);
    }
 });
 

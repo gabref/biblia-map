@@ -380,7 +380,7 @@ export interface Person extends EntryMeta {
    sex: Sex | null;
    scope: Scope;
    importance: Importance;
-   /** Unrounded density for ordering peers within one tier. */
+   /** Density rounded to two decimals for ordering peers within one tier. */
    importanceScore: number;
    roles: PersonRole[];
    color: PersonColor;

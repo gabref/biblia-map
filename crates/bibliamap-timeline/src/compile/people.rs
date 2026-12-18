@@ -120,7 +120,7 @@ fn person(ctx: &Context, p: &raw::Person, defaults: &raw::Defaults, score: f64) 
       sex: p.sex,
       scope: p.scope.or(defaults.scope).unwrap_or_default(),
       importance: super::density::importance(score as usize),
-      importance_score: score,
+      importance_score: (score * 100.0).round() / 100.0,
       roles: p.roles.clone(),
       color: person_color(&p.roles),
       born: p.born.as_ref().and_then(|d| ctx.instant(d)),

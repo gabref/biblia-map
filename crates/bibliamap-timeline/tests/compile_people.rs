@@ -49,6 +49,7 @@ name = "Solomon"
    assert_eq!(p["sex"], "male");
    assert_eq!(p["scope"], "world");
    assert_eq!(p["importance"], "major");
+   assert!(p["importanceScore"].as_f64().unwrap() >= 15.0);
    assert_eq!(p["confidence"], "medium");
    assert_eq!(p["sources"][0]["cite"], "Gen 1:1");
    assert_eq!(p["born"]["lo"], -1106);

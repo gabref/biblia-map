@@ -172,6 +172,23 @@ it.each([
 const naming = (stubs: ReturnType<typeof drawTree>['stubs'], id: string) =>
    stubs.filter(s => [s.node.id, s.peer.id, ...s.group?.peers.map(p => p.id) ?? []].includes(id));
 
+it('uses the same child ID in both languages when tier and score tie', () => {
+   const son = (locale: 'en' | 'it') => {
+      const { layout, byId, target, viewport, coverage, k } = phoneView('david', 1, 0, PHONE_BOX, locale);
+      const drawing = drawTree(layout, byId, target, locale, viewport, coverage, k, true,
+         (text, px, bold) => ({ width: textWidth(text, px, bold ? 650 : 400), height: 14 }));
+      return drawing.stubs.find(s => s.node.id === 'bath-sheba' && s.link)?.peer.id;
+   };
+   const chosen = son('en');
+   expect(chosen).toBe('shammua-son-of-david');
+   expect(son('it')).toBe(chosen);
+});
+
+it('uses the continuous score before the ID for two major children', () => {
+   const drawing = drawView(phoneView('zipporah'), true);
+   expect(drawing.stubs.find(s => s.link?.from === 'isaac' && s.node.id === 'isaac')?.peer.id).toBe('jacob');
+});
+
 it('switches to the other child only when neither spelling of the first fits', () => {
    const { layout, byId, target, viewport, coverage, k } = phoneView('david', 1);
    const sons = (tooWide: RegExp) => drawTree(layout, byId, target, 'en', viewport, coverage, k, true,

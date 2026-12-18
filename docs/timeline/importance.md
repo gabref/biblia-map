@@ -6,7 +6,7 @@ The offline compiler uses the full roster to calculate one score per person befo
 score = named verses + (local research words + Insight words) / 150
 ```
 
-The minima are 6 for normal and 15 for major. Below 6 is minor. Both `THRESHOLDS` and `WORDS_PER_VERSE` live in `crates/bibliamap-timeline/src/compile/density.rs` with `importance()`. The original verse distribution dropped from 80 people at five verses to 37 at six. Fifteen included the top 4.4% by verse count. We kept both boundaries when adding article credit. At 150 words per verse, the apostle John's 2,160 words add 14.4 points to 35 attributed verses. David's 4,061 words add about 27 to 899 verses. The compiler keeps fractional shares until comparing with the integer thresholds.
+The minima are 6 for normal and 15 for major. Below 6 is minor. Both `THRESHOLDS` and `WORDS_PER_VERSE` live in `crates/bibliamap-timeline/src/compile/density.rs` with `importance()`. The original verse distribution dropped from 80 people at five verses to 37 at six. Fifteen included the top 4.4% by verse count. We kept both boundaries when adding article credit. At 150 words per verse, the apostle John's 2,160 words add 14.4 points to 35 attributed verses. David's 4,061 words add about 27 to 899 verses. The compiler publishes the unrounded score as `importanceScore`. When individual children compete for one tree label, the higher tier comes first, then the higher score, then the smaller ID in code unit order.
 
 ## Named verses
 

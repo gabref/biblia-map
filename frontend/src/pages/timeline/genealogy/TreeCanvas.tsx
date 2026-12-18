@@ -377,7 +377,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         data-peers={group?.peers.map(p => p.id).join(' ')} />
                      <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
                      <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={label.font ?? stubFont} strokeWidth={3 / k} textLength={label.textLength} lengthAdjust="spacingAndGlyphs">
+                        fontSize={stubFont} strokeWidth={3 / k} textLength={label.textLength} lengthAdjust="spacingAndGlyphs">
                         {group ? group.parts.map((part, i) => <tspan key={i} onClick={e => {
                            e.stopPropagation();
                            clickStub(part.peer.id);

@@ -210,12 +210,12 @@ export function marriageLines(a: Point, b: Point, lift = 0, reach = Infinity): S
 
 /** Travel along a row gap, then change generations within a single lane gap.
  * Keep horizontal tangents and offset the two marriage strokes on both axes. */
-export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side: number): Span[] {
+export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side: number, outside = false): Span[] {
    const dir = Math.sign(b.x - a.x) || 1, down = Math.sign(b.y - a.y);
    return [-2, 2].flatMap(offset => {
       const start = point(a.x, a.y + offset), end = point(b.x, b.y + offset);
       const y = start.y + side * rowH / 2;
-      const gap = b.x - dir * (colW / 2 + down * offset);
+      const gap = b.x - (outside ? -dir : dir) * (colW / 2 + down * offset);
       const rise = point(a.x + dir * colW / 2, y);
       if (!down) return bends([start, rise, point(gap, y), end], 'x');
       // Keep the entire turn in the gap beside the partner. A single curve

@@ -53,7 +53,7 @@ fn written_period(
    })
 }
 
-fn person(ctx: &Context, p: &raw::Person, defaults: &raw::Defaults, score: usize) -> Person {
+fn person(ctx: &Context, p: &raw::Person, defaults: &raw::Defaults, score: f64) -> Person {
    let chain = [p.into(), defaults.into()];
    let mut links = Links::default();
    let parents = p
@@ -119,7 +119,8 @@ fn person(ctx: &Context, p: &raw::Person, defaults: &raw::Defaults, score: usize
       aliases: p.aliases.0.clone(),
       sex: p.sex,
       scope: p.scope.or(defaults.scope).unwrap_or_default(),
-      importance: super::density::importance(score),
+      importance: super::density::importance(score as usize),
+      importance_score: score,
       roles: p.roles.clone(),
       color: person_color(&p.roles),
       born: p.born.as_ref().and_then(|d| ctx.instant(d)),
@@ -331,7 +332,7 @@ fn add_writings(ctx: &Context, rows: &mut [Person], index: &PersonIndex) {
    }
 }
 
-pub(super) fn people(ctx: &Context, scores: &BTreeMap<&str, usize>) -> Vec<Person> {
+pub(super) fn people(ctx: &Context, scores: &BTreeMap<&str, f64>) -> Vec<Person> {
    let mut rows = Vec::new();
    let mut index = BTreeMap::new();
    for file in &ctx.parsed.people {

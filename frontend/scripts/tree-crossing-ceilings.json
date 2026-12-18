@@ -309,7 +309,7 @@
  },
  "desktop en light ?sel=bath-sheba zoom-64%": {
   "labelHits": 4,
-  "faintGoldStubHits": 1,
+  "faintGoldStubHits": 0,
   "pillHits": 0,
   "offscreenFaint": 3,
   "faintDotHits": 0,
@@ -352,7 +352,7 @@
   "familyWithoutStub": 0
  },
  "desktop en light ?sel=rachel zoom-64%": {
-  "labelHits": 14,
+  "labelHits": 13,
   "faintGoldStubHits": 0,
   "pillHits": 6,
   "offscreenFaint": 4,
@@ -396,7 +396,7 @@
   "familyWithoutStub": 0
  },
  "desktop en light ?sel=joseph zoom-64%": {
-  "labelHits": 21,
+  "labelHits": 20,
   "faintGoldStubHits": 0,
   "pillHits": 4,
   "offscreenFaint": 8,
@@ -583,7 +583,7 @@
   "familyWithoutStub": 0
  },
  "narrow en light ?sel=jacob zoom-80%": {
-  "labelHits": 11,
+  "labelHits": 12,
   "faintGoldStubHits": 0,
   "pillHits": 4,
   "offscreenFaint": 5,
@@ -671,7 +671,7 @@
   "familyWithoutStub": 0
  },
  "phone en light ?sel=david zoom-80%": {
-  "labelHits": 19,
+  "labelHits": 18,
   "faintGoldStubHits": 0,
   "pillHits": 3,
   "offscreenFaint": 30,
@@ -682,7 +682,7 @@
   "familyWithoutStub": 0
  },
  "phone en light ?sel=david zoom-64%": {
-  "labelHits": 20,
+  "labelHits": 19,
   "faintGoldStubHits": 1,
   "pillHits": 2,
   "offscreenFaint": 30,
@@ -759,7 +759,7 @@
   "familyWithoutStub": 0
  },
  "phone en light ?sel=jesus zoom-64%": {
-  "labelHits": 24,
+  "labelHits": 23,
   "faintGoldStubHits": 0,
   "pillHits": 3,
   "offscreenFaint": 20,
@@ -825,7 +825,7 @@
   "familyWithoutStub": 0
  },
  "phone en light ?sel=abraham zoom-80%": {
-  "labelHits": 12,
+  "labelHits": 11,
   "faintGoldStubHits": 0,
   "pillHits": 2,
   "offscreenFaint": 35,
@@ -836,7 +836,7 @@
   "familyWithoutStub": 0
  },
  "phone en light ?sel=abraham zoom-64%": {
-  "labelHits": 24,
+  "labelHits": 23,
   "faintGoldStubHits": 0,
   "pillHits": 2,
   "offscreenFaint": 29,
@@ -858,7 +858,7 @@
   "familyWithoutStub": 0
  },
  "phone en light ?sel=jacob opening": {
-  "labelHits": 7,
+  "labelHits": 6,
   "faintGoldStubHits": 0,
   "pillHits": 0,
   "offscreenFaint": 24,
@@ -991,7 +991,7 @@
  },
  "phone en light ?sel=bath-sheba opening": {
   "labelHits": 2,
-  "faintGoldStubHits": 2,
+  "faintGoldStubHits": 1,
   "pillHits": 1,
   "offscreenFaint": 7,
   "faintDotHits": 0,
@@ -1001,7 +1001,7 @@
   "familyWithoutStub": 1
  },
  "phone en light ?sel=bath-sheba zoom-80%": {
-  "labelHits": 19,
+  "labelHits": 18,
   "faintGoldStubHits": 0,
   "pillHits": 2,
   "offscreenFaint": 12,
@@ -1012,8 +1012,8 @@
   "familyWithoutStub": 1
  },
  "phone en light ?sel=bath-sheba zoom-64%": {
-  "labelHits": 23,
-  "faintGoldStubHits": 1,
+  "labelHits": 22,
+  "faintGoldStubHits": 0,
   "pillHits": 0,
   "offscreenFaint": 22,
   "faintDotHits": 0,
@@ -1089,7 +1089,7 @@
   "familyWithoutStub": 2
  },
  "phone en light ?sel=joseph zoom-80%": {
-  "labelHits": 24,
+  "labelHits": 23,
   "faintGoldStubHits": 0,
   "pillHits": 4,
   "offscreenFaint": 17,
@@ -1133,7 +1133,7 @@
   "familyWithoutStub": 5
  },
  "phone en light ?sel=keturah zoom-80%": {
-  "labelHits": 20,
+  "labelHits": 19,
   "faintGoldStubHits": 0,
   "pillHits": 0,
   "offscreenFaint": 33,
@@ -1144,7 +1144,7 @@
   "familyWithoutStub": 5
  },
  "phone en light ?sel=keturah zoom-64%": {
-  "labelHits": 22,
+  "labelHits": 21,
   "faintGoldStubHits": 0,
   "pillHits": 0,
   "offscreenFaint": 28,
@@ -1321,7 +1321,7 @@
  },
  "desktop it light ?sel=bath-sheba opening": {
   "labelHits": 3,
-  "faintGoldStubHits": 1,
+  "faintGoldStubHits": 0,
   "pillHits": 1,
   "offscreenFaint": 1,
   "faintDotHits": 0,
@@ -1343,7 +1343,7 @@
  },
  "desktop it light ?sel=bath-sheba zoom-64%": {
   "labelHits": 4,
-  "faintGoldStubHits": 1,
+  "faintGoldStubHits": 0,
   "pillHits": 0,
   "offscreenFaint": 3,
   "faintDotHits": 0,
@@ -1386,7 +1386,7 @@
   "familyWithoutStub": 0
  },
  "desktop it light ?sel=rachel zoom-64%": {
-  "labelHits": 16,
+  "labelHits": 15,
   "faintGoldStubHits": 0,
   "pillHits": 6,
   "offscreenFaint": 4,
@@ -1477,7 +1477,7 @@
   "labelHits": 11,
   "faintGoldStubHits": 0,
   "pillHits": 5,
-  "offscreenFaint": 4,
+  "offscreenFaint": 3,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -1606,7 +1606,7 @@
   "familyWithoutStub": 0
  },
  "phone it dark ?sel=abraham zoom-64%": {
-  "labelHits": 23,
+  "labelHits": 22,
   "faintGoldStubHits": 0,
   "pillHits": 2,
   "offscreenFaint": 28,
@@ -1761,9 +1761,9 @@
  },
  "phone it dark ?sel=bath-sheba opening": {
   "labelHits": 2,
-  "faintGoldStubHits": 1,
+  "faintGoldStubHits": 0,
   "pillHits": 1,
-  "offscreenFaint": 7,
+  "offscreenFaint": 6,
   "faintDotHits": 0,
   "litUnnamed": 0,
   "selectedFamilyUnnamed": 0,
@@ -1771,8 +1771,8 @@
   "familyWithoutStub": 1
  },
  "phone it dark ?sel=bath-sheba zoom-80%": {
-  "labelHits": 19,
-  "faintGoldStubHits": 1,
+  "labelHits": 18,
+  "faintGoldStubHits": 0,
   "pillHits": 2,
   "offscreenFaint": 11,
   "faintDotHits": 0,
@@ -1783,7 +1783,7 @@
  },
  "phone it dark ?sel=bath-sheba zoom-64%": {
   "labelHits": 25,
-  "faintGoldStubHits": 1,
+  "faintGoldStubHits": 0,
   "pillHits": 0,
   "offscreenFaint": 20,
   "faintDotHits": 0,

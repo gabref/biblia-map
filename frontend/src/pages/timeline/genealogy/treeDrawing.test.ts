@@ -330,6 +330,35 @@ it('keeps a thirteen-row marriage continuous when it fits a tall desktop', () =>
    expect(scene.spouses.filter(s => !s.preview)).toHaveLength(1);
 });
 
+it('retries a level marriage with named ends when every bow crosses another dot', () => {
+   const node = (id: string, lane: number, row = 1): TreeNode => ({
+      id, person: everyone.get(id)!, x: 104 * lane, y: 120 + 24 * row, lane, row, lit: false, onTimeline: false,
+   });
+   const target = node('jacob', 1);
+   const nodes = [target, node('rachel', 5), node('isaac', 3, 0), node('esau', 3), node('joseph', 3, 2)];
+   const frame = { top: 0, bottom: 400, left: 0, right: 650 };
+   const drawing = drawTree({ width: 650, height: 400, rowH: 24, colW: 104, nodes, links: [], pills: [], runs: [],
+      spouses: [{ a: 'jacob', b: 'rachel' }] }, new Map(nodes.map(n => [n.id, n])), target, 'en', frame, frame, 1, false);
+   expect(drawing.stubs.map(s => [s.node.id, s.peer.id])).toEqual([['rachel', 'jacob'], ['jacob', 'rachel']]);
+   expect(drawing.spouses).toHaveLength(0);
+});
+
+it('names both ends of a thirteen-row marriage spanning exactly half the desktop', () => {
+   const scene = junction(244, 13, true, 900, 40, undefined, 2 * 13 * 28);
+   expect(scene.stubs.map(s => s.node.id).sort()).toEqual(['laban', 'rachel']);
+   expect(scene.spouses.filter(s => !s.preview)).toHaveLength(0);
+});
+
+it('uses the elevated desktop parent slot at 64% and the side slot above a selected marriage', () => {
+   const view = phoneView('jacob', 2, 0, { w: 699, h: 676 });
+   const parent = drawView(view, false).stubs.find(s => s.node.id === 'joseph' && s.peer.id === 'rachel')!;
+   expect(parent.label.name).toBe('↗ Rachel');
+   expect((parent.node.y - parent.label.y) * view.k).toBeCloseTo(35.5);
+   const spouse = drawView(phoneView('david'), true).stubs.find(s => s.node.id === 'david' && s.peer.id === 'michal')!;
+   expect(spouse.label.x - spouse.node.x).toBeCloseTo(9);
+   expect(spouse.node.y - spouse.label.y).toBeCloseTo(22);
+});
+
 it('draws a one-lane exit faintly but keeps a vertical exit solid on a spread phone row', () => {
    const node = (id: string, lane: number, row: number): TreeNode => ({
       id, person: everyone.get(id)!, x: 104 * lane, y: 80 + row * 28, row, lane, lit: false, onTimeline: false,

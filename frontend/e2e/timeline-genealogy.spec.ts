@@ -893,6 +893,9 @@ for (const lang of ['en', 'it']) test(`desktop: Jacob’s children and distant f
    await expectStroke(canvas, 'jacob', 'judah-son-of-jacob');
    await expectOverviewStrokes(canvas, [['keturah', 'jokshan'], ['rachel', 'joseph']]);
    await gotoReady(page, '/timeline/genealogy?sel=david&lang=' + lang);
+   const shobab = page.locator('path[data-from="bath-sheba"][data-to="shobab-son-of-david"]');
+   await expect(canvas.locator('.gen-stub').filter({ has: shobab }).locator('text'))
+      .toHaveText(lang === 'it' ? '↙ Sobab' : '↙ Shobab');
    await expect(canvas.locator('[data-person="ahinoam-wife-of-david"] text')).toHaveText(lang === 'it' ? 'Ahinoam di Izreel' : 'Ahinoam of Jezreel');
    const ahinoam = canvas.locator('[data-person="ahinoam-wife-of-david"]');
    const ring = (await ahinoam.locator('circle:last-of-type').boundingBox())!;
@@ -909,6 +912,7 @@ for (const lang of ['en', 'it']) test(`desktop: Jacob’s children and distant f
    await expect(canvas).not.toHaveAttribute('data-settling');
    await expect(esau).toHaveCount(1);
    await expect(canvas.locator('[data-person="jehozadak-son-of-seraiah"] text')).toBeVisible();
+   if (lang === 'en') await expect(canvas.locator('[data-person="jehozadak-son-of-seraiah"] text')).toHaveAttribute('text-anchor', 'start');
 });
 
 async function expectAchan(canvas: Locator, lang: string) {
@@ -965,6 +969,11 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
       for (const step of [80, 64]) {
          await out.click();
          await expect(canvas).not.toHaveAttribute('data-settling');
+         if (step === 80 && (id === 'david' || id === 'jacob')) {
+            await expect(canvas.locator('[data-person="abihu"]')).toBeVisible();
+            await expect(name('abihu')).toHaveCount(0);
+            if (id === 'jacob') await expect(name('laban')).toHaveText(lang === 'it' ? 'Labano' : 'Laban');
+         }
          if (step === 64) await expect(canvas.locator('.gen-stub path[data-from="moses"][data-to="zipporah"]')).toHaveCount(1);
          if (step === 80 && id !== 'david') {
             const michal = canvas.locator('.gen-stub').filter({ has: page.locator('.gen-spouse[data-from="david"][data-to="michal"]') });

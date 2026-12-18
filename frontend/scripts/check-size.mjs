@@ -18,7 +18,7 @@ const budgetsKb = {
    // for its design pass and 440 → 450 KB for the Astra review fixes. The views load lazily.
    // Owner approved 27 → 28 KB per route and 450 → 452 KB total on 2026-12-18.
    // Tree cleanup, gzip -9, before → after in bytes
-   // GenealogyView 27,637 → 27,480 and total JS 460,782 → 460,643.
+   // GenealogyView 27,637 → 27,489 and total JS 460,782 → 460,703.
    routeChunk: 28,
    totalJs: 452,
 };

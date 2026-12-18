@@ -138,13 +138,12 @@ export class Bands<T> {
          else this.rows.set(i, [entry]);
       }
    }
-   // Test a box against indexed spans or a span against indexed boxes. Negative
-   // padding shrinks the exact test only, never the band lookup.
-   intersects(this: Bands<Span>, box: Box, pad?: number): boolean;
-   intersects(span: Span, pad?: number, area?: Box): boolean;
-   intersects(shape: Box | Span, pad = 1, area = 'left' in shape ? shape : bounds(shape)) {
-      return this.some(area, Math.max(0, pad), (item, box) =>
-         'left' in shape ? hitsBox(item as Span, shape, pad) : hitsBox(shape, box, pad));
+   // Negative padding shrinks the exact test only, never the band lookup.
+   hasSpanHitting(this: Bands<Span>, box: Box, pad = 1) {
+      return this.some(box, Math.max(0, pad), span => hitsBox(span, box, pad));
+   }
+   hasBoxHitBy(span: Span, pad = 1, area = bounds(span)) {
+      return this.some(area, Math.max(0, pad), (_, box) => hitsBox(span, box, pad));
    }
    some(box: Box, pad: number, test: (item: T, stored: Box) => boolean = () => true): boolean {
       const [first, last] = this.range(box, pad);

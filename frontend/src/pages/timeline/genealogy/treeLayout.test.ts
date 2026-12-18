@@ -399,3 +399,26 @@ it('opens with no dot on the top or bottom edge of the box (a 27-row box with th
    expect(target.y + view.y).toBeGreaterThan(0);
    expect(target.y + view.y).toBeLessThan(size.h);
 });
+
+it('spreads a large family only on the selected phone row and leaves room above and below it', () => {
+   const family = pedigree({
+      father: [], target: ['father'], a: [], b: [], c: [], d: [], e: [],
+      one: ['target', 'a'], two: ['target', 'b'], three: ['target', 'c'],
+      four: ['target', 'd'], five: ['target', 'e'], six: ['target', 'e'],
+   });
+   const partners = ['a', 'b', 'c', 'd', 'e'];
+   family.set('target', { ...family.get('target')!, spouses: partners });
+   for (const id of partners) family.set(id, { ...family.get(id)!, spouses: ['target'] });
+   const opts = { ...options, selected: 'target' };
+   const desktop = treeLayout(family, opts);
+   const { nodes, rowH } = treeLayout(family, { ...opts, phone: true });
+   const focus = nodes.find(n => n.id === opts.selected)!;
+   expect(focus.person.spouses.length).toBeGreaterThan(4);
+   const delta = (n: typeof focus) => n.x - desktop.nodes.find(d => d.id === n.id)!.x;
+   // The eight-pixel left inset limits the outward shift on this small pedigree.
+   expect(new Set(nodes.filter(n => n.row === focus.row).map(delta))).toEqual(new Set([-8, 0, 20]));
+   expect(nodes.filter(n => n.row !== focus.row).every(n => delta(n) === 0)).toBe(true);
+   const y = (offset: number) => nodes.find(n => n.row === focus.row + offset)!.y;
+   expect(focus.y - y(-1)).toBe(rowH + 31);
+   expect(y(1) - focus.y).toBe(rowH + 30);
+});

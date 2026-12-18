@@ -220,7 +220,11 @@ it('keeps continuation labels distinct from generation counts and attaches marri
    expect(drawing.stubs.some(s => s.group && s.group.peers.length > 10)).toBe(true);
    for (const stub of drawing.stubs) {
       if (!stub.link) expect(drawing.labels.has(stub.node.id)).toBe(true);
-      expect(stub.label.name).not.toMatch(/\+\d|…/);
+      // A spouse count follows the first name. It never replaces a name as a marker would.
+      if (stub.group?.kind === 'spouses' && stub.peer.id === 'michal') {
+         expect(stub.label.name).toBe('= Michal +2 →');
+         expect(stub.group.peers).toHaveLength(3);
+      } else expect(stub.label.name).not.toMatch(/\+\d|…/);
       const shown = stub.group ? stub.group.parts.filter(p => !p.text.endsWith(' more')).map(p => p.peer.id) : [stub.peer.id];
       for (const id of shown) {
          expect(names.has(id), id).toBe(false);
@@ -317,4 +321,47 @@ it('reserves named marriage ends beyond twelve rows on a phone', () => {
 it.each([true, false])('only a highlighted parent preempts a distant spouse for the same offscreen relative (lit %s)', lit => {
    const drawing = junction(972, 13, false, 900, 40, lit);
    expect(drawing.stubs.map(s => [s.node.id, s.peer.id])).toEqual([[lit ? 'laban' : 'jacob', 'rachel']]);
+});
+
+it('keeps a thirteen-row marriage continuous when it fits a tall desktop', () => {
+   // The phone's twelve-row cutoff does not force stubs on a tall desktop.
+   const scene = junction(244, 13, true);
+   expect(scene.stubs).toHaveLength(0);
+   expect(scene.spouses.filter(s => !s.preview)).toHaveLength(1);
+});
+
+it('draws a one-lane exit faintly but keeps a vertical exit solid on a spread phone row', () => {
+   const node = (id: string, lane: number, row: number): TreeNode => ({
+      id, person: everyone.get(id)!, x: 104 * lane, y: 80 + row * 28, row, lane, lit: false, onTimeline: false,
+   });
+   const target = node('david', 1, 0);
+   const nodes = [target, node('isaac', 1, 1), node('jacob', 2, 2), node('jesse', 3, 1), node('solomon', 3, 2)];
+   const links = [['isaac', 'jacob'], ['jesse', 'solomon']].map(([from, to]) => ({
+      from, to, via: 'parent' as const, kind: 'blood' as const, hiddenCount: 0, dash: '', lit: false,
+   }));
+   const frame = { top: 0, bottom: 110, left: 0, right: 350 };
+   const drawing = drawTree({ width: 800, height: 900, rowH: 28, colW: 104, nodes, links, pills: [], runs: [], spouses: [] },
+      new Map(nodes.map(n => [n.id, n])), target, 'en', frame, frame, 1, true);
+   const ink = drawing.links.filter(l => !l.preview);
+   expect(ink.find(l => l.from === 'isaac')).toMatchObject({ faint: true });
+   expect(ink.find(l => l.from === 'jesse')).toBeDefined();
+   expect(ink.find(l => l.from === 'jesse')!.faint).toBeFalsy();
+});
+
+it('keeps at least two screen pixels between stub text and all other text in crowded families', () => {
+   for (const id of ['david', 'abraham', 'jacob']) for (const step of [0, 1, 2]) {
+      const { layout, byId, target, viewport, coverage, k } = phoneView(id, step);
+      // Supply known glyph bounds. The collision boxes already include half
+      // a pixel above and below each text run, and one at each horizontal end.
+      const { stubs, labels } = drawTree(layout, byId, target, 'en', viewport, coverage, k, true,
+         (text, px, bold) => ({ width: textWidth(text, px, bold ? 650 : 400), height: 14 }), n => n + ' more');
+      expect(stubs.length).toBeGreaterThan(0);
+      const texts = [...labels.values(), ...stubs.map(s => s.label)];
+      for (const { label: a } of stubs) for (const b of texts) {
+         if (a === b) continue;
+         const x = Math.max(0, Math.max(a.left - b.right, b.left - a.right) * k + 2);
+         const y = Math.max(0, Math.abs(a.y - b.y) * k - 14);
+         expect(Math.hypot(x, y), a.name + ' / ' + b.name).toBeGreaterThanOrEqual(2);
+      }
+   }
 });

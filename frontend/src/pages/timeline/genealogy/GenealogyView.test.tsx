@@ -808,3 +808,28 @@ it('keys every mark the tree draws, each with a drawn sample (review #4), and sa
    for (const entry of entries) expect(entry.querySelector('svg')?.childElementCount).toBeGreaterThan(0);
    expect(screen.getByText(/^One row per step, from top to bottom/)).toBeVisible();
 });
+
+it.each(['en', 'it'] as const)('counts only hidden spouses and selects the first hidden one in %s', locale => {
+   const select = vi.fn();
+   const target = stubNode('A', 1, 500, 3);
+   const peers = ['X', 'Second spouse', 'Third spouse name'].map((id, i) =>
+      ({ ...stubNode(id, 12 + i, 1800 + 104 * i, 3, ['X', 'Seconda', 'Terza'][i]), lit: false }));
+   target.person = { ...target.person, spouses: peers.map(p => p.id) };
+   const nodes = [target, ...peers, ...[2, 3, 4].map(row => stubNode('Neighbour' + row, 2, 574, row))];
+   const spouses = peers.map(p => ({ a: target.id, b: p.id }));
+   setLocale(locale);
+   try {
+      const { container } = render(<TreeCanvas layout={{ width: 2400, height: 300, colW: 104, rowH: 28, nodes,
+         links: [], pills: [], runs: [], spouses }} selected="A" name="A" summary="Spouses" select={select} toggleRun={vi.fn()} />);
+      const stub = container.querySelector('.gen-stub')!;
+      expect(stub.querySelector('text')).toHaveTextContent('= X +2 →');
+      const title = locale === 'en' ? 'Spouses of A: X, Second spouse, Third spouse name' : 'Coniugi di A: X, Seconda, Terza';
+      expect(stub.querySelector('title')?.textContent).toBe(title);
+      expect(stub).toHaveAttribute('aria-label', title);
+      fireEvent.click(within(stub as HTMLElement).getByText(/\+2/));
+      expect(select).toHaveBeenCalledWith('Second spouse', 'stub');
+   } finally {
+      cleanup();
+      setLocale('en');
+   }
+});

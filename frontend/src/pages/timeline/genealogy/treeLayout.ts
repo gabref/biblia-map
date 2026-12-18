@@ -555,7 +555,8 @@ function clearEdges(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<Tr
    if (!onEdge(y)) return y;
    const half = ROW * k / 2;
    const inside = (v: number) => target.y * k + v >= OPEN_TOP / 2 && target.y * k + v <= size.h - OPEN_TOP / 2;
-   return [y + half, y - half].find(v => !onEdge(v) && inside(v)) ?? [y + half, y - half].find(inside) ?? y;
+   // A half-row shift can put the opposite edge on another dot. Try just clearing the six-pixel margin.
+   return [y + half, y - half, y + 6, y - 6].find(v => !onEdge(v) && inside(v)) ?? [y + half, y - half].find(inside) ?? y;
 }
 
 /**

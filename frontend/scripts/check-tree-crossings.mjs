@@ -146,14 +146,15 @@ if (results.some(r => r.ref === 'worktree' && (r.verticalLinks || r.anyLinks))) 
 const desktop = { viewport: { width: 1440, height: 900 } };
 const mobile = { ...devices['Pixel 7'], viewport: { width: 390, height: 844 }, screen: { width: 390, height: 844 } };
 const featured = ['david', 'jesus', 'abraham', 'jacob', 'ruth', 'moses', 'paul', 'noah'];
+const marriages = ['bath-sheba', 'rachel', 'joseph', 'keturah'];
 const profiles = [
-   ['desktop', desktop, 'en', 'light', featured],
+   ['desktop', desktop, 'en', 'light', [...featured, ...marriages]],
    // A narrow mouse window with a 750 × 700 drawing. Check both reading steps for each selection.
    ['narrow', { viewport: { width: 827, height: 942 } }, 'en', 'light', ['ahaziah-king-of-judah', 'jesus', 'jacob', 'david']],
-   ['phone', mobile, 'en', 'light', featured],
+   ['phone', mobile, 'en', 'light', [...featured, ...marriages]],
    ['desktop', desktop, 'en', 'dark', ['david', 'jesus']],
-   ['desktop', desktop, 'it', 'light', ['david', 'jesus', 'jacob']],
-   ['phone', mobile, 'it', 'dark', featured],
+   ['desktop', desktop, 'it', 'light', ['david', 'jesus', 'jacob', ...marriages]],
+   ['phone', mobile, 'it', 'dark', [...featured, ...marriages]],
    // Openings in narrower and wider phones' drawings (about 307 and 377px across), where David's family competes with
    // his grouped stub (Codex round 3 #2).
    ...[[360, 800], [430, 932]].flatMap(([width, height]) => ['en', 'it'].map(lang => [`phone-${width}`,
@@ -463,7 +464,7 @@ function inspectTree(parentsOf) {
             }
          } else if (el.matches('.gen-spouse')) {
             // Clip both dimensions. A long arc can leave through a side before it gets tall.
-            if (!el.matches('.gen-lit') && [80, 100].includes(Math.round(m.a * 100))) {
+            if ([80, 100].includes(Math.round(m.a * 100))) {
                const ys = [];
                for (const s of segments) cuts(s, view, ys);
                if (Math.max(...ys) - Math.min(...ys) > (view.b - view.t) / 2) tall.push(unordered(from, to));
@@ -749,7 +750,7 @@ try {
                // The zoom ladder in English; in Italian its first two steps (80% and 64%), where the longer names are
                // the tightest fit (Codex round 2, census).
                const steps = form === 'narrow' ? 2 : lang === 'en' && theme === 'light' ? 5 : lang === 'it' ? 2 : 0;
-               const familySteps = form === 'phone' && ['?sel=jacob', '?sel=abraham'].includes(url);
+               const familySteps = marriages.includes(url.slice(5)) || form === 'phone' && ['?sel=jacob', '?sel=abraham'].includes(url);
                if (steps && (familySteps || form === 'narrow' || ['?sel=david', '?sel=jesus'].includes(url))) {
                   const zoomOut = page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true });
                   for (let step = 1; step <= (familySteps ? 2 : steps) && await zoomOut.isEnabled(); step++) {

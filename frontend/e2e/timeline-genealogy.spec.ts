@@ -853,6 +853,7 @@ async function expectOverviewStrokes(canvas: Locator, pairs: string[][]) {
       await out.click();
       await expect(page.locator('.gen-zoom')).toHaveText(step);
       await expect(canvas).not.toHaveAttribute('data-settling');
+      if (step === '64%') await expectNamedEnds(canvas, 'esau', 'oholibamah-wife-of-esau');
    }
    for (const [from, to] of pairs) await expectStroke(canvas, from, to);
 }
@@ -901,6 +902,13 @@ for (const lang of ['en', 'it']) test(`desktop: Jacob’s children and distant f
    await page.getByRole('button', { name: lang === 'it' ? 'Riduci' : 'Zoom out', exact: true }).click();
    await expect(canvas).not.toHaveAttribute('data-settling');
    await expect(canvas.locator('.gen-stub path[data-from="ahaziah-king-of-judah"][data-to="athaliah-queen-of-judah"]')).toHaveCount(1);
+   const esau = canvas.locator('.gen-stub path[data-from="esau"][data-to="oholibamah-wife-of-esau"]');
+   await expect(esau).toHaveCount(1);
+   await page.getByRole('button', { name: /^(Zoom out|Riduci)$/ }).click();
+   await expect(page.locator('.gen-zoom')).toHaveText('64%');
+   await expect(canvas).not.toHaveAttribute('data-settling');
+   await expect(esau).toHaveCount(1);
+   await expect(canvas.locator('[data-person="jehozadak-son-of-seraiah"] text')).toBeVisible();
 });
 
 async function expectAchan(canvas: Locator, lang: string) {
@@ -961,6 +969,12 @@ for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the tru
          if (step === 80 && id !== 'david') {
             const michal = canvas.locator('.gen-stub').filter({ has: page.locator('.gen-spouse[data-from="david"][data-to="michal"]') });
             await expect(michal.locator('text')).toHaveText(lang === 'it' ? '= Mical ↖' : '= Michal ↖');
+         }
+         if (step === 64 && id !== 'david') await expect(name('meraioth-son-of-zerahiah')).toBeVisible();
+         if (id === 'jacob' && step === 80) await expect(name('abijah-son-of-rehoboam')).toBeVisible();
+         if (id === 'david') {
+            const count = canvas.locator('.gen-stub').filter({ has: page.locator('[data-to="michal"]') });
+            await expect(count.locator('text')).toHaveText(lang === 'it' ? '= Mical +1 →' : '= Michal +1 →');
          }
          if (step === 64 && (id === 'jacob' || id === 'david')) await expectNamedEnds(canvas, 'esau', 'oholibamah-wife-of-esau');
          if (id === 'jacob' && step === 64) {

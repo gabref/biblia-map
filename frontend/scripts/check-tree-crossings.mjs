@@ -31,6 +31,7 @@ async function load(ref) {
       `import { en } from ${dictionary}; const translate = (_, key, vars) =>
          (en[key] ?? key).replaceAll('{count}', vars?.count).replaceAll('{name}', vars?.name);`)
       .replace(/^import .* from '\.\.\/\.\.\/\.\.\/timeline\/format\/text';$/m, 'const txt = value => value?.en ?? "";')
+      .replace("'./treeTracks'", JSON.stringify(tracksURL))
       .replace("'d3-shape'", JSON.stringify(import.meta.resolve('d3-shape'))));
    return (await import('data:text/javascript,' + encodeURIComponent(js))).treeLayout;
 }

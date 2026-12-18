@@ -1,10 +1,27 @@
 import type { TreeLink, TreeNode } from './treeLayout';
 
+/** Layout and collision bands use the same generation height. */
+export const ROW = 28;
+/** Beyond this many generations, reserve space for a distant spouse's name. */
+export const MAX_SPOUSE_ROWS = 12;
+
+export function groupBy<T, K>(items: Iterable<T>, key: (item: T) => K) {
+   const groups = new Map<K, T[]>();
+   for (const item of items) {
+      const k = key(item), group = groups.get(k);
+      if (group) group.push(item);
+      else groups.set(k, [item]);
+   }
+   return groups;
+}
+
 export interface Point { x: number; y: number }
 export interface Box { left: number; top: number; right: number; bottom: number }
 export type Segment = readonly [Point, Point];
 export type Span = Segment | readonly [Point, Point, Point, Point];
 
+/** Keep a position inside the available interval, favouring the start if it is too short. */
+export const clampPosition = (value: number, start: number, end: number) => Math.max(start, Math.min(value, end));
 export const point = (x: number, y: number): Point => ({ x, y });
 /** The box of a span. A cubic lies inside the box of its four points. */
 export function bounds(span: Span): Box {
@@ -121,7 +138,7 @@ function collinear(s: Segment, t: Segment): boolean {
 export class Bands<T> {
    private readonly rows = new Map<number, Array<{ box: Box; item: T; first: number }>>();
    private range(box: Box, pad: number) {
-      return [Math.floor((box.top - pad) / 28), Math.floor((box.bottom + pad) / 28)];
+      return [Math.floor((box.top - pad) / ROW), Math.floor((box.bottom + pad) / ROW)];
    }
    add(box: Box, item: T) {
       const [first, last] = this.range(box, 0), entry = { box, item, first };
@@ -131,7 +148,7 @@ export class Bands<T> {
          else this.rows.set(i, [entry]);
       }
    }
-   some(box: Box, pad: number, test: (item: T, stored: Box) => boolean): boolean {
+   some(box: Box, pad: number, test: (item: T, stored: Box) => boolean = () => true): boolean {
       const [first, last] = this.range(box, pad);
       for (let i = first; i <= last; i++) {
          for (const entry of this.rows.get(i) ?? []) {
@@ -150,6 +167,8 @@ export const linkLength = (a: TreeNode, b: TreeNode) =>
    Math.abs(a.row - b.row) <= 2 && Math.abs(a.lane - b.lane) <= 1 ? 'short' :
       inLinkRange(a, b) ? 'medium' : 'long';
 
+const rowCount = (a: Point, b: Point, rowH: number) => Math.max(1, Math.round((b.y - a.y) / rowH));
+
 /**
  * The prototype's link (Genealogy.dc.html `bend`): straight down the parent's lane, one S-bend across a single
  * generation gap, then straight down into the child. `gap` 0 bends just below the parent (the child's lane is free
@@ -159,7 +178,7 @@ export const linkLength = (a: TreeNode, b: TreeNode) =>
  */
 export function linkBend(a: Point, b: Point, rowH: number, gap = 0, head = 0, tail = 0): Span[] {
    if (a.x === b.x || b.y <= a.y) return [bend(a, b)];
-   const rows = Math.max(1, Math.round((b.y - a.y) / rowH)), g = Math.max(0, Math.min(gap, rows - 1));
+   const rows = rowCount(a, b, rowH), g = clampPosition(gap, 0, rows - 1);
    let top = a.y + g * rowH + (g ? 2 : head);
    let bottom = g === rows - 1 ? b.y - tail : a.y + (g + 1) * rowH - 4;
    if (bottom - top < rowH / 2) [top, bottom] = [a.y, b.y];
@@ -169,7 +188,7 @@ export function linkBend(a: Point, b: Point, rowH: number, gap = 0, head = 0, ta
 
 /** The gaps a link may bend in, in order of preference: below the parent, above the child, then those between. */
 export function linkGaps(a: Point, b: Point, rowH: number): number[] {
-   const rows = Math.max(1, Math.round((b.y - a.y) / rowH));
+   const rows = rowCount(a, b, rowH);
    return [...new Set([0, rows - 1, ...Array.from({ length: rows }, (_, i) => i)])];
 }
 
@@ -185,7 +204,7 @@ export function marriageLines(a: Point, b: Point, lift = 0, reach = Infinity): S
          return [start, end, point(bow, a.y), point(bow, b.y)];
       }
       const start = point(a.x, a.y + offset), end = point(b.x, b.y + offset);
-      if (!lift) return a.y === b.y ? [start, end] : bend(start, end);
+      if (!lift) return bend(start, end);
       const dx = Math.sign(b.x - a.x) * Math.min(Math.abs(b.x - a.x) * 0.35, reach);
       const y = (lift > 0 ? Math.min(a.y, b.y) : Math.max(a.y, b.y)) - lift + offset;
       return [start, end, point(a.x + dx, y), point(b.x - dx, y)];

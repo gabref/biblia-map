@@ -984,6 +984,23 @@ test('desktop: the turn around Esau’s children clears Judith', async ({ page }
    expect(await groupStrokes(children)).not.toContain('protected');
 });
 
+test('phone: Rachel’s arrow clears Jacob and still points right at Keturah 80%', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 390, height: 844 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?sel=keturah&lang=en');
+   const canvas = page.locator('.gen-viewport');
+   await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
+   await expect(canvas).not.toHaveAttribute('data-settling');
+   const label = canvas.locator('.gen-stub').filter({ has: page.locator('[data-from="jacob"][data-to="rachel"]') }).locator('text');
+   await expect(label).toHaveText('= Rachel ↗');
+   await expectInside(canvas, label);
+   const dot = await dotFor(canvas, 'Jacob').boundingBox();
+   const text = await label.boundingBox();
+   expect(text!.x + text!.width).toBeLessThan(dot!.x);
+   expect(await groupStrokes(label)).not.toContain('protected');
+});
+
 test('phone: upward spouse labels leave the incoming column clear at 80%', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await page.setViewportSize({ width: 390, height: 844 });

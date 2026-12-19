@@ -117,6 +117,11 @@ it('keeps both strokes of a long marriage between occupied lanes and generations
 
 it('bends around the group at the first partner and returns to the lane gap', () => {
    const route = marriageArc(point(0, 0), point(-104, 686), 28, 104, -1, true);
+   expectSmooth(route.slice(0, route.length / 2));
+   expectSmooth(route.slice(route.length / 2));
+   // The upper stroke wraps around the lower one, then returns below it.
+   expect(route[0][0].y).toBeLessThan(route[route.length / 2][0].y);
+   expect(route[1][1].y).toBeGreaterThan(route[route.length / 2 + 1][1].y);
    const children = { left: -83, right: 82, top: 12, bottom: 31 };
    const trunkNames = { left: -156, right: -112, top: -10, bottom: 670 };
    for (const span of route) {

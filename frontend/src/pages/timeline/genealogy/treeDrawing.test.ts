@@ -92,7 +92,7 @@ function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX, locale:
    return { layout, byId, target, viewport: area(0), coverage: area(1), k, locale };
 }
 // The people whose dots a drawn line, shown at rest, passes over (other than its own two ends), as "from>to: id".
-function linesOverDots(result: ReturnType<typeof drawTree>, view: ReturnType<typeof phoneView>) {
+function linesOverDots(result: ReturnType<typeof drawTree>, view: Pick<ReturnType<typeof phoneView>, 'byId' | 'viewport'>) {
    const { byId, viewport } = view, hits: string[] = [];
    const seen = [...byId.values()].filter(n => n.x >= viewport.left && n.x <= viewport.right && n.y >= viewport.top && n.y <= viewport.bottom);
    for (const link of result.links.filter(l => !l.preview)) {
@@ -123,6 +123,56 @@ function linesOverDots(result: ReturnType<typeof drawTree>, view: ReturnType<typ
 const drawView = (view: ReturnType<typeof phoneView>, phone: boolean, narrow = phone) =>
    drawTree(view.layout, view.byId, view.target, view.locale, view.viewport, view.coverage, view.k, phone, undefined,
       count => view.locale === 'en' ? `${count} more` : count === 1 ? 'altro 1' : 'altri ' + count, narrow);
+
+it('moves a bend past a third dot only when the sampled curve hits it, in either lane direction', () => {
+   const viewport = { left: 0, top: 0, right: 500, bottom: 400 };
+   for (const dir of [-1, 1]) {
+      const node = (id: string, lane: number, row: number): TreeNode => ({
+         id, person: everyone.get(id)!, lane, row, x: 200 + lane * 104, y: 80 + row * 28, lit: false, onTimeline: false,
+      });
+      const draw = (row: number) => {
+         const nodes = [node('isaac', 0, 0), node('jacob', dir, 3), node('esau', dir / 2, row)];
+         const byId = new Map(nodes.map(n => [n.id, n]));
+         const result = drawTree({ width: 500, height: 400, rowH: 28, colW: 104, nodes, pills: [], runs: [], spouses: [],
+            links: [{ from: 'isaac', to: 'jacob', via: 'parent', kind: 'blood', hiddenCount: 0, dash: '', lit: false }],
+         }, byId, nodes[0], 'en', viewport, viewport, 1, true);
+         expect(linesOverDots(result, { byId, viewport })).toEqual([]);
+         return result.links.find(l => !l.preview)!.d;
+      };
+      // With the first gap blocked the vertical extends to the last gap, 58 px below Isaac.
+      expect(draw(0.5)).toContain('L200,138C');
+      expect(draw(2.5)).not.toContain('L200,138C');
+   }
+});
+
+it('keeps level phone spouse arrows clear of their dot and tilts toward the partner or same-row slot', () => {
+   for (const id of ['keturah', 'hagar', 'joseph', 'bath-sheba', 'isaac', 'aaron']) {
+      const view = phoneView(id, 1);
+      const spouses = drawView(view, true).stubs.filter(s => !s.link);
+      if (id === 'bath-sheba') {
+         const david = spouses.find(s => s.node.id === id && s.peer.id === 'david')!;
+         expect(david.label.name).toBe('= David ↙');
+         expect(david.label.y).toBeGreaterThan(david.node.y);
+         // Leave just enough room for the original level slot at the bottom edge.
+         const bottom = david.label.bottom - 1 / view.k;
+         const clipped = drawView({ ...view, viewport: { ...view.viewport, bottom } }, true);
+         const kept = clipped.stubs.find(s => s.node.id === id && s.peer.id === 'david')!;
+         expect(kept.label.name).toContain('David');
+         expect(kept.label.y).toBe(kept.node.y);
+      }
+      for (const { node, peer, label } of spouses) {
+         const arrow = label.name.slice(-1), offset = label.y - node.y;
+         if (Math.abs(offset * view.k) < 7) {
+            if (arrow === '←') expect(label.left).toBeLessThan(node.x);
+            if (arrow === '→') expect(label.right).toBeGreaterThan(node.x);
+         }
+         if ('↖↗↙↘'.includes(arrow)) {
+            const tilt = '↖↗'.includes(arrow) ? -1 : 1;
+            expect(tilt).toBe(Math.sign(peer.y - node.y || offset || -1));
+         }
+      }
+   }
+});
 
 it('narrow: no line shown at rest runs over another person’s dot, even where its stubs find no room (Codex round 3 #1)', () => {
    // Abraham's phone tree panned 40px right: Athaliah's line to Ahaziah ran down through Sarah, Ishmael and Levi.

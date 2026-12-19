@@ -966,11 +966,18 @@ export function drawTree(
             const high = height === 35.5;
             if ((height === 22 || height === 27) && (!own || !marriage) || high && (marriage || peer.row !== target.row || phone || k >= 0.75)) continue;
             if (run < 0 && !edgeGroup && (!marriage || !dy || !phone && run > -5) || own && marriage && !run) continue;
-            if (!height && rise !== sign || run === 0.5 && (!dx || !marriage) || run >= 23 && !marriage) continue;
+            // Slot heights are screen pixels. For a tilt across the dot, try
+            // the partner’s side first, then the opposite or original level slot.
+            const tilt = horizontal && side * dx < 0 && height < 7;
+            const aim = tilt && dy;
+            if (!height && rise !== sign && !aim || run === 0.5 && (!dx || !marriage) || run >= 23 && !marriage) continue;
             // A pan can leave less than a row at the bottom. Then allow a
             // shallower stem down to the side, still below the parent.
             if (child && (!height || height < 15 && n.y + 22 / k < viewport.bottom || run && run < 8)) continue;
-            const b = moveLabel(shape, n.x + side * run / k, n.y + rise * height / k, run && side < 0 ? 'end' : 'start');
+            // Nudge a level slot one pixel toward the partner on the first pass.
+            // If that fails, the second pass can still use the original slot.
+            const offset = aim ? (rise === sign ? dy * (height || 1) : -dy * height) : rise * height;
+            const b = moveLabel(shape, n.x + side * run / k, n.y + offset / k, run && side < 0 ? 'end' : 'start');
             if (!run) {
                if (height <= 16.5 || high || own && (shape.right > colW * 2 - 30 / k || !manySpouses && k < 0.75)) condense(b);
                const w = b.right - b.left;
@@ -986,8 +993,8 @@ export function drawTree(
             // A level arrow here would point through its own dot. Angle it toward
             // the same edge, allowing for the diagonal tip's extra ink on the right
             // of condensed text. Place the stem against that adjusted text anchor.
-            if (horizontal && side * dx < 0 && height < 7 * k) {
-               b.name = text.slice(0, -1) + diagonal(rise);
+            if (tilt) {
+               b.name = text.slice(0, -1) + diagonal(offset || dy || rise);
                if (b.textLength && b.anchor === 'end') b.x -= 0.5 / k;
             }
             const result = place(b, name);

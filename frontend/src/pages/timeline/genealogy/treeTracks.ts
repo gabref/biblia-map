@@ -228,11 +228,11 @@ export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side
       // For a group just below the first partner, take the neighbouring
       // lane only past that label, then return to the original gap.
       let before: Span[];
-      if (detour) {
+      // Swap the stroke offsets on the return to keep the outer stroke outside.
+      // Its quarter-row turn must end before the bottom of the lane.
+      const back = a.y + down * rowH * 1.53 - offset;
+      if (detour && down * (bottom.y - back) > rowH / 4) {
          const x = a.x + dir * (colW * 0.84 - down * offset);
-         // The strokes exchange top and bottom as they turn back, keeping
-         // the outer stroke on the outside through both bends.
-         const back = a.y + down * rowH * 1.53 - offset;
          const outer = point(x, start.y), shoulder = point(x, y), corner = point(x, back);
          // Ease out of the horizontal return and enter the long bend vertically.
          const returning = point(top.x + run, back), join = point(top.x, back + radius / 2);

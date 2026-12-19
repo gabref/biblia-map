@@ -1523,6 +1523,12 @@ for (const lang of ['en', 'it']) {
          const stub = page.locator('.gen-stub').filter({ has: page.locator(`.gen-spouse[data-from="${from}"][data-to="${to}"]`) });
          await expect(stub.locator('text')).toContainText(name);
          await expect(page.locator(`path.gen-spouse:not(.gen-stub-stem):not([data-preview-link]):is([data-from="${from}"][data-to="${to}"],[data-from="${to}"][data-to="${from}"])`)).toHaveCount(0);
+         if (id === 'bath-sheba' && (!mobile || lang === 'en')) {
+            await page.getByRole('button', { name: /^(Zoom out|Riduci)$/ }).click();
+            await expect(page.locator('.gen-zoom')).toHaveText('80%');
+            await expect(page.locator('.gen-viewport')).not.toHaveAttribute('data-settling');
+            await expect(stub.locator('text')).toHaveText(`= ${name} ↙`);
+         }
       }
       if (!mobile) {
          await gotoReady(page, '/timeline/genealogy?sel=isaac&lang=' + lang);

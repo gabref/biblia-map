@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { TreeNode } from './treeLayout';
-import { Bands, bend, bounds, hitsBox, linkBend, linkGaps, marriageArc, marriageLines, path, point, sharesTrack, type Span } from './treeTracks';
+import { Bands, bend, bounds, hitsBox, linkBend, linkGaps, marriageArc, marriageLines, path, point, samplesOf, sharesTrack, type Span } from './treeTracks';
 
 const node = (lane: number, row: number): TreeNode => ({ ...point(80 + lane * 104, 26 + row * 28), lane, row } as TreeNode);
 
@@ -100,6 +100,46 @@ it('checks the sampled bend where its endpoint chord misses an obstacle', () => 
    expect(sharesTrack(bend(a, b), [a, b])).toBe(false);
 });
 
+it('samples both endpoints and the same cubic in either direction', () => {
+   const a = point(0, 0), b = point(24, 16), curve = bend(a, b);
+   const straight = bend(a, point(24, 0));
+   expect(samplesOf(straight)).toBe(straight);
+   const forward = samplesOf(curve), backward = samplesOf(bend(b, a));
+   expect(samplesOf(curve)).toBe(forward);
+   expect(forward).toHaveLength(11);
+   expect([forward[0], forward[5], forward.at(-1)]).toEqual([a, point(12, 8), b]);
+   forward.forEach(({ x, y }, i) => {
+      expect(backward[10 - i].x).toBeCloseTo(x);
+      expect(backward[10 - i].y).toBeCloseTo(y);
+   });
+});
+
+it('finds shared chords in reverse order and ignores bends that only cross', () => {
+   const a = point(0, 0), b = point(24, 16), forward = bend(a, b);
+   expect(sharesTrack(forward, bend(b, a))).toBe(true);
+   expect(sharesTrack(forward, bend(b, a, 'x'))).toBe(false);
+   // Start partway along the curve so each walk has to advance to find the overlap.
+   const samples = samplesOf(forward);
+   const chord: Span = [samples[7], samples[6]];
+   expect(sharesTrack(forward, chord)).toBe(true);
+   expect(sharesTrack(chord, forward)).toBe(true);
+});
+
+it.each([2, 3])('keeps both marriage strokes moving toward the partner %i rows away after the shoulder', rows => {
+   for (const down of [-1, 1]) {
+      const a = point(0, 0), b = point(-104, down * rows * 28);
+      const route = marriageArc(a, b, 28, 104, -down, true);
+      const ordinary = marriageArc(a, b, 28, 104, -down);
+      if (rows === 2) expect(route).toEqual(ordinary);
+      else expect(route).not.toEqual(ordinary);
+      for (const stroke of [route.slice(0, route.length / 2), route.slice(route.length / 2)]) {
+         expectSmooth(stroke);
+         const points = stroke.slice(1).flatMap(samplesOf);
+         expect(points.every((p, i) => !i || down * (p.y - points[i - 1].y) >= -1e-8)).toBe(true);
+      }
+   }
+});
+
 it('keeps both strokes of a long marriage between occupied lanes and generations', () => {
    const row = 28, col = 104;
    for (const lanes of [1, 10]) {
@@ -117,6 +157,11 @@ it('keeps both strokes of a long marriage between occupied lanes and generations
 
 it('bends around the group at the first partner and returns to the lane gap', () => {
    const route = marriageArc(point(0, 0), point(-104, 686), 28, 104, -1, true);
+   expectSmooth(route.slice(0, route.length / 2));
+   expectSmooth(route.slice(route.length / 2));
+   // The upper stroke wraps around the lower one, then returns below it.
+   expect(route[0][0].y).toBeLessThan(route[route.length / 2][0].y);
+   expect(route[1][1].y).toBeGreaterThan(route[route.length / 2 + 1][1].y);
    const children = { left: -83, right: 82, top: 12, bottom: 31 };
    const trunkNames = { left: -156, right: -112, top: -10, bottom: 670 };
    for (const span of route) {

@@ -52,38 +52,34 @@ export const path = (lines: readonly Span[]): string =>
       return start + `C${c.x},${c.y} ${d.x},${d.y} ${b.x},${b.y}`;
    }).join('');
 
-const samples = new WeakMap<Span, Segment[]>();
-/** The straight chords a span is checked with: the span itself, or its sampled cubic. */
-export function chords(span: Span): readonly Segment[] {
-   if (span.length === 2) return [span];
+const samples = new WeakMap<Span, Point[]>();
+/** Adjacent points form the collision chords. Store each sample only once. */
+export function samplesOf(span: Span): readonly Point[] {
+   if (span.length === 2) return span;
    const cached = samples.get(span);
    if (cached) return cached;
    const [a, b, c, d] = span;
    // Match the sampling resolution of the SVG census, with at least six steps per bend.
    const steps = Math.max(6, Math.ceil((Math.abs(b.x - a.x) + Math.abs(b.y - a.y)) / 4));
-   const lines: Segment[] = [];
-   let start = a;
+   const points = [a];
    for (let i = 1; i < steps; i++) {
       const t = i / steps, u = 1 - t;
       const au = u * u * u, cu = 3 * (u * u) * t, dt = 3 * u * (t * t), bt = t * t * t;
-      const end = point(au * a.x + cu * c.x + dt * d.x + bt * b.x,
-         au * a.y + cu * c.y + dt * d.y + bt * b.y);
-      lines.push([start, end]);
-      start = end;
+      points.push(point(au * a.x + cu * c.x + dt * d.x + bt * b.x,
+         au * a.y + cu * c.y + dt * d.y + bt * b.y));
    }
-   lines.push([start, b]);
-   samples.set(span, lines);
-   return lines;
+   points.push(b);
+   samples.set(span, points);
+   return points;
 }
 
 export function hitsBox(span: Span, box: Box, pad = 0): boolean {
-   if (span.length === 2) return cutsBox(span, box, pad);
-   for (const chord of chords(span)) if (cutsBox(chord, box, pad)) return true;
+   const points = samplesOf(span);
+   for (let i = 1; i < points.length; i++) if (cutsBox(points[i - 1], points[i], box, pad)) return true;
    return false;
 }
 
-function cutsBox(line: Segment, box: Box, pad: number): boolean {
-   const a = line[0], b = line[1];
+function cutsBox(a: Point, b: Point, box: Box, pad: number): boolean {
    const left = box.left - pad, right = box.right + pad, top = box.top - pad, bottom = box.bottom + pad;
    if (Math.max(a.x, b.x) <= left || Math.min(a.x, b.x) >= right ||
       Math.max(a.y, b.y) <= top || Math.min(a.y, b.y) >= bottom) return false;
@@ -96,24 +92,23 @@ function cutsBox(line: Segment, box: Box, pad: number): boolean {
 
 /** A crossing at a point isn't a shared track. A collinear segment of any positive length is. */
 export function sharesTrack(a: Span, b: Span): boolean {
-   if (a.length === 2 && b.length === 2) return collinear(a, b);
+   if (a.length === 2 && b.length === 2) return collinear(a[0], a[1], b[0], b[1]);
    // The cubic advances monotonically on both axes. It can only share a sampled
    // track where the chords overlap along x and y.
    if (a[0].x === a[1].x || b[0].x === b[1].x || a[0].y === a[1].y || b[0].y === b[1].y) return false;
    if (!overlaps(bounds(a), bounds(b))) return false;
-   const left = chords(a), right = chords(b);
-   const forwardA = a[0].x < a[1].x, forwardB = b[0].x < b[1].x;
-   for (let i = 0, j = 0; i < left.length && j < right.length;) {
-      const s = left[forwardA ? i : left.length - 1 - i], t = right[forwardB ? j : right.length - 1 - j];
-      if (collinear(s, t)) return true;
-      if (Math.max(s[0].x, s[1].x) < Math.max(t[0].x, t[1].x)) i++;
-      else j++;
+   const left = samplesOf(a), right = samplesOf(b);
+   const di = a[0].x < a[1].x ? 1 : -1, dj = b[0].x < b[1].x ? 1 : -1;
+   let i = di > 0 ? 0 : left.length - 1, j = dj > 0 ? 0 : right.length - 1;
+   while (left[i + di] && right[j + dj]) {
+      if (collinear(left[i], left[i + di], right[j], right[j + dj])) return true;
+      if (left[i + di].x < right[j + dj].x) i += di;
+      else j += dj;
    }
    return false;
 }
 
-function collinear(s: Segment, t: Segment): boolean {
-   const a = s[0], b = s[1], c = t[0], d = t[1];
+function collinear(a: Point, b: Point, c: Point, d: Point): boolean {
    const dx = b.x - a.x, dy = b.y - a.y;
    const cross = (p: Point) => (p.x - a.x) * dy - (p.y - a.y) * dx;
    if (Math.abs(cross(c)) > 1e-6 || Math.abs(cross(d)) > 1e-6) return false;
@@ -122,13 +117,13 @@ function collinear(s: Segment, t: Segment): boolean {
       Math.max(Math.min(a[axis], b[axis]), Math.min(c[axis], d[axis])) > 1e-6;
 }
 
-const BAND = 28;
-
 /** Index by vertical band. Routes and label placement only inspect the bands they touch. */
 export class Bands<T> {
    private readonly rows = new Map<number, Array<{ box: Box; item: T; first: number }>>();
+   private readonly height: number;
+   constructor(height = 28) { this.height = height; }
    private range(box: Box, pad: number) {
-      return [Math.floor((box.top - pad) / BAND), Math.floor((box.bottom + pad) / BAND)];
+      return [Math.floor((box.top - pad) / this.height), Math.floor((box.bottom + pad) / this.height)];
    }
    add(box: Box, item: T) {
       const [first, last] = this.range(box, 0), entry = { box, item, first };
@@ -148,7 +143,9 @@ export class Bands<T> {
    some(box: Box, pad: number, test: (item: T, stored: Box) => boolean = () => true): boolean {
       const [first, last] = this.range(box, pad);
       for (let i = first; i <= last; i++) {
-         for (const entry of this.rows.get(i) ?? []) {
+         const row = this.rows.get(i);
+         if (!row) continue;
+         for (const entry of row) {
             // A tall item is indexed in every band it spans. Test it only on first encounter.
             if (i !== first && entry.first < i) continue;
             if (overlaps(box, entry.box, pad) && test(entry.item, entry.box)) return true;
@@ -231,12 +228,16 @@ export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side
       // For a group just below the first partner, take the neighbouring
       // lane only past that label, then return to the original gap.
       let before: Span[];
-      if (detour) {
+      // Swap the stroke offsets on the return to keep the outer stroke outside.
+      // Its quarter-row turn must end before the bottom of the lane.
+      const back = a.y + down * rowH * 1.53 - offset;
+      if (detour && down * (bottom.y - back) > rowH / 4) {
          const x = a.x + dir * (colW * 0.84 - down * offset);
-         const back = start.y + down * rowH * 1.6;
-         const outer = point(x, start.y), join = point(top.x, back);
-         const shoulder = point(x, y), corner = point(x, back);
-         before = [[start, outer, shoulder, shoulder], [outer, join, corner, corner], bend(join, bottom)];
+         const outer = point(x, start.y), shoulder = point(x, y), corner = point(x, back);
+         // Ease out of the horizontal return and enter the long bend vertically.
+         const returning = point(top.x + run, back), join = point(top.x, back + radius / 2);
+         before = [[start, outer, shoulder, shoulder], [outer, returning, corner, corner],
+            [returning, join, point(top.x + run / 3, back), point(top.x, back + radius / 6)], bend(join, bottom)];
       } else {
          before = approach();
          before.push([turn, top, point(gap - run / 3, y), point(top.x, y + radius / 3)], bend(top, bottom));

@@ -27,6 +27,11 @@ pub(super) fn importance(score: usize) -> Importance {
    }
 }
 
+// Only the published tie-breaker is rounded. Tier thresholds use the raw score.
+pub(super) fn published_importance(score: f64) -> (Importance, f64) {
+   (importance(score as usize), (score * 100.0).round() / 100.0)
+}
+
 #[derive(Deserialize)]
 struct Insight {
    id: String,
@@ -150,6 +155,11 @@ mod tests {
    use super::*;
    use crate::compile::{Set, research, with_context};
    use std::path::Path;
+
+   #[test]
+   fn rounding_up_to_a_threshold_does_not_promote_the_person() {
+      assert_eq!(published_importance(14.996), (Importance::Normal, 15.0));
+   }
 
    #[test]
    fn thresholds_are_inclusive() {

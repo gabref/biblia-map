@@ -112,6 +112,7 @@ fn person(ctx: &Context, p: &raw::Person, defaults: &raw::Defaults, score: f64) 
          })
       })
       .collect();
+   let (importance, importance_score) = super::density::published_importance(score);
    Person {
       id: p.id.get_ref().clone(),
       name: ctx.text(&p.name),
@@ -119,8 +120,8 @@ fn person(ctx: &Context, p: &raw::Person, defaults: &raw::Defaults, score: f64) 
       aliases: p.aliases.0.clone(),
       sex: p.sex,
       scope: p.scope.or(defaults.scope).unwrap_or_default(),
-      importance: super::density::importance(score as usize),
-      importance_score: (score * 100.0).round() / 100.0,
+      importance,
+      importance_score,
       roles: p.roles.clone(),
       color: person_color(&p.roles),
       born: p.born.as_ref().and_then(|d| ctx.instant(d)),

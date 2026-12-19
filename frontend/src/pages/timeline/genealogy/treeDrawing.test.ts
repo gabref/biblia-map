@@ -166,6 +166,7 @@ it('keeps level phone spouse arrows clear of their dot and tilts toward the part
             if (arrow === '←') expect(label.left).toBeLessThan(node.x);
             if (arrow === '→') expect(label.right).toBeGreaterThan(node.x);
          }
+         // Holds where the partner's side is free, as in all six views. The fallback may tilt the other way.
          if ('↖↗↙↘'.includes(arrow)) {
             const tilt = '↖↗'.includes(arrow) ? -1 : 1;
             expect(tilt).toBe(Math.sign(peer.y - node.y || offset || -1));

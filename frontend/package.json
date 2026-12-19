@@ -8,7 +8,7 @@
       "build": "tsc --noEmit -p tsconfig.json && vite build",
       "preview": "vite preview --host 0.0.0.0",
       "test": "vitest run",
-      "typecheck": "tsc --noEmit -p tsconfig.json",
+      "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.e2e.json",
       "precompress": "node scripts/precompress.mjs dist",
       "size": "node scripts/check-size.mjs dist",
       "i18n:check": "node scripts/i18n-check.mjs",

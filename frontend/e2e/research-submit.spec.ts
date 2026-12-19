@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
-import { gotoReady, isMobileProject } from './support';
+import { axeFor, gotoReady, isMobileProject } from './support';
 import { serveTimelineFixture } from './timelineFixture';
 
 const salt = '1796472000.0123456789abcdef01234567';
@@ -113,7 +112,7 @@ for (const path of ['/research/submit', '/research/privacy']) {
          await page.waitForFunction(() => document.fonts.status === 'loaded' &&
             document.getAnimations().every(animation => animation.playState !== 'running'
                || animation.effect?.getComputedTiming().endTime === Infinity));
-         const { violations } = await new AxeBuilder({ page })
+         const { violations } = await axeFor(page)
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
             .disableRules(['label-content-name-mismatch'])
             .analyze();

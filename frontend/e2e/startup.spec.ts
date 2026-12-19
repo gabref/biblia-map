@@ -62,7 +62,7 @@ test('Home waits for idle to fetch example text and keeps only the active dictio
 
    await gotoReady(page, '/?lang=it');
    await page.locator('#home-examples-title').scrollIntoViewIfNeeded();
-   type StartupWindow = Window & { startupIdleCount(): number; runStartupIdle(): void };
+   type StartupWindow = typeof window & { startupIdleCount(): number; runStartupIdle(): void };
    await expect.poll(() => page.evaluate(() => (window as StartupWindow).startupIdleCount())).toBeGreaterThanOrEqual(2);
    expect(texts).toEqual([]);
    // Home renders with the core part of the Italian dictionary only.

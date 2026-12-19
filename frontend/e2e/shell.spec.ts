@@ -169,7 +169,10 @@ test.describe('app shell', () => {
          return Math.abs(controls!.y - header!.y - header!.height);
       };
       await expect.poll(gap).toBeLessThanOrEqual(1);
-      await zoom.evaluate(style => style.remove());
+      await zoom.evaluate(style => {
+         if (!(style instanceof HTMLStyleElement)) throw new Error('Expected the injected zoom stylesheet');
+         style.remove();
+      });
       await expect(nav).toHaveCSS('top', '56px');
       await expect.poll(gap).toBeLessThanOrEqual(1);
    });

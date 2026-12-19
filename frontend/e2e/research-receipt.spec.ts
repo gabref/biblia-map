@@ -1,7 +1,7 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 import type { Receipt } from '../src/submissions/types';
+import { axeFor } from './support';
 
 const token = 'a'.repeat(43);
 const receiptPath = `/research/status/${token}?lang=en`;
@@ -104,7 +104,7 @@ test('loads, answers, changes credit and confirms withdrawal privately', async (
       await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
       await page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== 'running'
          || animation.effect?.getComputedTiming().endTime === Infinity));
-      const { violations } = await new AxeBuilder({ page })
+      const { violations } = await axeFor(page)
          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
          .disableRules(['label-content-name-mismatch'])
          .analyze();

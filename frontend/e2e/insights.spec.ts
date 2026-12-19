@@ -145,7 +145,7 @@ test.describe('insights', () => {
       // Luke (row 42) cites Matthew (column 40): the strongest link, never filtered out.
       await region.evaluate((element) => element.scrollTo(300, 300));
 
-      const cell = await matrix.evaluate((svg) => {
+      const cell = await matrix.evaluate((svg: SVGSVGElement) => {
          const rect = svg.getBoundingClientRect();
          const scale = rect.width / svg.viewBox.baseVal.width;
 

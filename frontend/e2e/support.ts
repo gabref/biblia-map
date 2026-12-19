@@ -1,4 +1,11 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, type TestInfo } from '@playwright/test';
+
+export function axeFor(page: Page): AxeBuilder {
+   // Axe resolves playwright-core 1.65.1, while the runner uses 1.61.1. Axe only needs their shared Page APIs.
+   type AxePage = ConstructorParameters<typeof AxeBuilder>[0]['page'];
+   return new AxeBuilder({ page: page as Page & AxePage });
+}
 
 /** One URL per route (and per Insights view). Used by the a11y, overflow and console sweeps. */
 export const ROUTES: ReadonlyArray<{ name: string; path: string }> = [

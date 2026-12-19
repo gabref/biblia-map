@@ -4,10 +4,9 @@
  * horizontal overflow.
  * One page load per route keeps the sweep fast enough for CI.
  */
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-import { gotoReady, isMobileProject, ROUTES, trackIssues } from './support';
+import { axeFor, gotoReady, isMobileProject, ROUTES, trackIssues } from './support';
 
 import { serveTimelineFixture } from './timelineFixture';
 
@@ -28,7 +27,7 @@ const KNOWN_ISSUES: readonly string[] = [];
 const DISABLED_RULES: readonly string[] = [ 'label-content-name-mismatch' ];
 
 async function seriousViolations(page: Page): Promise<unknown[]> {
-   let axe = new AxeBuilder({ page })
+   let axe = axeFor(page)
       .withTags([ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice' ])
       .disableRules([ ...DISABLED_RULES ]);
 

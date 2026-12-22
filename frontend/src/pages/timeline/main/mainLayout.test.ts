@@ -268,6 +268,21 @@ describe('selected years on the axes', () => {
       expect(layout.marks.map(m => m.key)).toContain('y-538');
       expect(layout.labels.every(t => t.kind !== 'selected')).toBe(true);
    });
+   it('prints a year or a range of a pin and the focus once: in the pin’s place, with the focus’s look (owner 2026-12-22)', async () => {
+      const scale = mainScale(await readyStore('all', FIRST_FILES.main), null, widths);
+      const pin = { chapter: 'pin', color: 'var(--both)', weight: 600 }, focus = { chapter: 'focus', color: 'var(--select)', weight: 700 };
+      const years = (chapter: typeof pin) => [{ ...chapter, key: chapter.chapter, year: -1512 }, { ...chapter, key: chapter.chapter + '/r0', when: span(-606, -536) }];
+      const draw = (...items: Parameters<typeof layoutAxis>[0]['items'][number][]) => layoutAxis({ items, scale, locale: 'en', words,
+         ticks: [-1512, -570].map(year => ({ x: scale.x(year)!, year, label: String(1 - year), zone: 'main' as const, kind: 'selected' as const, anchor: 'middle' as const, row: 0 })) });
+      const alone = draw(...years(pin)), both = draw(...years(pin), ...years(focus));
+      expect(alone.plates.map(p => [p.text, p.color, p.weight])).toEqual([['1513', 'var(--both)', 600], ['607–537 B.C.E.', 'var(--both)', 600]]);
+      expect(both.plates).toEqual(alone.plates.map(p => ({ ...p, color: 'var(--select)', weight: 700 })));
+      // The focus's tick is drawn over the pin's.
+      expect(both.marks.filter(m => m.x === scale.x(-1512)).at(-1)!.color).toBe('var(--select)');
+      // A year that the pin gives up to its own range is still printed for the focus.
+      const given = draw({ ...pin, key: 'a', year: -570 }, { ...pin, key: 'b', when: span(-606, -536) }, { ...focus, key: 'c', year: -570 });
+      expect(given.plates.map(p => [p.text, p.color])).toEqual([['607–537 B.C.E.', 'var(--both)'], ['571', 'var(--select)']]);
+   });
    it('prints a span’s two ends only when both plates fit with a gap, and keeps 4px between plates in a row (code n-1, design n-2)', async () => {
       const store = await readyStore('all', FIRST_FILES.main);
       const scale = mainScale(store, [-1780, -1660], widths);

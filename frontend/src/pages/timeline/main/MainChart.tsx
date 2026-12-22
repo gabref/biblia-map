@@ -1034,7 +1034,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                            // An open span: a short bar fading out on its open side, not the whole axis (design n-1).
                            ? <rect key={b.key} className="main-axis-bar" data-fade={b.fade} x={b.x1} y={y - 2} width={b.x2 - b.x1} height={4} fill={`url(#${id}-fade-${b.fade})`} />
                            : <path key={b.key} className="main-axis-bar" d={`M${b.x1} ${y}H${b.x2}`} stroke="var(--gilt)" strokeWidth={4} />)}
-                        {layout.marks.map(m => <path key={m.key} d={`M${m.x} ${y - 5}v10`} stroke={m.color} strokeWidth={1.6} />)}
+                        {layout.marks.map((m, i) => <path key={i} d={`M${m.x} ${y - 5}v10`} stroke={m.color} strokeWidth={1.6} />)}
                         {layout.plates.map(p => {
                            const ty = axisPlateY(axis, y, p.row), [a, b] = p.box;
                            return <g key={p.key} className="main-axis-plate" data-axis={axis} data-year={p.year}>

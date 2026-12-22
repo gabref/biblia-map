@@ -622,13 +622,12 @@ export function layoutAxis({ ticks, items, rest = ticks, scale, locale, words, e
    /** The labels at rest that name B.C.E.: a plate over one names the era in its place (review n-7). */
    const named = rest.filter(tick => tick.year <= 0 && tick.label === tickLabel(tick.year, locale, true)).map(tick => labelBox(tick, AXIS_FONT));
    const selectedTick = new Map(ticks.filter(tick => tick.kind === 'selected').map(tick => [ tick.year, tick ]));
-   const seen = new Set<number>(), spanEnds = new Set<number>();
+   const spanEnds = new Set<number>();
    /** What each item prints; `inside`: the years of a span. */
    const prints: Array<{ item: AxisItem; pieces: PlateText[]; inside?: (year: number) => boolean }> = [];
    for (const item of items) if (item.year !== undefined) {
       const tick = selectedTick.get(item.year);
-      if (!tick || seen.has(item.year)) continue;
-      seen.add(item.year);
+      if (!tick) continue;
       marks.push({ key: 'y' + tick.year, x: tick.x, color: item.color });
       if (!tick.label) continue;
       // A selected year needs its era in scroll mode or near the change of era, where a bare plate is ambiguous.
@@ -659,10 +658,15 @@ export function layoutAxis({ ticks, items, rest = ticks, scale, locale, words, e
    for (const { item, pieces } of prints) {
       const { key, year, chapter, color, weight } = item, boxes = pieces.map(plateBox);
       const printed = (list: readonly Plate[], piece: PlateText) => list.find(p => p.text === piece.text && p.x === piece.x);
-      // The same range at the same place (a reference and a fulfilment of one chapter) prints once, and a single year of the
-      // same chapter inside a span, under its label, gives its text up (its mark stays).
-      if (pieces.every(piece => printed(plates, piece)) || (year !== undefined && prints.some(p => p.item.chapter === chapter && p.inside?.(year)
-         && p.pieces.some(piece => boxesOverlap(plateBox(piece), boxes[0], 2))))) continue;
+      // The same label at the same place prints once, with the look of the last chapter that has it: the focus.
+      const same = pieces.flatMap(piece => printed(plates, piece) ?? []);
+      if (same.length === pieces.length) {
+         for (const plate of same) Object.assign(plate, { color, weight });
+         continue;
+      }
+      // A single year of the same chapter inside a span, under its label, gives its text up (its mark stays).
+      if (year !== undefined && prints.some(p => p.item.chapter === chapter && p.inside?.(year)
+         && p.pieces.some(piece => boxesOverlap(plateBox(piece), boxes[0], 2)))) continue;
       // The row it had last, else the lowest, where it keeps PLATE_GAP to the others.
       const row = [ printed(last, pieces[0])?.row ?? 0, ...Array(plateRows).keys() ].find(row => row < plateRows
          && !plates.some(p => p.row === row && boxes.some(box => boxesOverlap(box, p.box, PLATE_GAP))));

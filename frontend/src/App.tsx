@@ -31,6 +31,7 @@ import {
    chapterHref,
    contributeHref,
    insightsHref,
+   isStyleguidePath,
    navigate,
    researchHref,
    routeHref,
@@ -45,8 +46,6 @@ import {
 } from './routing/routes';
 import { TimelineSubnav } from './timeline/ui/TimelineSubnav';
 import type { SearchData } from './search/searchData';
-
-const STYLEGUIDE_PATH = /^\/styleguide\/?$/;
 
 const loadPalette = (): Promise<{ default: typeof import('./components/VerseSearch').VerseSearchPalette }> =>
    import('./components/VerseSearch').then((m) => ({ default: m.VerseSearchPalette }));
@@ -195,7 +194,7 @@ export function App(): React.ReactElement {
    const location = useRoute('shell');
    const { route, params } = location;
    const pathname = window.location.pathname;
-   const isStyleguide = STYLEGUIDE_PATH.test(pathname);
+   const isStyleguide = isStyleguidePath(pathname);
    const pageName = pageNameOf(route, isStyleguide);
    const datasetsState = useAsyncData(loadDatasets, []);
    const [ storedDatasetId, setStoredDatasetId ] = useState(readStoredDatasetId);

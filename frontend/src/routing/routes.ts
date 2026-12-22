@@ -502,3 +502,8 @@ export function useRoute(scope: 'full' | 'shell' = 'full'): ParsedLocation {
 
    return useMemo(() => parseLocation(new URL(href)), [ href ]);
 }
+
+/** The page for working on the components. Only the dev server has it: the built site leaves it out and answers "not found". */
+export function isStyleguidePath(path: string): boolean {
+   return import.meta.env.DEV && /^\/styleguide\/?$/.test(path);
+}

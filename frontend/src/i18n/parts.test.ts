@@ -67,7 +67,7 @@ function importsOf(file: string): { static: string[]; dynamic: string[] } {
 /** Each registered page's module and the parts its loader waits for. */
 function registeredPages(): Array<{ name: string; file: string; parts: MessagePart[] }> {
    const source = sources.get(REGISTRY) ?? '';
-   const loaders = /^\s+(\w+): \(\) => (?:withMessages\()?import\('([^']+)'\)((?:, '\w+')*)/gm;
+   const loaders = /^\s+(\w+): \(\) => (?:withMessages\(|\(import\.meta\.env\.DEV \? )?import\('([^']+)'\)((?:, '\w+')*)/gm;
 
    return [ ...source.matchAll(loaders) ].map((match) => ({
       name: match[1],

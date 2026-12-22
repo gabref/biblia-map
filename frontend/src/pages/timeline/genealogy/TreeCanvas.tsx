@@ -387,7 +387,6 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      <path className={cx(link ? 'gen-link' : 'gen-spouse', 'gen-stub-stem', lit && 'gen-lit')} d={d}
                         data-from={node.id} data-to={peer.id}
                         data-peers={group?.peers.map(p => p.id).join(' ')} />
-                     <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
                      <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
                         fontSize={stubFont} strokeWidth={3 / k} textLength={label.textLength} lengthAdjust="spacingAndGlyphs">
                         {group ? group.parts.map((part, i) => <tspan key={i} onClick={e => {
@@ -395,6 +394,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                            clickStub(part.peer.id);
                         }}>{part.text}</tspan>) : label.name}
                      </text>
+                     {/* Over the text: the halo of a tilted arrowhead would cut into the ring beside it. */}
+                     <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
                   </g>;
                })}
             </g>

@@ -211,6 +211,12 @@ it('restores a linked journey, saves its colour and renders the choice after reo
    await screen.findByRole('heading', { name: 'Paul' });
    expect(document.querySelector('path[marker-end]')).toHaveAttribute('stroke', 'var(--canon-revelation)');
 });
+it('lists the sources of a journey and of its dates', async () => {
+   const route = journeys.journeys[0], source = (cite: string) => [ { cite } ];
+   renderView('?journey=' + route.id, { 'all/journeys.json': { journeys: [ { ...route, sources: source('The voyage'), when: { ...route.when!, sources: source('Its years') } } ] } });
+   fireEvent.click(await screen.findByRole('button', { name: 'Sources' }));
+   for (const cite of [ 'The voyage', 'Its years' ]) expect(screen.getByText(cite)).toBeVisible();
+});
 it('exposes scene and territory data in separate tables', async () => {
    renderView();
    // Two disclosures in a row, each named for its table (final phone audit M-7).

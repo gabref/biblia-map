@@ -25,6 +25,8 @@ interface Props {
    /** A selected event (from 900px a click on an event selects it, R2-24): shown in the first panel instead of a person. */
    event: EntryRef | null;
    yearSource: RegionYearSource; yearKey: string; year: number; pinned: boolean; step(years: number): void; select(id: string | null): void;
+   /** A name picked in one of the lists, and its button. */
+   pick(id: string, row: HTMLElement): void;
    /** Touch: no pointer to follow, so the header says how to set the year (design review M-5). */
    touch: boolean;
 }
@@ -51,7 +53,7 @@ function sparklineBounds(person: Person) {
  * the heading counts what is loaded so far. Rows (R2-22): at most two roles (a world figure says "World history"), then
  * "dates · regions" with the regions in the order of the periods, and a sparkline on the era-weighted axis of the chart.
  */
-function AllPeople({ store, person, select }: Pick<Props, 'store' | 'person' | 'select'>): React.ReactElement {
+function AllPeople({ store, person, pick }: Pick<Props, 'store' | 'person' | 'pick'>): React.ReactElement {
    const t = useT(), locale = useLocale();
    const [sort, setSort] = useState<'date' | 'name'>('date');
    const people = useMemo(() => store.people().map(p => ({
@@ -71,7 +73,7 @@ function AllPeople({ store, person, select }: Pick<Props, 'store' | 'person' | '
    </div>
       <VirtualList items={people} rowHeight={people.some(({ p }) => p.unverifiedLinks > 0) ? 76 : 52} maxHeight={520} label={title} renderRow={({ p, name, life, lo, hi, roles, regions }) =>
          <div className="regions-person-item">
-            <button type="button" className="regions-person-row" aria-pressed={person?.id === p.id} onClick={() => select(p.id)}
+            <button type="button" className="regions-person-row" aria-pressed={person?.id === p.id} onClick={event => pick(p.id, event.currentTarget)}
                aria-describedby={p.unverifiedLinks ? `regions-links-${p.id}` : undefined}>
                <span><strong>{name}</strong> {roles} <ReviewMark review={p.review} />
                   <small title={life}>{[ life, regions ].filter(Boolean).join(' · ')}</small></span>
@@ -139,7 +141,7 @@ export function PersonPanels(props: Props): React.ReactElement {
  */
 function ContemporariesPanel(props: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
-   const { person, store, select } = props;
+   const { person, store, pick } = props;
    const year = useRegionYear(props.yearSource, props.yearKey, props.year);
    const [ minorChoice, setMinor ] = useState<{ minor: boolean; on: boolean } | null>(null);
    // A choice holds until the window crosses the 300-year line again.
@@ -157,7 +159,7 @@ function ContemporariesPanel(props: Props): React.ReactElement {
             <button type="button" aria-label={t('timeline.regions.forward10')} onClick={() => props.step(10)}>+10 ]</button>
             <button type="button" aria-pressed={withMinor} onClick={() => setMinor({ minor: props.minor, on: !withMinor })}>{t('timeline.regions.minorToo')}</button></div>
          {contemporaries(store, year, withMinor).map(group => <div key={group.region.id}><strong title={group.region.short ? txt(group.region.name, locale) : undefined}>{txt(group.region.short ?? group.region.name, locale)}</strong>
-            <div className="tl-seg">{group.people.map(({ person: p, role }) => <button key={p.id} type="button" aria-pressed={person?.id === p.id} onClick={() => select(p.id)}>
+            <div className="tl-seg">{group.people.map(({ person: p, role }) => <button key={p.id} type="button" aria-pressed={person?.id === p.id} onClick={event => pick(p.id, event.currentTarget)}>
                <i className="regions-swatch" style={{ background: paletteVar(p.color) }} />{txt(p.name, locale)} · {t(`timeline.periodRole.${role}`)}
             </button>)}</div></div>)}
       </section>;

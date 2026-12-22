@@ -174,7 +174,7 @@ and fails the build when one is over budget.
 | --- | --- | --- |
 | Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.6 KB (2026-12-10, after the per-route split) |
 | First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 100 KB** (new 2026-12-10 at 105, lowered to 100 after the per-route split) | 94.8 KB (Italian core 3.2 KB) |
-| Any single lazy chunk, gz | **≤ 30 KB** (raised from 25 KB in steps for the Timeline family tree, last 28 → 30 on 2026-12-19, owner approved) | 28.0 KB (Timeline family tree, 2026-12-19) |
+| Any single lazy chunk, gz | **≤ 31 KB** (raised from 25 KB in steps for the Timeline family tree, last 28 → 30 on 2026-12-19 and 30 → 31 on 2026-12-22, owner approved) | 30.0 KB (Timeline family tree, 2026-12-22) |
 | Total JS, gz | **≤ 454 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 to 425 KB and, on 2026-12-10 (PM ruling), to 440 KB for the Timeline design pass, then to 450 for its review fixes, 452 on 2026-12-18 and 454 on 2026-12-19 with the chunk limit: lazy view chunks, never on the first render; a reader loads only the views opened, and `initialJs`, `firstRenderJs` and `routeChunk` still guard the downloads) | 451.1 KB (2026-12-19) |
 | Initial CSS, gz | **≤ 20 KB** | 17.2 KB (2026-12-10) |
 | Web fonts on first view (latin subsets) | **≤ 120 KB** | about 100 KB |

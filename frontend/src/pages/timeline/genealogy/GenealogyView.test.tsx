@@ -211,6 +211,21 @@ it('lights a named line from the cases and includes unrecorded descent in the ta
    expect(row).toHaveTextContent(/generations.*not recorded/i);
 });
 
+it('tells relatives of one name apart in the side panel', async () => {
+   const base = people.people[0], link = (id: string) => ({ ...base.parents[0], person: id });
+   const someone = (id: string, name: string, more: Partial<typeof base>) => ({ ...base, id, name: { en: name }, short: null, born: null, died: null,
+      parents: [], ancestors: [], children: [], descendants: [], spouses: [], ...more });
+   mockTimelineFetch({ override: { 'all/people-minor.json': { people: [] }, 'all/people.json': { people: [
+      someone('esau', 'Esau', { spouses: [ 'basemath-1', 'basemath-2', 'adah' ] }), someone('adah', 'Adah', { sex: 'female', spouses: [ 'esau' ] }),
+      ...[ 'Elon', 'Ishmael' ].flatMap((father, i) => [ someone(father, father, { children: [ link(`basemath-${i + 1}`) ] }),
+         someone(`basemath-${i + 1}`, 'Basemath', { sex: 'female', parents: [ link(father) ], spouses: [ 'esau' ] }) ]),
+   ] } } });
+   renderView('sel=esau');
+   const wives = (await screen.findByRole('heading', { name: 'Spouse' })).parentElement!;
+   expect(within(wives).getAllByRole('button').map(button => button.textContent)).toEqual(
+      [ 'Basemath (daughter of Elon)', 'Basemath (daughter of Ishmael)', 'Adah' ]);
+});
+
 it('resolves a former person id', async () => {
    mockTimelineFetch();
    renderView('sel=jeremias');
@@ -226,12 +241,19 @@ it.each(['sel=missing', 'line=missing', 'line=', 'set=checked&line=abraham-to-pa
 });
 
 it('shows the active lineage’s pending review and unverified links alongside its title', async () => {
-   const line = { ...core.lineages[0], unverifiedLinks: 2 };
+   const line = { ...core.lineages[0], unverifiedLinks: 2, sources: [ { cite: 'Temple register' } ] };
    mockTimelineFetch({ override: { 'all/core.json': { ...core, lineages: [line] } } });
    renderView('line=abraham-to-paul');
    const strip = (await screen.findByText('Highlighted line · Abraham to Paul')).closest<HTMLElement>('.gen-strip')!;
-   expect(within(strip).getByText('to be verified')).toBeVisible();
-   expect(within(strip).getByText('2 links not yet verified')).toBeVisible();
+   const stripParts = strip.childElementCount;
+   const card = screen.getByRole('heading', { name: 'Abraham to Paul' }).closest<HTMLElement>('.gen-side > .gen-card')!;
+   expect(within(card).getByText('to be verified')).toBeVisible();
+   expect(within(card).getByText('2 links not yet verified')).toBeVisible();
+   expect(within(card).getByText('Temple register')).toBeVisible();
+   // Nothing of it in the strip above the tree: that would move the tree each time a line is lit or put out.
+   fireEvent.click(screen.getByRole('button', { name: 'Ancestors' }));
+   expect(screen.queryByRole('heading', { name: 'Abraham to Paul' })).toBeNull();
+   expect(strip.childElementCount).toBe(stripParts);
 });
 
 it('retries the minor file and shows the requested tree', async () => {
@@ -794,6 +816,22 @@ it('tells apart people the search finds with the same name and passage, and keep
    expect(scrolled).toHaveBeenCalledWith({ block: 'nearest' });
 });
 
+it('tells two Marys apart in the search as in the tree: by the husband, not by a probable father', async () => {
+   const [father, husband] = people.people;
+   const base = { ...father, name: { en: 'Mary' }, sex: 'female' as const, parents: [], ancestors: [], children: [], descendants: [], spouses: [],
+      born: undefined, died: undefined, importance: 'minor' as const };
+   const link = { person: father.id, kind: 'blood' as const, confidence: 'low' as const, label: { en: 'probable father' } };
+   const two = [{ ...base, id: 'mary-a', parents: [link], spouses: [husband.id] }, { ...base, id: 'mary-b', roles: [] }];
+   mockTimelineFetch({ override: { 'all/people-minor.json': { people: two } } });
+   renderView('sel=paul');
+   const search = await screen.findByRole('combobox', { name: 'Find a person' });
+   search.focus();
+   fireEvent.change(search, { target: { value: 'mary' } });
+   const labels = within(screen.getByRole('listbox', { name: 'Find a person' })).getAllByRole('option').map(o => o.textContent);
+   expect(labels).toContain('Mary · wife of ' + husband.name.en);
+   expect(labels.join()).not.toContain('daughter of');
+});
+
 it('keys every mark the tree draws, each with a drawn sample (review #4), and says a row is a step (review #6)', async () => {
    mockTimelineFetch();
    renderView('sel=paul');
@@ -835,10 +873,19 @@ it.each(['en', 'it'] as const)('counts only hidden spouses and selects the first
    }
 });
 
-it.each(['en', 'it'] as const)('names a two-parent stub with a count by relation, drawn name, then the other, in %s', locale => {
+it.each([
+   // Plural, after both parents, although one name is drawn and one is in brackets.
+   ['en', ['Adam', 'Eve the mother of all living'], '↗ Adam, 1 more', 'Parents of Abel: Adam, 1 more (Eve the mother of all living)'],
+   ['it', ['Adamo', 'Eva la madre di tutti i viventi'], '↗ Adamo, altro 1', 'Genitori di Abele: Adamo, altro 1 (Eva la madre di tutti i viventi)'],
+   // Both are drawn, but a full name breaks the drawn text up: that comes first as it is (WCAG 2.5.3).
+   ['en', ['Adam (the first man)', 'Eve'], '↗ Adam, Eve', 'Parents of Abel: Adam, Eve (Adam (the first man), Eve)'],
+   ['it', ['Adamo (il primo uomo)', 'Eva'], '↗ Adamo, Eva', 'Genitori di Abele: Adamo, Eva (Adamo (il primo uomo), Eva)'],
+] as const)('names a two-parent stub in %s by relation and drawn text, then the others or the full names: %s', (locale, names, drawn, named) => {
    const target = stubNode('Abel', 1, 500, 3, 'Abele');
-   const peers = [['Adam', 'Adamo'], ['Eve the mother of all living', 'Eva la madre di tutti i viventi']]
-      .map(([id, italian], i) => ({ ...stubNode(id, 12 + i, 1800 + 104 * i, 1, italian), lit: false }));
+   const peers = names.map((id, i) => {
+      const node = stubNode(id, 12 + i, 1800 + 104 * i, 1);
+      return { ...node, lit: false, person: { ...node.person, short: null } };
+   });
    const nodes = [target, ...peers, ...[2, 3, 4].map(row => stubNode('Neighbour' + row, 2, 574, row)),
       ...[1, 2, 3, 4].map(row => stubNode('Left' + row, 0, 420, row))];
    const links = peers.map(p => ({ from: p.id, to: target.id, kind: 'blood' as const, via: 'parent' as const,
@@ -848,14 +895,39 @@ it.each(['en', 'it'] as const)('names a two-parent stub with a count by relation
       const { container } = render(<TreeCanvas layout={{ width: 2400, height: 300, colW: 104, rowH: 28, nodes, links,
          pills: [], runs: [], spouses: [] }} selected="Abel" name="Abel" summary="Parents" select={vi.fn()} toggleRun={vi.fn()} />);
       const stub = container.querySelector('.gen-stub')!;
-      expect(stub.querySelector('text')).toHaveTextContent(locale === 'en' ? '↗ Adam, 1 more' : '↗ Adamo, altro 1');
-      // Plural, after both parents, although one name is drawn and one is in brackets.
-      const named = locale === 'en' ? 'Parents of Abel: Adam, 1 more (Eve the mother of all living)'
-         : 'Genitori di Abele: Adamo, altro 1 (Eva la madre di tutti i viventi)';
+      expect(stub.querySelector('text')).toHaveTextContent(drawn);
       expect(stub.querySelector('title')?.textContent).toBe(named);
       expect(stub).toHaveAttribute('aria-label', named);
    } finally {
       cleanup();
       setLocale('en');
    }
+});
+
+it('says in tooltips, labels and the table which of two Adams it is, and draws it', () => {
+   const target = stubNode('Abel', 1, 500, 3), near = { ...stubNode('Adam', 1, 500, 0), lit: false };
+   const far = { ...stubNode('Adam', 12, 1800, 0), id: 'father', lit: false };
+   const names = new Map([['Adam', 'Adam (son of Enosh)'], ['father', 'Adam (the first man)']]);
+   const { container } = render(<TreeCanvas layout={{ width: 2400, height: 300, colW: 104, rowH: 28, nodes: [target, near, far], names,
+      links: [{ from: 'father', to: 'Abel', kind: 'blood', via: 'parent', hiddenCount: 0, dash: 'none', lit: false }],
+      pills: [], runs: [], spouses: [] }} selected="Abel" name="Abel" summary="Parents" select={vi.fn()} toggleRun={vi.fn()} />);
+   const stub = container.querySelector('.gen-stub')!;
+   expect(stub).toHaveAttribute('aria-label', 'Father of Abel: Adam (the first man)');
+   expect([...stub.querySelectorAll('text')].map(text => text.textContent).join('')).toMatch(/Adam \(the first man\)$/);
+   expect(container.querySelector('[data-person="Adam"] title')?.textContent).toBe('Adam (son of Enosh)');
+   fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
+   expect(screen.getByRole('table')).toHaveTextContent('Adam (the first man)');
+});
+
+it('draws the line that tells two Adams apart no larger than their name when zoomed out', () => {
+   // The name on the left leaves the first Adam no room for one long line.
+   const nodes = [stubNode('Abel', 1, 500, 3), ...[['Mahalalel', 410], ['Adam', 500], ['Adam', 590]].map(([name, x], i) =>
+      ({ ...stubNode(String(name), i, Number(x), 0), id: `${name} ${i}`, lit: false }))];
+   const names = new Map([['Adam 1', 'Adam (son of Enosh)'], ['Adam 2', 'Adam (the first man)']]);
+   const { container } = render(<TreeCanvas layout={{ width: 2400, height: 300, colW: 104, rowH: 28, nodes, names, links: [],
+      pills: [], runs: [], spouses: [] }} selected="Abel" name="Abel" summary="Parents" select={vi.fn()} toggleRun={vi.fn()} />);
+   fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
+   const [name, note] = [...container.querySelectorAll('[data-person="Adam 1"] text')];
+   expect(note).toHaveTextContent('(son of Enosh)');
+   expect(Number(note.getAttribute('font-size'))).toBeLessThanOrEqual(Number(name.getAttribute('font-size')));
 });

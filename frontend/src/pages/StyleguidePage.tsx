@@ -24,6 +24,7 @@ import {
    VerseCard,
 } from '../components/ui';
 import { useT } from '../i18n';
+import './styleguide.css';
 
 type DemoTab = 'refs' | 'notes' | 'both';
 

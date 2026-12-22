@@ -4,11 +4,13 @@
    flex: 3 1 640px; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px;
    background: var(--bg-sunken);
 }
-.spiral-focus { margin: 0; padding: var(--space-1) var(--space-3); font-size: var(--text-sm); color: var(--ink-2); }
-.spiral-focus a { font-size: var(--text-md); color: var(--select); text-decoration: underline; text-underline-offset: .15em; }
+/* One height with or without the chapter's larger link, so choosing an era never moves the spiral. */
+.spiral-focus { margin: 0; padding: var(--space-1) var(--space-3); font-size: var(--text-sm); line-height: 1.5rem; color: var(--ink-2); }
+.spiral-focus a { font-size: var(--text-md); line-height: 1; color: var(--select); text-decoration: underline; text-underline-offset: .15em; }
 @media (pointer: coarse) {
-   .spiral-focus { padding-block: 0; }
-   .spiral-focus a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+   .spiral-focus { padding-block: 0; line-height: var(--tap-min); }
+   /* The margin keeps the link's 44px inside the line: on the smaller text's baseline it would stretch it by 1px. */
+   .spiral-focus a { display: inline-flex; align-items: center; min-height: var(--tap-min); margin-block: -1px; }
 }
 .spiral-drawing { position: relative; }
 /* The chart only: the zoom tools' icons inside the drawing keep their 20px (final audit I-3). */

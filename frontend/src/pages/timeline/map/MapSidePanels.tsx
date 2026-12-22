@@ -6,12 +6,15 @@ import type { RouteParams } from '../../../routing/routes';
 import type { Journey, Leg, Person, Territory, TravelBy } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
-import { formatYear, whenBounds } from '../../../timeline/format/dates';
+import { formatYear, whenBounds, whenSources } from '../../../timeline/format/dates';
 import { entryName } from '../../../timeline/format/entries';
+import { newSources } from '../../../timeline/format/sources';
 import { txt } from '../../../timeline/format/text';
 import { verseRangeHref, verseRangeJwHref, verseRangeLabel } from '../../../timeline/format/verses';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
+import { opensOnEntry } from '../../../timeline/ui/entryLanding';
 import { EntryCard } from '../../../timeline/ui/EntryCard';
+import { EntrySources } from '../../../timeline/ui/EntrySources';
 import { SuggestCorrection } from '../../../timeline/ui/SuggestCorrection';
 import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
@@ -75,7 +78,7 @@ export function PickPanel({ entry, year, params, store, divisions, onDivisions, 
    const region = place?.region ?? (entry.kind === 'region' ? entry.row.parent : null);
    const ended = place?.ended;
    const endEvent = useResolvedEntry(store, ended && 'event' in ended ? ended.event : null);
-   return <section className="map-panel">
+   return <section className="map-panel tl-card-panel">
       <header><span className="eyebrow">{t(`timeline.map.pick.${entry.kind}`)}</span><button onClick={onClose}>{t('timeline.entry.close')}</button></header>
       <h2><i className="map-swatch" style={{ color, background: status === 'gone' ? 'transparent' : `color-mix(in oklab, ${color} 35%, transparent)`, borderStyle: uncertain ? 'dashed' : 'solid' }} />
          {txt(row.name, locale)}</h2><ReviewMark review={row.review} /><UnverifiedLinksNote count={row.unverifiedLinks} />
@@ -92,7 +95,7 @@ export function PickPanel({ entry, year, params, store, divisions, onDivisions, 
       {territory && territory.divisions.length > 0 && <><h3>{t('timeline.map.divisions')}</h3>
          <div className="map-chips">{territory.divisions.map(id => <span className="tl-badge" key={id}>{nameOf(id, store, locale)}</span>)}</div>
          <button onClick={() => onDivisions(territory)}>{t(divisions?.id === row.id ? 'timeline.map.backToMap' : 'timeline.map.showDivisions')}</button></>}
-      <Disclosure label={t('timeline.entry.sources')}><EntryCard entry={entry} store={store} params={params} headingLevel={3} suggest={false} /></Disclosure>
+      <Disclosure label={t('timeline.entry.sources')} defaultOpen={opensOnEntry()}><EntryCard entry={entry} store={store} params={params} headingLevel={3} suggest={false} /></Disclosure>
       {territory && <PassagesPanel store={store} params={params} id={territory.group} isPerson={false} />}
       {store.researchIndex() && <ResearchCards store={store} params={params} id={row.id} />}
       <SuggestCorrection params={params} />
@@ -149,7 +152,7 @@ export function JourneyRow({ route, ...props }: JourneyProps & { route: Journey 
       const current = ways.get(l.by);
       ways.set(l.by, current === null || l.distanceKm === null ? null : (current ?? 0) + l.distanceKm);
    }
-   return <div className="map-journey">
+   return <div className="map-journey tl-card-panel">
       <div className="map-journey-head"><button aria-label={t('timeline.map.changeColor', { name })} aria-expanded={palette}
          onClick={() => setPalette(!palette)}><i className="map-dot" style={{ background: color }} /></button>
          <button className="map-row" aria-expanded={open} onClick={() => onJourney(open ? null : route)}><strong>{name}</strong>
@@ -164,7 +167,8 @@ export function JourneyRow({ route, ...props }: JourneyProps & { route: Journey 
                {i + 1} · {t('timeline.map.leg', { from: nameOf(l.from, store, locale), to: nameOf(l.to, store, locale) })}
                <svg width={20} height={6} aria-hidden="true"><path d="M0 3H20" stroke={color} strokeWidth={2} strokeDasharray={style.dash} opacity={style.opacity} /></svg>
                {distance(l.distanceKm)}</button>{leg === i && <LegDetails leg={l} store={store} params={params} />}</Fragment>;
-         })}</>}
+         })}
+         <EntrySources sources={newSources([ ...route.sources, ...whenSources(route.when) ])} params={params} /></>}
    </div>;
 }
 /** Life, recorded moves and where the person is in the year: the route summary of the panel and of the phone's selection sheet. */

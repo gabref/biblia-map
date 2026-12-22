@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
 import { textWidth } from '../../../timeline/scale/packing';
-import { chartLabels } from './SpiralChart';
+import { chartLabels, chosenLabels } from './SpiralChart';
 import { spiralPoint } from './spiralGeometry';
 import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data/loader';
 import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
@@ -491,7 +491,7 @@ it('keeps alternative dates and sources in the phone era details, out of the acc
    const toggle = details.getByRole('button', { name: 'Sources' });
    expect(toggle).toHaveAttribute('aria-expanded', 'false');
    fireEvent.click(toggle);
-   expect(details.getByRole('link', { name: 'Jer 25:11' })).toBeVisible();
+   expect(details.getByRole('link', { name: 'Jeremiah 25:11' })).toBeVisible();
 });
 
 it('starts with the era folded on a landscape phone, then shows two rows with access to the rest', async () => {
@@ -516,11 +516,11 @@ it('moves the gap\'s length off the chapter dots, along the gap (PM ruling)', ()
    const gap = '⋯ 1,770 years';
    const layout = (dots: Array<[ number, number ]>) => ({ positions: new Map(dots.map((d, i) => [ 'c' + i, d ])),
       time: () => 0.5, books: [], events: [], eras: [] }) as never;
-   const free = chartLabels(layout([]), new Set(), 'en', [], [], 12).find(l => l.text === gap)!;
+   const free = chartLabels(layout([]), new Set(), 'en', [], 12).find(l => l.text === gap)!;
    expect([ free.x, free.y ]).toEqual(spiralPoint(1.015, 28));
    // A dot under the prototype's spot: the label goes elsewhere, clear of it.
    const dot = spiralPoint(1.015, 28);
-   const moved = chartLabels(layout([ dot ]), new Set(), 'en', [], [], 12).find(l => l.text === gap)!;
+   const moved = chartLabels(layout([ dot ]), new Set(), 'en', [], 12).find(l => l.text === gap)!;
    expect([ moved.x, moved.y ]).not.toEqual(dot);
    const width = gap.length * 12 * 0.54;
    expect(Math.abs(dot[0] - moved.x) > width / 2 + 4 || dot[1] < moved.y - 15 || dot[1] > moved.y + 8).toBe(true);
@@ -534,7 +534,7 @@ it('drops an event label that is too long or would cover marks in all its safe p
       positions: new Map(dots.map((point, i) => [String(i), point])),
       time: (yr: number) => yr === -606 ? t : 1.1, books: [], events: [eventAt(title)], eras: [],
    }) as never;
-   const draw = (dots: [number, number][], label: string) => chartLabels(layout(dots, label), new Set(['events']), 'en', [], []);
+   const draw = (dots: [number, number][], label: string) => chartLabels(layout(dots, label), new Set(['events']), 'en', []);
    expect(draw([], 'The Flood').some(l => l.text === 'The Flood')).toBe(true);
    const covered = [-12, -20, -28, -36].map(offset => spiralPoint(t, offset));
    expect(draw(covered, 'The Flood').some(l => l.text === 'The Flood')).toBe(false);
@@ -548,7 +548,7 @@ it('gives adjacent book names eight units of clearance or staggers them onto sep
       positions: new Map(), time: () => 1.1, events: [], eras: [],
       books: [{ book: 43, t: 0.9985, rim: 29 }, { book: 65, t: 1.0046, rim: 29 }],
    } as never;
-   const labels = chartLabels(layout, new Set(['books']), 'en', [], [], font);
+   const labels = chartLabels(layout, new Set(['books']), 'en', [], font);
    const john = labels.find(l => l.text === 'John');
    const jude = labels.find(l => l.text === 'Jude');
    expect(john).toBeDefined();
@@ -558,34 +558,61 @@ it('gives adjacent book names eight units of clearance or staggers them onto sep
    expect(gap >= 8 || separateLines).toBe(true);
 });
 
-it('labels the selected chapter\'s year first, exact and bold in the selection colour (review I-1)', () => {
-   const layout = { positions: new Map(), time: () => 0.5, books: [ { book: 1, t: 0.5 } ], events: [], eras: [] } as never;
-   const tick = { x: 0, year: -606, label: '607', zone: 'main', kind: 'selected', anchor: 'middle' } as const;
-   const labels = chartLabels(layout, new Set([ 'books', 'years' ]), 'en', [], [ tick ], 12);
-   const selected = labels.find(l => l.bold)!;
-   expect(selected).toMatchObject({ text: '607 B.C.E.', fill: 'var(--select)', year: -606 });
-   expect(labels.indexOf(selected)).toBe(0);
+/** A point of the spine where it runs across: the labels inside and outside it are above each other. */
+function levelSpine(): number {
+   const gap = (at: number) => Math.abs(spiralPoint(at, 9)[1] - spiralPoint(at, -9)[1]);
+   let best = 0.4;
+   for (let t = 0.4; t <= 0.7; t += 0.005) if (gap(t) > gap(best)) best = t;
+   return best;
+}
+
+const writtenIn = (year: number) => ({ id: 'chosen', written: { lo: year, hi: year, q: 'exact', p: 'year' } }) as never;
+
+it('labels the chosen chapter\'s year exact and bold in the selection colour, in place of its plain label (review I-1)', () => {
+   const t0 = levelSpine();
+   const layout = { positions: new Map(), time: (year: number) => year > 1900 ? 1.1 : t0, books: [], events: [], eras: [] } as never;
+   const tick = { x: 0, year: -606, label: '607', zone: 'main', kind: 'notable', anchor: 'middle' } as const;
+   const resting = chartLabels(layout, new Set([ 'years' ]), 'en', [ tick ], 12), plain = resting.find(l => l.year === -606)!;
+   expect(plain).toMatchObject({ text: '607 B.C.E.', fill: 'var(--ink-2)' });
+   const chosen = chosenLabels(resting, layout, writtenIn(-606), [], 'en', 12).filter(l => l.year === -606);
+   expect(chosen).toEqual([ { text: '607 B.C.E.', fill: 'var(--select)', year: -606, bold: true, x: plain.x, y: plain.y } ]);
+});
+
+it('moves no label when a chapter is chosen: a covered one is only left out (owner rule 2026-12-22)', () => {
+   const t0 = levelSpine(), layout = { positions: new Map(), time: () => t0 } as never, spots = [ -9, 9, 16, 24, -22 ].map(offset => spiralPoint(t0, offset));
+   const at = { text: 'Judges', fill: 'x' }, far = { ...at, x: 60, y: 60 };
+   // Free: every label stays as it was. Under a numbered period: only that label goes.
+   expect(chosenLabels([ far ], layout, undefined, [], 'en')).toEqual([ far ]);
+   const under = { ...at, x: 300, y: 300 };
+   expect(chosenLabels([ under, far ], layout, undefined, [ { label: [ 300, 296 ] } ] as never, 'en')).toEqual([ far ]);
+   // The year goes to its first spot clear of the others; with none, over the label at its own spot.
+   const inside = { ...at, x: spots[0][0], y: spots[0][1] };
+   const beside = chosenLabels([ inside, far ], layout, writtenIn(-606), [], 'en');
+   expect(beside.slice(0, 2)).toEqual([ inside, far ]);
+   expect(beside[2]).toMatchObject({ bold: true, x: spots[1][0], y: spots[1][1] });
+   const crowded = spots.map(([ x, y ]) => ({ ...at, x, y }));
+   const over = chosenLabels([ ...crowded, far ], layout, writtenIn(-606), [], 'en');
+   expect(over.at(-1)).toMatchObject({ bold: true, x: spots[0][0], y: spots[0][1] });
+   expect(over.slice(0, -1).every(l => l === far || crowded.includes(l))).toBe(true);
+   expect(over).not.toContain(crowded[0]);
+   // The chapter's own ring at the first spot: the year goes past it.
+   const ringed = { positions: new Map([ [ 'chosen', spots[0] ] ]), time: () => t0 } as never;
+   expect(chosenLabels([ far ], ringed, writtenIn(-606), [], 'en')[1]).not.toMatchObject({ x: spots[0][0], y: spots[0][1] });
 });
 
 it('the phone\'s short label set follows the Years switch (code re-review m-2)', () => {
    const eras = [ { lo: -2369, hi: -1512, event: { id: 'e', title: { en: 'Era' } } } ];
    const layout = { positions: new Map(), time: (year: number) => 0.3 + (year + 4026) / 6000, books: [], events: [], eras } as never;
-   const years = chartLabels(layout, new Set([ 'years' ]), 'en', [], [], 12, true).map(l => l.text);
+   const years = chartLabels(layout, new Set([ 'years' ]), 'en', [], 12, true).map(l => l.text);
    expect(years).toEqual(expect.arrayContaining([ '2370 B.C.E.', '1513' ]));
-   const none = chartLabels(layout, new Set(), 'en', [], [], 12, true).map(l => l.text);
+   const none = chartLabels(layout, new Set(), 'en', [], 12, true).map(l => l.text);
    expect(none.filter(text => /\d/.test(text))).toEqual([]);
 });
 
-it('moves the selected year outside the spine when a year label sits under it, so both show (design re-review N-3)', () => {
-   // A point of the spine where it runs across (the labels inside and outside it are above each other).
-   let t0 = 0.4;
-   for (let t = 0.4; t <= 0.7; t += 0.005) {
-      const gap = (at: number) => Math.abs(spiralPoint(at, 9)[1] - spiralPoint(at, -9)[1]);
-      if (gap(t) > gap(t0)) t0 = t;
-   }
-   const layout = { positions: new Map(), time: (year: number) => t0 + (year + 624) / 200000, books: [], events: [], eras: [] } as never;
-   const selected = { x: 0, year: -624, label: '625', zone: 'main', kind: 'selected', anchor: 'middle' } as const;
+it('puts the chosen year outside the spine when a year label sits under it, so both show (design re-review N-3)', () => {
+   const t0 = levelSpine();
+   const layout = { positions: new Map(), time: (year: number) => year > 1900 ? 1.1 : t0 + (year + 624) / 200000, books: [], events: [], eras: [] } as never;
    const busy = { x: 0, year: -606, label: '607', zone: 'main', kind: 'notable', anchor: 'middle' } as const;
-   const texts = chartLabels(layout, new Set([ 'years' ]), 'en', [], [ selected, busy ], 12).map(l => l.text);
+   const texts = chosenLabels(chartLabels(layout, new Set([ 'years' ]), 'en', [ busy ], 12), layout, writtenIn(-624), [], 'en', 12).map(l => l.text);
    expect(texts).toEqual(expect.arrayContaining([ '625 B.C.E.', expect.stringMatching(/^607/) ]));
 });

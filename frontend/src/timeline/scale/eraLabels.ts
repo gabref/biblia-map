@@ -22,11 +22,6 @@ export interface EraOptions<T extends Tick = Tick> {
    /** The size the labels are drawn at, and the room kept between two of them (for the collision checks). */
    font?: number;
    gap?: number;
-   /**
-    * Scroll mode: a selected single year always names its era ("625 B.C.E."), since it may be the only label in view;
-    * the plain labels in its way give way, as they do to any era label.
-    */
-   selectedEra?: boolean;
    /** Compact non-scrolling axes: keep notable years and era boundaries and try a different carrier if a suffix will not fit. */
    preserveNotable?: boolean;
    /** Main's mouse axis picks one additional carrier nearest C.E., unless a selected plate already says B.C.E. */
@@ -75,8 +70,8 @@ function blank<T extends Tick>(tick: T): T { return { ...tick, label: '', anchor
  * The era on an axis's labels, the one rule of every view (design r4-1, final review I-2): C.E. labels always carry it;
  * B.C.E. labels are bare numbers except the first one, the first one `repeat` or more past the last one that has it (when
  * given), the last one before the first C.E. label, and any within `nearCe` of a C.E. label. Selected years
- * (`kind: 'selected'`) keep their own label and are never the carrier for the plain labels; next to C.E. (or always, with
- * `selectedEra`) they take the era too when it fits.
+ * (`kind: 'selected'`) keep their own label and are never the carrier for the plain labels; next to C.E. they
+ * take the era too when it fits.
  *
  * Labels must already be spaced (bare B.C.E. or with the era, either). A label that has to carry the era takes the
  * place of the labels its wider text would touch that `yields` lets go; when another label or an obstacle is in the way,
@@ -86,7 +81,7 @@ function blank<T extends Tick>(tick: T): T { return { ...tick, label: '', anchor
  * the ticks `giveWay` removes); pure.
  */
 export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: EraOptions<T>): T[] {
-   const { locale, repeat = Infinity, nearCe = ERA_EVERY_PX, preserveNotable = false, font = TICK_FONT, gap = TICK_LABEL_GAP, selectedEra = false,
+   const { locale, repeat = Infinity, nearCe = ERA_EVERY_PX, preserveNotable = false, font = TICK_FONT, gap = TICK_LABEL_GAP,
       obstacles = [], obstacleGap = gap, ceAt = [], bceAt = [], preferLate = false, host = {} } = options;
    const { scope = () => true, giveWay = blank } = host;
    const bare = (tick: Tick) => tickLabel(tick.year, locale, false), full = (tick: Tick) => tickLabel(tick.year, locale, true);
@@ -121,8 +116,6 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
       out[i] = dressed;
       return true;
    }
-   // Scroll mode: every selected single year names its era first; the plain labels then make room around it.
-   if (selectedEra) for (const i of order) if (selected(i) && out[i]!.label === bare(out[i]!)) dress(i);
    let lastEra = -Infinity;
    for (const i of order) {
       if (!shown(i) || !scope(out[i]!) || out[i]!.year > 0) continue;

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { core, span } from '../src/timeline/__fixtures__/all/core';
 import { events } from '../src/timeline/__fixtures__/all/events';
 import { people } from '../src/timeline/__fixtures__/all/people';
@@ -110,6 +110,7 @@ test('the chart scrolls sideways at its natural width without scrolling the page
 
 test('390px phone: lane toggles fill up to 44px without reaching another row', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000); // It scrolls to every lane.
    await page.unroute('**/generated/timeline/**'); // The small fixture has no child region lanes.
    await page.setViewportSize({ width: 390, height: 844 });
    await gotoReady(page, '/timeline/regions');
@@ -274,20 +275,25 @@ test('an unlabelled reign card shows its name and X keeps the person selected', 
    const kings = crowdedReigns();
    await page.route(/\/all\/people\.json(?:\?|$)/, route => route.fulfill({ json: { people: kings } }));
    await gotoReady(page, '/timeline/regions?win=-740..-660');
-   const mark = page.locator('.regions-king[data-person]:not(:has(> text))').first();
-   await expect(mark).toBeVisible();
-   const id = (await mark.getAttribute('data-person'))!;
+   const unnamed = page.locator('.regions-king[data-person]:not(:has(> text))').first();
+   await expect(unnamed).toBeVisible();
+   const id = (await unnamed.getAttribute('data-person'))!;
    const selected = kings.find(king => king.id === id)!;
    const name = selected.name.en;
-   const bar = mark.locator('.regions-bar');
+   // By id: once selected, the reign has its name.
+   const bar = page.locator(`.regions-king[data-person="${id}"] .regions-bar`);
    await bar.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
    await bar.hover();
    await expect(page.locator('.tl-pop')).toHaveCount(0);
    await bar.click();
    const card = page.getByRole('dialog', { name });
    await expect(card).toContainText('reigned');
-   const b = (await bar.boundingBox())!, c = (await card.boundingBox())!;
-   expect(c.x + c.width <= b.x || c.x >= b.x + b.width || c.y + c.height <= b.y || c.y >= b.y + b.height).toBe(true);
+   // The click also writes the name by the bar: the card lies on neither.
+   const c = (await card.boundingBox())!;
+   for (const part of [ bar, page.locator(`.regions-king[data-person="${id}"] > text`) ]) {
+      const b = (await part.boundingBox())!;
+      expect(c.x + c.width <= b.x || c.x >= b.x + b.width || c.y + c.height <= b.y || c.y >= b.y + b.height).toBe(true);
+   }
    await card.getByRole('button', { name: 'Close' }).click();
    await expect(card).toHaveCount(0);
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === selected.id);
@@ -582,5 +588,173 @@ test('“+” zooms around the year flag, which stays on screen at its year (fin
       const box = (await region.boundingBox())!, at = (await flag.boundingBox())!;
       expect(at.x).toBeGreaterThanOrEqual(box.x);
       expect(at.x + at.width).toBeLessThanOrEqual(box.x + box.width);
+   }
+});
+
+type Held = Array<{ node: Element; left: number; middle: number; box: DOMRect; text: string }>;
+/** Remember every mark of the year axis and the lanes, by node, with its place on the page, and the chart's own. */
+const holdMarks = (page: Page) => page.evaluate(() => {
+   const place = (node: Element) => {
+      const box = node.getBoundingClientRect();
+      // A centred name keeps its centre when it gets bolder, any other mark its left end.
+      const left = getComputedStyle(node).textAnchor === 'middle' && node.tagName === 'text' ? box.left + box.width / 2 : box.left;
+      return { node, left: left + scrollX, middle: box.top + box.height / 2 + scrollY, box, text: node.tagName + ' ' + node.textContent };
+   };
+   const size = () => [ '.regions-axis', '.regions-chart' ].flatMap(selector => {
+      const box = document.querySelector(selector)!.getBoundingClientRect();
+      return [ box.top + scrollY, box.height ];
+   });
+   // Not the hit box around a bar and its name, which nobody sees and which grows with the name.
+   const all = () => [ ...document.querySelectorAll(':is(.regions-axis, .regions-chart) svg :is(text, rect, circle, path)') ]
+      .filter(node => !node.closest('.tl-year-flag, .regions-row-hit') && node.getBoundingClientRect().width > 0).map(place);
+   Object.assign(window, { place, size, all, held: all(), chart: size() });
+});
+/** What is not where `holdMarks` saw it. A name or a year may only give way to one the selection adds on it. */
+const strayMarks = (page: Page) => page.evaluate(() => {
+   const { place, size, all, held, chart } = window as unknown as { place(node: Element): Held[number]; size(): number[]; all(): Held; held: Held; chart: number[] };
+   const now = all(), known = new Set(held.map(mark => mark.node));
+   const added = now.filter(({ node }) => !known.has(node) && (node.tagName === 'text' || node.closest('.regions-bar')));
+   const covers = ({ box: a }: Held[number]) => ({ box: b }: Held[number]) => a.left < b.right + 9 && b.left < a.right + 9 && a.top < b.bottom && b.top < a.bottom;
+   const stray = held.flatMap(mark => {
+      // The same mark: its node, or a new one with its text (a name that came back after a selection had hidden it).
+      const next = mark.node.isConnected ? place(mark.node) : added.find(({ text }) => mark.node.tagName === 'text' && text === mark.text);
+      if (!next) return mark.node.tagName === 'text' && added.some(covers(mark)) ? [] : [ `gone: ${mark.text}` ];
+      return Math.abs(next.left - mark.left) > 1.5 || Math.abs(next.middle - mark.middle) > 0.75
+         ? [ `moved ${(next.left - mark.left).toFixed(1)}, ${(next.middle - mark.middle).toFixed(1)}: ${mark.text}` ] : [];
+   });
+   return { stray: stray.slice(0, 8), chart: size().map((n, i) => Math.round(n - chart[i])) };
+});
+
+for (const query of [ '', '?win=-1100..-900', '?win=-700..-500&year=-600' ]) {
+   test(`clicking people on the real lanes moves no mark, no lane and not the chart (${query || 'full view'})`, async ({ page }, testInfo) => {
+      // Four people on the full data: 13 to 18 s on a phone with nothing else running.
+      test.setTimeout(60_000);
+      const phone = isMobileProject(testInfo);
+      await page.unroute('**/generated/timeline/**');
+      await gotoReady(page, '/timeline/regions' + query);
+      await page.evaluate(() => document.fonts.ready);
+      await page.getByRole('button', { name: 'Collapse Judah' }).evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await expect(page.getByRole('img', { name: /^Canaan/ }).locator('.regions-period').first()).toBeAttached();
+      await page.waitForTimeout(400);
+      // Every selection is compared with the chart at rest, so going from one person to the next moves nothing either.
+      await holdMarks(page);
+      /** Names a real click reaches, top to bottom. */
+      const names = () => page.evaluate(() => [ ...document.querySelectorAll('.regions-chart :is(.regions-period, .regions-king) > text') ].flatMap(text => {
+         const box = text.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+         return x > 0 && x < innerWidth && y > 0 && y < innerHeight && document.elementFromPoint(x, y)?.closest('g[data-lo]') === text.parentElement
+            ? [ { x, y, name: text.textContent } ] : [];
+      }));
+      const seen = new Set<string | null>();
+      for (const at of [ 0.1, 0.4, 0.65, 0.9 ]) {
+         const list = await names();
+         expect(list.length).toBeGreaterThan(phone ? 3 : 20);
+         const { x, y, name } = list[Math.floor(list.length * at)];
+         if (phone) await page.touchscreen.tap(x, y);
+         else await page.mouse.click(x, y);
+         await expect.poll(() => new URL(page.url()).searchParams.get('sel')).not.toBe([ ...seen ].at(-1) ?? null);
+         seen.add(new URL(page.url()).searchParams.get('sel'));
+         await page.waitForTimeout(500);
+         expect({ name, ...await strayMarks(page) }).toEqual({ name, stray: [], chart: [ 0, 0, 0, 0 ] });
+         if (phone) {
+            await page.keyboard.press('Escape');
+            await expect(page.getByRole('dialog')).toHaveCount(0);
+         }
+      }
+      expect(seen.size).toBeGreaterThan(2);
+   });
+}
+
+test('a link to a person whom the wide view leaves out draws them in their lane, with the name', async ({ page }) => {
+   test.setTimeout(60_000); // It loads the full data twice.
+   await page.unroute('**/generated/timeline/**');
+   const lane = page.getByRole('img', { name: /^Canaan/ });
+   const size = () => lane.evaluate(svg => { const box = svg.getBoundingClientRect(); return [ Math.round(box.top + scrollY), Math.round(box.height) ]; });
+   await gotoReady(page, '/timeline/regions');
+   await lane.scrollIntoViewIfNeeded();
+   // In today's data. If he ever finds room here, take another person whom the wide view leaves out.
+   await expect(lane.getByText(/^Horam/)).toHaveCount(0);
+   const rest = await size();
+   await gotoReady(page, '/timeline/regions?sel=horam');
+   await lane.scrollIntoViewIfNeeded();
+   const name = lane.locator('g[data-selected] > .regions-name');
+   await expect(name).toHaveText(/^Horam/);
+   expect(await size()).toEqual(rest);
+   // On a phone the chart scrolls there sideways once the person's file has come.
+   await expect.poll(() => name.evaluate(text => { const box = text.getBoundingClientRect(); return box.left >= 0 && box.right <= innerWidth; })).toBe(true);
+});
+
+test('phone: a tap on the highlighted name opens that person, although an event beside it has the larger target', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000); // It loads the full data.
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/regions?sel=leah');
+   const name = page.locator('.regions-chart g[data-selected] > .regions-name').first();
+   await expect(name).toHaveText(/^Leah/);
+   await name.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+   const [ x, y ] = await name.evaluate(el => { const box = el.getBoundingClientRect(); return [ (box.left + box.right) / 2, (box.top + box.bottom) / 2 ]; });
+   // In today's data. If that event ever moves away, take another person with an event over the name.
+   expect(await page.evaluate(([ x, y ]) => document.elementFromPoint(x, y)!.matches('.regions-event-hit'), [ x, y ])).toBe(true);
+   await page.touchscreen.tap(x, y);
+   await expect(page.getByRole('dialog').getByRole('heading', { name: /^Leah/ })).toBeVisible();
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'leah');
+});
+
+test('phone: a person picked from the list is scrolled into view only from off screen; closing the card scrolls nothing (design I-5)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000);
+   await gotoReady(page, '/timeline/regions?win=-1011..-426&year=-1000');
+   const left = () => page.locator('.tl-chart-scroll').evaluate(el => el.scrollLeft);
+   const middle = () => page.locator('.regions-chart g[data-selected] .regions-bar').first().evaluate(bar => { const box = bar.getBoundingClientRect(); return (box.left + box.right) / 2; });
+   const pick = page.getByRole('list', { name: /^All people/ }).getByRole('button', { name: /^Jeremiah/ });
+   const start = await left();
+   // The sheet opens over the page, as for a mark in the chart; the page behind it takes no click.
+   const pickAndClose = async () => {
+      await pick.click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); // A lane is drawn only near the screen.
+   };
+   await pickAndClose();
+   await expect.poll(middle).toBeLessThan(300);
+   expect(await middle()).toBeGreaterThan(90);
+   await page.waitForTimeout(500);
+   const there = await left();
+   expect(there).toBeGreaterThan(start + 100);
+   await page.locator('#regions-selection-details').getByRole('button', { name: 'Close' }).click();
+   await expect(page).toHaveURL(url => !url.searchParams.has('sel'));
+   await page.waitForTimeout(500);
+   expect(await left()).toBe(there);
+   // Still on screen: picking the same person again leaves the chart where it is, even with their bar off the middle.
+   await page.locator('.tl-chart-scroll').evaluate(el => { el.scrollLeft += 60; });
+   await pickAndClose();
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'jeremiah');
+   await page.waitForTimeout(500);
+   expect(await left()).toBe(there + 60);
+});
+
+test('a name picked in the lists below the chart stays where it was tapped, although its details open above', async ({ page }, testInfo) => {
+   test.setTimeout(60_000); // It loads the full data.
+   const phone = isMobileProject(testInfo);
+   // On a phone both lists are under the details; at 1280 px only the list of everyone is.
+   await page.setViewportSize(phone ? { width: 390, height: 844 } : { width: 1280, height: 800 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/regions?year=-1000');
+   const details = page.locator('#regions-selection-details'), sheet = page.getByRole('dialog');
+   for (const [ list, name ] of [ [ '.regions-contemporaries', 'Zadok' ], [ '.regions-all', 'Adam' ] ]) {
+      const row = page.locator(list).getByRole('button', { name: new RegExp('^' + name) }).first();
+      await row.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const top = (await row.boundingBox())!.y, height = (await details.boundingBox())!.height;
+      await row.click();
+      await expect(details.getByRole('heading', { name })).toBeAttached();
+      expect((await details.boundingBox())!.height).not.toBeCloseTo(height, -1);
+      expect(Math.abs((await row.boundingBox())!.y - top)).toBeLessThan(2);
+      if (!phone) continue;
+      // The details open in the sheet as well, since those on the page are out of view; closing it goes back to the name.
+      await expect(sheet.getByRole('heading', { name })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(sheet).toHaveCount(0);
+      await expect(row).toBeFocused();
+      expect(Math.abs((await row.boundingBox())!.y - top)).toBeLessThan(2);
    }
 });

@@ -7,8 +7,8 @@ it('defaults to all unless the parameter is exactly checked', () => {
    for (const value of [ null, undefined, 'all', 'x', 'CHECKED', ' checked' ]) expect(parseSet(value)).toBe('all');
 });
 
-it('counts entries including fulfilments and excluding book and chapter structure', () => {
-   const counts: TimelineCounts = { regions: 0, places: 0, groups: 0, territories: 0, people: 3, lineages: 0,
+it('counts entries including fulfilments and excluding the frame every set has: regions, books and chapters', () => {
+   const counts: TimelineCounts = { regions: 27, places: 0, groups: 0, territories: 0, people: 3, lineages: 0,
       events: 0, journeys: 0, prophecies: 0, fulfilments: 2, books: 66, chapters: 1189, articles: 0 };
    expect(setEntryTotal(counts)).toBe(5);
 });

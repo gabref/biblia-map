@@ -1,6 +1,9 @@
 use super::{Context, cascade};
 use crate::{
-   checklist::csv::{self, Row},
+   checklist::{
+      self,
+      csv::{self, Row},
+   },
    compiled::{
       ChecklistCounts, ChecklistEntryKind, ChecklistItem, ChecklistList, ChecklistStatus,
       ChecklistsFile, LangText, Review,
@@ -109,15 +112,14 @@ fn item(
    ctx: &Context,
    candidates: &BTreeMap<String, Candidate>,
    chapters: &BTreeMap<String, ReviewState>,
+   list: &str,
    row: Row,
 ) -> ChecklistItem {
-   let target = if row.entry.is_empty() {
-      &row.id
-   } else {
-      &row.entry
-   };
-   let (entry, entry_kind, review) = match ctx.index.resolve_ref(target) {
-      Resolved::Entry { id, kind, .. } => {
+   // The entry's own Italian name stands in where the list has none yet.
+   let mut name_it = optional(row.name_it.clone());
+   let (entry, entry_kind, review) = match checklist::covered(list, &row, ctx.index) {
+      Resolved::Entry { id, kind, name, .. } => {
+         name_it = name_it.or(name.it);
          let review = if kind == EntryKind::Chapter {
             &chapters[&id]
          } else {
@@ -130,9 +132,9 @@ fn item(
          )
       }
       Resolved::Article { .. } => (
-         Some(target.clone()),
+         Some(row.entry.clone()),
          Some(ChecklistEntryKind::Article),
-         Some(&candidates[target].review),
+         Some(&candidates[&row.entry].review),
       ),
       _ => (None, None, None),
    };
@@ -142,7 +144,7 @@ fn item(
       id: row.id,
       name: LangText {
          en: row.name_en,
-         it: optional(row.name_it),
+         it: name_it,
          pt: optional(row.name_pt),
       },
       kind: optional(row.kind),
@@ -192,9 +194,10 @@ pub(super) fn checklists(ctx: &Context) -> ChecklistsFile {
    for (path, text) in &ctx.parsed.checklists {
       let (rows, errors) = csv::rows(text);
       debug_assert!(errors.is_empty(), "validated checklist");
-      let items = lists.entry(csv::list_name(path).to_owned()).or_default();
+      let list = csv::list_name(path);
+      let items = lists.entry(list.to_owned()).or_default();
       for row in rows {
-         let item = item(ctx, &candidates, &chapters, row);
+         let item = item(ctx, &candidates, &chapters, list, row);
          linked.extend(item.entry.iter().cloned());
          items.push(item);
       }

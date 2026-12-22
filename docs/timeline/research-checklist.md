@@ -29,6 +29,16 @@ Progress counts distinct linked entries, so two rows that link the same entry sh
 and count once. The total also deduplicates entries across lists. The admin shows unlinked
 rows separately as “N still to research.”
 
+Each row shows the Italian name first, then the English one. Search finds both, with or without
+accents. A row that names no `entry` in the CSV covers the entry with its own `id`, but only one of
+the list's kind: the town Debir in the places list does not stand for the man Debir.
+
+**Sources** on a row opens the entry on the site in a new tab, at its card (the address ends in
+`#entry`). The card lists the sources by what they back: the entry itself, its dates, each period
+of a life, the parents and the other ties. A journey shows its own under **Sources** in the Map, a
+line of descent in its card beside the Family tree. An entry without any source shows the verses that
+name it; 17 regions have neither and say “No source recorded.”
+
 ## Apply ticks to the data
 
 1. Tick entries in the Research admin and choose **Download ticks**. Enter the reviewer name

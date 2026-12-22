@@ -150,7 +150,7 @@ book,Book,,,,,,,,genesis-1"
    assert_eq!(
       items[1],
       serde_json::json!({
-         "id":"solomon", "name":{"en":"Solomon"}, "kind":null, "firstRef":[], "otherRefs":[],
+         "id":"solomon", "name":{"en":"Solomon","it":"Salomone"}, "kind":null, "firstRef":[], "otherRefs":[],
          "what":null, "needsCheck":false, "entry":"solomon", "entryKind":"person", "status":"pending"
       })
    );
@@ -165,6 +165,35 @@ book,Book,,,,,,,,genesis-1"
    assert_eq!(second["items"][0]["entryKind"], "article");
    assert_eq!(second["items"][0]["reviewedBy"], "Author");
    assert_eq!(second["items"][1]["reviewedBy"], "Editor");
+}
+
+#[test]
+fn a_bare_id_links_only_to_an_entry_of_the_lists_kind() {
+   // `david` is a person: a town of that name is still to research, unless its row names the entry itself.
+   let csv = format!("{HEADER}\ndavid,David (town),,,,,,,,\ncity,City of David,,,,,,,,david");
+   let output = compile_fixture(&[
+      ("people/kings.toml", PEOPLE),
+      ("checklists/places.csv", &csv),
+      (
+         "checklists/people.csv",
+         &format!("{HEADER}\ndavid,David,,,,,,,,"),
+      ),
+      (
+         "checklists/notes.csv",
+         &format!("{HEADER}\ndavid,About David,,,,,,,,"),
+      ),
+   ]);
+   let file = json(&output, "checklists.json");
+   let entry = |list: &str, row: usize| {
+      let lists = file["lists"].as_array().unwrap();
+      let list = lists.iter().find(|l| l["list"] == list).unwrap();
+      let item = &list["items"][row];
+      (item["entry"].clone(), item["status"].clone())
+   };
+   assert_eq!(entry("places", 0), (serde_json::Value::Null, "todo".into()));
+   assert_eq!(entry("places", 1), ("david".into(), "checked".into()));
+   assert_eq!(entry("people", 0), ("david".into(), "checked".into()));
+   assert_eq!(entry("notes", 0), ("david".into(), "checked".into()));
 }
 
 #[test]

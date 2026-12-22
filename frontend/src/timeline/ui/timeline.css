@@ -80,7 +80,8 @@
 .tl-passages { margin-top: 16px; }
 .tl-entry-heading { border-inline-start: 4px solid var(--select); padding-inline-start: 10px; }
 .tl-entry-heading button { margin-inline-start: auto; }
-.tl-entry dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+/* A long term ("governed · First governor of …") must not squeeze the values to one letter in a narrow panel. */
+.tl-entry dl { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 4px 12px; }
 .tl-entry dd, .tl-entry dl, .tl-entry p, .tl-entry h2, .tl-entry h3 { margin: 0; }
 .tl-entry dt { color: var(--ink-2); }
 /* "Suggest a correction": a quiet last line of the entry, not an action of the card. */
@@ -159,8 +160,6 @@
       position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface);
       box-shadow: inset 0 -1px var(--line), inset -1px 0 var(--line);
    }
-   /* A long term ("governed · First governor of …") must not squeeze the values to one letter in a sheet. */
-   .tl-entry dl { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
 }
 
 /* Tap targets (§1.2, §4.6): phones and coarse pointers. */

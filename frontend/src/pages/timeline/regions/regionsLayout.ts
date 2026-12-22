@@ -7,7 +7,7 @@ import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { periodBounds, type Bounds } from '../../../timeline/format/bounds';
 import { countYears, edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { ERA_EVERY_PX, placeEraLabels } from '../../../timeline/scale/eraLabels';
-import { labelBox, MAIN_STEPS, notableFromCounts, roundYears, tickAnchor, tickLabel, TICK_FONT, TICK_LABEL_GAP, type NotableYear } from '../../../timeline/scale/ticks';
+import { boxesOverlap, labelBox, MAIN_STEPS, notableFromCounts, roundYears, tickAnchor, tickLabel, TICK_FONT, TICK_LABEL_GAP, type NotableYear } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type EraSpan, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
@@ -51,15 +51,36 @@ export function drawnYears(scale: TimeScale): [ number, number ] {
    return [ scale.invert(scale.mainStart)!, scale.invert(scale.mainEnd)! ];
 }
 
-export interface LanePeriod { person: Person; period: Period; index: number; first: boolean; last: boolean; bounds: Bounds }
+/** `lane`: the id of the region it belongs to, drawn or not. */
+export interface LanePeriod { lane: string; person: Person; period: Period; index: number; first: boolean; last: boolean; bounds: Bounds }
 
 /** The bar fades on its start: the first period of a person whose birth is not known, or a start that fell back (R2-1). */
 export function fadesStart(p: LanePeriod): boolean { return p.bounds.openStart || (p.first && !edgeKnown(p.person.born)); }
 export function fadesEnd(p: LanePeriod): boolean { return p.bounds.openEnd || (p.last && !edgeKnown(p.person.died)); }
+/** The left and right ends of a bar with its fades. */
+function barEnds(p: LanePeriod, { x1, x2 }: { x1: number; x2: number }): [ number, number ] {
+   return [ x1 - (fadesStart(p) ? 20 : 0), Math.max(x2, x1 + 3) + (fadesEnd(p) ? 20 : 0) ];
+}
+/** The names a period can have, longest first: with what it was, alone, short. */
+function namesOf({ person, period }: LanePeriod, locale: Locale): string[] {
+   const name = txt(person.name, locale), suffix = txt(period.label, locale);
+   return [ ...new Set([ suffix ? name + ' · ' + suffix : name, name, txt(person.short, locale) ].filter(Boolean)) ];
+}
 export interface LaneContent {
    region: Region; children: Region[]; periods: LanePeriod[]; kings: LanePeriod[];
    events: TimelineEvent[]; chapters: Chapter[]; groups: Group[];
 }
+
+/** The periods of a person on the years [from, to]. */
+function periodsIn(person: Person, [ from, to ]: readonly [ number, number ]): LanePeriod[] {
+   return person.periods.flatMap((period, index) => {
+      const bounds = periodBounds(person, index);
+      return bounds && bounds.lo <= to && bounds.hi >= from ? [ { lane: period.regions[0] ?? person.region ?? '', person, period, index,
+         first: !index, last: index === person.periods.length - 1, bounds } ] : [];
+   });
+}
+/** Whether the reader's lane filters let a person through. */
+const shows = (lanes: ReadonlySet<LaneType>, person: Person) => lanes.has(person.scope === 'world' ? 'world' : 'people');
 
 export function laneContents(store: TimelineStore, scale: TimeScale, options: {
    lanes: ReadonlySet<LaneType>; regions: ReadonlySet<string> | null;
@@ -80,15 +101,13 @@ export function laneContents(store: TimelineStore, scale: TimeScale, options: {
    const minor = to - from <= 300;
    const world = options.lanes.has('world');
    for (const person of store.people()) {
-      if ((person.scope === 'world' ? !world : !options.lanes.has('people')) || (!minor && person.importance === 'minor')) continue;
-      person.periods.forEach((period, index) => {
-         const lane = byId.get(period.regions[0] ?? person.region ?? '');
-         const bounds = lane ? periodBounds(person, index) : null;
-         if (!lane || !bounds || !(bounds.lo <= to && bounds.hi >= from)) return;
+      if (!shows(options.lanes, person) || (!minor && person.importance === 'minor')) continue;
+      for (const item of periodsIn(person, [ from, to ])) {
+         const lane = byId.get(item.lane), { period } = item;
          const of = period.of && store.get(period.of);
          const king = period.role === 'reigned' && of && of.kind === 'group' && of.row.kind === 'kingdom' && of.row.scope === 'bible';
-         (king ? lane.kings : lane.periods).push({ person, period, index, first: index === 0, last: index === person.periods.length - 1, bounds });
-      });
+         if (lane) (king ? lane.kings : lane.periods).push(item);
+      }
    }
    if (options.lanes.has('events')) {
       for (const event of store.events()) {
@@ -172,8 +191,11 @@ export const VIEW_WIDTH = 1110;
 export const GUTTER = 150;
 /** The time axis runs from GUTTER to 14 units before the drawing's right edge. */
 export const AXIS_WIDTH = VIEW_WIDTH - GUTTER - 14;
-/** Height of the year strip over the first lane; selected years' extra label rows add to it. */
-export const HEADER = 32;
+/**
+ * Height of the year strip over the first lane, with or without a selection: the year flag's row, one row kept for the
+ * selection's exact years (`selectTicks`), the ordinary labels.
+ */
+export const HEADER = 58;
 
 /** A label cut with "…" to fit `max` viewBox units (the `textWidth` estimate); '' when not even one letter fits. */
 export function fitText(text: string, max: number, px = 11, weight = 400): string {
@@ -213,15 +235,17 @@ export function yearsPerUnit(scale: TimeScale, x: number): number {
  * The exact years of what is selected, for the axis ("601", not "600"): a person's birth and death and the start and end
  * of each period (a king's reign), an event's date, the year a chapter was written; each only when that date is one year
  * (exact or circa). A side the bar only borrows (R2-1 fallback) is not a date of the period, so it is never one of them.
- * Rounded, ascending, no duplicates.
+ * The ones to label first come first: birth, death, reigns, other periods. Rounded, no duplicates.
  */
 export function selectedYears(entry: EntryRef | null | undefined): number[] {
    if (!entry) return [];
+   const reign = (p: Period) => Number(p.role === 'reigned');
    const years = entry.kind === 'person' ? [ singleYear(entry.row.born), singleYear(entry.row.died),
-      ...entry.row.periods.flatMap(({ when }) => !when ? [] : isSpan(when) ? [ singleYear(when.from), singleYear(when.to) ] : [ singleYear(when) ]) ]
+      ...[ ...entry.row.periods ].sort((a, b) => reign(b) - reign(a))
+         .flatMap(({ when }) => !when ? [] : isSpan(when) ? [ singleYear(when.from), singleYear(when.to) ] : [ singleYear(when) ]) ]
       : entry.kind === 'event' ? [ singleYear(entry.row.when) ]
       : entry.kind === 'chapter' ? [ singleYear(entry.row.written) ] : [];
-   return [ ...new Set(years.filter((year): year is number => year !== null)) ].sort((a, b) => a - b);
+   return [ ...new Set(years.filter((year): year is number => year !== null)) ];
 }
 
 /**
@@ -247,7 +271,6 @@ export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
    return notableFromCounts(yearCounts(contents));
 }
 
-export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[] }
 /**
  * How the axis is drawn: `unitsPerPx`, drawing units per screen pixel;
  * `scroll`, the chart scrolls inside a narrower screen (phones), where the holes between labels are filled
@@ -257,18 +280,50 @@ export interface RegionAxis { selected: readonly number[]; notable: readonly Not
 export interface RegionAxisDrawing { unitsPerPx?: number; scroll?: boolean; repeat?: boolean }
 
 /**
- * The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first, spaced
- * with the era placed as on the Main view at every width
- * (`placeEraLabels`, design review N-1, R5-2): bare numbers, the era on the first label, next to C.E., and with `repeat`
- * again every ERA_EVERY_PX on screen.
+ * The year axis of the lanes and of the cursor strip (R-1): the shared ticks, busy years first, spaced with the era
+ * placed as on the Main view at every width (`placeEraLabels`, design review N-1, R5-2): bare numbers, the era on the
+ * first label, next to C.E., and with `repeat` again every ERA_EVERY_PX on screen. A selection does not change it:
+ * `selectTicks` lays its years over it.
  */
-export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
-   const ticks = scale.ticks(TICK_MIN_PX, locale, axis);
-   // Where the era repeats (phones, touch), a selected year names it too: it may be the only label in view (final review I-2).
-   const era = { locale, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined, selectedEra: repeat };
+export function regionTicks(scale: TimeScale, locale: Locale, notable?: readonly NotableYear[], { unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
+   const ticks = scale.ticks(TICK_MIN_PX, locale, { notable });
+   const era = { locale, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined };
    const dressed = placeEraLabels(ticks, era);
    // The holes are filled around the labels as they are drawn (with their era), then the era is placed again.
    return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale), era) : dressed;
+}
+
+/**
+ * The axis with the selection's years laid over it, exact ("601", not "600"), the first ones first. A year the axis
+ * already names only changes its look. The others go on the row kept for them (row 1), else on the row of the ordinary
+ * labels, where those in the way are hidden while the selection lasts. A year with no room beside the others on either row
+ * has its line in the lanes and no label. Next to C.E., and where the era repeats (phones, touch: it may be the only
+ * label in view), a year also names its era if that takes no other label's room.
+ */
+export function selectTicks(rest: readonly Tick[], years: readonly number[], scale: TimeScale, locale: Locale, { unitsPerPx = 1, repeat = false }: RegionAxisDrawing = {}): Tick[] {
+   let ticks: Tick[] = rest.map(tick => years.includes(tick.year) ? { ...tick, kind: 'selected' } : tick);
+   const touch = (a: Tick, b: Tick) => !!a.label && !!b.label && (a.row ?? 0) === (b.row ?? 0) && boxesOverlap(labelBox(a), labelBox(b), TICK_LABEL_GAP);
+   /** A year named on a row, and what that would cover: an ordinary label counts 1, a selected one, which stays, 99. */
+   const named = (tick: Tick, row: number, era: boolean) => {
+      const label = tickLabel(tick.year, locale, era || tick.year > 0);
+      const next: Tick = { ...tick, row, label, anchor: tickAnchor(tick.x, textWidth(label, TICK_FONT, 700), scale.mainStart, scale.mainEnd) };
+      return { next, under: ticks.reduce((n, other) => n + (other.year === tick.year || !touch(other, next) ? 0 : other.kind === 'selected' ? 99 : 1), 0) };
+   };
+   for (const year of years) {
+      const x = scale.x(year);
+      if (x === null || !scale.inMain(x) || ticks.some(tick => tick.year === year)) continue;
+      const bare: Tick = { x, year, zone: 'main', kind: 'selected', label: '' };
+      const [ best ] = [ 1, 0 ].map(row => named(bare, row, false)).sort((a, b) => a.under - b.under);
+      const tick = best.under < 99 ? best.next : bare;
+      ticks = [ ...ticks.map(other => touch(other, tick) ? { ...other, label: '' } : other), tick ];
+   }
+   // The eras after all the numbers (the years added are the last ticks).
+   for (let i = rest.length; i < ticks.length; i++) {
+      const tick = ticks[i], { next, under } = named(tick, tick.row ?? 0, true);
+      if (tick.label && !under && (repeat || !ticks.some(other => other.label && other.label !== tickLabel(other.year, locale, false))
+         || ticks.some(other => other.year > 0 && Math.abs(other.x - tick.x) < ERA_EVERY_PX * unitsPerPx))) ticks[i] = next;
+   }
+   return ticks;
 }
 
 /** Tick marks of the region axis are at least this far apart (drawing units). */
@@ -343,6 +398,11 @@ export function pixelRange(scale: TimeScale, range: { lo: number; hi: number }) 
    return { x1: yearX(scale, range.lo), x2: yearX(scale, range.hi) };
 }
 
+/** The middle of a name `width` wide centred on x1–x2, kept inside the main zone. */
+function centred(scale: TimeScale, { x1, x2 }: { x1: number; x2: number }, width: number): number {
+   return Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (x1 + x2) / 2));
+}
+
 /** A chapter or an event sits on its known year (the middle of its date); laneContents keeps only those inside. */
 function markX(scale: TimeScale, when: When | null) {
    return yearX(scale, whenMid(when)!);
@@ -353,16 +413,14 @@ function summary(members: LaneContent[]) {
    return { people: new Set(periods.map(p => p.person.id)).size, events: members.reduce((n, m) => n + m.events.length, 0) };
 }
 
-function compressed(members: LaneContent[], scale: TimeScale, selected: string | null) {
+function compressed(members: LaneContent[], scale: TimeScale) {
    const cells = Array.from({ length: Math.ceil((scale.mainEnd - scale.mainStart) / 8) }, (_, index) => ({
       x: scale.mainStart + index * 8, people: [] as Person[], events: [] as TimelineEvent[], chapters: 0,
    }));
    const bin = (x: number) => Math.min(cells.length - 1, Math.max(0, Math.floor((x - scale.mainStart) / 8)));
-   const underlines: Array<{ x1: number; x2: number }> = [];
    for (const lane of members) {
       for (const { person, bounds } of [ ...lane.kings, ...lane.periods ]) {
          const range = pixelRange(scale, bounds);
-         if (person.id === selected) underlines.push(range);
          for (let i = bin(range.x1); i <= bin(range.x2); i++) {
             if (!cells[i].people.includes(person)) cells[i].people.push(person);
          }
@@ -370,11 +428,13 @@ function compressed(members: LaneContent[], scale: TimeScale, selected: string |
       for (const event of lane.events) cells[bin(markX(scale, event.when))].events.push(event);
       for (const ch of lane.chapters) cells[bin(markX(scale, ch.written))].chapters++;
    }
-   return { cells, underlines, ...summary(members) };
+   return { cells, ...summary(members) };
 }
 
 export interface PeriodMark extends LanePeriod {
    x1: number; x2: number; y: number; label: string; labelX: number; labelY: number; inside?: boolean;
+   /** The name was added by a selection: it may lie over other marks, so it is drawn on a plate. */
+   added?: boolean;
 }
 export interface Row {
    lane: LaneContent; y: number; height: number; strip?: ReturnType<typeof compressed>;
@@ -382,17 +442,22 @@ export interface Row {
    chapters: Array<{ chapter: Chapter; x: number; y: number; overflow?: boolean }>;
    books: Array<{ book: number; x: number; y: number; name: string }>;
    periods: PeriodMark[]; kings: PeriodMark[]; events: Array<{ event: TimelineEvent; x: number; y: number; label: string }>;
+   /** The end of the kingdoms, the chapters and the kings' bars: a selected name goes under it. */
+   top: number;
+   /** The selected person's years on a strip (`selectFamily`). */
+   underlines?: Array<{ x1: number; x2: number }>;
 }
-interface Connection { person: Person; fromX: number; fromY: number; toX: number; toY: number }
+interface Connection { person: Person; index: number; fromX: number; fromY: number; toX: number; toY: number }
 
 /**
- * Where an entry is drawn (viewBox x): the middle of a person's first bar or a king's reign, an event's diamond, a
- * chapter's dot. Null when the entry has no mark in these lanes (collapsed, outside the window, filtered out).
+ * Where an entry is drawn (viewBox x): the middle of a person's first bar, a king's reign or a selected person's first
+ * underline, an event's diamond, a chapter's dot. Null when the entry has no mark in these lanes (outside the window,
+ * filtered out, an event or a chapter in a collapsed lane).
  */
 export function entryMarkX(families: readonly FamilyLayout[], id: string): number | null {
    for (const family of families) {
       for (const row of family.rows) {
-         const bar = row.kings.find(k => k.person.id === id) ?? row.periods.find(p => p.person.id === id);
+         const bar = [ ...row.kings, ...row.periods ].find(p => p.person.id === id) ?? (family.selected === id && row.underlines?.[0]);
          if (bar) return (bar.x1 + bar.x2) / 2;
          const event = row.events.find(e => e.event.id === id);
          if (event) return event.x;
@@ -407,6 +472,10 @@ export interface FamilyLayout {
    people: number; events: number; eventRowHeight: number;
    /** Strip over the lane's top (the first lane only, else 0), where the year labels sit. */
    header: number;
+   /** The row that stands for each region: its own, else the one of the lane it is in (collapsed, or with nothing at rest). */
+   rowOf: Map<string, Row>;
+   /** The selected person, in the lanes that hold something of theirs (`selectFamily`). */
+   selected?: string;
 }
 
 /** How many columns a chapter dot may move away from the year it was written (R2-2, auditor call). */
@@ -422,27 +491,27 @@ const CLUSTER_GAP = 30;
  */
 export function bookLabels(points: ReadonlyArray<{ chapter: Chapter; x: number; overflow?: boolean }>, scale: TimeScale,
    dots: ReturnType<typeof chapterDotSize>, y: number, locale: Locale): Row['books'] {
-   const clusters: Array<{ book: number; left: number; right: number; n: number; overflow: boolean }> = [];
+   const clusters: Array<{ book: number; x1: number; x2: number; n: number; overflow: boolean }> = [];
    const open = new Map<number, typeof clusters[number]>();
    for (const { chapter, x, overflow } of [ ...points ].sort((a, b) => a.x - b.x)) {
       const last = open.get(chapter.book);
-      if (last && x - last.right < CLUSTER_GAP) {
-         last.right = x;
+      if (last && x - last.x2 < CLUSTER_GAP) {
+         last.x2 = x;
          last.n++;
          last.overflow ||= !!overflow;
       } else {
-         const cluster = { book: chapter.book, left: x, right: x, n: 1, overflow: !!overflow };
+         const cluster = { book: chapter.book, x1: x, x2: x, n: 1, overflow: !!overflow };
          clusters.push(cluster);
          open.set(chapter.book, cluster);
       }
    }
    const boxes = createLabelBoxes();
-   return clusters.sort((a, b) => b.n - a.n || a.left - b.left).flatMap(c => {
+   return clusters.sort((a, b) => b.n - a.n || a.x1 - b.x1).flatMap(c => {
       const full = bookName(c.book, locale) ?? String(c.book), short = BOOK_ALIASES[c.book - 1]?.[locale][1] ?? full;
       const count = c.overflow ? ' · ' + c.n : '';
       for (const name of [ ...new Set(c.n > 5 || dots.r > 3 ? [ full, short ] : [ short ]) ].map(n => n + count)) {
          const width = textWidth(name);
-         const x = Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (c.left + c.right) / 2));
+         const x = centred(scale, c, width);
          if (width <= scale.mainEnd - scale.mainStart && boxes.fits(x - width / 2, y, width, 11, 8)) return [ { book: c.book, x, y: y + 10, name } ];
       }
       return [];
@@ -450,7 +519,7 @@ export function bookLabels(points: ReadonlyArray<{ chapter: Chapter; x: number; 
 }
 
 const priority = { major: 0, normal: 1, minor: 2 };
-function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number,
+function openRow(row: Row, scale: TimeScale, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number,
    viewWidth: number, touch: boolean) {
    let y = row.y + 8;
    const lane = row.lane;
@@ -483,10 +552,12 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
       y += 19 + 2 * dots.r + Math.max(...swarm.map(p => p.row)) * dots.cell;
    }
 
+   row.top = y - 3;
    const labels = createRowPacker(), insideNames = createRowPacker();
    const kingLabelPitch = 15; // 11px names plus the two sides of the halo, including descenders.
    // The "Kings of …" gutter label sits on the kings row, never on the lane name's line (R2-10).
    if (lane.kings.length && y + 7 - row.y < 24) y += 14;
+   if (lane.kings.length) row.top = y + 14;
    used = 0;
    for (const king of [...lane.kings].sort((a, b) => a.bounds.lo - b.bounds.lo)) {
       const { x1, x2 } = pixelRange(scale, king.bounds);
@@ -494,7 +565,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
       const name = txt(king.person.short ?? king.person.name, locale), width = textWidth(name);
       const inside = width + 6 < x2 - x1 && insideNames.place(x1 + 3, x1 + 3 + width, 1, 8) === 0;
       // A name inside its bar starts at the bar; one below is centred under it (labelX is then the centre, R2-16).
-      const labelX = inside ? x1 + 3 : Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (x1 + x2) / 2));
+      const labelX = inside ? x1 + 3 : centred(scale, { x1, x2 }, width);
       // Keep eight units between king names, including room for their 3px halos.
       const slot = inside ? 0 : labels.place(labelX - width / 2, labelX + width / 2, 3, 8);
       row.kings.push({ ...king, x1, x2, y: y + 7, label: slot < 0 ? '' : name, labelX, labelY: y + (inside ? 11 : 26 + slot * kingLabelPitch), inside });
@@ -502,8 +573,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    }
    if (lane.kings.length) y += 22 + used * kingLabelPitch;
 
-   const rank = (p: Person) => p.id === selected ? -1 : priority[p.importance];
-   const ordered = [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || a.bounds.lo - b.bounds.lo);
+   const ordered = [...lane.periods].sort((a, b) => priority[a.person.importance] - priority[b.person.importance] || a.bounds.lo - b.bounds.lo);
    // Only a row that actually places a name above a bar needs the taller pitch.
    const peopleRows = createRowPacker();
    const besidePitch = 13, abovePitch = 26;
@@ -515,26 +585,24 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    const canWrap = (slot: number) => wrapped === undefined || wrapped === slot;
    const placed: Array<{ mark: PeriodMark; slot: number; above: boolean }> = [];
    for (const item of ordered) {
-      const { x1, x2 } = pixelRange(scale, item.bounds);
-      const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
-      const short = txt(item.person.short, locale);
-      const names = [...new Set([suffix ? name + ' · ' + suffix : name, name, short].filter(Boolean))];
-      const left = x1 - (fadesStart(item) ? 20 : 0);
-      const after = Math.max(x2, x1 + 3) + (fadesEnd(item) ? 25 : 5);
+      const range = pixelRange(scale, item.bounds), { x1 } = range, names = namesOf(item, locale);
+      const [ left, right ] = barEnds(item, range), after = right + 5;
       const candidates = [
          ...names.map(label => ({ label, labelX: after, above: false })),
          ...names.map(label => ({ label, labelX: x1 + 4, above: true })),
          { label: '', labelX: after, above: false },
       ];
       for (const { label, labelX, above } of candidates) {
-         const end = labelX + textWidth(label, 11, item.person.id === selected ? 700 : 500);
-         if (label && end > scale.mainEnd) continue;
+         // Every name has the room it needs in bold, so selecting it touches nothing. At the end of the axis the margin of the
+         // drawing takes what bold adds.
+         const end = labelX + textWidth(label, 11, 700);
+         if (label && (labelX + textWidth(label, 11, 500) > scale.mainEnd || end > viewWidth)) continue;
          const slot = peopleRows.place(left, Math.max(after, end), 10, 2, touch && above ? canWrap : undefined);
          if (slot < 0) continue;
          pitches[slot] = Math.max(pitches[slot] ?? besidePitch, above ? abovePitch : besidePitch);
          if (above) wrapped ??= slot;
          else if (label) besideLabels.add(slot);
-         placed.push({ mark: { ...item, x1, x2, y: 0, label, labelX, labelY: 0 }, slot, above });
+         placed.push({ mark: { ...item, ...range, y: 0, label, labelX, labelY: 0 }, slot, above });
          break;
       }
    }
@@ -573,16 +641,12 @@ interface ChartGeometry {
    chartWidth: number;
    /** Its width in viewBox units (default VIEW_WIDTH): the box's own width where that is narrower (font-aware layout). */
    viewWidth?: number;
-   header?: number;
    touch: boolean;
 }
 
-export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null,
-   locale: Locale, { chartWidth, viewWidth = VIEW_WIDTH, touch, base, header = HEADER }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
-   // A selected person gets first pick of the packed rows. Reuse geometry that cannot change.
-   // The optional base is the unselected layout for the same data, window, collapse set, width and touch geometry.
-   const baseFamilies = new Map(base?.map(family => [family.region.id, family]));
-   const baseRows = new Map(base?.flatMap(family => family.rows.map(row => [row.lane.region.id, row] as const)));
+/** Where everything in the lanes is drawn. It takes no selection: `selectFamily` lays one over it. */
+export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>,
+   locale: Locale, { chartWidth, viewWidth = VIEW_WIDTH, touch }: ChartGeometry): FamilyLayout[] {
    const byId = new Map(contents.map(lane => [ lane.region.id, lane ]));
    const families: FamilyLayout[] = [];
    const dots = chapterDotSize(scale.invert(scale.mainEnd)! - scale.invert(scale.mainStart)!);
@@ -591,7 +655,7 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
    const eventRowHeight = 13 * Math.max(1, viewWidth / chartWidth);
    // 44 CSS px (the shared --tap-min), expressed in viewBox units for a scaled host.
    const collapsedHeight = touch ? 44 * Math.max(1, viewWidth / chartWidth) : 36;
-   const marks = new Map<Person, Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>>();
+   const marks = new Map<Person, Placed>();
    let top = 0;
    function descendants(lane: LaneContent): LaneContent[] {
       return [ lane, ...lane.children.flatMap(r => descendants(byId.get(r.id)!)) ];
@@ -599,22 +663,17 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
    for (const root of contents.filter(l => !l.region.parent)) {
       const members = descendants(root);
       if (!members.some(hasContent)) continue;
-      const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : header, header: families.length ? 0 : header, top, eventRowHeight, ...summary(members) };
+      const header = families.length ? 0 : HEADER;
+      const family: FamilyLayout = { region: root.region, rows: [], rowOf: new Map(), connections: [], height: header, header, top, eventRowHeight, ...summary(members) };
       function add(lane: LaneContent, subtree: LaneContent[]) {
          if (!subtree.some(hasContent)) return;
-         const isCollapsed = collapsed.has(lane.region.id);
-         const previous = baseRows.get(lane.region.id);
-         const repack = previous && (isCollapsed ? subtree.some(member => member.periods.some(p => p.person.id === selected)
-            || member.kings.some(p => p.person.id === selected)) : lane.periods.some(p => p.person.id === selected));
-         let row: Row;
-         if (previous?.y === family.height && !repack) row = previous;
-         else {
-            row = { lane, y: family.height, height: isCollapsed ? collapsedHeight : 36, groups: [], events: [], chapters: [], books: [], periods: [], kings: [] };
-            if (isCollapsed) row.strip = compressed(subtree, scale, selected);
-            else openRow(row, scale, selected, locale, dots, eventRowHeight, viewWidth, touch);
-         }
+         const row: Row = { lane, y: family.height, height: collapsedHeight, groups: [], events: [], chapters: [], books: [], periods: [], kings: [], top: 0 };
+         if (collapsed.has(lane.region.id)) row.strip = compressed(subtree, scale);
+         else openRow(row, scale, locale, dots, eventRowHeight, viewWidth, touch);
          family.rows.push(row);
          family.height += row.height;
+         // Drawn child lanes come after this one and take their own.
+         for (const { region } of subtree) family.rowOf.set(region.id, row);
          for (const mark of [ ...row.periods, ...row.kings ]) {
             const periods = marks.get(mark.person) ?? new Map();
             periods.set(mark.index, { mark, family, region: lane.region });
@@ -629,28 +688,103 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
       families.push(family);
       top += family.height;
    }
-   // Each SVG clips the same curve in its own coordinates, including intervening lanes.
-   for (const [ person, periods ] of marks) {
-      for (const [ index, end ] of periods) {
-         const start = periods.get(index - 1);
-         if (!start || start.region.id === end.region.id) continue;
-         const fromY = start.family.top + start.mark.y, toY = end.family.top + end.mark.y;
-         for (const family of families) {
-            if (family.top > Math.max(fromY, toY) || family.top + family.height < Math.min(fromY, toY)) continue;
-            // A later period that starts before the earlier one ends still curves forward (R2-17).
-            family.connections.push({ person, fromX: start.mark.x2, toX: Math.max(end.mark.x1, start.mark.x2 + 6), fromY: fromY - family.top, toY: toY - family.top });
+   for (const family of families) for (const [ person, periods ] of marks) family.connections.push(...linesThrough(family, person, periods));
+   return families;
+}
+
+type Placed = Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>;
+/** The lines between a person's lanes that cross a family. Each SVG clips the same curve in its own coordinates. */
+function linesThrough(family: FamilyLayout, person: Person, periods: Placed): Connection[] {
+   return [ ...periods ].flatMap(([ index, end ]) => {
+      const start = periods.get(index - 1);
+      if (!start || start.region.id === end.region.id) return [];
+      const fromY = start.family.top + start.mark.y, toY = end.family.top + end.mark.y;
+      if (family.top > Math.max(fromY, toY) || family.top + family.height < Math.min(fromY, toY)) return [];
+      // A later period that starts before the earlier one ends still curves forward (R2-17).
+      return [ { person, index, fromX: start.mark.x2, toX: Math.max(end.mark.x1, start.mark.x2 + 6), fromY: fromY - family.top, toY: toY - family.top } ];
+   });
+}
+
+/** [ left, right, top, bottom ] in a lane's drawing. */
+type Box = readonly [ number, number, number, number ];
+/** What a mark covers: its bar with the fades, or its diamond, and its name (a box nothing touches if it has none). */
+function boxesOf(mark: PeriodMark | Row['events'][number]): [ bar: Box, name: Box ] {
+   const { y, label } = mark, width = textWidth(label, 11, 700);
+   const [ x1, x2 ] = 'event' in mark ? [ mark.x - 4, mark.x + 4 ] : barEnds(mark, mark);
+   // Only a king's name under its bar is centred: `labelX` is its middle.
+   const [ x, base ] = 'event' in mark ? [ mark.x + 7, y + 4 ] : [ mark.labelX - (mark.inside === false ? width / 2 : 0), mark.labelY ];
+   return [ [ x1, x2, y - 4, y + 4 ], [ x, x + width, base - 9, label ? base + 2 : 0 ] ];
+}
+const cross = (a: Box, b: Box) => a[0] < b[1] + 2 && b[0] < a[1] + 2 && a[2] < b[3] && b[2] < a[3];
+
+/**
+ * A lane with a person's periods selected: nothing moves. A bar with a name keeps it. A bar without one gets it beside,
+ * above or under it; a period without a bar gets both on a row of the lane with room for them, else anywhere from the
+ * lane's bottom up. With no free room the name lies over the fewest marks, on its plate, and the names it touches are
+ * hidden meanwhile; never over another mark of the person, and only if they have no name in the lane yet. Someone who has
+ * one gets the bar alone where only that has room.
+ */
+function selectRow(row: Row, items: readonly LanePeriod[], scale: TimeScale, locale: Locale): Row {
+   if (row.strip) return { ...row, underlines: items.map(({ bounds }) => pixelRange(scale, bounds)) };
+   let { kings, periods, events } = row;
+   const bottom = row.y + row.height, rows = new Set(periods.map(p => p.y));
+   for (let y = bottom - 8; y > row.top + 4; y--) rows.add(y);
+   for (const item of items) {
+      const own = [ ...kings, ...periods ].filter(p => p.person === item.person), rest = own.find(p => p.index === item.index);
+      if (rest?.label) continue;
+      const king = rest?.inside === false, range = pixelRange(scale, item.bounds), [ left, right ] = barEnds(item, range);
+      const others = [ ...kings, ...periods, ...events ].filter(mark => mark !== rest).map(mark => ({ mark, boxes: boxesOf(mark) }));
+      const named = own.some(p => p.label), names = namesOf(item, locale).slice(king ? -1 : 0);
+      let best: { mark: PeriodMark; touches(box: Box): boolean; under: number } | undefined;
+      search: for (const labels of named && !rest ? [ names, [ '' ] ] : [ names ]) for (const y of rest ? [ rest.y ] : rows) for (const label of labels) {
+         const width = textWidth(label, 11, 700), middle = centred(scale, range, width) - width / 2;
+         // A king's name goes on the rows of the kings' names. The last place of the others is on their own bar, if that is
+         // long enough: it may fill the window.
+         for (const [ x, labelY ] of king ? [ 19, 34, 49 ].map(down => [ middle, y + down ]) : [ [ right + 5, y + 4 ], [ range.x1 + 4, y - 8 ],
+            [ left - 5 - width, y + 4 ], [ middle, y + 17 ], [ width + 16 < range.x2 - range.x1 ? range.x1 + 8 : -1, y + 4 ] ]) {
+            if (x < scale.mainStart || x + width > scale.mainEnd || labelY - 9 < row.top || labelY + 2 > bottom) continue;
+            const name: Box = [ x, x + width, labelY - 9, label ? labelY + 2 : 0 ], bar: Box = rest ? name : [ left, right, y - 4, y + 4 ];
+            const touches = (box: Box) => cross(box, name) || cross(box, bar);
+            const hit = others.filter(({ boxes }) => boxes.some(touches));
+            if (hit.some(({ mark }) => own.includes(mark as PeriodMark)) || best && best.under <= hit.length) continue;
+            best = { touches, under: hit.length,
+               mark: { ...item, ...rest, ...range, y, label, labelX: king ? x + width / 2 : x, labelY, added: !!label } };
+            if (!hit.length) break search;
          }
       }
+      if (!best || best.under && named) continue;
+      const { mark, touches } = best;
+      const settle = <T extends PeriodMark | Row['events'][number]>(marks: T[]) => marks.map(m => touches(boxesOf(m)[1]) ? { ...m, label: '' } : m);
+      kings = settle(kings).map(k => k === rest ? mark : k);
+      periods = [ ...settle(periods.filter(p => p !== rest)), ...king ? [] : [ mark ] ];
+      events = settle(events);
    }
-   if (!base) return families;
-   return families.map(family => {
-      const previous = baseFamilies.get(family.region.id);
-      if (!previous || previous.top !== family.top || previous.rows.length !== family.rows.length
-         || family.rows.some((row, i) => row !== previous.rows[i]) || previous.connections.length !== family.connections.length) return family;
-      return family.connections.every((c, i) => {
-         const old = previous.connections[i];
-         return c.person === old.person && c.fromX === old.fromX && c.toX === old.toX && c.fromY === old.fromY && c.toY === old.toY;
-      }) ? previous : family;
+   return { ...row, kings, periods, events };
+}
+
+/**
+ * A family with a person selected: a new object when it holds something of theirs (a period in the window, a chapter they
+ * wrote, a line between two of their lanes), else the same one, which is then not drawn again.
+ */
+export function selectFamily(family: FamilyLayout, person: Person, scale: TimeScale, locale: Locale, lanes: ReadonlySet<LaneType>): FamilyLayout {
+   const periods = shows(lanes, person) ? periodsIn(person, drawnYears(scale)) : [];
+   const rows = family.rows.map(row => {
+      const items = periods.filter(p => family.rowOf.get(p.lane) === row);
+      return items.length ? selectRow(row, items, scale, locale) : row;
+   });
+   return rows.some((row, i) => row !== family.rows[i] || row.chapters.some(({ chapter }) => chapter.writers.includes(person.id)))
+      || family.connections.some(c => c.person === person) ? { ...family, selected: person.id, rows } : family;
+}
+
+/** The families with a person selected (`selectFamily`), and the lines to their periods that the lanes leave out at rest. */
+export function selectFamilies(families: readonly FamilyLayout[], person: Person, scale: TimeScale, locale: Locale, lanes: ReadonlySet<LaneType>): FamilyLayout[] {
+   const lit = families.map(family => selectFamily(family, person, scale, locale, lanes)), placed: Placed = new Map();
+   for (const family of lit) for (const row of family.rows) for (const mark of [ ...row.periods, ...row.kings ]) {
+      if (mark.person === person) placed.set(mark.index, { mark, family, region: row.lane.region });
+   }
+   return lit.map(family => {
+      const lines = linesThrough(family, person, placed), others = family.connections.filter(c => c.person !== person);
+      return others.length + lines.length === family.connections.length ? family : { ...family, selected: person.id, connections: [ ...others, ...lines ] };
    });
 }
 
@@ -671,8 +805,8 @@ export function budgetCollapsed(contents: LaneContent[], scale: TimeScale, local
    const rule = defaultCollapsed(contents);
    const roots = contents.filter(lane => !lane.region.parent);
    const collapsed = new Set([ ...rule, ...roots.map(lane => lane.region.id) ]);
-   const open = new Map(chartLayout(contents, scale, rule, null, locale, geometry).map(f => [ f.region.id, f.height ]));
-   const shut = new Map(chartLayout(contents, scale, collapsed, null, locale, geometry).map(f => [ f.region.id, f.height ]));
+   const open = new Map(chartLayout(contents, scale, rule, locale, geometry).map(f => [ f.region.id, f.height ]));
+   const shut = new Map(chartLayout(contents, scale, collapsed, locale, geometry).map(f => [ f.region.id, f.height ]));
    const byId = new Map(contents.map(lane => [ lane.region.id, lane ]));
    const marks = (lane: LaneContent): number => lane.events.length + lane.chapters.length
       + lane.children.reduce((n, child) => n + (byId.has(child.id) ? marks(byId.get(child.id)!) : 0), 0);

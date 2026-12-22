@@ -197,8 +197,8 @@ describe('translation', () => {
       expect(interpolate(template, { count: 1, book: 'John' }, 'en')).toBe('1 verse');
       expect(interpolate(template, { count: 1200, book: 'John' }, 'en')).toBe('1,200 verses in John');
       expect(interpolate(template, { count: 1200, book: 'Giovanni' }, 'it')).toBe('1200 verses in Giovanni');
-      expect(translate('it', 'shell.filters.activeCount', { count: 2 })).toBe('2 filtri attivi');
-      expect(translate('it', 'shell.filters.activeCount', { count: 1 })).toBe('1 filtro attivo');
+      expect(translate('it', 'timeline.set.count', { count: 2 })).toBe('2 voci');
+      expect(translate('it', 'timeline.set.count', { count: 1 })).toBe('1 voce');
    });
 
    it('formats numbers, percents and dates by locale', () => {

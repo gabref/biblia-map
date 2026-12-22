@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { datasetLocale, useLocale, useT } from '../../../i18n';
 import { AppLink } from '../../../routing/AppLink';
 import { chapterHref, researchHref, timelineHref } from '../../../routing/routes';
@@ -9,11 +10,13 @@ import { chapterName, entryName, refersState } from '../../../timeline/format/en
 import { txt } from '../../../timeline/format/text';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
+import { useEntryLanding } from '../../../timeline/ui/entryLanding';
 import { SelectionPanel } from '../../../timeline/ui/SelectionPanel';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { SourceList } from '../../../timeline/ui/SourceList';
 import { SuggestCorrection } from '../../../timeline/ui/SuggestCorrection';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
+import { useViewParam } from '../../../timeline/urlState';
 import { canonSection } from '../../insights/canon';
 import type { ChapterProps } from './ChapterHeader';
 import { rangeText } from './mainLayout';
@@ -55,12 +58,15 @@ function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNext, dat
    onPrev?: () => void; onNext?: () => void; datasetId: string;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const panel = useRef<HTMLElement>(null);
+   // With `sel` the page was opened for that entry, whose card may still be loading.
+   useEntryLanding(panel, !useViewParam('sel'));
    const section = canonSection(chapter.book);
    const chapterLink = chapterHref({ bookNumber: chapter.book, chapterNumber: chapter.chapter }, params);
    const jw = jwFinderChapterHref(chapter.book, chapter.chapter, { lang: datasetLocale(datasetId) ?? locale, publicationSymbol: undefined });
    const articles = store.researchIndex()?.byEntry[chapter.id] ?? [];
    return <div className="main-details">
-      <section id="main-chapter-details" className="panel main-detail tl-card-panel">
+      <section ref={panel} id="main-chapter-details" className="panel main-detail tl-card-panel">
          <p className="eyebrow">{t('timeline.main.focusEyebrow')}</p>
          <div className="main-row"><h2 className="main-detail-title">{chapterName(chapter.id, store, locale)}</h2>
             <span className="main-section"><i style={{ background: chapterColor(chapter.book) }} />{t(section.labelKey)}</span>

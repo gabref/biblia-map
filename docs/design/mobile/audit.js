@@ -19,7 +19,7 @@ const routes = [
    ['insights-clusters', '/insights?tab=clusters'], ['book', '/book/john'], ['research', '/research'],
    ['timeline-main', '/timeline'], ['timeline-regions', '/timeline/regions'], ['timeline-map', '/timeline/map'],
    ['timeline-genealogy', '/timeline/genealogy'], ['timeline-spiral', '/timeline/spiral'],
-   ['timeline-prophecies', '/timeline/prophecies'], ['timeline-review', '/timeline/review'], ['styleguide', '/styleguide'],
+   ['timeline-prophecies', '/timeline/prophecies'],
 ].filter(([name]) => !only || only.includes(name));
 
 async function measure(page) {

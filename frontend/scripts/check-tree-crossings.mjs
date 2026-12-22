@@ -21,17 +21,19 @@ const selections = [...people.keys()].filter((_, i) => i % 7 === 0);
 const parentsOf = Object.fromEntries([...people].map(([id, person]) =>
    [id, [...person.parents ?? [], ...person.ancestors ?? []].map(link => link.person)]));
 
+// Use real English texts and pill widths. Only the simple count/name substitutions
+// matter for geometry, so the sweep doesn't need to load the React dictionary runtime.
+const translated = ts => ts.replace(/^import .* from '\.\.\/\.\.\/\.\.\/i18n';$/m,
+   `import { en } from ${JSON.stringify(new URL('../src/i18n/en.ts', import.meta.url).href)}; const translate = (_, key, vars) =>
+      (en[key] ?? key).replaceAll('{count}', vars?.count).replaceAll('{name}', vars?.name);`);
+
 async function load(ref) {
    const ts = ref === 'worktree' ? readFileSync(new URL('../' + source, import.meta.url), 'utf8') :
       execFileSync('git', ['show', `${ref}:frontend/${source}`], { encoding: 'utf8' });
-   // Use real English pill widths. Only the simple count/name substitutions
-   // matter for geometry, so the sweep doesn't need to load the React dictionary runtime.
-   const dictionary = JSON.stringify(new URL('../src/i18n/en.ts', import.meta.url).href);
-   const js = stripTypeScriptTypes(ts.replace(/^import .* from '\.\.\/\.\.\/\.\.\/i18n';$/m,
-      `import { en } from ${dictionary}; const translate = (_, key, vars) =>
-         (en[key] ?? key).replaceAll('{count}', vars?.count).replaceAll('{name}', vars?.name);`)
+   const js = stripTypeScriptTypes(translated(ts)
       .replace(/^import .* from '\.\.\/\.\.\/\.\.\/timeline\/format\/text';$/m, 'const txt = value => value?.en ?? "";')
       .replace("'./treeUtils'", JSON.stringify(utilsURL))
+      .replace("'./treeNames'", JSON.stringify(namesURL))
       .replace("'./treeTracks'", JSON.stringify(tracksURL))
       .replace("'../../../timeline/person'", JSON.stringify(new URL('src/timeline/person.ts', folder).href))
       .replace("'d3-shape'", JSON.stringify(import.meta.resolve('d3-shape'))));
@@ -111,14 +113,22 @@ const drawingSource = new URL('../src/pages/timeline/genealogy/treeDrawing.ts', 
 const utilsURL = new URL('src/pages/timeline/genealogy/treeUtils.ts', folder).href;
 const tracksSource = new URL('../src/pages/timeline/genealogy/treeTracks.ts', import.meta.url);
 const tracksURL = 'data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(readFileSync(tracksSource, 'utf8')));
+const textURL = new URL('src/timeline/format/text.ts', folder).href;
+const namesSource = new URL('../src/pages/timeline/genealogy/treeNames.ts', import.meta.url);
+// (A passage's label would load the app's routes; its number does here.)
+const namesURL = 'data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(translated(readFileSync(namesSource, 'utf8'))
+   .replace(/^import .* from '\.\.\/\.\.\/\.\.\/timeline\/format\/verses';$/m, 'const verseRangeLabel = ([start]) => String(start);')
+   .replace("'../../../timeline/format/text'", JSON.stringify(textURL))
+   .replace("'./treeUtils'", JSON.stringify(utilsURL))));
 const { drawTree } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(
    readFileSync(drawingSource, 'utf8')
       .replace("'../../../i18n/locales'", JSON.stringify(new URL('src/i18n/locales.ts', folder).href))
       .replace("'../../../timeline/person'", JSON.stringify(new URL('src/timeline/person.ts', folder).href))
       .replace("'d3-array'", JSON.stringify(import.meta.resolve('d3-array')))
       .replace("'./treeUtils'", JSON.stringify(utilsURL))
+      .replace("'./treeNames'", JSON.stringify(namesURL))
       .replace("'./treeTracks'", JSON.stringify(tracksURL))
-      .replace("'../../../timeline/format/text'", JSON.stringify(new URL('src/timeline/format/text.ts', folder).href))
+      .replace("'../../../timeline/format/text'", JSON.stringify(textURL))
       .replace("'../../../timeline/scale/packing'", JSON.stringify(new URL('src/timeline/scale/packing.ts', folder).href))
 )));
 const results = [];

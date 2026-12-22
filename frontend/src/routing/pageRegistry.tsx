@@ -29,7 +29,7 @@ import { FIRST_FILES, type TimelineViewId } from '../timeline/views';
 import type { HomePageProps } from '../pages/HomePage';
 import type { NotFoundPageProps } from './NotFoundPage';
 import { resolveDatasetId } from './datasets';
-import { parseLocation, type AppRoute, type RouteParams } from './routes';
+import { isStyleguidePath, parseLocation, type AppRoute, type RouteParams } from './routes';
 
 export interface BasePageProps {
    datasetId: string;
@@ -155,7 +155,8 @@ export const pageLoaders: Loaders = {
    researchPrivacy: () => withMessages(import('../pages/submissions/PrivacyPage'), 'submissions').then((m) => ({ default: m.PrivacyPage })),
    contribute: () => withMessages(import('../pages/submissions/ContributePage'), 'submissions').then((m) => ({ default: m.ContributePage })),
    about: () => withMessages(import('../pages/AboutPage'), 'about').then((m) => ({ default: m.AboutPage })),
-   styleguide: () => import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })),
+   // The condition keeps the page out of the built site, which never asks for it (`isStyleguidePath`).
+   styleguide: () => (import.meta.env.DEV ? import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })) : Promise.reject(new Error('Dev server only'))),
 };
 
 /** Each page in its own chunk; a failed download loads again on Retry (ChunkBoundary). */
@@ -195,7 +196,7 @@ export function isRegisteredPage(name: AppRoute['name'] | 'styleguide'): name is
    return name in pageLoaders;
 }
 
-/** Any route name the shell can render, plus the `/styleguide` dev page. */
+/** Any route name the shell can render, plus the `/styleguide` page of the dev server. */
 export type ShellPageName = AppRoute['name'] | 'styleguide';
 
 /**
@@ -274,7 +275,7 @@ function preloadPage(
 function parsePageHref(href: string) {
    const url = new URL(href, 'https://bibliamap.invalid');
    const location = parseLocation(url);
-   const name: ShellPageName = /^\/styleguide\/?$/.test(url.pathname) ? 'styleguide' : location.route.name;
+   const name: ShellPageName = isStyleguidePath(url.pathname) ? 'styleguide' : location.route.name;
    return { name, location };
 }
 
@@ -295,7 +296,7 @@ export function preloadInitialPage(href: string, storedDatasetId: string | null)
 
 /** Page name for a URL path (`/styleguide` included), for boot-time preloading. */
 export function pageNameFromPath(path: string): ShellPageName {
-   if (/^\/styleguide\/?$/.test(path)) {
+   if (isStyleguidePath(path)) {
       return 'styleguide';
    }
 

@@ -13,13 +13,17 @@ import { txt } from '../../../timeline/format/text';
 import { verseRangeLabel } from '../../../timeline/format/verses';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntryCard } from '../../../timeline/ui/EntryCard';
+import { useEntryLanding } from '../../../timeline/ui/entryLanding';
 import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { SourceList } from '../../../timeline/ui/SourceList';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
 import { importanceRank, onTimeline } from '../../../timeline/person';
 import type { Highlight, Level, TreePill } from './treeLayout';
+import { kinHints, namesakes } from './treeNames';
+import { groupBy } from './treeUtils';
 
 const levelKeys = ['main', 'secondary', 'all'] as const;
 type People = ReadonlyMap<string, Person>;
@@ -106,24 +110,16 @@ export function usePersonChoices(people: People): PersonChoice[] {
    return useMemo(() => {
       const named = [...people.values()].map(p => ({ p, label: txt(p.name, locale) }));
       const duplicates = (list: { label: string }[]) => {
-         const seen = new Set<string>(), repeated = new Set<string>();
-         for (const { label } of list) (seen.has(label) ? repeated : seen).add(label);
-         return repeated;
+         const uses = groupBy(list, choice => choice.label);
+         return (label: string) => uses.get(label)!.length > 1;
       };
-      const uses = duplicates(named);
+      const shared = duplicates(named);
       const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-      const nameOf = (id: string) => { const other = people.get(id); return other && txt(other.name, locale); };
       const choices = named.map(({ p, label }) => {
-         if (uses.has(label)) {
-            const parent = p.parents.map(link => nameOf(link.person)).find(Boolean);
-            const spouse = p.spouses.map(nameOf).find(Boolean);
-            const child = p.children.map(link => nameOf(link.person)).find(Boolean);
-            const relation = p.sex === 'female' ? 'daughterOf' : p.sex === 'male' ? 'sonOf' : 'childOf';
+         if (shared(label)) {
             const hint = p.born || p.died ? formatDated({ from: p.born, to: p.died }, locale) :
-               parent ? t(`timeline.genealogy.pick.${relation}`, { name: parent }) :
-               spouse ? t(`timeline.genealogy.pick.${p.sex === 'female' ? 'wifeOf' : p.sex === 'male' ? 'husbandOf' : 'spouseOf'}`, { name: spouse }) :
-               child ? t('timeline.genealogy.pick.parentOf', { name: child }) :
-               p.roles[0] ? t(`timeline.personRole.${p.roles[0]}`) : p.refs[0] ? verseRangeLabel(p.refs[0], locale) : '';
+               kinHints(p, people, locale, other => txt(other.name, locale)).find(([rank]) => rank < 4)?.[1] ??
+               (p.roles[0] ? t(`timeline.personRole.${p.roles[0]}`) : p.refs[0] ? verseRangeLabel(p.refs[0], locale) : '');
             if (hint) label += ' · ' + hint;
          }
          return { p, label };
@@ -134,11 +130,11 @@ export function usePersonChoices(people: People): PersonChoice[] {
       const twice = duplicates(choices);
       const passages = choices.map(({ p, label }) => {
          const ref = p.refs[0] && verseRangeLabel(p.refs[0], locale);
-         return { p, label: twice.has(label) && ref && !label.endsWith(' · ' + ref) ? label + ' · ' + ref : label };
+         return { p, label: twice(label) && ref && !label.endsWith(' · ' + ref) ? label + ' · ' + ref : label };
       });
       const still = duplicates(passages), seen = new Map<string, number>();
       return passages.sort((a, b) => a.p.id.localeCompare(b.p.id)).map(({ p, label }) => {
-         if (still.has(label)) {
+         if (still(label)) {
             const n = (seen.get(label) ?? 0) + 1;
             seen.set(label, n);
             label += ' · ' + t('timeline.genealogy.pick.nth', { n });
@@ -253,11 +249,25 @@ function HiddenRuns({ runs, toggleRun }: {
 }
 interface Props {
    store: TimelineStore; people: People; person: Person; params: RouteParams;
-   counts: { anc: number; desc: number }; select(id: string): void;
+   counts: { anc: number; desc: number }; select(id: string): void; line: Lineage | null;
 }
 
-function KinRows({ direct, distant, people, select, up }: {
-   direct: KinLink[]; distant: KinLink[]; people: People; select(id: string): void; up: boolean;
+/** A lit line of descent and what it rests on: beside the tree, because above it the tree would move each time a line is lit or put out. */
+function LineCard({ line, params }: { line: Lineage; params: RouteParams }): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const card = useRef<HTMLElement>(null);
+   useEntryLanding(card);
+   return <section className="panel gen-card tl-card-panel" ref={card}>
+      <p className="eyebrow">{t('timeline.kind.lineage')}</p>
+      <h2>{txt(line.title, locale)}</h2>
+      <ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} />
+      <strong>{t('timeline.entry.sources')}</strong>
+      <SourceList sources={line.sources} params={params} />
+   </section>;
+}
+
+function KinRows({ direct, distant, people, nameOf, select, up }: {
+   direct: KinLink[]; distant: KinLink[]; people: People; nameOf(id: string): string; select(id: string): void; up: boolean;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    return <div className="gen-kin">
@@ -269,7 +279,7 @@ function KinRows({ direct, distant, people, select, up }: {
          const gap = i >= direct.length;
          return <button type="button" className="gen-kin-row" key={i} onClick={() => select(person.id)}>
             <span aria-hidden="true" className={cx('gen-sample', link.kind === 'legal' && 'gen-legal')}>{gap && <b>⋯</b>}</span>
-            <span><strong>{txt(person.name, locale)}</strong> · {t(`timeline.genealogy.kind.${link.kind}`)}
+            <span><strong>{nameOf(person.id)}</strong> · {t(`timeline.genealogy.kind.${link.kind}`)}
                {gap && <> · {t('timeline.genealogy.gap', { count: 1 })}</>}
                {link.label && <small>{txt(link.label, locale)}</small>}
             </span>
@@ -278,13 +288,20 @@ function KinRows({ direct, distant, people, select, up }: {
    </div>;
 }
 
-export function GenealogyPanels({ store, people, person, params, counts, select }: Props): React.ReactElement {
+export function GenealogyPanels({ store, people, person, params, counts, select, line }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const name = txt(person.name, locale);
    const index = store.researchIndex();
    const ties = [...person.parents, ...person.children, ...person.relations].filter(link => link.label && people.has(link.person));
    const dates = person.born || person.died ? formatDated({ from: person.born, to: person.died }, locale) : t('timeline.genealogy.noDates');
    const research = index?.byEntry[person.id]?.length;
+   // Relatives of one name (two wives of Esau, both Basemath) read as in the tree, with what tells them apart.
+   const nameOf = useMemo(() => {
+      const links = [ ...person.parents, ...person.ancestors, ...person.children, ...person.descendants, ...person.relations ];
+      const kin = new Set([ person.id, ...person.spouses, ...links.map(link => link.person) ]);
+      const names = namesakes([ ...kin ].flatMap(id => people.get(id) ?? []), people, locale);
+      return (id: string) => names.get(id) ?? txt(people.get(id)?.name, locale);
+   }, [ person, people, locale ]);
    // The person's own family first, then our research (one quiet line when there is none), links and sources (review #13).
    return <aside className="gen-side">
       <section className="panel gen-card" aria-label={t('timeline.genealogy.selected')}>
@@ -293,11 +310,11 @@ export function GenealogyPanels({ store, people, person, params, counts, select 
          <p>{dates}</p>
          <p>{t('timeline.genealogy.stats', { anc: counts.anc, desc: counts.desc })}</p>
          <ReviewMark review={person.review} /><UnverifiedLinksNote count={person.unverifiedLinks} />
-         <KinRows direct={person.parents} distant={person.ancestors} up {...{ people, select }} />
+         <KinRows direct={person.parents} distant={person.ancestors} up {...{ people, nameOf, select }} />
          {person.spouses.length > 0 && <div className="gen-kin"><h3>{t('timeline.genealogy.spouse')}</h3><div className="tl-seg">
-            {person.spouses.map(id => <button type="button" key={id} onClick={() => select(id)}>{txt(people.get(id)?.name, locale)}</button>)}
+            {person.spouses.map(id => <button type="button" key={id} onClick={() => select(id)}>{nameOf(id)}</button>)}
          </div></div>}
-         <KinRows direct={person.children} distant={person.descendants} up={false} {...{ people, select }} />
+         <KinRows direct={person.children} distant={person.descendants} up={false} {...{ people, nameOf, select }} />
          {!index ? <Skeleton lines={1} /> : research ? <ResearchCards store={store} id={person.id} params={params} /> :
             <p className="gen-no-research">{t('timeline.genealogy.noResLine', { name })}</p>}
          <div className="tl-row-links">
@@ -309,8 +326,10 @@ export function GenealogyPanels({ store, people, person, params, counts, select 
             <EntryCard store={store} entry={{ kind: 'person', row: person }} params={params} headingLevel={3} />
          </Disclosure>
       </section>
+      {/* Below the person's card: picking one of their relatives puts the line out, and the card must not jump. */}
+      {line && <LineCard key={line.id} {...{ line, params }} />}
       {ties.length > 0 && <section className="panel gen-card"><h2>{t('timeline.genealogy.specialTies')}</h2>
-         {ties.map((tie, i) => <div className="gen-tie" key={i}><strong>{txt(people.get(tie.person)!.name, locale)}</strong>
+         {ties.map((tie, i) => <div className="gen-tie" key={i}><strong>{nameOf(tie.person)}</strong>
             <p>{txt(tie.label, locale)}</p></div>)}
       </section>}
       <div className="panel gen-card"><PassagesPanel store={store} id={person.id} isPerson params={params} cap={4} /></div>

@@ -58,24 +58,31 @@ const BOOK_INSET = (BOOK_GAP - LABEL_GAP) / 2;
 /** Where the gap's length may go, nearest the prototype's spot (t 1.015, 28 out) first. */
 const GAP_LABEL_SPOTS: ReadonlyArray<[ number, number ]> = [ 1.015, 1.02, 1.01, 1.025, 1.005 ]
    .flatMap(t => [ 28, 40, 52, -14, -26 ].map(offset => [ t, offset ] as [ number, number ]));
+/** `year`: a year label on the spine (it gets a tick across the spine, review n-2); `bold`: the chosen chapter's year. */
+export interface SpiralLabel { text: string; x: number; y: number; fill: string; year?: number; bold?: boolean }
+/** Where a label drawn at (x, y), centred, stands: its box in viewBox units. */
+function labelBox({ text, x, y, bold }: Pick<SpiralLabel, 'text' | 'x' | 'y' | 'bold'>, font: number) {
+   const em = font / 12, w = textWidth(text, font, bold ? 700 : 400);
+   return { x: x - w / 2, y: y - 11 * em, w, h: 15 * em };
+}
 /**
+ * The spiral's own labels. They never depend on the chapter that is chosen or under the pointer, so choosing one moves
+ * none of them (owner rule 2026-12-22); `chosenLabels` adds what belongs to it.
  * `font` is the label size in viewBox units: 12, or more where the drawing is scaled down (a tablet, design 1.3).
- * `short`: a phone below the zoom where every label fits (review I-8): only "Today", the selected year and the era
- * boundary years that fit, so the spiral has years from the first view.
+ * `short`: a phone below the zoom where every label fits (review I-8): only "Today" and the era boundary years that
+ * fit, so the spiral has years from the first view.
  */
-export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, ticks: readonly Tick[], font = 12, short = false) {
+export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, ticks: readonly Tick[], font = 12, short = false): SpiralLabel[] {
    const boxes = createLabelBoxes();
    const bookBoxes = createLabelBoxes();
-   for (const { label: [x, y] } of chords) boxes.fits(x - 9, y - 9, 18, 18);
-   /** `year`: a year label on the spine (it gets a tick across the spine, review n-2); `bold`: the selected chapter's year. */
-   const placed: Array<{ text: string; x: number; y: number; fill: string; year?: number; bold?: boolean }> = [];
+   const placed: SpiralLabel[] = [];
    const em = font / 12;
    const marks = [...layout.positions.values(), ...(labels.has('events') ? layout.events.map(e => e.point) : [])];
    // Free-standing labels yield to the spine and marks. Year labels intentionally annotate the spine itself.
-   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfMarks = false, extra: { year?: number; bold?: boolean } = {}, book?: { needsSpace: boolean }): boolean {
+   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfMarks = false, year?: number, book?: { needsSpace: boolean }): boolean {
       // The short set's labels are large in drawing units: their distance from the spine grows with them.
-      const [x, y] = spiralPoint(t, short && offset < 0 ? offset * em : offset), width = textWidth(text, font, extra.bold ? 700 : 400);
-      const left = x - width / 2, top = y - 11 * em, height = 15 * em;
+      const [x, y] = spiralPoint(t, short && offset < 0 ? offset * em : offset);
+      const { x: left, y: top, w: width, h: height } = labelBox({ text, x, y }, font);
       if (clearOfMarks && (crossesSpine(left - 3, top - 3, left + width + 3, top + height + 3)
          || marks.some(([dx, dy]) => dx > left - 6 && dx < left + width + 6 && dy > top - 6 && dy < top + height + 6))) return false;
       if (left <= 28 || left + width >= SPIRAL.W - 28 || y <= 32 || y >= SPIRAL.H - 32) return false;
@@ -86,42 +93,16 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       }
       if (!boxes.fits(left, top, width, height, LABEL_GAP)) return false;
       if (book) bookBoxes.fits(left - BOOK_INSET, top, width + BOOK_INSET * 2, height, LABEL_GAP);
-      placed.push({ x, y, text, fill, ...extra });
+      placed.push({ x, y, text, fill, year });
       return true;
-   }
-   // The selected chapter's year (review I-1): first, exact, bold in the selection colour; book and era labels give
-   // way. Inside the spine, else outside, else at its spot whatever it covers: it is always labelled.
-   const selected = ticks.find(tick => tick.kind === 'selected');
-   if (selected) {
-      const t = layout.time(selected.year), text = formatYear(selected.year, locale), extra = { year: selected.year, bold: true };
-      // Year labels that would sit under it inside the spine (607 beside 625): the selected one takes the first spot
-      // clear of them, outside the spine if need be, so both show (design re-review N-3).
-      const box = (at: number, offset: number, label: string, bold = false) => {
-         const [ x, y ] = spiralPoint(at, short && offset < 0 ? offset * em : offset), w = textWidth(label, font, bold ? 700 : 400);
-         return { left: x - w / 2 - 2, right: x + w / 2 + 2, top: y - 11 * em - 2, bottom: y + 4 * em + 2 };
-      };
-      const others = !labels.has('years') ? [] : (short ? layout.eras.flatMap(era => [ era.lo, era.hi ]) : spiralTickYears(ticks))
-         .filter(year => year !== selected.year).map(year => box(layout.time(year), -9, tickLabel(year, locale, false)));
-      const clear = (offset: number) => {
-         const own = box(t, offset, text, true);
-         return !others.some(b => b.left < own.right && own.left < b.right && b.top < own.bottom && own.top < b.bottom);
-      };
-      const all = [ -9, 9, 16, 24, -22 ];
-      const spots = [ ...all.filter(clear), ...all.filter(offset => !clear(offset)) ];
-      if (!spots.some(offset => place(t, offset, text, 'var(--select)', false, extra))) {
-         const [ x, y ] = spiralPoint(t, short ? -9 * em : -9);
-         placed.push({ x, y, text, fill: 'var(--select)', ...extra });
-         const width = textWidth(text, font, 700);
-         boxes.fits(x - width / 2, y - 11 * em, width, 15 * em, 0);
-      }
    }
    // Today, in the selection colour (prototype "oggi"): placed first so it is always there.
    place(layout.time(new Date().getFullYear()), 22, translate(locale, 'timeline.entry.today'), 'var(--select)');
    if (short) {
       // The era years follow the "Years" switch, as the full labels do (code re-review m-2).
       if (!labels.has('years')) return placed;
-      const bounds = [ ...new Set(layout.eras.flatMap(era => [ era.lo, era.hi ])) ].filter(year => year !== selected?.year);
-      spiralYearLabels(bounds, locale, (year, text) => place(layout.time(year), -9, text, 'var(--ink-2)', false, { year }));
+      const bounds = [ ...new Set(layout.eras.flatMap(era => [ era.lo, era.hi ])) ];
+      spiralYearLabels(bounds, locale, (year, text) => place(layout.time(year), -9, text, 'var(--ink-2)', false, year));
       return placed;
    }
    // The zones after the Bible's time, with the gap's length (prototype): before the other labels, so they always show.
@@ -135,10 +116,10 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       const name = bookName(book, locale) ?? String(book), color = bookTextColor(book);
       const offset = Math.max(35, (rim ?? 8) + 14);
       const packing = { needsSpace: false };
-      const placeBook = (at: number) => place(t, at, name, color, true, {}, packing);
+      const placeBook = (at: number) => place(t, at, name, color, true, undefined, packing);
       if ([offset, offset + 8, offset + 16].some(placeBook)) continue;
       // The mark and spine guard is for free labels; a book keeps its old spot when no guarded one is free (design N-1).
-      if (place(t, 35, name, color, false, {}, packing)) continue;
+      if (place(t, 35, name, color, false, undefined, packing)) continue;
       // Stagger a label farther out only if an otherwise valid spot was too close to another book.
       if (packing.needsSpace && [offset + 24, offset + 32, offset + 40].some(placeBook)) continue;
       // Last resort, the old placement: a book name is never dropped for the wider book gap alone.
@@ -155,10 +136,39 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       [-32, -40, -48].some(at => place(t, at, txt(era.event.short ?? era.event.title, locale), 'var(--ink-2)', true));
    }
    if (labels.has('years')) {
-      spiralYearLabels(spiralTickYears(ticks).filter(year => year !== selected?.year), locale,
-         (year, text) => place(layout.time(year), -9, text, 'var(--ink-2)', false, { year }));
+      spiralYearLabels(spiralTickYears(ticks), locale, (year, text) => place(layout.time(year), -9, text, 'var(--ink-2)', false, year));
    }
    return placed;
+}
+type Box = ReturnType<typeof labelBox>;
+function apart(a: Box, b: Box): boolean {
+   return a.x + a.w <= b.x || a.x >= b.x + b.w || a.y + a.h <= b.y || a.y >= b.y + b.h;
+}
+/**
+ * The spiral's labels with what the chosen chapter adds: its year, exact and bold in the selection colour (review I-1),
+ * and room for its numbered periods. No other label moves for them. The year takes the first spot (inside the spine,
+ * else outside) free of the other labels, so 607 and 625 both show (design re-review N-3), and of the chapter's own ring
+ * and numbers; with none, one free of the ring and numbers. A label left under the year or a number is not drawn while
+ * that chapter is chosen; nor is the plain label of the same year. Only a date that names one year (exact or circa) is
+ * labelled, never a range (PM ruling).
+ */
+export function chosenLabels(resting: readonly SpiralLabel[], layout: SpiralLayout, chapter: Pick<Chapter, 'id' | 'written'> | undefined,
+   chords: ReturnType<typeof referenceChords>, locale: Locale, font = 12, short = false): SpiralLabel[] {
+   const em = font / 12, year = chapter ? singleYear(chapter.written) : null, ring = chapter && layout.positions.get(chapter.id);
+   // The letters themselves: the room kept above and below a label at rest is not needed here.
+   const ink = (label: SpiralLabel): Box => { const box = labelBox(label, font); return { ...box, y: box.y + 1.5 * em, h: box.h - 3 * em }; };
+   const around = ([ x, y ]: readonly [ number, number ], r: number): Box => ({ x: x - r, y: y - r, w: 2 * r, h: 2 * r });
+   const numbers = chords.map(chord => around(chord.label, 8));
+   const shown = resting.filter(label => label.year !== year && numbers.every(number => apart(ink(label), number)));
+   if (year === null) return shown;
+   const spots = [ -9, 9, 16, 24, -22 ].map((offset): SpiralLabel => {
+      const [ x, y ] = spiralPoint(layout.time(year), short && offset < 0 ? offset * em : offset);
+      return { x, y, text: formatYear(year, locale), fill: 'var(--select)', year, bold: true };
+   });
+   const free = (boxes: Box[]) => spots.find(spot => boxes.every(box => apart(ink(spot), box)));
+   const chosen = ring ? [ ...numbers, around(ring, 7) ] : numbers;
+   const own = free([ ...chosen, ...shown.map(ink) ]) ?? free(chosen) ?? spots[0];
+   return [ ...shown.filter(label => apart(ink(label), ink(own))), own ];
 }
 
 function Legend(): React.ReactElement {
@@ -276,25 +286,15 @@ export function SpiralChart({ store, params, layout, labels, era, chapter, summa
    const font = !box.w ? 12 : phone ? Math.max(12, Math.ceil(11 * SPIRAL.W / (box.w * LABELS_AT)))
       : Math.max(12, Math.ceil(11 * SPIRAL.W / box.w));
    // Ticks across the spine at the year labels (prototype), and today's in the selection colour.
-   // The spine's year ticks, once per render: round years, years with many chapters or events first, the selected
-   // chapter's year exact (owner rule 2026-12-09).
-   // Only a date that names one year (exact or circa) is an exact tick: a range never is (PM ruling).
-   const chapterYear = chapter ? singleYear(chapter.written) : null;
-   const selectedYears = useMemo(() => chapterYear === null ? undefined : [ chapterYear ], [chapterYear]);
-   // The selected year's tick joins the years the spiral would show anyway: ticks() spaces on its straight scale and
-   // would drop 607 beside 625, while on the spiral they can both fit (design re-review N-3; chartLabels decides).
-   const ticks = useMemo(() => {
-      const plain = layout.scale.ticks(12, locale, { notable: layout.notable });
-      if (!selectedYears) return plain;
-      const chosen = layout.scale.ticks(12, locale, { notable: layout.notable, selected: selectedYears }).filter(tick => tick.kind === 'selected');
-      return [ ...chosen, ...plain.filter(tick => !chosen.some(c => c.year === tick.year)) ];
-   }, [layout, locale, selectedYears]);
+   // The spine's own years: round ones, those with many chapters or events first (owner rule 2026-12-09).
+   const ticks = useMemo(() => layout.scale.ticks(12, locale, { notable: layout.notable }), [layout, locale]);
    const todayTick = useMemo(() => spineTicks([ layout.time(new Date().getFullYear()) ], 6), [layout]);
-   const fullLabels = useMemo(() => chartLabels(layout, labels, locale, chords, ticks, font), [layout, labels, locale, chords, ticks, font]);
+   const restingLabels = useMemo(() => chartLabels(layout, labels, locale, ticks, font), [layout, labels, locale, ticks, font]);
+   const fullLabels = useMemo(() => chosenLabels(restingLabels, layout, chapter, chords, locale, font), [restingLabels, layout, chapter, chords, locale, font]);
    // On a phone below the full labels' zoom: a short set at 11px on screen for this zoom (review I-8).
    const shortFont = phone && box.w ? Math.ceil(11 * SPIRAL.W / (box.w * view.k)) : 0;
-   const shortLabels = useMemo(() => shortFont ? chartLabels(layout, labels, locale, [], ticks, shortFont, true) : [],
-      [layout, labels, locale, ticks, shortFont]);
+   const shortLabels = useMemo(() => shortFont ? chosenLabels(chartLabels(layout, labels, locale, ticks, shortFont, true), layout, chapter, [], locale, shortFont, true) : [],
+      [layout, labels, locale, ticks, shortFont, chapter]);
    const showText = !phone || (view.k >= LABELS_FROM && !!box.w && font * box.w / SPIRAL.W * view.k >= 11 - 1e-6);
    const labelsToDraw = showText ? fullLabels : shortLabels;
    // A tick across the spine only where a year label is drawn (review n-2); the selected year's in the selection colour.

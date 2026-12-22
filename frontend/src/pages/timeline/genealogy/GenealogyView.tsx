@@ -7,12 +7,10 @@ import { useRoute } from '../../../routing/routes';
 import { useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { txt } from '../../../timeline/format/text';
-import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { EntrySelection, SelectionSheet } from '../../../timeline/ui/SelectionSheet';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
-import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { GenealogyFilters, GenealogyPanels, PersonSearch, usePersonChoices } from './GenealogyPanels';
@@ -102,12 +100,11 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
             </select>
             <PersonSearch choices={choices} select={select} />
             <span>{line ? t('timeline.genealogy.lineNote.line', { title: txt(line.title, locale) }) : t(`timeline.genealogy.lineNote.${highlight}`)}</span>
-            {line && <><ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} /></>}
          </div>
          <TreeCanvas layout={layout} selected={selected} name={name} summary={summary} select={pick} toggleRun={toggleRun} viewportRef={viewport}
             highlight={line ? 'both' : highlight} />
       </div>
-      <GenealogyPanels store={store} people={people} person={person} params={params} counts={counts} select={select} />
+      <GenealogyPanels store={store} people={people} person={person} params={params} counts={counts} select={select} line={line} />
       </div>
       <SelectionSheet open={narrow && sheet} onClose={() => setSheet(false)} title={name} returnFocus={viewport}>
          <EntrySelection store={store} entry={{ kind: 'person', row: person }} params={params}

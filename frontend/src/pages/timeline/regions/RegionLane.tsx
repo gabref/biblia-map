@@ -25,7 +25,7 @@ interface Props {
    family: FamilyLayout; scale: TimeScale; store: TimelineStore; span: number;
    /** The drawing's width in viewBox units: VIEW_WIDTH, or the box's own width where that is narrower (font-aware layout). */
    viewWidth: number;
-   selected: string | null; openCard(item: RegionCard, anchor: CardAnchor): void; onSelect(id: string): void; onToggle(id: string): void;
+   openCard(item: RegionCard, anchor: CardAnchor): void; onSelect(id: string): void; onToggle(id: string): void;
    /** Scroll mode (under 900px): lane names and their toggles are sticky HTML labels, event taps open the sheet. */
    narrow: boolean;
    /** Whether clicking a person opens the page’s selection sheet, independently of chart scroll mode. */
@@ -35,7 +35,7 @@ interface Props {
    onEvents(ids: string[]): void;
    /** A chapter dot picked by a tap (narrow, or a touch at any width): the sheet names the chapter and its writers (R-3). */
    onChapter(id: string): void;
-   /** The shared year axis (`regionTicks`), the same for every lane and the cursor strip. */
+   /** The shared year axis (`regionTicks`, `selectTicks`), the same for every lane and the cursor strip. */
    ticks: readonly Tick[];
    /** The cursor year (live pointer samples through the source, else `year`): who is alive then lights up (R2-6). */
    yearSource: RegionYearSource; yearKey: string; year: number;
@@ -87,11 +87,11 @@ export const RegionLane = memo(function RegionLane(props: Props): React.ReactEle
    </div>;
 });
 
-function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect, onToggle, narrow, pageNarrow, touch, onEvents, onChapter, ticks: axisTicks,
+function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle, narrow, pageNarrow, touch, onEvents, onChapter, ticks,
    yearSource, yearKey, year, viewWidth }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const ref = useRef<HTMLDivElement>(null);
-   const { height, rows } = family;
+   const { height, rows, selected } = family;
    const region = txt(family.region.name, locale);
    const dots = chapterDotSize(span);
    const { isTouchClick, ...pointer } = useChartPointer();
@@ -129,8 +129,8 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
       e.stopPropagation();
       if (!id) return;
       if (!pageNarrow && !tap && mark && !mark.label) {
-         openCard({ id, name: txt(mark.person.name, locale), body: <BarCard mark={mark} /> },
-            markAnchor(e.currentTarget.querySelector('.regions-bar') ?? e.currentTarget));
+         // Beside the whole mark: the click also writes the name by the bar.
+         openCard({ id, name: txt(mark.person.name, locale), body: <BarCard mark={mark} /> }, markAnchor(e.currentTarget));
       }
       onSelect(id);
    }
@@ -156,40 +156,27 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
       if (!isTouchClick(e)) openCard(item, markAnchor(e.currentTarget));
    }
    const actions = useCommittedRef({ pick, tapChapter, onToggle, pickGroup });
-   // Gridlines only where a major tick is labelled (R-1); the selected year's line is the selection colour.
-   const ticks = useMemo(() => axisTicks.filter(tick => tick.label && !tick.minor), [axisTicks]);
-   const drawing = useMemo(() =>
-      <svg className="regions-drawing" viewBox={`0 0 ${viewWidth} ${height}`} role="img"
-         aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
-         {/* A top-level lane is a band, a child lane shows the well; a rule closes every lane (R2-25). */}
-         {rows.map(row => <g key={row.lane.region.id}>
-            <rect x={0} y={row.y} width={viewWidth} height={row.height} fill={row.lane.region.parent ? 'transparent' : 'var(--surface-hover)'} />
-            <line x1={0} x2={viewWidth} y1={row.y + row.height - 0.5} y2={row.y + row.height - 0.5} stroke="var(--line)" />
-         </g>)}
-         <line x1={GUTTER} x2={GUTTER} y1={family.top ? 0 : family.header} y2={height} stroke="var(--line-strong)" />
-         {rows.map(row => {
-            const { lane, strip, y, kings } = row;
-            const left = lane.region.parent ? 34 : 22;
-            // The short name, cut at the gutter (R2-10); the full name stays in the title and the lane's aria-label.
-            const name = txt(lane.region.name, locale), shown = fitText(txt(lane.region.short ?? lane.region.name, locale), GUTTER - left - 6, 11, lane.region.parent ? 500 : 700);
-            return <g key={lane.region.id}>
-               <text className={cx('regions-lane-name', lane.region.parent && 'regions-lane-child')} x={left} y={y + 16}
-                  fontWeight={lane.region.parent ? 500 : 700}>{shown !== name && <title>{name}</title>}{shown}</text>
-               {strip && <text x={left} y={y + 30} className="regions-hit"
-                  onClick={e => { e.stopPropagation(); actions.current.onToggle(lane.region.id); }}>
-                  {t('timeline.regions.stripSummary', { people: strip.people, events: strip.events })}
-               </text>}
-               {!!kings.length && kingsLabels(row).map((office, i) => <text key={i} className="regions-kings-label"
-                  x={GUTTER - 8} y={kings[0].y + 4 + i * 12} textAnchor="end">{fitText(office, GUTTER - 14)}</text>)}
-            </g>;
-         })}
-         <WindowTrack width={viewWidth} start={GUTTER} end={scale.mainEnd}>
-         {ticks.map(tick => <g key={tick.zone + tick.year} pointerEvents="none">
-            <line x1={tick.x} x2={tick.x} y1={family.top ? 0 : family.header - 4} y2={height}
-               stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--viz-grid)'} strokeOpacity={tick.kind === 'selected' ? 0.55 : 1} />
-         </g>)}
+   // The marks do not take the ticks: selected years redraw the lines behind them, not a lane without the person.
+   const marks = useMemo(() => <>
          {rows.map(row => {
             const { lane, strip } = row;
+            const kings = row.kings.map((king, i) => {
+               const active = selected === king.person.id, mid = (king.x1 + king.x2) / 2;
+               return <g key={king.person.id + ':' + king.index} className="regions-hit regions-king" data-person={king.person.id} data-lo={king.bounds.lo} data-hi={king.bounds.hi}
+                  data-selected={active || undefined} onClick={e => actions.current.pick(e, king.person.id, king)}>
+                  {/* The native title stays on named bars, which do not open a card. */}
+                  {king.label && <title>{txt(king.person.name, locale)} · {regionDate(king.period.when, locale)}</title>}
+                  <rect className="regions-bar" x={king.x1} y={king.y - 7} width={Math.max(1.5, king.x2 - king.x1 - 1)} height={14}
+                     fill={active ? 'var(--select)' : i % 2 ? 'color-mix(in oklab, var(--canon-history) 62%, var(--bg-sunken))' : 'var(--canon-history)'}
+                     stroke={active ? 'var(--ink)' : undefined} strokeWidth={active ? 1.2 : undefined} />
+                  {/* A name below the row hangs from its bar on a thin leader (R2-16). */}
+                  {king.label && !king.inside && <line x1={mid} x2={mid} y1={king.y + 7} y2={king.labelY - 9} stroke="var(--ink-3)" strokeOpacity={0.6} />}
+                  {king.label && <text x={king.labelX} y={king.labelY} textAnchor={king.inside ? 'start' : 'middle'}
+                     className={cx(king.inside ? 'regions-in-bar' : 'regions-name', active && 'regions-selected-king')}>{king.label}</text>}
+               </g>;
+            });
+            // A name added by the selection goes over the leaders of the kings after it (with none, the last king stays last).
+            kings.push(...kings.splice(row.kings.findIndex(king => king.added), 1));
             return <g key={lane.region.id}>
                {strip && <g className="regions-hit" data-strip={lane.region.id} onClick={e => {
                   e.stopPropagation();
@@ -202,7 +189,7 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
                      return intensity !== null && <rect key={cell.x} x={cell.x} y={row.y + 6} height={22} pointerEvents="none"
                         width={Math.min(8, scale.mainEnd - cell.x) - 0.5} fill="var(--accent)" fillOpacity={intensity} />;
                   })}
-                  {strip.underlines.map(({ x1, x2 }, i) => <rect key={i} x={x1} y={row.y + 25} width={Math.max(2, x2 - x1)} height={3} fill="var(--select)" pointerEvents="none" />)}
+                  {row.underlines?.map(({ x1, x2 }, i) => <rect key={i} x={x1} y={row.y + 25} width={Math.max(2, x2 - x1)} height={3} fill="var(--select)" pointerEvents="none" />)}
                </g>}
                {row.groups.map(({ group, x1, x2, y, label }) => {
                   const color = group.scope === 'world' ? 'var(--canon-revelation)' : 'var(--canon-history)';
@@ -231,54 +218,42 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
                      {dots.numbered && <text className="regions-number" x={x} y={y + 3} textAnchor="middle">{chapter.chapter}</text>}
                   </g>;
                })}
-               {row.kings.map((king, i) => {
-                  const active = selected === king.person.id, mid = (king.x1 + king.x2) / 2;
-                  return <g key={king.person.id + ':' + king.index} className="regions-hit regions-king" data-person={king.person.id} data-lo={king.bounds.lo} data-hi={king.bounds.hi}
-                     data-selected={active || undefined} onClick={e => actions.current.pick(e, king.person.id, king)}>
-                     {/* The native title stays on named bars, which do not open a card. */}
-                     {king.label && <title>{txt(king.person.name, locale)} · {regionDate(king.period.when, locale)}</title>}
-                     <rect className="regions-bar" x={king.x1} y={king.y - 7} width={Math.max(1.5, king.x2 - king.x1 - 1)} height={14}
-                        fill={active ? 'var(--select)' : i % 2 ? 'color-mix(in oklab, var(--canon-history) 62%, var(--bg-sunken))' : 'var(--canon-history)'}
-                        stroke={active ? 'var(--ink)' : undefined} strokeWidth={active ? 1.2 : undefined} />
-                     {/* A name below the row hangs from its bar on a thin leader (R2-16). */}
-                     {king.label && !king.inside && <line x1={mid} x2={mid} y1={king.y + 7} y2={king.labelY - 9} stroke="var(--ink-3)" strokeOpacity={0.6} />}
-                     {king.label && <text x={king.labelX} y={king.labelY} textAnchor={king.inside ? 'start' : 'middle'}
-                        className={cx(king.inside ? 'regions-in-bar' : 'regions-name', active && 'regions-selected-king')}>{king.label}</text>}
-                  </g>;
-               })}
+               {kings}
+               {row.events.map(({ event, x, y, label }) => <g key={event.id}>
+                  <path data-event-diamond={event.id} d={`M${x} ${y - 3.4}l3.4 3.4 -3.4 3.4 -3.4 -3.4z`} fill={paletteVar(event.color)} />
+                  {label && <text x={x + 7} y={y + 4} className="regions-soft">{label}</text>}
+               </g>)}
+               {/* After the events: a selected name may lie over them. */}
                {row.periods.map(p => {
                   const active = selected === p.person.id, shape = barShape(p.period.role);
                   const color = active ? 'var(--select)' : paletteVar(p.person.color);
                   // The selected bar is full ink and thicker, whatever its shape (R2-8).
                   const height = active ? 7 : shape === 'solid' ? 6 : shape === 'hollow' ? 4.8 : 1.8;
-                  const x2 = Math.max(p.x1 + 3, p.x2), above = p.labelY < p.y;
-                  const labelEnd = p.label ? p.labelX + textWidth(p.label, 11, active ? 700 : 500) : x2;
-                  const hitTop = above ? p.labelY - 10 : p.y - 6;
+                  // An added name has its plate as target: one box around both would lie over names between them.
+                  const labelled = !!p.label && !p.added;
+                  const x2 = Math.max(p.x1 + 3, p.x2), left = labelled ? Math.min(p.x1, p.labelX) : p.x1, width = textWidth(p.label, 11, 700);
+                  const hitTop = labelled && p.labelY < p.y ? p.labelY - 10 : p.y - 6;
                   return <g key={p.person.id + ':' + p.index} onClick={e => actions.current.pick(e, p.person.id, p)} className="regions-hit regions-period"
                      data-lo={p.bounds.lo} data-hi={p.bounds.hi} data-selected={active || undefined} style={{ '--bar': color } as React.CSSProperties}>
                      {p.label && <title>{txt(p.person.name, locale)} · {regionDate(p.period.when, locale)}</title>}
                      <g className="regions-bar"><LifeBar x1={p.x1} x2={x2} y={p.y} height={height}
                         color={color} hollow={shape === 'hollow' && !active} bornKnown={!fadesStart(p)} diedKnown={!fadesEnd(p)} /></g>
+                     {p.added && <rect className="regions-plate" x={p.labelX - 2} y={p.labelY - 9} width={width + 4} height={11} />}
                      {/* The hit box covers the bar and its name, and washes on hover (R2-18). */}
-                     <rect className="regions-row-hit" x={Math.min(p.x1, p.labelX) - 2} y={hitTop}
-                        width={Math.max(x2, labelEnd) + 3 - Math.min(p.x1, p.labelX) + 2} height={p.y + 6 - hitTop} fill="transparent" />
+                     <rect className="regions-row-hit" x={left - 2} y={hitTop}
+                        width={Math.max(x2, labelled ? p.labelX + width : 0) + 5 - left} height={(labelled ? Math.max(p.y, p.labelY - 4) : p.y) + 6 - hitTop} fill="transparent" />
                      {p.label && <text className="regions-name" x={p.labelX} y={p.labelY} fontWeight={active ? 700 : 500}>{p.label}</text>}
                   </g>;
                })}
-               {row.events.map(({ event, x, y, label }) => <g key={event.id}>
-                  <path data-event-diamond={event.id} d={`M${x} ${y - 3.4}l3.4 3.4 -3.4 3.4 -3.4 -3.4z`} fill={paletteVar(event.color)} />
-                  {label && <text x={x + 7} y={y + 4} className="regions-soft">{label}</text>}
-               </g>)}
             </g>;
          })}
-         {family.connections.map((c, i) => {
+         {family.connections.map(c => {
             const mid = (c.fromX + c.toX) / 2, active = c.person.id === selected;
-            return <path key={i} d={`M${c.fromX} ${c.fromY} C${mid} ${c.fromY} ${mid} ${c.toY} ${c.toX} ${c.toY}`}
+            return <path key={c.person.id + ':' + c.index} d={`M${c.fromX} ${c.fromY} C${mid} ${c.fromY} ${mid} ${c.toY} ${c.toX} ${c.toY}`}
                fill="none" pointerEvents="none" stroke={active ? 'var(--select)' : paletteVar(c.person.color)} strokeDasharray="2 2"
                strokeOpacity={active ? 1 : 0.6} strokeWidth={active ? 1.4 : 1} />;
          })}
-         </WindowTrack>
-      </svg>, [family, scale, store, span, selected, locale, t, actions, ticks, narrow, touch]);
+      </>, [family, scale, store, span, locale, t, actions, narrow, touch]);
    // Who is alive at the cursor year lights up (R2-6): a direct attribute write in the cursor's frame, so the memoised
    // drawing is not rebuilt as the pointer moves. CSS dims the bars and names without `data-live`.
    useLayoutEffect(() => {
@@ -293,9 +268,39 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
       };
       apply();
       return yearSource.subscribe(apply);
-   }, [drawing, yearSource, yearKey, year]);
+   }, [marks, yearSource, yearKey, year]);
    return <div ref={ref} {...pointer}>
-      {drawing}
+      <svg className="regions-drawing" viewBox={`0 0 ${viewWidth} ${height}`} role="img"
+         aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
+         {/* A top-level lane is a band, a child lane shows the well; a rule closes every lane (R2-25). */}
+         {rows.map(row => <g key={row.lane.region.id}>
+            <rect x={0} y={row.y} width={viewWidth} height={row.height} fill={row.lane.region.parent ? 'transparent' : 'var(--surface-hover)'} />
+            <line x1={0} x2={viewWidth} y1={row.y + row.height - 0.5} y2={row.y + row.height - 0.5} stroke="var(--line)" />
+         </g>)}
+         <line x1={GUTTER} x2={GUTTER} y1={family.top ? 0 : family.header} y2={height} stroke="var(--line-strong)" />
+         {rows.map(row => {
+            const { lane, strip, y, kings } = row;
+            const left = lane.region.parent ? 34 : 22;
+            // The short name, cut at the gutter (R2-10); the full name stays in the title and the lane's aria-label.
+            const name = txt(lane.region.name, locale), shown = fitText(txt(lane.region.short ?? lane.region.name, locale), GUTTER - left - 6, 11, lane.region.parent ? 500 : 700);
+            return <g key={lane.region.id}>
+               <text className={cx('regions-lane-name', lane.region.parent && 'regions-lane-child')} x={left} y={y + 16}
+                  fontWeight={lane.region.parent ? 500 : 700}>{shown !== name && <title>{name}</title>}{shown}</text>
+               {strip && <text x={left} y={y + 30} className="regions-hit"
+                  onClick={e => { e.stopPropagation(); actions.current.onToggle(lane.region.id); }}>
+                  {t('timeline.regions.stripSummary', { people: strip.people, events: strip.events })}
+               </text>}
+               {!!kings.length && kingsLabels(row).map((office, i) => <text key={i} className="regions-kings-label"
+                  x={GUTTER - 8} y={kings[0].y + 4 + i * 12} textAnchor="end">{fitText(office, GUTTER - 14)}</text>)}
+            </g>;
+         })}
+         <WindowTrack width={viewWidth} start={GUTTER} end={scale.mainEnd}>
+            {/* Gridlines only where the axis at rest has a label (R-1), and at every selected year, in the selection colour. */}
+            {ticks.map(tick => <line key={tick.zone + tick.year} pointerEvents="none" x1={tick.x} x2={tick.x} y1={family.top ? 0 : family.header - 4} y2={height}
+               stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--viz-grid)'} strokeOpacity={tick.kind === 'selected' ? 0.55 : 1} />)}
+            {marks}
+         </WindowTrack>
+      </svg>
       {narrow ? <div className="tl-lane-labels">{rows.map(({ lane, strip, y, height: rowHeight }) => {
          const name = txt(lane.region.name, locale), short = txt(lane.region.short ?? lane.region.name, locale);
          // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden.
@@ -327,7 +332,12 @@ function LaneDrawing({ family, scale, store, span, selected, openCard, onSelect,
             onClick={e => {
                e.stopPropagation();
                const tap = isTouchClick(e);
-               if (narrow || tap) { onEvents(eventsAt(e, event.id)); return; }
+               if (narrow || tap) {
+                  // The 44px targets reach over a selected name beside the events: a tap on it stays the person's.
+                  if (selected && e.detail && document.elementsFromPoint?.(e.clientX, e.clientY).some(el => el.closest('g[data-selected]'))) onSelect(selected);
+                  else onEvents(eventsAt(e, event.id));
+                  return;
+               }
                if (label !== name) {
                   const body = <><strong>{name}</strong>
                      <ReviewMark review={event.review} /><UnverifiedLinksNote count={event.unverifiedLinks} /></>;

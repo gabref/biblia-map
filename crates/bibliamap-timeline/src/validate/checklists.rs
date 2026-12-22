@@ -1,7 +1,7 @@
 use super::{At, Checker, Parsed, is_kebab_case};
 use crate::{
    bible_ref::parse_ref,
-   checklist::csv,
+   checklist::{self, csv},
    index::{Index, Resolved},
 };
 use std::collections::{BTreeMap, BTreeSet};
@@ -51,11 +51,10 @@ pub(super) fn check_checklists(checker: &mut Checker, parsed: &Parsed, index: &I
             checker.error(at, "`needs_check` is `yes` or empty");
          }
          let entry = &row.entry;
-         let target = if entry.is_empty() { id } else { entry };
-         let resolved = index.resolve_ref(target);
+         let resolved = checklist::covered(name, row, index);
          let linked_id = match &resolved {
             Resolved::Entry { id, .. } => Some(id.as_str()),
-            Resolved::Article { .. } => Some(target),
+            Resolved::Article { .. } => Some(entry.as_str()),
             _ => None,
          };
          if let Some(linked_id) = linked_id {

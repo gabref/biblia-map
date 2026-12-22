@@ -7,6 +7,7 @@ import { textWidth } from '../../../timeline/scale/packing';
 import { hitsBox, sharesTrack, type Box, type Span } from './treeTracks';
 import { descendsFrom, drawTree } from './treeDrawing';
 import { fitZoom, limitOffset, openView, OPEN_REACH, treeLayout, type TreeNode } from './treeLayout';
+import { nameInTree } from './treeNames';
 
 type CpuTime = { user: number; system: number };
 const { process: runtime, console: output } = globalThis as unknown as {
@@ -677,3 +678,74 @@ it('keeps a label that makes room for its arrow inside the box, however the tree
       expect(drawMeasured(view, true).stubs.filter(s => s.label.top < top || s.label.bottom > bottom).map(s => `${dy} ${s.label.name}`)).toEqual([]);
    }
 }, 60_000);
+
+// What each person on a drawing reads as, beside their dot or on a stub of their own (without its arrow).
+const readings = ({ labels, stubs }: ReturnType<typeof drawTree>) => [...labels.entries(),
+   ...stubs.filter(s => !s.group || s.group.peers.length === 1).map(s => [s.peer.id, s.label] as const)]
+   .map(([id, { name, note }]) => ({ id, text: name.replace(/^(= |[←→↑↓↖-↙] )| [←→↑↓↖-↙]$/g, '') + (note ? ' ' + note.name : '') }));
+const readingsOf = (drawing: ReturnType<typeof drawTree>, ids: string[]) =>
+   Object.fromEntries(readings(drawing).filter(r => ids.includes(r.id)).map(r => [r.id, r.text]));
+
+it.each([
+   // Full names that differ, both drawn in the short form.
+   ['david', false, 'en', { 'eleazar-son-of-aaron': 'Eleazar', 'eleazar-son-of-mahli': 'Eleazar (who had no sons)' }],
+   ['david', false, 'it', { 'eleazar-son-of-aaron': 'Eleazaro', 'eleazar-son-of-mahli': 'Eleazaro (senza figli maschi)' }],
+   ['abijah-wife-of-hezron', false, 'en', { 'abijah-wife-of-hezron': 'Abijah', 'abijah-son-of-rehoboam': 'Abijah (king of Judah)' }],
+   ['abijah-wife-of-hezron', false, 'it', { 'abijah-wife-of-hezron': 'Abia', 'abijah-son-of-rehoboam': 'Abia (re di Giuda)' }],
+   // The same full name in the data.
+   ['jehoiachin', true, 'en', { 'zedekiah': 'Zedekiah (son of Josiah)', 'zedekiah-son-of-jeconiah': 'Zedekiah' }],
+   ['jehoiachin', true, 'it', { 'zedekiah': 'Sedechia (figlio di Giosia)', 'zedekiah-son-of-jeconiah': 'Sedechia' }],
+   ['jehoiachin', false, 'it', { 'zedekiah': 'Sedechia (figlio di Giosia)', 'zedekiah-son-of-jeconiah': 'Sedechia' }],
+   ['mahli-son-of-merari', false, 'en', { 'eleazar-son-of-aaron': 'Eleazar (son of Aaron)' }],
+   // A relative outside the box, on a stub.
+   ['eldaah', false, 'en', { 'ahaziah-king-of-israel': 'Ahaziah', 'ahaziah-king-of-judah': 'Ahaziah (son of Jehoram)' }],
+   ['eldaah', false, 'it', { 'ahaziah-king-of-israel': 'Acazia', 'ahaziah-king-of-judah': 'Acazia (figlio di Ieoram)' }],
+] as const)('draws two people of one name so that they read differently (%s, phone %s, %s)', (selected, phone, locale, texts) => {
+   const view = phoneView(selected, 0, 0, phone ? PHONE_BOX : DESKTOP_BOX, locale), { k, layout, byId } = view, drawing = drawMeasured(view, phone);
+   expect(readingsOf(drawing, Object.keys(texts))).toEqual(texts);
+   for (const { id, text } of readings(drawing)) expect(nameInTree(layout, byId.get(id)!, locale)).toContain(text);
+   // A second line keeps clear of all other text, its own name included, and of the lines (2px in, as names do).
+   const boxes = [...drawing.labels.values(), ...drawing.stubs.map(s => s.label)].flatMap(label => label.note ? [label, label.note] : [label]);
+   for (const { note } of boxes) if (note) {
+      expect(boxes.filter(b => b !== note && b.left < note.right && b.right > note.left && b.top < note.bottom && b.bottom > note.top)).toEqual([]);
+      expect(linesNear(drawing, note, k, -2)).toEqual([]);
+   }
+   // It stands under the middle of its name, nearer its own dot than any other.
+   for (const [id, { left, right, note }] of drawing.labels) if (note) {
+      const gap = ({ x, y }: TreeNode) => Math.hypot(Math.max(0, note.left - x, x - note.right), Math.max(0, note.top - y, y - note.bottom));
+      expect(layout.nodes.filter(n => gap(n) < gap(byId.get(id)!) - 0.01).map(n => n.id), note.name).toEqual([]);
+      expect(note.left < (left + right) / 2 && note.right > (left + right) / 2, note.name).toBe(true);
+   }
+});
+
+it('tells Esau’s two wives called Basemath apart at 64%, where a second line as small as the names still fits', () => {
+   const { labels } = drawMeasured(phoneView('esau', 2, 0, DESKTOP_BOX), false);
+   expect(['basemath-daughter-of-elon', 'basemath-daughter-of-ishmael'].map(id => labels.get(id)?.note?.name)).toEqual(['(daughter of Elon)', undefined]);
+});
+
+// Two invented cousins of one name, side by side: of one only the mother is recorded, and no sex. The other is
+// selected. The box is one row high and ends beside them, or has room all round.
+function cousins(locale: 'en' | 'it', room: boolean) {
+   const base = everyone.get('david')!, links = (ids: string[]) => ids.map(person => ({ ...base.parents[0], person }));
+   const family: Record<string, [string, Person['sex'], ...string[]]> = { old: ['Machir', 'male'], mother: ['Hammolecheth', 'female', 'old'], father: ['Zelophehad', 'male', 'old'],
+      hers: ['Abijah', null, 'mother'], his: ['Abijah', 'male', 'father'] };
+   const people = new Map(Object.entries(family).map(([id, [name, sex, ...parents]]): [string, Person] => [id, { ...base, id, name: { en: name, it: name },
+      short: null, sex, importance: 'major', spouses: [], ancestors: [], descendants: [], parents: links(parents),
+      children: links(Object.keys(family).filter(child => family[child].includes(id, 2))) }]));
+   const layout = treeLayout(people, { selected: 'his', level: 2, highlight: 'anc', line: null, open: new Set(), locale });
+   const byId = new Map(layout.nodes.map(n => [n.id, n])), hers = byId.get('hers')!, his = byId.get('his')!;
+   expect(hers.y).toBe(his.y);
+   const [side, above] = room ? [200, 50] : [60, 14];
+   const box = { left: Math.min(hers.x, his.x) - side, right: Math.max(hers.x, his.x) + side, top: his.y - above, bottom: his.y + above };
+   return { drawn: readingsOf(drawTree(layout, byId, his, locale, box, box, 1, false), ['hers', 'his']),
+      accessible: { hers: nameInTree(layout, hers, locale), his: nameInTree(layout, his, locale) } };
+}
+const COUSINS = [['en', 'child of Hammolecheth', 'son of Zelophehad'], ['it', 'figlio o figlia di Hammolecheth', 'figlio di Zelophehad']] as const;
+
+it.each(COUSINS)('names the mother where only she is recorded, and leaves the selected namesake alone (%s)', (locale, hers) => {
+   expect(cousins(locale, true).drawn).toEqual({ hers: `Abijah (${hers})`, his: 'Abijah' });
+});
+
+it.each(COUSINS)('keeps both names where nothing longer fits, and tells them apart in the accessible names (%s)', (locale, hers, his) => {
+   expect(cousins(locale, false)).toEqual({ drawn: { hers: 'Abijah', his: 'Abijah' }, accessible: { hers: `Abijah (${hers})`, his: `Abijah (${his})` } });
+});

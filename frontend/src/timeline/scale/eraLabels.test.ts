@@ -120,15 +120,6 @@ describe('placeEraLabels', () => {
       expect(placeEraLabels(ce, { locale: 'en' })).toEqual(ce);
    });
 
-   it('`selectedEra`: a selected year names its era, the plain labels in its way give way', () => {
-      const ticks = [ tick(-999, 0), tick(-899, 100), { ...tick(-624, 160, 'selected'), label: bare(-624) }, tick(-599, 220) ];
-      expect(placeEraLabels(ticks, { locale: 'en' })[2].label).toBe(bare(-624));
-      const out = placeEraLabels(ticks, { locale: 'en', selectedEra: true });
-      expect(out[2].label).toBe(full(-624));
-      expect(out[0].label).toBe(full(-999));
-      expectClear(out);
-   });
-
    it('obstacles, C.E. and B.C.E. named elsewhere (the Main view\'s plates)', () => {
       const ticks = [ tick(-999, 0), tick(-499, 100), tick(-199, 200) ];
       // A plate over the first label's era: the first label is left out, the next one names the era.

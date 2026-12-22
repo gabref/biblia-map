@@ -188,6 +188,20 @@ test('the opening box contains both ends of a highlighted line that fits', async
    if (!isMobileProject(testInfo)) expect((await canvas.boundingBox())!.height).toBeLessThan(600);
 });
 
+test('picking a relative while a line is lit moves neither the tree nor the person’s card', async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?line=judah-to-obed');
+   const card = page.locator('.gen-side > .gen-card').first(), line = page.getByRole('heading', { name: /Judah to Obed/ });
+   await expect(line).toBeAttached();
+   const tops = () => page.evaluate(() => [ '.gen-viewport', '.gen-side > .gen-card' ].map(part =>
+      Math.round(document.querySelector(part)!.getBoundingClientRect().top + scrollY)));
+   const before = await tops();
+   await card.getByRole('button', { name: /^Boaz/ }).click();
+   await expect(card.getByRole('heading', { name: 'Boaz' })).toBeAttached();
+   await expect(line).toHaveCount(0); // The pick puts the line out, and its card goes.
+   expect(await tops()).toEqual(before);
+});
+
 test('narrow desktop: the opening box fits between both shell bars', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await page.setViewportSize({ width: 1024, height: 768 });
@@ -1621,6 +1635,28 @@ for (const lang of ['en', 'it']) {
       }
    });
 }
+
+for (const lang of ['en', 'it']) test(`two people of one name read differently on the tree in ${lang}`, async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   // Jehoiachin's tree shows two Zedekiahs: his own son, and Josiah's, the last king.
+   await gotoReady(page, '/timeline/genealogy?sel=jehoiachin&lang=' + lang);
+   await expect(page.locator('.gen-viewport')).not.toHaveAttribute('data-settling');
+   const people = await page.locator('.gen-person:has(text)').evaluateAll(nodes => nodes.map(node => ({
+      title: node.querySelector('title')?.textContent ?? '', drawn: [...node.querySelectorAll('text')].map(text => text.textContent).join('') })));
+   const name = lang === 'it' ? 'Sedechia' : 'Zedekiah', two = people.map(p => p.drawn).filter(drawn => drawn.startsWith(name));
+   expect(two).toHaveLength(2);
+   expect(two).toContainEqual(expect.stringMatching(lang === 'it' ? /^Sedechia \(figlio di (Giosia|Ioiachin)\)$/ : /^Zedekiah \(son of (Josiah|Jehoiachin)\)$/));
+   for (const key of ['title', 'drawn'] as const) expect(new Set(people.map(p => p[key])).size, key).toBe(people.length);
+   // Voice control needs the drawn text within the accessible name (WCAG 2.5.3).
+   expect(people.filter(({ title, drawn }) => !title.includes(drawn))).toEqual([]);
+   // All texts, a name and its own second line too, keep 2px apart.
+   expect(await page.locator('.gen-person text, .gen-stub text').evaluateAll(texts => {
+      const boxes = texts.map(el => ({ text: el.textContent, box: el.getBoundingClientRect() }));
+      return boxes.flatMap(({ text, box: a }, i) => boxes.slice(0, i).filter(({ box: b }) =>
+         Math.hypot(Math.max(0, b.left - a.right, a.left - b.right), Math.max(0, b.top - a.bottom, a.top - b.bottom)) < 2)
+         .map(other => [text, other.text]));
+   })).toEqual([]);
+});
 
 test('Tab into the tree clears the sticky header and reaches a visible marker', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));

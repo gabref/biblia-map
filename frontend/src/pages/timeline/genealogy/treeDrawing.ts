@@ -5,13 +5,18 @@ import { textWidth } from '../../../timeline/scale/packing';
 import { LOCALES, type Locale } from '../../../i18n/locales';
 import type { Person } from '../../../timeline/contract';
 import type { TreeLayout, TreeLink, TreeNode, TreePill } from './treeLayout';
+import { nameInTree, shortName as shortOf } from './treeNames';
 import { groupBy, kinIds, reach } from './treeUtils';
 import { Bands, bends, bounds, clampPosition, hitsBox, inLinkRange, linkBend, linkGaps, linkLength, linkOrder, marriageArc, marriageLines, overlaps, path, point,
    MAX_SPOUSE_ROWS, samplesOf, sharesTrack, type Box, type Point, type Span } from './treeTracks';
 
 export type MeasureName = (text: string, px: number, bold: boolean, italic?: boolean) => { width: number; height: number };
 
-interface Label extends Box { stub?: boolean; name: string; x: number; y: number; anchor: 'start' | 'end' | 'middle'; leader?: string; textLength?: number }
+export interface Label extends Box {
+   stub?: boolean; name: string; x: number; y: number; anchor: 'start' | 'end' | 'middle'; leader?: string; textLength?: number;
+   /** What tells a person from a namesake, in brackets under the name. */
+   note?: Label;
+}
 interface Ink { lit: boolean; dash: string }
 interface Stroke extends Ink {
    id: string; d: string; from: string; to?: string; routed?: boolean; faint?: boolean; preview?: boolean;
@@ -28,11 +33,15 @@ interface Stub {
    /** A stub for several relatives the same way: the text after the arrow, one part per person (the last may be a count). */
    group?: { kind: GroupKind; peers: TreeNode[]; parts: Array<{ text: string; peer: TreeNode }> };
 }
+/** A person's name on the drawing: beside their own dot, or on a stub at the dot (`node`) of a relative. */
+interface Drawn { n: TreeNode; node: TreeNode; rank: number; label: Label; text: string }
 /** Whether `ancestor` is among `id`'s recorded parents or ancestors, however far up (bounded). */
 export function descendsFrom(people: ReadonlyMap<string, Person>, id: string, ancestor: string, limit = 2000): boolean {
    return reach(id, next => kinIds(people.get(next), 'anc'), ancestor, limit).has(ancestor);
 }
 
+const byImportance = ({ person: a }: TreeNode, { person: b }: TreeNode) =>
+   importanceRank[a.importance] - importanceRank[b.importance] || b.importanceScore - a.importanceScore || (a.id < b.id ? -1 : 1);
 const skips = (l: TreeLink) => l.via === 'ancestor' || l.hiddenCount > 0;
 const directDash = (link: TreeLink) => skips(link) ?
    (link.kind === 'legal' ? '1 3' : '5 3') : link.dash;
@@ -112,8 +121,9 @@ export function drawTree(
    const reading = k >= 0.6;
    const mobileType = phone && k > 0.2;
    const font = mobileType ? (k < 0.75 ? 11 : 12) / k : Math.max(12, 8.5 / k);
-   // Narrow mouse views also need readable stubs to replace lines that would cross dots at reading scales.
-   const stubFont = mobileType || reading && k < 1 ? 11 / k : font * 11 / 12;
+   // Narrow mouse views also need readable stubs to replace lines that would cross dots at reading scales. The line
+   // that tells a person from a namesake has this size too, but never more than the name above it.
+   const stubFont = 11 / (phone ? k : Math.min(1, k));
    const manySpouses = target.person.spouses.length > 2;
    const tight = phone && reading && k < 1;
    const declutter = phone && rowH * k < 13.2;
@@ -189,6 +199,7 @@ export function drawTree(
    const parentOfPill = (p: TreePill, id: string) => (p.parents ?? [p.parent]).includes(id);
    const incoming = groupBy(layout.links, l => l.to);
    const labels = new Map<string, Label>();
+   const drawn: Drawn[] = [];
    const labelMetrics = new Map<string, { width: number; height: number }>();
    const moveLabel = (shape: Pick<Label, 'name' | 'right' | 'bottom'>, x: number, y: number, anchor: Label['anchor']): Label => ({
       name: shape.name, x, y, anchor,
@@ -265,9 +276,7 @@ export function drawTree(
       const margin = (!reading ? 0.005 : 4) / k;
       return !someDot(b, nearest + margin, other => other !== n && nameDistance(b, other) < nearest + margin);
    }
-   const bareName = (name: string) => name.replace(/ \([^()]+\)$/, '');
-   const shortIn = (p: TreeNode, language: Locale) => txt(p.person.short, language) || bareName(txt(p.person.name, language));
-   const shortName = (p: TreeNode) => shortIn(p, locale);
+   const shortName = ({ person }: TreeNode) => shortOf(person, locale);
    // Keep a small allowance above 80% for the difference between
    // hinted canvas advances and the browser's shaped SVG glyphs.
    function condense(b: Label) {
@@ -637,13 +646,11 @@ export function drawTree(
       // Keep trying each name on its own row after the extra search runs out
       // of time or hits a run of misses. Priority names get the full search.
       const search = reading || essential || !subpixelRows && overviewMisses < 40 && performance.now() < overviewDeadline;
-      const full = txt(n.person.name, locale), short = txt(n.person.short, locale);
-      const bare = bareName(full);
+      const full = txt(n.person.name, locale), shortest = shortName(n);
       // The short form ("Jehoash" for "Jehoash (king of Judah)") first when no one else in the tree shares it, so a
       // name does not change as the tree is panned.
-      const unique = reading && !!short && short !== full && (byShortName ??= groupBy(nodes, shortName)).get(short)?.length === 1;
-      const variants = full.includes(' (') && full.endsWith(txt(target.person.name, locale) + ')') ? [bare] : unique ? [short, full] : [...new Set([full, short || bare].filter(Boolean))];
-      const shortest = short || bare || full;
+      const unique = reading && !!n.person.short && (byShortName ??= groupBy(nodes, shortName)).get(shortest)?.length === 1;
+      const variants = full.includes(' (') && full.endsWith(txt(target.person.name, locale) + ')') ? [shortest] : unique ? [shortest, full] : [...new Set([full, shortest])];
       const dx = n === target && reading ? Math.max(12, 12 / k) : 11;
       const own = away(n);
       const sides = own ?? nameSides.get(n.id) ?? BOTH_SIDES;
@@ -830,6 +837,7 @@ export function drawTree(
       if (!reading && !essential && isSeen && search) overviewMisses = label ? 0 : overviewMisses + 1;
       if (!label) return;
       labels.set(n.id, label);
+      drawn.push({ n, node: n, rank: n === target ? 2 : Number(n.lit), label, text: label.name });
       names.add(label, label);
       if (!label.leader && nameDistance(label, n) > 12 / k) {
          const stem = nameStem(n, label);
@@ -1025,6 +1033,8 @@ export function drawTree(
       label.textLength = label.right - label.left - 2 / k;
       reserve(stem);
       names.add(label, label);
+      const peers = group?.peers ?? [peer];
+      for (const n of peers) if (label.name.includes(shortName(n))) drawn.push({ n, node, rank: -peers.length, label, text: shortName(n) });
       const id = (link ? 'parent/' : 'spouse/') + node.id + '/' + peer.id;
       stubs.push({ id, label, d: path(stem), stem, node, peer, link, group, lit, tip: stem.at(-1)![1], length: linkLength(node, peer) });
    }
@@ -1170,9 +1180,7 @@ export function drawTree(
       // slot, try the most important first, in a language-independent order.
       const competing = list.length > 1 && list[0].kind === 'children' && list.every(g => g.peers.length === 1);
       if (competing) {
-         list.sort(({ peers: [a] }, { peers: [b] }) =>
-            importanceRank[a.person.importance] - importanceRank[b.person.importance] ||
-            b.person.importanceScore - a.person.importanceScore || (a.id < b.id ? -1 : 1));
+         list.sort(({ peers: [a] }, { peers: [b] }) => byImportance(a, b));
       }
       let keepFirst = false;
       const rest = list.filter(group => {
@@ -1184,7 +1192,7 @@ export function drawTree(
             // the named child. Probe the other spelling without reserving it.
             const { n, peers: [child], links } = group;
             keepFirst = LOCALES.some(language => {
-               const other = shortIn(child, language);
+               const other = shortOf(child.person, language);
                return other !== shortName(child) && !!placeStub(n, child, links.some(l => l.lit), false, undefined, [other]);
             });
          }
@@ -1416,6 +1424,7 @@ export function drawTree(
       forget(route);
       reserve(turn);
    }
+   const bands = [lines, protectedLines, passable];
    // Settle the arrow of a spouse label beside its dot's row, on the side away from the partner, once every line is
    // known. Within 14px of the row a level arrow points sideways past the dot: tilt it over or under. The head must end
    // 1.75px from the middle of any line, which leaves a dark pixel between them, and 6.5px from the box of another
@@ -1428,7 +1437,6 @@ export function drawTree(
       const level = /[←→]$/.test(label.name), dy = level ? Math.sign(offset) : /[↖↗]$/.test(label.name) ? -1 : 1;
       if (!dy || stub.link || stub.group || Math.abs(offset) >= 14 / k || level && dy * (peer.y - node.y) < 0 || /↑|↓/.test(label.name) ||
          (dx < 0 ? label.left + 1 / k < node.x : label.right - 1 / k > node.x)) continue;
-      const bands = [lines, protectedLines, passable];
       // The lines that reach this far into a label's box. Its letters start 3px in: a line among them may stay there,
       // but no other may come more than 1px into the box. When one more is allowed, 2px in counts, before and after.
       const under = (b: Box, depth: number) => {
@@ -1465,6 +1473,38 @@ export function drawTree(
          reserve(stub.stem);
       }
       label.name = label.name.slice(0, -1) + diagonal(dx, dy);
+   }
+   // Two people who read the same: all but the most prominent also get what tells them apart ("Abijah (son of Becher)"),
+   // relatives outside the box first, then other people, the highlighted line and the selection. Everything is drawn by
+   // now and stays as it is. The longer name takes the place of the short one or goes close to the dot, on either side;
+   // else its brackets go on a line of their own, 2px under the short name or over it. Both keep clear of everything and
+   // cross no line that the short name does not cross already. Where nothing fits the short name stays, and the next of
+   // the two tries. (The order does not depend on how the tree is panned. A stub for several people never gives way.)
+   for (const one of drawn.sort((a, b) => a.rank - b.rank || byImportance(b.n, a.n))) {
+      const { n, node, rank, label, text } = one, { left, right, y, bottom, anchor, stub } = label, full = nameInTree(layout, n, locale);
+      if (rank < -1 || full === text || !drawn.some(other => other.n !== n && other.text === text)) continue;
+      names.remove(label);
+      // A line counts from 2px into the new box, and as crossed already from 3px into the old one (its letters).
+      const free = (b: Label, own?: TreeNode) => inBox(b) && !touchesDot(b, own) && freeName(b, true, true) &&
+         !bands.some(band => band.some(b, 0, s => hitsBox(s, b, -2 / k) && !hitsBox(s, label, -3 / k)));
+      let place: Partial<Label> | undefined;
+      for (const x of [label.x, n.x + 7, n.x - 7]) {
+         const b = labelBox(full, x, y, x < n.x ? 'end' : 'start', n.lit);
+         if (!place && !stub && !label.leader && free(b, n) && ownsName(n, b)) place = { textLength: undefined, ...b };
+      }
+      const rest = labelBox(full.slice(text.length + 1), 0, 0, 'start', n.lit, stub ? stubFont : Math.min(font, stubFont), stub);
+      for (const lead of [1, 1.2, -1, -1.2]) for (let i = 0; i < 40 && !place; i++) {
+         const note = { ...moveLabel(rest, (anchor === 'end' ? right - rest.right : left) + (i % 2 ? i : -i) * 2 / k,
+            y + lead * (bottom - y + rest.bottom + 1.2 / k), 'start'), stub };
+         const near = nameDistance(note, node);
+         // Under the middle of the name, not beside it, and nearer the person's dot than any other.
+         if (note.left * 2 < left + right && note.right * 2 > left + right && free(note) &&
+            !someDot(note, near, other => nameDistance(note, other) < near)) place = { note };
+      }
+      if (place) one.text = '';
+      Object.assign(label, place);
+      names.add(label, label);
+      if (label.note) names.add(label.note, label.note);
    }
    // The highlighted line is painted over the others where they cross.
    links.sort((a, b) => Number(a.lit) - Number(b.lit));

@@ -22,6 +22,8 @@
 /* background-color, not background: the shorthand wiped base.css's chevron (review #14). */
 .gen-strip select { flex: 0 1 18rem; min-width: 9rem; max-width: 100%; color: var(--select); background-color: var(--surface); font: 20px var(--font-serif); }
 .gen-strip > span { flex: 1 1 12rem; }
+/* Room for a line's name on two lines, so the tree below stays when the line goes out. */
+@media (max-width: 345px) { .gen-strip > span { min-height: 2lh; } }
 .gen-person-search { position: relative; flex: 0 1 14rem; min-width: 8rem; }
 .gen-person-search input { width: 100%; box-sizing: border-box; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong);
    border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
@@ -86,6 +88,7 @@
 .gen-card { padding: 16px 18px; overflow-wrap: anywhere; }
 .gen-card :is(h2, p), .gen-main > .caption { margin: 0; }
 .gen-card h2 { font-family: var(--font-serif); }
+.gen-card > .tl-review-mark { align-self: start; }
 .gen-card .tl-research-card ~ .tl-research-card > :is(h4 + p, time) { display: none; }
 .gen-dot { display: inline-block; border-radius: 50%; width: .55em; height: .55em; margin-inline-end: 8px; }
 .gen-kin-row small { display: block; }
@@ -97,6 +100,7 @@
 .gen-tie { background: var(--gilt-soft); padding: 8px 10px; border-radius: 8px; }
 .gen-card .tl-passages { margin-top: 0; }
 .gen-card .tl-vrow { grid-template-columns: minmax(0, 1fr); }
+.gen-card .tl-vrow > :is(.tl-vrow-ref, .tl-vrow-links) { grid-column: auto; }
 /* From 900px the hidden generations open under the level chips: a few columns, scrolled when long (G-1). */
 .gen-hidden { margin-top: 8px; }
 .gen-filters .gen-runs { width: min(680px, 100%); }

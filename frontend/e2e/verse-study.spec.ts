@@ -188,7 +188,8 @@ test.describe('verse study', () => {
 
       const map = page.getByRole('region', { name: 'Map', exact: true });
 
-      await expect(map.getByRole('status')).toHaveText(/one step further/, { timeout: 15_000 });
+      // The line in the header: while the books load, a second status over the map says how many are in.
+      await expect(map.locator('.vs-map__head').getByRole('status')).toHaveText(/one step further/, { timeout: 15_000 });
    });
 
    test('filters replace the URL (no new history entry) and survive a reload', async ({ page }, testInfo) => {

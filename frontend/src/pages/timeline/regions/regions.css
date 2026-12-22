@@ -30,6 +30,8 @@
    fill: light-dark(color-mix(in oklab, var(--canon-history) 50%, var(--ink)), color-mix(in oklab, var(--canon-history) 68%, var(--ink)));
 }
 .regions-drawing g[data-selected] > text.regions-name { fill: var(--select); }
+/* Under a selected name with no free room: what it lies on does not show through. */
+.regions-plate { fill: var(--bg-sunken); }
 /* Who is not alive at the cursor year steps back (R2-6, prototype: bars .62 / kings .6, names 46 % colour + ink-3). */
 .regions-drawing g.regions-period:not([data-live]):not([data-selected]) > .regions-bar { opacity: .62; }
 .regions-drawing g.regions-king:not([data-live]):not([data-selected]) > .regions-bar { opacity: .6; }
@@ -78,6 +80,8 @@
 .regions-panel .tl-vrow { grid-template-columns: minmax(0, 1fr); }
 .regions-panel .tl-vrow > :is(.tl-vrow-ref, .tl-vrow-links) { grid-column: auto; }
 .regions-panel .tl-badge { white-space: nowrap; }
+/* An alternative dating is a sentence: on a phone it is wider than the card. */
+.regions-panel :is(dd, .tl-seg) .tl-badge { white-space: normal; }
 .regions-all { flex: 3 1 380px; }
 .regions-panel h2, .regions-panel p { margin: 0; }
 .regions-panel h2 { font-size: 18px; }
@@ -175,12 +179,11 @@
    background: var(--bg-sunken); border-bottom: 1px solid var(--line);
 }
 .regions-axis[data-stuck] { pointer-events: auto; touch-action: pan-y; }
-/* Phones and touch: the flag's 44 px drag handle reaches below the 33 px axis (design review M-3); only x is clipped. */
+/* Phones and touch: the flag's 44 px drag handle reaches below the axis (design review M-3); only x is clipped. */
 .regions-axis[data-bare] { overflow-x: clip; overflow-y: visible; }
 .regions-axis[data-bare] .regions-drawing { overflow: visible; }
 .regions-axis-track { position: relative; }
 .regions-axis .regions-drawing text.regions-tick { fill: var(--regions-soft); }
-.regions-axis .regions-drawing text.regions-tick[data-under-readout] { visibility: hidden; }
 .regions-axis[data-bare] .tl-year-flag .tl-chart-label { display: none; }
 /* Phones (R2-4): the year at the left edge, whatever part of the drawing is in view. */
 .regions-axis > .tl-year-readout {

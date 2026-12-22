@@ -31,9 +31,9 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { addLit, AXIS_FONT, AXIS_TICK_GAP, PLATE_GAP, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX,
+import { addLit, AXIS_FONT, AXIS_TICK_GAP, PLATE_GAP, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX,
    eventItem, eventRows, flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, personItem, pinColors, pixels, restingLabels, selectedAxisYears, splitCurve,
-   visible, type AxisLayout, type AxisTick, type BandName, type EventRow, type LaneItem, type MainLane, type MainWindow, type LaneOffsets, type PeopleRow } from './mainLayout';
+   visible, type AxisLayout, type AxisTick, type BandName, type ChapterLabel, type EventRow, type LaneItem, type MainLane, type MainWindow, type LaneOffsets, type PeopleRow } from './mainLayout';
 import type { MainOptions } from './MainControls';
 import { formatTarget, fulfilmentMatches, referenceMatches, referenceText, type Target } from './whoSpeaks';
 import type { mainPinchDrawing } from './mainPinch';
@@ -543,6 +543,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
    }, [store, store.version, lanes, scale, locale, minor, laneRows, compact, peopleFile.status, eventsFile.status]);
+   /** The same for the lit chapters' own labels, at this zoom: on the axes, beside the marks and under the landings. */
+   // eslint-disable-next-line react-hooks/exhaustive-deps -- a new zoom starts afresh
+   const kept = useMemo(() => ({ axes: [] as AxisLayout[], names: [] as ChapterLabel[], rows: {} as Record<string, number | undefined> }), [scale]);
    const laneLabel = useChartLaneLabel();
    const pills = (['writing', 'prophecies', 'events', 'people', 'world', 'fulfilments'] as const).flatMap(lane => {
       const y = lane === 'writing' ? lanes.has(lane) ? 40 : null : lane === 'prophecies' ? lanes.has(lane) ? 58 : null
@@ -550,8 +553,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       if (y === null) return [];
       return [{ lane, y, ...laneLabel(t(`timeline.main.pill.${lane}`), (rest as Partial<Record<typeof lane, readonly LaneItem[]>>)[lane]?.length, rest.total[lane]) }];
    });
-   // The pins, then the focus: what they add to the chart is placed in this order, so hovering moves nothing of a pinned chapter.
-   const lit = useMemo(() => [...new Set([...pins, focus])].flatMap(id => {
+   // The pins, then the focus, also when it is a pin: what they add to the chart is placed in this order, so hovering moves
+   // nothing of a pinned chapter.
+   const lit = useMemo(() => [...pins.filter(p => p !== focus), focus].flatMap(id => {
       const entry = store.get(id);
       return entry?.kind === 'chapter' ? [entry.row] : [];
    }), [store, pins, focus]);
@@ -639,21 +643,15 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const axisYears = useMemo(() => {
       const words = { until: (date: string) => translate(locale, 'timeline.main.until', { date }),
          from: (date: string) => translate(locale, 'timeline.main.from', { date }) };
-      return restYears.map((rest, axis) => layoutAxis({ rest, items: litYears[axis], scale, locale, words, every: touch, plateRows,
+      return kept.axes = restYears.map((rest, axis) => layoutAxis({ rest, items: litYears[axis], scale, locale, words, every: touch, plateRows, last: kept.axes[axis]?.plates,
          ticks: scale.ticks(30, locale, { minor: true, selected: axisSelection(litYears[axis]).years, notable: notable[axis], deferEra }) }));
-   }, [restYears, litYears, scale, locale, touch, notable, deferEra, plateRows]);
+   }, [kept, restYears, litYears, scale, locale, touch, notable, deferEra, plateRows]);
    const ticks = useMemo(() => axisYears.flatMap(axis => axis.labels), [axisYears]);
    /** Lit curves start under their chapter's writing-year plate (design I-2), not through it. */
-   const curveStart = useMemo(() => {
-      const starts = new Map<string, { box: [number, number]; y: number }>();
-      for (const p of axisYears[0].plates) if (p.chapter && !starts.has(p.chapter)) {
-         starts.set(p.chapter, { box: plateBox(p), y: writingAxis + 22 + p.row * PLATE_ROW_PX });
-      }
-      return (chapter: string, x: number) => {
-         const start = starts.get(chapter);
-         return start && x >= start.box[0] && x <= start.box[1] ? start.y : writingAxis + 3;
-      };
-   }, [axisYears, writingAxis]);
+   function curveStart(chapter: string, x: number) {
+      const plate = axisYears[0].plates.find(p => p.chapter === chapter);
+      return writingAxis + (plate && x >= plate.box[0] && x <= plate.box[1] ? 22 + plate.row * PLATE_ROW_PX : 3);
+   }
    function selectAxis(x: number) {
       const notable = ticks.map(tick => tick.year);
       const dates = [...chapters.flatMap(c => (c.refersTo ?? []).map(r => r.at)), ...store.prophecies().flatMap(p => p.fulfilments.map(f => f.when))];
@@ -771,23 +769,21 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       if (!lanes.has('writing')) return null;
       const boxes = createLabelBoxes(), atRest = createLabelBoxes();
       reserveMarks(marks, writingAxis, atRest);
-      const chapterNames = chapterLabels(lit.flatMap(({ id }) => {
-         const mark = markById.get(id);
-         return mark ? [{ mark, focus: id === focus }] : [];
-      }), writingAxis, W, locale, boxes, marks, widerSquares);
+      kept.names = chapterLabels(lit.flatMap(({ id }) => markById.get(id) ?? []), writingAxis, W, locale, boxes, marks, widerSquares, kept.names);
       return <g pointerEvents="none">
          {bookLabels(marks, !!window, writingAxis, store, locale, atRest).filter(b => boxes.free(...b.box, 3)).map(b =>
             <text key={b.book+'/'+b.x} className="main-book-label" x={b.x} y={b.y} textAnchor="middle" style={{ fill: bookTextColor(b.book),
                fontSize: 'var(--text-2xs)', ...halo }}>{b.label}</text>)}
-         {chapterNames.map(n => <g key={n.id}>
+         {kept.names.map(n => <g key={n.id}>
             {/* A plate, so the name reads over the marks and curves it may cover (design m-2). */}
             <rect x={n.anchor === 'start' ? n.x - 3 : n.x - n.width - 3} y={n.y - 12} width={n.width + 6} height={16} rx={3}
                fill="var(--bg-sunken)" fillOpacity={0.85} />
             <text className="main-chapter-label" data-chapter-label={n.id} x={n.x} y={n.y} textAnchor={n.anchor}
                style={{ fontSize: CHAPTER_LABEL_FONT, fontWeight: 650, fill: 'var(--ink)' }}>{n.label}</text></g>)}
       </g>;
-   }, [lanes, marks, markById, focus, lit, !!window, writingAxis, W, store, locale, widerSquares]);
-   const nameRows = createRowPacker(), modeRows = createRowPacker();
+   }, [lanes, marks, markById, lit, !!window, writingAxis, W, store, locale, widerSquares, kept]);
+   const nameBoxes = createLabelBoxes(), lastRows = kept.rows, modeRows = createRowPacker();
+   kept.rows = {};
    const targetEvents = new Map([...bible.filter(e => e.label).map(e => [e.event.id, offsets.events! + 22 + e.row * 15] as const),
       ...world.filter(e => e.label).map(e => [e.event.id, offsets.world! + 40 + e.row * 13] as const)]);
    let nextDetail = (offsets.fulfilments ?? 0) + 22;
@@ -964,7 +960,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   // Landing and arrow labels draw at the inherited regular weight.
                   const nameWidth = textWidth(nameLabel);
                   const dx = c.outside === 'left' ? scale.mainStart + 2 : Math.max(34, Math.min(W - nameWidth - 5, c.x2 + 5));
-                  const nameRow = showLanding && !eventY && nameLabel ? nameRows.place(dx, dx + nameWidth, 2, 3) : -1;
+                  const nameKey = c.chapter + nameLabel + c.x2;
+                  const nameRow = showLanding && !eventY && nameLabel
+                     ? kept.rows[nameKey] = [lastRows[nameKey] ?? 0, 0, 1].find(row => nameBoxes.fits(dx, row * 14, nameWidth, 1, 3)) : undefined;
                   const modeLabel = c.forward ? mode+' '+direction : direction+' '+mode;
                   const middle = (c.x1 + c.x2)/2, modeWidth = textWidth(modeLabel) + 12;
                   const [head, tail] = c.outside ? splitCurve(c.x1, y1, c.x2, referredAxis - 4, 12) : [null, null];
@@ -976,7 +974,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                      {isFocus && options.arrowLabels && Math.abs(c.x1-c.x2) > modeWidth && modeRows.place(middle-modeWidth/2, middle+modeWidth/2, 1) >= 0 &&
                         <text x={middle} y={(writingAxis+referredAxis)/2} textAnchor="middle">{modeLabel}</text>}
                      {eventY && <path d={`M${c.x2} ${referredAxis+3}V${eventY-7}`} stroke="var(--gilt)" strokeDasharray="1 3" />}
-                     {nameRow >= 0 && <><path d={`M${c.x2} ${referredAxis}L${dx} ${offsets.names+nameRow*14-4}`} stroke={c.color} />
+                     {nameRow !== undefined && <><path d={`M${c.x2} ${referredAxis}L${dx} ${offsets.names+nameRow*14-4}`} stroke={c.color} />
                         <text x={dx} y={offsets.names+nameRow*14}>{nameLabel}</text></>}
                   </g>;
                })}
@@ -1037,7 +1035,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                            : <path key={b.key} className="main-axis-bar" d={`M${b.x1} ${y}H${b.x2}`} stroke="var(--gilt)" strokeWidth={4} />)}
                         {layout.marks.map(m => <path key={m.key} d={`M${m.x} ${y - 5}v10`} stroke={m.color} strokeWidth={1.6} />)}
                         {layout.plates.map(p => {
-                           const ty = axisPlateY(axis, y, p.row), [a, b] = plateBox(p);
+                           const ty = axisPlateY(axis, y, p.row), [a, b] = p.box;
                            return <g key={p.key} className="main-axis-plate" data-axis={axis} data-year={p.year}>
                               <rect x={a} y={ty - 12} width={b - a} height={PLATE_HEIGHT} rx={3} fill="var(--bg-sunken)" stroke={p.color} />
                               <text className="main-axis-year" x={p.x} y={ty} textAnchor={p.anchor}

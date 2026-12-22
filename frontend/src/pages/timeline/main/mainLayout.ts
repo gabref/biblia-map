@@ -370,34 +370,32 @@ export function markRadius({ chapter, cell }: ChapterMark, widerSquares: boolean
 }
 export const CHAPTER_LABEL_FONT = 12;
 export type LabelBoxes = ReturnType<typeof createLabelBoxes>;
+export interface ChapterLabel { id: string; label: string; x: number; y: number; line: number; anchor: 'start' | 'end'; width: number }
 /**
  * The short name beside every lit mark, in the order given (the pins, then the focus): 12px at `x + r + 5`, baseline
  * `y + 4`, on a plate. On the left when the mark is within 80px of the right edge, when an earlier lit mark is within 60px
  * on its right (design m-2), or when the right side is taken; a line higher or lower when both are. An earlier name never
- * depends on a later one, so hovering a chapter leaves the pinned names where they are.
+ * depends on a later one, so hovering a chapter leaves the pinned names where they are; `last`, what this gave before,
+ * keeps them there when an earlier one goes.
  */
-export function chapterLabels(lit: ReadonlyArray<{ mark: ChapterMark; focus: boolean }>, writingAxis: number,
-   viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes(), all: readonly ChapterMark[] = [], widerSquares = false) {
-   return lit.flatMap(({ mark, focus }, i) => {
-      const label = chapterShortName(mark.chapter, locale), width = textWidth(label, CHAPTER_LABEL_FONT, 650);
+export function chapterLabels(lit: readonly ChapterMark[], writingAxis: number,
+   viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes(), all: readonly ChapterMark[] = [], widerSquares = false,
+   last: readonly ChapterLabel[] = []): ChapterLabel[] {
+   return lit.flatMap((mark, i) => {
+      const { id } = mark.chapter, label = chapterShortName(mark.chapter, locale), width = textWidth(label, CHAPTER_LABEL_FONT, 650);
       const y = markY(mark, writingAxis), r = markRadius(mark, widerSquares);
-      const crowded = lit.slice(0, i).some(o => o.mark.x > mark.x && o.mark.x - mark.x <= 60
-         && Math.abs(markY(o.mark, writingAxis) - y) < 20);
+      const crowded = lit.slice(0, i).some(o => o.x > mark.x && o.x - mark.x <= 60 && Math.abs(markY(o, writingAxis) - y) < 20);
       const preferred = mark.x > viewWidth - 80 || crowded ? ['end', 'start'] as const : ['start', 'end'] as const;
       // Any other square under the label's plate (not only a lit one) sends it to the other side first (design n-3).
       const covers = (anchor: 'start' | 'end') => {
          const x0 = anchor === 'start' ? mark.x + r + 2 : mark.x - r - 8 - width, x1 = x0 + width + 6;
-         return all.some(o => o !== mark && o.chapter.id !== mark.chapter.id && o.x + o.cell / 2 > x0 && o.x - o.cell / 2 < x1
+         return all.some(o => o.chapter.id !== id && o.x + o.cell / 2 > x0 && o.x - o.cell / 2 < x1
             && Math.abs(markY(o, writingAxis) - y) < (o.cell + 16) / 2);
       };
       const sides = [...preferred].sort((a, b) => Number(covers(a)) - Number(covers(b)));
-      for (const line of [0, -17, 17]) for (const anchor of sides) {
-         const x = anchor === 'start' ? mark.x + r + 5 : mark.x - r - 5;
-         if (boxes.fits(anchor === 'start' ? x - 3 : x - width - 3, y - 8 + line, width + 6, 16, 1)) {
-            return [{ id: mark.chapter.id, label, x, y: y + 4 + line, anchor, focus, width }];
-         }
-      }
-      return [];
+      return [...last.filter(l => l.id === id), ...[0, -17, 17].flatMap(line => sides.map(anchor => ({ line, anchor })))].map(({ line, anchor }) =>
+         ({ id, label, x: anchor === 'start' ? mark.x + r + 5 : mark.x - r - 5, y: y + 4 + line, line, anchor, width }))
+         .find(({ x, anchor, line }) => boxes.fits(anchor === 'start' ? x - 3 : x - width - 3, y - 8 + line, width + 6, 16, 1)) ?? [];
    });
 }
 /** Reserve every square in `boxes`, so a book name never prints over a mark (m-1). Call before placing book names. */
@@ -537,9 +535,11 @@ export interface AxisItem {
    key: string; chapter: string; color: string; weight: number;
    year?: number; when?: When; x?: number; text?: string;
 }
-/** A label on a plate: a selected year (from the axis ticks) or a span's or a place's own text. */
-export interface Plate {
-   key: string; x: number; anchor: TickAnchor; text: string; row: number; color: string; weight: number;
+/** What a plate says and where: a selected year (from the axis ticks) or a span's or a place's own text. */
+interface PlateText { x: number; anchor: TickAnchor; text: string }
+/** A label on a plate. */
+export interface Plate extends PlateText {
+   key: string; box: [ number, number ]; row: number; color: string; weight: number;
    /** The chapter it belongs to; `year` only on a selected single year. */
    chapter?: string; year?: number;
 }
@@ -572,13 +572,13 @@ export function rangeText(when: When | null, locale: Locale): string {
    }
    return from + '–' + to;
 }
-/** Box of a plate: the label's box with its anchor, widened by the plate's padding. */
-export function plateBox(plate: Pick<Plate, 'x' | 'anchor' | 'text' | 'weight'>): [ number, number ] {
-   const [ lo, hi ] = labelBox({ x: plate.x, anchor: plate.anchor, label: plate.text }, AXIS_FONT, plate.weight);
+/** Box of a plate: the label's box with its anchor, widened by the plate's padding; as wide as the focus's, which is bolder. */
+export function plateBox({ x, anchor, text }: PlateText): [ number, number ] {
+   const [ lo, hi ] = labelBox({ x, anchor, label: text }, AXIS_FONT, 700);
    return [ lo - PLATE_PAD, hi + PLATE_PAD ];
 }
 /** The span's label pieces, anchored at its landing (design I-5). */
-function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWords, weight: number): Array<Pick<Plate, 'x' | 'anchor' | 'text'>> {
+function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWords): PlateText[] {
    const { lo, hi } = whenBounds(when);
    const at = (year: number | null) => year !== null && scale.visible(year, year) ? scale.x(year) : null;
    const x1 = at(lo), x2 = at(hi);
@@ -593,7 +593,7 @@ function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWor
       const from = isSpan(when) && when.from ? formatDated(when.from, locale) : formatYear(lo, locale);
       const to = isSpan(when) && when.to ? formatDated(when.to, locale) : formatYear(hi, locale);
       // Its two ends at its two ends only when both plates fit with a gap between them (code n-1).
-      const room = textWidth(from, AXIS_FONT, weight) + textWidth(to, AXIS_FONT, weight) + 12 + 4 * PLATE_PAD + PLATE_GAP;
+      const room = textWidth(from + to, AXIS_FONT, 700) + 12 + 4 * PLATE_PAD + PLATE_GAP;
       if (x2 - x1 <= SPAN_ENDS_PX || x2 - x1 < room) return [ { x: (x1 + x2) / 2, anchor: 'middle', text } ];
       return [ { x: x1 + 6, anchor: 'start', text: from }, { x: x2 - 6, anchor: 'end', text: to } ];
    }
@@ -610,22 +610,22 @@ function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWor
  * span gives its text up to the span (its mark stays). A label with no free row is left out. Every label sits on a plate.
  *
  * The ordinary labels are the ones at rest (`rest`, from `restingLabels`), less those a row-0 plate covers and those on a
- * selected year or a span's end: a selection changes no other year (owner 2026-12-22). `every`: scroll mode.
+ * selected year or a span's end: a selection changes no other year (owner 2026-12-22). `last`: the plates this gave before;
+ * one that is still there keeps its row. `every`: scroll mode.
  */
-export function layoutAxis({ ticks, items, rest = ticks, scale, locale, words, every, plateRows = SELECTED_ROWS }: {
+export function layoutAxis({ ticks, items, rest = ticks, scale, locale, words, every, plateRows = SELECTED_ROWS, last = [] }: {
    ticks: readonly Tick[]; items: readonly AxisItem[]; rest?: readonly AxisTick[]; scale: TimeScale; locale: Locale; words: SpanWords;
-   every?: boolean; plateRows?: number;
+   every?: boolean; plateRows?: number; last?: readonly Plate[];
 }): AxisLayout {
-   const rows: Array<Array<{ box: [ number, number ]; plate: Plate }>> =
-      Array.from({ length: plateRows }, () => []);
-   const marks: AxisMark[] = [], bars: AxisBar[] = [];
+   const marks: AxisMark[] = [], bars: AxisBar[] = [], plates: Plate[] = [];
    const firstCe = rest.find(tick => tick.zone === 'main' && tick.year > 0 && tick.label)?.x;
    /** The labels at rest that name B.C.E.: a plate over one names the era in its place (review n-7). */
    const named = rest.filter(tick => tick.year <= 0 && tick.label === tickLabel(tick.year, locale, true)).map(tick => labelBox(tick, AXIS_FONT));
    const selectedTick = new Map(ticks.filter(tick => tick.kind === 'selected').map(tick => [ tick.year, tick ]));
    const seen = new Set<number>(), spanEnds = new Set<number>();
+   /** What each item prints; `inside`: the years of a span. */
+   const prints: Array<{ item: AxisItem; pieces: PlateText[]; inside?: (year: number) => boolean }> = [];
    for (const item of items) if (item.year !== undefined) {
-      // Each single year on the lowest row where its plate keeps PLATE_GAP to the others.
       const tick = selectedTick.get(item.year);
       if (!tick || seen.has(item.year)) continue;
       seen.add(item.year);
@@ -633,53 +633,42 @@ export function layoutAxis({ ticks, items, rest = ticks, scale, locale, words, e
       if (!tick.label) continue;
       // A selected year needs its era in scroll mode or near the change of era, where a bare plate is ambiguous.
       const nearBoundary = tick.year > -100 && tick.year <= 0 && firstCe !== undefined && firstCe - tick.x < ERA_EVERY_PX;
-      const plate: Plate = { key: 'y' + tick.year, x: tick.x, anchor: tick.anchor ?? 'middle', text: tick.label, row: 0,
-         color: item.color, weight: item.weight, year: tick.year, chapter: item.chapter };
-      const needsEra = every || nearBoundary || named.some(box => boxesOverlap(plateBox(plate), box, 4));
-      if (needsEra && tick.label === tickLabel(tick.year, locale, false)) plate.text = tickLabel(tick.year, locale, true);
-      const box = plateBox(plate);
-      const row = rows.findIndex(r => !r.some(other => boxesOverlap(box, other.box, PLATE_GAP)));
-      if (row < 0) continue;
-      rows[row].push({ box, plate: { ...plate, row } });
-   } else {
-      let pieces: Array<Pick<Plate, 'x' | 'anchor' | 'text'>> = [];
-      let inside: (year: number) => boolean = () => false;
-      if (item.when) {
-         const bar = pixels(item.when, scale);
-         if (!bar) continue;
-         const { lo, hi } = whenBounds(item.when);
-         const known = (year: number | null) => year !== null && scale.visible(year, year) ? scale.x(year) : null;
-         const end = lo === null ? known(hi) : null, start = hi === null ? known(lo) : null;
-         if (end !== null && end !== undefined) bars.push({ key: item.key, x1: Math.max(bar.x1, end - OPEN_BAR_PX), x2: end, color: item.color, fade: 'left' });
-         else if (start !== null && start !== undefined) bars.push({ key: item.key, x1: start, x2: Math.min(bar.x2, start + OPEN_BAR_PX), color: item.color, fade: 'right' });
-         else if (lo !== null && hi !== null) bars.push({ key: item.key, x1: bar.x1, x2: bar.x2, color: item.color });
-         for (const year of [ lo, hi ]) if (year !== null && scale.visible(year, year)) {
-            marks.push({ key: item.key + '@' + year, x: scale.x(year)!, color: item.color });
-            spanEnds.add(Math.round(year));
-         }
-         pieces = spanPieces(item.when, scale, locale, words, item.weight);
-         inside = year => (lo === null || year >= Math.round(lo)) && (hi === null || year <= Math.round(hi));
-      } else if (item.x !== undefined && item.text) {
-         marks.push({ key: item.key, x: item.x, color: item.color });
-         pieces = [ { x: item.x, anchor: 'middle', text: item.text } ];
+      const piece: PlateText = { x: tick.x, anchor: tick.anchor ?? 'middle', text: tick.label };
+      const needsEra = every || nearBoundary || named.some(box => boxesOverlap(plateBox(piece), box, 4));
+      if (needsEra && tick.label === tickLabel(tick.year, locale, false)) piece.text = tickLabel(tick.year, locale, true);
+      prints.push({ item, pieces: [ piece ] });
+   } else if (item.when) {
+      const bar = pixels(item.when, scale);
+      if (!bar) continue;
+      const { lo, hi } = whenBounds(item.when);
+      const known = (year: number | null) => year !== null && scale.visible(year, year) ? scale.x(year) : null;
+      const end = lo === null ? known(hi) : null, start = hi === null ? known(lo) : null;
+      if (end !== null && end !== undefined) bars.push({ key: item.key, x1: Math.max(bar.x1, end - OPEN_BAR_PX), x2: end, color: item.color, fade: 'left' });
+      else if (start !== null && start !== undefined) bars.push({ key: item.key, x1: start, x2: Math.min(bar.x2, start + OPEN_BAR_PX), color: item.color, fade: 'right' });
+      else if (lo !== null && hi !== null) bars.push({ key: item.key, x1: bar.x1, x2: bar.x2, color: item.color });
+      for (const year of [ lo, hi ]) if (year !== null && scale.visible(year, year)) {
+         marks.push({ key: item.key + '@' + year, x: scale.x(year)!, color: item.color });
+         spanEnds.add(Math.round(year));
       }
-      if (!pieces.length) continue;
-      // The same range at the same place (a reference and a fulfilment of one chapter) prints once.
-      const printed = rows.flat();
-      if (pieces.every(piece => printed.some(r => r.plate.text === piece.text && Math.abs(r.plate.x - piece.x) < 0.5))) continue;
-      const boxes = pieces.map(piece => plateBox({ ...piece, weight: item.weight }));
-      // A single year of the same chapter inside the span, under its label, gives its text up (its mark stays).
-      for (let row = 0; row < plateRows; row++) rows[row] = rows[row].filter(r => !(r.plate.chapter === item.chapter
-         && r.plate.year !== undefined && inside(r.plate.year) && boxes.some(b => boxesOverlap(b, r.box, 2))));
-      for (let row = 0; row < plateRows; row++) {
-         if (rows[row].some(r => boxes.some(b => boxesOverlap(b, r.box, PLATE_GAP)))) continue;
-         pieces.forEach((piece, i) => rows[row].push({ box: boxes[i], plate: { ...piece, key: 's' + item.key + '/' + i, row,
-            color: item.color, weight: item.weight, chapter: item.chapter } }));
-         break;
-      }
+      prints.push({ item, pieces: spanPieces(item.when, scale, locale, words),
+         inside: year => (lo === null || year >= Math.round(lo)) && (hi === null || year <= Math.round(hi)) });
+   } else if (item.x !== undefined && item.text) {
+      marks.push({ key: item.key, x: item.x, color: item.color });
+      prints.push({ item, pieces: [ { x: item.x, anchor: 'middle', text: item.text } ] });
    }
-   const plates = rows.flatMap(row => row.map(r => r.plate));
-   const labels = backdropLabels(rest, rows[0].map(r => r.box), new Set([ ...spanEnds, ...selectedTick.keys() ]));
+   for (const { item, pieces } of prints) {
+      const { key, year, chapter, color, weight } = item, boxes = pieces.map(plateBox);
+      const printed = (list: readonly Plate[], piece: PlateText) => list.find(p => p.text === piece.text && p.x === piece.x);
+      // The same range at the same place (a reference and a fulfilment of one chapter) prints once, and a single year of the
+      // same chapter inside a span, under its label, gives its text up (its mark stays).
+      if (pieces.every(piece => printed(plates, piece)) || (year !== undefined && prints.some(p => p.item.chapter === chapter && p.inside?.(year)
+         && p.pieces.some(piece => boxesOverlap(plateBox(piece), boxes[0], 2))))) continue;
+      // The row it had last, else the lowest, where it keeps PLATE_GAP to the others.
+      const row = [ printed(last, pieces[0])?.row ?? 0, ...Array(plateRows).keys() ].find(row => row < plateRows
+         && !plates.some(p => p.row === row && boxes.some(box => boxesOverlap(box, p.box, PLATE_GAP))));
+      if (row !== undefined) plates.push(...pieces.map((piece, i) => ({ ...piece, key: key + '/' + i, box: boxes[i], row, color, weight, year, chapter })));
+   }
+   const labels = backdropLabels(rest, plates.filter(p => !p.row).map(p => p.box), new Set([ ...spanEnds, ...selectedTick.keys() ]));
    // A plate that names B.C.E. says it for the label after it (CT n-1), except in scroll mode, where it can be off-screen.
    const said = plates.filter(p => !every && !p.row && namedEras(p.text, locale).bce).map(p => labels.find(t => t.label && t.x > p.x));
    return { plates, marks, bars, labels: labels.map(t => t.year <= 0 && said.includes(t) ? { ...t, label: tickLabel(t.year, locale, false) } : t) };

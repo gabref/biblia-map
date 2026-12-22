@@ -12,6 +12,22 @@ const books = ('Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|
    + '1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|'
    + '1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation').split('|');
 
+// Where the site shows an entry of each kind with its sources; `#entry` starts the page at the entry itself.
+const sourcePages = {
+   person: '/timeline/regions?sel=',
+   event: '/timeline?sel=',
+   group: '/timeline?sel=',
+   chapter: '/timeline?pin=',
+   prophecy: '/timeline/prophecies?sel=',
+   fulfilment: '/timeline/prophecies?sel=',
+   place: '/timeline/map?pick=place:',
+   region: '/timeline/map?pick=region:',
+   territory: '/timeline/map?pick=territory:',
+   journey: '/timeline/map?journey=',
+   lineage: '/timeline/genealogy?line=',
+   article: '/research/',
+};
+
 const content = get('content');
 const listSelect = get('list');
 const search = get('search');
@@ -54,6 +70,15 @@ function message(id, text = '') {
 }
 
 const count = n => n.toLocaleString('en');
+// Search ignores case, accents and the kind of apostrophe.
+const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
+
+/** The Italian name comes first; the English one stands alone where the list has no other. */
+function names({ name }) {
+   const first = name.it ?? name.en;
+   const english = first === name.en ? null : name.en;
+   return { first, english, full: english ? `${first} (${english})` : first };
+}
 
 function title(list) {
    return list[0].toUpperCase() + list.slice(1).replaceAll('-', ' ');
@@ -121,7 +146,8 @@ function row(item, index) {
    box.type = 'checkbox';
    box.checked = status === 'ticked' || status === 'checked';
    box.disabled = item.status !== 'pending' || !item.entry;
-   box.setAttribute('aria-label', item.name.en);
+   const { first, english, full } = names(item);
+   box.setAttribute('aria-label', full);
    li.classList.toggle('research-row--locked', box.disabled);
    if (saving.has(item.entry)) box.setAttribute('aria-disabled', 'true');
    box.addEventListener('change', () => {
@@ -129,9 +155,15 @@ function row(item, index) {
       else void saveTick(item, box.checked);
    });
    toggle.append(box);
-   const name = element('label', item.name.en, 'research-name');
+   const name = element('label', first, 'research-name');
    name.htmlFor = box.id;
-   name.title = item.name.en;
+   name.title = full;
+   if (item.name.it) name.lang = 'it';
+   if (english) {
+      const second = element('span', ` · ${english}`, 'research-name-en');
+      second.lang = 'en';
+      name.append(second);
+   }
    const details = [];
    if (exactEntry !== null && item.entry === exactEntry) details.push(item.entry);
    if (item.firstRef.length) details.push(item.firstRef.map(reference).join('; '));
@@ -150,6 +182,15 @@ function row(item, index) {
    }
    if (item.needsCheck) badges.append(element('span', 'Needs check', 'chip chip--warn'));
    li.append(toggle, name, detail, badges);
+   if (item.entry) {
+      const link = element('a', 'Sources', 'research-link');
+      link.id = `research-link-${index}`;
+      link.href = `${sourcePages[item.entryKind]}${item.entry.replace('article:', '')}${item.entryKind === 'article' ? '' : '#entry'}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `Sources for ${full}`);
+      li.append(link);
+   }
    if (failures.has(item.entry)) {
       const error = element('span', failures.get(item.entry), 'banner banner--error');
       li.append(error);
@@ -159,7 +200,7 @@ function row(item, index) {
 
 function renderRows(append = false) {
    const focused = rows.contains(document.activeElement) ? document.activeElement.id : '';
-   const query = search.value.trim().toLowerCase();
+   const query = plain(search.value.trim());
    const list = lists.get(listSelect.value);
    const matches = (list?.items ?? []).filter(({ item, searchText }) =>
       (!needsCheck.checked || item.needsCheck)
@@ -291,7 +332,7 @@ async function saveTick(item, on) {
       await post('marks', { id, on });
    } catch {
       setTick(id, before);
-      failures.set(id, `Could not save the tick for ${item.name.en}. Try again or reload to sign in.`);
+      failures.set(id, `Could not save the tick for ${names(item).full}. Try again or reload to sign in.`);
       get('tick-announcement').textContent = failures.get(id);
    } finally {
       saving.delete(id);
@@ -372,7 +413,7 @@ async function load() {
                pendingIds.add(item.entry);
                pending.add(item.entry);
             } else if (item.entry && item.status === 'checked') inData.add(item.entry);
-            return { item, index, searchText: `${item.name.en} ${item.entry ?? ''} ${item.id}`.toLowerCase() };
+            return { item, index, searchText: plain(`${item.name.it ?? ''} ${item.name.en} ${item.entry ?? ''} ${item.id}`) };
          });
          lists.set(list.list, { items, counts: list.counts, pending: pendingIds });
       }

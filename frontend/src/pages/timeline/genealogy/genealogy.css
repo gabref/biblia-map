@@ -22,6 +22,7 @@
 /* background-color, not background: the shorthand wiped base.css's chevron (review #14). */
 .gen-strip select { flex: 0 1 18rem; min-width: 9rem; max-width: 100%; color: var(--select); background-color: var(--surface); font: 20px var(--font-serif); }
 .gen-strip > span { flex: 1 1 12rem; }
+.gen-strip > .tl-disclosure:has(> [aria-expanded="true"]) { flex: 1 1 100%; }
 .gen-person-search { position: relative; flex: 0 1 14rem; min-width: 8rem; }
 .gen-person-search input { width: 100%; box-sizing: border-box; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong);
    border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }

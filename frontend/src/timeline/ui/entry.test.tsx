@@ -8,6 +8,7 @@ import type { GroupKind, PersonRole } from '../contract';
 import { chapters } from '../__fixtures__/all/chapters';
 import { span, year } from '../__fixtures__/all/core';
 import { EntryCard } from './EntryCard';
+import { EntrySources } from './EntrySources';
 import { PassagesPanel } from './PassagesPanel';
 import { ResearchCards } from './ResearchCards';
 
@@ -15,6 +16,7 @@ beforeEach(clearTimelineCache);
 afterEach(() => {
    act(() => setLocale('en'));
    vi.restoreAllMocks();
+   vi.unstubAllGlobals();
 });
 
 it('marks pending entries only', () => {
@@ -64,6 +66,63 @@ it('lists a secular reign with its JW alternative alongside other periods', asyn
    expect(screen.getByText('12–24 E.V. · cronologia secolare')).toBeVisible();
    expect(screen.getByText('datazione alternativa · 11–23 E.V. · cronologia TdG')).toBeVisible();
    expect(screen.getByText('25 E.V.')).toBeVisible();
+});
+it('lists every source under what it backs, each once', async () => {
+   const store = await readyStore('all', [ 'core.json', 'people.json' ]);
+   const abraham = store.people().find(p => p.id === 'abraham')!, [ parent ] = abraham.parents, [ period ] = abraham.periods;
+   const source = (cite: string) => ({ cite });
+   const row = { ...abraham, sources: [ source('Own') ],
+      born: { ...year(-2017), sources: [ source('Own'), source('Birth') ] },
+      died: { ...year(-1842), alt: [ { ...year(-1840), sources: [ source('Other dating') ] } ] },
+      periods: [ { ...period, sources: [ source('In Ur'), source('In Ur') ] }, { ...period, sources: [] } ],
+      parents: [ { ...parent, sources: [ source('Father') ] } ],
+      relations: [ { person: 'isaac', kind: 'other' as const, label: null, sources: [ source('Tie') ] } ] } as unknown as typeof abraham;
+   const { container } = render(<EntryCard entry={{ kind: 'person', row }} store={store} params={{}} />);
+   expect(await screen.findByText(/^Special ties:/)).toHaveTextContent('Special ties: Isaac');
+   expect([ ...container.querySelectorAll('.tl-sources') ].map(list => [ list.previousElementSibling!.textContent,
+      ...[ ...list.children ].map(item => item.textContent) ])).toEqual([
+      [ 'Sources', 'Own' ], [ 'Life', 'Birth', 'Other dating' ], [ 'lived', 'In Ur' ],
+      [ expect.stringMatching(/^Child or descendant of /), 'Father' ], [ 'Special ties: Isaac', 'Tie' ],
+   ]);
+});
+it('gives the verses that name an entry without any source', async () => {
+   const store = await readyStore('all', [ 'core.json' ]);
+   const row = { ...store.core().groups[0], when: year(18), sources: [], refs: [ [ 1036002, 1036002 ] ] as Array<[ number, number ]> };
+   const { rerender } = render(<EntryCard entry={{ kind: 'group', row }} store={store} params={{}} />);
+   expect(screen.getByRole('link', { name: 'Genesis 36:2' })).toHaveAttribute('href', '/verse/genesis/36/2');
+   expect(screen.queryByText('No source recorded')).toBeNull();
+   rerender(<EntryCard entry={{ kind: 'group', row: { ...row, refs: [] } }} store={store} params={{}} />);
+   expect(screen.getByText('No source recorded')).toBeVisible();
+});
+it('starts a page opened with #entry at the entry, once, and stays there while the chart above grows', async () => {
+   const store = await readyStore('all', [ 'core.json', 'people.json' ]);
+   const scrolled: Element[] = [];
+   Element.prototype.scrollIntoView = function() { scrolled.push(this); };
+   let grow = () => {};
+   vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: () => void) { grow = callback; }
+      observe() {}
+      disconnect() { grow = () => {}; }
+   });
+   window.history.replaceState(null, '', '/timeline/regions?sel=jeremiah#entry');
+   const page = <section className="tl-card-panel" aria-label="Details">
+      <EntryCard entry={store.get('jeremiah')!} store={store} params={{}} />
+      <EntrySources sources={[ { cite: 'Under a journey' } ]} params={{}} />
+   </section>;
+   const { unmount } = render(page);
+   expect(scrolled).toEqual([ screen.getByRole('region', { name: 'Details' }) ]);
+   expect(screen.getByRole('heading', { name: 'Jeremiah' })).toHaveFocus();
+   expect(screen.getByText('Under a journey')).toBeVisible();
+   expect(window.location.href).toMatch(/\/timeline\/regions\?sel=jeremiah$/);
+   grow();
+   expect(scrolled).toHaveLength(2);
+   // The reader scrolls: from here on the page is theirs.
+   fireEvent.wheel(window);
+   grow();
+   unmount();
+   render(page);
+   expect(scrolled).toHaveLength(2);
+   expect(screen.getByRole('button', { name: 'Sources' })).toHaveAttribute('aria-expanded', 'false');
 });
 it('links sources by url and by verse', async () => {
    const store = await readyStore('all', [ 'core.json', 'chapters.json' ]);

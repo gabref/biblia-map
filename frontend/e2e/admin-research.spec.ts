@@ -207,6 +207,60 @@ test('appends rows across filtered results, keeps filters reachable and clears a
    await expect(page.getByRole('row', { name: /^People/ })).toContainText('<0.1%');
 });
 
+test('puts the Italian name first, finds an entry by either name and links it to its sources', async ({ page }) => {
+   const named = (id: string, en: string, it: string) => ({ ...row(id, id, en), name: { en, it } });
+   const items = [ named('nebuchadnezzar', 'Nebuchadnezzar', 'Nabucodonosor'), named('irad', 'Irad', 'Irad'),
+      named('noah', 'Noah', 'Noè'), named('queen', 'The queen of Egypt', 'La regina d’Egitto'), row('debir', null, 'Debir', 'todo') ];
+   const counts = { entries: 4, entriesChecked: 0, todo: 1 };
+   await install(page, { lists: [{ list: 'people', items, counts }], counts });
+   await page.goto(admin);
+   const rows = page.getByRole('list', { name: 'Entries' }).getByRole('listitem');
+   const names = rows.locator('.research-name');
+   await expect(names).toHaveText([ 'Nabucodonosor · Nebuchadnezzar', 'Irad', 'Noè · Noah', 'La regina d’Egitto · The queen of Egypt', 'Debir' ]);
+   await expect(page.getByRole('checkbox', { name: 'Nabucodonosor (Nebuchadnezzar)' })).toBeEnabled();
+   const link = page.getByRole('link', { name: 'Sources for Nabucodonosor (Nebuchadnezzar)' });
+   await expect(link).toHaveAttribute('href', '/timeline/regions?sel=nebuchadnezzar#entry');
+   await expect(link).toHaveAttribute('target', '_blank');
+   await expect(rows.last().getByRole('link')).toHaveCount(0);
+   const search = page.getByLabel('Search by name or ID');
+   for (const [ query, name ] of [ [ 'nabuco', 'Nabucodonosor' ], [ 'NEBUCHAD', 'Nabucodonosor' ], [ 'noe', 'Noè' ], [ "d'egitto", 'La regina' ] ]) {
+      await search.fill(query);
+      await expect(names).toHaveCount(1);
+      await expect(names).toContainText(name);
+   }
+});
+
+test('each kind of entry opens on the site at its own sources', async ({ page }) => {
+   test.slow();
+   const lists = JSON.parse(await readFile(new URL('../public/generated/timeline/checklists.json', import.meta.url), 'utf8')) as {
+      lists: Array<{ list: string; items: Array<ReturnType<typeof row>> }>;
+   };
+   await install(page, lists as never);
+   await page.goto(admin);
+   const links = new Map<string, string>();
+   for (const { list, items } of lists.lists) {
+      for (const item of items) {
+         if (!item.entry || links.has(item.entryKind)) continue;
+         await page.getByRole('combobox', { name: 'List', exact: true }).selectOption(list);
+         await page.getByLabel('Search by name or ID').fill(item.entry);
+         links.set(item.entryKind, (await page.locator(`[data-entry="${item.entry}"] .research-link`).first().getAttribute('href'))!);
+      }
+   }
+   expect([ ...links.keys() ].sort()).toEqual([ 'article', 'event', 'fulfilment', 'group', 'journey', 'lineage', 'person', 'place', 'prophecy', 'region', 'territory' ]);
+   for (const [ kind, href ] of links) {
+      await test.step(kind, async () => {
+         await page.goto(href);
+         if (kind === 'article') return expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+         // The panel with the sources starts the screen, and the address is clean again.
+         await expect.poll(() => page.evaluate(() => [ ...document.querySelectorAll('.tl-card-panel') ].filter(panel => {
+            const { top } = panel.getBoundingClientRect();
+            return top > -1 && top < 120 && panel.querySelector('.tl-sources, .tl-entry');
+         }).length)).toBe(1);
+         expect(new URL(page.url()).hash).toBe('');
+      });
+   }
+});
+
 test('disables empty downloads and lets the owner remove an unknown tick', async ({ page }) => {
    const server = await install(page);
    server.ids.delete('article:note');

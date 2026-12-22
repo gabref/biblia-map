@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { abbreviateBookNames } from '../../../graph/neighborhood';
 import { useLocale, useT } from '../../../i18n';
 import { AppLink } from '../../../routing/AppLink';
@@ -8,11 +8,13 @@ import type { Prophecy } from '../../../timeline/contract';
 import { useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { formatDated, whenMid } from '../../../timeline/format/dates';
+import { formatDated, whenMid, whenSources } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
+import { newSources } from '../../../timeline/format/sources';
 import { txt } from '../../../timeline/format/text';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { useEntryLanding } from '../../../timeline/ui/entryLanding';
 import { SourceList } from '../../../timeline/ui/SourceList';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
@@ -34,6 +36,8 @@ function ChainPanel({ prophecy, store, params, isolated, onToggle }: {
    prophecy: Prophecy; store: TimelineStore; params: RouteParams; isolated: string | null; onToggle(id: string): void;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const panel = useRef<HTMLElement>(null);
+   useEntryLanding(panel);
    const index = prophecy.fulfilments.findIndex(f => f.id === isolated);
    const item = prophecy.fulfilments[index];
    const mapYear = (item && landingYear(item)) ?? whenMid(prophecy.spoken);
@@ -41,8 +45,9 @@ function ChainPanel({ prophecy, store, params, isolated, onToggle }: {
    const chapter = ch?.kind === 'chapter' ? ch.row : null;
    const name = chapter && chapterName(chapter.id, store, locale);
    const jw = chapter && jwFinderChapterHref(chapter.book, chapter.chapter, { lang: params.lang ?? locale, publicationSymbol: undefined });
-   return <section id="prophecy-selection-details" className="pf-panel pf-detail tl-card-panel" aria-label={t('timeline.prophecies.chain')}>
+   return <section ref={panel} id="prophecy-selection-details" className="pf-panel pf-detail tl-card-panel" aria-label={t('timeline.prophecies.chain')}>
       <h2>{t('timeline.prophecies.chain')}</h2>
+      <p><strong>{txt(prophecy.title, locale)}</strong></p>
       <p className="caption">{index >= 0 ? t('timeline.prophecies.chainNoteSel', { n: index + 1 }) : t('timeline.prophecies.chainNote')}</p>
       <ol className="pf-chain">{prophecy.fulfilments.map(f => {
          const parent = f.extends && store.get(f.extends);
@@ -63,7 +68,9 @@ function ChainPanel({ prophecy, store, params, isolated, onToggle }: {
       })}</ol>
       <dl>
          {chapter && <><dt>{t('timeline.prophecies.chapter')}</dt><dd>{name} · {dateText(chapter.written, locale)}</dd></>}
-         <dt>{t('timeline.entry.sources')}</dt><dd><SourceList sources={prophecy.sources} params={params} /></dd>
+         <dt>{t('timeline.entry.sources')}</dt><dd><SourceList sources={prophecy.sources} params={params} />
+            {prophecy.fulfilments.map(f => <div key={f.id}><p className="caption">{fulfilmentName(f, store, locale)}</p>
+               <SourceList sources={newSources([ ...f.sources, ...whenSources(f.when) ])} params={params} /></div>)}</dd>
       </dl>
       {store.has('research/index.json') && <ResearchCards store={store} id={prophecy.id} params={params} />}
       {chapter && name && <div className="tl-row-links">

@@ -1,5 +1,5 @@
 import { translate, type Locale } from '../../i18n';
-import type { AltDate, Instant, Span, When } from '../contract';
+import type { AltDate, Instant, Source, Span, When } from '../contract';
 
 export function isSpan(when: When | AltDate): when is Span { return 'from' in when; }
 export function whenBounds(when: When | null): { lo: number | null; hi: number | null } {
@@ -74,6 +74,12 @@ export function whenAlternatives(when: When | null): AltDate[] {
    const alternatives = [ ...(when?.alt ?? []) ];
    if (when && isSpan(when)) alternatives.push(...(when.from?.alt ?? []), ...(when.to?.alt ?? []));
    return alternatives;
+}
+/** Every source a date names: its own, those of its two ends and those of its alternatives. */
+export function whenSources(when: When | AltDate | null): Source[] {
+   if (!when) return [];
+   const parts = [ ...(isSpan(when) ? [ when.from, when.to ] : []), ...('alt' in when && when.alt || []) ];
+   return [ ...(when.sources ?? []), ...parts.flatMap(whenSources) ];
 }
 export function edgeKnown(instant: Instant | null): boolean {
    return instant !== null && instant.lo !== null && (instant.q === 'exact' || instant.q === 'circa');

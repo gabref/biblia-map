@@ -10,6 +10,6 @@ export function SourceList({ sources, params }: { sources: readonly Source[]; pa
    return <ul className="tl-sources">{sources.map(({ cite, url, verses }, i) => <li key={i}>
       {url ? <a href={url} target="_blank" rel="noreferrer"><span className="tl-cite">{cite}</span> <span className="tl-host">[{new URL(url).host}]</span></a>
          : !verses?.length && <span className="tl-cite">{cite}</span>}
-      {verses?.[0] && <AppLink href={verseRangeHref(verses[0], params)}>{url ? verseRangeLabel(verses[0], locale) : cite}</AppLink>}
+      {verses?.[0] && <AppLink href={verseRangeHref(verses[0], params)}>{verseRangeLabel(verses[0], locale)}</AppLink>}
    </li>)}</ul>;
 }

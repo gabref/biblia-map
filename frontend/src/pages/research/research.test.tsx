@@ -99,7 +99,7 @@ it('keeps verse links and unlinked citations alongside publication editions', ()
       { cite: 'Jer 25:11-12', verses: [[24025011, 24025012]] },
       { cite: 'it-1 “Chronology”' },
    ]} params={{ ds: 'nwt' }} />);
-   expect(screen.getByRole('link', { name: 'Jer 25:11-12' })).toHaveAttribute('href', '/verse/jeremiah/25/11?ds=nwt');
+   expect(screen.getByRole('link', { name: 'Jeremiah 25:11-12' })).toHaveAttribute('href', '/verse/jeremiah/25/11?ds=nwt');
    expect(screen.getByRole('link', { name: /w11 10\/1 \(Italian\)/ })).toHaveAttribute('hreflang', 'it');
    expect(screen.getByText('it-1 “Chronology”')).toBeVisible();
 });

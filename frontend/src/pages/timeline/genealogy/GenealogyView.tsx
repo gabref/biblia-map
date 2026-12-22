@@ -7,6 +7,7 @@ import { useRoute } from '../../../routing/routes';
 import { useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { txt } from '../../../timeline/format/text';
+import { EntrySources } from '../../../timeline/ui/EntrySources';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { EntrySelection, SelectionSheet } from '../../../timeline/ui/SelectionSheet';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
@@ -95,14 +96,15 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
             line={line} lineages={lineages} selected={selected} select={select} shown={layout.nodes.length} />
       </TimelineFilters>
       <div className="gen-columns"><div className="gen-main">
-         <div className="gen-strip">
+         <div className="gen-strip tl-card-panel">
             {/* Everyone loaded, not only the people shown (review #14): a person filtered out by the level still opens. */}
             <select aria-label={t('timeline.genealogy.selected')} value={selected} onChange={event => select(event.target.value)}>
                {choices.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
             </select>
             <PersonSearch choices={choices} select={select} />
             <span>{line ? t('timeline.genealogy.lineNote.line', { title: txt(line.title, locale) }) : t(`timeline.genealogy.lineNote.${highlight}`)}</span>
-            {line && <><ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} /></>}
+            {line && <><ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} />
+               <EntrySources key={line.id} sources={line.sources} params={params} /></>}
          </div>
          <TreeCanvas layout={layout} selected={selected} name={name} summary={summary} select={pick} toggleRun={toggleRun} viewportRef={viewport}
             highlight={line ? 'both' : highlight} />

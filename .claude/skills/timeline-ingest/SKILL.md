@@ -39,7 +39,8 @@ the submission. Never write a name.
 4. **Write the TOML**: add targets first (place, group, person, event), links second (periods,
    `refersTo`, `people`, fulfilments). Keep the file's order and style; do not reformat or
    reorder entries you are not changing; keep existing comments.
-   When adding a person, write `sex` when the text shows it and `roles` when a role in the
+   When adding a person, write `sex` when the text shows it (when it does not, say so in
+   `notes`) and `roles` when a role in the
    [People vocabulary](../../../docs/timeline/data-model.md#people) applies. Put the main role
    first. Use only roles from that list.
 5. **Handle conflicts** by the rules below — never by replacing.

@@ -659,16 +659,16 @@ id = "ishhod"
 name = { en = "Ishhod", it = "Isod" }
 parents = ["hammolecheth"]
 refs = ["1 Chr 7:18"]
-sources = ["1 Chr 7:18"]
-notes = "1 Chr 7:18: \"she gave birth to Ishhod, Abi-ezer, and Mahlah\". The verse does not show sex; no father is stated. Abi-ezer is already in the data as a son of Gilead (Num 26:30, abi-ezer-son-of-gilead): possibly the same man, see report."
+sources = ["1 Chr 7:18", { cite = "it-1 “Ishhod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002212" }]
+notes = "1 Chr 7:18: \"she gave birth to Ishhod, Abi-ezer, and Mahlah\". The verse does not show sex; no father is stated. Abi-ezer is already in the data as a son of Gilead (Num 26:30, abi-ezer-son-of-gilead): possibly the same man, see report. it-1 “Ishhod” says only “a descendant of Manasseh”; the meaning it gives for the name, “Man of Dignity”, is not a statement about the person."
 
 [[people]]
 id = "mahlah-child-hammolecheth"
 name = { en = "Mahlah", it = "Mala" }
 parents = ["hammolecheth"]
 refs = ["1 Chr 7:18"]
-sources = ["1 Chr 7:18"]
-notes = "1 Chr 7:18: \"she gave birth to ... Mahlah\". The verse does not show sex. Not the Mahlah daughter of Zelophehad (Num 26:33), who is in the data as mahlah-daughter-of-zelophehad; same name, no link in the verse."
+sources = ["1 Chr 7:18", { cite = "it-2 “Mahlah” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002849" }]
+notes = "1 Chr 7:18: \"she gave birth to ... Mahlah\". The verse does not show sex. Not the Mahlah daughter of Zelophehad (Num 26:33), who is in the data as mahlah-daughter-of-zelophehad; same name, no link in the verse. it-2 “Mahlah” No. 2 says it is not stated whether this was a son or a daughter."
 
 [[people]]
 id = "ahian"

@@ -660,7 +660,7 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | `name` | yes | text | |
 | `short` | | text | The name without a parenthesis that the context already gives, for a king in his kingdom's row on the Regions view: `{ en = "Uzziah", it = "Uzzia" }` for "Uzziah (king of Judah)". The full name stays in titles and everywhere else. It abbreviates the name, so it needs no source of its own. In every language it must be shorter than the name. |
 | `aliases` | | list | Other names in either language: `["Abram", "Abramo"]`. |
-| `sex` | | `male` \| `female` | Record when the text gives it. |
+| `sex` | | `male` \| `female` | Record when the text or an opened source gives it: “son” or “daughter”, a pronoun, or a title that tells (priest, prophetess). When neither does, or the name may stand for a family or a place, leave it out and say so in `notes`. |
 | `roles` | | ordered list of roles | Use the vocabulary below. Put the main role first, e.g. `["king", "prophet"]`. A single string is shorthand for a one-item list. |
 | `born`, `died` | | instant | Each independently uncertain: `born = "c. 1560 BCE"`, `died = "before 1078 BCE"`. |
 | `region` | | region id(s) | Home lane when the people lane is collapsed. Default: region of the longest period. |

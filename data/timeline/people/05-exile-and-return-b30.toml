@@ -5,11 +5,12 @@
 [[people]]
 id = "zedekiah-sealed-agreement"
 name = { en = "Zedekiah (Neh 10:1)", it = "Sedechia (Neemia 10:1)" }
+sex = "male"
 refs = ["Neh 10:1"]
 tags = ["covenant"]
 confidence = "high"
-sources = ["Neh 10:1", "Neh 9:38"]
-notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). Named in Neh 10:1 right after Nehemiah the governor, with no father, office or tribe (the checklist id zedekiah-leader-sealed-agreement said 'leader', which the verse does not). The verse does not say whether he is one of the priests of 10:2-8 or of the heads of the people (10:14), so no role is written. He has no tie to the kings and prophets of that name in the data, who lived more than a century earlier."
+sources = ["Neh 10:1", "Neh 9:38", { cite = "it-2 “Zedekiah” No. 6", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004685" }]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). Named in Neh 10:1 right after Nehemiah the governor, with no father, office or tribe (the checklist id zedekiah-leader-sealed-agreement said 'leader', which the verse does not). The verse does not say whether he is one of the priests of 10:2-8 or of the heads of the people (10:14), so no role is written. He has no tie to the kings and prophets of that name in the data, who lived more than a century earlier. it-2 “Zedekiah” No. 6: a priest, or the forefather of one."
 
 [[people.periods]]
 place = "jerusalem"

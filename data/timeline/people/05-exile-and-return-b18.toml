@@ -11,10 +11,11 @@ confidence = "high"
 [[people]]
 id = "zethar"
 name = { en = "Zethar", it = "Zetar" }
+sex = "male"
 region = "persia"
 refs = ["Esth 1:10"]
-sources = ["Esth 1:10"]
-notes = "One of the seven court officials who were the king's personal attendants and were told to bring Queen Vashti (Esth 1:10-12). Batch 17 holds the other six named in the same verse (Mehuman, Biztha, Harbona, Bigtha, Abagtha, Carkas): their window should match this one."
+sources = ["Esth 1:10", { cite = "it-1 “Court Official”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001052" }]
+notes = "One of the seven court officials who were the king's personal attendants and were told to bring Queen Vashti (Esth 1:10-12). Batch 17 holds the other six named in the same verse (Mehuman, Biztha, Harbona, Bigtha, Abagtha, Carkas): their window should match this one. Sex from the office: it-1 “Court Official” describes such officials as men."
 
 [[people.periods]]
 place = "shushan"
@@ -28,6 +29,7 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "carshena"
 name = { en = "Carshena", it = "Carsena" }
+sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 sources = ["Esth 1:14"]
@@ -45,6 +47,7 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "shethar"
 name = { en = "Shethar (prince of Persia and Media)", it = "Setar (principe di Persia e di Media)" }
+sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 sources = ["Esth 1:14"]
@@ -62,6 +65,7 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "admatha"
 name = { en = "Admatha", it = "Admata" }
+sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 sources = ["Esth 1:14"]
@@ -79,6 +83,7 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "tarshish-wise-man-persia"
 name = { en = "Tarshish (prince of Persia and Media)", it = "Tarsis (principe di Persia e di Media)" }
+sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 sources = ["Esth 1:14"]
@@ -96,6 +101,7 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "meres"
 name = { en = "Meres", it = "Meres" }
+sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 sources = ["Esth 1:14"]
@@ -113,6 +119,7 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "marsena"
 name = { en = "Marsena", it = "Marsena" }
+sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 sources = ["Esth 1:14"]
@@ -130,6 +137,7 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "memucan"
 name = { en = "Memucan", it = "Memucan" }
+sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 sources = ["Esth 1:14"]
@@ -189,6 +197,7 @@ notes = "Window: same as Hegai, whose care of the women the verse describes in t
 id = "bigthan"
 name = { en = "Bigthan", it = "Bigtan" }
 aliases = ["Bigthana", "Bigtana"]
+sex = "male"
 region = "persia"
 refs = ["Esth 2:21-23", "Esth 6:2"]
 sources = ["Esth 2:21", "Esth 2:23", "Esth 6:2"]
@@ -206,6 +215,7 @@ notes = "Window: Esth 2:21 says 'in those days', after Esther is made queen (Est
 [[people]]
 id = "teresh"
 name = { en = "Teresh", it = "Teres" }
+sex = "male"
 region = "persia"
 refs = ["Esth 2:21-23"]
 sources = ["Esth 2:21", "Esth 2:23"]

@@ -326,10 +326,11 @@ notes = "Window: present at the execution, Nisan 14, 33 CE (event jesus-death)."
 [[people]]
 id = "theophilus"
 name = { en = "Theophilus", it = "Teofilo" }
+sex = "male"
 refs = ["Luke 1:3", "Acts 1:1"]
 confidence = "high"
-sources = ["Luke 1:3", "Acts 1:1"]
-notes = "Luke 1:3 calls him “most excellent”. The verses give no more about him."
+sources = ["Luke 1:3", "Acts 1:1", { cite = "it-2 “Theophilus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004377" }]
+notes = "Luke 1:3 calls him “most excellent”. The verses give no more about him. it-2 “Theophilus” speaks of him as a man, apparently a Christian."
 
 [[people.periods]]
 region = "greco-roman-world"

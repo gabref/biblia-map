@@ -81,9 +81,10 @@ notes = "Window: instant of the event saul-conversion (c. 34 CE, medium); Acts 9
 [[people]]
 id = "judas-of-damascus"
 name = { en = "Judas", it = "Giuda" }
+sex = "male"
 refs = ["Acts 9:11"]
-sources = ["Acts 9:11"]
-notes = "Named only as the owner of the house where Saul stayed; not stated to be a believer."
+sources = ["Acts 9:11", { cite = "it-2 “Judas” No. 6", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002541" }]
+notes = "Named only as the owner of the house where Saul stayed; not stated to be a believer. it-2 “Judas” No. 6: a man of Damascus."
 confidence = "high"
 
 [[people.periods]]
@@ -135,9 +136,10 @@ notes = "Window: Peter’s tour of Lydda and Joppa (Acts 9:32-43) comes after Sa
 [[people]]
 id = "simon-tanner"
 name = { en = "Simon", it = "Simone" }
+sex = "male"
 refs = ["Acts 9:43", "Acts 10:6", "Acts 10:17", "Acts 10:32"]
 review = "pending"
-sources = ["Acts 9:43"]
+sources = ["Acts 9:43", { cite = "it-2 “Simon” No. 9", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004131" }]
 notes = "Not Simon Peter; Peter stayed with him “for quite a few days” (Acts 9:43); his house is by the sea (Acts 10:6)."
 confidence = "high"
 
@@ -153,6 +155,7 @@ notes = "Window: Peter’s tour of Lydda and Joppa (Acts 9:32-43) comes after Sa
 [[people]]
 id = "agabus"
 name = { en = "Agabus", it = "Agabo" }
+sex = "male"
 roles = ["prophet"]
 refs = ["Acts 11:27-28", "Acts 21:10-11"]
 sources = ["Acts 11:27-28", "Acts 21:10-11", { cite = "it-1 “Agabus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000129" }]
@@ -215,6 +218,7 @@ notes = "Window: instant of the event herod-agrippa-kills-james-peter-freed (44 
 [[people]]
 id = "blastus"
 name = { en = "Blastus", it = "Blasto" }
+sex = "male"
 refs = ["Acts 12:20"]
 sources = ["Acts 12:20"]
 notes = "Man in charge of the king’s household affairs (Acts 12:20); the king is Herod Agrippa I. The delegation of Tyre and Sidon, after persuading Blastus, asks for peace (Acts 12:20); Blastus is not the one who sues for peace. Caesarea is where Acts 12:19 puts Herod."
@@ -232,10 +236,11 @@ notes = "Window: Acts 12:20-23 leads straight to the death of Herod Agrippa I in
 [[people]]
 id = "lucius-of-cyrene"
 name = { en = "Lucius of Cyrene", it = "Lucio di Cirene" }
+sex = "male"
 roles = ["prophet"]
 refs = ["Acts 13:1"]
-sources = ["Acts 13:1"]
-notes = "Named among the prophets and teachers of Antioch (Acts 13:1)."
+sources = ["Acts 13:1", { cite = "it-2 “Lucius” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002785" }]
+notes = "Named among the prophets and teachers of Antioch (Acts 13:1). it-2 “Lucius” No. 1: a man of Cyrene."
 confidence = "high"
 
 [[people.periods]]
@@ -250,10 +255,11 @@ notes = "Window: after the famine relief of c. 46 CE (event antioch-congregation
 [[people]]
 id = "manaen"
 name = { en = "Manaen", it = "Manaen" }
+sex = "male"
 roles = ["prophet"]
 refs = ["Acts 13:1"]
-sources = ["Acts 13:1"]
-notes = "Named among the prophets and teachers of Antioch (Acts 13:1). He had been educated with Herod the district ruler."
+sources = ["Acts 13:1", { cite = "it-2 “Manaen”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002879" }]
+notes = "Named among the prophets and teachers of Antioch (Acts 13:1). He had been educated with Herod the district ruler. it-2 “Manaen”: a man among the prophets and teachers."
 confidence = "high"
 
 [[people.periods]]
@@ -269,10 +275,11 @@ notes = "Window: after the famine relief of c. 46 CE (event antioch-congregation
 id = "symeon-prophet-teacher-antioch"
 name = { en = "Symeon", it = "Simeone" }
 aliases = ["Symeon called Niger", "Simeon", "Niger", "Simeone chiamato Niger"]
+sex = "male"
 roles = ["prophet"]
 refs = ["Acts 13:1"]
-sources = ["Acts 13:1"]
-notes = "Named among the prophets and teachers of Antioch (Acts 13:1); the verse calls him Symeon “who was called Niger”, which tells him apart from other men named Symeon."
+sources = ["Acts 13:1", { cite = "it-2 “Symeon” No. 3", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004281" }, { cite = "Kingdom Interlinear, Acts 13:1", url = "https://wol.jw.org/en/wol/b/r1/lp-e/int/44/13" }]
+notes = "Named among the prophets and teachers of Antioch (Acts 13:1); the verse calls him Symeon “who was called Niger”, which tells him apart from other men named Symeon. In the Greek “called” has the masculine article."
 confidence = "high"
 
 [[people.periods]]
@@ -326,6 +333,7 @@ notes = "Window: instant of the event jerusalem-council (c. 49 CE, medium); Acts
 [[people]]
 id = "jason"
 name = { en = "Jason", it = "Giasone" }
+sex = "male"
 refs = ["Acts 17:5-9"]
 sources = ["Acts 17:5-9"]
 notes = "Acts 17:5-9: the mob attacked his house and he was brought before the city rulers. Not stated to be the Jason of Rom 16:21."
@@ -395,6 +403,7 @@ notes = "Window: Paul’s stay at Corinth, autumn 50 to spring 52 CE (event paul
 [[people]]
 id = "crispus"
 name = { en = "Crispus", it = "Crispo" }
+sex = "male"
 refs = ["Acts 18:8", "1 Cor 1:14"]
 sources = ["Acts 18:8"]
 notes = "Acts 18:8: presiding officer of the synagogue at Corinth, who believed with his household. Paul says he baptized Crispus (1 Cor 1:14)."
@@ -430,9 +439,10 @@ notes = "Window: Gallio’s term at Corinth, c. 51-c. 52 CE (entry gallio, mediu
 [[people]]
 id = "tyrannus"
 name = { en = "Tyrannus", it = "Tiranno" }
+sex = "male"
 refs = ["Acts 19:9"]
-sources = ["Acts 19:9"]
-notes = "Named only for his school (Acts 19:9); the verse does not say whether he was a believer."
+sources = ["Acts 19:9", { cite = "Kingdom Interlinear, Acts 19:9", url = "https://wol.jw.org/en/wol/b/r1/lp-e/int/44/19" }]
+notes = "Named only for his school (Acts 19:9); the verse does not say whether he was a believer. Sex from the name, masculine in the Greek."
 confidence = "high"
 
 [[people.periods]]
@@ -510,9 +520,10 @@ notes = "Window: the voyage c. 58-c. 59 CE (event paul-voyage-and-shipwreck, med
 [[people]]
 id = "gaius-the-macedonian"
 name = { en = "Gaius", it = "Gaio" }
+sex = "male"
 refs = ["Acts 19:29"]
-sources = ["Acts 19:29"]
-notes = "A Macedonian, traveling companion of Paul (Acts 19:29). The text calls Gaius of Derbe (Acts 20:4) a man from another place; the verses do not say whether they are the same."
+sources = ["Acts 19:29", "Acts 19:37"]
+notes = "A Macedonian, traveling companion of Paul (Acts 19:29). The text calls Gaius of Derbe (Acts 20:4) a man from another place; the verses do not say whether they are the same. Acts 19:37 calls him and Aristarchus “these men”."
 confidence = "high"
 
 [[people.periods]]
@@ -527,6 +538,7 @@ notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey),
 [[people]]
 id = "alexander-of-ephesus"
 name = { en = "Alexander", it = "Alessandro" }
+sex = "male"
 refs = ["Acts 19:33-34"]
 sources = ["Acts 19:33-34"]
 notes = "Acts 19:33-34: a man the Jews put forward in the theater; he was shouted down. Not identified with other men named Alexander (Acts 4:6; 1 Tim 1:20; 2 Tim 4:14)."
@@ -563,9 +575,10 @@ notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure a
 [[people]]
 id = "secundus"
 name = { en = "Secundus", it = "Secondo" }
+sex = "male"
 refs = ["Acts 20:4"]
-sources = ["Acts 20:4"]
-notes = "Named in the list of Paul’s companions (Acts 20:4). Of the Thessalonians."
+sources = ["Acts 20:4", "Acts 20:5"]
+notes = "Named in the list of Paul’s companions (Acts 20:4). Of the Thessalonians. Acts 20:5 calls Paul’s companions “these men”."
 confidence = "high"
 
 [[people.periods]]
@@ -580,6 +593,7 @@ notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure a
 [[people]]
 id = "trophimus"
 name = { en = "Trophimus", it = "Trofimo" }
+sex = "male"
 refs = ["Acts 20:4", "Acts 21:29", "2 Tim 4:20"]
 sources = ["Acts 20:4"]
 notes = "Named in the list of Paul’s companions (Acts 20:4). From the province of Asia; Acts 21:29 calls him the Ephesian; 2 Tim 4:20 says he was left sick at Miletus (not dated here)."
@@ -597,6 +611,7 @@ notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure a
 [[people]]
 id = "tychicus"
 name = { en = "Tychicus", it = "Tichico" }
+sex = "male"
 refs = ["Acts 20:4", "Eph 6:21", "Col 4:7", "Titus 3:12", "2 Tim 4:12"]
 sources = ["Acts 20:4", "Eph 6:21", "Col 4:7", "Titus 3:12", "2 Tim 4:12"]
 notes = "Named in the list of Paul’s companions (Acts 20:4). From the province of Asia; also named in Eph 6:21, Col 4:7, Titus 3:12, 2 Tim 4:12 (not dated here)."
@@ -632,9 +647,10 @@ notes = "Window: Acts 20:6-7 follows the Days of Unleavened Bread of the year Pa
 [[people]]
 id = "mnason"
 name = { en = "Mnason", it = "Mnasone" }
+sex = "male"
 refs = ["Acts 21:16"]
 sources = ["Acts 21:16"]
-notes = "Of Cyprus, “an early disciple” (Acts 21:16)."
+notes = "Of Cyprus, “an early disciple” (Acts 21:16). The Italian text of Acts 21:16 calls him “uomo” (man)."
 confidence = "high"
 
 [[people.periods]]
@@ -668,6 +684,7 @@ notes = "it-1 “Ananias” says he was high priest from about 48 to 58 CE, appo
 [[people]]
 id = "claudius-lysias"
 name = { en = "Claudius Lysias", it = "Claudio Lisia" }
+sex = "male"
 refs = ["Acts 23:26", "Acts 21:31-22:30"]
 sources = ["Acts 23:26"]
 notes = "Named as the author of the letter to Felix (Acts 23:26); Acts 21:31 calls him the commander of the army unit."
@@ -754,6 +771,7 @@ notes = "it-1 “Bernice” gives 65 CE for this event; the page does not say wh
 [[people]]
 id = "julius"
 name = { en = "Julius", it = "Giulio" }
+sex = "male"
 refs = ["Acts 27:1", "Acts 27:3", "Acts 27:43"]
 sources = ["Acts 27:1"]
 notes = "Army officer of the unit of Augustus (Acts 27:1)."
@@ -771,6 +789,7 @@ notes = "Window: the voyage c. 58-c. 59 CE (event paul-voyage-and-shipwreck, med
 [[people]]
 id = "publius"
 name = { en = "Publius", it = "Publio" }
+sex = "male"
 refs = ["Acts 28:7-8"]
 sources = ["Acts 28:7-8"]
 notes = "Acts 28:8: his father was sick with fever and Paul healed him."
@@ -806,9 +825,10 @@ notes = "Window: the letter to the Romans, written c. 56 CE (writing romans, hig
 [[people]]
 id = "epaenetus"
 name = { en = "Epaenetus", it = "Epeneto" }
+sex = "male"
 refs = ["Rom 16:5"]
-sources = ["Rom 16:5"]
-notes = "Named only in Paul’s greetings (Rom 16:5). “A firstfruits of Asia for Christ.”"
+sources = ["Rom 16:5", { cite = "nwtsty Rom 16:3, study note on “Give my greetings”", url = "https://wol.jw.org/en/wol/b/r1/lp-e/nwtsty/45/16" }]
+notes = "Named only in Paul’s greetings (Rom 16:5). “A firstfruits of Asia for Christ.” Not one of the eight women the study note on Rom 16:3 counts in these greetings."
 confidence = "high"
 
 [[people.periods]]
@@ -841,6 +861,7 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 [[people]]
 id = "andronicus"
 name = { en = "Andronicus", it = "Andronico" }
+sex = "male"
 relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
 refs = ["Rom 16:7"]
 sources = ["Rom 16:7"]
@@ -859,10 +880,11 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 [[people]]
 id = "junias"
 name = { en = "Junias", it = "Giunia" }
+sex = "male"
 relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
 refs = ["Rom 16:7"]
-sources = ["Rom 16:7"]
-notes = "Named only in Paul’s greetings (Rom 16:7). Paul says he and Andronicus have been in union with Christ longer than he has and are well known to the apostles. The verse gives no sex. “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
+sources = ["Rom 16:7", { cite = "it-2 “Junias”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002554" }]
+notes = "Named only in Paul’s greetings (Rom 16:7). Paul says he and Andronicus have been in union with Christ longer than he has and are well known to the apostles. The verse calls both “men well-known to the apostles”, and it-2 “Junias” takes both as men. “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
 confidence = "high"
 
 [[people.periods]]
@@ -877,9 +899,10 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 [[people]]
 id = "ampliatus"
 name = { en = "Ampliatus", it = "Ampliato" }
+sex = "male"
 refs = ["Rom 16:8"]
-sources = ["Rom 16:8"]
-notes = "Named only in Paul’s greetings (Rom 16:8)."
+sources = ["Rom 16:8", { cite = "nwtsty Rom 16:3, study note on “Give my greetings”", url = "https://wol.jw.org/en/wol/b/r1/lp-e/nwtsty/45/16" }]
+notes = "Named only in Paul’s greetings (Rom 16:8). Not one of the eight women the study note on Rom 16:3 counts in these greetings."
 confidence = "high"
 
 [[people.periods]]
@@ -894,9 +917,10 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 [[people]]
 id = "stachys"
 name = { en = "Stachys", it = "Stachi" }
+sex = "male"
 refs = ["Rom 16:9"]
-sources = ["Rom 16:9"]
-notes = "Named only in Paul’s greetings (Rom 16:9)."
+sources = ["Rom 16:9", { cite = "nwtsty Rom 16:3, study note on “Give my greetings”", url = "https://wol.jw.org/en/wol/b/r1/lp-e/nwtsty/45/16" }]
+notes = "Named only in Paul’s greetings (Rom 16:9). Not one of the eight women the study note on Rom 16:3 counts in these greetings."
 confidence = "high"
 
 [[people.periods]]
@@ -911,9 +935,10 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 [[people]]
 id = "urbanus"
 name = { en = "Urbanus", it = "Urbano" }
+sex = "male"
 refs = ["Rom 16:9"]
-sources = ["Rom 16:9"]
-notes = "Named only in Paul’s greetings (Rom 16:9)."
+sources = ["Rom 16:9", { cite = "nwtsty Rom 16:3, study note on “Give my greetings”", url = "https://wol.jw.org/en/wol/b/r1/lp-e/nwtsty/45/16" }]
+notes = "Named only in Paul’s greetings (Rom 16:9). Not one of the eight women the study note on Rom 16:3 counts in these greetings."
 confidence = "high"
 
 [[people.periods]]
@@ -928,9 +953,10 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 [[people]]
 id = "apelles"
 name = { en = "Apelles", it = "Apelle" }
+sex = "male"
 refs = ["Rom 16:10"]
-sources = ["Rom 16:10"]
-notes = "Named only in Paul’s greetings (Rom 16:10)."
+sources = ["Rom 16:10", { cite = "nwtsty Rom 16:3, study note on “Give my greetings”", url = "https://wol.jw.org/en/wol/b/r1/lp-e/nwtsty/45/16" }]
+notes = "Named only in Paul’s greetings (Rom 16:10). Not one of the eight women the study note on Rom 16:3 counts in these greetings."
 confidence = "high"
 
 [[people.periods]]
@@ -945,10 +971,11 @@ notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing 
 [[people]]
 id = "herodion"
 name = { en = "Herodion", it = "Erodione" }
+sex = "male"
 relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
 refs = ["Rom 16:11"]
-sources = ["Rom 16:11"]
-notes = "Named only in Paul’s greetings (Rom 16:11). “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
+sources = ["Rom 16:11", { cite = "nwtsty Rom 16:3, study note on “Give my greetings”", url = "https://wol.jw.org/en/wol/b/r1/lp-e/nwtsty/45/16" }]
+notes = "Named only in Paul’s greetings (Rom 16:11). “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which. Not one of the eight women the study note on Rom 16:3 counts in these greetings."
 confidence = "high"
 
 [[people.periods]]

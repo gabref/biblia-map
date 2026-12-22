@@ -272,7 +272,8 @@ notes = "1 Chr 1:44: Jobab of Bozrah, king of Edom, is the son of Zerah. The ver
 id = "oholibamah-sheikh-edom"
 name = { en = "Oholibamah", it = "Oolibama" }
 refs = ["1 Chr 1:52"]
-notes = "1 Chr 1:52 lists Sheikh Oholibamah among the sheikhs of Edom with no family link and no stated sex. Esau's wife Oholibamah (Gen 36:2) is a separate entry; no verse says they are the same."
+sources = ["1 Chr 1:52", { cite = "it-2 “Oholibamah” No. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003312" }]
+notes = "1 Chr 1:52 lists Sheikh Oholibamah among the sheikhs of Edom with no family link and no stated sex. Esau's wife Oholibamah (Gen 36:2) is a separate entry; no verse says they are the same. Sex left open: it-2 “Oholibamah” No. 2 gives a sheikh of this name or a place (“the sheik of Oholibamah”), and in Gen 36:2 it is a woman’s name."
 
 [[people]]
 id = "ethan-son-of-zerah"
@@ -906,7 +907,8 @@ id = "ahlai"
 name = { en = "Ahlai", it = "Alai" }
 parents = ["sheshan"]
 refs = ["1 Chr 2:31"]
-notes = "1 Chr 2:31 reads 'the son of Sheshan, Ahlai', but 2:34 says Sheshan had no sons, only daughters: sex left open. Not Zabad's father Ahlai (1 Chr 11:41) unless a source says so."
+sources = ["1 Chr 2:31", "1 Chr 2:34-35", { cite = "it-1 “Ahlai” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000172" }]
+notes = "1 Chr 2:31 reads 'the son of Sheshan, Ahlai', but 2:34 says Sheshan had no sons, only daughters: sex left open. Not Zabad's father Ahlai (1 Chr 11:41) unless a source says so. it-1 “Ahlai” No. 1 takes Ahlai as likely the daughter who married Jarha (2:34-35), or else as a son who died early."
 
 [[people]]
 id = "jether-son-of-jada"

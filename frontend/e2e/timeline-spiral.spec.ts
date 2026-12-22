@@ -58,6 +58,25 @@ test('a chapter preview stays card-free until clicked and Escape retains the pin
    await expect(card).toHaveCount(0);
 });
 
+test('choosing a chapter or an era moves neither the spiral nor its labels (owner rule 2026-12-22)', { tag: '@full-data' }, async ({ page }) => {
+   await gotoReady(page, '/timeline/spiral?lang=it');
+   const measure = () => page.evaluate(() => {
+      const svg = document.querySelector('.spiral-drawing > svg')!, top = Math.round(svg.getBoundingClientRect().top + scrollY);
+      return { top, labels: [ ...svg.querySelectorAll('.spiral-label:not([data-selected-year])') ].map(l => [ l.textContent, l.getAttribute('x'), l.getAttribute('y') ].join(' ')) };
+   });
+   const seen = new Map<string, string>();
+   // Every label keeps one place, whichever chapter is chosen; the drawing keeps its own, chapter or not.
+   for (const query of [ '', '&era=era-patriarchs', '&pin=genesis-1', '&pin=exodus-5', '&pin=1-samuel-5', '&pin=daniel-5', '&pin=haggai-1', '&pin=romans-8' ]) {
+      await page.evaluate(search => { history.replaceState(null, '', search); dispatchEvent(new PopStateEvent('popstate')); }, '?lang=it' + query);
+      await expect(page.locator('.spiral-drawing [data-selected-year]')).toHaveCount(query.includes('era=') ? 0 : 1);
+      const { top, labels } = await measure();
+      for (const [ name, place ] of [ [ 'top', String(top) ], ...labels.map(l => [ l.split(' ').slice(0, -2).join(' '), l ]) ]) {
+         expect(place, `${name} with "${query}"`).toBe(seen.get(name) ?? place);
+         seen.set(name, place);
+      }
+   }
+});
+
 test('the era list is reachable by Tab and Enter selects an era', async ({ page }, testInfo) => {
    // On a phone the labels live in the filters sheet: the legend toggle comes right before the eras.
    await (isMobileProject(testInfo)

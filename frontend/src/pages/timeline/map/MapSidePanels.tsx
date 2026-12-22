@@ -6,8 +6,9 @@ import type { RouteParams } from '../../../routing/routes';
 import type { Journey, Leg, Person, Territory, TravelBy } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
-import { formatYear, whenBounds } from '../../../timeline/format/dates';
+import { formatYear, whenBounds, whenSources } from '../../../timeline/format/dates';
 import { entryName } from '../../../timeline/format/entries';
+import { newSources } from '../../../timeline/format/sources';
 import { txt } from '../../../timeline/format/text';
 import { verseRangeHref, verseRangeJwHref, verseRangeLabel } from '../../../timeline/format/verses';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
@@ -167,7 +168,7 @@ export function JourneyRow({ route, ...props }: JourneyProps & { route: Journey 
                <svg width={20} height={6} aria-hidden="true"><path d="M0 3H20" stroke={color} strokeWidth={2} strokeDasharray={style.dash} opacity={style.opacity} /></svg>
                {distance(l.distanceKm)}</button>{leg === i && <LegDetails leg={l} store={store} params={params} />}</Fragment>;
          })}
-         <EntrySources sources={route.sources} params={params} /></>}
+         <EntrySources sources={newSources([ ...route.sources, ...whenSources(route.when) ])} params={params} /></>}
    </div>;
 }
 /** Life, recorded moves and where the person is in the year: the route summary of the panel and of the phone's selection sheet. */

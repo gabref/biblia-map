@@ -13,9 +13,11 @@ import { txt } from '../../../timeline/format/text';
 import { verseRangeLabel } from '../../../timeline/format/verses';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntryCard } from '../../../timeline/ui/EntryCard';
+import { useEntryLanding } from '../../../timeline/ui/entryLanding';
 import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { SourceList } from '../../../timeline/ui/SourceList';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
 import { importanceRank, onTimeline } from '../../../timeline/person';
@@ -253,7 +255,21 @@ function HiddenRuns({ runs, toggleRun }: {
 }
 interface Props {
    store: TimelineStore; people: People; person: Person; params: RouteParams;
-   counts: { anc: number; desc: number }; select(id: string): void;
+   counts: { anc: number; desc: number }; select(id: string): void; line: Lineage | null;
+}
+
+/** A lit line of descent and what it rests on: beside the tree, because above it the tree would move each time a line is lit or put out. */
+function LineCard({ line, params }: { line: Lineage; params: RouteParams }): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const card = useRef<HTMLElement>(null);
+   useEntryLanding(card);
+   return <section className="panel gen-card tl-card-panel" ref={card}>
+      <p className="eyebrow">{t('timeline.kind.lineage')}</p>
+      <h2>{txt(line.title, locale)}</h2>
+      <ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} />
+      <strong>{t('timeline.entry.sources')}</strong>
+      <SourceList sources={line.sources} params={params} />
+   </section>;
 }
 
 function KinRows({ direct, distant, people, select, up }: {
@@ -278,7 +294,7 @@ function KinRows({ direct, distant, people, select, up }: {
    </div>;
 }
 
-export function GenealogyPanels({ store, people, person, params, counts, select }: Props): React.ReactElement {
+export function GenealogyPanels({ store, people, person, params, counts, select, line }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const name = txt(person.name, locale);
    const index = store.researchIndex();
@@ -287,6 +303,7 @@ export function GenealogyPanels({ store, people, person, params, counts, select 
    const research = index?.byEntry[person.id]?.length;
    // The person's own family first, then our research (one quiet line when there is none), links and sources (review #13).
    return <aside className="gen-side">
+      {line && <LineCard key={line.id} {...{ line, params }} />}
       <section className="panel gen-card" aria-label={t('timeline.genealogy.selected')}>
          <p className="eyebrow">{t('timeline.genealogy.selected')}</p>
          <h2><i className="gen-dot" style={{ backgroundColor: paletteVar(person.color) }} />{name}</h2>

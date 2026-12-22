@@ -226,12 +226,19 @@ it.each(['sel=missing', 'line=missing', 'line=', 'set=checked&line=abraham-to-pa
 });
 
 it('shows the active lineage’s pending review and unverified links alongside its title', async () => {
-   const line = { ...core.lineages[0], unverifiedLinks: 2 };
+   const line = { ...core.lineages[0], unverifiedLinks: 2, sources: [ { cite: 'Temple register' } ] };
    mockTimelineFetch({ override: { 'all/core.json': { ...core, lineages: [line] } } });
    renderView('line=abraham-to-paul');
    const strip = (await screen.findByText('Highlighted line · Abraham to Paul')).closest<HTMLElement>('.gen-strip')!;
-   expect(within(strip).getByText('to be verified')).toBeVisible();
-   expect(within(strip).getByText('2 links not yet verified')).toBeVisible();
+   const stripParts = strip.childElementCount;
+   const card = screen.getByRole('heading', { name: 'Abraham to Paul' }).closest<HTMLElement>('.gen-side > .gen-card')!;
+   expect(within(card).getByText('to be verified')).toBeVisible();
+   expect(within(card).getByText('2 links not yet verified')).toBeVisible();
+   expect(within(card).getByText('Temple register')).toBeVisible();
+   // Nothing of it in the strip above the tree: that would move the tree each time a line is lit or put out.
+   fireEvent.click(screen.getByRole('button', { name: 'Ancestors' }));
+   expect(screen.queryByRole('heading', { name: 'Abraham to Paul' })).toBeNull();
+   expect(strip.childElementCount).toBe(stripParts);
 });
 
 it('retries the minor file and shows the requested tree', async () => {

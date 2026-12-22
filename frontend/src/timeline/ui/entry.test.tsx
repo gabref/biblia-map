@@ -71,18 +71,18 @@ it('lists every source under what it backs, each once', async () => {
    const store = await readyStore('all', [ 'core.json', 'people.json' ]);
    const abraham = store.people().find(p => p.id === 'abraham')!, [ parent ] = abraham.parents, [ period ] = abraham.periods;
    const source = (cite: string) => ({ cite });
-   const row = { ...abraham, sources: [ source('Own') ],
+   const row = { ...abraham, sources: [ source('Own'), source('Own') ],
       born: { ...year(-2017), sources: [ source('Own'), source('Birth') ] },
       died: { ...year(-1842), alt: [ { ...year(-1840), sources: [ source('Other dating') ] } ] },
-      periods: [ { ...period, sources: [ source('In Ur'), source('In Ur') ] }, { ...period, sources: [] } ],
-      parents: [ { ...parent, sources: [ source('Father') ] } ],
+      periods: [ { ...period, sources: [ source('In Ur'), source('In Ur') ], when: { ...period.when, sources: [ source('Years in Ur') ] } }, { ...period, sources: [] } ],
+      parents: [ { ...parent, sources: [ source('Father') ] } ], ancestors: [ { ...parent, sources: [ source('Forefather') ] } ],
       relations: [ { person: 'isaac', kind: 'other' as const, label: null, sources: [ source('Tie') ] } ] } as unknown as typeof abraham;
    const { container } = render(<EntryCard entry={{ kind: 'person', row }} store={store} params={{}} />);
    expect(await screen.findByText(/^Special ties:/)).toHaveTextContent('Special ties: Isaac');
    expect([ ...container.querySelectorAll('.tl-sources') ].map(list => [ list.previousElementSibling!.textContent,
       ...[ ...list.children ].map(item => item.textContent) ])).toEqual([
-      [ 'Sources', 'Own' ], [ 'Life', 'Birth', 'Other dating' ], [ 'lived', 'In Ur' ],
-      [ expect.stringMatching(/^Child or descendant of /), 'Father' ], [ 'Special ties: Isaac', 'Tie' ],
+      [ 'Sources', 'Own' ], [ 'Life', 'Birth', 'Other dating' ], [ 'lived', 'In Ur', 'Years in Ur' ],
+      [ expect.stringMatching(/^Child or descendant of /), 'Father', 'Forefather' ], [ 'Special ties: Isaac', 'Tie' ],
    ]);
 });
 it('gives the verses that name an entry without any source', async () => {
@@ -96,6 +96,7 @@ it('gives the verses that name an entry without any source', async () => {
 });
 it('starts a page opened with #entry at the entry, once, and stays there while the chart above grows', async () => {
    const store = await readyStore('all', [ 'core.json', 'people.json' ]);
+   vi.useFakeTimers();
    const scrolled: Element[] = [];
    Element.prototype.scrollIntoView = function() { scrolled.push(this); };
    let grow = () => {};
@@ -120,9 +121,23 @@ it('starts a page opened with #entry at the entry, once, and stays there while t
    fireEvent.wheel(window);
    grow();
    unmount();
-   render(page);
+   const again = render(page);
    expect(scrolled).toHaveLength(2);
    expect(screen.getByRole('button', { name: 'Sources' })).toHaveAttribute('aria-expanded', 'false');
+   again.unmount();
+   // Without any input it holds for ten seconds. A panel without a heading: the focus goes to the open row.
+   window.history.replaceState(null, '', '/timeline/map?journey=x#entry');
+   render(<div className="tl-card-panel"><button type="button" aria-expanded>Journey</button>
+      <EntrySources sources={[]} params={{}} /></div>);
+   expect(screen.getByRole('button', { name: 'Journey' })).toHaveFocus();
+   expect(screen.getByRole('button', { name: 'Journey' })).not.toHaveAttribute('tabindex');
+   vi.advanceTimersByTime(9_900);
+   grow();
+   expect(scrolled).toHaveLength(4);
+   vi.advanceTimersByTime(200);
+   grow();
+   expect(scrolled).toHaveLength(4);
+   vi.useRealTimers();
 });
 it('links sources by url and by verse', async () => {
    const store = await readyStore('all', [ 'core.json', 'chapters.json' ]);

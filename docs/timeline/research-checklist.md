@@ -35,8 +35,9 @@ the list's kind: the town Debir in the places list does not stand for the man De
 
 **Sources** on a row opens the entry on the site in a new tab, at its card (the address ends in
 `#entry`). The card lists the sources by what they back: the entry itself, its dates, each period
-of a life, the parents and the other ties. A journey and a line of descent show theirs under
-**Sources** in the Map and the Family tree. An entry without any source shows the verses that name it.
+of a life, the parents and the other ties. A journey shows its own under **Sources** in the Map, a
+line of descent in its card beside the Family tree. An entry without any source shows the verses that
+name it; 17 regions have neither and say “No source recorded.”
 
 ## Apply ticks to the data
 

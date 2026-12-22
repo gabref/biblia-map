@@ -128,7 +128,8 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
    const notable = useMemo(() => notableFromCounts(landingCounts(rows, true)), [rows]);
    const hits = useMemo(() => mode === 'fan' ? all.filter(h => h.prophecy === prophecy)
       : all.filter(h => year !== null && landingYear(h.fulfilment) === year), [all, mode, prophecy, year]);
-   const [isolated, setIsolated] = useState<string | null>(null);
+   // A link to one fulfilment opens its prophecy with that fulfilment picked out.
+   const [isolated, setIsolated] = useState<string | null>(entry && entry.kind === 'fulfilment' ? entry.row.id : null);
    const [filters, setFilters] = useState<ProphecyFilters>(DEFAULT_FILTERS);
    const narrow = useTimelineNarrow();
    const active = mode === 'fan' && prophecy?.fulfilments.some(f => f.id === isolated) ? isolated : null;

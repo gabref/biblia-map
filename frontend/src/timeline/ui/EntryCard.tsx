@@ -120,7 +120,7 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, sug
       back(<>{t('timeline.genealogy.specialTies')}: {links(relations.map(tie => tie.person))}</>, relations.flatMap(tie => tie.sources));
    }
    // Without any, the verses that name it are what the entry rests on.
-   const sources = row.sources.length || backing.length || !('refs' in row) ? row.sources
+   const sources = row.sources.length || backing.length || !('refs' in row) ? newSources(row.sources)
       : row.refs.map((range): Source => ({ cite: '', verses: [ range ] }));
    return <article className="tl-entry" ref={card}>
       <p className="eyebrow">{t(entryKindKey(entry.kind))}</p>

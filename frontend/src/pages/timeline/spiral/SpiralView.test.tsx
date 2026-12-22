@@ -491,7 +491,7 @@ it('keeps alternative dates and sources in the phone era details, out of the acc
    const toggle = details.getByRole('button', { name: 'Sources' });
    expect(toggle).toHaveAttribute('aria-expanded', 'false');
    fireEvent.click(toggle);
-   expect(details.getByRole('link', { name: 'Jer 25:11' })).toBeVisible();
+   expect(details.getByRole('link', { name: 'Jeremiah 25:11' })).toBeVisible();
 });
 
 it('starts with the era folded on a landscape phone, then shows two rows with access to the rest', async () => {

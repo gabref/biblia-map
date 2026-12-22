@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useT } from '../../i18n';
+import { USER_SCROLL } from './entryLanding';
 import { useCommittedRef } from './useCommittedRef';
 
 export type CardAnchor = { element: Element; rect(): DOMRect; trigger: Element; clickFraction?: number };
@@ -61,7 +62,6 @@ export function useChartCard<T>(view: unknown, isCurrent: (item: T) => boolean) 
 }
 
 let cancelDetailsScroll: (() => void) | undefined;
-const USER_SCROLL = [ 'wheel', 'touchstart', 'keydown', 'pointerdown' ] as const;
 
 function settleDetailsScroll(panel: HTMLElement) {
    cancelDetailsScroll?.();

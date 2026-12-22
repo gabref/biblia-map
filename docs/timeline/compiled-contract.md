@@ -1114,7 +1114,8 @@ Each line is a decision this document had to take, with its reason.
 44. **`checklists.json` outside the sets**: it serves the Research admin, and its `status`
     must see unchecked entries.
 45. **Checklist `entry` falls back to the item's own `id`**: the CSV says that `id` is the id the
-    entry takes, so a filled-in entry counts without editing the CSV twice.
+    entry takes, so a filled-in entry counts without editing the CSV twice. Only an entry of the
+    list's kind counts (§15.2): in `places`, `debir` is the town, not the man.
 46. **`needs_check` is `yes` or empty → boolean**: this matches the existing draft lists in
     `docs/timeline/checklists/`.
 47. **`article:<id>` to name an article**: articles have their own id namespace

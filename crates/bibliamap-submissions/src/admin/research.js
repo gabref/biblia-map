@@ -339,7 +339,9 @@ async function saveTick(item, on) {
       saving.delete(id);
       updateDownload();
       renderSummary();
-      refreshEntry(id);
+      // The rows already show a tick that was saved. They stay in the page: a press on one still counts.
+      if (statusFilter.value || failures.has(id)) refreshEntry(id);
+      else for (const box of rows.querySelectorAll('[aria-disabled]')) if (rowItems.get(box.closest('li')).item.entry === id) box.removeAttribute('aria-disabled');
    }
 }
 

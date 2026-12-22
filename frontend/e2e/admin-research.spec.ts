@@ -236,6 +236,8 @@ test('each kind of entry opens on the site at its own sources', async ({ page })
    const lists = JSON.parse(await readFile(new URL('../public/generated/timeline/checklists.json', import.meta.url), 'utf8')) as {
       lists: Array<{ list: string; items: Array<ReturnType<typeof row>> }>;
    };
+   // No row of the real lists is about a chapter yet, but one may be.
+   lists.lists[0].items.push({ ...row('a-prayer', 'daniel-9', 'A prayer'), entryKind: 'chapter' });
    await install(page, lists as never);
    await page.goto(admin);
    const links = new Map<string, string>();
@@ -247,16 +249,18 @@ test('each kind of entry opens on the site at its own sources', async ({ page })
          links.set(item.entryKind, (await page.locator(`[data-entry="${item.entry}"] .research-link`).first().getAttribute('href'))!);
       }
    }
-   expect([ ...links.keys() ].sort()).toEqual([ 'article', 'event', 'fulfilment', 'group', 'journey', 'lineage', 'person', 'place', 'prophecy', 'region', 'territory' ]);
+   expect([ ...links.keys() ].sort()).toEqual([ 'article', 'chapter', 'event', 'fulfilment', 'group', 'journey', 'lineage', 'person', 'place', 'prophecy', 'region', 'territory' ]);
    for (const [ kind, href ] of links) {
       await test.step(kind, async () => {
          await page.goto(href);
          if (kind === 'article') return expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
-         // The panel with the sources starts the screen, and the address is clean again.
+         // The panel with the sources starts the screen (or the page ends with it), it holds the focus, and the address
+         // is clean again.
          await expect.poll(() => page.evaluate(() => [ ...document.querySelectorAll('.tl-card-panel') ].filter(panel => {
-            const { top } = panel.getBoundingClientRect();
-            return top > -1 && top < 120 && panel.querySelector('.tl-sources, .tl-entry');
+            const { top } = panel.getBoundingClientRect(), end = document.documentElement.scrollHeight - innerHeight - scrollY < 2;
+            return top > -1 && (top < 120 || end && top < innerHeight) && panel.querySelector('.tl-sources, .tl-entry');
          }).length)).toBe(1);
+         expect(await page.evaluate(() => !!document.activeElement!.closest('.tl-card-panel'))).toBe(true);
          expect(new URL(page.url()).hash).toBe('');
       });
    }

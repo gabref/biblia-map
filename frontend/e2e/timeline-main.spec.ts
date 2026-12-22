@@ -241,7 +241,12 @@ for (const lang of [ 'en', 'it' ]) test(`the chart stays where it is whatever th
          expect(await top(), `${id} at ${width}px`).toBe(rest);
       }
       if (!phone) continue;
-      // Above the chart a phone also says how many people were alive, but not for a year outside the period.
+      // Above the chart a phone also has the year's row. Its button gets a longer name while the year is pinned.
+      const button = page.locator('.main-yearline button');
+      await button.click();
+      await expect(button).toHaveText(lang === 'it' ? 'Sblocca anno' : 'Release year');
+      expect(await top(), `pinned year at ${width}px`).toBe(rest);
+      // It says how many people were alive, but not for a year outside the period.
       await gotoReady(page, `/timeline?lang=${lang}&win=1..100&pin=psalms-74`);
       await expect(page.locator('.main-yearline')).toBeVisible();
       await expect(page.locator('.main-year-count')).toHaveCount(0);

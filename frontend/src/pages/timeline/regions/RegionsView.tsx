@@ -36,7 +36,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane, type RegionCard } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, selectFamily, selectTicks, yearsPerUnit, selectedYears, type RegionAxisDrawing, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, selectFamilies, selectTicks, yearsPerUnit, selectedYears, type RegionAxisDrawing, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -266,7 +266,7 @@ function RegionsDrawing({ chart, window: committed, liveWindow, scale: committed
    const drawn = useMemo<WindowRange>(() => [scale.invert(scale.mainStart)!, scale.invert(scale.mainEnd)!], [scale]);
    const resting = useMemo(() => scale === committedScale ? committedFamilies : layoutPreview(scale),
       [scale, committedScale, committedFamilies, layoutPreview]);
-   const families = useMemo(() => !selected ? resting : resting.map(family => selectFamily(family, selected, scale, locale, lanes)),
+   const families = useMemo(() => !selected ? resting : selectFamilies(resting, selected, scale, locale, lanes),
       [resting, selected, scale, locale, lanes]);
    // One ask per render, shared by every lane and the cursor strip.
    const ticks = useMemo(() => selectTicks(regionTicks(scale, locale, notable, axisDrawing).filter(tick => tick.label), years, scale, locale, axisDrawing),
@@ -285,7 +285,7 @@ function RegionsDrawing({ chart, window: committed, liveWindow, scale: committed
       // On load the chart opens there at once; a later selection glides to it.
       const value = committedScale.invert(x), [ left, right ] = api.view();
       if (first && value !== null && api.scroller) api.anchor(value, api.scroller.clientWidth / 2);
-      else if (revealId && (x < left || x > right)) api.reveal(x);
+      else if (revealId && (x < left + 48 || x > right - 48)) api.reveal(x);
       // `selected`: a person who is not in the first files is drawn only once the others are here.
       // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection (or the switch to narrow) moves the chart
    }, [ revealId, narrow, selected ]);

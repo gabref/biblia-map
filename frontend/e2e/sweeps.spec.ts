@@ -509,6 +509,7 @@ for (const [ query, name ] of [ [ '', 'Jesus' ], [ '?sel=johanan-son-of-kareah',
       // The lane alone, without the year strip over it, which keeps one height whatever is selected.
       const height = (svg: SVGElement | HTMLElement) => (svg as SVGSVGElement).viewBox.baseVal.height;
       const strip = await page.locator('.regions-axis svg').first().evaluate(height);
+      expect(strip).toBeLessThan(60);
       expect(await egypt.evaluate(height) - strip).toBeLessThan(256);
    });
 }

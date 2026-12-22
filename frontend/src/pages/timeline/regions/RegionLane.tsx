@@ -129,8 +129,8 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
       e.stopPropagation();
       if (!id) return;
       if (!pageNarrow && !tap && mark && !mark.label) {
-         openCard({ id, name: txt(mark.person.name, locale), body: <BarCard mark={mark} /> },
-            markAnchor(e.currentTarget.querySelector('.regions-bar') ?? e.currentTarget));
+         // Beside the whole mark: the click also writes the name by the bar.
+         openCard({ id, name: txt(mark.person.name, locale), body: <BarCard mark={mark} /> }, markAnchor(e.currentTarget));
       }
       onSelect(id);
    }
@@ -229,8 +229,10 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
                   const color = active ? 'var(--select)' : paletteVar(p.person.color);
                   // The selected bar is full ink and thicker, whatever its shape (R2-8).
                   const height = active ? 7 : shape === 'solid' ? 6 : shape === 'hollow' ? 4.8 : 1.8;
-                  const x2 = Math.max(p.x1 + 3, p.x2), left = Math.min(p.x1, p.labelX), width = textWidth(p.label, 11, 700);
-                  const hitTop = p.labelY < p.y ? p.labelY - 10 : p.y - 6;
+                  // An added name has its plate as target: one box around both would lie over names between them.
+                  const labelled = !!p.label && !p.added;
+                  const x2 = Math.max(p.x1 + 3, p.x2), left = labelled ? Math.min(p.x1, p.labelX) : p.x1, width = textWidth(p.label, 11, 700);
+                  const hitTop = labelled && p.labelY < p.y ? p.labelY - 10 : p.y - 6;
                   return <g key={p.person.id + ':' + p.index} onClick={e => actions.current.pick(e, p.person.id, p)} className="regions-hit regions-period"
                      data-lo={p.bounds.lo} data-hi={p.bounds.hi} data-selected={active || undefined} style={{ '--bar': color } as React.CSSProperties}>
                      {p.label && <title>{txt(p.person.name, locale)} · {regionDate(p.period.when, locale)}</title>}
@@ -239,15 +241,15 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
                      {p.added && <rect className="regions-plate" x={p.labelX - 2} y={p.labelY - 9} width={width + 4} height={11} />}
                      {/* The hit box covers the bar and its name, and washes on hover (R2-18). */}
                      <rect className="regions-row-hit" x={left - 2} y={hitTop}
-                        width={Math.max(x2, p.label ? p.labelX + width : 0) + 5 - left} height={Math.max(p.y, p.labelY - 4) + 6 - hitTop} fill="transparent" />
+                        width={Math.max(x2, labelled ? p.labelX + width : 0) + 5 - left} height={(labelled ? Math.max(p.y, p.labelY - 4) : p.y) + 6 - hitTop} fill="transparent" />
                      {p.label && <text className="regions-name" x={p.labelX} y={p.labelY} fontWeight={active ? 700 : 500}>{p.label}</text>}
                   </g>;
                })}
             </g>;
          })}
-         {family.connections.map((c, i) => {
+         {family.connections.map(c => {
             const mid = (c.fromX + c.toX) / 2, active = c.person.id === selected;
-            return <path key={i} d={`M${c.fromX} ${c.fromY} C${mid} ${c.fromY} ${mid} ${c.toY} ${c.toX} ${c.toY}`}
+            return <path key={c.person.id + ':' + c.index} d={`M${c.fromX} ${c.fromY} C${mid} ${c.fromY} ${mid} ${c.toY} ${c.toX} ${c.toY}`}
                fill="none" pointerEvents="none" stroke={active ? 'var(--select)' : paletteVar(c.person.color)} strokeDasharray="2 2"
                strokeOpacity={active ? 1 : 0.6} strokeWidth={active ? 1.4 : 1} />;
          })}
@@ -330,7 +332,12 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
             onClick={e => {
                e.stopPropagation();
                const tap = isTouchClick(e);
-               if (narrow || tap) { onEvents(eventsAt(e, event.id)); return; }
+               if (narrow || tap) {
+                  // The 44px targets reach over a selected name beside the events: a tap on it stays the person's.
+                  if (selected && e.detail && document.elementsFromPoint?.(e.clientX, e.clientY).some(el => el.closest('g[data-selected]'))) onSelect(selected);
+                  else onEvents(eventsAt(e, event.id));
+                  return;
+               }
                if (label !== name) {
                   const body = <><strong>{name}</strong>
                      <ReviewMark review={event.review} /><UnverifiedLinksNote count={event.unverifiedLinks} /></>;

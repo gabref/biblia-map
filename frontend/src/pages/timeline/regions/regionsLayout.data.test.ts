@@ -4,7 +4,7 @@ import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data
 import { getTimelineStore } from '../../../timeline/data/store';
 import { textWidth } from '../../../timeline/scale/packing';
 import { FIRST_FILES } from '../../../timeline/views';
-import { budgetCollapsed, chartLayout, drawnYears, GUTTER, laneContents, LANE_TYPES, periodBounds, regionEras, regionScale, selectFamily, type PeriodMark, type Row } from './regionsLayout';
+import { budgetCollapsed, chartLayout, drawnYears, GUTTER, laneContents, LANE_TYPES, periodBounds, regionEras, regionScale, selectFamilies, type PeriodMark, type Row } from './regionsLayout';
 
 // The compiled data the app ships: 2,862 people, 13 lanes that are full in the wide views.
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
@@ -48,7 +48,8 @@ it.each([
          return bounds && bounds.lo <= to && bounds.hi >= from ? [ period.regions[0] ?? person.region ?? '' ] : [];
       });
       let gaveWay = 0;
-      for (const family of families) selectFamily(family, person, scale, 'en', lanes).rows.forEach((row, i) => {
+      const lit = selectFamilies(families, person, scale, 'en', lanes);
+      for (const [ f, family ] of families.entries()) lit[f].rows.forEach((row, i) => {
          const rest = family.rows[i], say = (what: string) => wrong.push(`${person.id}, ${row.lane.region.id}: ${what}`);
          const own = [ ...row.kings, ...row.periods ].filter(mark => mark.person === person), added = own.filter(mark => mark.added);
          if (regions.some(id => family.rowOf.get(id) === rest) && !(row.strip ? row.underlines?.length : own.some(mark => mark.label))) say('not named');
@@ -68,6 +69,13 @@ it.each([
             if (other !== mark && other.label && cross(nameBox(mark), nameBox(other))) say(`${mark.label} lies on ${other.label}`);
          }
       });
+      // A line joins two periods in a row, one lane to the other, also where the selection added a bar.
+      const bars = lit.flatMap(({ rows }) => rows.flatMap(row => [ ...row.kings, ...row.periods ].filter(mark => mark.person === person)
+         .map(({ index }) => ({ index, lane: row.lane }))));
+      const joined = bars.filter(bar => bars.some(from => from.index === bar.index - 1 && from.lane !== bar.lane)).map(bar => bar.index);
+      const lines = new Set(lit.flatMap(({ connections }) => connections.filter(line => line.person === person).map(line => line.index)));
+      if (lines.size !== joined.length || !joined.every(index => lines.has(index))) wrong.push(`${person.id} has lines ${[ ...lines ]}, not ${joined}`);
+      // This limit and the last one are about today's data: when research fills a lane, look at the case before raising them.
       if (gaveWay > 2) wrong.push(`${person.id} hides ${gaveWay} names`);
       hidden += gaveWay;
    }

@@ -320,7 +320,8 @@ export function selectTicks(rest: readonly Tick[], years: readonly number[], sca
    // The eras after all the numbers (the years added are the last ticks).
    for (let i = rest.length; i < ticks.length; i++) {
       const tick = ticks[i], { next, under } = named(tick, tick.row ?? 0, true);
-      if (tick.label && !under && (repeat || ticks.some(other => other.year > 0 && Math.abs(other.x - tick.x) < ERA_EVERY_PX * unitsPerPx))) ticks[i] = next;
+      if (tick.label && !under && (repeat || !ticks.some(other => other.label && other.label !== tickLabel(other.year, locale, false))
+         || ticks.some(other => other.year > 0 && Math.abs(other.x - tick.x) < ERA_EVERY_PX * unitsPerPx))) ticks[i] = next;
    }
    return ticks;
 }
@@ -446,7 +447,7 @@ export interface Row {
    /** The selected person's years on a strip (`selectFamily`). */
    underlines?: Array<{ x1: number; x2: number }>;
 }
-interface Connection { person: Person; fromX: number; fromY: number; toX: number; toY: number }
+interface Connection { person: Person; index: number; fromX: number; fromY: number; toX: number; toY: number }
 
 /**
  * Where an entry is drawn (viewBox x): the middle of a person's first bar, a king's reign or a selected person's first
@@ -654,7 +655,7 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
    const eventRowHeight = 13 * Math.max(1, viewWidth / chartWidth);
    // 44 CSS px (the shared --tap-min), expressed in viewBox units for a scaled host.
    const collapsedHeight = touch ? 44 * Math.max(1, viewWidth / chartWidth) : 36;
-   const marks = new Map<Person, Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>>();
+   const marks = new Map<Person, Placed>();
    let top = 0;
    function descendants(lane: LaneContent): LaneContent[] {
       return [ lane, ...lane.children.flatMap(r => descendants(byId.get(r.id)!)) ];
@@ -687,20 +688,21 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
       families.push(family);
       top += family.height;
    }
-   // Each SVG clips the same curve in its own coordinates, including intervening lanes.
-   for (const [ person, periods ] of marks) {
-      for (const [ index, end ] of periods) {
-         const start = periods.get(index - 1);
-         if (!start || start.region.id === end.region.id) continue;
-         const fromY = start.family.top + start.mark.y, toY = end.family.top + end.mark.y;
-         for (const family of families) {
-            if (family.top > Math.max(fromY, toY) || family.top + family.height < Math.min(fromY, toY)) continue;
-            // A later period that starts before the earlier one ends still curves forward (R2-17).
-            family.connections.push({ person, fromX: start.mark.x2, toX: Math.max(end.mark.x1, start.mark.x2 + 6), fromY: fromY - family.top, toY: toY - family.top });
-         }
-      }
-   }
+   for (const family of families) for (const [ person, periods ] of marks) family.connections.push(...linesThrough(family, person, periods));
    return families;
+}
+
+type Placed = Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>;
+/** The lines between a person's lanes that cross a family. Each SVG clips the same curve in its own coordinates. */
+function linesThrough(family: FamilyLayout, person: Person, periods: Placed): Connection[] {
+   return [ ...periods ].flatMap(([ index, end ]) => {
+      const start = periods.get(index - 1);
+      if (!start || start.region.id === end.region.id) return [];
+      const fromY = start.family.top + start.mark.y, toY = end.family.top + end.mark.y;
+      if (family.top > Math.max(fromY, toY) || family.top + family.height < Math.min(fromY, toY)) return [];
+      // A later period that starts before the earlier one ends still curves forward (R2-17).
+      return [ { person, index, fromX: start.mark.x2, toX: Math.max(end.mark.x1, start.mark.x2 + 6), fromY: fromY - family.top, toY: toY - family.top } ];
+   });
 }
 
 /** [ left, right, top, bottom ] in a lane's drawing. */
@@ -719,7 +721,8 @@ const cross = (a: Box, b: Box) => a[0] < b[1] + 2 && b[0] < a[1] + 2 && a[2] < b
  * A lane with a person's periods selected: nothing moves. A bar with a name keeps it. A bar without one gets it beside,
  * above or under it; a period without a bar gets both on a row of the lane with room for them, else anywhere from the
  * lane's bottom up. With no free room the name lies over the fewest marks, on its plate, and the names it touches are
- * hidden meanwhile; never over another mark of the person, and only if they have no name in the lane yet.
+ * hidden meanwhile; never over another mark of the person, and only if they have no name in the lane yet. Someone who has
+ * one gets the bar alone where only that has room.
  */
 function selectRow(row: Row, items: readonly LanePeriod[], scale: TimeScale, locale: Locale): Row {
    if (row.strip) return { ...row, underlines: items.map(({ bounds }) => pixelRange(scale, bounds)) };
@@ -731,24 +734,25 @@ function selectRow(row: Row, items: readonly LanePeriod[], scale: TimeScale, loc
       if (rest?.label) continue;
       const king = rest?.inside === false, range = pixelRange(scale, item.bounds), [ left, right ] = barEnds(item, range);
       const others = [ ...kings, ...periods, ...events ].filter(mark => mark !== rest).map(mark => ({ mark, boxes: boxesOf(mark) }));
+      const named = own.some(p => p.label), names = namesOf(item, locale).slice(king ? -1 : 0);
       let best: { mark: PeriodMark; touches(box: Box): boolean; under: number } | undefined;
-      search: for (const y of rest ? [ rest.y ] : rows) for (const label of namesOf(item, locale).slice(king ? -1 : 0)) {
+      search: for (const labels of named && !rest ? [ names, [ '' ] ] : [ names ]) for (const y of rest ? [ rest.y ] : rows) for (const label of labels) {
          const width = textWidth(label, 11, 700), middle = centred(scale, range, width) - width / 2;
          // A king's name goes on the rows of the kings' names. The last place of the others is on their own bar, if that is
          // long enough: it may fill the window.
          for (const [ x, labelY ] of king ? [ 19, 34, 49 ].map(down => [ middle, y + down ]) : [ [ right + 5, y + 4 ], [ range.x1 + 4, y - 8 ],
             [ left - 5 - width, y + 4 ], [ middle, y + 17 ], [ width + 16 < range.x2 - range.x1 ? range.x1 + 8 : -1, y + 4 ] ]) {
             if (x < scale.mainStart || x + width > scale.mainEnd || labelY - 9 < row.top || labelY + 2 > bottom) continue;
-            const name: Box = [ x, x + width, labelY - 9, labelY + 2 ], bar: Box = rest ? name : [ left, right, y - 4, y + 4 ];
+            const name: Box = [ x, x + width, labelY - 9, label ? labelY + 2 : 0 ], bar: Box = rest ? name : [ left, right, y - 4, y + 4 ];
             const touches = (box: Box) => cross(box, name) || cross(box, bar);
             const hit = others.filter(({ boxes }) => boxes.some(touches));
             if (hit.some(({ mark }) => own.includes(mark as PeriodMark)) || best && best.under <= hit.length) continue;
             best = { touches, under: hit.length,
-               mark: { ...item, ...rest, ...range, y, label, labelX: king ? x + width / 2 : x, labelY, added: true } };
+               mark: { ...item, ...rest, ...range, y, label, labelX: king ? x + width / 2 : x, labelY, added: !!label } };
             if (!hit.length) break search;
          }
       }
-      if (!best || best.under && own.some(p => p.label)) continue;
+      if (!best || best.under && named) continue;
       const { mark, touches } = best;
       const settle = <T extends PeriodMark | Row['events'][number]>(marks: T[]) => marks.map(m => touches(boxesOf(m)[1]) ? { ...m, label: '' } : m);
       kings = settle(kings).map(k => k === rest ? mark : k);
@@ -770,6 +774,18 @@ export function selectFamily(family: FamilyLayout, person: Person, scale: TimeSc
    });
    return rows.some((row, i) => row !== family.rows[i] || row.chapters.some(({ chapter }) => chapter.writers.includes(person.id)))
       || family.connections.some(c => c.person === person) ? { ...family, selected: person.id, rows } : family;
+}
+
+/** The families with a person selected (`selectFamily`), and the lines to their periods that the lanes leave out at rest. */
+export function selectFamilies(families: readonly FamilyLayout[], person: Person, scale: TimeScale, locale: Locale, lanes: ReadonlySet<LaneType>): FamilyLayout[] {
+   const lit = families.map(family => selectFamily(family, person, scale, locale, lanes)), placed: Placed = new Map();
+   for (const family of lit) for (const row of family.rows) for (const mark of [ ...row.periods, ...row.kings ]) {
+      if (mark.person === person) placed.set(mark.index, { mark, family, region: row.lane.region });
+   }
+   return lit.map(family => {
+      const lines = linesThrough(family, person, placed), others = family.connections.filter(c => c.person !== person);
+      return others.length + lines.length === family.connections.length ? family : { ...family, selected: person.id, connections: [ ...others, ...lines ] };
+   });
 }
 
 /** Height budget for the lanes a phone opens by default (PM ruling 2026-12-06), in viewBox units (px in scroll mode). */

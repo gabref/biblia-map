@@ -70,6 +70,7 @@ it.each([
    const here = people.filter(inWindow), some = here.filter((_, i) => i % Math.ceil(here.length / 5) === 0).map(p => p.id);
    const rest = chart();
    expect(rest.marks.size).toBeGreaterThan(200);
+   let plates = 0;
    for (const id of [ 'david', 'jehoram-king-of-judah', 'jeremiah', 'johanan-son-of-kareah', 'paul', ...some ]) {
       await act(async () => { setViewParams({ sel: id }); });
       const now = chart();
@@ -87,9 +88,19 @@ it.each([
          if (!back && !hidden.some(([ text, mark ]) => text === el || el.tagName === 'line' && mark.parent === parent)) gone.push(`${el.tagName} ${at}`);
       }
       expect({ id, moved, gone }).toEqual({ id, moved: [], gone: [] });
+      // A name the selection adds lies on a plate, and the click box covers the bar alone: other names stand between them.
+      for (const mark of document.querySelectorAll('.regions-period[data-selected]')) {
+         const name = mark.querySelector('text');
+         if (!name || rest.marks.has(name)) continue;
+         const parts = [ ...mark.querySelectorAll('.regions-bar *') ].filter(el => el.hasAttribute('width')).map(room);
+         const box = mark.querySelector('.regions-row-hit')!, bar = Math.max(...parts.map(p => p[1])) - Math.min(...parts.map(p => p[0]));
+         expect({ id, plate: !!mark.querySelector('.regions-plate'), wide: number(box, 'width') > bar }).toEqual({ id, plate: true, wide: false });
+         plates++;
+      }
       // The selected person is there: with a name, or underlined on a collapsed lane.
       if (inWindow(people.find(p => p.id === id)!)) expect(document.querySelector('g[data-selected] > text, [data-strip] > rect[fill="var(--select)"]'), id).toBeTruthy();
    }
+   expect(plates).toBeGreaterThan(0);
    await act(async () => { setViewParams({ sel: null }); });
    expect([ ...chart().marks.values() ].map(mark => mark.at)).toEqual([ ...rest.marks.values() ].map(mark => mark.at));
 }, 60_000);

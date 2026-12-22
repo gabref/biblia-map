@@ -110,6 +110,7 @@ test('the chart scrolls sideways at its natural width without scrolling the page
 
 test('390px phone: lane toggles fill up to 44px without reaching another row', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000); // It scrolls to every lane.
    await page.unroute('**/generated/timeline/**'); // The small fixture has no child region lanes.
    await page.setViewportSize({ width: 390, height: 844 });
    await gotoReady(page, '/timeline/regions');
@@ -287,8 +288,12 @@ test('an unlabelled reign card shows its name and X keeps the person selected', 
    await bar.click();
    const card = page.getByRole('dialog', { name });
    await expect(card).toContainText('reigned');
-   const b = (await bar.boundingBox())!, c = (await card.boundingBox())!;
-   expect(c.x + c.width <= b.x || c.x >= b.x + b.width || c.y + c.height <= b.y || c.y >= b.y + b.height).toBe(true);
+   // The click also writes the name by the bar: the card lies on neither.
+   const c = (await card.boundingBox())!;
+   for (const part of [ bar, page.locator(`.regions-king[data-person="${id}"] > text`) ]) {
+      const b = (await part.boundingBox())!;
+      expect(c.x + c.width <= b.x || c.x >= b.x + b.width || c.y + c.height <= b.y || c.y >= b.y + b.height).toBe(true);
+   }
    await card.getByRole('button', { name: 'Close' }).click();
    await expect(card).toHaveCount(0);
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === selected.id);
@@ -666,6 +671,7 @@ test('a link to a person whom the wide view leaves out draws them in their lane,
    const size = () => lane.evaluate(svg => { const box = svg.getBoundingClientRect(); return [ Math.round(box.top + scrollY), Math.round(box.height) ]; });
    await gotoReady(page, '/timeline/regions');
    await lane.scrollIntoViewIfNeeded();
+   // In today's data. If he ever finds room here, take another person whom the wide view leaves out.
    await expect(lane.getByText(/^Horam/)).toHaveCount(0);
    const rest = await size();
    await gotoReady(page, '/timeline/regions?sel=horam');
@@ -675,6 +681,22 @@ test('a link to a person whom the wide view leaves out draws them in their lane,
    expect(await size()).toEqual(rest);
    // On a phone the chart scrolls there sideways once the person's file has come.
    await expect.poll(() => name.evaluate(text => { const box = text.getBoundingClientRect(); return box.left >= 0 && box.right <= innerWidth; })).toBe(true);
+});
+
+test('phone: a tap on the highlighted name opens that person, although an event beside it has the larger target', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000); // It loads the full data.
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/regions?sel=leah');
+   const name = page.locator('.regions-chart g[data-selected] > .regions-name').first();
+   await expect(name).toHaveText(/^Leah/);
+   await name.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+   const [ x, y ] = await name.evaluate(el => { const box = el.getBoundingClientRect(); return [ (box.left + box.right) / 2, (box.top + box.bottom) / 2 ]; });
+   // In today's data. If that event ever moves away, take another person with an event over the name.
+   expect(await page.evaluate(([ x, y ]) => document.elementFromPoint(x, y)!.matches('.regions-event-hit'), [ x, y ])).toBe(true);
+   await page.touchscreen.tap(x, y);
+   await expect(page.getByRole('dialog').getByRole('heading', { name: /^Leah/ })).toBeVisible();
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'leah');
 });
 
 test('phone: a person picked from the list is scrolled into view only from off screen; closing the card scrolls nothing (design I-5)', async ({ page }, testInfo) => {

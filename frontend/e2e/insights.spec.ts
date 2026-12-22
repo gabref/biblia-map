@@ -158,7 +158,7 @@ test.describe('insights', () => {
       const picked = page.getByRole('region', { name: 'Luke → Matthew' });
 
       await expect(picked).toBeInViewport();
-      await expect(picked.getByRole('link', { name: 'Verse pairs: Luke cites Matthew' })).toHaveAttribute('href', /pair=42-40/);
+      await expect(picked.getByRole('link', { name: 'Verses: Luke cites Matthew' })).toHaveAttribute('href', /pair=42-40/);
    });
 
    test('on phones a tap on the chapter chart picks the chapter in the select', async ({ page }, testInfo) => {

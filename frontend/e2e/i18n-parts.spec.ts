@@ -102,9 +102,9 @@ test.describe('dictionary parts on a slow network', () => {
 
       if (isMobileProject(testInfo)) {
          await page.getByRole('button', { name: 'Edition and display' }).click();
-         await page.getByRole('dialog').getByRole('button', { name: 'Italiano' }).click();
+         await page.getByRole('dialog').getByRole('button', { name: 'IT, Italiano' }).click();
       } else {
-         await page.locator('.sidebar .language-switcher').getByRole('button', { name: 'Italiano' }).click();
+         await page.locator('.sidebar .language-switcher').getByRole('button', { name: 'IT, Italiano' }).click();
       }
 
       await expect(page.locator('html')).toHaveAttribute('lang', 'it');

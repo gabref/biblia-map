@@ -284,7 +284,7 @@ describe('App routing', () => {
       toggleBookmark({ bookNumber: 43, chapterNumber: 3, verseNumber: 16 });
       await renderAt('/');
 
-      await waitFor(() => expect(screen.getByLabelText('1 saved verses')).toHaveTextContent('1'));
+      await waitFor(() => expect(screen.getByLabelText('1 saved verse')).toHaveTextContent('1'));
 
       act(() => {
          toggleBookmark({ bookNumber: 19, chapterNumber: 23, verseNumber: 1 });
@@ -363,7 +363,7 @@ describe('App on a phone', () => {
       expect(within(group).getAllByRole('radio')).toHaveLength(2);
       expect(within(group).getByRole('radio', { name: /Study Bible \(EN\)/ })).toBeChecked();
       expect(screen.getByRole('heading', { name: 'Theme' })).toBeInTheDocument();
-      expect(screen.getAllByRole('button', { name: 'Italiano' }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole('button', { name: 'IT, Italiano' }).length).toBeGreaterThan(0);
    });
 });
 

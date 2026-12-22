@@ -38,7 +38,7 @@ export function ThemeToggle({ theme, showLabel = false, className }: ThemeToggle
       <button
          type="button"
          className={cx('ui-theme-toggle', showLabel && 'ui-theme-toggle--labelled', className)}
-         aria-label={action}
+         aria-label={showLabel ? `${t(NAMES[preference])}. ${action}` : action}
          title={t('shell.theme.current', { name: t(NAMES[preference]).toLowerCase(), action })}
          onClick={theme.cycle}
       >

@@ -63,7 +63,7 @@ test.describe('app shell', () => {
 
       await expect(nav.getByRole('link', { name: read, exact: true })).toBeVisible();
       await openSettingsIfPhone(page, testInfo);
-      await page.getByRole('button', { name: 'Italiano' }).click();
+      await page.getByRole('button', { name: 'IT, Italiano' }).click();
       await expect(page.locator('html')).toHaveAttribute('lang', 'it');
       if (phone) await page.keyboard.press('Escape');
       await expect(nav.getByRole('link', { name: readIt, exact: true })).toBeVisible();
@@ -74,7 +74,7 @@ test.describe('app shell', () => {
       await expect(nav.getByRole('link', { name: readIt, exact: true })).toBeVisible();
 
       await openSettingsIfPhone(page, testInfo);
-      await page.getByRole('button', { name: 'English' }).click();
+      await page.getByRole('button', { name: 'EN, English' }).click();
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       if (phone) await page.keyboard.press('Escape');
       await expect(nav.getByRole('link', { name: 'My study', exact: true })).toBeVisible();

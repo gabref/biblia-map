@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { leadWithVisible } from '../../../lib/accessibleName';
 import { Skeleton } from '../../../components/ui/Skeleton';
 import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
@@ -242,7 +243,10 @@ function HiddenRuns({ runs, toggleRun }: {
       <p className={shown.length ? 'visually-hidden' : 'gen-run-empty'} role="status">{!needle ? ''
          : shown.length ? t('timeline.genealogy.hiddenMatches', { count: shown.length }) : t('timeline.genealogy.hiddenNoMatch')}</p>
       {shown.length > 0 && <div className="gen-run-list">
-         {shown.map((pill, i) => <button key={pill.id} type="button" aria-label={pill.title}
+         {shown.map((pill, i) => <button key={pill.id} type="button"
+            // The title, unless the line shown is not part of it: then that line and how many it hides.
+            aria-label={pill.listText && leadWithVisible(pill.listText, pill.title) !== pill.title
+               ? `${pill.listText}, ${t('timeline.genealogy.hidden', { count: pill.run.length })}` : pill.title}
             onClick={() => { opened.current = i; toggleRun(pill); }}>{pill.listText ?? pill.title}</button>)}
       </div>}
    </div>;

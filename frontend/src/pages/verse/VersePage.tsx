@@ -2,6 +2,7 @@ import { List, SlidersHorizontal, Waypoints } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
+import { leadWithVisible } from '../../lib/accessibleName';
 import { ErrorState } from '../../components/ErrorState';
 import { Button, EmptyState, Sheet, Skeleton, Tabs, useToast, type TabItem } from '../../components/ui';
 import {
@@ -477,13 +478,18 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
             return t('verse.graph.node.center', { verse: catalog.byId(Number(key.split('-')[0]))?.label ?? '' });
          }
 
+         // The node shows the abbreviated reference ("Gen. 22:2"): lead with it, and add the book's full name once.
+         const verse = leadWithVisible(nodeLabel(item.node), item.label);
+         const named = verse === item.label ? verse
+            : `${nodeLabel(item.node)}, ${bookMap.get(catalog.byId(item.node.verseId)?.bookNumber ?? 0)?.name ?? item.label}`;
+
          return item.node.depth === 2
-            ? t('verse.graph.node.far', { verse: item.label, count: item.node.score })
-            : t(`verse.graph.node.${item.node.direction}`, { verse: item.label });
+            ? t('verse.graph.node.far', { verse: named, count: item.node.score })
+            : t(`verse.graph.node.${item.node.direction}`, { verse: named });
       },
       // Labels depend on the items; rebuild when they do.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [ catalog, itemByKey, t ],
+      [ bookMap, catalog, itemByKey, nodeLabel, t ],
    );
    const preview = useCallback(
       (key: string): GraphPreview | null => {

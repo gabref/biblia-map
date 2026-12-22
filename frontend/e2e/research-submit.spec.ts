@@ -114,7 +114,6 @@ for (const path of ['/research/submit', '/research/privacy']) {
                || animation.effect?.getComputedTiming().endTime === Infinity));
          const { violations } = await axeFor(page)
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
-            .disableRules(['label-content-name-mismatch'])
             .analyze();
          const blocking = violations.filter(rule => rule.impact === 'serious' || rule.impact === 'critical');
          expect(blocking.map(rule => ({ id: rule.id, nodes: rule.nodes.map(node => node.target) })), theme).toEqual([]);

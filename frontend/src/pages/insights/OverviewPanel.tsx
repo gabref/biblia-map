@@ -169,9 +169,9 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                      verse={verse}
                      params={location.carry}
                      className="ins-card-link"
-                     aria-label={t('insights.overview.start.open', { verse: verse.label, count: formatNumber(verse.count) })}
                   >
                      <VerseCard
+                        inLink
                         reference={verse.label}
                         text={verseText(verse.verseId, verse.bookNumber)}
                         textLang={lang}
@@ -291,9 +291,10 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                                              source: source === 'OT' ? t('insights.testament.hebrew') : t('insights.testament.greek'),
                                              target: target === 'OT' ? t('insights.testament.hebrew') : t('insights.testament.greek'),
                                              count: formatNumber(value),
+                                             share: formatPercent(value, flowTotal),
                                           })}
                                        >
-                                          <span className="t-numeral">{formatNumber(value)}</span>
+                                          <span className="t-numeral">{formatNumber(value)}</span>{' '}
                                           <span className="t-caption">{formatPercent(value, flowTotal)}</span>
                                        </RouteLink>
                                     </td>

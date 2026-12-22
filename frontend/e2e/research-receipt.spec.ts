@@ -106,7 +106,6 @@ test('loads, answers, changes credit and confirms withdrawal privately', async (
          || animation.effect?.getComputedTiming().endTime === Infinity));
       const { violations } = await axeFor(page)
          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
-         .disableRules(['label-content-name-mismatch'])
          .analyze();
       expect(violations.filter(({ impact }) => impact === 'serious' || impact === 'critical'), theme).toEqual([]);
    }

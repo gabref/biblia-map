@@ -8,7 +8,7 @@ import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
 import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, bookLabels, fillAxisHoles, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
+import { barShape, bookLabels, fillAxisHoles, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, selectFamily, selectTicks, stripIntensity, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
 
 let store: TimelineStore;
 // Every test gets its own store: clearTimelineCache() drops the cached stores, and the fetch mock answers with fresh JSON,
@@ -84,15 +84,15 @@ it('routes consecutive periods through separate lane SVGs and combines descendan
    person.periods = [ original, { ...original, regions: [ 'benjamin' ] }, { ...original, regions: [ 'babylonia' ] } ];
    const scale = scaleFor([ -700, -500 ]);
    const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
-   const open = chartLayout(lanes, scale, new Set(), person.id, 'en', desktop);
+   const open = chartLayout(lanes, scale, new Set(), 'en', desktop);
    expect(open[0].rows.map(row => row.lane.region.id)).toEqual([ 'judah', 'benjamin' ]);
    expect(open[0].connections.filter(c => c.person === person)).toHaveLength(2);
    expect(open[1].connections.filter(c => c.person === person)).toHaveLength(1);
-   const compact = chartLayout(lanes, scale, new Set([ 'judah' ]), person.id, 'en', desktop)[0];
+   const compact = chartLayout(lanes, scale, new Set([ 'judah' ]), 'en', desktop)[0];
    expect(compact.rows).toHaveLength(1);
    expect(compact.rows[0].height).toBe(36);
    for (const width of [1110, 900]) {
-      const touch = chartLayout(lanes, scale, new Set(['judah']), person.id, 'en', { ...phone, chartWidth: width })[0];
+      const touch = chartLayout(lanes, scale, new Set(['judah']), 'en', { ...phone, chartWidth: width })[0];
       expect(touch.rows[0].height * width / 1110).toBeCloseTo(44);
    }
    expect(compact.rows[0].strip!.cells.some(cell => cell.people.includes(person))).toBe(true);
@@ -139,12 +139,12 @@ describe('phone height budget', () => {
       expect(roomy.has('judah') || roomy.has('babylonia')).toBe(false);
       expect(roomy).toEqual(defaultCollapsed(lanes));
       // A budget just below "both open" opens only the busier one.
-      const both = height(chartLayout(lanes, scale, roomy, null, 'en', phone));
+      const both = height(chartLayout(lanes, scale, roomy, 'en', phone));
       const one = budgetCollapsed(lanes, scale, 'en', { ...phone, budget: both - 1 });
       const [ first, second ] = marks('judah') >= marks('babylonia') ? [ 'judah', 'babylonia' ] : [ 'babylonia', 'judah' ];
       expect(one.has(first)).toBe(false);
       expect(one.has(second)).toBe(true);
-      expect(height(chartLayout(lanes, scale, one, null, 'en', phone))).toBeLessThanOrEqual(both - 1);
+      expect(height(chartLayout(lanes, scale, one, 'en', phone))).toBeLessThanOrEqual(both - 1);
       expect(PHONE_OPEN_BUDGET).toBe(1200);
    });
 
@@ -173,26 +173,69 @@ describe('phone height budget', () => {
 it('keeps 13-unit event rows when the chart is measured at its natural width, taller rows when squeezed', () => {
    const scale = scaleFor([ -700, -500 ]);
    const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
-   expect(chartLayout(lanes, scale, new Set(), null, 'en', desktop)[0].eventRowHeight).toBe(13);
-   expect(chartLayout(lanes, scale, new Set(), null, 'en', { ...desktop, chartWidth: 313 })[0].eventRowHeight).toBeCloseTo(13 * 1110 / 313);
+   expect(chartLayout(lanes, scale, new Set(), 'en', desktop)[0].eventRowHeight).toBe(13);
+   expect(chartLayout(lanes, scale, new Set(), 'en', { ...desktop, chartWidth: 313 })[0].eventRowHeight).toBeCloseTo(13 * 1110 / 313);
 });
 
-it.each([desktop, phone])('reuses unchanged geometry with touch=$touch when the selection changes', geometry => {
-   const scale = scaleFor(null);
-   const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
-   const collapsed = new Set(['judah']);
-   const base = chartLayout(lanes, scale, collapsed, null, 'en', geometry);
-   const layout = chartLayout(lanes, scale, collapsed, 'jeremiah', 'en', { ...geometry, base });
-   expect(layout).toEqual(chartLayout(lanes, scale, collapsed, 'jeremiah', 'en', geometry));
-   expect(layout.find(f => f.region.id === 'babylonia')).toBe(base.find(f => f.region.id === 'babylonia'));
-   expect(layout[0].rows[0].strip!.underlines.length).toBeGreaterThan(0);
+describe('a selection is laid over the lanes and moves nothing (owner, 2026-12-22)', () => {
+   const lanes = new Set(LANE_TYPES);
+   function drawn(window: [ number, number ] | null, geometry: Parameters<typeof chartLayout>[4] = desktop, collapsed = new Set<string>()) {
+      const scale = scaleFor(window), contents = laneContents(store, scale, { lanes, regions: null });
+      const rest = chartLayout(contents, scale, collapsed, 'en', geometry), before = structuredClone(rest);
+      const select = (id: string, shown: ReadonlySet<typeof LANE_TYPES[number]> = lanes) =>
+         rest.map(family => selectFamily(family, store.people().find(p => p.id === id)!, scale, 'en', shown));
+      return { scale, rest, before, select };
+   }
+
+   it.each([ desktop, phone ])('changes only the lanes that hold the person, in a copy (touch=$touch)', geometry => {
+      const { rest, before, select } = drawn(null, geometry, new Set([ 'judah' ]));
+      const lit = select('jeremiah');
+      expect(rest).toEqual(before);
+      expect(lit.find(f => f.region.id === 'babylonia')).toBe(rest.find(f => f.region.id === 'babylonia'));
+      // A collapsed lane underlines the person's years on its strip.
+      expect(lit[0].rows[0].underlines!.length).toBeGreaterThan(0);
+      expect(lit[0]).toEqual({ ...rest[0], selected: 'jeremiah', rows: [ { ...rest[0].rows[0], underlines: lit[0].rows[0].underlines }, ...rest[0].rows.slice(1) ] });
+   });
+
+   it('draws a person the wide view leaves out, with the name, in free room', () => {
+      const daniel = store.people().find(p => p.id === 'daniel')!;
+      daniel.importance = 'minor';
+      const { rest, select } = drawn(null);
+      const marks = (families: typeof rest) => families.flatMap(f => f.rows).flatMap(r => [ ...r.kings, ...r.periods ]);
+      expect(marks(rest).some(p => p.person === daniel)).toBe(false);
+      const lit = marks(select('daniel')), own = lit.filter(p => p.person === daniel);
+      expect(own.length).toBeGreaterThan(0);
+      expect(own[0]).toMatchObject({ added: true, label: expect.stringMatching(/^Daniel/) });
+      expect(lit.filter(p => p.person !== daniel)).toEqual(marks(rest));
+      // The reader's own filter still wins.
+      expect(select('daniel', new Set([ 'writing', 'events', 'world' ] as const)).map(f => f.rows)).toEqual(rest.map(f => f.rows));
+   });
+
+   it('puts a name with no free room over other marks: the names it touches are hidden, every bar stays', () => {
+      const { scale, rest } = drawn([ -700, -500 ]);
+      const jeremiah = store.people().find(p => p.id === 'jeremiah')!, daniel = store.people().find(p => p.id === 'daniel')!;
+      const family = rest.find(f => f.region.id === 'judah')!, [ row ] = family.rows, own = row.periods.find(p => p.person === jeremiah)!;
+      // Bars and names of Daniel's all over the lane; Jeremiah's bar is there, without its name.
+      const crowd = Array.from({ length: Math.ceil(row.height / 4) }, (_, i) => ({ ...own, person: daniel, index: i, x1: scale.mainStart, x2: scale.mainEnd,
+         y: row.y + i * 4, label: 'Daniel', labelX: scale.mainStart + i * 131 % 900, labelY: row.y + i * 4 }));
+      const crowded = { ...row, kings: [], events: [], periods: [ { ...own, label: '' }, ...crowd ] };
+      const lit = selectFamily({ ...family, rows: [ crowded ], rowOf: new Map([ [ 'judah', crowded ] ]) }, jeremiah, scale, 'en', lanes).rows[0];
+      expect(lit).toMatchObject({ y: row.y, height: row.height });
+      // The last mark of the row, so its plate and name lie over the others.
+      const named = lit.periods.at(-1)!;
+      expect(named).toMatchObject({ person: jeremiah, added: true, x1: own.x1, x2: own.x2, y: own.y, label: expect.stringMatching(/^Jeremiah/) });
+      const end = (p: typeof named) => p.labelX + textWidth(p.label, 11, 700) + 2;
+      const under = crowd.filter(p => p.labelX < end(named) && named.labelX < end(p) && Math.abs(p.labelY - named.labelY) < 11);
+      expect(under.length).toBeGreaterThan(0);
+      expect(lit.periods.slice(0, -1)).toEqual(crowd.map(p => under.includes(p) ? { ...p, label: '' } : p));
+   });
 });
 
 describe('names of bars that run past the window (R-2)', () => {
    function marks(window: [ number, number ]) {
       const scale = scaleFor(window);
       const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
-      const rows = chartLayout(lanes, scale, new Set(), null, 'en', desktop).flatMap(f => f.rows);
+      const rows = chartLayout(lanes, scale, new Set(), 'en', desktop).flatMap(f => f.rows);
       return { scale, rows, periods: rows.flatMap(r => r.periods.map(p => ({ ...p, row: r }))) };
    }
 
@@ -229,7 +272,7 @@ describe('names of bars that run past the window (R-2)', () => {
       jeremiah.short = { en: 'Jer' };
       const own = marks([-700, -500]).periods.filter(p => p.person === jeremiah);
       expect(own).toHaveLength(3);
-      expect(own.map(p => p.labelY - p.y)).toEqual([4, 4, -8]);
+      expect(own.map(p => Math.round(1e6 * (p.labelY - p.y)) / 1e6)).toEqual([4, 4, -8]);
       expect(own[1].label).toBe('Jer');
       expect(own[1].y - own[0].y).toBe(13);
       jeremiah.periods.pop();
@@ -294,7 +337,7 @@ describe('regionTicks (R-1)', () => {
 describe('regionTicks: the era placed as on the Main view at every width (design review N-1, M-2, R5-2)', () => {
    const era = (t: { label: string; year: number }) => t.year > 0 || /B\.C\.E\./.test(t.label);
    const phone = (window: [ number, number ]) => regionTicks(regionScale(store.core().axis, [], window), 'en',
-      { selected: [], notable: [] }, { scroll: true, repeat: true }).filter(t => t.label);
+      [], { scroll: true, repeat: true }).filter(t => t.label);
    const slices = (ticks: ReturnType<typeof phone>) => {
       const out: Array<typeof ticks> = [];
       // From the end of the lane-name gutter (150 units, one px each on a phone) to the right edge.
@@ -317,7 +360,7 @@ describe('regionTicks: the era placed as on the Main view at every width (design
    });
    it('labels are bare between the carriers, and never overlap at the size they are drawn', () => {
       for (const scroll of [ true, false ]) {
-         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { scroll, repeat: scroll });
+         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', [], { scroll, repeat: scroll });
          const shown = ticks.filter(t => t.label);
          expect(shown.filter(t => !era(t)).length).toBeGreaterThan(0);
          shown.forEach((t, i) => { if (i) expect(labelBox(t)[0] - labelBox(shown[i - 1])[1]).toBeGreaterThanOrEqual(8 - 1e-9); });
@@ -325,7 +368,7 @@ describe('regionTicks: the era placed as on the Main view at every width (design
    });
    it('a wider drawing than the screen asks the era more often in drawing units', () => {
       const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);
-      const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', { selected: [], notable: [] }, { unitsPerPx, repeat: true })
+      const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', [], { unitsPerPx, repeat: true })
          .filter(t => t.label && /B\.C\.E\./.test(t.label)).length;
       expect(carriers(0.5)).toBeGreaterThan(carriers(1.5));
    });
@@ -343,9 +386,9 @@ describe('regionTicks: the era placed as on the Main view at every width (design
    });
    it('a wide mouse screen does not repeat the era: the first label and next to C.E. only, as Main (R5-2)', () => {
       const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);
-      const era = regionTicks(scale, 'en', { selected: [], notable: [] }).filter(t => t.label && /B\.C\.E\./.test(t.label));
+      const era = regionTicks(scale, 'en', []).filter(t => t.label && /B\.C\.E\./.test(t.label));
       expect(era).toHaveLength(1);
-      const toCe = regionTicks(regionScale(store.core().axis, [], [ -300, 100 ]), 'en', { selected: [], notable: [] }).filter(t => t.label);
+      const toCe = regionTicks(regionScale(store.core().axis, [], [ -300, 100 ]), 'en', []).filter(t => t.label);
       const ce = toCe.filter(t => t.year > 0).map(t => t.x);
       const far = toCe.filter(t => t.year <= 0 && t !== toCe[0] && !ce.some(x => Math.abs(x - t.x) < 180));
       expect(far.length).toBeGreaterThan(0);
@@ -389,10 +432,36 @@ describe('axis years (round 2)', () => {
       expect(selectedYears({ kind: 'chapter', row: { written: instant(-580, 'circa') } } as unknown as EntryRef)).toEqual([ -580 ]);
       expect(selectedYears(null)).toEqual([]);
    });
-   it('a selected year is labelled exactly on the axis, a round one gives way', () => {
-      const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en', { selected: [ -600 ], notable: [] });
-      const mark = ticks.find(t => t.year === -600)!;
-      expect(mark).toMatchObject({ kind: 'selected', label: '601' });
+   it('labels a selected year exactly, on the row kept for it, and leaves every other label where it was', () => {
+      const scale = scaleFor([ -660, -560 ]), rest = regionTicks(scale, 'en').filter(t => t.label);
+      const ticks = selectTicks(rest, [ -600 ], scale, 'en');
+      expect(rest.some(t => t.year === -600)).toBe(false);
+      expect(ticks.find(t => t.year === -600)).toMatchObject({ kind: 'selected', label: '601', row: 1 });
+      expect(ticks.filter(t => t.year !== -600)).toEqual(rest);
+      // A year the axis names already stays in its place and changes only its look.
+      const named = rest[1];
+      expect(selectTicks(rest, [ named.year ], scale, 'en')).toEqual(rest.map(t => t === named ? { ...t, kind: 'selected' } : t));
+      expect(selectTicks(rest, [], scale, 'en')).toEqual(rest);
+      expect(selectTicks(rest, [ -900 ], scale, 'en')).toEqual(rest);
+   });
+   it('labels the first years first; one with no room beside them on either row keeps its line and has no label', () => {
+      const scale = scaleFor([ -1100, -200 ]), rest = regionTicks(scale, 'en').filter(t => t.label);
+      const years = [ -606, -596, -601, -611 ], ticks = selectTicks(rest, years, scale, 'en');
+      const at = (year: number) => ticks.find(t => t.year === year)!;
+      expect(years.map(year => [ at(year).label, at(year).row ])).toEqual([ [ '607', 1 ], [ '597', 0 ], [ '', undefined ], [ '', undefined ] ]);
+      for (const year of years) expect(at(year)).toMatchObject({ kind: 'selected', x: scale.x(year) });
+      // On the row of the ordinary labels a year hides only those it would touch.
+      const box = labelBox(at(-596));
+      for (const t of rest) {
+         const near = labelBox(t)[0] < box[1] + 8 && box[0] < labelBox(t)[1] + 8;
+         expect(at(t.year)).toEqual(near ? { ...t, label: '' } : t);
+      }
+   });
+   it('names the era of the years on a phone only where it takes no other year\'s room', () => {
+      const scale = scaleFor([ -1100, -200 ]), rest = regionTicks(scale, 'en', [], { repeat: true }).filter(t => t.label);
+      const labels = (years: number[]) => selectTicks(rest, years, scale, 'en', { repeat: true }).filter(t => years.includes(t.year)).map(t => [ t.label, t.row ]);
+      expect(labels([ -646, -546 ])).toEqual([ [ '647 B.C.E.', 1 ], [ '547 B.C.E.', 1 ] ]);
+      expect(labels([ -646, -611 ])).toEqual([ [ '647', 1 ], [ '612', 1 ] ]);
    });
 });
 
@@ -519,7 +588,7 @@ describe('chapter dots and book labels (R2-2, R2-9)', () => {
       const many = Array.from({ length: 104 }, (_, i) => ({ ...chapters[0], id: `x-${i}`, book: 24, chapter: 104 - i, written }));
       const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: new Set([ 'judah' ]) });
       lanes[0].chapters = many;
-      const row = chartLayout(lanes, scale, new Set(), null, 'en', desktop)[0].rows[0];
+      const row = chartLayout(lanes, scale, new Set(), 'en', desktop)[0].rows[0];
       const x = scale.x(-579)!;
       for (const dot of row.chapters) expect(Math.abs(dot.x - x)).toBeLessThanOrEqual(3 * small.cell + small.cell / 2);
       const placed = row.chapters.filter(d => !d.overflow).map(d => d.chapter.chapter);
@@ -532,7 +601,7 @@ describe('chapter dots and book labels (R2-2, R2-9)', () => {
 it('labels a narrow kingdom box with its short name when the full name does not fit (design M-7)', () => {
    const scale = scaleFor([ -1900, -230 ]);
    const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
-   const groups = chartLayout(lanes, scale, new Set(), null, 'en', desktop).flatMap(f => f.rows.flatMap(r => r.groups));
+   const groups = chartLayout(lanes, scale, new Set(), 'en', desktop).flatMap(f => f.rows.flatMap(r => r.groups));
    const babylon = groups.find(g => g.group.id === 'babylonian-empire')!;
    expect(babylon.x2 - babylon.x1).toBeLessThan(textWidth('Babylonian Empire') + 8);
    expect(babylon.label).toBe('Babylon');

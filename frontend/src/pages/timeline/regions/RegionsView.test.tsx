@@ -14,6 +14,8 @@ import { LANE_TYPES } from './regionsLayout';
 // The fixture lanes are short: a test can shrink the phone height budget to see it cut lanes.
 const budget = vi.hoisted(() => ({ value: undefined as number | undefined }));
 const regionShellRender = vi.hoisted(() => vi.fn());
+/** The people whose bars are drawn, one entry per bar and render (a lane asks how each bar starts). */
+const drawnBars = vi.hoisted(() => [] as string[]);
 vi.mock('./RegionsControls', async importOriginal => {
    const controls = await importOriginal<typeof import('./RegionsControls')>();
    return { ...controls, filterCount: (...args: Parameters<typeof controls.filterCount>) => {
@@ -26,6 +28,9 @@ vi.mock('./regionsLayout', async importOriginal => {
    return { ...layout, budgetCollapsed: (...args: Parameters<typeof layout.budgetCollapsed>) => {
       const [ contents, scale, locale, geometry ] = args;
       return layout.budgetCollapsed(contents, scale, locale, { ...geometry, budget: budget.value ?? geometry.budget });
+   }, fadesStart: (period: Parameters<typeof layout.fadesStart>[0]) => {
+      drawnBars.push(period.person.id);
+      return layout.fadesStart(period);
    } };
 });
 
@@ -606,12 +611,25 @@ it('keeps the selected person’s exact years and the flag caption on separate r
       return el!;
    });
    // Death 581 B.C.E., and the exact start of his work as a prophet, 647.
-   expect([ ...strip.querySelectorAll('text.regions-axis-selected') ].map(node => node.textContent)).toEqual([ '647', '581' ]);
+   expect([ ...strip.querySelectorAll('text.regions-axis-selected') ].map(node => node.textContent)).toEqual([ '581', '647' ]);
    const hint = strip.querySelector('.tl-year-flag .tl-chart-label')!;
    expect(hint).toHaveTextContent('follows the mouse');
    for (const label of strip.querySelectorAll('text.regions-axis-selected')) {
       expect(Number(label.getAttribute('y')) - Number(hint.getAttribute('y'))).toBeGreaterThanOrEqual(14);
    }
+});
+
+it('draws again only the lanes that hold the selected person', async () => {
+   renderView('?win=-700..-500');
+   const lane = await screen.findByRole('img', { name: /^Judah ·/ });
+   await waitFor(() => expect(drawnBars).toContain('nebuchadnezzar'));
+   drawnBars.length = 0;
+   fireEvent.click(within(lane).getAllByText(/^Jeremiah ·/, { selector: 'title' })[0].parentElement!);
+   await waitFor(() => expect(lane.querySelector('g[data-selected]')).toBeTruthy());
+   // His exact years redraw the lines behind every lane, not the marks.
+   expect(document.querySelectorAll('.regions-chart line[stroke="var(--select)"]').length).toBeGreaterThan(1);
+   expect(new Set(drawnBars)).toContain('jeremiah');
+   expect(new Set(drawnBars)).not.toContain('nebuchadnezzar');
 });
 
 it('narrow: a mouse click on a person bar selects them and opens the sheet', async () => {

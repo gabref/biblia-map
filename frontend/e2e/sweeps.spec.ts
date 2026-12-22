@@ -488,10 +488,9 @@ test('Regions separates the mouse flag row from the Period strip', async ({ page
    expect(gap).toBeGreaterThanOrEqual(4);
 });
 
-// Owner-side ruling 2026-12-17: in the default overview Egypt's ten label rows are full (Jacob's sons' stays,
-// Gen 46-49), so Johanan's long label knowingly yields there; his bar stays. Selecting him gives his name
-// priority at the same scale. The selected view sits near the height limit (295.6 of 300): a failure there
-// means the label packing changed, not flakiness.
+// Owner-side rulings: in the default overview Egypt's ten label rows are full (Jacob's sons' stays, Gen 46-49), so
+// Johanan's long name goes above his bar (2026-12-17); selecting him moves nothing (2026-12-22), so the lane is as tall in
+// both views. It sits near the height limit (251.6 of 256): a failure there means the label packing changed, not flakiness.
 for (const [ query, name ] of [ [ '', 'Jesus' ], [ '?sel=johanan-son-of-kareah', 'Johanan (son of Kareah)' ] ]) {
    test(`Regions keeps Egypt compact with the full wrapped name available${query ? ' on selection' : ''}`, async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo));
@@ -507,8 +506,10 @@ for (const [ query, name ] of [ [ '', 'Jesus' ], [ '?sel=johanan-son-of-kareah',
       const gap = await period.evaluate(mark => mark.querySelector('.regions-bar')!.getBoundingClientRect().top
          - mark.querySelector('.regions-name')!.getBoundingClientRect().bottom);
       expect(gap).toBeGreaterThanOrEqual(0);
-      const familyHeight = await egypt.evaluate(svg => (svg as SVGSVGElement).viewBox.baseVal.height);
-      expect(familyHeight).toBeLessThan(300);
+      // The lane alone, without the year strip over it, which keeps one height whatever is selected.
+      const height = (svg: SVGElement | HTMLElement) => (svg as SVGSVGElement).viewBox.baseVal.height;
+      const strip = await page.locator('.regions-axis svg').first().evaluate(height);
+      expect(await egypt.evaluate(height) - strip).toBeLessThan(256);
    });
 }
 

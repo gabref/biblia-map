@@ -274,12 +274,13 @@ test('an unlabelled reign card shows its name and X keeps the person selected', 
    const kings = crowdedReigns();
    await page.route(/\/all\/people\.json(?:\?|$)/, route => route.fulfill({ json: { people: kings } }));
    await gotoReady(page, '/timeline/regions?win=-740..-660');
-   const mark = page.locator('.regions-king[data-person]:not(:has(> text))').first();
-   await expect(mark).toBeVisible();
-   const id = (await mark.getAttribute('data-person'))!;
+   const unnamed = page.locator('.regions-king[data-person]:not(:has(> text))').first();
+   await expect(unnamed).toBeVisible();
+   const id = (await unnamed.getAttribute('data-person'))!;
    const selected = kings.find(king => king.id === id)!;
    const name = selected.name.en;
-   const bar = mark.locator('.regions-bar');
+   // By id: once selected, the reign has its name.
+   const bar = page.locator(`.regions-king[data-person="${id}"] .regions-bar`);
    await bar.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
    await bar.hover();
    await expect(page.locator('.tl-pop')).toHaveCount(0);

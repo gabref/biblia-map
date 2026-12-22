@@ -28,6 +28,7 @@ export interface VerseCardProps {
    /**
     * The card is the content of a link: a plain box with no label of its own, so the link's name is all of it
     * (reference, meta, verse). A labelled `article` would replace that content with the reference alone.
+    * `actions` and `onClick` are ignored: a link holds no other controls.
     */
    inLink?: boolean;
    /** Makes the whole card a button. */

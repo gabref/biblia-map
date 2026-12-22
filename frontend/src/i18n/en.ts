@@ -213,7 +213,7 @@ export const en = {
    'home.insights.body': 'Which books quote each other most, the most cited verses and clusters of connected passages.',
    'home.insights.cta': 'Open Insights',
    'home.nav.pages': 'Pages',
-   'home.nav.savedCount': '{count} saved verses',
+   'home.nav.savedCount': '{count, plural, one {# saved verse} other {# saved verses}}',
    'home.shortcuts.title': 'Keyboard shortcuts',
    'home.shortcuts.description': 'Single-key shortcuts are off while you type in a field.',
    'home.shortcuts.search': 'Search verses',

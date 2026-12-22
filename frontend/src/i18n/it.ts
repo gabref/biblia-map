@@ -208,7 +208,7 @@ export const it: Messages = {
    'home.insights.body': 'Quali libri si citano di più a vicenda, i versetti più citati e i gruppi di passi collegati.',
    'home.insights.cta': 'Apri Statistiche',
    'home.nav.pages': 'Pagine',
-   'home.nav.savedCount': '{count} versetti salvati',
+   'home.nav.savedCount': '{count, plural, one {# versetto salvato} other {# versetti salvati}}',
    'home.shortcuts.title': 'Scorciatoie da tastiera',
    'home.shortcuts.description': 'Le scorciatoie a un tasto sono disattivate mentre scrivi in un campo.',
    'home.shortcuts.search': 'Cerca versetti',

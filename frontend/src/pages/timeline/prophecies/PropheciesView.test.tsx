@@ -32,8 +32,12 @@ it('names the sources of the prophecy and of each fulfilment', async () => {
    renderView('', { 'all/prophecies.json': { prophecies: [ { ...p, sources: [ source('Whole prophecy') ], fulfilments: [
       { ...first, sources: [ source('In Babylon') ], when: { ...first.when, sources: [ source('Its date') ] } }, { ...second, sources: [] } ] } ] } });
    const chain = await screen.findByRole('region', { name: 'Chain of fulfilments' });
-   expect([ ...chain.querySelectorAll('.tl-sources') ].map(list => [ list.previousElementSibling?.textContent,
-      ...[ ...list.children ].map(item => item.textContent) ])).toEqual([ [ undefined, 'Whole prophecy' ], [ 'Babylon', 'In Babylon', 'Its date' ] ]);
+   const lists = () => [ ...chain.querySelectorAll('.tl-sources') ].map(list => [ list.previousElementSibling?.textContent,
+      ...[ ...list.children ].map(item => item.textContent) ]);
+   // Those of the fulfilments are folded: open, their length would move what is below with each prophecy picked.
+   expect(lists()).toEqual([ [ undefined, 'Whole prophecy' ] ]);
+   fireEvent.click(within(chain).getByRole('button', { name: '2 fulfilments' }));
+   expect(lists()).toEqual([ [ undefined, 'Whole prophecy' ], [ 'Babylon', 'In Babylon', 'Its date' ] ]);
 });
 
 it('shows hits for the chosen convergence year and opens their prophecy', async () => {

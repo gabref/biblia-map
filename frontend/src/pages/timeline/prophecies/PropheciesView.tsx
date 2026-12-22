@@ -12,9 +12,10 @@ import { formatDated, whenMid, whenSources } from '../../../timeline/format/date
 import { chapterName } from '../../../timeline/format/entries';
 import { newSources } from '../../../timeline/format/sources';
 import { txt } from '../../../timeline/format/text';
+import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
-import { useEntryLanding } from '../../../timeline/ui/entryLanding';
+import { opensOnEntry, useEntryLanding } from '../../../timeline/ui/entryLanding';
 import { SourceList } from '../../../timeline/ui/SourceList';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
@@ -69,8 +70,11 @@ function ChainPanel({ prophecy, store, params, isolated, onToggle }: {
       <dl>
          {chapter && <><dt>{t('timeline.prophecies.chapter')}</dt><dd>{name} · {dateText(chapter.written, locale)}</dd></>}
          <dt>{t('timeline.entry.sources')}</dt><dd><SourceList sources={prophecy.sources} params={params} />
-            {prophecy.fulfilments.map(f => <div key={f.id}><p className="caption">{fulfilmentName(f, store, locale)}</p>
-               <SourceList sources={newSources([ ...f.sources, ...whenSources(f.when) ])} params={params} /></div>)}</dd>
+            {/* Folded: open, their length would move the band of the canon below with each prophecy picked. */}
+            <Disclosure key={prophecy.id} label={t('timeline.prophecies.convCount', { count: prophecy.fulfilments.length })} defaultOpen={opensOnEntry()}>
+               {prophecy.fulfilments.map(f => <div key={f.id}><p className="caption">{fulfilmentName(f, store, locale)}</p>
+                  <SourceList sources={newSources([ ...f.sources, ...whenSources(f.when) ])} params={params} /></div>)}
+            </Disclosure></dd>
       </dl>
       {store.has('research/index.json') && <ResearchCards store={store} id={prophecy.id} params={params} />}
       {chapter && name && <div className="tl-row-links">

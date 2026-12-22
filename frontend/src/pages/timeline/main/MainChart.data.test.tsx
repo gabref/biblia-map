@@ -127,12 +127,16 @@ describe.each(views)('selecting moves nothing on the real data: %s', (_, window)
    });
    it('keeps the years and names of a pinned chapter where they are when another is hovered or the oldest pin goes', { timeout: 120_000 }, async () => {
       const { container, rerender } = await act(async () => render(draw({})));
-      const moved: string[] = [], seen = new Set<string>();
-      for (const pins of [ [ 'psalms-50', 'judges-5', '1-samuel-26' ], [ 'john-18', 'luke-20', 'john-10' ], [ 'jeremiah-22', 'ezekiel-3', 'jeremiah-14' ],
-         [ '1-kings-19', '1-kings-6' ], [ 'romans-6', 'hebrews-6', 'acts-22' ], [ 'mark-15', 'revelation-12', 'luke-18' ] ]) {
+      const moved: string[] = [], twice: string[] = [], seen = new Set<string>();
+      for (const [ pins, other = 'matthew-24' ] of [ [ [ 'psalms-50', 'judges-5', '1-samuel-26' ] ], [ [ 'john-18', 'luke-20', 'john-10' ] ], [ [ 'jeremiah-22', 'ezekiel-3', 'jeremiah-14' ] ],
+         [ [ '1-kings-19', '1-kings-6' ] ], [ [ 'romans-6', 'hebrews-6', 'acts-22' ] ], [ [ 'mark-15', 'revelation-12', 'luke-18' ] ],
+         // The first pin was written outside the period (no mark, only its curve): in 700–500 B.C.E., then in the first century.
+         [ [ 'psalms-72', 'daniel-2' ], '1-kings-1' ], [ [ 'psalms-137', 'romans-6' ], 'acts-3' ],
+         // Two pins with one landing.
+         [ [ '1-chronicles-27', '1-chronicles-18', 'john-7' ], '2-samuel-13' ] ] as Array<[ pins: string[], other?: string ]>) {
          const focus = pins.at(-1)!;
          let last = new Map<string, string[]>();
-         const steps: Array<[ string, Partial<MainChartProps> ]> = [ [ 'nothing lit', {} ], [ 'pinned', { pins, focus } ], [ 'another hovered', { pins, focus: 'matthew-24' } ], [ 'back', { pins, focus } ],
+         const steps: Array<[ string, Partial<MainChartProps> ]> = [ [ 'nothing lit', {} ], [ 'pinned', { pins, focus } ], [ 'another hovered', { pins, focus: other } ], [ 'back', { pins, focus } ],
             [ 'the oldest hovered', { pins, focus: pins[0] } ], [ 'back', { pins, focus } ], [ 'the oldest off', { pins: pins.slice(1), focus } ], [ 'a data file arrives', { pins: pins.slice(1), focus } ] ];
          for (const [ step, state ] of steps) {
             // The files load in place, and years and names do not depend on them.
@@ -142,12 +146,14 @@ describe.each(views)('selecting moves nothing on the real data: %s', (_, window)
             for (const [ key, places ] of now) {
                const [ few, many ] = [ last.get(key) ?? [], places ].sort((a, b) => a.length - b.length);
                if (!few.every(at => many.includes(at))) moved.push(`${pins}, ${step}: ${key}: ${last.get(key)} -> ${places}`);
+               if (places.length > 1 && key.startsWith('landing')) twice.push(`${pins}, ${step}: ${key}: ${places}`);
                seen.add(key.split(' ')[0]);
             }
             last = now;
          }
       }
       expect(moved).toEqual([]);
+      expect(twice).toEqual([]);
       expect([ ...seen ].sort()).toEqual([ 'landing', 'name', 'year' ]);
    });
 });

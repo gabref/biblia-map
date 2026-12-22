@@ -693,13 +693,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       return index;
    }, [curves]);
    const litCurves = useMemo(() => lit.flatMap(ch => curvesByChapter.get(ch.id) ?? []), [curvesByChapter, lit]);
-   // The focus or a pin without a mark (outside the window) keeps its lit curves, from the window's edge (I-3).
-   const unmarkedCurves = useMemo(() => !lanes.has('writing') ? [] : lit.flatMap(ch => {
-      if (!chapters.includes(ch) || markById.has(ch.id)) return [];
-      return chapterCurves(ch, scale, { prophecyLane: lanes.has('prophecies'), hideLow: options.hideLow, edgeX: scale.end - 5, lit: true })
-         .map(c => ({ ...c, color: chapterColor(ch.book), d: c.hiddenZone ? null : curve(c.x1, writingAxis + 3, c.x2, referredAxis - 4) }));
-   }), [chapters, lanes, scale, options.hideLow, markById, writingAxis, referredAxis, lit]);
-   const litList = useMemo(() => [...litCurves.map(i => curves[i]), ...unmarkedCurves], [litCurves, curves, unmarkedCurves]);
+   // In the order of `lit`, in which the names under the landings get their place. The focus or a pin without a mark (outside
+   // the window) keeps its lit curves, from the window's edge (I-3).
+   const litList = useMemo(() => lit.flatMap(ch => curvesByChapter.get(ch.id)?.map(i => curves[i])
+      ?? (!lanes.has('writing') || !chapters.includes(ch) || markById.has(ch.id) ? []
+         : chapterCurves(ch, scale, { prophecyLane: lanes.has('prophecies'), hideLow: options.hideLow, edgeX: scale.end - 5, lit: true })
+            .map(c => ({ ...c, color: chapterColor(ch.book), d: c.hiddenZone ? null : curve(c.x1, writingAxis + 3, c.x2, referredAxis - 4) })))),
+   [chapters, lanes, scale, options.hideLow, markById, writingAxis, referredAxis, lit, curves, curvesByChapter]);
    const changedCurves = useRef(new Set<SVGPathElement>());
    useLayoutEffect(() => {
       const old = changedCurves.current, next = new Set<SVGPathElement>();
@@ -960,8 +960,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   // Landing and arrow labels draw at the inherited regular weight.
                   const nameWidth = textWidth(nameLabel);
                   const dx = c.outside === 'left' ? scale.mainStart + 2 : Math.max(34, Math.min(W - nameWidth - 5, c.x2 + 5));
-                  const nameKey = c.chapter + nameLabel + c.x2;
-                  const nameRow = showLanding && !eventY && nameLabel
+                  // Two chapters with one landing print its name once, as a year on the axis.
+                  const nameKey = nameLabel + c.x2;
+                  const nameRow = showLanding && !eventY && nameLabel && !(nameKey in kept.rows)
                      ? kept.rows[nameKey] = [lastRows[nameKey] ?? 0, 0, 1].find(row => nameBoxes.fits(dx, row * 14, nameWidth, 1, 3)) : undefined;
                   const modeLabel = c.forward ? mode+' '+direction : direction+' '+mode;
                   const middle = (c.x1 + c.x2)/2, modeWidth = textWidth(modeLabel) + 12;

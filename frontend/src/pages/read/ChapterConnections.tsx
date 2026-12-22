@@ -64,14 +64,18 @@ export function ChapterConnections({
                         type="button"
                         className="read-cc__bar"
                         aria-expanded={summary.source === 'adjacency' ? isOpen : undefined}
-                        aria-label={t('read.chapter.bookAria', { book: name, count: tally.count })}
+                        // The name repeats the visible line (book, "within this book", count) before what the button does.
+                        aria-label={t('read.chapter.bookAria', {
+                           book: tally.bookNumber === currentBook ? `${name} · ${t('read.chapter.self')}` : name,
+                           count: formatNumber(tally.count),
+                        })}
                         onClick={() => setExpanded(isOpen ? null : tally.bookNumber)}
                         style={{ '--bar': (tally.count / Math.max(1, max)).toFixed(3) } as React.CSSProperties}
                      >
                         <span className="read-cc__name">
                            {name}
                            {tally.bookNumber === currentBook ? <span className="read-cc__self t-caption"> · {t('read.chapter.self')}</span> : null}
-                        </span>
+                        </span>{' '}
                         <span className="read-cc__value">{formatNumber(tally.count)}</span>
                         <span className="read-cc__track" aria-hidden="true">
                            <span className="read-cc__fill" />
@@ -88,14 +92,14 @@ export function ChapterConnections({
                                  <li key={chapter.chapterNumber}>
                                     <a
                                        href={href}
-                                       aria-label={t('read.chapter.open', { label })}
+                                       aria-label={t('read.chapter.open', { label, count: chapter.count })}
                                        onClick={(event) => {
                                           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                                           event.preventDefault();
                                           navigate(href);
                                        }}
                                     >
-                                       <span>{label}</span>
+                                       <span>{label}</span>{' '}
                                        <span className="read-cc__chapter-count">{chapter.count}</span>
                                     </a>
                                  </li>

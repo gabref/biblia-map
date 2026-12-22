@@ -30,9 +30,9 @@ describe('LanguageSwitcher', () => {
       render(<LanguageSwitcher />);
 
       expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
-      const italian = screen.getByRole('button', { name: 'Italiano' });
+      const italian = screen.getByRole('button', { name: 'IT, Italiano' });
 
-      expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByRole('button', { name: 'EN, English' })).toHaveAttribute('aria-pressed', 'true');
       expect(italian).toHaveAttribute('aria-pressed', 'false');
       expect(italian).toHaveAttribute('lang', 'it');
 
@@ -118,7 +118,7 @@ describe('ShellSettingsSheet', () => {
       fireEvent.click(radios[1]);
       expect(onDatasetChange).toHaveBeenCalledWith('nwtsty-i');
       expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Switch to light theme' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Dark, Switch to light theme' })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
       expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/contribute');
       expect(screen.getByRole('link', { name: /Source code/ })).toHaveAttribute('target', '_blank');

@@ -33,8 +33,8 @@ export function LanguageSwitcher({ className, onChange }: LanguageSwitcherProps)
                   type="button"
                   lang={option}
                   aria-pressed={active}
-                  // The endonym ("Italiano") is the accessible name, spoken in its own language.
-                  aria-label={LOCALE_NAMES[option]}
+                  // The visible code, then the endonym ("IT, Italiano"), spoken in its own language.
+                  aria-label={`${option.toUpperCase()}, ${LOCALE_NAMES[option]}`}
                   title={active ? LOCALE_NAMES[option] : t('shell.language.switchTo', { language: LOCALE_NAMES[option] })}
                   data-active={active}
                   onClick={() => {

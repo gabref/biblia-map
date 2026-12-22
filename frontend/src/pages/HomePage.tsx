@@ -80,7 +80,7 @@ function ExampleCard({
 
    return (
       <li>
-         <VerseLink verse={example.ref} params={params} className="home-example" aria-label={label}>
+         <VerseLink verse={example.ref} params={params} className="home-example">
             <div lang={lang}>
                <VerseCard
                   reference={label}

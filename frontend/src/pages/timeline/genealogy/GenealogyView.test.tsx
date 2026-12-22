@@ -823,10 +823,11 @@ it.each(['en', 'it'] as const)('counts only hidden spouses and selects the first
          links: [], pills: [], runs: [], spouses }} selected="A" name="A" summary="Spouses" select={select} toggleRun={vi.fn()} />);
       const stub = container.querySelector('.gen-stub')!;
       expect(stub.querySelector('text')).toHaveTextContent('= X +2 →');
-      const title = locale === 'en' ? 'Spouses of A: X, Second spouse, Third spouse name' : 'Coniugi di A: X, Seconda, Terza';
-      expect(stub.querySelector('title')?.textContent).toBe(title);
-      expect(stub).toHaveAttribute('aria-label', title);
-      fireEvent.click(within(stub as HTMLElement).getByText(/\+2/));
+      // The stub draws one name and a count, so its name says those first and then the others.
+      const named = locale === 'en' ? 'X +2 · Spouses of A: Second spouse, Third spouse name' : 'X +2 · Coniugi di A: Seconda, Terza';
+      expect(stub.querySelector('title')?.textContent).toBe(named);
+      expect(stub).toHaveAttribute('aria-label', named);
+      fireEvent.click(within(stub.querySelector('text') as unknown as HTMLElement).getByText(/\+2/));
       expect(select).toHaveBeenCalledWith('Second spouse', 'stub');
    } finally {
       cleanup();

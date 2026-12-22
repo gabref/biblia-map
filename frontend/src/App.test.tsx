@@ -363,7 +363,7 @@ describe('App on a phone', () => {
       expect(within(group).getAllByRole('radio')).toHaveLength(2);
       expect(within(group).getByRole('radio', { name: /Study Bible \(EN\)/ })).toBeChecked();
       expect(screen.getByRole('heading', { name: 'Theme' })).toBeInTheDocument();
-      expect(screen.getAllByRole('button', { name: 'Italiano' }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole('button', { name: 'IT, Italiano' }).length).toBeGreaterThan(0);
    });
 });
 

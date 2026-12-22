@@ -1,5 +1,6 @@
 import { LocateFixed, Maximize, Minus, Plus, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { leadWithVisible } from '../../../lib/accessibleName';
 import { IconButton } from '../../../components/ui/Button';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -338,7 +339,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} ref={keepFocus} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
                   data-child={p.child} data-kind={p.kind} data-run={p.run.join(' ')}
-                  role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
+                  role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? leadWithVisible(p.label, p.title) : undefined}
                   aria-hidden={settling || undefined} tabIndex={p.kind === 'gap' ? undefined : settling ? -1 :
                      left * k + x >= 0 && (left + w) * k + x <= size.w &&
                      y * k + pan.view.y >= 0 && y * k + pan.view.y <= size.h ? 0 : undefined}
@@ -349,7 +350,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         if (!p.parts) ref.current?.focus({ preventScroll: true });
                      });
                   }}>
-                  <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : p.title}</title>
+                  <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : leadWithVisible(p.label, p.title)}</title>
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
@@ -362,12 +363,17 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      (gap ? 'descendant' : 'child');
                   // A group reduced to a single link keeps its precise relation (e.g. mother of Boaz).
                   const name = txt(node.person.name, locale);
-                  const title = !group || group.peers.length === 1 ? t(`timeline.genealogy.stub.${relation}`, {
+                  const all = (kind: NonNullable<typeof group>['kind'], peers: NonNullable<typeof group>['peers']) =>
+                     t(`timeline.genealogy.stub.${kind}`, { name, peers: peers.map(p => txt(p.person.name, locale)).join(', ') });
+                  let title = !group || group.peers.length === 1 ? t(`timeline.genealogy.stub.${relation}`, {
                      name, peer: txt(peer.person.name, locale),
                   }) + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '') :
-                     t(`timeline.genealogy.stub.${group.kind}`, {
-                        name, peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
-                     });
+                     all(group.kind, group.peers);
+                  // A shared stub that draws some names and a count ("+2", "3 more") is named by what it draws, then
+                  // the others, so no name is read twice. The arrows are not words.
+                  const drawn = group?.parts.map(p => p.text).join('').replace(/[←-⇿=]/g, '').trim();
+                  const more = Number(drawn?.match(/\d+/)?.[0]);
+                  if (group && drawn && more) title = `${drawn} · ${all(group.kind, group.peers.slice(-more))}`;
                   return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                      aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
                      onClick={() => clickStub(peer.id)} onKeyDown={event => activateKey(event, () => clickStub(peer.id))}>

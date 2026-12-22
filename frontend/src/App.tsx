@@ -547,7 +547,7 @@ export function App(): React.ReactElement {
                            onFocus={() => preloadPageHref(item.href, datasetId)}
                         >
                            {item.icon}
-                           <span className="nav-link__label">{t(phone ? (item.tab ?? item.label) : item.label)}</span>
+                           <span className="nav-link__label">{t(phone ? (item.tab ?? item.label) : item.label)}</span>{' '}
                            {item.id === 'study' && savedCount > 0 ? (
                               <span className="nav-count" aria-label={t('home.nav.savedCount', { count: savedCount })}>
                                  {savedCount > 99 ? '99+' : savedCount}

@@ -67,7 +67,7 @@ export function ChapterConnections({
                         // The name repeats the visible line (book, "within this book", count) before what the button does.
                         aria-label={t('read.chapter.bookAria', {
                            book: tally.bookNumber === currentBook ? `${name} · ${t('read.chapter.self')}` : name,
-                           count: formatNumber(tally.count),
+                           count: tally.count,
                         })}
                         onClick={() => setExpanded(isOpen ? null : tally.bookNumber)}
                         style={{ '--bar': (tally.count / Math.max(1, max)).toFixed(3) } as React.CSSProperties}

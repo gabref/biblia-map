@@ -715,7 +715,7 @@ const ChordDiagram = memo(function ChordDiagram({
                         role="button"
                         tabIndex={index === tabStop ? 0 : -1}
                         aria-pressed={selected}
-                        aria-label={showLabel ? leadWithVisible(abbreviateBook(book), arcLabel(index)) : arcLabel(index)}
+                        aria-label={leadWithVisible(abbreviateBook(book), arcLabel(index))}
                         onClick={() => onToggleBook(index)}
                         onKeyDown={(event) => {
                            if (event.key === 'Enter' || event.key === ' ') {

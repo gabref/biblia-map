@@ -784,7 +784,7 @@ export const en = {
    'read.chapter.summary': '{count} connections across {books} books',
    'read.chapter.topChapters': 'Most connected chapters',
    'read.chapter.none': 'No connections with the current filters.',
-   'read.chapter.bookAria': '{book}: {count} connections. Show its chapters',
+   'read.chapter.bookAria': '{book}: {count, plural, one {# connection} other {# connections}}. Show its chapters',
    'read.chapter.open': '{label}: {count, plural, one {# connection} other {# connections}}. Read the chapter',
    'read.chapter.self': 'Within this book',
    'read.chapter.more': 'Show {count} more books',

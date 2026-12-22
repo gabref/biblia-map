@@ -25,6 +25,11 @@ export interface VerseCardProps {
    meta?: React.ReactNode;
    /** Trailing controls (open, copy, pin). */
    actions?: React.ReactNode;
+   /**
+    * The card is the content of a link: a plain box with no label of its own, so the link's name is all of it
+    * (reference, meta, verse). A labelled `article` would replace that content with the reference alone.
+    */
+   inLink?: boolean;
    /** Makes the whole card a button. */
    onClick?: () => void;
    /** Shared-element name so the card can morph between views (View Transitions). */
@@ -46,6 +51,7 @@ export function VerseCard({
    density = 'comfortable',
    meta,
    actions,
+   inLink,
    onClick,
    transitionName,
    className,
@@ -80,6 +86,14 @@ export function VerseCard({
          <button type="button" className={classes} style={style} onClick={onClick}>
             {body}
          </button>
+      );
+   }
+
+   if (inLink) {
+      return (
+         <div className={classes} style={style}>
+            <div className="ui-verse__main">{body}</div>
+         </div>
       );
    }
 

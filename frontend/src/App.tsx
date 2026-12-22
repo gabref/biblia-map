@@ -549,7 +549,7 @@ export function App(): React.ReactElement {
                            {item.icon}
                            <span className="nav-link__label">{t(phone ? (item.tab ?? item.label) : item.label)}</span>{' '}
                            {item.id === 'study' && savedCount > 0 ? (
-                              <span className="nav-count" aria-label={t('home.nav.savedCount', { count: savedCount })}>
+                              <span className="nav-count" aria-label={savedCountName(t, savedCount)}>
                                  {savedCount > 99 ? '99+' : savedCount}
                               </span>
                            ) : null}
@@ -645,7 +645,13 @@ function navLabel(item: NavItem, t: TranslateFn, savedCount: number): string {
    // WCAG 2.5.3: the name must contain the visible label; when the full name does not, lead with the label.
    const name = full.toLowerCase().includes(short.toLowerCase()) ? full : `${short} – ${full}`;
 
-   return item.id === 'study' && savedCount > 0 ? `${name}, ${t('home.nav.savedCount', { count: savedCount })}` : name;
+   if (item.id !== 'study' || savedCount === 0) return name;
+   // The badge stops at "99+": say that first, then the real count (Label in Name).
+   return `${name}${savedCount > 99 ? ' ' : ', '}${savedCountName(t, savedCount)}`;
+}
+
+function savedCountName(t: TranslateFn, savedCount: number): string {
+   return (savedCount > 99 ? '99+, ' : '') + t('home.nav.savedCount', { count: savedCount });
 }
 
 interface RenderArgs {

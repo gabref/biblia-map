@@ -363,17 +363,23 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      (gap ? 'descendant' : 'child');
                   // A group reduced to a single link keeps its precise relation (e.g. mother of Boaz).
                   const name = txt(node.person.name, locale);
-                  const all = (kind: NonNullable<typeof group>['kind'], peers: NonNullable<typeof group>['peers']) =>
-                     t(`timeline.genealogy.stub.${kind}`, { name, peers: peers.map(p => txt(p.person.name, locale)).join(', ') });
-                  let title = !group || group.peers.length === 1 ? t(`timeline.genealogy.stub.${relation}`, {
-                     name, peer: txt(peer.person.name, locale),
-                  }) + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '') :
-                     all(group.kind, group.peers);
-                  // A shared stub that draws some names and a count ("+2", "3 more") is named by what it draws, then
-                  // the others, so no name is read twice. The arrows are not words.
-                  const drawn = group?.parts.map(p => p.text).join('').replace(/[←-⇿=]/g, '').trim();
-                  const more = Number(drawn?.match(/\d+/)?.[0]);
-                  if (group && drawn && more) title = `${drawn} · ${all(group.kind, group.peers.slice(-more))}`;
+                  let title: string;
+                  if (!group || group.peers.length === 1) {
+                     title = t(`timeline.genealogy.stub.${relation}`, { name, peer: txt(peer.person.name, locale) })
+                        + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '');
+                  } else {
+                     // A stub that draws some names and a count: the relation, then the drawn text as it is, then the
+                     // others in brackets. The drawn parts are one per peer, and a last one for the count, if any.
+                     const { peers, parts } = group, full = (list: typeof peers) => list.map(p => txt(p.person.name, locale)).join(', ');
+                     const last = parts[parts.length - 1].text, rest = peers.length - parts.length + 1;
+                     const counted = parts.length > 1 && (last.includes(more(rest)) || last.includes('+' + rest));
+                     const others = peers.slice(counted ? parts.length - 1 : parts.length);
+                     // The first part starts with the arrow and a space; a spouse stub also ends with them.
+                     const drawn = parts.map(p => p.text).join('').slice(2, group.kind === 'spouses' ? -2 : undefined);
+                     title = t(`timeline.genealogy.stub.${group.kind}`, {
+                        name, peers: others.length ? `${drawn} (${full(others)})` : full(peers),
+                     });
+                  }
                   return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                      aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
                      onClick={() => clickStub(peer.id)} onKeyDown={event => activateKey(event, () => clickStub(peer.id))}>

@@ -823,12 +823,37 @@ it.each(['en', 'it'] as const)('counts only hidden spouses and selects the first
          links: [], pills: [], runs: [], spouses }} selected="A" name="A" summary="Spouses" select={select} toggleRun={vi.fn()} />);
       const stub = container.querySelector('.gen-stub')!;
       expect(stub.querySelector('text')).toHaveTextContent('= X +2 →');
-      // The stub draws one name and a count, so its name says those first and then the others.
-      const named = locale === 'en' ? 'X +2 · Spouses of A: Second spouse, Third spouse name' : 'X +2 · Coniugi di A: Seconda, Terza';
+      // The relation, then the drawn name and count, then the two not drawn.
+      const named = locale === 'en' ? 'Spouses of A: X +2 (Second spouse, Third spouse name)' : 'Coniugi di A: X +2 (Seconda, Terza)';
       expect(stub.querySelector('title')?.textContent).toBe(named);
       expect(stub).toHaveAttribute('aria-label', named);
       fireEvent.click(within(stub.querySelector('text') as unknown as HTMLElement).getByText(/\+2/));
       expect(select).toHaveBeenCalledWith('Second spouse', 'stub');
+   } finally {
+      cleanup();
+      setLocale('en');
+   }
+});
+
+it.each(['en', 'it'] as const)('names a two-parent stub with a count by relation, drawn name, then the other, in %s', locale => {
+   const target = stubNode('Abel', 1, 500, 3, 'Abele');
+   const peers = [['Adam', 'Adamo'], ['Eve the mother of all living', 'Eva la madre di tutti i viventi']]
+      .map(([id, italian], i) => ({ ...stubNode(id, 12 + i, 1800 + 104 * i, 1, italian), lit: false }));
+   const nodes = [target, ...peers, ...[2, 3, 4].map(row => stubNode('Neighbour' + row, 2, 574, row)),
+      ...[1, 2, 3, 4].map(row => stubNode('Left' + row, 0, 420, row))];
+   const links = peers.map(p => ({ from: p.id, to: target.id, kind: 'blood' as const, via: 'parent' as const,
+      hiddenCount: 0, dash: 'none', lit: false }));
+   setLocale(locale);
+   try {
+      const { container } = render(<TreeCanvas layout={{ width: 2400, height: 300, colW: 104, rowH: 28, nodes, links,
+         pills: [], runs: [], spouses: [] }} selected="Abel" name="Abel" summary="Parents" select={vi.fn()} toggleRun={vi.fn()} />);
+      const stub = container.querySelector('.gen-stub')!;
+      expect(stub.querySelector('text')).toHaveTextContent(locale === 'en' ? '↗ Adam, 1 more' : '↗ Adamo, altro 1');
+      // Plural, after both parents, although one name is drawn and one is in brackets.
+      const named = locale === 'en' ? 'Parents of Abel: Adam, 1 more (Eve the mother of all living)'
+         : 'Genitori di Abele: Adamo, altro 1 (Eva la madre di tutti i viventi)';
+      expect(stub.querySelector('title')?.textContent).toBe(named);
+      expect(stub).toHaveAttribute('aria-label', named);
    } finally {
       cleanup();
       setLocale('en');

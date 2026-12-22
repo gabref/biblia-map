@@ -83,6 +83,7 @@ function ExampleCard({
          <VerseLink verse={example.ref} params={params} className="home-example">
             <div lang={lang}>
                <VerseCard
+                  inLink
                   reference={label}
                   meta={t(example.meta)}
                   density="compact"

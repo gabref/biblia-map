@@ -171,6 +171,7 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                      className="ins-card-link"
                   >
                      <VerseCard
+                        inLink
                         reference={verse.label}
                         text={verseText(verse.verseId, verse.bookNumber)}
                         textLang={lang}

@@ -118,7 +118,7 @@ describe('ShellSettingsSheet', () => {
       fireEvent.click(radios[1]);
       expect(onDatasetChange).toHaveBeenCalledWith('nwtsty-i');
       expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Dark, Switch to light theme' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Dark. Switch to light theme' })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
       expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/contribute');
       expect(screen.getByRole('link', { name: /Source code/ })).toHaveAttribute('target', '_blank');

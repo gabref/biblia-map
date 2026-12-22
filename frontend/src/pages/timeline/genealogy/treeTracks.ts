@@ -235,9 +235,12 @@ export function marriageArc(a: Point, b: Point, rowH: number, colW: number, side
          const x = a.x + dir * (colW * 0.84 - down * offset);
          const outer = point(x, start.y), shoulder = point(x, y), corner = point(x, back);
          // Ease out of the horizontal return and enter the long bend vertically.
-         const returning = point(top.x + run, back), join = point(top.x, back + radius / 2);
+         // Enter the lane nearer the first partner, away from the names that end
+         // in the partner's half of the gap.
+         const lane = top.x - run / 5;
+         const returning = point(lane + run, back), join = point(lane, back + radius / 2);
          before = [[start, outer, shoulder, shoulder], [outer, returning, corner, corner],
-            [returning, join, point(top.x + run / 3, back), point(top.x, back + radius / 6)], bend(join, bottom)];
+            [returning, join, point(lane + run / 3, back), point(lane, back + radius / 6)], bend(join, bottom)];
       } else {
          before = approach();
          before.push([turn, top, point(gap - run / 3, y), point(top.x, y + radius / 3)], bend(top, bottom));

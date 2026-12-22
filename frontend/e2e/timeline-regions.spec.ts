@@ -679,12 +679,21 @@ test('a link to a person whom the wide view leaves out draws them in their lane,
 
 test('phone: a person picked from the list is scrolled into view only from off screen; closing the card scrolls nothing (design I-5)', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000);
    await gotoReady(page, '/timeline/regions?win=-1011..-426&year=-1000');
    const left = () => page.locator('.tl-chart-scroll').evaluate(el => el.scrollLeft);
    const middle = () => page.locator('.regions-chart g[data-selected] .regions-bar').first().evaluate(bar => { const box = bar.getBoundingClientRect(); return (box.left + box.right) / 2; });
    const pick = page.getByRole('list', { name: /^All people/ }).getByRole('button', { name: /^Jeremiah/ });
    const start = await left();
-   await pick.click();
+   // The sheet opens over the page, as for a mark in the chart; the page behind it takes no click.
+   const pickAndClose = async () => {
+      await pick.click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); // A lane is drawn only near the screen.
+   };
+   await pickAndClose();
    await expect.poll(middle).toBeLessThan(300);
    expect(await middle()).toBeGreaterThan(90);
    await page.waitForTimeout(500);
@@ -696,8 +705,34 @@ test('phone: a person picked from the list is scrolled into view only from off s
    expect(await left()).toBe(there);
    // Still on screen: picking the same person again leaves the chart where it is, even with their bar off the middle.
    await page.locator('.tl-chart-scroll').evaluate(el => { el.scrollLeft += 60; });
-   await pick.click();
+   await pickAndClose();
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'jeremiah');
    await page.waitForTimeout(500);
    expect(await left()).toBe(there + 60);
+});
+
+test('a name picked in the lists below the chart stays where it was tapped, although its details open above', async ({ page }, testInfo) => {
+   test.setTimeout(60_000); // It loads the full data.
+   const phone = isMobileProject(testInfo);
+   // On a phone both lists are under the details; at 1280 px only the list of everyone is.
+   await page.setViewportSize(phone ? { width: 390, height: 844 } : { width: 1280, height: 800 });
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/regions?year=-1000');
+   const details = page.locator('#regions-selection-details'), sheet = page.getByRole('dialog');
+   for (const [ list, name ] of [ [ '.regions-contemporaries', 'Zadok' ], [ '.regions-all', 'Adam' ] ]) {
+      const row = page.locator(list).getByRole('button', { name: new RegExp('^' + name) }).first();
+      await row.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const top = (await row.boundingBox())!.y, height = (await details.boundingBox())!.height;
+      await row.click();
+      await expect(details.getByRole('heading', { name })).toBeAttached();
+      expect((await details.boundingBox())!.height).not.toBeCloseTo(height, -1);
+      expect(Math.abs((await row.boundingBox())!.y - top)).toBeLessThan(2);
+      if (!phone) continue;
+      // The details open in the sheet as well, since those on the page are out of view; closing it goes back to the name.
+      await expect(sheet.getByRole('heading', { name })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(sheet).toHaveCount(0);
+      await expect(row).toBeFocused();
+      expect(Math.abs((await row.boundingBox())!.y - top)).toBeLessThan(2);
+   }
 });

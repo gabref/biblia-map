@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { ErrorState } from '../../../components/ErrorState';
 import { Button } from '../../../components/ui/Button';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -589,17 +590,29 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    function select(id: string | null) { setViewParams({ sel: id }); }
    // A mark in the chart: the inline panel fills in; when narrow the selection sheet opens over the chart (4.5).
    function selectMark(id: string) {
+      pickedRow.current = null;
       select(id);
       if (narrow) setSheet({ kind: 'person' });
    }
+   // A name in the lists below the chart does the same. The details open above the lists; the name stays where it was tapped.
+   function selectListed(id: string, row: HTMLElement) {
+      const { top } = row.getBoundingClientRect();
+      flushSync(() => selectMark(id));
+      window.scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
+      pickedRow.current = row;
+   }
    const visible = useRef<((range: WindowRange | null) => void) | null>(null);
-   const returnFocus = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return chart.api.current?.scroller ?? null; } }), [chart.api]);
+   const pickedRow = useRef<HTMLElement | null>(null);
+   const returnFocus = useMemo<RefObject<HTMLElement | null>>(() => ({
+      get current() { return pickedRow.current ?? chart.api.current?.scroller ?? null; },
+   }), [chart.api]);
    const setCollapsed = (next: ReadonlySet<string>) => { setManual(next); setManualKey(windowKey); };
    const actions = useCommittedRef({ selectMark, setCollapsed, collapsed });
    const onSelect = useCallback((id: string) => actions.current.selectMark(id), [actions]);
    const onToggle = useCallback((id: string) => actions.current.setCollapsed(toggle(actions.current.collapsed, id)), [actions]);
-   const onEvents = useCallback((ids: string[]) => setSheet({ kind: 'events', ids, picked: ids.length === 1 ? ids[0] : null }), []);
-   const onChapter = useCallback((chapter: string) => setSheet({ kind: 'chapter', id: chapter }), []);
+   const openSheet = useCallback((next: Sheet) => { pickedRow.current = null; setSheet(next); }, []);
+   const onEvents = useCallback((ids: string[]) => openSheet({ kind: 'events', ids, picked: ids.length === 1 ? ids[0] : null }), [openSheet]);
+   const onChapter = useCallback((chapter: string) => openSheet({ kind: 'chapter', id: chapter }), [openSheet]);
    const zoomProps = { window: win, zoom: (factor: number) => zoom(factor), pan: (fraction: number) => changeWindow(panWindow(range, fraction, bounds)), reset: () => changeWindow(null) };
    return <>
       <TimelineFilters count={filterCount({ lanes, regions, roots, set: store.set })}>
@@ -636,7 +649,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
                { key: 'region', label: t('timeline.kind.region') }, { key: 'from', label: t('timeline.regions.from') }, { key: 'to', label: t('timeline.regions.to') },
                { key: 'alternatives', label: t('timeline.entry.altDating') } ]} />
       </section>
-      <PersonPanels store={store} params={params} person={selected} event={selection.entry?.kind === 'event' ? selection.entry : null} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} touch={touch} select={select} step={step}
+      <PersonPanels store={store} params={params} person={selected} event={selection.entry?.kind === 'event' ? selection.entry : null} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} touch={touch} select={select} pick={selectListed} step={step}
          message={t(!id ? 'timeline.regions.pickPerson' : selection.status === 'loading' ? 'timeline.loading' : 'timeline.notShown')} />
       <SelectionSheet open={!!sheet} onClose={() => setSheet(null)} returnFocus={returnFocus}
          title={!sheet || sheet.kind === 'person' ? t('timeline.kind.person') : sheet.kind === 'chapter' ? t('timeline.kind.chapter')

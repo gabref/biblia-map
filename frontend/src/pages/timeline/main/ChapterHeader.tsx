@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT, type Locale } from '../../../i18n';
 import { AppLink } from '../../../routing/AppLink';
 import { timelineHref, type RouteParams } from '../../../routing/routes';
@@ -11,51 +12,48 @@ import type { TimeScale } from '../../../timeline/scale/timeScale';
 import { ChartDetailsLink } from '../../../timeline/ui/ChartCard';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
-import { markVisible, pinColors, rangeText } from './mainLayout';
+import { markVisible, rangeText } from './mainLayout';
 import { referenceText, whoSpeaks, type Target } from './whoSpeaks';
 
 export interface ChapterProps { store: TimelineStore; chapter: Chapter; prophecies: Prophecy[]; params: RouteParams }
 /** Compact strip (M-2): "written 625 B.C.E. → 607–537 B.C.E." with the first reference, "+n" for the others. */
-export function compactDates(chapter: Chapter, store: TimelineStore, locale: Locale, t: ReturnType<typeof useT>): string {
-   const date = rangeText(chapter.written, locale), refs = chapter.refersTo ?? [];
+export function compactDates(chapter: Chapter, store: TimelineStore, locale: Locale, t: ReturnType<typeof useT>, refs = chapter.refersTo ?? []): string {
+   const date = rangeText(chapter.written, locale);
    if (!refs.length) return t('timeline.main.writtenOn', { date });
    const first = referenceText(refs[0], store, locale).date;
    return t('timeline.main.writtenRefers', { date, refers: first + (refs.length > 1 ? ` +${refs.length - 1}` : '') });
 }
-export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpin, onPrev, onNext }: ChapterProps & {
-   pins: readonly string[]; onUnpin(id: string): void; onPrev?(): void; onNext?(): void;
+/** What it needs is reserved at every size (main.css): the chart under it never moves with the chapter (owner 2026-12-22). */
+export function ChapterHeader({ store, chapter, prophecies, params, onPrev, onNext }: ChapterProps & {
+   onPrev?(): void; onNext?(): void;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    // Narrow (design 5.8): one compact strip; "is about" and the prophecy chips are in "Chapter in focus" below.
    const narrow = useTimelineNarrow();
-   const state = refersState(chapter, store.set, chapter.unverifiedLinks);
+   const state = refersState(chapter, store.set, chapter.unverifiedLinks), refs = chapter.refersTo ?? [];
+   // What two lines always hold, with a count of the others: the panel below has them all.
+   const few = useMediaQuery('(width < 1240px)') ? 1 : 3;
+   const review = <ReviewMark review={chapter.review} />;
+   const written = <span className="main-chapter-written">{chapter.written ? compactDates(chapter, store, locale, t, narrow ? refs : [])
+      : t('timeline.main.dateNotVerified')} {narrow ? review : <ChartDetailsLink panelId="main-chapter-details" />}</span>;
    return <header className="main-chapter-header" data-compact={narrow || undefined}>
       <div className="main-chapter-heading"><span className={narrow ? 'visually-hidden' : 'eyebrow'}>{t('timeline.main.selectedChapter')}</span>
-         <strong>{chapterName(chapter.id, store, locale)}</strong> <ReviewMark review={chapter.review} />
-         {narrow && <span className="main-chapter-written">{chapter.written ? compactDates(chapter, store, locale, t)
-            : t('timeline.main.dateNotVerified')}</span>}</div>
+         <strong>{chapterName(chapter.id, store, locale)}</strong> {narrow ? written : review}</div>
       {narrow && <div className="main-chapter-steps">
          <button type="button" className="main-mini" aria-label={t('timeline.main.prevChapter')} disabled={!onPrev} onClick={onPrev}>‹</button>
          <button type="button" className="main-mini" aria-label={t('timeline.main.nextChapter')} disabled={!onNext} onClick={onNext}>›</button>
       </div>}
-      {!narrow && <span>{chapter.written ? t('timeline.main.writtenOn', { date: rangeText(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>}
-      {!narrow && chapter.refersTo?.map((r, i) => {
+      {!narrow && written}
+      {!narrow && refs.slice(0, few).map((r, i) => {
          const ref = referenceText(r, store, locale);
          // A target with no name ("Period") shows only its dates (design n-4).
          return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.named && <>{ref.name} </>}<small>{ref.date}</small></span>;
       })}
+      {!narrow && refs.length > few && <span className="main-reference">+{refs.length - few}</span>}
       {!narrow && state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
          : state === 'notVerified' ? 'timeline.confidence.unverified' : 'timeline.main.notResearched')}</span>}
       {!narrow && prophecies.map(p => <AppLink key={p.id} className="main-reference main-gold" href={timelineHref('prophecies', params, [['sel', p.id]])}>
          ◇ {t('timeline.main.prophecyChip')} · {txt(p.title, locale)} · {t('timeline.main.fulfilmentsCount', { count: p.fulfilments.length })}</AppLink>)}
-      {!!pins.length && <div className="main-pins"><small>{t('timeline.main.pinned')}</small>{pins.map((id, i) => {
-         const name = chapterName(id, store, locale), entry = store.get(id);
-         const dates = entry?.kind === 'chapter' ? [...new Set((entry.row.refersTo ?? [])
-            .filter(r => r.at).map(r => rangeText(r.at, locale)))].join(' · ') : '';
-         return <span key={id} className="main-reference"><i style={{ background: pinColors[i] }} />{name}
-            {dates && <small className="main-pin-dates">{dates}</small>}
-            <button type="button" className="main-mini" aria-label={t('timeline.main.unpin', { name })} onClick={() => onUnpin(id)}>×</button></span>;
-      })}<ChartDetailsLink panelId="main-chapter-details" /></div>}
    </header>;
 }
 export function WhoSpeaksBar({ store, target, scale, windowed, book, onClear, onChapter }: {

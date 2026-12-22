@@ -5,7 +5,7 @@ import { whenBounds } from '../../../timeline/format/dates';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { axisFill, HOLE_PX, labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
 import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
-import { AXIS_FONT, axisCounts, chapterMarks, defaultWidths, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
+import { AXIS_FONT, axisCounts, chapterMarks, defaultWidths, layoutAxis, markY, plateBox, restingLabels, type ChapterMark } from './mainLayout';
 
 // The compiled data the app ships (1,189 chapters): layout rules checked on the real density, not a fixture.
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
@@ -64,12 +64,17 @@ describe('chapter squares on the real data', () => {
 describe('years on the axes on the real data (owner 2026-12-10: more years)', () => {
    const words = { until: (date: string) => `until ${date}`, from: (date: string) => `from ${date}` };
    const counts = axisCounts(chapters, [], { prophecyLane: true });
+   /** The labels without a selection, as the app works them out once per zoom; a selection only covers some of them. */
+   const atRest = (scale: ReturnType<typeof scaleFor>, map: ReadonlyMap<number, number>, every: boolean) => {
+      const ticks = scale.ticks(30, 'en', { minor: true, eraOnEvery: false, notable: notableFromCounts(map) });
+      return restingLabels(ticks, 'en', { ...axisFill(ticks, { busy: notableFromCounts(map, 1), scale, locale: 'en' }), every });
+   };
    function axisLabels(window: [number, number] | null, every: boolean, axisIndex: 0 | 1) {
       const scale = scaleFor(window), map = axisIndex === 0 ? counts.writing : counts.referred;
       const selected = axisIndex === 0 ? [-624] : [-606];
       const ticks = scale.ticks(30, 'en', { minor: true, eraOnEvery: false, selected, notable: notableFromCounts(map) });
       const items = [{ key: 'f', chapter: 'jeremiah-25', color: 'var(--select)', weight: 700, year: selected[0] }];
-      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { ...axisFill(scale.ticks(30, 'en', { minor: true, eraOnEvery: false, notable: notableFromCounts(map) }), { busy: notableFromCounts(map, 1), scale, locale: 'en' }), every } });
+      const layout = layoutAxis({ ticks, items, rest: atRest(scale, map, every), scale, locale: 'en', words, every });
       const boxes = [...layout.labels.filter(t => t.label && t.zone === 'main').map(t => labelBox(t, AXIS_FONT)),
          ...layout.plates.filter(p => p.row === 0).map(plateBox)].sort((a, b) => a[0] - b[0]);
       const eraBoxes = layout.labels.filter(t => t.label.endsWith('B.C.E.') && t.zone === 'main' && t.x < scaleFor(window).x(0)!).map(t => labelBox(t, AXIS_FONT));
@@ -107,8 +112,7 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
       // The referred axis also gets a span across the change of era, whose plate names both eras.
       const items = [ { key: 'f', chapter: 'luke-2', color: 'var(--select)', weight: 700, year: selected[0] },
          ...(axisIndex ? [ { key: 's', chapter: 'luke-2', color: 'var(--select)', weight: 700, when: span(-1, 33) } ] : []) ];
-      const fill = axisFill(scale.ticks(30, 'en', { minor: true, eraOnEvery: false, notable }), { busy: notableFromCounts(map, 1), scale, locale: 'en' });
-      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { ...fill, every } });
+      const layout = layoutAxis({ ticks, items, rest: atRest(scale, map, every), scale, locale: 'en', words, every });
       const all = [ ...layout.labels.filter(t => t.label && t.zone === 'main').map(t => ({ x: t.x, text: t.label, plate: false })),
          ...layout.plates.filter(p => p.row === 0).map(p => ({ x: p.x, text: p.text, plate: true })) ].sort((a, b) => a.x - b.x);
       const isCe = (text: string) => text.split('B.C.E.').join('').includes('C.E.');
@@ -125,8 +129,7 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
       const scale = appScale(window), map = axisIndex === 0 ? appCounts.writing : appCounts.referred, notable = notableFromCounts(map);
       const selected = items.flatMap(item => item.year === undefined ? [] : [ item.year ]);
       const ticks = scale.ticks(30, 'en', { minor: true, eraOnEvery: false, selected, notable });
-      const fill = axisFill(scale.ticks(30, 'en', { minor: true, eraOnEvery: false, notable }), { busy: notableFromCounts(map, 1), scale, locale: 'en' });
-      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { ...fill, every } });
+      const layout = layoutAxis({ ticks, items, rest: atRest(scale, map, every), scale, locale: 'en', words, every });
       const texts = [ ...layout.labels.filter(t => t.label && t.zone === 'main').map(t => ({ x: t.x, text: t.label, plate: false })),
          ...layout.plates.filter(p => p.row === 0).map(p => ({ x: p.x, text: p.text, plate: true })) ].sort((a, b) => a.x - b.x);
       return { ticks, layout, texts };
@@ -143,7 +146,9 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
    it('drops the tick of a fill year that gives way to an era, keeps the input ticks (review n-8)', () => {
       for (const every of [ false, true ]) for (const axisIndex of [ 0, 1 ] as const) for (const window of [ null, [ -1100, -500 ], [ -200, 104 ] ] as Array<[number, number] | null>) {
          const { ticks, layout } = appAxis(window, every, axisIndex, [ item('y', { year: axisIndex ? -606 : -624 }) ]);
-         const input = new Set(ticks.map(t => t.year));
+         // The ticks at rest are drawn whatever is selected (owner 2026-12-22): one keeps its mark when a plate covers its label.
+         const input = new Set([ ...ticks, ...appScale(window).ticks(30, 'en', { minor: true, eraOnEvery: false,
+            notable: notableFromCounts(axisIndex === 0 ? appCounts.writing : appCounts.referred) }) ].map(t => t.year));
          const strays = layout.labels.filter(t => !t.label && !input.has(t.year)).map(t => t.year);
          expect(strays, `${every} ${axisIndex} ${window}`).toEqual([]);
       }

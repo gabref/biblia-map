@@ -13,8 +13,8 @@ import { spiralYearLabels } from './spiral/spiralGeometry';
 type Label = { year: number; x: number; label: string };
 const views: Array<[ string, (ticks: Tick[]) => Label[] ]> = [
    [ 'Regions and the Map bar (placeEraLabels)', ticks => placeEraLabels(ticks, { locale: 'en' }) ],
-   [ 'Main (placeEra)', ticks => placeEra(ticks, { every: false, locale: 'en', boxes: [], ce: [] }) ],
-   [ 'Main in scroll mode (placeEra)', ticks => placeEra(ticks, { every: true, locale: 'en', boxes: [], ce: [] }) ],
+   [ 'Main (placeEra)', ticks => placeEra(ticks, { every: false, locale: 'en', ce: [] }) ],
+   [ 'Main in scroll mode (placeEra)', ticks => placeEra(ticks, { every: true, locale: 'en', ce: [] }) ],
    [ 'Prophecies fan (fanEraLabels)', ticks => fanEraLabels({ ticks, ranges: [] }, 'en') ],
    [ 'Spiral (spiralYearLabels)', ticks => {
       // The spine as a line: a label is drawn where its box keeps TICK_LABEL_GAP from the ones already drawn.

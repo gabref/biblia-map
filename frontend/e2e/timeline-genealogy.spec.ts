@@ -611,12 +611,8 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
       const path = stub.querySelector('path')!;
       return [stub.querySelector('title')?.textContent ?? '', stub.querySelector('text')?.textContent ?? '',
          path.getAttribute('data-from')!, path.getAttribute('data-peers')] as const;
-   })).then(stubs => stubs.flatMap(([full, text, from, peers]) => {
+   })).then(stubs => stubs.flatMap(([title, text, from, peers]) => {
       if (/^\S+ …$/.test(text)) return [text];
-      // A stub that draws a count is titled by what it draws, then the relation (Label in Name).
-      const drawn = /\d/.test(text) ? text.replace(/[←-⇿=]/g, '').trim() + ' · ' : '';
-      if (!full.startsWith(drawn)) return ['title does not lead with the drawn text: ' + full];
-      const title = full.slice(drawn.length);
       if (!peers) return [];
       const ids = peers.split(' ');
       if (ids.length === 1 && /^(Children|Parents|Descendants|Ancestors|Spouses) of /.test(title)) return ['plural for one: ' + title];
@@ -696,7 +692,7 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
          // before zooming out one step to bring Asher's branch into view.
          const visible = await sons.evaluateAll(paths => paths.map(p => p.getAttribute('data-to')!));
          expect(visible.sort()).toEqual(['judah-son-of-jacob', 'levi-son-of-jacob']);
-         const stub = drawing.getByRole('button', { name: /^([^·]* · )?Children of Jacob:/ });
+         const stub = drawing.getByRole('button', { name: /^Children of Jacob:/ });
          const peers = await stub.locator('path').getAttribute('data-peers');
          expect([...visible, ...peers!.split(' ')].sort()).toEqual([...people.keys()].filter(child => directParent(child, 'jacob')).sort());
          await page.getByRole('button', { name: 'Zoom out' }).click();
@@ -724,7 +720,7 @@ for (const id of openingTrees) test(`real data: ${id} opens with short links as 
          const bounds = (await label.boundingBox())!;
          expect(bounds.x).toBeGreaterThanOrEqual(frame.x);
          expect(bounds.x + bounds.width).toBeLessThanOrEqual(frame.x + frame.width);
-      } else await expect(canvas.getByRole('button', { name: /^((?:[^·]*, )?Amnon\b[^·]* · Children of David: |([^·]* · )?Children of David: (.+, )?Amnon\b)/ })).toBeVisible();
+      } else await expect(canvas.getByRole('button', { name: /^Children of David: (.+, )?Amnon\b/ })).toBeVisible();
       // Rahab, Boaz's mother, is outside David's opening. A thin line leaves the box toward her or a stub names her.
       // (The thin line itself is the one tested against the box, Codex round 3: no solid one crosses it.)
       const rahab = (faint: boolean) =>

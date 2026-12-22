@@ -523,11 +523,17 @@ for (const width of [ 899, 900, 901 ]) {
    });
 }
 
+/** 120 bookmarks of Psalm 119 in the default collection. */
+const seedSavedVerses = async (page: Page) => { await page.addInitScript(() => localStorage.setItem('bibliamap.study.v1', JSON.stringify({
+   version: 1, collections: [ { id: 'saved', name: 'Saved', createdAt: 0 } ], notes: {}, history: [],
+   bookmarks: Array.from({ length: 120 }, (_, i) => ({ key: `19.119.${i + 1}`, collectionId: 'saved', createdAt: 0 })),
+}))); };
+
 /**
  * WCAG 2.5.3, Label in Name, where a page load does not reach: each state shows controls whose accessible name is
  * built to hold their visible text. The route sweeps above check the same rule on every loaded page.
  */
-const LABEL_STATES: ReadonlyArray<{ name: string; path: string; shipped?: boolean; phoneOnly?: boolean; open(page: Page): Promise<void> }> = [
+const LABEL_STATES: ReadonlyArray<{ name: string; path: string; shipped?: boolean; phoneOnly?: boolean; seed?(page: Page): Promise<void>; open(page: Page): Promise<void> }> = [
    // Phones only: from 900 px the sidebar holds these switches, and the route sweeps see them there.
    { name: 'settings sheet', path: '/', phoneOnly: true, open: async page => {
       await page.locator('.shell-settings-button').click();
@@ -545,9 +551,22 @@ const LABEL_STATES: ReadonlyArray<{ name: string; path: string; shipped?: boolea
    { name: 'genealogy shared stubs', path: '/timeline/genealogy?sel=david', shipped: true, open: async page => {
       await expect(page.locator('.gen-stub').first()).toBeAttached();
    } },
-   { name: 'genealogy hidden generations card', path: '/timeline/genealogy?sel=jesus&lang=it', shipped: true, open: async page => {
-      await page.locator('.gen-pill[aria-haspopup]').first().dispatchEvent('click');
-      await expect(page.locator('.gen-pill-card')).toBeVisible();
+   { name: 'search open', path: '/about', open: async page => {
+      await page.locator('.shell-search button').click();
+      const dialog = page.getByRole('dialog');
+      await dialog.getByRole('combobox').fill('john 3:16');
+      await expect(dialog.getByRole('option').first()).toBeVisible();
+   } },
+   { name: 'verse with a connection card open', path: '/verse/john/3/16', open: async page => {
+      await page.locator('.vs-refs .ui-verse__main').first().click();
+      await expect(page.locator('.vs-refs__active, .ui-verse__main[aria-expanded="true"], .vs-detail').first()).toBeVisible();
+   } },
+   { name: 'map place', path: '/timeline/map?year=-600&lang=it&pick=place:jerusalem', open: async page => {
+      await expect(page.getByRole('heading', { name: 'Gerusalemme' }).first()).toBeVisible();
+   } },
+   { name: 'more than 99 saved verses', path: '/about', seed: seedSavedVerses, open: async page => {
+      // The badge stops at "99+": the name says that first, then the count.
+      await expect(page.locator('[data-nav="study"]')).toHaveAccessibleName('My study 99+, 120 saved verses');
    } },
    { name: 'filters button with a count', path: '/timeline/genealogy?sel=paul', shipped: true, phoneOnly: true, open: async page => {
       await page.locator('.gen-pill.gen-clickable').first().dispatchEvent('click');
@@ -560,9 +579,25 @@ for (const state of LABEL_STATES) {
       test.skip(state.phoneOnly === true && !isMobileProject(testInfo));
       test.setTimeout(60_000);
       if (state.shipped) await page.unroute('**/generated/timeline/**');
+      await state.seed?.(page);
       await gotoReady(page, state.path);
       await state.open(page);
       const { violations } = await axeFor(page).withRules([ 'label-content-name-mismatch' ]).analyze();
       expect(violations.flatMap(rule => rule.nodes.map(node => node.html))).toEqual([]);
    });
+}
+
+// A card inside a link: the link is named by all the card shows. axe skips links without a label of their own, so
+// the name is read from the browser here.
+for (const lang of [ 'en', 'it' ]) {
+   for (const [ path, link ] of [ [ '/', 'a.home-example' ], [ '/insights', 'a.ins-card-link' ] ]) {
+      test(`label in name: the card link on ${path} says reference, line and verse (${lang})`, async ({ page }) => {
+         await gotoReady(page, `${path}?lang=${lang}`);
+         const card = page.locator(link).first();
+         await expect(card.locator('.ui-verse__text')).toBeVisible({ timeout: 15_000 });
+         const shown = await Promise.all([ '.ui-verse__ref', '.ui-verse__meta', '.ui-verse__text' ]
+            .map(part => card.locator(part).textContent()));
+         await expect(card).toHaveAccessibleName(shown.join(' '));
+      });
+   }
 }

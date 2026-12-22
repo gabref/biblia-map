@@ -123,7 +123,7 @@ jidlaph,Jidlaph,Gidlaf,,man,Gen 22:22,,son of Nahor and Milcah,,jidlaph
 pildash,Pildash,Pildas,,man,Gen 22:22,,son of Nahor and Milcah,,pildash
 rebekah,Rebekah,Rebecca,,woman,Gen 22:23,Gen 24:15; Gen 25:20; Rom 9:10,"daughter of Bethuel, wife of Isaac",,rebekah
 gaham,Gaham,Gaam,,man,Gen 22:24,,son of Nahor and Reumah,,gaham
-maacah-concubine-of-nahor,Maacah,Maaca,,woman,Gen 22:24,,son or concubine of Nahor,yes,maacah-son-of-nahor
+maacah-concubine-of-nahor,Maacah,Maaca,,man,Gen 22:24,,son of Nahor and Reumah,yes,maacah-son-of-nahor
 reumah,Reumah,Reuma,,woman,Gen 22:24,,concubine of Nahor,,reumah
 tahash,Tahash,Taas,,man,Gen 22:24,,son of Nahor and Reumah,,tahash
 tebah,Tebah,Teba,,man,Gen 22:24,,son of Nahor and Reumah,,tebah
@@ -245,10 +245,10 @@ baal-hanan-son-of-achbor,Baal-hanan,Baal-Hanan,,man,Gen 36:38,Gen 36:39; 1 Chr 1
 hadar,Hadar,Adar,,man,Gen 36:39,1 Chr 1:50; 1 Chr 1:51,"king of Edom from Pau, also called Hadad",yes,hadar
 matred,Matred,Matred,,woman,Gen 36:39,1 Chr 1:50,mother of Mehetabel,yes,matred
 mehetabel-wife-of-hadar,Mehetabel,Meetabel,,woman,Gen 36:39,1 Chr 1:50,"wife of Hadar, daughter of Matred",,mehetabel-wife-of-hadar
-mezahab,Mezahab,Mezaab,,man,Gen 36:39,1 Chr 1:50,father of Matred,,mezahab
+mezahab,Mezahab,Mezaab,,unknown,Gen 36:39,1 Chr 1:50,father or mother of Matred,,mezahab
 alvah,Alvah,Alva,,man,Gen 36:40,1 Chr 1:51,chief of Edom,yes,alvah
 jetheth,Jetheth,Ietet,,man,Gen 36:40,1 Chr 1:51,chief of Edom,yes,jetheth
-timna-sheikh-edom,Timna,Timna,,man,Gen 36:40,1 Chr 1:51,sheikh of Edom,yes,timna-sheikh-edom
+timna-sheikh-edom,Timna,Timna,,unknown,Gen 36:40,1 Chr 1:51,sheikh of Edom,yes,timna-sheikh-edom
 elah-chief-of-edom,Elah,Ela,,man,Gen 36:41,1 Chr 1:52,chief of Edom,yes,elah-chief-of-edom
 pinon,Pinon,Pinon,,man,Gen 36:41,1 Chr 1:52,chief of Edom,yes,pinon
 mibzar,Mibzar,Mibzar,,man,Gen 36:42,1 Chr 1:53,chief of Edom,yes,mibzar
@@ -938,7 +938,7 @@ caphtorim,Caphtorim,Caftorim,,man,1 Chr 1:12,,son of Mizraim,yes,
 casluhim,Casluhim,Casluim,,man,1 Chr 1:12,,son of Mizraim,yes,
 pathrusim,Pathrusim,Patrusim,,man,1 Chr 1:12,,son of Mizraim,yes,
 zerah-king-of-edom,Zerah,Zera,,man,1 Chr 1:44,,"father of Jobab, king of Edom",yes,zerah-father-of-jobab
-oholibamah-sheikh-edom,Oholibamah,Oolibama,,man,1 Chr 1:52,,sheikh of Edom,yes,oholibamah-sheikh-edom
+oholibamah-sheikh-edom,Oholibamah,Oolibama,,unknown,1 Chr 1:52,,sheikh of Edom,yes,oholibamah-sheikh-edom
 ethan-son-of-zerah,Ethan,Etan,,man,1 Chr 2:6,1 Chr 2:8,"son of Zerah, of Judah",yes,ethan-son-of-zerah
 heman-son-of-zerah,Heman,Eman,,man,1 Chr 2:6,,"son of Zerah, of Judah",yes,heman-son-of-zerah
 azariah-son-of-ethan,Azariah,Azaria,,man,1 Chr 2:8,,"son of Ethan, of Judah",,azariah-son-of-ethan
@@ -975,7 +975,7 @@ ahban,Ahban,Aban,,man,1 Chr 2:29,,son of Abishur and Abihail,,ahban
 molid,Molid,Molid,,man,1 Chr 2:29,,son of Abishur and Abihail,,molid
 appaim,Appaim,Appaim,,man,1 Chr 2:30,1 Chr 2:31,"son of Nadab, of Judah",,appaim
 seled,Seled,Seled,,man,1 Chr 2:30,,"son of Nadab, of Judah",,seled
-ahlai,Ahlai,Alai,,woman,1 Chr 2:31,,daughter of Sheshan,yes,ahlai
+ahlai,Ahlai,Alai,,unknown,1 Chr 2:31,,son or daughter of Sheshan,yes,ahlai
 ishi-son-of-appaim,Ishi,Isi,,man,1 Chr 2:31,,"son of Appaim, of Judah",,ishi-son-of-appaim
 sheshan,Sheshan,Sesan,,man,1 Chr 2:31,1 Chr 2:35,"son of Ishi, had only daughters",,sheshan
 jether-son-of-jada,Jether,Ieter,,man,1 Chr 2:32,,"son of Jada, of Judah",,jether-son-of-jada
@@ -1007,7 +1007,7 @@ jorkeam,Jorkeam,Iorcheam,,man,1 Chr 2:44,,son of Raham (person or place),yes,jor
 raham,Raham,Raam,,man,1 Chr 2:44,,"son of Shema, father of Jorkeam",,raham
 shammai-son-of-rekem,Shammai,Sammai,,man,1 Chr 2:44,1 Chr 2:45,"son of Rekem, father of Maon",,shammai-son-of-rekem
 maon,Maon,Maon,,man,1 Chr 2:45,,"son of Shammai, father of Beth-zur",yes,maon
-ephah-concubine-caleb,Ephah,Caleb,,woman,1 Chr 2:46,,concubine of Caleb,,ephah-concubine-caleb
+ephah-concubine-caleb,Ephah,Efa,,woman,1 Chr 2:46,,concubine of Caleb,,ephah-concubine-caleb
 gazez,Gazez,Gazez,,man,1 Chr 2:46,,son of Caleb and Ephah,,gazez
 haran-son-of-caleb,Haran,Haran,,man,1 Chr 2:46,,son of Caleb and Ephah,,haran-son-of-caleb
 moza-son-of-caleb,Moza,Moza,,man,1 Chr 2:46,,son of Caleb and Ephah,,moza-son-of-caleb
@@ -1018,7 +1018,7 @@ jotham-son-of-jahdai,Jotham,Iotam,,man,1 Chr 2:47,,"son of Jahdai, of Judah",,jo
 pelet-son-of-jahdai,Pelet,Pelet,,man,1 Chr 2:47,,"son of Jahdai, of Judah",,pelet-son-of-jahdai
 regem,Regem,Reghem,,man,1 Chr 2:47,,son of Jahdai,,regem
 shaaph-son-of-jahdai,Shaaph,Saaf,,man,1 Chr 2:47,,"son of Jahdai, of Judah",,shaaph-son-of-jahdai
-maacah-concubine-caleb,Maacah,Caleb,,woman,1 Chr 2:48,,concubine of Caleb,,maacah-concubine-caleb
+maacah-concubine-caleb,Maacah,Maaca,,woman,1 Chr 2:48,,concubine of Caleb,,maacah-concubine-caleb
 sheber,Sheber,Seber,,man,1 Chr 2:48,,son of Caleb and Maacah,,sheber
 tirhanah,Tirhanah,Tirana,,man,1 Chr 2:48,,son of Caleb and Maacah,,tirhanah
 gibea,Gibea,Ghibea,,man,1 Chr 2:49,,"son of Sheva, of Judah",yes,gibea
@@ -1108,14 +1108,14 @@ chelub-brother-of-shuhah,Chelub,Chelub,,man,1 Chr 4:11,,"brother of Shuhah, of J
 eshton,Eshton,Eston,,man,1 Chr 4:11,1 Chr 4:12,son of Mehir,,eshton
 mehir,Mehir,Meir,,man,1 Chr 4:11,,son of Chelub,,mehir
 shuhah,Shuhah,Suha,,man,1 Chr 4:11,,brother of Chelub,,shuhah
-beth-rapha,Beth-rapha,Bet-Rafa,,man,1 Chr 4:12,,son of Eshton,yes,beth-rapha
+beth-rapha,Beth-rapha,Bet-Rafa,,unknown,1 Chr 4:12,,"child of Eshton, or a family or place",yes,beth-rapha
 paseah-son-of-eshton,Paseah,Pasea,,man,1 Chr 4:12,,"son of Eshton, of Judah",,paseah-son-of-eshton
 tehinnah,Tehinnah,Teinna,,man,1 Chr 4:12,,son of Eshton,yes,tehinnah
 hathath,Hathath,Atat,,man,1 Chr 4:13,,son of Othniel,,hathath
 seraiah-son-of-kenaz,Seraiah,Seraia,,man,1 Chr 4:13,1 Chr 4:14,"son of Kenaz, father of Joab",,seraiah-son-of-kenaz
 joab-son-of-seraiah,Joab,Gioab,,man,1 Chr 4:14,,"son of Seraiah, of Judah",,joab-son-of-seraiah
 meonothai,Meonothai,Meonotai,,man,1 Chr 4:14,,son of Othniel,,meonothai
-ophrah,Ophrah,Ofra,,man,1 Chr 4:14,,son of Meonothai,yes,ophrah-son-of-meonothai
+ophrah,Ophrah,Ofra,,unknown,1 Chr 4:14,,child of Meonothai,yes,ophrah-son-of-meonothai
 elah-son-of-caleb,Elah,Ela,,man,1 Chr 4:15,,son of Caleb son of Jephunneh,,elah-son-of-caleb
 iru,Iru,Iru,,man,1 Chr 4:15,,son of Caleb son of Jephunneh,,iru
 kenaz-son-of-elah,Kenaz,Chenaz,,man,1 Chr 4:15,,"son of Elah, of Judah",,kenaz-son-of-elah
@@ -1131,7 +1131,7 @@ ishbah,Ishbah,Isba,,man,1 Chr 4:17,,"son of Mered's wife, father of Eshtemoa",ye
 jalon,Jalon,Ialon,,man,1 Chr 4:17,,son of Ezrah,,jalon
 jether-son-of-ezrah,Jether,Ieter,,man,1 Chr 4:17,,"son of Ezrah, of Judah",,jether-son-of-ezrah
 mered,Mered,Mered,,man,1 Chr 4:17,1 Chr 4:18,"son of Ezrah, married Bithiah",,mered
-miriam-child-mereds-wife,Miriam,Miriam,,woman,1 Chr 4:17,,child of Mered's wife,yes,miriam-child-of-bithiah
+miriam-child-mereds-wife,Miriam,Miriam,,unknown,1 Chr 4:17,,child of Mered's wife,yes,miriam-child-of-bithiah
 shammai-child-mereds-wife,Shammai,Sammai,,man,1 Chr 4:17,,child of Mered's wife,yes,shammai-child-of-bithiah
 bithiah,Bithiah,Bitia,,woman,1 Chr 4:18,,"Pharaoh's daughter, wife of Mered",,bithiah
 gedor-son-of-jered,Gedor,Ghedor,,man,1 Chr 4:18,,"son of Jered, of Judah",yes,gedor-son-of-jered
@@ -1337,7 +1337,7 @@ sheresh,Sheresh,Seres,,man,1 Chr 7:16,,"son of Maacah, of Manasseh",,sheresh
 ulam-son-of-sheresh,Ulam,Ulam,,man,1 Chr 7:16,1 Chr 7:17,"son of Sheresh, of Manasseh",,ulam-father-of-bedan
 bedan-son-of-ulam,Bedan,Bedan,,man,1 Chr 7:17,,"son of Ulam, of Manasseh",,bedan-son-of-ulam
 hammolecheth,Hammolecheth,Ammolechet,,woman,1 Chr 7:18,,"sister of Gilead, of Manasseh",,hammolecheth
-ishhod,Ishhod,Isod,,man,1 Chr 7:18,,son of Hammolecheth,,ishhod
+ishhod,Ishhod,Isod,,unknown,1 Chr 7:18,,child of Hammolecheth,,ishhod
 mahlah-child-hammolecheth,Mahlah,Mala,,unknown,1 Chr 7:18,,child of Hammolecheth,yes,mahlah-child-hammolecheth
 ahian,Ahian,Aian,,man,1 Chr 7:19,,son of Shemida,,ahian
 aniam,Aniam,Aniam,,man,1 Chr 7:19,,son of Shemida,,aniam
@@ -1466,7 +1466,7 @@ jaareshiah,Jaareshiah,Iaaresia,,man,1 Chr 8:27,,"son of Jeroham, of Benjamin",,j
 jeroham-benjamite,Jeroham,Ieroam,,man,1 Chr 8:27,1 Chr 9:8,Benjamite,,jeroham-benjamite
 zichri-son-of-jeroham,Zichri,Zicri,,man,1 Chr 8:27,,"son of Jeroham, of Benjamin",,zichri-son-of-jeroham
 gibeon,Gibeon,Gabaon,,man,1 Chr 8:29,1 Chr 9:35,"father of Gibeon, ancestor of Saul",yes,
-jeiel-father-of-gibeon,Jeiel,Gabaon,,man,1 Chr 8:29,1 Chr 9:35,"father of Gibeon, ancestor of Saul",,jeiel-father-of-gibeon
+jeiel-father-of-gibeon,Jeiel,Ieiel,,man,1 Chr 8:29,1 Chr 9:35,"father of Gibeon, ancestor of Saul",,jeiel-father-of-gibeon
 maacah-wife-of-jeiel,Maacah,Maaca,,woman,1 Chr 8:29,1 Chr 9:35,"wife of Jeiel, father of Gibeon",,maacah-wife-of-jeiel
 abdon-firstborn-jeiel-benjamin,Abdon,Abdon,,man,1 Chr 8:30,1 Chr 9:36,"firstborn of Jeiel, of Benjamin",,abdon-firstborn-jeiel-benjamin
 kish-son-of-jeiel,Kish,Chis,,man,1 Chr 8:30,1 Chr 9:36,"son of Jeiel, of Benjamin",yes,kish-son-of-jeiel
@@ -1847,7 +1847,7 @@ jehoiada-son-of-benaiah,Jehoiada,Ieoiada,,man,1 Chr 27:34,,"son of Benaiah, Davi
 hiram-abi,Hiram-abi,Hiram-Abi,,man,2 Chr 2:13,2 Chr 4:11; 2 Chr 4:16,skilled craftsman sent by Hiram of Tyre,yes,hiram-craftsman
 iddo-visionary-wrote-about,Iddo,Iddo,,man,2 Chr 9:29,2 Chr 12:15; 2 Chr 13:22,visionary who wrote about Solomon and Rehoboam,,iddo-visionary-wrote-about
 abihail-daughter-of-eliab,Abihail,Abiail,,woman,2 Chr 11:18,,"daughter of Eliab, wife of Rehoboam",,abihail-daughter-of-eliab
-jerimoth-son-of-david,Jerimoth,Davide,,man,2 Chr 11:18,,"son of David, father of Mahalath",,jerimoth-son-of-david
+jerimoth-son-of-david,Jerimoth,Ierimot,,man,2 Chr 11:18,,"son of David, father of Mahalath",,jerimoth-son-of-david
 mahalath-wife-of-rehoboam,Mahalath,Maalat,,woman,2 Chr 11:18,,wife of Rehoboam,,mahalath-wife-of-rehoboam
 jeush-son-of-rehoboam,Jeush,Ieus,,man,2 Chr 11:19,,son of Rehoboam,,jeush-son-of-rehoboam
 shemariah-son-of-rehoboam,Shemariah,Semaria,,man,2 Chr 11:19,,son of Rehoboam,,shemariah-son-of-rehoboam
@@ -2358,7 +2358,7 @@ pelaiah-levite-explained-law,Pelaiah,Pelaia,,man,Neh 8:7,Neh 10:10,Levite who ex
 bunni-levite-prayed-fast,Bunni,Bunni,,man,Neh 9:4,,Levite who prayed at the fast,yes,bunni-levite-prayed-fast
 chenani,Chenani,Chenani,,man,Neh 9:4,,Levite who prayed at the fast,,chenani
 shebaniah-levite-prayed-fast,Shebaniah,Sebania,,man,Neh 9:4,Neh 9:5; Neh 10:12,Levite who prayed at the fast,yes,shebaniah-levite-prayed-fast
-hashabneiah-levite-prayed-fast,Hashabneiah,Serebia,,man,Neh 9:5,,Levite who prayed at the fast,yes,hashabneiah-levite-prayed-fast
+hashabneiah-levite-prayed-fast,Hashabneiah,Asabneia,,man,Neh 9:5,,Levite who prayed at the fast,yes,hashabneiah-levite-prayed-fast
 zedekiah-leader-sealed-agreement,Zedekiah,Sedechia,,man,Neh 10:1,,leader who sealed the agreement,yes,zedekiah-sealed-agreement
 azariah-priest-sealed-agreement,Azariah,Azaria,,man,Neh 10:2,,priest who sealed the agreement,yes,azariah-priest-sealed-agreement
 jeremiah-priest-sealed-agreement,Jeremiah,Geremia,,man,Neh 10:2,,priest who sealed the agreement,yes,jeremiah-priest-sealed-agreement
@@ -2537,7 +2537,7 @@ jair-father-of-mordecai,Jair,Iair,,man,Esth 2:5,,"father of Shimei, ancestor of 
 kish-benjamite-ancestor-mordecai,Kish,Chis,,man,Esth 2:5,,"Benjamite, ancestor of Mordecai",yes,kish-benjamite-ancestor-mordecai
 mordecai,Mordecai,Mardocheo,,man,Esth 2:5,Esth 2:7; Esth 10:3,"Jewish Benjamite, guardian of Esther",,mordecai
 shimei-benjamite-ancestor-mordecai,Shimei,Simei,,man,Esth 2:5,,"Benjamite, ancestor of Mordecai",,shimei-benjamite-ancestor-mordecai
-esther,Esther,Ester,,man,Esth 2:7,Esth 2:8; Esth 9:32,"Jewish queen of Persia, also called Hadassah",,esther
+esther,Esther,Ester,,woman,Esth 2:7,Esth 2:8; Esth 9:32,"Jewish queen of Persia, also called Hadassah",,esther
 shaashgaz,Shaashgaz,Saasgaz,,man,Esth 2:14,,king's eunuch in charge of the concubines,,shaashgaz
 abihail-father-of-esther,Abihail,Abiail,,man,Esth 2:15,Esth 9:29,father of Esther's uncle? father of Mordecai's uncle,yes,abihail-father-of-esther
 bigthan,Bigthan,Bigtan,,man,Esth 2:21,Esth 6:2,king's doorkeeper who plotted against Ahasuerus,,bigthan

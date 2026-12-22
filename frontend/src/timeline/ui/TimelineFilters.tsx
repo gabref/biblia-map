@@ -62,7 +62,7 @@ export function TimelineFilters({ count = 0, children }: { count?: number; child
       {frame.slot && createPortal(<Button ref={trigger} className="tl-filters-button" aria-haspopup="dialog"
          aria-label={count > 0 ? t('timeline.filters.openActive', { count }) : undefined}
          leading={<SlidersHorizontal size={16} aria-hidden="true" />} onClick={() => setOpen(true)}>
-         {t('timeline.filters.title')}{count > 0 && <span className="tl-filters-count" aria-hidden="true">{count}</span>}
+         {t('timeline.filters.title')}{count > 0 && <span className="tl-filters-count" aria-hidden="true">{' '}{count}</span>}
       </Button>, frame.slot)}
       <Sheet open={open} onClose={close} side="bottom" size="lg" title={t('timeline.filters.title')} className="tl-filters-sheet"
          footer={<Button variant="primary" onClick={close}>{t('timeline.filters.done')}</Button>}>

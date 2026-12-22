@@ -1,5 +1,6 @@
 import { LocateFixed, Maximize, Minus, Plus, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { leadWithVisible } from '../../../lib/accessibleName';
 import { IconButton } from '../../../components/ui/Button';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -338,7 +339,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} ref={keepFocus} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
                   data-child={p.child} data-kind={p.kind} data-run={p.run.join(' ')}
-                  role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? p.title : undefined}
+                  role={p.kind !== 'gap' ? 'button' : undefined} aria-label={p.kind !== 'gap' ? leadWithVisible(p.label, p.title) : undefined}
                   aria-hidden={settling || undefined} tabIndex={p.kind === 'gap' ? undefined : settling ? -1 :
                      left * k + x >= 0 && (left + w) * k + x <= size.w &&
                      y * k + pan.view.y >= 0 && y * k + pan.view.y <= size.h ? 0 : undefined}
@@ -349,7 +350,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         if (!p.parts) ref.current?.focus({ preventScroll: true });
                      });
                   }}>
-                  <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : p.title}</title>
+                  <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : leadWithVisible(p.label, p.title)}</title>
                   <rect x={left} y={y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
                   {!declutter && <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
                </g>)}
@@ -362,12 +363,23 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      (gap ? 'descendant' : 'child');
                   // A group reduced to a single link keeps its precise relation (e.g. mother of Boaz).
                   const name = txt(node.person.name, locale);
-                  const title = !group || group.peers.length === 1 ? t(`timeline.genealogy.stub.${relation}`, {
-                     name, peer: txt(peer.person.name, locale),
-                  }) + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '') :
-                     t(`timeline.genealogy.stub.${group.kind}`, {
-                        name, peers: group.peers.map(p => txt(p.person.name, locale)).join(', '),
+                  let title: string;
+                  if (!group || group.peers.length === 1) {
+                     title = t(`timeline.genealogy.stub.${relation}`, { name, peer: txt(peer.person.name, locale) })
+                        + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '');
+                  } else {
+                     // A stub that draws some names and a count: the relation, then the drawn text as it is, then the
+                     // others in brackets. The drawn parts are one per peer, and a last one for the count, if any.
+                     const { peers, parts } = group, full = (list: typeof peers) => list.map(p => txt(p.person.name, locale)).join(', ');
+                     const last = parts[parts.length - 1].text, rest = peers.length - parts.length + 1;
+                     const counted = parts.length > 1 && (last.includes(more(rest)) || last.includes('+' + rest));
+                     const others = peers.slice(counted ? parts.length - 1 : parts.length);
+                     // The first part starts with the arrow and a space; a spouse stub also ends with them.
+                     const drawn = parts.map(p => p.text).join('').slice(2, group.kind === 'spouses' ? -2 : undefined);
+                     title = t(`timeline.genealogy.stub.${group.kind}`, {
+                        name, peers: others.length ? `${drawn} (${full(others)})` : full(peers),
                      });
+                  }
                   return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
                      aria-hidden={settling || undefined} tabIndex={-1} aria-label={title} data-length={length}
                      onClick={() => clickStub(peer.id)} onKeyDown={event => activateKey(event, () => clickStub(peer.id))}>

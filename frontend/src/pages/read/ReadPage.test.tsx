@@ -77,7 +77,7 @@ describe('ReadPage', () => {
       expect(screen.getByRole('button', { name: /^Verse 16, 1 connections:\s*For God loved/ })).toHaveTextContent('For God loved the world so much');
       expect(screen.getByRole('button', { name: /^Verse 17, 0 connections:/ })).toBeInTheDocument();
       expect(screen.getByText('2 verses · 1 connections')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Romans: 1 connections. Show its chapters' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Romans: 1 connection. Show its chapters' })).toBeInTheDocument();
    });
 
    it('shows the pressed heatmap chip in the selection colour, not lapis', async () => {

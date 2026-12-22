@@ -4,6 +4,7 @@ import { arc as arcGenerator } from 'd3-shape';
 import { ArrowRight, RotateCcw, X } from 'lucide-react';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
+import { leadWithVisible } from '../../lib/accessibleName';
 import { Button, Card, Select, Tabs } from '../../components/ui';
 import { loadBookMatrix } from '../../data/generated';
 import {
@@ -714,7 +715,7 @@ const ChordDiagram = memo(function ChordDiagram({
                         role="button"
                         tabIndex={index === tabStop ? 0 : -1}
                         aria-pressed={selected}
-                        aria-label={arcLabel(index)}
+                        aria-label={leadWithVisible(abbreviateBook(book), arcLabel(index))}
                         onClick={() => onToggleBook(index)}
                         onKeyDown={(event) => {
                            if (event.key === 'Enter' || event.key === ' ') {

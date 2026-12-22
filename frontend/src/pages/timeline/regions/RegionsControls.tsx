@@ -1,3 +1,4 @@
+import { leadWithVisible } from '../../../lib/accessibleName';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
 import type { Region, SetId } from '../../../timeline/contract';
@@ -52,8 +53,9 @@ export function RegionsControls(props: Props): React.ReactElement {
          <span className="eyebrow">{t('timeline.regions.regions')}</span>
          {props.regions.map(r => <button key={r.id} type="button" aria-pressed={!props.selectedRegions || props.selectedRegions.has(r.id)}
             disabled={(props.selectedRegions?.size ?? props.regions.length) === 1 && (!props.selectedRegions || props.selectedRegions.has(r.id))}
-            // The chip shows the short name; its accessible name and tooltip are the full one (R2-10).
-            aria-label={r.short ? txt(r.name, locale) : undefined} title={r.short ? txt(r.name, locale) : undefined}
+            // The chip shows the short name; its accessible name and tooltip are the full one (R2-10), led by the short
+            // one where the full name does not contain it ("Greece").
+            aria-label={r.short ? leadWithVisible(txt(r.short, locale), txt(r.name, locale)) : undefined} title={r.short ? txt(r.name, locale) : undefined}
             onClick={() => props.toggleRegion(r.id)}>{txt(r.short ?? r.name, locale)}</button>)}
          {!narrow && collapse}
       </div>

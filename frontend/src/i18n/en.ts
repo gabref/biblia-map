@@ -1322,6 +1322,8 @@ export const en = {
    'timeline.genealogy.pick.wifeOf': 'wife of {name}',
    'timeline.genealogy.pick.husbandOf': 'husband of {name}',
    'timeline.genealogy.pick.spouseOf': 'married to {name}',
+   'timeline.genealogy.pick.fatherOf': 'father of {name}',
+   'timeline.genealogy.pick.motherOf': 'mother of {name}',
    'timeline.genealogy.pick.parentOf': 'parent of {name}',
    'timeline.genealogy.pick.nth': 'no. {n}',
    'timeline.genealogy.noDates': 'Dates not known',

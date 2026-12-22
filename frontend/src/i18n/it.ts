@@ -1316,6 +1316,8 @@ export const it: Messages = {
    'timeline.genealogy.pick.wifeOf': 'moglie di {name}',
    'timeline.genealogy.pick.husbandOf': 'marito di {name}',
    'timeline.genealogy.pick.spouseOf': 'sposato con {name}',
+   'timeline.genealogy.pick.fatherOf': 'padre di {name}',
+   'timeline.genealogy.pick.motherOf': 'madre di {name}',
    'timeline.genealogy.pick.parentOf': 'genitore di {name}',
    'timeline.genealogy.pick.nth': 'n. {n}',
    'timeline.genealogy.noDates': 'Date non note',

@@ -21,7 +21,9 @@ const budgetsKb = {
    // GenealogyView 27,637 → 27,489 and total JS 460,782 → 460,703.
    // Owner approved 28 → 30 KB per route on 2026-12-19, with GenealogyView at 28,636 B. The total
    // went up by the same 2 KB, 452 → 454, since it had only 960 B left for that route to grow into.
-   routeChunk: 30,
+   // Owner, same day: "30 or more if needed". 30 → 31 KB on 2026-12-22 for the names that tell namesakes apart in the
+   // tree and a lit line's sources: GenealogyView 29,880 → 30,757 B. The total stays at 454.
+   routeChunk: 31,
    totalJs: 454,
 };
 

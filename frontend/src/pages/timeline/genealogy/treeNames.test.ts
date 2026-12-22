@@ -20,11 +20,11 @@ it.each([
    ['en', { 'eleazar-son-of-aaron': 'Eleazar (son of Aaron)', 'eleazar-son-of-mahli': 'Eleazar (who had no sons)' }],
    ['it', { 'eleazar-son-of-aaron': 'Eleazaro (figlio di Aronne)', 'eleazar-son-of-mahli': 'Eleazaro (senza figli maschi)' }],
    // No parent recorded: whose father he is.
-   ['en', { 'jehoiada-son-of-benaiah': 'Jehoiada (son of Benaiah)', 'jehoiada-father-of-benaiah': 'Jehoiada (parent of Benaiah)' }],
-   ['it', { 'jehoiada-son-of-benaiah': 'Ieoiada (figlio di Benaia)', 'jehoiada-father-of-benaiah': 'Ieoiada (genitore di Benaia)' }],
+   ['en', { 'jehoiada-son-of-benaiah': 'Jehoiada (son of Benaiah)', 'jehoiada-father-of-benaiah': 'Jehoiada (father of Benaiah)' }],
+   ['it', { 'jehoiada-son-of-benaiah': 'Ieoiada (figlio di Benaia)', 'jehoiada-father-of-benaiah': 'Ieoiada (padre di Benaia)' }],
    // Never a father by law only or marked as probable: the mother, the husband, a child.
-   ['en', { 'jesus': 'Jesus (son of Mary)', 'jesus-son-of-eliezer': 'Jesus (son of Eliezer)', 'mary-mother-of-jesus': 'Mary (wife of Joseph)', 'mary-mother-of-john-mark': 'Mary (parent of Mark)' }],
-   ['it', { 'jesus': 'Gesù (figlio di Maria)', 'jesus-son-of-eliezer': 'Gesù (figlio di Eliezer)', 'mary-mother-of-jesus': 'Maria (moglie di Giuseppe)', 'mary-mother-of-john-mark': 'Maria (genitore di Marco)' }],
+   ['en', { 'jesus': 'Jesus (son of Mary)', 'jesus-son-of-eliezer': 'Jesus (son of Eliezer)', 'mary-mother-of-jesus': 'Mary (wife of Joseph)', 'mary-mother-of-john-mark': 'Mary (mother of Mark)' }],
+   ['it', { 'jesus': 'Gesù (figlio di Maria)', 'jesus-son-of-eliezer': 'Gesù (figlio di Eliezer)', 'mary-mother-of-jesus': 'Maria (moglie di Giuseppe)', 'mary-mother-of-john-mark': 'Maria (madre di Marco)' }],
    // Two sons of the same father: their first passages.
    ['en', { 'eliphelet-son-of-david': 'Eliphelet (2 Samuel 5:13-16)', 'eliphelet-first-of-two-sons-of-david': 'Eliphelet (1 Chronicles 3:6)' }],
    ['it', { 'eliphelet-son-of-david': 'Elifelet (2 Samuele 5:13-16)', 'eliphelet-first-of-two-sons-of-david': 'Elifelet (1 Cronache 3:6)' }],
@@ -35,7 +35,7 @@ it.each([
 it('does not say twice what the name says already', () => {
    // Both Zadoks are sons of an Ahitub, and the data calls one of them so.
    expect(longer(['zadok-son-ahitub-priest', 'zadok-son-ahitub-later'], 'en')).toEqual({
-      'zadok-son-ahitub-priest': 'Zadok (son of Ahitub) (parent of Ahimaaz)', 'zadok-son-ahitub-later': 'Zadok (parent of Shallum)' });
+      'zadok-son-ahitub-priest': 'Zadok (son of Ahitub, father of Ahimaaz)', 'zadok-son-ahitub-later': 'Zadok (father of Shallum)' });
 });
 
 it('knows someone best by the father, then the mother, a spouse and a child, and marks a parent by law or a probable link', () => {
@@ -44,7 +44,7 @@ it('knows someone best by the father, then the mother, a spouse and a child, and
    const someone = { ...everyone.get('david')!, parents: [link('sarah'), link('terah', probable), link('isaac', { kind: 'legal' }), link('abraham'), link('nobody')],
       spouses: ['rebekah'], children: [link('esau', probable), link('jacob')] };
    expect(kinHints(someone, everyone, 'en', p => p.name.en)).toEqual([[1, 'son of Sarah'], [4, 'son of Terah'], [4, 'son of Isaac'], [0, 'son of Abraham'],
-      [2, 'husband of Rebekah'], [4, 'parent of Esau'], [3, 'parent of Jacob']]);
+      [2, 'husband of Rebekah'], [4, 'father of Esau'], [3, 'father of Jacob']]);
    expect(kinHints({ ...someone, sex: 'female', parents: [link('terah')], children: [] }, everyone, 'it', p => p.name.it!)).toEqual([[0, 'figlia di Tera'], [2, 'moglie di Rebecca']]);
 });
 

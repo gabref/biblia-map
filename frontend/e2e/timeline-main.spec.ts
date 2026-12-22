@@ -282,6 +282,38 @@ test('phone: the name of a lane never lies over a selected person (owner 2026-12
       expect(under, id).toEqual([]);
    }
 });
+test('“›” under the chart stays under the pointer when a row comes in above it (owner 2026-12-22)', async ({ page }, testInfo) => {
+   test.setTimeout(60_000);
+   const phone = isMobileProject(testInfo);
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline');
+   // Pressed four times in one place, it goes four chapters on: Jeremiah 25 to 29. It is low on the screen, so that the page
+   // is long enough to scroll by the new row also where the next chapter has less to show.
+   const next = page.locator('#main-chapter-details').getByRole('button', { name: 'Next chapter' });
+   await next.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top - innerHeight + 150, behavior: 'instant' }));
+   const at = (await next.boundingBox())!, x = at.x + at.width / 2, y = at.y + at.height / 2;
+   for (const chapter of [ 26, 27, 28, 29 ]) {
+      await (phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+      await expect(page).toHaveURL(url => url.searchParams.get('pin') === 'jeremiah-' + chapter);
+      expect(Math.abs((await next.boundingBox())!.y - at.y), `after Jeremiah ${chapter}`).toBeLessThanOrEqual(1);
+   }
+});
+test('the lists under the chart stay where they are when something is selected in them (owner 2026-12-22)', async ({ page }) => {
+   test.setTimeout(60_000);
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline');
+   await page.getByText('Select in the chart').click();
+   // The first chapter brings the row of pins, the first person "Who speaks of it".
+   const lists = page.locator('.main-picker select');
+   for (const [ i, value ] of [ 'genesis-12', 'nebuchadnezzar' ].entries()) {
+      const list = lists.nth(i);
+      await list.scrollIntoViewIfNeeded();
+      const { y } = (await list.boundingBox())!;
+      await list.selectOption(value);
+      await expect(page.locator(i ? '.main-who' : '.main-pins')).toBeVisible();
+      expect(Math.abs((await list.boundingBox())!.y - y), value).toBeLessThanOrEqual(1);
+   }
+});
 
 test('desktop: a pinned chapter uses the header link instead of a card or a mark tab stop', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));

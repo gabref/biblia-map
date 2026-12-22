@@ -631,6 +631,22 @@ it.each([['jacob', 0], ['jacob', 1], ['esau', 0], ['david', 1], ['leah', 0]] as 
    }
 });
 
+it('rounds both corners of a link only where each has room and the selection ring stays clear', () => {
+   let turned = 0;
+   for (const [selected, step, locale] of [['jacob', 1, 'en'], ['jacob', 2, 'en'], ['jacob', 1, 'it'], ['jacob', 2, 'it'], ['leah', 1, 'it']] as const) {
+      const view = phoneView(selected, step, 0, PHONE_BOX, locale), { k, target } = view;
+      for (const link of drawMeasured(view, true).links.filter(l => ['rebekah>esau', 'rachel>joseph'].includes(`${l.from}>${l.to}`))) {
+         const spans = spansOf(link.d);
+         if (link.preview || spans.length !== 2 || spans.some(s => s.length === 2)) continue;
+         const [[a, turn], [, b]] = spans;
+         turned++;
+         expect(Math.min(turn.y - a.y, b.y - turn.y) * k, `${selected} ${link.from}>${link.to}`).toBeGreaterThanOrEqual(8 - 1e-6);
+         expect(spans.some(s => hitsBox(s, { left: target.x, right: target.x, top: target.y, bottom: target.y }, 10 + 2.9 / k))).toBe(false);
+      }
+   }
+   expect(turned).toBeGreaterThan(1);
+});
+
 // The outer end of a tilted arrowhead, as measured in the browser at 11px.
 const headOf = (label: Box & { name: string; y: number }, px: number) => {
    const [x, y] = { '↖': [-7, -4.6], '↗': [-0.5, -4.6], '↙': [-9.5, 3.8], '↘': [-2, 3.8] }[label.name.slice(-1)]!.map(n => n * px / 11);

@@ -1380,31 +1380,40 @@ export function drawTree(
    // A link between other people can also run behind a group: a plain one behind partners sharing a label, a faint one
    // behind any group. Let it bend just above or below the text if that clears every label and does not lay the link
    // along other lines. A few more samples near a line are only a flatter crossing.
-   const behind = (line: Span[], pad = 0, among = stubs) =>
-      among.filter(s => line.some(span => hitsBox(span, s.label, pad / k)));
+   const behind = (line: Span[], pad = 0, among = stubs) => {
+      const boxes = line.map(bounds);
+      return among.filter(({ label }) => line.some((span, i) => overlaps(boxes[i], label, pad / k) && hitsBox(span, label, pad / k)));
+   };
    const grouped = stubs.filter(s => s.group);
    for (const [link, route] of flexibleLinks) {
       const a = index.get(link.from)!, b = index.get(link.to!)!;
       if (a.x === b.x || !behind(route, -2, grouped).length) continue;
       const hit = behind(route, -2);
       if (!hit.every(link.faint ? s => s.node !== a && s.node !== b : s => s.group?.kind === 'spouses')) continue;
+      // Points of a line within 2.5px of another: two 1px lines that close read as one.
       const near = (line: Span[]) => line.flatMap(samplesOf).filter(p => {
          const spot = bounds([p, p]);
          return [tracks, protectedLines].some(band => band.some(spot, 2.5 / k, other =>
             !route.includes(other) && hitsBox(other, spot, 2.5 / k)));
       }).length;
+      let limit: number | undefined;
       // The softest single bend between two straight runs first, as close to the text as it goes. A plain link may not
-      // share the lane of another line with such a run: below 100% it can round both corners instead.
+      // share the lane of another line with such a run: below 100% it can round both corners instead. Each corner needs
+      // 8px of height to read as a bend, the taller the better, and the level run stays 3px off the selection ring.
       const levels = (gaps: number[]) => gaps.flatMap(gap => hit.flatMap(({ label }) => [label.top - gap / k, label.bottom + gap / k]));
+      const leg = (y: number) => Math.min(y - a.y, b.y - y);
       const turn = [...[0.5, 0.4, 0.3].flatMap(f => levels([1, 3, 5, 8, 11]).map(y => [y - rowH * f, y + rowH * f]))
          .filter(([top, bottom]) => top >= a.y && bottom <= b.y)
          .map(([top, bottom]) => bends([a, point(a.x, top), point(b.x, bottom), b])),
-      ...k < 1 ? levels([1, 3, 5]).filter(y => y > a.y && y < b.y).map(y => roundTurn(a, b, y)) : []]
+      ...k < 1 ? levels([1, 3, 5]).filter(y => leg(y) >= 8 / k).sort((y, z) => leg(z) - leg(y)).map(y => roundTurn(a, b, y))
+         .filter(t => a === target || b === target || !t.some(s => hitsBox(s, dotBox(target, 10 + 3 / k)))) : []]
          .find(t => !behind(t).length &&
             (link.faint || !t.some(s => tracks.some(bounds(s), 1, other => !route.includes(other) && sharesTrack(s, other)))) &&
-            clearTurn(t, route, a, b, 0, -2 / k) && near(t) <= near(route) + 8);
+            // Eight more points near other lines are about one flatter crossing; more would run along them.
+            clearTurn(t, route, a, b, 0, -3 / k) && near(t) <= (limit ??= near(route) + 8));
       if (!turn) continue;
       link.d = path(turn);
+      forget(route);
       reserve(turn);
    }
    // Settle the arrow of a spouse label beside its dot's row, on the side away from the partner, once every line is

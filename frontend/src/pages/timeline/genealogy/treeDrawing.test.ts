@@ -4,7 +4,7 @@ import mainPeople from '../../../../public/generated/timeline/all/people.json';
 import minorPeople from '../../../../public/generated/timeline/all/people-minor.json';
 import type { Person } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { hitsBox, type Box, type Span } from './treeTracks';
+import { hitsBox, sharesTrack, type Box, type Span } from './treeTracks';
 import { descendsFrom, drawTree } from './treeDrawing';
 import { fitZoom, limitOffset, openView, OPEN_REACH, treeLayout, type TreeNode } from './treeLayout';
 
@@ -607,4 +607,24 @@ it('moves a label up when its downward arrowhead crowds the group on the next ro
    expect(label.name).toBe('= Davide ↙');
    // The head reaches 3.8px below the middle of the text.
    expect((children.top - label.y) * view.k - 3.8).toBeGreaterThanOrEqual(6.5);
+});
+
+it.each([
+   ['jacob', false, 'spouses', 'rebekah>esau'], ['jacob', true, 'spouses', 'rebekah>esau'],
+   ['jacob', true, 'children', 'zilpah>asher'], ['david', true, 'children', 'bath-sheba>shobab-son-of-david'],
+] as const)('turns a link between others clear of a group label (%s, phone %s, %s: %s)', (selected, phone, kind, link) => {
+   const view = phoneView(selected, 1, 0, phone ? PHONE_BOX : DESKTOP_BOX), drawing = drawMeasured(view, phone);
+   const { label } = drawing.stubs.find(s => s.node.id === selected && s.group?.kind === kind && (kind === 'children' || s.peer.x < s.node.x))!;
+   expect(drawing.links.some(l => !l.preview && `${l.from}>${l.to}` === link)).toBe(true);
+   expect(linesNear(drawing, label, view.k, 0)).not.toContain(link);
+   if (phone) expect(linesOverDots(drawing, view)).toEqual([]);
+});
+
+it.each([['jacob', 0], ['jacob', 1], ['esau', 0]] as const)('never turns a link onto the lane of another line (%s, step %i)', (selected, step) => {
+   for (const phone of [true, false]) {
+      const view = phoneView(selected, step, 0, phone ? PHONE_BOX : DESKTOP_BOX);
+      const lines = drawMeasured(view, phone).links.filter(l => !l.preview && !l.faint).map(l => ({ id: `${l.from}>${l.to}`, spans: spansOf(l.d) }));
+      expect(lines.flatMap((a, i) => lines.slice(i + 1).filter(b => a.spans.some(s => b.spans.some(other => sharesTrack(s, other))))
+         .map(b => `${a.id} ${b.id}`))).toEqual([]);
+   }
 });

@@ -1047,6 +1047,22 @@ test('phone: tilted spouse arrows pass their dot without touching a line', async
    }
 });
 
+test('phone: a link between others turns below a group of children at 80%', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 390, height: 844 });
+   await page.unroute('**/generated/timeline/**');
+   const canvas = page.locator('.gen-viewport');
+   for (const [id, name, from, to] of [
+      ['jacob', '↓ Benjamin, Joseph,', 'zilpah', 'asher'], ['david', '↓ Jerimoth, Amnon,', 'bath-sheba', 'shobab-son-of-david'],
+   ]) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=en');
+      await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
+      await expect(canvas).not.toHaveAttribute('data-settling');
+      await expectClearOfLine(canvas.locator('.gen-stub text', { hasText: name }),
+         canvas.locator(`path.gen-link[data-from="${from}"][data-to="${to}"]:not([data-preview-link])`));
+   }
+});
+
 test('desktop: David’s arrow keeps clear of the group of children under Bath-sheba', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await page.unroute('**/generated/timeline/**');
@@ -1094,6 +1110,7 @@ test('desktop: the English spouse count stays full width and the diagonal clears
       const dot = await canvas.locator('[data-person="jacob"] circle').first().evaluate(el => el.getBoundingClientRect());
       expect(right).toBeLessThan(dot.x + dot.width / 2);
       await expectClearOfLine(label, canvas.locator('path.gen-spouse[data-from="jacob"][data-to="leah"]:not([data-preview-link])'));
+      await expectClearOfLine(label, canvas.locator('path.gen-link[data-from="rebekah"][data-to="esau"]:not([data-preview-link])'));
    }
    for (const id of ['jesus', 'david', 'abraham']) {
       await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=en');

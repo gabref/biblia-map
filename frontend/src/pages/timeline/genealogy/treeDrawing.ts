@@ -433,6 +433,8 @@ export function drawTree(
    // run along another line is shown by its pill or by named stubs instead.
    let undrawn: TreeLink[] = [];
    const parentBends = new Map<Stroke, Span[]>();
+   // Lines off the highlighted path that may still turn once every label is placed.
+   const flexibleLinks = new Map<Stroke, Span[]>();
    const usedPills = new Set<string>();
    const painted = new Set<string>();
    // Where a name goes by default: right of its dot.
@@ -525,6 +527,7 @@ export function drawTree(
       if (reading && k < 1 && !inline && !link.lit && married.has(b.id) && Math.abs(a.x - b.x) === colW) {
          parentBends.set(links.at(-1)!, best!);
       }
+      if (reading && !inline && !link.lit) flexibleLinks.set(links.at(-1)!, best!);
    }
    // Leave the continuation side open when a highlighted relationship points
    // across the tree to an offscreen person. The dot still gets its own name first.
@@ -1202,6 +1205,7 @@ export function drawTree(
          protectRoute(route, link.lit ? protectedLines : leaving);
          links.push({ ...link, id: `link/${links.length}`, dash: entry ? link.dash : directDash(link),
             d: path(route), routed: true, faint: !near || !!placed && !entry || undefined });
+         if (reading && !link.lit && !entry) flexibleLinks.set(links.at(-1)!, route);
       }
    }
    // Route the remaining arcs around the continuation labels already placed.
@@ -1312,18 +1316,27 @@ export function drawTree(
    for (const n of nodes) nameAnchor(n);
    undrawn.forEach(drawParentFallback);
    placeGroups();
+   // Out of the first lane, level at y, and into the second.
+   function roundTurn(a: Point, b: Point, y: number): Span[] {
+      const turn = point((a.x + b.x) / 2, y), start = point(a.x, y), end = point(b.x, y);
+      return [[a, turn, start, start], [turn, b, end, end]];
+   }
    // Clear dots, markers and stubs. A turn may keep existing hits on names,
    // stems, leaders and earlier accepted turns. Other links, marriages and
-   // shared tracks are not checked here.
-   function betterTurn(turn: Span[], route: Span[], a: TreeNode, b: TreeNode) {
+   // shared tracks are not checked here. A name the old route only grazed by
+   // less than `kept` does not count as an existing hit.
+   function clearTurn(turn: Span[], route: Span[], a: TreeNode, b: TreeNode, pad = -1 / k, kept = pad) {
       // A shared endpoint or existing stem crossing can remain. Compare
       // the stem as a whole, not the particular chord it meets.
       const crosses = (line: Span[], stem: Span) => samplesOf(stem).some((end, i, points) =>
          i > 0 && line.some(s => hitsBox(s, bounds([points[i - 1], end]), 0.1)));
-      const clear = turn.every(s => clearsDots(s, a.id, b.id) && !markers.hasBoxHitBy(s) &&
+      return turn.every(s => clearsDots(s, a.id, b.id) && !markers.hasBoxHitBy(s) &&
          !fixed.some(bounds(s), 0, stem => crosses(turn, stem) && !crosses(route, stem)) &&
-         !names.some(bounds(s), 0, label => hitsBox(s, label, -1 / k) &&
-            (label.stub || !route.some(old => hitsBox(old, label, -1 / k)))));
+         !names.some(bounds(s), 0, label => hitsBox(s, label, pad) &&
+            (label.stub || !route.some(old => hitsBox(old, label, kept)))));
+   }
+   function betterTurn(turn: Span[], route: Span[], a: TreeNode, b: TreeNode) {
+      const clear = clearTurn(turn, route, a, b);
       if (clear) protectRoute(turn, fixed);
       return clear;
    }
@@ -1352,10 +1365,40 @@ export function drawTree(
       const a = index.get(link.from)!, b = index.get(link.to!)!;
       const label = stubs.find(s => !s.link && s.node === b && s.label.y < b.y)?.label;
       if (!label || !route.some(s => hitsBox(s, label))) continue;
-      const y = label.bottom + 1 / k, turn = point((a.x + b.x) / 2, y);
-      const start = point(a.x, y), end = point(b.x, y);
-      const under: Span[] = [[a, turn, start, start], [turn, b, end, end]];
-      if (betterTurn(under, route, a, b)) link.d = path(under);
+      const under = roundTurn(a, b, label.bottom + 1 / k);
+      if (!betterTurn(under, route, a, b)) continue;
+      link.d = path(under);
+      flexibleLinks.delete(link);
+   }
+   // A link between other people can also run behind a group: a plain one behind partners sharing a label, a faint one
+   // behind any group. Let it bend just above or below the text if that clears every label and does not lay the link
+   // along other lines. A few more samples near a line are only a flatter crossing.
+   const behind = (line: Span[], pad = 0, among = stubs) =>
+      among.filter(s => line.some(span => hitsBox(span, s.label, pad / k)));
+   const grouped = stubs.filter(s => s.group);
+   for (const [link, route] of flexibleLinks) {
+      const a = index.get(link.from)!, b = index.get(link.to!)!;
+      if (a.x === b.x || !behind(route, -2, grouped).length) continue;
+      const hit = behind(route, -2);
+      if (!hit.every(link.faint ? s => s.node !== a && s.node !== b : s => s.group?.kind === 'spouses')) continue;
+      const near = (line: Span[]) => line.flatMap(samplesOf).filter(p => {
+         const spot = bounds([p, p]);
+         return [tracks, protectedLines].some(band => band.some(spot, 2.5 / k, other =>
+            !route.includes(other) && hitsBox(other, spot, 2.5 / k)));
+      }).length;
+      // The softest single bend between two straight runs first, as close to the text as it goes. A plain link may not
+      // share the lane of another line with such a run: below 100% it can round both corners instead.
+      const levels = (gaps: number[]) => gaps.flatMap(gap => hit.flatMap(({ label }) => [label.top - gap / k, label.bottom + gap / k]));
+      const turn = [...[0.5, 0.4, 0.3].flatMap(f => levels([1, 3, 5, 8, 11]).map(y => [y - rowH * f, y + rowH * f]))
+         .filter(([top, bottom]) => top >= a.y && bottom <= b.y)
+         .map(([top, bottom]) => bends([a, point(a.x, top), point(b.x, bottom), b])),
+      ...k < 1 ? levels([1, 3, 5]).filter(y => y > a.y && y < b.y).map(y => roundTurn(a, b, y)) : []]
+         .find(t => !behind(t).length &&
+            (link.faint || !t.some(s => tracks.some(bounds(s), 1, other => !route.includes(other) && sharesTrack(s, other)))) &&
+            clearTurn(t, route, a, b, 0, -2 / k) && near(t) <= near(route) + 8);
+      if (!turn) continue;
+      link.d = path(turn);
+      reserve(turn);
    }
    // Settle the arrow of a spouse label beside its dot's row, on the side away from the partner, once every line is
    // known. Up to half a row off, a level arrow points sideways past the dot: tilt it over or under. The head ends the

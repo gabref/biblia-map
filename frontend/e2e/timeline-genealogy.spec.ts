@@ -1212,6 +1212,8 @@ test('phone: a wider fallback arrow keeps Achan named at 80%', async ({ page }, 
 
 for (const lang of ['en', 'it']) test(`phone: crowded reading steps name the trunk and David’s family in ${lang}`, async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
+   // Four page loads, each with two zoom steps: more than the usual 30s on a busy machine.
+   test.setTimeout(60_000);
    await page.setViewportSize({ width: 390, height: 844 });
    await page.unroute('**/generated/timeline/**');
    for (const id of ['david', 'jesus', 'jacob', 'abraham']) {

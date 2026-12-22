@@ -236,10 +236,17 @@ for (const lang of [ 'en', 'it' ]) test(`the chart stays where it is whatever th
          const last = await heading.textContent();
          await page.locator(`[data-main-pinch-marks] > [data-chapter="${id}"]`).dispatchEvent('pointerover', { pointerType: 'mouse', clientX: 100 + i * 10, clientY: 100 });
          await expect(heading).not.toHaveText(last!);
+         // All 4 references of 2 Kings 25 do not fit at every width: the header counts the ones it leaves out.
+         if (i === 0 && !phone) await expect(page.locator('.main-chapter-header')).toContainText(width < 1240 ? '+3' : '+1');
          expect(await top(), `${id} at ${width}px`).toBe(rest);
       }
       if (!phone) continue;
-      // Above the chart a phone also says how many people were alive, but not for a year outside the period.
+      // Above the chart a phone also has the year's row. Its button gets a longer name while the year is pinned.
+      const button = page.locator('.main-yearline button');
+      await button.click();
+      await expect(button).toHaveText(lang === 'it' ? 'Sblocca anno' : 'Release year');
+      expect(await top(), `pinned year at ${width}px`).toBe(rest);
+      // It says how many people were alive, but not for a year outside the period.
       await gotoReady(page, `/timeline?lang=${lang}&win=1..100&pin=psalms-74`);
       await expect(page.locator('.main-yearline')).toBeVisible();
       await expect(page.locator('.main-year-count')).toHaveCount(0);

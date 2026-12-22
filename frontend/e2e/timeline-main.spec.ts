@@ -236,6 +236,8 @@ for (const lang of [ 'en', 'it' ]) test(`the chart stays where it is whatever th
          const last = await heading.textContent();
          await page.locator(`[data-main-pinch-marks] > [data-chapter="${id}"]`).dispatchEvent('pointerover', { pointerType: 'mouse', clientX: 100 + i * 10, clientY: 100 });
          await expect(heading).not.toHaveText(last!);
+         // All 4 references of 2 Kings 25 do not fit at every width: the header counts the ones it leaves out.
+         if (i === 0 && !phone) await expect(page.locator('.main-chapter-header')).toContainText(width < 1240 ? '+3' : '+1');
          expect(await top(), `${id} at ${width}px`).toBe(rest);
       }
       if (!phone) continue;

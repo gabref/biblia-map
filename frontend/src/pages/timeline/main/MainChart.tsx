@@ -524,7 +524,6 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       return direct ? [direct.id] : near.slice(0, TAP_LIST_MAX).map(m => m.id);
    }
    // Perf (I-5): the lanes' packing depends on the data, the period and the size, never on what is lit or on the year line.
-   const pinKey = pins.join(' ');
    const rest = useMemo(() => {
       const big = (row: { importance: string }) => minor || row.importance !== 'minor';
       const events = store.events().filter(big), lives = store.people().filter(big);
@@ -924,7 +923,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                line.onLeave();
                if (hoverAt.current) { hoverAt.current = null; props.onHover(null); }
             } }}>
-         <svg viewBox={`0 0 ${W} ${height}`} data-short-plates={plateRows === 3 || undefined} role="img" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
+         <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
             {...pointer} onMouseMove={e => {
                if (!options.yearLine || touch || e.buttons || dragging()) return;
                const year = pointerYear(e.clientX);

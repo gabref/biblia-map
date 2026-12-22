@@ -4,7 +4,7 @@ import mainPeople from '../../../../public/generated/timeline/all/people.json';
 import minorPeople from '../../../../public/generated/timeline/all/people-minor.json';
 import type { Person } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import type { Box } from './treeTracks';
+import { hitsBox, sharesTrack, type Box, type Span } from './treeTracks';
 import { descendsFrom, drawTree } from './treeDrawing';
 import { fitZoom, limitOffset, openView, OPEN_REACH, treeLayout, type TreeNode } from './treeLayout';
 
@@ -75,20 +75,21 @@ const ZOOM_BUDGET = 150;
 // The phone tree's drawing as it opens on someone (box 337×718, as on a 390×844 phone), panned by `dx` screen pixels
 // and zoomed `steps` times by 0.8 around the − button’s pivot (two thirds down on phones).
 const PHONE_BOX = { w: 337, h: 718 };
-function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX, locale: 'en' | 'it' = 'en') {
+// (Negative steps zoom in. dx and dy pan it, in screen pixels.)
+function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX, locale: 'en' | 'it' = 'en', dy = 0) {
    // (The tree as the page first shows it: level 1.)
    const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale, phone: box === PHONE_BOX });
    const byId = new Map(layout.nodes.map(n => [n.id, n])), target = byId.get(selected)!;
    const ids = new Set([...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected || l.to === selected))
       .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
    let v = openView(layout.nodes, target, box, 1, 'anc', layout.nodes.filter(n => ids.has(n.id) && n.id !== selected && !n.lit));
-   for (let i = 0; i < steps; i++) {
-      const k = v.k * 0.8, cx = box.w / 2, cy = box === PHONE_BOX ? box.h * 2 / 3 : box.h / 2;
-      v = { k, x: limitOffset(cx - (cx - v.x) * 0.8, box.w, layout.width * k),
-         y: limitOffset(cy - (cy - v.y) * 0.8, box.h, layout.height * k, OPEN_REACH) };
+   for (let i = 0; i < Math.abs(steps); i++) {
+      const by = steps > 0 ? 0.8 : 1.25, k = v.k * by, cx = box.w / 2, cy = box === PHONE_BOX ? box.h * 2 / 3 : box.h / 2;
+      v = { k, x: limitOffset(cx - (cx - v.x) * by, box.w, layout.width * k),
+         y: limitOffset(cy - (cy - v.y) * by, box.h, layout.height * k, OPEN_REACH) };
    }
-   const x = v.x + dx, k = v.k, area = (m: number) => ({ left: (-x - box.w * m) / k, right: (box.w * (1 + m) - x) / k,
-      top: (-v.y - box.h * m) / k, bottom: (box.h * (1 + m) - v.y) / k });
+   const x = v.x + dx, y = v.y + dy, k = v.k, area = (m: number) => ({ left: (-x - box.w * m) / k, right: (box.w * (1 + m) - x) / k,
+      top: (-y - box.h * m) / k, bottom: (box.h * (1 + m) - y) / k });
    return { layout, byId, target, viewport: area(0), coverage: area(1), k, locale };
 }
 // The people whose dots a drawn line, shown at rest, passes over (other than its own two ends), as "from>to: id".
@@ -555,3 +556,124 @@ it('keeps at least two screen pixels between stub text and all other text in cro
       }
    }
 });
+
+// A drawn line as the spans it was built from.
+function spansOf(d: string): Span[] {
+   const spans: Span[] = [];
+   let at = { x: 0, y: 0 };
+   for (const [, op, args] of d.matchAll(/([MLC])([^MLC]*)/g)) {
+      const n = args.split(/[ ,]+/).filter(Boolean).map(Number), end = { x: n.at(-2)!, y: n.at(-1)! };
+      if (op === 'C') spans.push([at, end, { x: n[0], y: n[1] }, { x: n[2], y: n[3] }]);
+      else if (op === 'L') spans.push([at, end]);
+      at = end;
+   }
+   return spans;
+}
+// The lines shown at rest within `pad` screen pixels of a box, as "from>to".
+function linesNear(drawing: ReturnType<typeof drawTree>, box: Box, k: number, pad: number) {
+   return [...drawing.links, ...drawing.spouses].filter(l => !l.preview &&
+      spansOf(l.d).some(s => hitsBox(s, box, pad / k))).map(l => `${l.from}>${l.to}`);
+}
+const DESKTOP_BOX = { w: 699, h: 676 };
+// As in the browser, where the text is measured. `height` is the line height of the glyphs.
+const drawMeasured = (view: ReturnType<typeof phoneView>, phone: boolean, height = 14) =>
+   drawTree(view.layout, view.byId, view.target, view.locale, view.viewport, view.coverage, view.k, phone,
+      (text, px, bold) => ({ width: textWidth(text, px, bold ? 650 : 400), height }),
+      count => view.locale === 'en' ? `${count} more` : 'altri ' + count, phone);
+
+it('tilts a level spouse arrow that would point past its dot, and keeps the head clear of lines', () => {
+   for (const [selected, node, peer] of [['isaac', 'abraham', 'hagar'], ['sarah', 'jacob', 'zilpah']]) {
+      const view = phoneView(selected), { k } = view, drawing = drawMeasured(view, true);
+      const { label } = drawing.stubs.find(s => !s.link && s.node.id === node && s.peer.id === peer)!;
+      expect(label.name.slice(-1), selected).toBe('↗');
+      // The outer end of an 11px arrowhead at the right end of the text.
+      const x = label.right - 0.5 / k, y = label.y - 4.6 / k;
+      expect(linesNear(drawing, { left: x, right: x, top: y, bottom: y }, k, 1.5), selected).toEqual([]);
+   }
+});
+
+it('leaves an arrow level where the partner lies the other way from the label', () => {
+   const { label, node, peer } = drawMeasured(phoneView('bath-sheba'), true).stubs
+      .find(s => s.node.id === 'bath-sheba' && s.peer.id === 'david')!;
+   expect(label.y).toBeLessThan(node.y);
+   expect(peer.y).toBeGreaterThan(node.y);
+   expect(label.name).toBe('= David ←');
+});
+
+it('moves a label up when its downward arrowhead crowds the group on the next row', () => {
+   const view = phoneView('bath-sheba', 1, 0, DESKTOP_BOX, 'it');
+   const { stubs } = drawMeasured(view, false, 15);
+   const { label } = stubs.find(s => !s.link && s.node.id === 'bath-sheba')!;
+   const children = stubs.find(s => s.group?.kind === 'children' && s.node.id === 'bath-sheba')!.label;
+   expect(label.name).toBe('= Davide ↙');
+   // The head reaches 3.8px below the middle of the text.
+   expect((children.top - label.y) * view.k - 3.8).toBeGreaterThanOrEqual(6.5);
+});
+
+it.each([
+   ['jacob', false, 'spouses', 'rebekah>esau'], ['jacob', true, 'spouses', 'rebekah>esau'],
+   ['jacob', true, 'children', 'zilpah>asher'], ['david', true, 'children', 'bath-sheba>shobab-son-of-david'],
+] as const)('turns a link between others clear of a group label (%s, phone %s, %s: %s)', (selected, phone, kind, link) => {
+   const view = phoneView(selected, 1, 0, phone ? PHONE_BOX : DESKTOP_BOX), drawing = drawMeasured(view, phone);
+   const { label } = drawing.stubs.find(s => s.node.id === selected && s.group?.kind === kind && (kind === 'children' || s.peer.x < s.node.x))!;
+   expect(drawing.links.some(l => !l.preview && `${l.from}>${l.to}` === link)).toBe(true);
+   expect(linesNear(drawing, label, view.k, 0)).not.toContain(link);
+   expect(linesOverDots(drawing, view)).toEqual([]);
+});
+
+it.each([['jacob', 0], ['jacob', 1], ['esau', 0], ['david', 1], ['leah', 0]] as const)('never turns a link onto the lane of an unrelated line (%s, step %i)', (selected, step) => {
+   for (const phone of [true, false]) {
+      const view = phoneView(selected, step, 0, phone ? PHONE_BOX : DESKTOP_BOX);
+      const lines = drawMeasured(view, phone).links.filter(l => !l.preview).map(l => ({ ...l, spans: spansOf(l.d) }));
+      // A faint line may leave its parent, or reach its child, along that person's own lane.
+      expect(lines.flatMap((a, i) => lines.slice(i + 1).filter(b => !((a.faint || b.faint) && (a.from === b.from || a.to === b.to)) &&
+         a.spans.some(s => b.spans.some(other => sharesTrack(s, other)))).map(b => `${a.from}>${a.to} ${b.from}>${b.to}`))).toEqual([]);
+   }
+});
+
+it('rounds both corners of a link only where each has room and the selection ring stays clear', () => {
+   let turned = 0;
+   for (const [selected, step, locale] of [['jacob', 1, 'en'], ['jacob', 2, 'en'], ['jacob', 1, 'it'], ['jacob', 2, 'it'], ['leah', 1, 'it']] as const) {
+      const view = phoneView(selected, step, 0, PHONE_BOX, locale), { k, target } = view;
+      for (const link of drawMeasured(view, true).links.filter(l => ['rebekah>esau', 'rachel>joseph'].includes(`${l.from}>${l.to}`))) {
+         const spans = spansOf(link.d);
+         if (link.preview || spans.length !== 2 || spans.some(s => s.length === 2)) continue;
+         const [[a, turn], [, b]] = spans;
+         turned++;
+         expect(Math.min(turn.y - a.y, b.y - turn.y) * k, `${selected} ${link.from}>${link.to}`).toBeGreaterThanOrEqual(8 - 1e-6);
+         expect(spans.some(s => hitsBox(s, { left: target.x, right: target.x, top: target.y, bottom: target.y }, 10 + 2.9 / k))).toBe(false);
+      }
+   }
+   expect(turned).toBeGreaterThan(1);
+});
+
+// The outer end of a tilted arrowhead, as measured in the browser at 11px.
+const headOf = (label: Box & { name: string; y: number }, px: number) => {
+   const [x, y] = { '↖': [-7, -4.6], '↗': [-0.5, -4.6], '↙': [-9.5, 3.8], '↘': [-2, 3.8] }[label.name.slice(-1)]!.map(n => n * px / 11);
+   return { left: label.right + x, right: label.right + x, top: label.y + y, bottom: label.y + y };
+};
+
+it.each([
+   ['eglah', 0, true, 'en', 'david', 'bath-sheba', '→'], ['jesse', 0, true, 'it', 'david', 'bath-sheba', '←'],
+   ['jesse', -1, false, 'en', 'david', 'bath-sheba', '←'], ['shem', -2, false, 'en', 'jacob', 'leah', '↗'],
+] as const)('keeps a tilted arrowhead off faint lines, and at 125% and 156% too (%s, step %i, phone %s)', (selected, step, phone, locale, node, peer, arrow) => {
+   const view = phoneView(selected, step, 0, phone ? PHONE_BOX : DESKTOP_BOX, locale), drawing = drawMeasured(view, phone);
+   const { label } = drawing.stubs.find(s => !s.link && s.node.id === node && s.peer.id === peer)!;
+   // An arrow with no clear place stays level; a tilted one ends clear of every line.
+   expect(label.name.slice(-1)).toBe(arrow);
+   if (!/[←→]/.test(arrow)) expect(linesNear(drawing, headOf(label, drawing.stubFont), view.k, 1.7)).toEqual([]);
+});
+
+it.each(['sarah', 'laban'])('does not move a label in larger text onto one more line for its arrow (%s at 125%)', selected => {
+   const view = phoneView(selected, -1, 0, DESKTOP_BOX), drawing = drawMeasured(view, false);
+   const { label } = drawing.stubs.find(s => !s.link && s.node.id === 'jacob' && s.peer.id === 'bilhah')!;
+   // (A label's letters start 3px inside its box.)
+   expect(linesNear(drawing, label, view.k, -3)).toHaveLength(1);
+});
+
+it('keeps a label that makes room for its arrow inside the box, however the tree is panned', () => {
+   for (const [selected, step] of [['sarah', 0], ['reuben', -1]] as const) for (let dy = 100; dy < 260; dy++) {
+      const view = phoneView(selected, step, 0, PHONE_BOX, 'en', dy), { top, bottom } = view.viewport;
+      expect(drawMeasured(view, true).stubs.filter(s => s.label.top < top || s.label.bottom > bottom).map(s => `${dy} ${s.label.name}`)).toEqual([]);
+   }
+}, 60_000);

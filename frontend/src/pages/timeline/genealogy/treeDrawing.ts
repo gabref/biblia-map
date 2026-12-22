@@ -23,6 +23,7 @@ interface Stub {
    id: string; label: Label; d: string; node: TreeNode; peer: TreeNode; link?: TreeLink;
    /** Where the stem ends, beside the name: a small open ring marks a relative outside the box (review #7). */
    tip: Point;
+   stem: Span[];
    length: ReturnType<typeof linkLength>;
    /** A stub for several relatives the same way: the text after the arrow, one part per person (the last may be a count). */
    group?: { kind: GroupKind; peers: TreeNode[]; parts: Array<{ text: string; peer: TreeNode }> };
@@ -179,6 +180,10 @@ export function drawTree(
       tracks.add(box, s);
       kind.add(box, s);
    });
+   // A line drawn another way after all no longer blocks its old place.
+   const forget = (route: Span[]) => {
+      for (const band of [tracks, fixed, lines, passable]) for (const s of route) band.remove(s);
+   };
    const links: Stroke[] = [], spouses: Stroke[] = [];
    const pillPlacements = new Map<string, { box: Box; entry: Point; d: string }>();
    const parentOfPill = (p: TreePill, id: string) => (p.parents ?? [p.parent]).includes(id);
@@ -433,6 +438,8 @@ export function drawTree(
    // run along another line is shown by its pill or by named stubs instead.
    let undrawn: TreeLink[] = [];
    const parentBends = new Map<Stroke, Span[]>();
+   // Lines off the highlighted path that may still turn once every label is placed.
+   const flexibleLinks = new Map<Stroke, Span[]>();
    const usedPills = new Set<string>();
    const painted = new Set<string>();
    // Where a name goes by default: right of its dot.
@@ -525,6 +532,7 @@ export function drawTree(
       if (reading && k < 1 && !inline && !link.lit && married.has(b.id) && Math.abs(a.x - b.x) === colW) {
          parentBends.set(links.at(-1)!, best!);
       }
+      if (reading && !inline && !link.lit) flexibleLinks.set(links.at(-1)!, best!);
    }
    // Leave the continuation side open when a highlighted relationship points
    // across the tree to an offscreen person. The dot still gets its own name first.
@@ -550,10 +558,11 @@ export function drawTree(
    // Compressed names can otherwise read as one phrase on the same baseline.
    // Use a halo over a line only after trying the clear slots. The name's
    // collision box includes the line height, so its edges can touch a marker.
+   // A placed label (`self`) making room for its arrow may come 1px nearer a row, or stay on the one it shares.
    const pillGap = (b: Box): Box => ({ ...b, top: b.top + 1.5 / k, bottom: b.bottom - 1.5 / k });
-   const freeName = (b: Label, overLines: boolean, touchPills = false) => !names.some(b, 12 / k, other =>
-      overlaps(other, b, (b.stub && Math.abs(other.y - b.y) >= 14 / k ? 1 : 2) / k) ||
-      other.stub !== b.stub && Math.abs(other.y - b.y) < 9 / k) &&
+   const freeName = (b: Label, overLines: boolean, touchPills = false, self?: Label) => !names.some(b, 12 / k, other => other !== self &&
+      (overlaps(other, b, (b.stub && Math.abs(other.y - b.y) >= 14 / k ? 1 : 2) / k) ||
+      other.stub !== b.stub && Math.abs(other.y - b.y) < (self ? 8 : 9) / k && !(self && Math.abs(other.y - self.y) < 8 / k))) &&
       !markers.some(touchPills ? pillGap(b) : b, touchPills ? 0 : 1 / k) &&
       !fixed.hasSpanHitting(b) && (overLines || !lines.hasSpanHitting(b));
    // At whole-tree scale a name can be wider than a hundred lanes. The selection and the two ends of the line that
@@ -829,6 +838,10 @@ export function drawTree(
    }
    for (const n of first) placeName(n);
    const stubs: Stub[] = [];
+   // Thin lines a label may lie on, but an arrowhead must clear: those that leave the box at a crowded edge, and the
+   // faint solid links between two people in it.
+   const passable = new Bands<Span>();
+   const diagonal = (dx: number, dy: number) => dy < 0 ? dx < 0 ? '↖' : '↗' : dx < 0 ? '↙' : '↘';
 
    // A remote ancestor's dashed link to someone a nearer parent of theirs already reaches adds nothing at the
    // box's edge: Terah does not repeat the sons that Jacob's stub names. Only when that parent really descends from
@@ -889,9 +902,8 @@ export function drawTree(
       const arrowSlots = edgeGroup ? edgeSlots : spouseColumn ? columnSlots : flexible ? stubSlots :
          dy <= 0 ? branchSlots : dx ? childSlots : trunkChildSlots;
       const horizontal = marriage && (!dy || own && dx);
-      const diagonal = (rise: number) => rise < 0 ? dx < 0 ? '↖' : '↗' : dx < 0 ? '↙' : '↘';
       const arrow = horizontal ? dx < 0 ? '←' : '→' :
-         straight || !dx ? dy < 0 ? '↑' : '↓' : diagonal(dy);
+         straight || !dx ? dy < 0 ? '↑' : '↓' : diagonal(dx, dy);
       // Compare nearest edges, including both ends of a long group. Allow for
       // the SVG glyphs being slightly smaller than the padded collision box.
       const distance = (b: Box, d: Point) => Math.hypot(Math.max(0, b.left + 1 / k - d.x, d.x - b.right + 1 / k),
@@ -994,7 +1006,7 @@ export function drawTree(
             // the same edge, allowing for the diagonal tip's extra ink on the right
             // of condensed text. Place the stem against that adjusted text anchor.
             if (tilt) {
-               b.name = text.slice(0, -1) + diagonal(offset || dy || rise);
+               b.name = text.slice(0, -1) + diagonal(dx, offset || dy || rise);
                if (b.textLength && b.anchor === 'end') b.x -= 0.5 / k;
             }
             const result = place(b, name);
@@ -1014,7 +1026,7 @@ export function drawTree(
       reserve(stem);
       names.add(label, label);
       const id = (link ? 'parent/' : 'spouse/') + node.id + '/' + peer.id;
-      stubs.push({ id, label, d: path(stem), node, peer, link, group, lit, tip: stem.at(-1)![1], length: linkLength(node, peer) });
+      stubs.push({ id, label, d: path(stem), stem, node, peer, link, group, lit, tip: stem.at(-1)![1], length: linkLength(node, peer) });
    }
    function drawStubs(a: TreeNode, b: TreeNode, lit: boolean, link?: TreeLink) {
       const aSeen = seen(a), bSeen = seen(b);
@@ -1114,6 +1126,7 @@ export function drawTree(
       // its route before placing other stubs in the gap between the rows.
       if (!preview && link.lit) protectRoute(fallback);
       if (!stubbed && (aSeen || bSeen) && faint.dash !== 'none') reserve(fallback, lines);
+      else if (!preview) protectRoute(fallback, passable);
       links.push(preview ? { ...faint, preview: true } : faint);
    }
 
@@ -1196,9 +1209,10 @@ export function drawTree(
          const placed = pill && pillPlacements.get(pill.p.id)!;
          const entry = placed && inBox(placed.box) && a.x === placed.entry.x ? placed.entry : undefined;
          const route = entry ? bends([a, entry]) : routes.get(link)!;
-         if (link.lit) protectRoute(route);
+         protectRoute(route, link.lit ? protectedLines : passable);
          links.push({ ...link, id: `link/${links.length}`, dash: entry ? link.dash : directDash(link),
             d: path(route), routed: true, faint: !near || !!placed && !entry || undefined });
+         if (reading && !link.lit && !entry) flexibleLinks.set(links.at(-1)!, route);
       }
    }
    // Route the remaining arcs around the continuation labels already placed.
@@ -1309,18 +1323,27 @@ export function drawTree(
    for (const n of nodes) nameAnchor(n);
    undrawn.forEach(drawParentFallback);
    placeGroups();
+   // Out of the first lane, level at y, and into the second.
+   function roundTurn(a: Point, b: Point, y: number): Span[] {
+      const turn = point((a.x + b.x) / 2, y), start = point(a.x, y), end = point(b.x, y);
+      return [[a, turn, start, start], [turn, b, end, end]];
+   }
    // Clear dots, markers and stubs. A turn may keep existing hits on names,
    // stems, leaders and earlier accepted turns. Other links, marriages and
-   // shared tracks are not checked here.
-   function betterTurn(turn: Span[], route: Span[], a: TreeNode, b: TreeNode) {
+   // shared tracks are not checked here. A name the old route only grazed by
+   // less than `kept` does not count as an existing hit.
+   function clearTurn(turn: Span[], route: Span[], a: TreeNode, b: TreeNode, pad = -1 / k, kept = pad) {
       // A shared endpoint or existing stem crossing can remain. Compare
       // the stem as a whole, not the particular chord it meets.
       const crosses = (line: Span[], stem: Span) => samplesOf(stem).some((end, i, points) =>
          i > 0 && line.some(s => hitsBox(s, bounds([points[i - 1], end]), 0.1)));
-      const clear = turn.every(s => clearsDots(s, a.id, b.id) && !markers.hasBoxHitBy(s) &&
+      return turn.every(s => clearsDots(s, a.id, b.id) && !markers.hasBoxHitBy(s) &&
          !fixed.some(bounds(s), 0, stem => crosses(turn, stem) && !crosses(route, stem)) &&
-         !names.some(bounds(s), 0, label => hitsBox(s, label, -1 / k) &&
-            (label.stub || !route.some(old => hitsBox(old, label, -1 / k)))));
+         !names.some(bounds(s), 0, label => hitsBox(s, label, pad) &&
+            (label.stub || !route.some(old => hitsBox(old, label, kept)))));
+   }
+   function betterTurn(turn: Span[], route: Span[], a: TreeNode, b: TreeNode) {
+      const clear = clearTurn(turn, route, a, b);
       if (clear) protectRoute(turn, fixed);
       return clear;
    }
@@ -1349,10 +1372,99 @@ export function drawTree(
       const a = index.get(link.from)!, b = index.get(link.to!)!;
       const label = stubs.find(s => !s.link && s.node === b && s.label.y < b.y)?.label;
       if (!label || !route.some(s => hitsBox(s, label))) continue;
-      const y = label.bottom + 1 / k, turn = point((a.x + b.x) / 2, y);
-      const start = point(a.x, y), end = point(b.x, y);
-      const under: Span[] = [[a, turn, start, start], [turn, b, end, end]];
-      if (betterTurn(under, route, a, b)) link.d = path(under);
+      const under = roundTurn(a, b, label.bottom + 1 / k);
+      if (!betterTurn(under, route, a, b)) continue;
+      link.d = path(under);
+      flexibleLinks.delete(link);
+   }
+   // A link between other people can also run behind a group: a plain one behind partners sharing a label, a faint one
+   // behind any group. Let it bend just above or below the text if that clears every label and does not lay the link
+   // along other lines. A few more samples near a line are only a flatter crossing.
+   const behind = (line: Span[], pad = 0, among = stubs) => {
+      const boxes = line.map(bounds);
+      return among.filter(({ label }) => line.some((span, i) => overlaps(boxes[i], label, pad / k) && hitsBox(span, label, pad / k)));
+   };
+   const grouped = stubs.filter(s => s.group);
+   for (const [link, route] of flexibleLinks) {
+      const a = index.get(link.from)!, b = index.get(link.to!)!;
+      if (a.x === b.x || !behind(route, -2, grouped).length) continue;
+      const hit = behind(route, -2);
+      if (!hit.every(link.faint ? s => s.node !== a && s.node !== b : s => s.group?.kind === 'spouses')) continue;
+      // Points of a line within 2.5px of another: two 1px lines that close read as one.
+      const near = (line: Span[]) => line.flatMap(samplesOf).filter(p => {
+         const spot = bounds([p, p]);
+         return [tracks, protectedLines].some(band => band.some(spot, 2.5 / k, other =>
+            !route.includes(other) && hitsBox(other, spot, 2.5 / k)));
+      }).length;
+      let limit: number | undefined;
+      // The softest single bend between two straight runs first, as close to the text as it goes. A plain link may not
+      // share the lane of another line with such a run: below 100% it can round both corners instead. Each corner needs
+      // 8px of height to read as a bend, the taller the better, and the level run stays 3px off the selection ring.
+      const levels = (gaps: number[]) => gaps.flatMap(gap => hit.flatMap(({ label }) => [label.top - gap / k, label.bottom + gap / k]));
+      const leg = (y: number) => Math.min(y - a.y, b.y - y);
+      const turn = [...[0.5, 0.4, 0.3].flatMap(f => levels([1, 3, 5, 8, 11]).map(y => [y - rowH * f, y + rowH * f]))
+         .filter(([top, bottom]) => top >= a.y && bottom <= b.y)
+         .map(([top, bottom]) => bends([a, point(a.x, top), point(b.x, bottom), b])),
+      ...k < 1 ? levels([1, 3, 5]).filter(y => leg(y) >= 8 / k).sort((y, z) => leg(z) - leg(y)).map(y => roundTurn(a, b, y))
+         .filter(t => a === target || b === target || !t.some(s => hitsBox(s, dotBox(target, 10 + 3 / k)))) : []]
+         .find(t => !behind(t).length &&
+            (link.faint || !t.some(s => tracks.some(bounds(s), 1, other => !route.includes(other) && sharesTrack(s, other)))) &&
+            // Eight more points near other lines are about one flatter crossing; more would run along them.
+            clearTurn(t, route, a, b, 0, -3 / k) && near(t) <= (limit ??= near(route) + 8));
+      if (!turn) continue;
+      link.d = path(turn);
+      forget(route);
+      reserve(turn);
+   }
+   // Settle the arrow of a spouse label beside its dot's row, on the side away from the partner, once every line is
+   // known. Within 14px of the row a level arrow points sideways past the dot: tilt it over or under. The head must end
+   // 1.75px from the middle of any line, which leaves a dark pixel between them, and 6.5px from the box of another
+   // label: it ends 3px inside its own, so the two boxes keep 3px. Where it does not, move the label up to 3px the other
+   // way, inside the box and onto no other line. If nothing helps, or the partner lies the other way, the label
+   // stays as it was placed. Only in 11px text, a head that was placed touching a line (within 1.25px) may then take its
+   // label, over a line already, onto one more: a smudged arrow reads worse there. A larger one stays legible.
+   for (const stub of stubs) {
+      const { label, node, peer } = stub, dx = Math.sign(peer.x - node.x), offset = label.y - node.y;
+      const level = /[←→]$/.test(label.name), dy = level ? Math.sign(offset) : /[↖↗]$/.test(label.name) ? -1 : 1;
+      if (!dy || stub.link || stub.group || Math.abs(offset) >= 14 / k || level && dy * (peer.y - node.y) < 0 || /↑|↓/.test(label.name) ||
+         (dx < 0 ? label.left + 1 / k < node.x : label.right - 1 / k > node.x)) continue;
+      const bands = [lines, protectedLines, passable];
+      // The lines that reach this far into a label's box. Its letters start 3px in: a line among them may stay there,
+      // but no other may come more than 1px into the box. When one more is allowed, 2px in counts, before and after.
+      const under = (b: Box, depth: number) => {
+         const found: Span[] = [];
+         for (const band of bands) band.some(b, 0, s => { if (hitsBox(s, b, -depth / k)) found.push(s); return false; });
+         return found;
+      };
+      // Where the head ends, from the right end of the text's box and from its middle: the ink in an 11px font, as
+      // measured in Chromium. The arrow is the last glyph of a spouse label, and grows with the font.
+      const x = label.right - (dx < 0 ? dy < 0 ? 7 : 9.5 : dy < 0 ? 0.5 : 2) * stubFont / 11;
+      const headAt = (by: number) => {
+         const end = point(x, label.y + by + (dy < 0 ? -4.6 : 3.8) * stubFont / 11);
+         return bounds([end, end]);
+      };
+      const meets = (by: number, pad: number) => [...bands, fixed].some(band => band.hasSpanHitting(headAt(by), pad / k));
+      const shift = (by: number) => ({ ...label, y: label.y + by, top: label.top + by, bottom: label.bottom + by });
+      const settle = (more: number) => {
+         const had = under(label, 3 - more);
+         return [0, 1, 2, 3].map(step => -dy * step / k).find(by => !meets(by, 1.75) &&
+            !names.some(headAt(by), 6.5 / k, other => !!other.stub && other !== label) &&
+            (!by || inBox(shift(by)) && freeName(shift(by), true, false, label) &&
+               under(shift(by), 1 + more).filter(s => !had.includes(s)).length <= more));
+      };
+      const by = settle(0) ?? (!level && stubFont * k < 11.5 && under(label, 2).length && meets(0, 1.25) ? settle(1) : undefined);
+      if (by === undefined) continue;
+      if (by) {
+         forget(stub.stem);
+         names.remove(label);
+         stub.tip = point(stub.tip.x, stub.tip.y + by);
+         stub.stem = bends([node, stub.tip]);
+         stub.d = path(stub.stem);
+         Object.assign(label, shift(by));
+         names.add(label, label);
+         reserve(stub.stem);
+      }
+      label.name = label.name.slice(0, -1) + diagonal(dx, dy);
    }
    // The highlighted line is painted over the others where they cross.
    links.sort((a, b) => Number(a.lit) - Number(b.lit));

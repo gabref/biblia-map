@@ -172,3 +172,15 @@ it('bends around the group at the first partner and returns to the lane gap', ()
    const lane = { left: -60, right: -44, top: 60, bottom: 62 };
    expect(route.filter(span => hitsBox(span, lane))).toHaveLength(2);
 });
+
+it('keeps the detour’s long run clear of names that end in the partner’s half of the lane gap', () => {
+   // The letters of a name two rows below the first partner, past the rounded corner, as Kenan beside Bath-sheba’s
+   // line to David.
+   // 3.5px is 2.2px on screen at 64%.
+   const name = { left: -93, right: -52.3, top: 54, bottom: 61 };
+   for (const side of [1, -1]) {
+      const mirrored = side > 0 ? name : { ...name, left: -name.right, right: -name.left };
+      const route = marriageArc(point(0, 0), point(-104 * side, 686), 28, 104, -1, true);
+      for (const span of route) expect(hitsBox(span, mirrored, 3.5)).toBe(false);
+   }
+});

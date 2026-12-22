@@ -34,3 +34,7 @@ export function reach(start: string, next: (id: string) => string[], stopAt?: st
    seen.delete(start);
    return seen;
 }
+
+/** A measured length without float noise. During the page's entrance (a translate) a 658 px box can measure
+ * 657.99994, and a name ending exactly on its edge would not fit. Browsers lay out in 1/64 px, so real sizes stay. */
+export const layoutPx = (measured: number) => Math.round(measured * 64) / 64;

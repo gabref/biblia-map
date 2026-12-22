@@ -805,13 +805,18 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const revealed = pins.at(-1) ?? focus;
    const revealX = markById.get(revealed)?.x ?? null;
    useKeepChartMark(host, `[data-chapter=${JSON.stringify(resting)}] > rect`, compact, markById);
-   const revealKey = pins.at(-1) ?? null;
+   const revealKey = pins.at(-1) ?? null, pinned = useRef(0);
    useEffect(() => {
+      const fewer = pins.length < pinned.current;
+      pinned.current = pins.length;
       const [left, right] = chart.api.current?.view() ?? [0, 0];
-      // A chapter on screen, 60px or more from its edges (room for its name), stays under the finger (owner 2026-12-22).
-      if (scroll && revealX !== null && Math.abs(2 * revealX - left - right) > right - left - 120) chart.api.current?.reveal(revealX);
+      if (!scroll || fewer || revealX === null) return;
+      // A chapter on screen stays under the finger (owner 2026-12-22); one within 60px of an edge comes in just that far, to
+      // have room for its name. One that is off screen goes to the middle.
+      const half = (right - left) / 2, off = revealX - (left + right) / 2;
+      if (Math.abs(off) > half - 60) chart.api.current?.reveal(Math.abs(off) > half ? revealX : revealX - Math.sign(off) * (half - 60));
       // eslint-disable-next-line react-hooks/exhaustive-deps -- horizontal reveal follows a new pin or the switch to scroll mode
-   }, [ revealKey, scroll ]);
+   }, [ revealKey, scroll, pins.length ]);
    useLayoutEffect(() => {
       if (props.regionRef) props.regionRef.current = chart.api.current?.scroller ?? null;
    });

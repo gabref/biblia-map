@@ -260,6 +260,43 @@ async function sideways(page: Page): Promise<number> {
    await expect.poll(async () => { const was = last; last = await read(); return last === was; }, { intervals: [ 250 ] }).toBe(true);
    return last;
 }
+test('phone: a tapped chapter stays under the finger, and taking a pin off scrolls nothing (owner 2026-12-22)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000);
+   await page.unroute('**/generated/timeline/**');
+   // So far in, a mark is wide enough (13px) for a tap to mean that one chapter.
+   await gotoReady(page, '/timeline?win=-640..-580');
+   const chart = page.locator('.main-well .tl-chart-scroll');
+   const edges = await chart.evaluate(el => {
+      window.scrollBy({ top: el.getBoundingClientRect().top - 150, behavior: 'instant' });
+      const { left, right } = el.getBoundingClientRect();
+      return { left, right };
+   });
+   /** Brings a chapter to `x` on the screen, taps it and closes its sheet: how far the chart then went sideways. */
+   const tap = async (id: string, x: number) => {
+      const at = await page.locator(`[data-main-pinch-marks] > [data-chapter="${id}"] > rect`).first().evaluate((mark, x) => {
+         const box = mark.getBoundingClientRect();
+         mark.closest('.tl-chart-scroll')!.scrollBy({ left: box.left + box.width / 2 - x, behavior: 'instant' });
+         return { x, y: box.top + box.height / 2 };
+      }, x);
+      const before = await sideways(page);
+      await page.touchscreen.tap(at.x, at.y);
+      await expect(page).toHaveURL(url => (url.searchParams.get('pin') ?? '').split(',').includes(id));
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      return await sideways(page) - before;
+   };
+   expect(await tap('jeremiah-21', edges.left + 120)).toBe(0);
+   // 30px from the edge its name has no room: it comes in by the 30px that are missing, not to the middle.
+   expect(Math.abs(await tap('ezekiel-1', edges.right - 30) - 30)).toBeLessThanOrEqual(1);
+   // With both pins off the screen, the chart does not go to the older one when the newest is taken off.
+   await chart.evaluate(el => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
+   const end = await sideways(page);
+   const remove = page.locator('.main-pins').getByRole('button', { name: /^Remove / });
+   await remove.last().click();
+   await expect(remove).toHaveCount(1);
+   expect(await sideways(page)).toBe(end);
+});
 test('phone: the name of a lane never lies over a selected person (owner 2026-12-22)', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    test.setTimeout(60_000);

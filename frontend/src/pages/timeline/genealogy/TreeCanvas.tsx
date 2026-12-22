@@ -15,7 +15,7 @@ import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
 import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, type Highlight, type TreeLayout, type TreePill } from './treeLayout';
 
-import { drawTree, familyIds, type MeasureName } from './treeDrawing';
+import { drawTree, familyIds, type Label, type MeasureName } from './treeDrawing';
 import { usePlacement } from './usePlacement';
 import { clampPosition, type Box } from './treeTracks';
 import { nameInTree } from './treeNames';
@@ -208,6 +208,11 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       view => drawTree(layout, byId, target, locale, treeCoverage(view, size, 0), treeCoverage(view, size, 1), view.k, phone,
          measureName, more, narrow));
    const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } = drawing;
+   const textOf = (label: Label, fontSize: number, content: React.ReactNode = label.name): React.ReactNode => <>
+      <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central" fontSize={fontSize}
+         textLength={label.textLength} lengthAdjust="spacingAndGlyphs" strokeWidth={3 / k}>{content}</text>
+      {label.note && textOf(label.note, stubFont, ' ' + label.note.name)}
+   </>;
    // Keep the focused marker at tabindex -1 until focus moves here. Removing tabindex first blurs it to the body.
    // Return to the same visible marker after the burst unless the user has moved focus elsewhere.
    // React calls the ref cleanup before removing the focused SVG node, including on an
@@ -334,8 +339,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         <circle cx={n.x} cy={n.y} r={active ? 6 : 4.5} fill={hollow ? 'var(--bg-sunken)' : color}
                            stroke={hollow ? color : 'var(--bg-sunken)'} strokeWidth={hollow ? (active ? 2.8 : 1.8) : 1} />
                      </>}
-                     {label && <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={font} textLength={label.textLength} lengthAdjust="spacingAndGlyphs" strokeWidth={3 / k}>{label.name}</text>}
+                     {label && textOf(label, font)}
                   </g>;
                })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} ref={keepFocus} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
@@ -390,13 +394,10 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      <path className={cx(link ? 'gen-link' : 'gen-spouse', 'gen-stub-stem', lit && 'gen-lit')} d={d}
                         data-from={node.id} data-to={peer.id}
                         data-peers={group?.peers.map(p => p.id).join(' ')} />
-                     <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={stubFont} strokeWidth={3 / k} textLength={label.textLength} lengthAdjust="spacingAndGlyphs">
-                        {group ? group.parts.map((part, i) => <tspan key={i} onClick={e => {
-                           e.stopPropagation();
-                           clickStub(part.peer.id);
-                        }}>{part.text}</tspan>) : label.name}
-                     </text>
+                     {textOf(label, stubFont, group?.parts.map((part, i) => <tspan key={i} onClick={e => {
+                        e.stopPropagation();
+                        clickStub(part.peer.id);
+                     }}>{part.text}</tspan>))}
                      {/* Over the text: the halo of a tilted arrowhead would cut into the ring beside it. */}
                      <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
                   </g>;

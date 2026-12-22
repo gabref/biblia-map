@@ -22,7 +22,7 @@ import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
 import { importanceRank, onTimeline } from '../../../timeline/person';
 import type { Highlight, Level, TreePill } from './treeLayout';
-import { kinHints } from './treeNames';
+import { kinHints, namesakes } from './treeNames';
 import { groupBy } from './treeUtils';
 
 const levelKeys = ['main', 'secondary', 'all'] as const;
@@ -266,8 +266,8 @@ function LineCard({ line, params }: { line: Lineage; params: RouteParams }): Rea
    </section>;
 }
 
-function KinRows({ direct, distant, people, select, up }: {
-   direct: KinLink[]; distant: KinLink[]; people: People; select(id: string): void; up: boolean;
+function KinRows({ direct, distant, people, nameOf, select, up }: {
+   direct: KinLink[]; distant: KinLink[]; people: People; nameOf(id: string): string; select(id: string): void; up: boolean;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    return <div className="gen-kin">
@@ -279,7 +279,7 @@ function KinRows({ direct, distant, people, select, up }: {
          const gap = i >= direct.length;
          return <button type="button" className="gen-kin-row" key={i} onClick={() => select(person.id)}>
             <span aria-hidden="true" className={cx('gen-sample', link.kind === 'legal' && 'gen-legal')}>{gap && <b>⋯</b>}</span>
-            <span><strong>{txt(person.name, locale)}</strong> · {t(`timeline.genealogy.kind.${link.kind}`)}
+            <span><strong>{nameOf(person.id)}</strong> · {t(`timeline.genealogy.kind.${link.kind}`)}
                {gap && <> · {t('timeline.genealogy.gap', { count: 1 })}</>}
                {link.label && <small>{txt(link.label, locale)}</small>}
             </span>
@@ -295,6 +295,13 @@ export function GenealogyPanels({ store, people, person, params, counts, select,
    const ties = [...person.parents, ...person.children, ...person.relations].filter(link => link.label && people.has(link.person));
    const dates = person.born || person.died ? formatDated({ from: person.born, to: person.died }, locale) : t('timeline.genealogy.noDates');
    const research = index?.byEntry[person.id]?.length;
+   // Relatives of one name (two wives of Esau, both Basemath) read as in the tree, with what tells them apart.
+   const nameOf = useMemo(() => {
+      const links = [ ...person.parents, ...person.ancestors, ...person.children, ...person.descendants, ...person.relations ];
+      const kin = new Set([ person.id, ...person.spouses, ...links.map(link => link.person) ]);
+      const names = namesakes([ ...kin ].flatMap(id => people.get(id) ?? []), people, locale);
+      return (id: string) => names.get(id) ?? txt(people.get(id)?.name, locale);
+   }, [ person, people, locale ]);
    // The person's own family first, then our research (one quiet line when there is none), links and sources (review #13).
    return <aside className="gen-side">
       {line && <LineCard key={line.id} {...{ line, params }} />}
@@ -304,11 +311,11 @@ export function GenealogyPanels({ store, people, person, params, counts, select,
          <p>{dates}</p>
          <p>{t('timeline.genealogy.stats', { anc: counts.anc, desc: counts.desc })}</p>
          <ReviewMark review={person.review} /><UnverifiedLinksNote count={person.unverifiedLinks} />
-         <KinRows direct={person.parents} distant={person.ancestors} up {...{ people, select }} />
+         <KinRows direct={person.parents} distant={person.ancestors} up {...{ people, nameOf, select }} />
          {person.spouses.length > 0 && <div className="gen-kin"><h3>{t('timeline.genealogy.spouse')}</h3><div className="tl-seg">
-            {person.spouses.map(id => <button type="button" key={id} onClick={() => select(id)}>{txt(people.get(id)?.name, locale)}</button>)}
+            {person.spouses.map(id => <button type="button" key={id} onClick={() => select(id)}>{nameOf(id)}</button>)}
          </div></div>}
-         <KinRows direct={person.children} distant={person.descendants} up={false} {...{ people, select }} />
+         <KinRows direct={person.children} distant={person.descendants} up={false} {...{ people, nameOf, select }} />
          {!index ? <Skeleton lines={1} /> : research ? <ResearchCards store={store} id={person.id} params={params} /> :
             <p className="gen-no-research">{t('timeline.genealogy.noResLine', { name })}</p>}
          <div className="tl-row-links">
@@ -321,7 +328,7 @@ export function GenealogyPanels({ store, people, person, params, counts, select,
          </Disclosure>
       </section>
       {ties.length > 0 && <section className="panel gen-card"><h2>{t('timeline.genealogy.specialTies')}</h2>
-         {ties.map((tie, i) => <div className="gen-tie" key={i}><strong>{txt(people.get(tie.person)!.name, locale)}</strong>
+         {ties.map((tie, i) => <div className="gen-tie" key={i}><strong>{nameOf(tie.person)}</strong>
             <p>{txt(tie.label, locale)}</p></div>)}
       </section>}
       <div className="panel gen-card"><PassagesPanel store={store} id={person.id} isPerson params={params} cap={4} /></div>

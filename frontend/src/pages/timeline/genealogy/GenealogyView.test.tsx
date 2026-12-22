@@ -211,6 +211,21 @@ it('lights a named line from the cases and includes unrecorded descent in the ta
    expect(row).toHaveTextContent(/generations.*not recorded/i);
 });
 
+it('tells relatives of one name apart in the side panel', async () => {
+   const base = people.people[0], link = (id: string) => ({ ...base.parents[0], person: id });
+   const someone = (id: string, name: string, more: Partial<typeof base>) => ({ ...base, id, name: { en: name }, short: null, born: null, died: null,
+      parents: [], ancestors: [], children: [], descendants: [], spouses: [], ...more });
+   mockTimelineFetch({ override: { 'all/people-minor.json': { people: [] }, 'all/people.json': { people: [
+      someone('esau', 'Esau', { spouses: [ 'basemath-1', 'basemath-2', 'adah' ] }), someone('adah', 'Adah', { sex: 'female', spouses: [ 'esau' ] }),
+      ...[ 'Elon', 'Ishmael' ].flatMap((father, i) => [ someone(father, father, { children: [ link(`basemath-${i + 1}`) ] }),
+         someone(`basemath-${i + 1}`, 'Basemath', { sex: 'female', parents: [ link(father) ], spouses: [ 'esau' ] }) ]),
+   ] } } });
+   renderView('sel=esau');
+   const wives = (await screen.findByRole('heading', { name: 'Spouse' })).parentElement!;
+   expect(within(wives).getAllByRole('button').map(button => button.textContent)).toEqual(
+      [ 'Basemath (daughter of Elon)', 'Basemath (daughter of Ishmael)', 'Adah' ]);
+});
+
 it('resolves a former person id', async () => {
    mockTimelineFetch();
    renderView('sel=jeremias');

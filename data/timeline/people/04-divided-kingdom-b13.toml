@@ -430,20 +430,21 @@ notes = "Window: 2 Chr 11:20 has Rehoboam marry Maacah after Mahalath, whom he m
 
 [[people]]
 id = "shelomith-child-of-rehoboam"
-name = { en = "Shelomith (child of Rehoboam)", it = "Selomit (di Roboamo)" }
+name = { en = "Shelomith (son of Rehoboam)", it = "Selomit (figlio di Roboamo)" }
+sex = "male"
 parents = ["rehoboam", "maacah-mother-of-abijam"]
 region = "judah"
 refs = ["2 Chr 11:20"]
 tags = ["king-family"]
 confidence = "high"
-sources = ["2 Chr 11:20"]
-notes = "Listed among those Maacah bore to Rehoboam (2 Chr 11:20). The verse does not say whether Shelomith is a son or a daughter, so no sex is recorded and the id says only “child”."
+sources = ["2 Chr 11:20", { cite = "it-2 “Shelomith” No. 4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003994" }]
+notes = "Listed among those Maacah bore to Rehoboam (2 Chr 11:20). The verse does not say whether Shelomith is a son or a daughter; it-2 “Shelomith” No. 4 calls him a son of Rehoboam and a brother of Abijah, so the sex rests on that article. The id keeps “child”."
 
 [[people.periods]]
 region = "judah"
 when = { between = ["994 BCE", "980 BCE"] }
 role = "lived"
-label = { en = "Child of King Rehoboam", it = "Figlio/a di Roboamo" }
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:20"]
 notes = "Window as for Attai: after Mahalath (2 Chr 11:18) came Maacah (11:20), so no child of Maacah is born before 994 BCE (997 - 3, 2 Chr 11:17; entry rehoboam); his reign ends 980 BCE. The year of birth is not given."

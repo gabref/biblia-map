@@ -5,11 +5,12 @@
 [[people]]
 id = "mithredath-treasurer-cyrus"
 name = { en = "Mithredath (treasurer of Cyrus)", it = "Mitredat (tesoriere di Ciro)" }
+sex = "male"
 refs = ["Ezra 1:8"]
 tags = ["official"]
 confidence = "high"
 sources = ["Ezra 1:8"]
-notes = "Cyrus' treasurer, who supervised the bringing out of the temple utensils and made the inventory for Sheshbazzar (Ezra 1:8). Not the Mithredath of Ezra 4:7, who wrote under a later king."
+notes = "Cyrus' treasurer, who supervised the bringing out of the temple utensils and made the inventory for Sheshbazzar (Ezra 1:8). Not the Mithredath of Ezra 4:7, who wrote under a later king. Sex from the Hebrew of Ezra 1:8: “the treasurer” and the verb “numbered” are masculine (text opened at mechon-mamre.org)."
 
 [[people.periods]]
 region = "persia"
@@ -42,11 +43,12 @@ notes = "Derived: Ezra 1:11 says he brought the utensils up when the exiles were
 [[people]]
 id = "bishlam"
 name = { en = "Bishlam", it = "Bislam" }
+sex = "male"
 refs = ["Ezra 4:7"]
 tags = ["official"]
 confidence = "high"
 sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
-notes = "Named with Mithredath, Tabeel and colleagues as writing to Artaxerxes (Ezra 4:7). The verse gives no office."
+notes = "Named with Mithredath, Tabeel and colleagues as writing to Artaxerxes (Ezra 4:7). The verse gives no office. Sex from the Hebrew of Ezra 4:7: the verb “wrote” and “his colleagues” are masculine (text opened at mechon-mamre.org)."
 
 [[people.periods]]
 region = "persia"
@@ -60,11 +62,12 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "mithredath-persian-official-wrote"
 name = { en = "Mithredath (wrote to Artaxerxes)", it = "Mitredat (scrisse ad Artaserse)" }
+sex = "male"
 refs = ["Ezra 4:7"]
 tags = ["official"]
 confidence = "high"
 sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
-notes = "Named with Bishlam, Tabeel and colleagues as writing to Artaxerxes (Ezra 4:7). Not Cyrus’ treasurer of Ezra 1:8: the verses do not say they are one man, and they act under different kings."
+notes = "Named with Bishlam, Tabeel and colleagues as writing to Artaxerxes (Ezra 4:7). Not Cyrus’ treasurer of Ezra 1:8: the verses do not say they are one man, and they act under different kings. Sex from the company: an official among those who write with “the rest of his colleagues”; the verse has no word for him alone."
 
 [[people.periods]]
 region = "persia"
@@ -78,11 +81,12 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "tabeel-official-wrote-against"
 name = { en = "Tabeel (wrote to Artaxerxes)", it = "Tabeel (scrisse ad Artaserse)" }
+sex = "male"
 refs = ["Ezra 4:7"]
 tags = ["official"]
 confidence = "high"
 sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
-notes = "Named with Bishlam, Mithredath and colleagues as writing to Artaxerxes (Ezra 4:7). Not shown to be the Tabeel of Isa 7:6."
+notes = "Named with Bishlam, Mithredath and colleagues as writing to Artaxerxes (Ezra 4:7). Not shown to be the Tabeel of Isa 7:6. Sex from the company: an official among those who write with “the rest of his colleagues”; the verse has no word for him alone."
 
 [[people.periods]]
 region = "persia"
@@ -96,6 +100,7 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "rehum-chief-government-official"
 name = { en = "Rehum (chief government official)", it = "Reum (principale funzionario governativo)" }
+sex = "male"
 refs = ["Ezra 4:8-23"]
 tags = ["official"]
 confidence = "high"
@@ -114,6 +119,7 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "shimshai"
 name = { en = "Shimshai (scribe)", it = "Simsai (scriba)" }
+sex = "male"
 refs = ["Ezra 4:8-23"]
 tags = ["official"]
 confidence = "high"
@@ -132,6 +138,7 @@ notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 �
 [[people]]
 id = "shethar-bozenai"
 name = { en = "Shethar-bozenai", it = "Setar-Bozenai" }
+sex = "male"
 refs = ["Ezra 5:3", "Ezra 5:6", "Ezra 6:6", "Ezra 6:13"]
 tags = ["official"]
 confidence = "high"
@@ -150,6 +157,7 @@ notes = "Window: the event tattenai-inquiry-and-archive-search is stored as betw
 [[people]]
 id = "asaph-keeper-royal-park"
 name = { en = "Asaph (keeper of the Royal Park)", it = "Asaf (custode del Parco Reale)" }
+sex = "male"
 refs = ["Neh 2:8"]
 tags = ["official"]
 confidence = "high"
@@ -247,10 +255,11 @@ notes = "Window: Neh 6:17-18 (“in those days” after the wall, 455 BCE in eve
 [[people]]
 id = "anaiah"
 name = { en = "Anaiah", it = "Anaia" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-1 “Anaiah” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000259" }]
+notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. it-1 “Anaiah” No. 1: one of the men at Ezra’s right, probably a priest or prince."
 
 [[people.periods]]
 place = "jerusalem"
@@ -264,10 +273,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "hash-baddanah"
 name = { en = "Hash-baddanah", it = "As-Baddana" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-1 “Hash-baddanah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001903" }]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. it-1 “Hash-baddanah”: one of the seven men at Ezra’s left, possibly Levites."
 
 [[people.periods]]
 place = "jerusalem"
@@ -281,10 +291,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "hilkiah-stood-beside-ezra"
 name = { en = "Hilkiah (beside Ezra)", it = "Ilchia (accanto a Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not shown to be Hilkiah the ancestor of Ezra (Ezra 7:1)."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-1 “Hilkiah” No. 8", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002026" }, { cite = "it-1 “Anaiah” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000259" }]
+notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not shown to be Hilkiah the ancestor of Ezra (Ezra 7:1). it-1 “Anaiah” No. 1 calls those at Ezra’s right men."
 
 [[people.periods]]
 place = "jerusalem"
@@ -298,10 +309,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "maaseiah-stood-beside-ezra"
 name = { en = "Maaseiah (beside Ezra)", it = "Maaseia (accanto a Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. A Maaseiah is also named among the Levites who explained the Law (Neh 8:7); the verses do not say they are one man."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Maaseiah” No. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002811" }]
+notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. A Maaseiah is also named among the Levites who explained the Law (Neh 8:7); the verses do not say they are one man. it-2 “Maaseiah” No. 14: a man at Ezra’s right."
 
 [[people.periods]]
 place = "jerusalem"
@@ -315,10 +327,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "malchijah-stood-ezras-left"
 name = { en = "Malchijah (left of Ezra)", it = "Malchia (a sinistra di Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Malchijah” No. 11", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002866" }]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. it-2 “Malchijah” No. 11: a priest."
 
 [[people.periods]]
 place = "jerusalem"
@@ -332,10 +345,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "mattithiah-stood-beside-ezra"
 name = { en = "Mattithiah (beside Ezra)", it = "Mattitia (accanto a Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Mattithiah” No. 3", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002941" }]
+notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. it-2 “Mattithiah” No. 3: a Levite or priest."
 
 [[people.periods]]
 place = "jerusalem"
@@ -349,10 +363,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "meshullam-stood-beside-ezra"
 name = { en = "Meshullam (beside Ezra)", it = "Mesullam (accanto a Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not shown to be the Meshullam of Neh 6:18."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Meshullam” No. 18", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003014" }]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not shown to be the Meshullam of Neh 6:18. it-2 “Meshullam” No. 18: probably a priest."
 
 [[people.periods]]
 place = "jerusalem"
@@ -366,10 +381,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "mishael-stood-left-ezra"
 name = { en = "Mishael (left of Ezra)", it = "Misael (a sinistra di Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not Daniel’s companion of the same name (Dan 1:6)."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Mishael” No. 3", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003078" }]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not Daniel’s companion of the same name (Dan 1:6). it-2 “Mishael” No. 3: one of the men at Ezra’s left."
 
 [[people.periods]]
 place = "jerusalem"
@@ -383,10 +399,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "pedaiah-stood-beside-ezra"
 name = { en = "Pedaiah (beside Ezra)", it = "Pedaia (accanto a Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Pedaiah” No. 6", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003414" }]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. it-2 “Pedaiah” No. 6: probably a priest."
 
 [[people.periods]]
 place = "jerusalem"
@@ -400,10 +417,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "shema-stood-beside-ezra"
 name = { en = "Shema (beside Ezra)", it = "Sema (accanto a Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Shema” No. 4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003998" }]
+notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. it-2 “Shema” No. 4: probably a priest."
 
 [[people.periods]]
 place = "jerusalem"
@@ -417,10 +435,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "uriah-stood-beside-ezra"
 name = { en = "Uriah (beside Ezra)", it = "Uria (accanto a Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Uriah” No. 3", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004521" }]
+notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. it-2 “Uriah” No. 3: presumably a priest."
 
 [[people.periods]]
 place = "jerusalem"
@@ -434,10 +453,11 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "zechariah-stood-beside-ezra"
 name = { en = "Zechariah (beside Ezra)", it = "Zaccaria (accanto a Esdra)" }
+sex = "male"
 refs = ["Neh 8:4"]
 confidence = "high"
-sources = ["Neh 8:4", "Neh 8:2"]
-notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not the prophet Zechariah: the verse gives no ancestry."
+sources = ["Neh 8:4", "Neh 8:2", { cite = "it-2 “Zechariah” No. 25", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not the prophet Zechariah: the verse gives no ancestry. it-2 “Zechariah” No. 25: probably a priest."
 
 [[people.periods]]
 place = "jerusalem"
@@ -451,6 +471,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "akkub-levite-explained-law"
 name = { en = "Akkub (Levite)", it = "Accub (levita)" }
+sex = "male"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -468,6 +489,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "azariah-levite-explained-law"
 name = { en = "Azariah (Levite)", it = "Azaria (levita)" }
+sex = "male"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -485,6 +507,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "bani-levite-explained-law"
 name = { en = "Bani (Levite, Neh 8:7; 9:4-5)", it = "Bani (levita, Neemia 8:7; 9:4-5)" }
+sex = "male"
 tags = ["levite"]
 refs = ["Neh 8:7", "Neh 9:4", "Neh 9:5"]
 confidence = "high"
@@ -512,6 +535,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "hanan-levite-explained-law"
 name = { en = "Hanan (Levite)", it = "Hanan (levita)" }
+sex = "male"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -529,6 +553,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "hodiah-levite-explained-law"
 name = { en = "Hodiah (Levite, Neh 8:7; 9:5)", it = "Odia (levita, Neemia 8:7; 9:5)" }
+sex = "male"
 tags = ["levite"]
 refs = ["Neh 8:7", "Neh 9:5"]
 confidence = "high"
@@ -556,6 +581,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "jamin-levite-explained-law"
 name = { en = "Jamin (Levite)", it = "Iamin (levita)" }
+sex = "male"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -573,6 +599,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "jeshua-levite-explained-law"
 name = { en = "Jeshua (Levite, Neh 8:7; 9:4-5)", it = "Iesua (levita, Neemia 8:7; 9:4-5)" }
+sex = "male"
 refs = ["Neh 8:7", "Neh 9:4", "Neh 9:5"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2", "Neh 9:4", "Neh 9:5", { cite = "it-1 “Iesua”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002446" }]
@@ -599,6 +626,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "jozabad-levite-explained-law"
 name = { en = "Jozabad (Levite)", it = "Iozabad (levita)" }
+sex = "male"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -616,6 +644,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "maaseiah-levite-explained-law"
 name = { en = "Maaseiah (Levite)", it = "Maaseia (levita)" }
+sex = "male"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -633,6 +662,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "pelaiah-levite-explained-law"
 name = { en = "Pelaiah (Levite)", it = "Pelaia (levita)" }
+sex = "male"
 refs = ["Neh 8:7"]
 confidence = "high"
 sources = ["Neh 8:7", "Neh 8:2"]
@@ -650,6 +680,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 [[people]]
 id = "bunni-levite-prayed-fast"
 name = { en = "Bunni (Levite)", it = "Bunni (levita)" }
+sex = "male"
 refs = ["Neh 9:4"]
 confidence = "high"
 sources = ["Neh 9:4", "Neh 9:1"]
@@ -667,6 +698,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "chenani"
 name = { en = "Chenani (Levite)", it = "Chenani (levita)" }
+sex = "male"
 refs = ["Neh 9:4"]
 confidence = "high"
 sources = ["Neh 9:4", "Neh 9:1"]
@@ -684,6 +716,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "shebaniah-levite-prayed-fast"
 name = { en = "Shebaniah (Levite)", it = "Sebania (levita)" }
+sex = "male"
 refs = ["Neh 9:4", "Neh 9:5"]
 confidence = "high"
 sources = ["Neh 9:4", "Neh 9:1", "Neh 9:5"]
@@ -701,6 +734,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 [[people]]
 id = "hashabneiah-levite-prayed-fast"
 name = { en = "Hashabneiah (Levite)", it = "Asabneia (levita)" }
+sex = "male"
 refs = ["Neh 9:5"]
 confidence = "high"
 sources = ["Neh 9:5", "Neh 9:1"]
@@ -736,6 +770,7 @@ notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Arta
 [[people]]
 id = "pedaiah-levite-put-over"
 name = { en = "Pedaiah (Levite over the storerooms)", it = "Pedaia (levita preposto ai depositi)" }
+sex = "male"
 refs = ["Neh 13:13"]
 confidence = "high"
 sources = ["Neh 13:13"]
@@ -753,6 +788,7 @@ notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Arta
 [[people]]
 id = "shelemiah-priest-put-over"
 name = { en = "Shelemiah (priest over the storerooms)", it = "Selemia (sacerdote preposto ai depositi)" }
+sex = "male"
 roles = ["priest"]
 refs = ["Neh 13:13"]
 confidence = "high"
@@ -771,6 +807,7 @@ notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Arta
 [[people]]
 id = "zadok-copyist-put-over"
 name = { en = "Zadok (copyist over the storerooms)", it = "Zadoc (copista preposto ai depositi)" }
+sex = "male"
 refs = ["Neh 13:13"]
 confidence = "high"
 sources = ["Neh 13:13"]
@@ -788,11 +825,12 @@ notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Arta
 [[people]]
 id = "abagtha"
 name = { en = "Abagtha", it = "Abagta" }
+sex = "male"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
-sources = ["Esth 1:10", "Esth 1:3"]
-notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch."
+sources = ["Esth 1:10", "Esth 1:3", { cite = "it-1 “Court Official”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001052" }]
+notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch. Sex from the office: it-1 “Court Official” describes such officials as men."
 
 [[people.periods]]
 place = "shushan"
@@ -806,11 +844,12 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "bigtha"
 name = { en = "Bigtha", it = "Bigta" }
+sex = "male"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
-sources = ["Esth 1:10", "Esth 1:3"]
-notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch."
+sources = ["Esth 1:10", "Esth 1:3", { cite = "it-1 “Court Official”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001052" }]
+notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch. Sex from the office: it-1 “Court Official” describes such officials as men."
 
 [[people.periods]]
 place = "shushan"
@@ -824,11 +863,12 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "biztha"
 name = { en = "Biztha", it = "Bizta" }
+sex = "male"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
-sources = ["Esth 1:10", "Esth 1:3"]
-notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch."
+sources = ["Esth 1:10", "Esth 1:3", { cite = "it-1 “Court Official”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001052" }]
+notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch. Sex from the office: it-1 “Court Official” describes such officials as men."
 
 [[people.periods]]
 place = "shushan"
@@ -842,11 +882,12 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "carkas"
 name = { en = "Carkas", it = "Carcas" }
+sex = "male"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
-sources = ["Esth 1:10", "Esth 1:3"]
-notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch."
+sources = ["Esth 1:10", "Esth 1:3", { cite = "it-1 “Court Official”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001052" }]
+notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch. Sex from the office: it-1 “Court Official” describes such officials as men."
 
 [[people.periods]]
 place = "shushan"
@@ -860,11 +901,12 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "harbona"
 name = { en = "Harbona", it = "Arbona" }
+sex = "male"
 refs = ["Esth 1:10", "Esth 7:9"]
 tags = ["court-official"]
 confidence = "high"
-sources = ["Esth 1:10", "Esth 1:3", "Esth 7:9"]
-notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch. Esth 7:9: “Harbona, one of the king’s court officials” tells the king of the stake Haman had made for Mordecai, at Esther’s second banquet."
+sources = ["Esth 1:10", "Esth 1:3", "Esth 7:9", { cite = "it-1 “Court Official”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001052" }]
+notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch. Esth 7:9: “Harbona, one of the king’s court officials” tells the king of the stake Haman had made for Mordecai, at Esther’s second banquet. Sex from the office: it-1 “Court Official” describes such officials as men."
 
 [[people.periods]]
 place = "shushan"
@@ -878,11 +920,12 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 [[people]]
 id = "mehuman"
 name = { en = "Mehuman", it = "Meuman" }
+sex = "male"
 refs = ["Esth 1:10"]
 tags = ["court-official"]
 confidence = "high"
-sources = ["Esth 1:10", "Esth 1:3"]
-notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch."
+sources = ["Esth 1:10", "Esth 1:3", { cite = "it-1 “Court Official”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001052" }]
+notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch. Sex from the office: it-1 “Court Official” describes such officials as men."
 
 [[people.periods]]
 place = "shushan"

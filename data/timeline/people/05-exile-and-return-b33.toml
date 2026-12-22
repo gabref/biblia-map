@@ -749,6 +749,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "anathoth-head-sealed-agreement"
 name = { en = "Anathoth (head of the people, Neh 10:19)", it = "Anatot (capo del popolo, Neemia 10:19)" }
+sex = "male"
 refs = ["Neh 10:19"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"

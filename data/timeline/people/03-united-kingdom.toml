@@ -97,6 +97,7 @@ notes = "Reign dated 1037 to 998 BCE in the article on Solomon; 40 years (1 Ki 1
 [[people]]
 id = "gad"
 name = { en = "Gad (prophet)", it = "Gad (profeta)" }
+sex = "male"
 sources = ["1 Sam 22:5", "2 Sam 24:11", "1 Chr 29:29"]
 region = "judah"
 refs = ["1 Sam 22:5", "2 Sam 24:11-19"]
@@ -114,6 +115,7 @@ notes = "Gad advised David before he became king and later served as his visiona
 [[people]]
 id = "nathan"
 name = { en = "Nathan (prophet)", it = "Natan (profeta)" }
+sex = "male"
 sources = ["2 Sam 7:2", "1 Ki 1:22", "1 Ki 1:34", "1 Chr 29:29"]
 region = "judah"
 refs = ["2 Sam 7", "2 Sam 12:1-15", "1 Ki 1:22-45"]
@@ -131,6 +133,7 @@ notes = "The window uses David’s reign from Jerusalem (1070 BCE) to Solomon’
 [[people]]
 id = "asaph"
 name = { en = "Asaph", it = "Asaf" }
+sex = "male"
 sources = ["1 Chr 6:39", "1 Chr 16:4-5", "2 Chr 29:30", "1 Chr 15:16-19"]
 parents = ["berechiah-father-of-asaph"]
 region = "judah"
@@ -150,6 +153,7 @@ notes = "The window uses David’s reign from Jerusalem (1070 BCE) to Solomon’
 [[people]]
 id = "heman"
 name = { en = "Heman", it = "Eman" }
+sex = "male"
 sources = ["1 Chr 6:33", "1 Chr 15:16-19"]
 region = "judah"
 refs = ["1 Chr 6:33", "1 Chr 15:17-19"]
@@ -168,6 +172,7 @@ notes = "The window uses David’s reign from Jerusalem (1070 BCE) to Solomon’
 [[people]]
 id = "ethan"
 name = { en = "Ethan", it = "Etan" }
+sex = "male"
 sources = ["1 Chr 6:44", "1 Chr 15:16-19"]
 parents = ["kishi"]
 region = "judah"
@@ -186,6 +191,7 @@ notes = "The window uses David’s reign from Jerusalem (1070 BCE) to Solomon’
 [[people]]
 id = "agur"
 name = { en = "Agur", it = "Agur" }
+sex = "male"
 sources = ["Prov 30:1"]
 parents = ["jakeh"]
 confidence = "low"
@@ -196,6 +202,7 @@ notes = "Placed on the timeline only through Proverbs 30 (see writings/20-prover
 [[people]]
 id = "lemuel"
 name = { en = "Lemuel", it = "Lemuel" }
+sex = "male"
 sources = ["Prov 31:1"]
 confidence = "low"
 refs = ["Prov 31:1"]

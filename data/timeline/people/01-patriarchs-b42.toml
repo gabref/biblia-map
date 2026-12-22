@@ -184,8 +184,8 @@ notes = "Gen 36:39: named as the daughter of Mezahab."
 id = "mezahab"
 name = { en = "Mezahab", it = "Mezaab" }
 refs = ["Gen 36:39"]
-sources = ["Gen 36:39"]
-notes = "Gen 36:39: father or mother of Matred; the verse does not show which, so no sex is given."
+sources = ["Gen 36:39", { cite = "it-2 “Mezahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003025" }]
+notes = "Gen 36:39: father or mother of Matred; the verse does not show which, so no sex is given. it-2 “Mezahab” leaves it open too."
 
 [[people]]
 id = "timna-sheikh-edom"
@@ -194,86 +194,93 @@ roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:40"]
-sources = ["Gen 36:40"]
+sources = ["Gen 36:40", { cite = "it-2 “Timna” No. 3", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004410" }]
 confidence = "medium"
-notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line. Sex left open: the list may name tribes or areas, and it-2 “Timna” No. 3 allows for a woman’s name here."
 
 [[people]]
 id = "alvah"
 name = { en = "Alvah", it = "Alva" }
+sex = "male"
 roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:40"]
-sources = ["Gen 36:40"]
+sources = ["Gen 36:40", { cite = "it-2 “Sheik”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003986" }]
 confidence = "medium"
-notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line. Sex from the title: a sheikh was a tribal chief among the sons of Esau and of Seir (it-2 “Sheik”, which also reports the view that these names are places)."
 
 [[people]]
 id = "jetheth"
 name = { en = "Jetheth", it = "Ietet" }
+sex = "male"
 roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:40"]
-sources = ["Gen 36:40"]
+sources = ["Gen 36:40", { cite = "it-2 “Sheik”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003986" }]
 confidence = "medium"
-notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line. Sex from the title: a sheikh was a tribal chief among the sons of Esau and of Seir (it-2 “Sheik”, which also reports the view that these names are places)."
 
 [[people]]
 id = "elah-chief-of-edom"
 name = { en = "Elah", it = "Ela" }
+sex = "male"
 roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:41"]
-sources = ["Gen 36:41"]
+sources = ["Gen 36:41", { cite = "it-2 “Sheik”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003986" }]
 confidence = "medium"
-notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line. Sex from the title: a sheikh was a tribal chief among the sons of Esau and of Seir (it-2 “Sheik”, which also reports the view that these names are places)."
 
 [[people]]
 id = "pinon"
 name = { en = "Pinon", it = "Pinon" }
+sex = "male"
 roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:41"]
-sources = ["Gen 36:41"]
+sources = ["Gen 36:41", { cite = "it-2 “Sheik”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003986" }]
 confidence = "medium"
-notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line. Sex from the title: a sheikh was a tribal chief among the sons of Esau and of Seir (it-2 “Sheik”, which also reports the view that these names are places)."
 
 [[people]]
 id = "mibzar"
 name = { en = "Mibzar", it = "Mibzar" }
+sex = "male"
 roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:42"]
-sources = ["Gen 36:42"]
+sources = ["Gen 36:42", { cite = "it-2 “Sheik”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003986" }]
 confidence = "medium"
-notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line. Sex from the title: a sheikh was a tribal chief among the sons of Esau and of Seir (it-2 “Sheik”, which also reports the view that these names are places)."
 
 [[people]]
 id = "magdiel"
 name = { en = "Magdiel", it = "Magdiel" }
+sex = "male"
 roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:43"]
-sources = ["Gen 36:43"]
+sources = ["Gen 36:43", { cite = "it-2 “Sheik”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003986" }]
 confidence = "medium"
-notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line. Sex from the title: a sheikh was a tribal chief among the sons of Esau and of Seir (it-2 “Sheik”, which also reports the view that these names are places)."
 
 [[people]]
 id = "iram"
 name = { en = "Iram", it = "Iram" }
+sex = "male"
 roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
 refs = ["Gen 36:43"]
-sources = ["Gen 36:43"]
+sources = ["Gen 36:43", { cite = "it-2 “Sheik”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003986" }]
 confidence = "medium"
-notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line. Sex from the title: a sheikh was a tribal chief among the sons of Esau and of Seir (it-2 “Sheik”, which also reports the view that these names are places)."
 
 [[people]]
 id = "shua-the-canaanite"

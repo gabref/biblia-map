@@ -184,9 +184,11 @@ notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c.
 [[people]]
 id = "olympas"
 name = { en = "Olympas", it = "Olimpa" }
+sex = "male"
 refs = ["Rom 16:15"]
 confidence = "high"
-sources = ["Rom 16:15", "Rom 1:7"]
+sources = ["Rom 16:15", "Rom 1:7", { cite = "nwtsty Rom 16:3, study note on “Give my greetings”", url = "https://wol.jw.org/en/wol/b/r1/lp-e/nwtsty/45/16" }]
+notes = "Not one of the eight women the study note on Rom 16:3 counts in these greetings."
 
 [[people.periods]]
 place = "rome"

@@ -42,11 +42,12 @@ notes = "Estimated: 5 generations below hezron-son-of-perez (reference year 1728
 [[people]]
 id = "ahumai"
 name = { en = "Ahumai", it = "Aumai" }
+sex = "male"
 parents = ["jahath-son-of-reaiah"]
 refs = ["1 Chr 4:2"]
 confidence = "high"
-sources = ["1 Chr 4:2"]
-notes = "1 Chr 4:2: Jahath became father to Ahumai and Lahad; these were the Zorathite families."
+sources = ["1 Chr 4:2", { cite = "it-1 “Ahumai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000174" }]
+notes = "1 Chr 4:2: Jahath became father to Ahumai and Lahad; these were the Zorathite families. it-1 “Ahumai” calls him the first-named son of Jahath."
 
 [[people.periods]]
 region = "egypt"
@@ -60,11 +61,12 @@ notes = "Estimated: 6 generations below hezron-son-of-perez (reference year 1728
 [[people]]
 id = "lahad"
 name = { en = "Lahad", it = "Laad" }
+sex = "male"
 parents = ["jahath-son-of-reaiah"]
 refs = ["1 Chr 4:2"]
 confidence = "high"
-sources = ["1 Chr 4:2"]
-notes = "1 Chr 4:2: Jahath became father to Ahumai and Lahad; these were the Zorathite families."
+sources = ["1 Chr 4:2", { cite = "it-2 “Lahad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002664" }]
+notes = "1 Chr 4:2: Jahath became father to Ahumai and Lahad; these were the Zorathite families. it-2 “Lahad” calls him the second of Jahath’s two sons."
 
 [[people.periods]]
 region = "egypt"
@@ -391,6 +393,7 @@ notes = "1 Chr 4:8: father of Aharhel."
 [[people]]
 id = "aharhel"
 name = { en = "Aharhel", it = "Aarel" }
+sex = "male"
 parents = ["harum"]
 refs = ["1 Chr 4:8"]
 confidence = "high"
@@ -452,17 +455,18 @@ name = { en = "Beth-rapha", it = "Bet-Rafa" }
 parents = ["eshton"]
 refs = ["1 Chr 4:12"]
 confidence = "high"
-sources = ["1 Chr 4:12"]
-notes = "1 Chr 4:12: Eshton became father to Beth-rapha, Paseah and Tehinnah. The name could be a place name."
+sources = ["1 Chr 4:12", { cite = "it-1 “Beth-rapha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000706" }]
+notes = "1 Chr 4:12: Eshton became father to Beth-rapha, Paseah and Tehinnah. The name could be a place name. it-1 “Beth-rapha” reports that many read it as a family (“house”) or a place, so no sex is recorded, though the verse ends “These were the men of Recah”."
 
 [[people]]
 id = "paseah-son-of-eshton"
 name = { en = "Paseah", it = "Pasea" }
+sex = "male"
 parents = ["eshton"]
 refs = ["1 Chr 4:12"]
 confidence = "high"
 sources = ["1 Chr 4:12"]
-notes = "1 Chr 4:12: Eshton became father to Paseah. Not Paseah of Neh 3:6 (Jehoiada's son)."
+notes = "1 Chr 4:12: Eshton became father to Paseah. Not Paseah of Neh 3:6 (Jehoiada's son). The verse ends “These were the men of Recah”."
 
 [[people]]
 id = "tehinnah"
@@ -547,8 +551,8 @@ name = { en = "Ophrah", it = "Ofra" }
 parents = ["meonothai"]
 refs = ["1 Chr 4:14"]
 confidence = "high"
-sources = ["1 Chr 4:14"]
-notes = "1 Chr 4:14: Meonothai became father to Ophrah. Id shared in spelling with the town Ophrah; here a person."
+sources = ["1 Chr 4:14", { cite = "it-2 “Ophrah” No. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003338" }]
+notes = "1 Chr 4:14: Meonothai became father to Ophrah. Id shared in spelling with the town Ophrah; here a person. Neither the verse nor it-2 “Ophrah” No. 1 (a descendant of Judah through Meonothai) says son or daughter: sex left open."
 
 [[people]]
 id = "iru"
@@ -742,16 +746,17 @@ parents = ["bithiah", "mered"]
 refs = ["1 Chr 4:17", "1 Chr 4:18"]
 confidence = "medium"
 sources = ["1 Chr 4:17", "1 Chr 4:18"]
-notes = "1 Chr 4:17: \"she conceived and bore Miriam, Shammai and Ishbah\"; 4:18 closes \"these were the sons of Bithiah\". The woman of 4:17 is not named, so the tie to Bithiah rests on that closing sentence (medium); Mered is the father as 4:17-18 gives him as the man who married Bithiah (same qualification, medium). Not Miriam sister of Moses."
+notes = "1 Chr 4:17: \"she conceived and bore Miriam, Shammai and Ishbah\"; 4:18 closes \"these were the sons of Bithiah\". The woman of 4:17 is not named, so the tie to Bithiah rests on that closing sentence (medium); Mered is the father as 4:17-18 gives him as the man who married Bithiah (same qualification, medium). Not Miriam sister of Moses. 4:18 counts Miriam among “the sons of Bithiah”, but elsewhere the name is a woman’s and it-2 “Miriam” No. 2 says only “a descendant of Judah”: sex left open."
 
 [[people]]
 id = "shammai-child-of-bithiah"
 name = { en = "Shammai", it = "Sammai" }
+sex = "male"
 parents = ["bithiah", "mered"]
 refs = ["1 Chr 4:17", "1 Chr 4:18"]
 confidence = "medium"
 sources = ["1 Chr 4:17", "1 Chr 4:18"]
-notes = "1 Chr 4:17-18: see miriam-child-of-bithiah for the tie to Bithiah. Not Shammai of 1 Chr 2:28. Mered is linked as father, with the same medium qualification."
+notes = "1 Chr 4:17-18: see miriam-child-of-bithiah for the tie to Bithiah. Not Shammai of 1 Chr 2:28. Mered is linked as father, with the same medium qualification. Sex from 4:18, “the sons of Bithiah”; the name is a man’s in 2:28 and 2:45. it-2 “Shammai” No. 3 says only “a person in the tribe of Judah”."
 
 [[people]]
 id = "ishbah"
@@ -776,6 +781,7 @@ notes = "1 Chr 4:18: son of \"his Jewish wife\" (not named); \"his\" is read as 
 [[people]]
 id = "gedor-son-of-jered"
 name = { en = "Gedor", it = "Ghedor" }
+sex = "male"
 parents = ["jered"]
 refs = ["1 Chr 4:18"]
 confidence = "high"

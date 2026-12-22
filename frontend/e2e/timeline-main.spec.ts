@@ -140,6 +140,33 @@ test(`desktop: ${name} hovered for 1.5 s opens no card and does not move (no fli
 });
 }
 
+for (const lang of [ 'en', 'it' ]) test(`the chart stays where it is whatever the chapter above it needs (${lang}, owner 2026-12-22)`, async ({ page }, testInfo) => {
+   test.setTimeout(60_000);
+   const phone = isMobileProject(testInfo);
+   await page.unroute('**/generated/timeline/**');
+   const top = () => page.locator('.main-drawing > svg').first().evaluate(svg => svg.getBoundingClientRect().top + scrollY);
+   // The most references, the longest names and the longest dates.
+   const ids = [ '2-kings-25', 'song-of-solomon-8', '1-thessalonians-5', 'hosea-14' ];
+   for (const width of phone ? [ 320, 390 ] : [ 900, 1440 ]) {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoReady(page, '/timeline?lang=' + lang);
+      await page.evaluate(() => document.fonts.ready);
+      const rest = await top(), heading = page.locator('.main-chapter-heading strong');
+      for (const [ i, id ] of ids.entries()) {
+         const last = await heading.textContent();
+         await page.locator(`[data-main-pinch-marks] > [data-chapter="${id}"]`).dispatchEvent('pointerover', { pointerType: 'mouse', clientX: 100 + i * 10, clientY: 100 });
+         await expect(heading).not.toHaveText(last!);
+         expect(await top(), `${id} at ${width}px`).toBe(rest);
+      }
+      if (!phone) continue;
+      // Above the chart a phone also says how many people were alive, but not for a year outside the period.
+      await gotoReady(page, `/timeline?lang=${lang}&win=1..100&pin=psalms-74`);
+      await expect(page.locator('.main-yearline')).toBeVisible();
+      await expect(page.locator('.main-year-count')).toHaveCount(0);
+      expect(await top(), `no count at ${width}px`).toBe(rest);
+   }
+});
+
 test('desktop: a pinned chapter uses the header link instead of a card or a mark tab stop', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await gotoReady(page, '/timeline?pin=daniel-2');
@@ -151,10 +178,10 @@ test('desktop: a pinned chapter uses the header link instead of a card or a mark
    await chapter.dispatchEvent('click');
    await expect(page).toHaveURL(url => (url.searchParams.get('pin') ?? '').includes('genesis-12'));
    await expect(page.locator('.tl-pop')).toHaveCount(0);
-   const pins = page.locator('.main-chapter-header .main-pins');
-   const link = pins.getByRole('link', { name: 'Details below ↓' });
-   // There is one link, after every pin chip, even while the heading previews another chapter.
-   await expect(pins.locator(':scope > :last-child')).toHaveText('Details below ↓');
+   // The pins are under the chart, so the link is in the header above it whatever is pinned (owner 2026-12-22).
+   const link = page.locator('.main-chapter-header').getByRole('link', { name: 'Details below ↓' });
+   await expect(page.locator('.main-pins button')).toHaveCount(2);
+   // There is one link, even while the heading previews another chapter.
    await chart.locator('[data-main-pinch-marks] [data-chapter="jeremiah-52"]').dispatchEvent('pointerover',
       { pointerType: 'mouse', clientX: 100, clientY: 100 });
    await expect(page.locator('.main-chapter-heading strong')).toHaveText('Jeremiah 52');

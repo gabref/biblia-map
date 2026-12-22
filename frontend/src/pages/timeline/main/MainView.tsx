@@ -11,6 +11,7 @@ import { useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import { formatDated, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName } from '../../../timeline/format/entries';
 import { clampWindow, WINDOW_BOUNDS, zoomWindow } from '../../../timeline/scale/windows';
+import { ChartDetailsLink } from '../../../timeline/ui/ChartCard';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
@@ -22,7 +23,7 @@ import { ChartLayout } from './ChartLayout';
 import { ChapterHeader, WhoSpeaksBar } from './ChapterHeader';
 import { MainChart, type ZoomSink } from './MainChart';
 import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, useNoteSink, type MainOptions } from './MainControls';
-import { defaultWidths, mainLanes, mainScale, markVisible, type MainLane, type MainWindow } from './mainLayout';
+import { defaultWidths, mainLanes, mainScale, markVisible, pinColors, rangeText, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
 
 /**
@@ -74,7 +75,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    store: TimelineStore; params: RouteParams; datasetId: string; book: number | null; onBook(book: number | null): void;
    books: Book[]; options: MainOptions; onOptions(value: MainOptions): void;
 }): React.ReactElement {
-   const t = useT();
+   const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
    const [ sheet, setSheet ] = useState<Sheet | null>(null);
    const region = useRef<HTMLElement | null>(null);
@@ -175,6 +176,20 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       return entry?.kind === 'prophecy' ? [entry.row] : [];
    });
    const count = filterCount({ set: store.set, lanes, widths: zones.widths, options, book });
+   // What comes and goes with a selection is under the chart, so the chart stays where it is (owner 2026-12-22).
+   const below = <>
+      {narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />}
+      {!!pins.length && <div className="main-pins"><small>{t('timeline.main.pinned')}</small>{pins.map((id, i) => {
+         const name = chapterName(id, store, locale), entry = store.get(id);
+         const dates = entry?.kind === 'chapter' ? [...new Set((entry.row.refersTo ?? [])
+            .filter(r => r.at).map(r => rangeText(r.at, locale)))].join(' · ') : '';
+         return <span key={id} className="main-reference"><i style={{ background: pinColors[i] }} />{name}
+            {dates && <small className="main-pin-dates">{dates}</small>}
+            <button type="button" className="main-mini" aria-label={t('timeline.main.unpin', { name })} onClick={() => togglePin(id)}>×</button></span>;
+      })}{narrow && <ChartDetailsLink panelId="main-chapter-details" />}</div>}
+      {target && <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
+         onClear={() => changeTarget(null)} onChapter={focusChapter} />}
+   </>;
    return <>
       <TimelineFilters count={count}>
          {narrow && <MainActions {...{ books, book, onBook, options, onOptions }} />}
@@ -183,11 +198,9 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       {error && <ErrorState title={t('timeline.error.title')} error={error.error} onRetry={error.retry} />}
       {missing && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: missing })}</p>}
       <section className="well main-well">
-         <ChapterHeader store={store} chapter={focus} {...{ prophecies, params, pins }} onUnpin={togglePin} onPrev={prev} onNext={next} />
-         {target && <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
-            onClear={() => changeTarget(null)} onChapter={focusChapter} />}
+         <ChapterHeader store={store} chapter={focus} {...{ prophecies, params }} onPrev={prev} onNext={next} />
          <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id} resting={resting?.id}
-            below={narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />} regionRef={region} zoomSink={zoomSink}
+            below={below} regionRef={region} zoomSink={zoomSink}
             onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
             onPin={narrow ? id => pickChapter(id) : togglePin}
             onChapters={narrow ? ids => ids.length === 1 ? pickChapter(ids[0]) : setSheet({ ids, picked: null }) : undefined}

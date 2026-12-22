@@ -18,18 +18,9 @@ test.beforeEach(async ({ page }) => serveTimelineFixture(page));
  */
 const KNOWN_ISSUES: readonly string[] = [];
 
-/**
- * `label-content-name-mismatch` (WCAG 2.5.3) is an *experimental* axe rule. It still flags
- * deliberate patterns: "EN"/"IT" buttons named "English"/"Italiano", map nodes with
- * abbreviated labels ("Gen. 22:2" named "Genesis 22:2, …"), verse cards and Insights bars with
- * a descriptive aria-label. Tracked as an open item in the Sprint 3 QA report, not a gate.
- */
-const DISABLED_RULES: readonly string[] = [ 'label-content-name-mismatch' ];
-
 async function seriousViolations(page: Page): Promise<unknown[]> {
    let axe = axeFor(page)
-      .withTags([ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice' ])
-      .disableRules([ ...DISABLED_RULES ]);
+      .withTags([ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice' ]);
 
    for (const selector of KNOWN_ISSUES) axe = axe.exclude(selector);
 
@@ -529,5 +520,49 @@ for (const width of [ 899, 900, 901 ]) {
       await gotoReady(page, '/timeline');
       const links = page.locator('.nav-sublist a:visible, .tl-view-switch:visible');
       await expect.poll(() => links.count()).toBeGreaterThan(0);
+   });
+}
+
+/**
+ * WCAG 2.5.3, Label in Name, where a page load does not reach: each state shows controls whose accessible name is
+ * built to hold their visible text. The route sweeps above check the same rule on every loaded page.
+ */
+const LABEL_STATES: ReadonlyArray<{ name: string; path: string; shipped?: boolean; phoneOnly?: boolean; open(page: Page): Promise<void> }> = [
+   // Phones only: from 900 px the sidebar holds these switches, and the route sweeps see them there.
+   { name: 'settings sheet', path: '/', phoneOnly: true, open: async page => {
+      await page.locator('.shell-settings-button').click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+   } },
+   { name: 'saved verse count in the navigation', path: '/verse/john/3/16?lang=it', open: async page => {
+      await page.locator('.vs-studied .study-save__trigger').click();
+      await expect(page.locator('.nav-count')).toBeVisible();
+      await page.keyboard.press('Escape');
+   } },
+   { name: 'chapters of a connected book', path: '/read/john/3', open: async page => {
+      await page.locator('.read-cc__bar').first().click();
+      await expect(page.locator('.read-cc__chapters a').first()).toBeVisible();
+   } },
+   { name: 'genealogy shared stubs', path: '/timeline/genealogy?sel=david', shipped: true, open: async page => {
+      await expect(page.locator('.gen-stub').first()).toBeAttached();
+   } },
+   { name: 'genealogy hidden generations card', path: '/timeline/genealogy?sel=jesus&lang=it', shipped: true, open: async page => {
+      await page.locator('.gen-pill[aria-haspopup]').first().dispatchEvent('click');
+      await expect(page.locator('.gen-pill-card')).toBeVisible();
+   } },
+   { name: 'filters button with a count', path: '/timeline/genealogy?sel=paul', shipped: true, phoneOnly: true, open: async page => {
+      await page.locator('.gen-pill.gen-clickable').first().dispatchEvent('click');
+      await expect(page.locator('.tl-filters-count')).toBeVisible();
+   } },
+];
+
+for (const state of LABEL_STATES) {
+   test(`label in name: ${state.name}`, async ({ page }, testInfo) => {
+      test.skip(state.phoneOnly === true && !isMobileProject(testInfo));
+      test.setTimeout(60_000);
+      if (state.shipped) await page.unroute('**/generated/timeline/**');
+      await gotoReady(page, state.path);
+      await state.open(page);
+      const { violations } = await axeFor(page).withRules([ 'label-content-name-mismatch' ]).analyze();
+      expect(violations.flatMap(rule => rule.nodes.map(node => node.html))).toEqual([]);
    });
 }

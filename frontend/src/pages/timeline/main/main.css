@@ -43,7 +43,7 @@
 /* Hovering a chapter changes the focus: the header keeps one height so the chart never moves under the pointer (I-1). Its lines
    do move, so the browser must not scroll the page after them. */
 .main-chapter-header { padding-bottom: 10px; border-bottom: 1px solid var(--line); overflow-anchor: none; }
-.main-chapter-header:not([data-compact]) { min-height: 94px; align-content: start; row-gap: 5px; }
+.main-chapter-header:not([data-compact]) { min-height: 5.9rem; align-content: start; row-gap: 5px; }
 :is(.main-chapter-written, .main-pins) > .tl-pop-details { margin-top: 0; }
 .main-chapter-heading { min-height: 40px; padding-inline-start: 10px; border-inline-start: 4px solid var(--select); }
 .main-chapter-heading > .eyebrow { display: block; margin-bottom: 0; }

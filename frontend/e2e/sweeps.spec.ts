@@ -309,7 +309,10 @@ for (const [width, height] of [[1280, 900], [1440, 900], [1920, 950], [1920, 108
       const chart = page.locator('.main-drawing > svg');
       for (const lane of ['Bible events', 'People']) await expect(chart.getByText(lane, { exact: true })).toBeAttached();
       await expect(chart.getByText(/^(Bible events|People) · [0-9]+ of /)).toHaveCount(0);
-      await expect(chart).not.toHaveAttribute('data-short-plates');
+      // 2 Kings 25 refers to four dates. Each has a row for its year here; a shorter screen has room for three.
+      await gotoReady(page, '/timeline?pin=2-kings-25');
+      await expect.poll(() => chart.locator('.main-axis-plate[data-axis="1"] rect').evaluateAll(plates =>
+         new Set(plates.map(plate => plate.getAttribute('y'))).size)).toBe(4);
    });
 }
 

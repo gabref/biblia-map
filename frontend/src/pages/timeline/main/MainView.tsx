@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ChunkBoundary, retryableLazy } from '../../../components/ChunkBoundary';
 import { Skeleton } from '../../../components/ui/Skeleton';
 import { ErrorState } from '../../../components/ErrorState';
@@ -40,6 +40,26 @@ function DetailsSkeleton(): React.ReactElement {
 }
 
 function writePins(ids: string[]) { return ids.slice(-4).join(',') || null; }
+/** What was pressed stays where it is on the screen: a row that comes in above it (the pins, who speaks of it) scrolls the page. */
+function useKeepPressed(state: string) {
+   const pressed = useRef<{ el: Element; top: number } | null>(null);
+   useEffect(() => {
+      const note = (e: Event) => {
+         const el = e.target as Element;
+         if (el.closest('.main-drawing')) return;
+         pressed.current = { el, top: el.getBoundingClientRect().top };
+         setTimeout(() => { pressed.current = null; });
+      };
+      const types = [ 'click', 'change', 'keydown' ];
+      for (const type of types) document.addEventListener(type, note, true);
+      return () => { for (const type of types) document.removeEventListener(type, note, true); };
+   }, []);
+   useLayoutEffect(() => {
+      const press = pressed.current;
+      const moved = press?.el.isConnected ? press.el.getBoundingClientRect().top - press.top : 0;
+      if (moved) globalThis.scrollBy({ top: moved, behavior: 'instant' });
+   }, [ state ]);
+}
 /** The chapter, target and year pickers: their own chunk, loaded when the reader opens them (route chunk budget). */
 const Picker = retryableLazy(() => import('./MainPicker').then(m => ({ default: m.Picker })));
 
@@ -102,6 +122,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       return parsed ? clampWindow(...parsed) ?? [...WINDOW_BOUNDS] : null;
    }, [rawWindow]);
    const [hover, setHover] = useState<string | null>(null);
+   useKeepPressed(pins + ' ' + (target && formatTarget(target)));
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
    const [yearNote] = useState(createNoteSink);
    const setYearNote = useNoteSink(yearNote);
@@ -176,9 +197,17 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       return entry?.kind === 'prophecy' ? [entry.row] : [];
    });
    const count = filterCount({ set: store.set, lanes, widths: zones.widths, options, book });
-   // What comes and goes with a selection is under the chart, so the chart stays where it is (owner 2026-12-22).
+   // What comes and goes with a selection is under the chart, so the chart stays where it is (owner 2026-12-22), and under
+   // the lists that select, so they stay too.
    const below = <>
       {narrow && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />}
+      <Disclosure label={t('timeline.main.pick')} onIntent={Picker.preload}>
+         <ChunkBoundary inline><Suspense fallback={<p className="main-picker-loading" role="status">{t('shell.loading')}</p>}>
+            <Picker store={store} onPin={togglePin} onTarget={changeTarget} minor={!!window && window[1] - window[0] <= 300} />
+         </Suspense></ChunkBoundary>
+      </Disclosure>
+      {target && <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
+         onClear={() => changeTarget(null)} onChapter={focusChapter} />}
       {!!pins.length && <div className="main-pins"><small>{t('timeline.main.pinned')}</small>{pins.map((id, i) => {
          const name = chapterName(id, store, locale), entry = store.get(id);
          const dates = entry?.kind === 'chapter' ? [...new Set((entry.row.refersTo ?? [])
@@ -187,8 +216,6 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
             {dates && <small className="main-pin-dates">{dates}</small>}
             <button type="button" className="main-mini" aria-label={t('timeline.main.unpin', { name })} onClick={() => togglePin(id)}>×</button></span>;
       })}{narrow && <ChartDetailsLink panelId="main-chapter-details" />}</div>}
-      {target && <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
-         onClear={() => changeTarget(null)} onChapter={focusChapter} />}
    </>;
    return <>
       <TimelineFilters count={count}>
@@ -209,11 +236,6 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
                changeTarget(next);
             }}
             onClear={() => { setHover(null); setViewParams({ pin: null, sel: null }); }} />
-         <Disclosure label={t('timeline.main.pick')} onIntent={Picker.preload}>
-            <ChunkBoundary inline><Suspense fallback={<p className="main-picker-loading" role="status">{t('shell.loading')}</p>}>
-               <Picker store={store} onPin={togglePin} onTarget={changeTarget} minor={!!window && window[1] - window[0] <= 300} />
-            </Suspense></ChunkBoundary>
-         </Disclosure>
       </section>
       <ChunkBoundary inline><Suspense fallback={<DetailsSkeleton />}>
          <MainDetails chapter={focus} {...{ store, prophecies, params, datasetId, entry }} onPrev={prev} onNext={next}

@@ -253,6 +253,104 @@ for (const lang of [ 'en', 'it' ]) test(`the chart stays where it is whatever th
       expect(await top(), `no count at ${width}px`).toBe(rest);
    }
 });
+/** How far a phone's chart is scrolled sideways, once a smooth scroll is over. */
+async function sideways(page: Page): Promise<number> {
+   const read = () => page.locator('.main-well .tl-chart-scroll').evaluate(el => el.scrollLeft);
+   let last = -1;
+   await expect.poll(async () => { const was = last; last = await read(); return last === was; }, { intervals: [ 250 ] }).toBe(true);
+   return last;
+}
+test('phone: a tapped chapter stays under the finger, and taking a pin off scrolls nothing (owner 2026-12-22)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000);
+   await page.unroute('**/generated/timeline/**');
+   // So far in, a mark is wide enough (13px) for a tap to mean that one chapter.
+   await gotoReady(page, '/timeline?win=-640..-580');
+   const chart = page.locator('.main-well .tl-chart-scroll');
+   const edges = await chart.evaluate(el => {
+      window.scrollBy({ top: el.getBoundingClientRect().top - 150, behavior: 'instant' });
+      const { left, right } = el.getBoundingClientRect();
+      return { left, right };
+   });
+   /** Brings a chapter to `x` on the screen, taps it and closes its sheet: how far the chart then went sideways. */
+   const tap = async (id: string, x: number) => {
+      const at = await page.locator(`[data-main-pinch-marks] > [data-chapter="${id}"] > rect`).first().evaluate((mark, x) => {
+         const box = mark.getBoundingClientRect();
+         mark.closest('.tl-chart-scroll')!.scrollBy({ left: box.left + box.width / 2 - x, behavior: 'instant' });
+         return { x, y: box.top + box.height / 2 };
+      }, x);
+      const before = await sideways(page);
+      await page.touchscreen.tap(at.x, at.y);
+      await expect(page).toHaveURL(url => (url.searchParams.get('pin') ?? '').split(',').includes(id));
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      return await sideways(page) - before;
+   };
+   expect(await tap('jeremiah-21', edges.left + 120)).toBe(0);
+   // 30px from the edge its name has no room: it comes in by the 30px that are missing, not to the middle.
+   expect(Math.abs(await tap('ezekiel-1', edges.right - 30) - 30)).toBeLessThanOrEqual(1);
+   // With both pins off the screen, the chart does not go to the older one when the newest is taken off.
+   await chart.evaluate(el => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
+   const end = await sideways(page);
+   const remove = page.locator('.main-pins').getByRole('button', { name: /^Remove / });
+   await remove.last().click();
+   await expect(remove).toHaveCount(1);
+   expect(await sideways(page)).toBe(end);
+});
+test('phone: the name of a lane never lies over a selected person (owner 2026-12-22)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000);
+   await page.unroute('**/generated/timeline/**');
+   for (const id of [ 'ruth', 'nebuchadnezzar' ]) {
+      await gotoReady(page, '/timeline?sel=' + id);
+      const person = page.locator('.main-drawing > svg .main-hit', { has: page.locator('rect[stroke="var(--select)"]') }).first();
+      await expect(person).toBeAttached();
+      await sideways(page);
+      // The name of the lane stays at the left edge of the screen: bring the person there.
+      const under = await person.evaluate(el => {
+         const chart = el.closest('.tl-chart-scroll')!;
+         chart.scrollTo({ left: chart.scrollLeft + el.getBoundingClientRect().left - chart.getBoundingClientRect().left - 4, behavior: 'instant' });
+         const a = el.getBoundingClientRect();
+         return [ ...chart.querySelectorAll('.tl-lane-label') ].filter(label => {
+            const b = label.getBoundingClientRect();
+            return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+         }).map(label => label.textContent);
+      });
+      expect(under, id).toEqual([]);
+   }
+});
+test('“›” under the chart stays under the pointer when a row comes in above it (owner 2026-12-22)', async ({ page }, testInfo) => {
+   test.setTimeout(60_000);
+   const phone = isMobileProject(testInfo);
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline');
+   // Pressed four times in one place, it goes four chapters on: Jeremiah 25 to 29. It is low on the screen, so that the page
+   // is long enough to scroll by the new row also where the next chapter has less to show.
+   const next = page.locator('#main-chapter-details').getByRole('button', { name: 'Next chapter' });
+   await next.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top - innerHeight + 150, behavior: 'instant' }));
+   const at = (await next.boundingBox())!, x = at.x + at.width / 2, y = at.y + at.height / 2;
+   for (const chapter of [ 26, 27, 28, 29 ]) {
+      await (phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+      await expect(page).toHaveURL(url => url.searchParams.get('pin') === 'jeremiah-' + chapter);
+      expect(Math.abs((await next.boundingBox())!.y - at.y), `after Jeremiah ${chapter}`).toBeLessThanOrEqual(1);
+   }
+});
+test('the lists under the chart stay where they are when something is selected in them (owner 2026-12-22)', async ({ page }) => {
+   test.setTimeout(60_000);
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline');
+   await page.getByText('Select in the chart').click();
+   // The first chapter brings the row of pins, the first person "Who speaks of it".
+   const lists = page.locator('.main-picker select');
+   for (const [ i, value ] of [ 'genesis-12', 'nebuchadnezzar' ].entries()) {
+      const list = lists.nth(i);
+      await list.scrollIntoViewIfNeeded();
+      const { y } = (await list.boundingBox())!;
+      await list.selectOption(value);
+      await expect(page.locator(i ? '.main-who' : '.main-pins')).toBeVisible();
+      expect(Math.abs((await list.boundingBox())!.y - y), value).toBeLessThanOrEqual(1);
+   }
+});
 
 test('desktop: a pinned chapter uses the header link instead of a card or a mark tab stop', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));

@@ -31,9 +31,9 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { addLit, AXIS_FONT, AXIS_TICK_GAP, PLATE_GAP, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX,
+import { addLit, AXIS_FONT, AXIS_TICK_GAP, PLATE_GAP, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX,
    eventItem, eventRows, flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, personItem, pinColors, pixels, restingLabels, selectedAxisYears, splitCurve,
-   visible, type AxisLayout, type AxisTick, type BandName, type EventRow, type LaneItem, type MainLane, type MainWindow, type LaneOffsets, type PeopleRow } from './mainLayout';
+   visible, type AxisLayout, type AxisTick, type BandName, type ChapterLabel, type EventRow, type LaneItem, type MainLane, type MainWindow, type LaneOffsets, type PeopleRow } from './mainLayout';
 import type { MainOptions } from './MainControls';
 import { formatTarget, fulfilmentMatches, referenceMatches, referenceText, type Target } from './whoSpeaks';
 import type { mainPinchDrawing } from './mainPinch';
@@ -352,8 +352,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const counts = new Map(store.prophecies().map(p => [p.id, p.fulfilments.length]));
       return reservedDetailRows(store.chapters(), id => counts.get(id) ?? 0);
    }, [store]);
+   // A phone's lane names stick to the edge of the screen, over the chart: there each has a line of its own.
+   const nameLine = scroll ? 19 : 0;
    const { compact, plateRows, offsets, field, rows: laneRows } = useMemo(
-      () => laneOffsets(lanes, detailRows, canFit ? viewport : undefined), [lanes, detailRows, canFit, viewport]);
+      () => laneOffsets(lanes, detailRows, canFit ? viewport : undefined, nameLine), [lanes, detailRows, canFit, viewport, nameLine]);
    const mouseLine = useYearLine({ enabled: options.yearLine && !touch, yearAt: year => year });
    // Touch: the line follows the selected chapter's writing year until a tap, the slider or "Pin year" sets it by hand.
    const [ handYear, setHandYear ] = useState<number | null>(null);
@@ -522,7 +524,6 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       return direct ? [direct.id] : near.slice(0, TAP_LIST_MAX).map(m => m.id);
    }
    // Perf (I-5): the lanes' packing depends on the data, the period and the size, never on what is lit or on the year line.
-   const pinKey = pins.join(' ');
    const rest = useMemo(() => {
       const big = (row: { importance: string }) => minor || row.importance !== 'minor';
       const events = store.events().filter(big), lives = store.people().filter(big);
@@ -543,15 +544,21 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
    }, [store, store.version, lanes, scale, locale, minor, laneRows, compact, peopleFile.status, eventsFile.status]);
+   /** The same for the lit chapters' own labels, at this zoom: on the axes, beside the marks and under the landings. */
+   // eslint-disable-next-line react-hooks/exhaustive-deps -- a new zoom starts afresh
+   const kept = useMemo(() => ({ axes: [] as AxisLayout[], names: [] as ChapterLabel[], rows: {} as Record<string, number | undefined> }), [scale]);
    const laneLabel = useChartLaneLabel();
    const pills = (['writing', 'prophecies', 'events', 'people', 'world', 'fulfilments'] as const).flatMap(lane => {
       const y = lane === 'writing' ? lanes.has(lane) ? 40 : null : lane === 'prophecies' ? lanes.has(lane) ? 58 : null
-         : offsets[lane] === null ? null : offsets[lane] + 4;
+         : offsets[lane] === null ? null : offsets[lane] + 4 - (lane === 'fulfilments' ? 0 : nameLine);
       if (y === null) return [];
       return [{ lane, y, ...laneLabel(t(`timeline.main.pill.${lane}`), (rest as Partial<Record<typeof lane, readonly LaneItem[]>>)[lane]?.length, rest.total[lane]) }];
    });
-   // The pins, then the focus: what they add to the chart is placed in this order, so hovering moves nothing of a pinned chapter.
-   const lit = useMemo(() => [...new Set([...pins, focus])].flatMap(id => {
+   /** Where the line of a lane's name is free: past the name. */
+   const pastName = (lane: MainLane) => 30 + pillWidth(pills.find(p => p.lane === lane)?.text ?? '');
+   // The pins, then the focus, also when it is a pin: what they add to the chart is placed in this order, so hovering moves
+   // nothing of a pinned chapter.
+   const lit = useMemo(() => [...pins.filter(p => p !== focus), focus].flatMap(id => {
       const entry = store.get(id);
       return entry?.kind === 'chapter' ? [entry.row] : [];
    }), [store, pins, focus]);
@@ -564,7 +571,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       });
       // `line`: the row whose y, as drawn below, is the line of the lane's name; that line is free past the name.
       const add = <L extends LaneItem['lane']>(lane: L, rows: number, line: number) => addLit<LaneItem>(rest[lane],
-         items.filter(item => item.lane === lane && lanes.has(lane)), rows, line, 30 + pillWidth(pills.find(p => p.lane === lane)?.text ?? ''), rest.last) as typeof rest[L];
+         items.filter(item => item.lane === lane && lanes.has(lane)), rows, line, pastName(lane), rest.last) as typeof rest[L];
       const bible = add('events', laneRows, -1.47), people = add('people', laneRows, -.87), world = add('world', 3, -3.1);
       rest.last = [...bible, ...people, ...world];
       return { hot, bible, people, world };
@@ -639,21 +646,15 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const axisYears = useMemo(() => {
       const words = { until: (date: string) => translate(locale, 'timeline.main.until', { date }),
          from: (date: string) => translate(locale, 'timeline.main.from', { date }) };
-      return restYears.map((rest, axis) => layoutAxis({ rest, items: litYears[axis], scale, locale, words, every: touch, plateRows,
+      return kept.axes = restYears.map((rest, axis) => layoutAxis({ rest, items: litYears[axis], scale, locale, words, every: touch, plateRows, last: kept.axes[axis]?.plates,
          ticks: scale.ticks(30, locale, { minor: true, selected: axisSelection(litYears[axis]).years, notable: notable[axis], deferEra }) }));
-   }, [restYears, litYears, scale, locale, touch, notable, deferEra, plateRows]);
+   }, [kept, restYears, litYears, scale, locale, touch, notable, deferEra, plateRows]);
    const ticks = useMemo(() => axisYears.flatMap(axis => axis.labels), [axisYears]);
    /** Lit curves start under their chapter's writing-year plate (design I-2), not through it. */
-   const curveStart = useMemo(() => {
-      const starts = new Map<string, { box: [number, number]; y: number }>();
-      for (const p of axisYears[0].plates) if (p.chapter && !starts.has(p.chapter)) {
-         starts.set(p.chapter, { box: plateBox(p), y: writingAxis + 22 + p.row * PLATE_ROW_PX });
-      }
-      return (chapter: string, x: number) => {
-         const start = starts.get(chapter);
-         return start && x >= start.box[0] && x <= start.box[1] ? start.y : writingAxis + 3;
-      };
-   }, [axisYears, writingAxis]);
+   function curveStart(chapter: string, x: number) {
+      const plate = axisYears[0].plates.find(p => p.chapter === chapter);
+      return writingAxis + (plate && x >= plate.box[0] && x <= plate.box[1] ? 22 + plate.row * PLATE_ROW_PX : 3);
+   }
    function selectAxis(x: number) {
       const notable = ticks.map(tick => tick.year);
       const dates = [...chapters.flatMap(c => (c.refersTo ?? []).map(r => r.at)), ...store.prophecies().flatMap(p => p.fulfilments.map(f => f.when))];
@@ -695,13 +696,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       return index;
    }, [curves]);
    const litCurves = useMemo(() => lit.flatMap(ch => curvesByChapter.get(ch.id) ?? []), [curvesByChapter, lit]);
-   // The focus or a pin without a mark (outside the window) keeps its lit curves, from the window's edge (I-3).
-   const unmarkedCurves = useMemo(() => !lanes.has('writing') ? [] : lit.flatMap(ch => {
-      if (!chapters.includes(ch) || markById.has(ch.id)) return [];
-      return chapterCurves(ch, scale, { prophecyLane: lanes.has('prophecies'), hideLow: options.hideLow, edgeX: scale.end - 5, lit: true })
-         .map(c => ({ ...c, color: chapterColor(ch.book), d: c.hiddenZone ? null : curve(c.x1, writingAxis + 3, c.x2, referredAxis - 4) }));
-   }), [chapters, lanes, scale, options.hideLow, markById, writingAxis, referredAxis, lit]);
-   const litList = useMemo(() => [...litCurves.map(i => curves[i]), ...unmarkedCurves], [litCurves, curves, unmarkedCurves]);
+   // In the order of `lit`, in which the names under the landings get their place. The focus or a pin without a mark (outside
+   // the window) keeps its lit curves, from the window's edge (I-3).
+   const litList = useMemo(() => lit.flatMap(ch => curvesByChapter.get(ch.id)?.map(i => curves[i])
+      ?? (!lanes.has('writing') || !chapters.includes(ch) || markById.has(ch.id) ? []
+         : chapterCurves(ch, scale, { prophecyLane: lanes.has('prophecies'), hideLow: options.hideLow, edgeX: scale.end - 5, lit: true })
+            .map(c => ({ ...c, color: chapterColor(ch.book), d: c.hiddenZone ? null : curve(c.x1, writingAxis + 3, c.x2, referredAxis - 4) })))),
+   [chapters, lanes, scale, options.hideLow, markById, writingAxis, referredAxis, lit, curves, curvesByChapter]);
    const changedCurves = useRef(new Set<SVGPathElement>());
    useLayoutEffect(() => {
       const old = changedCurves.current, next = new Set<SVGPathElement>();
@@ -771,23 +772,21 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       if (!lanes.has('writing')) return null;
       const boxes = createLabelBoxes(), atRest = createLabelBoxes();
       reserveMarks(marks, writingAxis, atRest);
-      const chapterNames = chapterLabels(lit.flatMap(({ id }) => {
-         const mark = markById.get(id);
-         return mark ? [{ mark, focus: id === focus }] : [];
-      }), writingAxis, W, locale, boxes, marks, widerSquares);
+      kept.names = chapterLabels(lit.flatMap(({ id }) => markById.get(id) ?? []), writingAxis, W, locale, boxes, marks, widerSquares, kept.names);
       return <g pointerEvents="none">
          {bookLabels(marks, !!window, writingAxis, store, locale, atRest).filter(b => boxes.free(...b.box, 3)).map(b =>
             <text key={b.book+'/'+b.x} className="main-book-label" x={b.x} y={b.y} textAnchor="middle" style={{ fill: bookTextColor(b.book),
                fontSize: 'var(--text-2xs)', ...halo }}>{b.label}</text>)}
-         {chapterNames.map(n => <g key={n.id}>
+         {kept.names.map(n => <g key={n.id}>
             {/* A plate, so the name reads over the marks and curves it may cover (design m-2). */}
             <rect x={n.anchor === 'start' ? n.x - 3 : n.x - n.width - 3} y={n.y - 12} width={n.width + 6} height={16} rx={3}
                fill="var(--bg-sunken)" fillOpacity={0.85} />
             <text className="main-chapter-label" data-chapter-label={n.id} x={n.x} y={n.y} textAnchor={n.anchor}
                style={{ fontSize: CHAPTER_LABEL_FONT, fontWeight: 650, fill: 'var(--ink)' }}>{n.label}</text></g>)}
       </g>;
-   }, [lanes, marks, markById, focus, lit, !!window, writingAxis, W, store, locale, widerSquares]);
-   const nameRows = createRowPacker(), modeRows = createRowPacker();
+   }, [lanes, marks, markById, lit, !!window, writingAxis, W, store, locale, widerSquares, kept]);
+   const nameBoxes = createLabelBoxes(), lastRows = kept.rows, modeRows = createRowPacker();
+   kept.rows = {};
    const targetEvents = new Map([...bible.filter(e => e.label).map(e => [e.event.id, offsets.events! + 22 + e.row * 15] as const),
       ...world.filter(e => e.label).map(e => [e.event.id, offsets.world! + 40 + e.row * 13] as const)]);
    let nextDetail = (offsets.fulfilments ?? 0) + 22;
@@ -805,13 +804,18 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const revealed = pins.at(-1) ?? focus;
    const revealX = markById.get(revealed)?.x ?? null;
    useKeepChartMark(host, `[data-chapter=${JSON.stringify(resting)}] > rect`, compact, markById);
-   const revealKey = pins.at(-1) ?? null;
+   const revealKey = pins.at(-1) ?? null, pinned = useRef(0);
    useEffect(() => {
+      const fewer = pins.length < pinned.current;
+      pinned.current = pins.length;
       const [left, right] = chart.api.current?.view() ?? [0, 0];
-      // A chapter on screen, 60px or more from its edges (room for its name), stays under the finger (owner 2026-12-22).
-      if (scroll && revealX !== null && Math.abs(2 * revealX - left - right) > right - left - 120) chart.api.current?.reveal(revealX);
+      if (!scroll || fewer || revealX === null) return;
+      // A chapter on screen stays under the finger (owner 2026-12-22); one within 60px of an edge comes in just that far, to
+      // have room for its name. One that is off screen goes to the middle.
+      const half = (right - left) / 2, off = revealX - (left + right) / 2;
+      if (Math.abs(off) > half - 60) chart.api.current?.reveal(Math.abs(off) > half ? revealX : revealX - Math.sign(off) * (half - 60));
       // eslint-disable-next-line react-hooks/exhaustive-deps -- horizontal reveal follows a new pin or the switch to scroll mode
-   }, [ revealKey, scroll ]);
+   }, [ revealKey, scroll, pins.length ]);
    useLayoutEffect(() => {
       if (props.regionRef) props.regionRef.current = chart.api.current?.scroller ?? null;
    });
@@ -847,7 +851,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const y = offsets.people! + 30 + p.row*23, isSelected = selected === p.id, lit = isSelected || hot.has(p.id), live = livePeople.has(p.id);
          return <g key={p.id} {...entryHit('person', p.id)}>
             {isSelected && <rect x={p.left - 4} y={y - 18} width={p.right - p.left + 6}
-               height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
+               height={p.row < 0 ? 22 : 24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
             <text x={p.nameX} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{p.name}</text>
             <LifeBar {...p} x2={Math.max(p.x1+3,p.x2)} y={y} height={live ? 6 : 4} color={lit ? 'var(--gilt)' : paletteVar(p.person.color)} opacity={lit || live ? 1 : 0.62} />
          </g>;
@@ -861,7 +865,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             <rect x={x1} y={y} width={Math.max(2,x2-x1)} height={16} fill={color} fillOpacity={0.26}
                stroke={selected === group.id ? 'var(--select)' : color} /><text data-group-band={group.id} x={x1+2} y={y+12}>{drawn}</text>
             {/* A band too short for its name has it above, on the line of the lane's name, while it is selected. */}
-            {selected === group.id && drawn !== label && <text x={x1} y={y - 8}>{label}</text>}
+            {selected === group.id && drawn !== label && <text x={scroll ? x1 : Math.max(x1, pastName('world'))} y={y - 8}>{label}</text>}
          </g>;
       })}
       {world.map(e => renderEvent(e, offsets.world! + 40 + e.row*13))}
@@ -919,7 +923,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                line.onLeave();
                if (hoverAt.current) { hoverAt.current = null; props.onHover(null); }
             } }}>
-         <svg viewBox={`0 0 ${W} ${height}`} data-short-plates={plateRows === 3 || undefined} role="img" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
+         <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={[summary, ...pills.map(pill => pill.description)].filter(Boolean).join(' ')}
             {...pointer} onMouseMove={e => {
                if (!options.yearLine || touch || e.buttons || dragging()) return;
                const year = pointerYear(e.clientX);
@@ -964,7 +968,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   // Landing and arrow labels draw at the inherited regular weight.
                   const nameWidth = textWidth(nameLabel);
                   const dx = c.outside === 'left' ? scale.mainStart + 2 : Math.max(34, Math.min(W - nameWidth - 5, c.x2 + 5));
-                  const nameRow = showLanding && !eventY && nameLabel ? nameRows.place(dx, dx + nameWidth, 2, 3) : -1;
+                  // Two chapters with one landing print its name once, as a year on the axis.
+                  const nameKey = nameLabel + c.x2;
+                  const nameRow = showLanding && !eventY && nameLabel && !(nameKey in kept.rows)
+                     ? kept.rows[nameKey] = [lastRows[nameKey] ?? 0, 0, 1].find(row => nameBoxes.fits(dx, row * 14, nameWidth, 1, 3)) : undefined;
                   const modeLabel = c.forward ? mode+' '+direction : direction+' '+mode;
                   const middle = (c.x1 + c.x2)/2, modeWidth = textWidth(modeLabel) + 12;
                   const [head, tail] = c.outside ? splitCurve(c.x1, y1, c.x2, referredAxis - 4, 12) : [null, null];
@@ -976,7 +983,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                      {isFocus && options.arrowLabels && Math.abs(c.x1-c.x2) > modeWidth && modeRows.place(middle-modeWidth/2, middle+modeWidth/2, 1) >= 0 &&
                         <text x={middle} y={(writingAxis+referredAxis)/2} textAnchor="middle">{modeLabel}</text>}
                      {eventY && <path d={`M${c.x2} ${referredAxis+3}V${eventY-7}`} stroke="var(--gilt)" strokeDasharray="1 3" />}
-                     {nameRow >= 0 && <><path d={`M${c.x2} ${referredAxis}L${dx} ${offsets.names+nameRow*14-4}`} stroke={c.color} />
+                     {nameRow !== undefined && <><path d={`M${c.x2} ${referredAxis}L${dx} ${offsets.names+nameRow*14-4}`} stroke={c.color} />
                         <text x={dx} y={offsets.names+nameRow*14}>{nameLabel}</text></>}
                   </g>;
                })}
@@ -1035,9 +1042,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                            // An open span: a short bar fading out on its open side, not the whole axis (design n-1).
                            ? <rect key={b.key} className="main-axis-bar" data-fade={b.fade} x={b.x1} y={y - 2} width={b.x2 - b.x1} height={4} fill={`url(#${id}-fade-${b.fade})`} />
                            : <path key={b.key} className="main-axis-bar" d={`M${b.x1} ${y}H${b.x2}`} stroke="var(--gilt)" strokeWidth={4} />)}
-                        {layout.marks.map(m => <path key={m.key} d={`M${m.x} ${y - 5}v10`} stroke={m.color} strokeWidth={1.6} />)}
+                        {layout.marks.map((m, i) => <path key={i} d={`M${m.x} ${y - 5}v10`} stroke={m.color} strokeWidth={1.6} />)}
                         {layout.plates.map(p => {
-                           const ty = axisPlateY(axis, y, p.row), [a, b] = plateBox(p);
+                           const ty = axisPlateY(axis, y, p.row), [a, b] = p.box;
                            return <g key={p.key} className="main-axis-plate" data-axis={axis} data-year={p.year}>
                               <rect x={a} y={ty - 12} width={b - a} height={PLATE_HEIGHT} rx={3} fill="var(--bg-sunken)" stroke={p.color} />
                               <text className="main-axis-year" x={p.x} y={ty} textAnchor={p.anchor}

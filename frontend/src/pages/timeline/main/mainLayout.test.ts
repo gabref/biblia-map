@@ -6,7 +6,7 @@ import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
 import { addLit, axisPlateY, PLATE_HEIGHT, axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, type LaneItem, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
-   selectedAxisYears, splitCurve } from './mainLayout';
+   selectedAxisYears, splitCurve, type Plate } from './mainLayout';
 import { SELECTED_ROWS, SPAN_ENDS_PX } from '../../../timeline/scale/ticks';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -182,10 +182,19 @@ it('puts a chapter name on the side where it covers no other square, lit or not 
    const [dan, other] = store.chapters();
    const mark = { chapter: { ...dan, id: 'daniel-2', book: 27, chapter: 2 }, x: 300, row: 0, cell: 16 };
    const next = { chapter: { ...other, id: 'daniel-8', book: 27, chapter: 8 }, x: 320, row: 0, cell: 16 };
-   const [alone] = chapterLabels([{ mark, focus: true }], 236, 1128, 'en');
+   const [alone] = chapterLabels([mark], 236, 1128, 'en');
    expect(alone.anchor).toBe('start');
-   const [flipped] = chapterLabels([{ mark, focus: true }], 236, 1128, 'en', undefined, [mark, next]);
+   const [flipped] = chapterLabels([mark], 236, 1128, 'en', undefined, [mark, next]);
    expect(flipped.anchor).toBe('end');
+});
+it('leaves a chapter name on its side when the pin that sent it there goes (owner 2026-12-22: selecting moves nothing)', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const [one, two] = store.chapters().map((chapter, i) => ({ chapter, x: 300 + i * -20, row: 0, cell: 5 }));
+   const label = (lit: typeof one[], last?: ReturnType<typeof chapterLabels>) => chapterLabels(lit, 236, 1128, 'en', undefined, [], false, last).at(-1)!;
+   const both = chapterLabels([one, two], 236, 1128, 'en');
+   expect(both[1].anchor).toBe('end');
+   expect(label([two], both)).toEqual(both[1]);
+   expect(label([two]).anchor).toBe('start');
 });
 describe('selected years on the axes', () => {
    const words = { until: (date: string) => `until ${date}`, from: (date: string) => `from ${date}` };
@@ -259,6 +268,21 @@ describe('selected years on the axes', () => {
       expect(layout.marks.map(m => m.key)).toContain('y-538');
       expect(layout.labels.every(t => t.kind !== 'selected')).toBe(true);
    });
+   it('prints a year or a range of a pin and the focus once: in the pin’s place, with the focus’s look (owner 2026-12-22)', async () => {
+      const scale = mainScale(await readyStore('all', FIRST_FILES.main), null, widths);
+      const pin = { chapter: 'pin', color: 'var(--both)', weight: 600 }, focus = { chapter: 'focus', color: 'var(--select)', weight: 700 };
+      const years = (chapter: typeof pin) => [{ ...chapter, key: chapter.chapter, year: -1512 }, { ...chapter, key: chapter.chapter + '/r0', when: span(-606, -536) }];
+      const draw = (...items: Parameters<typeof layoutAxis>[0]['items'][number][]) => layoutAxis({ items, scale, locale: 'en', words,
+         ticks: [-1512, -570].map(year => ({ x: scale.x(year)!, year, label: String(1 - year), zone: 'main' as const, kind: 'selected' as const, anchor: 'middle' as const, row: 0 })) });
+      const alone = draw(...years(pin)), both = draw(...years(pin), ...years(focus));
+      expect(alone.plates.map(p => [p.text, p.color, p.weight])).toEqual([['1513', 'var(--both)', 600], ['607–537 B.C.E.', 'var(--both)', 600]]);
+      expect(both.plates).toEqual(alone.plates.map(p => ({ ...p, color: 'var(--select)', weight: 700 })));
+      // The focus's tick is drawn over the pin's.
+      expect(both.marks.filter(m => m.x === scale.x(-1512)).at(-1)!.color).toBe('var(--select)');
+      // A year that the pin gives up to its own range is still printed for the focus.
+      const given = draw({ ...pin, key: 'a', year: -570 }, { ...pin, key: 'b', when: span(-606, -536) }, { ...focus, key: 'c', year: -570 });
+      expect(given.plates.map(p => [p.text, p.color])).toEqual([['607–537 B.C.E.', 'var(--both)'], ['571', 'var(--select)']]);
+   });
    it('prints a span’s two ends only when both plates fit with a gap, and keeps 4px between plates in a row (code n-1, design n-2)', async () => {
       const store = await readyStore('all', FIRST_FILES.main);
       const scale = mainScale(store, [-1780, -1660], widths);
@@ -280,6 +304,13 @@ describe('selected years on the axes', () => {
          expect(a1 + PLATE_GAP <= b0 || b1 + PLATE_GAP <= a0).toBe(true);
       }
       expect(new Set(layout.plates.map(p => p.row)).size).toBeGreaterThan(1);
+      // The first year goes: the second stays in its row (owner 2026-12-22), unless a short screen no longer has it.
+      const second = (options: { last?: Plate[]; plateRows?: number }) => layoutAxis({ ticks: years.map(tick), scale, locale: 'en', words, ...options,
+         items: [{ ...base, key: 'pin', year: -1748 }] }).plates;
+      expect(layout.plates.find(p => p.year === -1748)!.row).toBe(1);
+      expect(second({ last: layout.plates })).toMatchObject([{ year: -1748, row: 1 }]);
+      expect(second({ last: layout.plates, plateRows: 1 })).toMatchObject([{ row: 0 }]);
+      expect(second({})).toMatchObject([{ row: 0 }]);
    });
    it('draws an open span as a short bar fading from its known end, and words it "until"/"from" everywhere (design n-1, n-5)', async () => {
       const store = await readyStore('all', FIRST_FILES.main);

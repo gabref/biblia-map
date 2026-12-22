@@ -70,6 +70,7 @@ function message(id, text = '') {
 }
 
 const count = n => n.toLocaleString('en');
+const rowCount = n => `${count(n)} ${n === 1 ? 'row' : 'rows'}`;
 // Search ignores case, accents and the kind of apostrophe.
 const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
 
@@ -209,12 +210,12 @@ function renderRows(append = false) {
    const visible = matches.slice(0, limit);
    if (append) rows.append(...visible.slice(rows.childElementCount).map(({ item, index }) => row(item, index)));
    else rows.replaceChildren(...visible.map(({ item, index }) => row(item, index)));
-   get('count').textContent = `${count(matches.length)} rows`;
+   get('count').textContent = rowCount(matches.length);
    const counts = list?.counts;
    get('list-note').textContent = counts
-      ? `${count(counts.entries)} distinct entries in this list · ${count(counts.todo)} rows still to research`
+      ? `${count(counts.entries)} distinct entries in this list · ${rowCount(counts.todo)} still to research`
       : '';
-   range.textContent = `${count(visible.length)} of ${count(matches.length)} rows shown`;
+   range.textContent = `${count(visible.length)} of ${rowCount(matches.length)} shown`;
    next.hidden = visible.length >= matches.length;
    get('empty').hidden = matches.length > 0;
    if (focused && !append) (document.getElementById(focused) ?? range).focus({ preventScroll: true });

@@ -195,6 +195,7 @@ test('appends rows across filtered results, keeps filters reachable and clears a
    await search.fill('person-2899');
    await page.getByLabel('Needs check only').check();
    await expect(rows).toHaveCount(1);
+   await expect(range).toHaveText('1 of 1 row shown');
    await expect(rows.first()).toContainText('Person 2899');
    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
    await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('checked');

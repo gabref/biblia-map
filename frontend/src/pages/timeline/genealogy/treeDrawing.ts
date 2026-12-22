@@ -550,10 +550,11 @@ export function drawTree(
    // Compressed names can otherwise read as one phrase on the same baseline.
    // Use a halo over a line only after trying the clear slots. The name's
    // collision box includes the line height, so its edges can touch a marker.
+   // A placed label (`self`) making room for its arrow may come 1px nearer a row, or stay on the one it shares.
    const pillGap = (b: Box): Box => ({ ...b, top: b.top + 1.5 / k, bottom: b.bottom - 1.5 / k });
-   const freeName = (b: Label, overLines: boolean, touchPills = false) => !names.some(b, 12 / k, other =>
-      overlaps(other, b, (b.stub && Math.abs(other.y - b.y) >= 14 / k ? 1 : 2) / k) ||
-      other.stub !== b.stub && Math.abs(other.y - b.y) < 9 / k) &&
+   const freeName = (b: Label, overLines: boolean, touchPills = false, self?: Label) => !names.some(b, 12 / k, other => other !== self &&
+      (overlaps(other, b, (b.stub && Math.abs(other.y - b.y) >= 14 / k ? 1 : 2) / k) ||
+      other.stub !== b.stub && Math.abs(other.y - b.y) < (self ? 8 : 9) / k && !(self && Math.abs(other.y - self.y) < 8 / k))) &&
       !markers.some(touchPills ? pillGap(b) : b, touchPills ? 0 : 1 / k) &&
       !fixed.hasSpanHitting(b) && (overLines || !lines.hasSpanHitting(b));
    // At whole-tree scale a name can be wider than a hundred lanes. The selection and the two ends of the line that
@@ -829,6 +830,9 @@ export function drawTree(
    }
    for (const n of first) placeName(n);
    const stubs: Stub[] = [];
+   // Lines that leave the box at a crowded edge. Labels need not avoid them, but an arrowhead must.
+   const leaving = new Bands<Span>();
+   const diagonal = (dx: number, dy: number) => dy < 0 ? dx < 0 ? '↖' : '↗' : dx < 0 ? '↙' : '↘';
 
    // A remote ancestor's dashed link to someone a nearer parent of theirs already reaches adds nothing at the
    // box's edge: Terah does not repeat the sons that Jacob's stub names. Only when that parent really descends from
@@ -889,9 +893,8 @@ export function drawTree(
       const arrowSlots = edgeGroup ? edgeSlots : spouseColumn ? columnSlots : flexible ? stubSlots :
          dy <= 0 ? branchSlots : dx ? childSlots : trunkChildSlots;
       const horizontal = marriage && (!dy || own && dx);
-      const diagonal = (rise: number) => rise < 0 ? dx < 0 ? '↖' : '↗' : dx < 0 ? '↙' : '↘';
       const arrow = horizontal ? dx < 0 ? '←' : '→' :
-         straight || !dx ? dy < 0 ? '↑' : '↓' : diagonal(dy);
+         straight || !dx ? dy < 0 ? '↑' : '↓' : diagonal(dx, dy);
       // Compare nearest edges, including both ends of a long group. Allow for
       // the SVG glyphs being slightly smaller than the padded collision box.
       const distance = (b: Box, d: Point) => Math.hypot(Math.max(0, b.left + 1 / k - d.x, d.x - b.right + 1 / k),
@@ -994,7 +997,7 @@ export function drawTree(
             // the same edge, allowing for the diagonal tip's extra ink on the right
             // of condensed text. Place the stem against that adjusted text anchor.
             if (tilt) {
-               b.name = text.slice(0, -1) + diagonal(offset || dy || rise);
+               b.name = text.slice(0, -1) + diagonal(dx, offset || dy || rise);
                if (b.textLength && b.anchor === 'end') b.x -= 0.5 / k;
             }
             const result = place(b, name);
@@ -1196,7 +1199,7 @@ export function drawTree(
          const placed = pill && pillPlacements.get(pill.p.id)!;
          const entry = placed && inBox(placed.box) && a.x === placed.entry.x ? placed.entry : undefined;
          const route = entry ? bends([a, entry]) : routes.get(link)!;
-         if (link.lit) protectRoute(route);
+         protectRoute(route, link.lit ? protectedLines : leaving);
          links.push({ ...link, id: `link/${links.length}`, dash: entry ? link.dash : directDash(link),
             d: path(route), routed: true, faint: !near || !!placed && !entry || undefined });
       }
@@ -1353,6 +1356,30 @@ export function drawTree(
       const start = point(a.x, y), end = point(b.x, y);
       const under: Span[] = [[a, turn, start, start], [turn, b, end, end]];
       if (betterTurn(under, route, a, b)) link.d = path(under);
+   }
+   // Settle the arrow of a spouse label beside its dot's row, on the side away from the partner, once every line is
+   // known. Up to half a row off, a level arrow points sideways past the dot: tilt it over or under. The head ends the
+   // text and reaches 5px above its middle or 4px below. Where that meets a line, or comes within 4px of the text on
+   // the next row, move the label up to 3px the other way. If nothing helps, or the partner lies the other way, leave
+   // the label as it was placed.
+   for (const stub of stubs) {
+      const { label, node, peer } = stub, dx = Math.sign(peer.x - node.x), offset = label.y - node.y;
+      const level = /[←→]$/.test(label.name), dy = level ? Math.sign(offset) : /[↖↗]$/.test(label.name) ? -1 : 1;
+      if (!dy || stub.link || stub.group || Math.abs(offset) >= 14 / k || level && dy * (peer.y - node.y) < 0 || /↑|↓/.test(label.name) ||
+         (dx < 0 ? label.left + 1 / k < node.x : label.right - 1 / k > node.x)) continue;
+      const bands = [lines, protectedLines, leaving], clear = bands.filter(band => !band.hasSpanHitting(label));
+      const x = label.right - (dx < 0 ? dy < 0 ? 7 : 9.5 : dy < 0 ? 0.5 : 2) / k;
+      for (const step of [0, 1, 2, 3]) {
+         const by = -dy * step / k, moved = { ...label, y: label.y + by, top: label.top + by, bottom: label.bottom + by };
+         const y = moved.y + (dy < 0 ? -4.6 : 3.8) / k, tip = { left: x, right: x, top: y, bottom: y };
+         if ([...bands, fixed].some(band => band.hasSpanHitting(tip, 1.75 / k)) ||
+            clear.length === 3 && names.some(tip, 6.5 / k, other => !!other.stub && other !== label) ||
+            step && (!freeName(moved, true, false, label) || clear.some(band => band.hasSpanHitting(moved, 0)))) continue;
+         stub.tip = point(stub.tip.x, stub.tip.y + by);
+         stub.d = path(bends([node, stub.tip]));
+         Object.assign(label, moved, { name: label.name.slice(0, -1) + diagonal(dx, dy) });
+         break;
+      }
    }
    // The highlighted line is painted over the others where they cross.
    links.sort((a, b) => Number(a.lit) - Number(b.lit));

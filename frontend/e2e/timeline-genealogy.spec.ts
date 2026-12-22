@@ -1016,6 +1016,52 @@ test('phone: upward spouse labels leave the incoming column clear at 80%', async
    }
 });
 
+test('phone: tilted spouse arrows pass their dot without touching a line', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 390, height: 844 });
+   await page.unroute('**/generated/timeline/**');
+   const canvas = page.locator('.gen-viewport');
+   // The head ends the text and reaches 4.6px above its middle, or 3.8px below it.
+   for (const [id, name, from, to, rise] of [
+      ['sarah', '= Zilpah ↗', 'rebekah', 'jacob', -4.6], ['ruth', '= Rachel ↘', 'rachel', 'benjamin', 3.8],
+   ] as const) {
+      await gotoReady(page, '/timeline/genealogy?sel=' + id + '&lang=en');
+      await expect(canvas).not.toHaveAttribute('data-settling');
+      const label = canvas.locator('.gen-stub text', { hasText: name });
+      await expect(label).toBeVisible();
+      const tip = await label.evaluate((el, rise) => {
+         const box = el.getBoundingClientRect();
+         return { x: box.right - 1, y: (box.top + box.bottom) / 2 + rise };
+      }, rise);
+      const path = canvas.locator(`path.gen-link[data-from="${from}"][data-to="${to}"]:not([data-preview-link])`);
+      const distance = await path.evaluate((el, tip) => {
+         const line = el as SVGGeometryElement, m = line.getScreenCTM()!;
+         let near = Infinity;
+         for (let at = 0, length = line.getTotalLength(); at < length; at += 0.5) {
+            const { x, y } = line.getPointAtLength(at).matrixTransform(m);
+            near = Math.min(near, Math.hypot(x - tip.x, y - tip.y));
+         }
+         return near;
+      }, tip);
+      expect(distance, id).toBeGreaterThan(1.5);
+   }
+});
+
+test('desktop: David’s arrow keeps clear of the group of children under Bath-sheba', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   const canvas = page.locator('.gen-viewport');
+   for (const width of [827, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoReady(page, '/timeline/genealogy?sel=bath-sheba&lang=it');
+      await page.getByRole('button', { name: 'Riduci', exact: true }).click();
+      await expect(canvas).not.toHaveAttribute('data-settling');
+      const spouse = await canvas.locator('.gen-stub text', { hasText: '= Davide ↙' }).evaluate(el => el.getBoundingClientRect().bottom);
+      const children = await canvas.locator('.gen-stub text', { hasText: '↓ Salomone,' }).evaluate(el => el.getBoundingClientRect().top);
+      expect(children - spouse).toBeGreaterThanOrEqual(3.5);
+   }
+});
+
 test('phone: Leah keeps her spouse label at Esau’s edge in Italian', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await page.setViewportSize({ width: 390, height: 844 });

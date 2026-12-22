@@ -5,7 +5,7 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisPlateY, PLATE_HEIGHT, axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { addLit, axisPlateY, PLATE_HEIGHT, axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, type LaneItem, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve } from './mainLayout';
 import { SELECTED_ROWS, SPAN_ENDS_PX } from '../../../timeline/scale/ticks';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
@@ -47,12 +47,70 @@ it('draws curves only from a drawn chapter, except a lit one (focus or pin), and
 });
 it('orders a family top to bottom and leaves unknown edges open', async () => {
    const store = await readyStore('all', FIRST_FILES.main);
-   const rows = packPeople(store.people(), mainScale(store, null, widths), { hot: new Set(), maxRows: 6 });
+   const rows = packPeople(store.people(), mainScale(store, null, widths), { maxRows: 6 });
    expect(rows.find(r => r.person.id === 'abraham')!.row).toBeLessThan(rows.find(r => r.person.id === 'isaac')!.row);
    expect(rows.find(r => r.person.id === 'jeremiah')).toMatchObject({ bornKnown: false, diedKnown: true });
-   const compact = packPeople(store.people(), mainScale(store, null, widths), { hot: new Set(['jeremiah']), maxRows: 3, compact: true });
+   const compact = packPeople(store.people(), mainScale(store, null, widths), { maxRows: 3, compact: true });
    expect(compact.every(row => row.row < 3)).toBe(true);
-   expect(compact.find(r => r.person.id === 'jeremiah')?.row).toBe(0);
+   // A selected person used to be packed first (row 0); they now stay in their row, with everyone else (owner 2026-12-22).
+   expect(addLit(compact, compact.filter(r => r.person.id === 'jeremiah'), 3, -0.87, 90)).toEqual(compact);
+});
+describe('what the selection lights in a lane (owner 2026-12-22: selecting moves nothing)', () => {
+   /** A mark at `x` with a name of `width` px after it. */
+   const item = (id: string, x: number, width: number, row = 0, label = true): LaneItem =>
+      ({ id, lane: 'events', name: id, x1: x, x2: x, left: x - 5, right: label ? x + width + 10 : x + 5, nameX: x + 8, row, label });
+   const light = (rest: LaneItem[], lit: LaneItem[], last?: LaneItem[]) => addLit(rest, lit, 2, -1.5, 90, last);
+   const rows = (drawn: readonly LaneItem[]) => Object.fromEntries(drawn.map(d => [ d.id, d.row ]));
+   it('changes nothing for an entry whose name is there', () => {
+      const rest = [ item('a', 100, 60), item('b', 300, 60, 1) ];
+      expect(light(rest, [ item('b', 300, 60) ])).toEqual(rest);
+   });
+   it('puts an entry without a place on the line of the lane’s name, which is free at rest', () => {
+      const rest = [ item('a', 200, 60), item('b', 200, 60, 1) ];
+      expect(rows(light(rest, [ item('new', 210, 60) ]))).toEqual({ a: 0, b: 1, new: -1.5 });
+   });
+   it('names a mark that has no name where the mark is, and hides only what the name covers', () => {
+      const rest = [ item('mark', 200, 0, 1, false), item('covered', 230, 60, 1), item('clear', 400, 60, 1), item('above', 200, 60) ];
+      const drawn = light(rest, [ item('mark', 200, 60) ]);
+      expect(rows(drawn)).toEqual({ mark: 1, clear: 1, above: 0 });
+      expect(drawn.find(d => d.id === 'mark')!.label).toBe(true);
+   });
+   it('takes the row where it hides the fewest when the name’s line is not free there', () => {
+      // At x = 60 the lane's own name is in the way (free from 90).
+      const rest = [ item('a', 50, 20), item('b', 80, 20), item('c', 60, 60, 1) ];
+      expect(rows(light(rest, [ item('new', 60, 60) ]))).toEqual({ a: 0, b: 0, new: 1 });
+   });
+   it('never hides another lit entry, and an entry never depends on the ones after it', () => {
+      const rest = [ item('a', 200, 60), item('b', 200, 60, 1) ], lit = [ item('one', 210, 60), item('b', 200, 60), item('two', 215, 60), item('three', 220, 60) ];
+      // The name's line, then the row of `a`; `b` is lit, so the third has no place left.
+      expect(rows(light(rest, lit))).toEqual({ b: 1, one: -1.5, two: 0 });
+      for (let i = 1; i < lit.length; i++) {
+         const first = light(rest, lit.slice(0, i)), all = light(rest, lit);
+         for (const { id } of lit.slice(0, i)) expect(all.find(d => d.id === id)).toEqual(first.find(d => d.id === id));
+      }
+   });
+   it('leaves an entry that stays lit where it was, whatever is selected or let go', () => {
+      const rest = [ item('a', 200, 60), item('b', 200, 60, 1) ], one = item('one', 210, 60), two = item('two', 215, 60);
+      const drawn = light(rest, [ one, two ]);
+      expect(rows(drawn)).toEqual({ one: -1.5, two: 0, b: 1 });
+      // The first pin goes: the line of the lane's name is free again, and `two` does not jump to it.
+      expect(rows(light(rest, [ two ], drawn))).toEqual({ two: 0, b: 1 });
+      expect(rows(light(rest, [ two ]))).toEqual({ two: -1.5, a: 0, b: 1 });
+      // A pick from a list comes first (it always has to be seen), and `one` still does not make room for it.
+      expect(rows(light(rest, [ two, one ], light(rest, [ one ])))).toEqual({ one: -1.5, two: 0, b: 1 });
+      // `a` was hidden under `two`: lit in its turn it takes another row, and `two` stays; so does `a` when `two` goes.
+      const a = item('a', 200, 60), under = light(rest, [ a, one, two ], drawn);
+      expect(rows(under)).toEqual({ a: 1, one: -1.5, two: 0 });
+      expect(rows(light(rest, [ a, one ], under))).toEqual({ a: 1, one: -1.5 });
+      expect(light(rest, [], under)).toEqual(rest);
+   });
+   it('keeps the bar of a life that reaches past the lane’s name, with the person’s name after it', () => {
+      const life = { ...item('life', 40, 0), lane: 'people' as const, name: 'Methuselah', x2: 300, left: 40, right: 300, nameX: 40 };
+      const [ drawn ] = light([], [ life ]);
+      expect(drawn).toMatchObject({ row: -1.5, x1: 40, x2: 300, nameX: 90 });
+      // One that ends before the free part of the line takes a row instead.
+      expect(light([], [ { ...life, x2: 70, right: 110 } ])[0]).toMatchObject({ row: 0, nameX: 40 });
+   });
 });
 it('matches only explicit targets, dates and future fulfilments', async () => {
    const store = await readyStore('all', FIRST_FILES.main);
@@ -183,8 +241,8 @@ describe('selected years on the axes', () => {
       const x = (y: number) => scale.x(y)!;
       const tick = (year: number, label: string) => ({ x: x(year), year, label, zone: 'main' as const, kind: 'selected' as const, anchor: 'middle' as const, row: 0 });
       const base = { color: 'var(--select)', weight: 700 };
-      // Jeremiah 25 in the full view: 607–537 and 539 of the same chapter, 625 of another.
-      const items = [{ ...base, key: 's', chapter: 'jer', when: span(-606, -536) }, { ...base, key: '539', chapter: 'jer', year: -538 },
+      // Jeremiah 25 in the full view: 539 and 607–537 of the same chapter (its single years come first), 625 of another.
+      const items = [{ ...base, key: '539', chapter: 'jer', year: -538 }, { ...base, key: 's', chapter: 'jer', when: span(-606, -536) },
          { ...base, key: '625', chapter: 'other', year: -624 }];
       const ticks = [tick(-624, '625'), tick(-538, '539'), { x: x(-599), year: -599, label: '600', zone: 'main' as const, kind: 'round' as const, anchor: 'middle' as const }];
       const layout = layoutAxis({ ticks, items, scale, locale: 'en', words });
@@ -233,37 +291,38 @@ describe('selected years on the axes', () => {
       expect(layout.bars).toEqual([expect.objectContaining({ fade: 'left', x2: scale.x(-538) })]);
       expect(layout.bars[0].x2 - layout.bars[0].x1).toBeLessThanOrEqual(OPEN_BAR_PX);
    });
-   it('hands the B.C.E. era to the next label when a plate covers the one that carried it', () => {
-      const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const });
-      const ticks = [tick(100, -649, '650 B.C.E.'), tick(200, -599, '600'), tick(300, -549, '550')];
-      const era = (labels: ReturnType<typeof backdropLabels>, boxes: Array<[number, number]>) =>
-         placeEra(labels, { every: false, locale: 'en', boxes, ce: [] }).map(t => t.label);
-      expect(era(backdropLabels(ticks, [[80, 130]], new Set()), [[80, 130]])).toEqual(['', '600 B.C.E.', '550']);
-      expect(era(backdropLabels(ticks, [], new Set()), [])).toEqual(['650 B.C.E.', '600', '550']);
+   it('names B.C.E. on the plate that covers the label that named it; no other label changes', async () => {
+      const store = await readyStore('all', FIRST_FILES.main), scale = mainScale(store, [-700, -500], widths);
+      const tick = (year: number, label: string) => ({ x: scale.x(year)!, year, label, zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const });
+      const rest = [tick(-649, '650 B.C.E.'), tick(-599, '600'), tick(-549, '550')];
+      const lit = (year: number, label: string) => {
+         const { plates, labels } = layoutAxis({ rest, ticks: [{ ...tick(year, label), kind: 'selected' }], scale, locale: 'en', words,
+            items: [{ key: 'a', chapter: 'x', color: 'var(--select)', weight: 700, year }] });
+         return [plates.map(p => p.text), labels.map(t => t.label)];
+      };
+      expect(lit(-647, '648')).toEqual([['648 B.C.E.'], ['', '600', '550']]);
+      expect(lit(-597, '598')).toEqual([['598'], ['650 B.C.E.', '', '550']]);
       // A round label on a span's end year gives way to the span.
-      expect(era(backdropLabels(ticks, [], new Set([-599])), [])).toEqual(['650 B.C.E.', '', '550']);
+      expect(backdropLabels(rest, [], new Set([-599])).map(t => t.label)).toEqual(['650 B.C.E.', '', '550']);
    });
    it('labels a minor tick with a fill year without replacing its mark, and marks fill ticks explicitly (review n-5)', () => {
       const minor = { x: 200, year: -599, label: '', zone: 'main' as const, minor: true };
       const labelled = { x: 100, year: -699, label: '700 B.C.E.', zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const };
-      const out = placeFill([labelled, minor], [{ year: -599, x: 200, label: '600', kind: 'round' }, { year: -699, x: 100, label: '700', kind: 'round' }],
-         { boxes: [], skip: new Set() });
+      const out = placeFill([labelled, minor], [{ year: -599, x: 200, label: '600', kind: 'round' }, { year: -699, x: 100, label: '700', kind: 'round' }]);
       expect(out).toHaveLength(2);
       expect(out[1]).toMatchObject({ year: -599, label: '600', minor: true, fill: true });
       // A year that already has its label keeps it, and is no fill tick.
       expect(out[0]).toEqual(labelled);
-      // Not on a selected year or a span's end, not under a row-0 plate.
-      expect(placeFill([minor], [{ year: -599, x: 200, label: '600', kind: 'round' }], { boxes: [], skip: new Set([-599]) })[0].label).toBe('');
-      expect(placeFill([minor], [{ year: -599, x: 200, label: '600', kind: 'round' }], { boxes: [[190, 230]], skip: new Set() })[0].label).toBe('');
+      // Not on a selected year or a span's end, not under a row-0 plate: the label goes, the tick stays.
+      expect(backdropLabels(out, [], new Set([-599]))[1]).toMatchObject({ year: -599, label: '', minor: true });
+      expect(backdropLabels(out, [[190, 230]], new Set())[1]).toMatchObject({ year: -599, label: '', minor: true });
    });
    it('puts the era on the B.C.E. labels next to the change of era, not only on the first (design r4-1)', () => {
       const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const });
       const ticks = [tick(100, -999, '1000 B.C.E.'), tick(400, -499, '500'), tick(740, -49, '50'), tick(800, -9, '10'), tick(900, 20, '20 C.E.')];
-      const labels = (every: boolean, ce = [900]) => placeEra(ticks, { every, locale: 'en', boxes: [], ce }).map(t => t.label);
+      const labels = (every: boolean, ce = [900]) => placeEra(ticks, { every, locale: 'en', ce }).map(t => t.label);
       expect(labels(false)).toEqual(['1000 B.C.E.', '500', '50 B.C.E.', '10 B.C.E.', '20 C.E.']);
-      // A plate is not the era's carrier: the first plain label still names it.
-      expect(placeEra(ticks, { every: false, locale: 'en', boxes: [[20, 60]], ce: [900] })[0].label).toBe('1000 B.C.E.');
-      // Scroll mode: again ERA_EVERY_PX past the last one. The C.E. label counts on its own (`ce` adds the plates):
+      // Scroll mode: again ERA_EVERY_PX past the last one. The C.E. label counts on its own, without `ce`:
       // 10, the last B.C.E. label before it, names its era.
       expect(labels(true, [])).toEqual(['1000 B.C.E.', '500 B.C.E.', '50 B.C.E.', '10 B.C.E.', '20 C.E.']);
    });

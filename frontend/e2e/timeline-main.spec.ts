@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { year } from '../src/timeline/__fixtures__/all/core';
 import { events } from '../src/timeline/__fixtures__/all/events';
 import { gotoReady, isMobileProject } from './support';
@@ -140,6 +140,86 @@ test(`desktop: ${name} hovered for 1.5 s opens no card and does not move (no fli
 });
 }
 
+/**
+ * The chart on the page (and how far the page is scrolled), and where each mark, name, year and lane is in it. What a
+ * highlight adds is not: years on plates and the names of lit chapters (in `over`), and the people and events on the line of
+ * a lane's name, which is free at rest. Era names are left out too: the year line under the pointer hides those it covers.
+ */
+function chartPlaces(page: Page) {
+   return page.locator('.main-drawing > svg').first().evaluate(svg => {
+      type Box = [ left: number, top: number, right: number, bottom: number ];
+      const box = (el: Element): Box => {
+         const r = el.getBoundingClientRect();
+         return [ r.left + scrollX, r.top + scrollY, r.right + scrollX, r.bottom + scrollY ];
+      };
+      const at = (el: Element, ...names: string[]) => names.map(name => Math.round(Number(el.getAttribute(name)) * 10) / 10).join(' ');
+      const places: Record<string, { at: string; box: Box }> = {};
+      const add = (key: string, el: Element, ...names: string[]) => { places[key] = { at: at(el, ...names), box: box(el) }; };
+      const lanes = [ ...svg.querySelectorAll('.main-pill') ].map(box);
+      const beside = (el: Element) => lanes.some(lane => Math.abs(box(el)[3] - lane[3]) < 6);
+      for (const el of svg.querySelectorAll('[data-main-pinch-marks] > [data-chapter]')) add('chapter ' + el.getAttribute('data-chapter'), el.querySelector('rect')!, 'x', 'y', 'width');
+      for (const el of svg.querySelectorAll('[data-event]')) if (!beside(el)) add('event ' + el.getAttribute('data-event'), el.querySelector('rect')!, 'x', 'y');
+      for (const el of svg.querySelectorAll('.main-hit text')) if (!beside(el)) add(`name ${el.textContent} ${at(el, 'x')}`, el, 'y');
+      for (const el of svg.querySelectorAll('.main-pill, .main-book-label')) add(`name ${el.textContent} ${at(el, 'x')}`, el, 'y');
+      for (const el of svg.querySelectorAll('.main-tick')) add(`year ${/\d+/.exec(el.textContent)?.[0]} ${at(el, 'x')}`, el, 'y');
+      return { chart: [ ...box(svg), scrollY ].map(Math.round), places, over: [ ...svg.querySelectorAll('.main-axis-plate rect, rect:has(+ .main-chapter-label)') ].map(box) };
+   });
+}
+/** What is not where it was: moved, or gone with nothing new over its place. */
+function displaced(before: Awaited<ReturnType<typeof chartPlaces>>, now: typeof before): string[] {
+   const over = [ ...now.over, ...Object.entries(now.places).filter(([ key ]) => !(key in before.places)).map(([ , place ]) => place.box) ];
+   const covered = (b: number[]) => over.some(a => a[0] < b[2] + 9 && a[2] > b[0] - 9 && a[1] < b[3] + 9 && a[3] > b[1] - 9);
+   return Object.entries(before.places).flatMap(([ key, { at, box } ]) => {
+      const place = now.places[key];
+      return place ? place.at === at ? [] : [ `${key}: ${at} -> ${place.at}` ] : covered(box) ? [] : [ `${key}: gone` ];
+   });
+}
+test('selecting an event, a person or a chapter moves nothing on the chart (owner 2026-12-22)', async ({ page }, testInfo) => {
+   test.setTimeout(60_000);
+   const phone = isMobileProject(testInfo);
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline');
+   await page.evaluate(() => document.fonts.ready);
+   const drawing = page.locator('.main-drawing > svg').first();
+   // Let the opening reveal (a smooth scroll to the selected chapter) finish first.
+   await expect.poll(async () => { const { chart } = await chartPlaces(page); await page.waitForTimeout(150); return String(chart) === String((await chartPlaces(page)).chart); }).toBe(true);
+   const before = await chartPlaces(page);
+   expect(Object.keys(before.places).length).toBeGreaterThan(100);
+   /** Clicks or taps the middle of a mark; gives the chart's box as it was then (a phone may have to scroll to the mark). */
+   const press = async (mark: ReturnType<Page['locator']>) => {
+      await mark.scrollIntoViewIfNeeded();
+      const { chart } = await chartPlaces(page), box = (await mark.boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+      await (phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+      return chart;
+   };
+   const names = [ drawing.locator('.main-hit[data-event] text'), drawing.locator('.main-hit:not([data-event]) > text:not([data-group-band])') ];
+   for (const list of names) for (const share of phone ? [ 0.3, 0.7 ] : [ 0.2, 0.5, 0.8 ]) {
+      const mark = list.nth(Math.floor(await list.count() * share)), name = (await mark.textContent())!, chart = await press(mark);
+      // Who speaks of it is under the chart: it comes and goes without moving the chart.
+      await expect(page.locator('.main-who')).toContainText(name);
+      const now = await chartPlaces(page);
+      expect(now.chart, name).toEqual(chart);
+      expect(displaced(before, now), name).toEqual([]);
+      if (phone) {
+         await page.keyboard.press('Escape');
+         await expect(page.getByRole('dialog')).toHaveCount(0);
+      }
+   }
+   for (const id of phone ? [] : [ '1-samuel-2', 'ezekiel-31', 'matthew-5' ]) {
+      const chart = await press(drawing.locator(`[data-main-pinch-marks] > [data-chapter="${id}"] > rect`).first());
+      await expect(page).toHaveURL(url => (url.searchParams.get('pin') ?? '').split(',').includes(id));
+      await expect(page.locator('.main-pins')).toBeVisible();
+      const now = await chartPlaces(page);
+      expect(now.chart, id).toEqual(chart);
+      // The chapter chosen on opening is not lit any more: the years and names it covered are back.
+      expect(displaced(before, now), id).toEqual([]);
+   }
+   await page.locator('.main-who').getByRole('button', { name: 'Remove', exact: true }).click();
+   await expect(page.locator('.main-who')).toHaveCount(0);
+   // With the chapter of the opening still the lit one, everything is back where and as it was.
+   const at = (places: typeof before.places) => Object.entries(places).map(([ key, place ]) => `${key}: ${place.at}`).sort();
+   if (phone) expect(at((await chartPlaces(page)).places)).toEqual(at(before.places));
+});
 for (const lang of [ 'en', 'it' ]) test(`the chart stays where it is whatever the chapter above it needs (${lang}, owner 2026-12-22)`, async ({ page }, testInfo) => {
    test.setTimeout(60_000);
    const phone = isMobileProject(testInfo);

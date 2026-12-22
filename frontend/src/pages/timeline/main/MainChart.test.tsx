@@ -348,14 +348,19 @@ it('names a focused landing under the axis when only the event diamond fits', as
    const { container } = await renderChart({ focus: 'jeremiah-52', pins: ['other-pinned'],
       target: { kind: 'event', id: 'later-0' }, window: [-650, -570] }, store => {
       const event = store.events().find(e => e.id === 'fall-of-jerusalem')!;
-      const blockers = Array.from({ length: 6 }, (_, i) => ({ ...event, id: 'later-' + i,
+      const blockers = Array.from({ length: 7 }, (_, i) => ({ ...event, id: 'later-' + i,
          title: { en: 'Another long event label', it: 'Altro evento' }, when: year(i === 0 ? -602 : -607) }));
       const chapter = store.chapters().find(ch => ch.id === 'jeremiah-52')!;
       const ref = chapter.refersTo![0];
-      // The selected event starts to the right. Five pinned labels fill the other rows.
-      vi.spyOn(store, 'chapters').mockReturnValue([{ ...chapter, refersTo: [ref] },
-         { ...chapter, id: 'other-pinned', refersTo: blockers.map(e => ({ ...ref, target: 'event', event: e.id, prophecy: 'seventy-years' })) }]);
+      // The selected event starts to the right. The pinned labels fill the other rows and the line of the lane's name.
+      const pinned = { ...chapter, id: 'other-pinned', refersTo: blockers.map(e => ({ ...ref, target: 'event' as const, event: e.id, prophecy: 'seventy-years' })) };
+      vi.spyOn(store, 'chapters').mockReturnValue([{ ...chapter, refersTo: [ref] }, pinned]);
       vi.spyOn(store, 'events').mockReturnValue([...blockers, event]);
+      const get = store.get.bind(store);
+      vi.spyOn(store, 'get').mockImplementation(id => {
+         const row = blockers.find(e => e.id === id);
+         return row ? { kind: 'event', row } : id === pinned.id ? { kind: 'chapter', row: pinned } : get(id);
+      });
    });
    expect(container.querySelector('.main-drawing')).toHaveTextContent('Fall of Jerusalem');
    const label = screen.getByText('Fall of Jerusalem');
@@ -780,12 +785,15 @@ it('labels exact selected years (601 stays 601) and busy years as the zoom gives
    }
 });
 it('draws gridlines at the round labelled years of the referred axis, the today line, the gap’s years and a dashed future axis', async () => {
-   const { container } = await renderChart();
-   const referred = [...container.querySelectorAll('[data-window-track] .main-tick')].filter(el => el.getAttribute('y') === String(430 - 6));
-   const grid = [...container.querySelectorAll('.main-grid')];
-   expect(grid.length).toBeGreaterThan(5);
+   const lines = (container: HTMLElement) => [...container.querySelectorAll('.main-grid')].map(line => line.getAttribute('d')!);
+   const rest = (await renderChart({ focus: 'none' })).container;
+   const referred = [...rest.querySelectorAll('[data-window-track] .main-tick')].filter(el => el.getAttribute('y') === String(430 - 6));
+   expect(lines(rest).length).toBeGreaterThan(5);
    const xs = new Set(referred.map(el => el.getAttribute('x')));
-   for (const line of grid) expect(xs.has(/^M([\d.]+)/.exec(line.getAttribute('d')!)![1])).toBe(true);
+   for (const line of lines(rest)) expect(xs.has(/^M([\d.]+)/.exec(line)![1])).toBe(true);
+   const { container } = await renderChart();
+   // A chapter's years on plates cover some of those labels; the lines stay (owner 2026-12-22).
+   expect(lines(container)).toEqual(lines(rest));
    expect(container.querySelector('.main-today path')).toHaveAttribute('stroke', 'var(--select)');
    expect(container.querySelector('.main-today')).toHaveTextContent('Today');
    expect(container.querySelector('.main-gap-years')).toHaveTextContent('1,770years');

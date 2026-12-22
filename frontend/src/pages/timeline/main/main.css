@@ -71,9 +71,10 @@
 /* ---------- Phones and tablets (design 5.8): rendered narrow under 900px ---------- */
 /* Compact chapter strip: title, date and review mark, with previous / next at the right. */
 .main-chapter-header[data-compact] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1); align-items: start; min-height: 4.8rem; }
-/* One height for every chapter (owner 2026-12-22): the name and two lines of dates; three lines on small phones, one on tablets. */
-@media (width < 384px) { .main-chapter-header[data-compact] { min-height: 6.6rem; } }
-@media (width >= 640px) { .main-chapter-header[data-compact] { min-height: 3.65rem; } }
+/* One height for every chapter (owner 2026-12-22): the name and two lines of dates; three lines on small phones, one on tablets.
+   In em, so that a reader's larger font counts as a smaller screen: its lines wrap as early. */
+@media (width < 24em) { .main-chapter-header[data-compact] { min-height: 6.6rem; } }
+@media (width >= 40em) { .main-chapter-header[data-compact] { min-height: 3.65rem; } }
 .main-chapter-header[data-compact] .main-chapter-heading { min-height: 0; padding-inline-start: 6px; }
 .main-chapter-header[data-compact] .main-chapter-heading > strong { font-size: min(var(--text-xl), 5.6vw); }
 .main-chapter-written { display: block; color: var(--ink-2); font-size: var(--text-sm); line-height: 1.3; }

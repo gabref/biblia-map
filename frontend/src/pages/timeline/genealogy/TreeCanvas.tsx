@@ -211,7 +211,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const textOf = (label: Label, fontSize: number, content: React.ReactNode = label.name): React.ReactNode => <>
       <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central" fontSize={fontSize}
          textLength={label.textLength} lengthAdjust="spacingAndGlyphs" strokeWidth={3 / k}>{content}</text>
-      {label.note && textOf(label.note, stubFont, ' ' + label.note.name)}
+      {label.note && textOf(label.note, Math.min(fontSize, stubFont), ' ' + label.note.name)}
    </>;
    // Keep the focused marker at tabindex -1 until focus moves here. Removing tabindex first blurs it to the body.
    // Return to the same visible marker after the burst unless the user has moved focus elsewhere.

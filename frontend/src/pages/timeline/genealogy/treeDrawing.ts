@@ -122,7 +122,7 @@ export function drawTree(
    const mobileType = phone && k > 0.2;
    const font = mobileType ? (k < 0.75 ? 11 : 12) / k : Math.max(12, 8.5 / k);
    // Narrow mouse views also need readable stubs to replace lines that would cross dots at reading scales. The line
-   // that tells a person from a namesake has this size too, at every zoom.
+   // that tells a person from a namesake has this size too, but never more than the name above it.
    const stubFont = 11 / (phone ? k : Math.min(1, k));
    const manySpouses = target.person.spouses.length > 2;
    const tight = phone && reading && k < 1;
@@ -1478,8 +1478,8 @@ export function drawTree(
    // relatives outside the box first, then other people, the highlighted line and the selection. Everything is drawn by
    // now and stays as it is. The longer name takes the place of the short one or goes close to the dot, on either side;
    // else its brackets go on a line of their own, 2px under the short name or over it. Both keep clear of everything and
-   // cross no line that the short name does not cross already. Where nothing fits the short name stays. (Who gives way
-   // does not depend on how the tree is panned. A stub for several people never does.)
+   // cross no line that the short name does not cross already. Where nothing fits the short name stays, and the next of
+   // the two tries. (The order does not depend on how the tree is panned. A stub for several people never gives way.)
    for (const one of drawn.sort((a, b) => a.rank - b.rank || byImportance(b.n, a.n))) {
       const { n, node, rank, label, text } = one, { left, right, y, bottom, anchor, stub } = label, full = nameInTree(layout, n, locale);
       if (rank < -1 || full === text || !drawn.some(other => other.n !== n && other.text === text)) continue;
@@ -1492,13 +1492,14 @@ export function drawTree(
          const b = labelBox(full, x, y, x < n.x ? 'end' : 'start', n.lit);
          if (!place && !stub && !label.leader && free(b, n) && ownsName(n, b)) place = { textLength: undefined, ...b };
       }
-      const rest = labelBox(full.slice(text.length + 1), 0, 0, 'start', n.lit, stubFont, stub);
+      const rest = labelBox(full.slice(text.length + 1), 0, 0, 'start', n.lit, stub ? stubFont : Math.min(font, stubFont), stub);
       for (const lead of [1, 1.2, -1, -1.2]) for (let i = 0; i < 40 && !place; i++) {
          const note = { ...moveLabel(rest, (anchor === 'end' ? right - rest.right : left) + (i % 2 ? i : -i) * 2 / k,
             y + lead * (bottom - y + rest.bottom + 1.2 / k), 'start'), stub };
          const near = nameDistance(note, node);
-         // Nearer the person's dot than any other.
-         if (free(note) && !someDot(note, near, other => nameDistance(note, other) < near)) place = { note };
+         // Under the middle of the name, not beside it, and nearer the person's dot than any other.
+         if (note.left * 2 < left + right && note.right * 2 > left + right && free(note) &&
+            !someDot(note, near, other => nameDistance(note, other) < near)) place = { note };
       }
       if (place) one.text = '';
       Object.assign(label, place);

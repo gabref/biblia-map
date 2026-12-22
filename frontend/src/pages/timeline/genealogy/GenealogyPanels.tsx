@@ -118,7 +118,7 @@ export function usePersonChoices(people: People): PersonChoice[] {
       const choices = named.map(({ p, label }) => {
          if (shared(label)) {
             const hint = p.born || p.died ? formatDated({ from: p.born, to: p.died }, locale) :
-               kinHints(p, people, locale, other => txt(other.name, locale))[0]?.[1] ??
+               kinHints(p, people, locale, other => txt(other.name, locale)).find(([rank]) => rank < 4)?.[1] ??
                (p.roles[0] ? t(`timeline.personRole.${p.roles[0]}`) : p.refs[0] ? verseRangeLabel(p.refs[0], locale) : '');
             if (hint) label += ' · ' + hint;
          }

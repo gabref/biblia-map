@@ -816,6 +816,22 @@ it('tells apart people the search finds with the same name and passage, and keep
    expect(scrolled).toHaveBeenCalledWith({ block: 'nearest' });
 });
 
+it('tells two Marys apart in the search as in the tree: by the husband, not by a probable father', async () => {
+   const [father, husband] = people.people;
+   const base = { ...father, name: { en: 'Mary' }, sex: 'female' as const, parents: [], ancestors: [], children: [], descendants: [], spouses: [],
+      born: undefined, died: undefined, importance: 'minor' as const };
+   const link = { person: father.id, kind: 'blood' as const, confidence: 'low' as const, label: { en: 'probable father' } };
+   const two = [{ ...base, id: 'mary-a', parents: [link], spouses: [husband.id] }, { ...base, id: 'mary-b', roles: [] }];
+   mockTimelineFetch({ override: { 'all/people-minor.json': { people: two } } });
+   renderView('sel=paul');
+   const search = await screen.findByRole('combobox', { name: 'Find a person' });
+   search.focus();
+   fireEvent.change(search, { target: { value: 'mary' } });
+   const labels = within(screen.getByRole('listbox', { name: 'Find a person' })).getAllByRole('option').map(o => o.textContent);
+   expect(labels).toContain('Mary · wife of ' + husband.name.en);
+   expect(labels.join()).not.toContain('daughter of');
+});
+
 it('keys every mark the tree draws, each with a drawn sample (review #4), and says a row is a step (review #6)', async () => {
    mockTimelineFetch();
    renderView('sel=paul');
@@ -886,4 +902,32 @@ it.each([
       cleanup();
       setLocale('en');
    }
+});
+
+it('says in tooltips, labels and the table which of two Adams it is, and draws it', () => {
+   const target = stubNode('Abel', 1, 500, 3), near = { ...stubNode('Adam', 1, 500, 0), lit: false };
+   const far = { ...stubNode('Adam', 12, 1800, 0), id: 'father', lit: false };
+   const names = new Map([['Adam', 'Adam (son of Enosh)'], ['father', 'Adam (the first man)']]);
+   const { container } = render(<TreeCanvas layout={{ width: 2400, height: 300, colW: 104, rowH: 28, nodes: [target, near, far], names,
+      links: [{ from: 'father', to: 'Abel', kind: 'blood', via: 'parent', hiddenCount: 0, dash: 'none', lit: false }],
+      pills: [], runs: [], spouses: [] }} selected="Abel" name="Abel" summary="Parents" select={vi.fn()} toggleRun={vi.fn()} />);
+   const stub = container.querySelector('.gen-stub')!;
+   expect(stub).toHaveAttribute('aria-label', 'Father of Abel: Adam (the first man)');
+   expect([...stub.querySelectorAll('text')].map(text => text.textContent).join('')).toMatch(/Adam \(the first man\)$/);
+   expect(container.querySelector('[data-person="Adam"] title')?.textContent).toBe('Adam (son of Enosh)');
+   fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
+   expect(screen.getByRole('table')).toHaveTextContent('Adam (the first man)');
+});
+
+it('draws the line that tells two Adams apart no larger than their name when zoomed out', () => {
+   // The name on the left leaves the first Adam no room for one long line.
+   const nodes = [stubNode('Abel', 1, 500, 3), ...[['Mahalalel', 410], ['Adam', 500], ['Adam', 590]].map(([name, x], i) =>
+      ({ ...stubNode(String(name), i, Number(x), 0), id: `${name} ${i}`, lit: false }))];
+   const names = new Map([['Adam 1', 'Adam (son of Enosh)'], ['Adam 2', 'Adam (the first man)']]);
+   const { container } = render(<TreeCanvas layout={{ width: 2400, height: 300, colW: 104, rowH: 28, nodes, names, links: [],
+      pills: [], runs: [], spouses: [] }} selected="Abel" name="Abel" summary="Parents" select={vi.fn()} toggleRun={vi.fn()} />);
+   fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
+   const [name, note] = [...container.querySelectorAll('[data-person="Adam 1"] text')];
+   expect(note).toHaveTextContent('(son of Enosh)');
+   expect(Number(note.getAttribute('font-size'))).toBeLessThanOrEqual(Number(name.getAttribute('font-size')));
 });

@@ -695,6 +695,8 @@ it.each([
    // The same full name in the data.
    ['jehoiachin', true, 'en', { 'zedekiah': 'Zedekiah (son of Josiah)', 'zedekiah-son-of-jeconiah': 'Zedekiah' }],
    ['jehoiachin', true, 'it', { 'zedekiah': 'Sedechia (figlio di Giosia)', 'zedekiah-son-of-jeconiah': 'Sedechia' }],
+   ['jehoiachin', false, 'it', { 'zedekiah': 'Sedechia (figlio di Giosia)', 'zedekiah-son-of-jeconiah': 'Sedechia' }],
+   ['mahli-son-of-merari', false, 'en', { 'eleazar-son-of-aaron': 'Eleazar (son of Aaron)' }],
    // A relative outside the box, on a stub.
    ['eldaah', false, 'en', { 'ahaziah-king-of-israel': 'Ahaziah', 'ahaziah-king-of-judah': 'Ahaziah (son of Jehoram)' }],
    ['eldaah', false, 'it', { 'ahaziah-king-of-israel': 'Acazia', 'ahaziah-king-of-judah': 'Acazia (figlio di Ieoram)' }],
@@ -708,6 +710,17 @@ it.each([
       expect(boxes.filter(b => b !== note && b.left < note.right && b.right > note.left && b.top < note.bottom && b.bottom > note.top)).toEqual([]);
       expect(linesNear(drawing, note, k, -2)).toEqual([]);
    }
+   // It stands under the middle of its name, nearer its own dot than any other.
+   for (const [id, { left, right, note }] of drawing.labels) if (note) {
+      const gap = ({ x, y }: TreeNode) => Math.hypot(Math.max(0, note.left - x, x - note.right), Math.max(0, note.top - y, y - note.bottom));
+      expect(layout.nodes.filter(n => gap(n) < gap(byId.get(id)!) - 0.01).map(n => n.id), note.name).toEqual([]);
+      expect(note.left < (left + right) / 2 && note.right > (left + right) / 2, note.name).toBe(true);
+   }
+});
+
+it('tells Esau’s two wives called Basemath apart at 64%, where a second line as small as the names still fits', () => {
+   const { labels } = drawMeasured(phoneView('esau', 2, 0, DESKTOP_BOX), false);
+   expect(['basemath-daughter-of-elon', 'basemath-daughter-of-ishmael'].map(id => labels.get(id)?.note?.name)).toEqual(['(daughter of Elon)', undefined]);
 });
 
 // Two invented cousins of one name, side by side: of one only the mother is recorded, and no sex. The other is

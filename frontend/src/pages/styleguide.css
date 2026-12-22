@@ -1,0 +1,7 @@
+@layer components {
+   /* The Touch card: dashed outlines show the invisible 44px hit areas (phones and touch only). */
+   .sg-touch .ui-button--sm::after,
+   .sg-touch button.ui-chip::after {
+      outline: 1px dashed var(--line-strong);
+   }
+}

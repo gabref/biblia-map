@@ -6,7 +6,7 @@ import { opensOnEntry, useEntryLanding } from './entryLanding';
 import { Disclosure } from './Disclosure';
 import { SourceList } from './SourceList';
 
-/** The sources of an entry that has no card of its own (a journey, a lineage): open when the page was opened for it. */
+/** The sources of an entry that has no card of its own (a journey): open when the page was opened for it. */
 export function EntrySources({ sources, params }: { sources: readonly Source[]; params: RouteParams }): React.ReactElement {
    const t = useT();
    const box = useRef<HTMLDivElement>(null);

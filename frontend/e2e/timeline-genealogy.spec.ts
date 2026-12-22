@@ -188,6 +188,20 @@ test('the opening box contains both ends of a highlighted line that fits', async
    if (!isMobileProject(testInfo)) expect((await canvas.boundingBox())!.height).toBeLessThan(600);
 });
 
+test('picking a relative while a line is lit moves neither the tree nor the person’s card', async ({ page }) => {
+   await page.unroute('**/generated/timeline/**');
+   await gotoReady(page, '/timeline/genealogy?line=judah-to-obed');
+   const card = page.locator('.gen-side > .gen-card').first(), line = page.getByRole('heading', { name: /Judah to Obed/ });
+   await expect(line).toBeAttached();
+   const tops = () => page.evaluate(() => [ '.gen-viewport', '.gen-side > .gen-card' ].map(part =>
+      Math.round(document.querySelector(part)!.getBoundingClientRect().top + scrollY)));
+   const before = await tops();
+   await card.getByRole('button', { name: /^Boaz/ }).click();
+   await expect(card.getByRole('heading', { name: 'Boaz' })).toBeAttached();
+   await expect(line).toHaveCount(0); // The pick puts the line out, and its card goes.
+   expect(await tops()).toEqual(before);
+});
+
 test('narrow desktop: the opening box fits between both shell bars', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
    await page.setViewportSize({ width: 1024, height: 768 });

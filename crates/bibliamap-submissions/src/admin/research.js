@@ -213,7 +213,7 @@ function renderRows(append = false) {
    get('count').textContent = rowCount(matches.length);
    const counts = list?.counts;
    get('list-note').textContent = counts
-      ? `${count(counts.entries)} distinct entries in this list · ${rowCount(counts.todo)} still to research`
+      ? `${count(counts.entries)} distinct ${counts.entries === 1 ? 'entry' : 'entries'} in this list · ${rowCount(counts.todo)} still to research`
       : '';
    range.textContent = `${count(visible.length)} of ${rowCount(matches.length)} shown`;
    next.hidden = visible.length >= matches.length;

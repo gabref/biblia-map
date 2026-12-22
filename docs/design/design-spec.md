@@ -6,7 +6,7 @@ This document is the source of truth for how BibliaMap looks, moves and behaves.
 the foundation (tokens, type, primitives, shell). Sprint 2 redesigns each page on top of it; the
 per-page notes in section 8 are the brief for that work.
 
-Living reference: run the app and open **`/styleguide`** (not linked from the nav). Every token
+Living reference: start the dev server (`npm run dev`) and open **`/styleguide`** (the built site does not have it). Every token
 and primitive is rendered there in both themes.
 
 Contents: 1 Audit · 2 Direction · 3 Tokens · 4 Typography · 5 Components · 6 Motion ·

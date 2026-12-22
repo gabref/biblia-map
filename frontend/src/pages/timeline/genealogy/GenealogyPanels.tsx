@@ -304,7 +304,6 @@ export function GenealogyPanels({ store, people, person, params, counts, select,
    }, [ person, people, locale ]);
    // The person's own family first, then our research (one quiet line when there is none), links and sources (review #13).
    return <aside className="gen-side">
-      {line && <LineCard key={line.id} {...{ line, params }} />}
       <section className="panel gen-card" aria-label={t('timeline.genealogy.selected')}>
          <p className="eyebrow">{t('timeline.genealogy.selected')}</p>
          <h2><i className="gen-dot" style={{ backgroundColor: paletteVar(person.color) }} />{name}</h2>
@@ -327,6 +326,8 @@ export function GenealogyPanels({ store, people, person, params, counts, select,
             <EntryCard store={store} entry={{ kind: 'person', row: person }} params={params} headingLevel={3} />
          </Disclosure>
       </section>
+      {/* Below the person's card: picking one of their relatives puts the line out, and the card must not jump. */}
+      {line && <LineCard key={line.id} {...{ line, params }} />}
       {ties.length > 0 && <section className="panel gen-card"><h2>{t('timeline.genealogy.specialTies')}</h2>
          {ties.map((tie, i) => <div className="gen-tie" key={i}><strong>{nameOf(tie.person)}</strong>
             <p>{txt(tie.label, locale)}</p></div>)}

@@ -81,7 +81,7 @@
 .regions-panel .tl-vrow > :is(.tl-vrow-ref, .tl-vrow-links) { grid-column: auto; }
 .regions-panel .tl-badge { white-space: nowrap; }
 /* An alternative dating is a sentence: on a phone it is wider than the card. */
-.regions-panel dd .tl-badge { white-space: normal; }
+.regions-panel :is(dd, .tl-seg) .tl-badge { white-space: normal; }
 .regions-all { flex: 3 1 380px; }
 .regions-panel h2, .regions-panel p { margin: 0; }
 .regions-panel h2 { font-size: 18px; }

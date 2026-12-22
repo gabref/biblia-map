@@ -1232,7 +1232,7 @@ id,name_en,name_it,name_pt,kind,first_ref,other_refs,what,needs_check,entry
 | --- | --- | --- |
 | `id` | English kebab-case, unique in its list. It is the id the timeline entry takes when the entry exists. | `id` |
 | `name_en` | Required. | `name.en` |
-| `name_it`, `name_pt` | Optional. | `name.it?`, `name.pt?` |
+| `name_it`, `name_pt` | Optional. Where the row has no Italian name, the compile step writes the entry's own. | `name.it?`, `name.pt?` |
 | `kind` | Free text (`man`, `woman`, `angel`, `city` …), may be empty. | `kind` (`string \| null`) |
 | `first_ref` | One Bible reference, may be empty. | `firstRef: VerseRange[]` |
 | `other_refs` | References separated by `;`, may be empty. | `otherRefs: VerseRange[]` |
@@ -1241,7 +1241,10 @@ id,name_en,name_it,name_pt,kind,first_ref,other_refs,what,needs_check,entry
 | `entry` | The id of the timeline entry (or chapter) that covers the item, or `article:<id>` for a research article. May be empty. | `entry`, `entryKind` |
 
 **Effective `entry`.** It is the `entry` column if filled. Otherwise it is the item's `id`, if a
-timeline entry with that id exists. Otherwise there is none. Former ids are redirected.
+timeline entry with that id exists and is of the list's kind: a person in `people`; a place, region
+or territory in `places`; an event or journey in `events`; a prophecy or fulfilment in `prophecies`;
+any kind in the other lists. A town and a man can share a name (`debir`), so the id alone never links
+one to the other. Otherwise there is none. Former ids are redirected.
 
 **Status** (derived from the **`all`** data):
 

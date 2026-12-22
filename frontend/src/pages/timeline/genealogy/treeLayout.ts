@@ -2,6 +2,7 @@ import { translate, type Locale } from '../../../i18n';
 import { txt } from '../../../timeline/format/text';
 import type { DescentKind, Lineage, Person } from '../../../timeline/contract';
 import { importanceRank, onTimeline } from '../../../timeline/person';
+import { namesakes } from './treeNames';
 import { groupBy, kinIds, reach } from './treeUtils';
 import { clampPosition, MAX_SPOUSE_ROWS } from './treeTracks';
 
@@ -34,6 +35,8 @@ export interface TreeLayout {
    spouses: Array<{ a: string; b: string }>;
    /** Everyone loaded, so the drawing can ask who descends from whom past the people shown. */
    people?: People;
+   /** For the people shown who share a short name with someone else shown, by id: the name that tells them apart. */
+   names?: ReadonlyMap<string, string>;
 }
 interface Options {
    selected: string; level: Level; highlight: Highlight; line: Lineage | null; open: ReadonlySet<string>; locale?: Locale; phone?: boolean;
@@ -411,7 +414,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       }
    }
    return { width, height: yAt(maxRow) + 30, rowH, colW, nodes: list, links, pills, runs, spouses,
-      ends: line ? [line.from, line.to] : undefined, people };
+      ends: line ? [line.from, line.to] : undefined, people, names: namesakes(list.map(n => n.person), people, locale) };
 }
 
 export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }): { fit: number; min: number; max: number } {

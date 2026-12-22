@@ -75,20 +75,21 @@ const ZOOM_BUDGET = 150;
 // The phone tree's drawing as it opens on someone (box 337×718, as on a 390×844 phone), panned by `dx` screen pixels
 // and zoomed `steps` times by 0.8 around the − button’s pivot (two thirds down on phones).
 const PHONE_BOX = { w: 337, h: 718 };
-function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX, locale: 'en' | 'it' = 'en') {
+// (Negative steps zoom in. dx and dy pan it, in screen pixels.)
+function phoneView(selected: string, steps = 0, dx = 0, box = PHONE_BOX, locale: 'en' | 'it' = 'en', dy = 0) {
    // (The tree as the page first shows it: level 1.)
    const layout = treeLayout(everyone, { selected, level: 1, highlight: 'anc', line: null, open: new Set(), locale, phone: box === PHONE_BOX });
    const byId = new Map(layout.nodes.map(n => [n.id, n])), target = byId.get(selected)!;
    const ids = new Set([...layout.links.filter(l => !l.hiddenCount && l.via !== 'ancestor' && (l.from === selected || l.to === selected))
       .map(l => l.from === selected ? l.to : l.from), ...layout.spouses.flatMap(({ a, b }) => a === selected ? [b] : b === selected ? [a] : [])]);
    let v = openView(layout.nodes, target, box, 1, 'anc', layout.nodes.filter(n => ids.has(n.id) && n.id !== selected && !n.lit));
-   for (let i = 0; i < steps; i++) {
-      const k = v.k * 0.8, cx = box.w / 2, cy = box === PHONE_BOX ? box.h * 2 / 3 : box.h / 2;
-      v = { k, x: limitOffset(cx - (cx - v.x) * 0.8, box.w, layout.width * k),
-         y: limitOffset(cy - (cy - v.y) * 0.8, box.h, layout.height * k, OPEN_REACH) };
+   for (let i = 0; i < Math.abs(steps); i++) {
+      const by = steps > 0 ? 0.8 : 1.25, k = v.k * by, cx = box.w / 2, cy = box === PHONE_BOX ? box.h * 2 / 3 : box.h / 2;
+      v = { k, x: limitOffset(cx - (cx - v.x) * by, box.w, layout.width * k),
+         y: limitOffset(cy - (cy - v.y) * by, box.h, layout.height * k, OPEN_REACH) };
    }
-   const x = v.x + dx, k = v.k, area = (m: number) => ({ left: (-x - box.w * m) / k, right: (box.w * (1 + m) - x) / k,
-      top: (-v.y - box.h * m) / k, bottom: (box.h * (1 + m) - v.y) / k });
+   const x = v.x + dx, y = v.y + dy, k = v.k, area = (m: number) => ({ left: (-x - box.w * m) / k, right: (box.w * (1 + m) - x) / k,
+      top: (-y - box.h * m) / k, bottom: (box.h * (1 + m) - y) / k });
    return { layout, byId, target, viewport: area(0), coverage: area(1), k, locale };
 }
 // The people whose dots a drawn line, shown at rest, passes over (other than its own two ends), as "from>to: id".
@@ -617,14 +618,45 @@ it.each([
    const { label } = drawing.stubs.find(s => s.node.id === selected && s.group?.kind === kind && (kind === 'children' || s.peer.x < s.node.x))!;
    expect(drawing.links.some(l => !l.preview && `${l.from}>${l.to}` === link)).toBe(true);
    expect(linesNear(drawing, label, view.k, 0)).not.toContain(link);
-   if (phone) expect(linesOverDots(drawing, view)).toEqual([]);
+   expect(linesOverDots(drawing, view)).toEqual([]);
 });
 
-it.each([['jacob', 0], ['jacob', 1], ['esau', 0]] as const)('never turns a link onto the lane of another line (%s, step %i)', (selected, step) => {
+it.each([['jacob', 0], ['jacob', 1], ['esau', 0], ['david', 1], ['leah', 0]] as const)('never turns a link onto the lane of an unrelated line (%s, step %i)', (selected, step) => {
    for (const phone of [true, false]) {
       const view = phoneView(selected, step, 0, phone ? PHONE_BOX : DESKTOP_BOX);
-      const lines = drawMeasured(view, phone).links.filter(l => !l.preview && !l.faint).map(l => ({ id: `${l.from}>${l.to}`, spans: spansOf(l.d) }));
-      expect(lines.flatMap((a, i) => lines.slice(i + 1).filter(b => a.spans.some(s => b.spans.some(other => sharesTrack(s, other))))
-         .map(b => `${a.id} ${b.id}`))).toEqual([]);
+      const lines = drawMeasured(view, phone).links.filter(l => !l.preview).map(l => ({ ...l, spans: spansOf(l.d) }));
+      // A faint line may leave its parent, or reach its child, along that person's own lane.
+      expect(lines.flatMap((a, i) => lines.slice(i + 1).filter(b => !((a.faint || b.faint) && (a.from === b.from || a.to === b.to)) &&
+         a.spans.some(s => b.spans.some(other => sharesTrack(s, other)))).map(b => `${a.from}>${a.to} ${b.from}>${b.to}`))).toEqual([]);
    }
 });
+
+// The outer end of a tilted arrowhead, as measured in the browser at 11px.
+const headOf = (label: Box & { name: string; y: number }, px: number) => {
+   const [x, y] = { '↖': [-7, -4.6], '↗': [-0.5, -4.6], '↙': [-9.5, 3.8], '↘': [-2, 3.8] }[label.name.slice(-1)]!.map(n => n * px / 11);
+   return { left: label.right + x, right: label.right + x, top: label.y + y, bottom: label.y + y };
+};
+
+it.each([
+   ['eglah', 0, true, 'en', 'david', 'bath-sheba'], ['jesse', 0, true, 'it', 'david', 'bath-sheba'],
+   ['jesse', -1, false, 'en', 'david', 'bath-sheba'], ['shem', -2, false, 'en', 'jacob', 'leah'],
+] as const)('keeps a tilted arrowhead off faint lines, and at 125% and 156% too (%s, step %i, phone %s)', (selected, step, phone, locale, node, peer) => {
+   const view = phoneView(selected, step, 0, phone ? PHONE_BOX : DESKTOP_BOX, locale), drawing = drawMeasured(view, phone);
+   const { label } = drawing.stubs.find(s => !s.link && s.node.id === node && s.peer.id === peer)!;
+   // (An arrow with no clear place stays level.)
+   if (!/[←→]$/.test(label.name)) expect(linesNear(drawing, headOf(label, drawing.stubFont), view.k, 1.7)).toEqual([]);
+});
+
+it.each(['sarah', 'laban'])('does not move a label in larger text onto one more line for its arrow (%s at 125%)', selected => {
+   const view = phoneView(selected, -1, 0, DESKTOP_BOX), drawing = drawMeasured(view, false);
+   const { label } = drawing.stubs.find(s => !s.link && s.node.id === 'jacob' && s.peer.id === 'bilhah')!;
+   // (A label's letters start 3px inside its box.)
+   expect(linesNear(drawing, label, view.k, -3)).toHaveLength(1);
+});
+
+it('keeps a label that makes room for its arrow inside the box, however the tree is panned', () => {
+   for (const [selected, step] of [['sarah', 0], ['reuben', -1]] as const) for (let dy = 100; dy < 260; dy++) {
+      const view = phoneView(selected, step, 0, PHONE_BOX, 'en', dy), { top, bottom } = view.viewport;
+      expect(drawMeasured(view, true).stubs.filter(s => s.label.top < top || s.label.bottom > bottom).map(s => `${dy} ${s.label.name}`)).toEqual([]);
+   }
+}, 60_000);

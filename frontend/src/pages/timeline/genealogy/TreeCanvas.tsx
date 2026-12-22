@@ -18,6 +18,7 @@ import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, type Highlight,
 import { drawTree, familyIds, type MeasureName } from './treeDrawing';
 import { usePlacement } from './usePlacement';
 import { clampPosition, type Box } from './treeTracks';
+import { layoutPx } from './treeUtils';
 function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): Box {
    return { left: (-x - w * margin) / k, right: (w * (1 + margin) - x) / k,
       top: (-y - h * margin) / k, bottom: (h * (1 + margin) - y) / k };
@@ -133,9 +134,8 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const size = measuredSize ?? initialSize;
    useLayoutEffect(() => {
       function measure() {
-         const box = ref.current!.getBoundingClientRect();
-         setSize(s => box.width && box.height ?
-            (s?.w === box.width && s.h === box.height ? s : { w: box.width, h: box.height }) : s ?? initialSize);
+         const box = ref.current!.getBoundingClientRect(), w = layoutPx(box.width), h = layoutPx(box.height);
+         setSize(s => w && h ? (s?.w === w && s.h === h ? s : { w, h }) : s ?? initialSize);
       }
       measure();
       const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;

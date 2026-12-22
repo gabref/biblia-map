@@ -22,6 +22,8 @@ import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
 import { importanceRank, onTimeline } from '../../../timeline/person';
 import type { Highlight, Level, TreePill } from './treeLayout';
+import { kinHints } from './treeNames';
+import { groupBy } from './treeUtils';
 
 const levelKeys = ['main', 'secondary', 'all'] as const;
 type People = ReadonlyMap<string, Person>;
@@ -108,24 +110,16 @@ export function usePersonChoices(people: People): PersonChoice[] {
    return useMemo(() => {
       const named = [...people.values()].map(p => ({ p, label: txt(p.name, locale) }));
       const duplicates = (list: { label: string }[]) => {
-         const seen = new Set<string>(), repeated = new Set<string>();
-         for (const { label } of list) (seen.has(label) ? repeated : seen).add(label);
-         return repeated;
+         const uses = groupBy(list, choice => choice.label);
+         return (label: string) => uses.get(label)!.length > 1;
       };
-      const uses = duplicates(named);
+      const shared = duplicates(named);
       const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-      const nameOf = (id: string) => { const other = people.get(id); return other && txt(other.name, locale); };
       const choices = named.map(({ p, label }) => {
-         if (uses.has(label)) {
-            const parent = p.parents.map(link => nameOf(link.person)).find(Boolean);
-            const spouse = p.spouses.map(nameOf).find(Boolean);
-            const child = p.children.map(link => nameOf(link.person)).find(Boolean);
-            const relation = p.sex === 'female' ? 'daughterOf' : p.sex === 'male' ? 'sonOf' : 'childOf';
+         if (shared(label)) {
             const hint = p.born || p.died ? formatDated({ from: p.born, to: p.died }, locale) :
-               parent ? t(`timeline.genealogy.pick.${relation}`, { name: parent }) :
-               spouse ? t(`timeline.genealogy.pick.${p.sex === 'female' ? 'wifeOf' : p.sex === 'male' ? 'husbandOf' : 'spouseOf'}`, { name: spouse }) :
-               child ? t('timeline.genealogy.pick.parentOf', { name: child }) :
-               p.roles[0] ? t(`timeline.personRole.${p.roles[0]}`) : p.refs[0] ? verseRangeLabel(p.refs[0], locale) : '';
+               kinHints(p, people, locale, other => txt(other.name, locale))[0]?.[1] ??
+               (p.roles[0] ? t(`timeline.personRole.${p.roles[0]}`) : p.refs[0] ? verseRangeLabel(p.refs[0], locale) : '');
             if (hint) label += ' · ' + hint;
          }
          return { p, label };
@@ -136,11 +130,11 @@ export function usePersonChoices(people: People): PersonChoice[] {
       const twice = duplicates(choices);
       const passages = choices.map(({ p, label }) => {
          const ref = p.refs[0] && verseRangeLabel(p.refs[0], locale);
-         return { p, label: twice.has(label) && ref && !label.endsWith(' · ' + ref) ? label + ' · ' + ref : label };
+         return { p, label: twice(label) && ref && !label.endsWith(' · ' + ref) ? label + ' · ' + ref : label };
       });
       const still = duplicates(passages), seen = new Map<string, number>();
       return passages.sort((a, b) => a.p.id.localeCompare(b.p.id)).map(({ p, label }) => {
-         if (still.has(label)) {
+         if (still(label)) {
             const n = (seen.get(label) ?? 0) + 1;
             seen.set(label, n);
             label += ' · ' + t('timeline.genealogy.pick.nth', { n });

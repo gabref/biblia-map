@@ -15,9 +15,10 @@ import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
 import { fitZoom, limitOffset, OPEN_REACH, openHeight, openView, type Highlight, type TreeLayout, type TreePill } from './treeLayout';
 
-import { drawTree, familyIds, type MeasureName } from './treeDrawing';
+import { drawTree, familyIds, type Label, type MeasureName } from './treeDrawing';
 import { usePlacement } from './usePlacement';
 import { clampPosition, type Box } from './treeTracks';
+import { nameInTree } from './treeNames';
 import { layoutPx } from './treeUtils';
 function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): Box {
    return { left: (-x - w * margin) / k, right: (w * (1 + margin) - x) / k,
@@ -68,10 +69,10 @@ const initialSize = { w: 800, h: 700 };
 function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): React.ReactElement {
    const t = useT(), locale = useLocale();
    const rows = useMemo(() => {
-      const byId = new Map(layout.nodes.map(n => [n.id, n]));
+      const nameOf = (id: string) => nameInTree(layout, byId.get(id)!, locale), byId = new Map(layout.nodes.map(n => [n.id, n]));
       const incoming = new Map<string, Array<{ name: string; kind: string }>>();
       function add(to: string, from: string, kind: string) {
-         const entry = { name: txt(byId.get(from)!.person.name, locale), kind };
+         const entry = { name: nameOf(from), kind };
          const list = incoming.get(to);
          if (list) list.push(entry);
          else incoming.set(to, [entry]);
@@ -85,7 +86,7 @@ function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): Re
       }
       for (const pair of layout.spouses) add(pair.b, pair.a, t('timeline.genealogy.spouse'));
       return layout.nodes.flatMap(n => (incoming.get(n.id) ?? [{ name: '—', kind: '—' }]).map(link => ({
-         person: txt(n.person.name, locale), generation: String(n.row + 1), linked: link.name, kind: link.kind,
+         person: nameOf(n.id), generation: String(n.row + 1), linked: link.name, kind: link.kind,
       })));
    }, [layout, t, locale]);
    return <ChartTable caption={summary} columns={[
@@ -207,6 +208,11 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       view => drawTree(layout, byId, target, locale, treeCoverage(view, size, 0), treeCoverage(view, size, 1), view.k, phone,
          measureName, more, narrow));
    const { labels, pills, pillHeight, font, stubFont, declutter, links, visible, spouses, married, stubs } = drawing;
+   const textOf = (label: Label, fontSize: number, content: React.ReactNode = label.name): React.ReactNode => <>
+      <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central" fontSize={fontSize}
+         textLength={label.textLength} lengthAdjust="spacingAndGlyphs" strokeWidth={3 / k}>{content}</text>
+      {label.note && textOf(label.note, stubFont, ' ' + label.note.name)}
+   </>;
    // Keep the focused marker at tabindex -1 until focus moves here. Removing tabindex first blurs it to the body.
    // Return to the same visible marker after the burst unless the user has moved focus elsewhere.
    // React calls the ref cleanup before removing the focused SVG node, including on an
@@ -314,7 +320,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                   x={left + w / 2 - Math.max(w, hit) / 2} y={y - hit / 2} width={Math.max(w, hit)} height={hit} onClick={() => clickPill(p)} />)}
                {layout.nodes.map(n => {
                   const active = n.id === selected;
-                  const name = txt(n.person.name, locale), label = labels.get(n.id);
+                  const name = nameInTree(layout, n, locale), label = labels.get(n.id);
                   if (!visible.has(n.id) && !label) return null;
                   const color = n.onTimeline ? paletteVar(n.person.color) : 'var(--ink-3)';
                   const hollow = n.person.sex === 'female';
@@ -333,8 +339,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         <circle cx={n.x} cy={n.y} r={active ? 6 : 4.5} fill={hollow ? 'var(--bg-sunken)' : color}
                            stroke={hollow ? color : 'var(--bg-sunken)'} strokeWidth={hollow ? (active ? 2.8 : 1.8) : 1} />
                      </>}
-                     {label && <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={font} textLength={label.textLength} lengthAdjust="spacingAndGlyphs" strokeWidth={3 / k}>{label.name}</text>}
+                     {label && textOf(label, font)}
                   </g>;
                })}
                {pills.map(({ p, w, left, y }) => <g key={p.id} ref={keepFocus} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')} data-side={p.side || undefined} data-marker={p.id}
@@ -362,22 +367,24 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                         peer.person.sex === 'male' ? (legal ? 'legalFather' : 'father') : 'parent') :
                      (gap ? 'descendant' : 'child');
                   // A group reduced to a single link keeps its precise relation (e.g. mother of Boaz).
-                  const name = txt(node.person.name, locale);
+                  const name = nameInTree(layout, node, locale);
                   let title: string;
                   if (!group || group.peers.length === 1) {
-                     title = t(`timeline.genealogy.stub.${relation}`, { name, peer: txt(peer.person.name, locale) })
+                     title = t(`timeline.genealogy.stub.${relation}`, { name, peer: nameInTree(layout, peer, locale) })
                         + (legal && relation !== 'legalFather' ? ' · ' + t('timeline.genealogy.kind.legal') : '');
                   } else {
                      // A stub that draws some names and a count: the relation, then the drawn text as it is, then the
                      // others in brackets. The drawn parts are one per peer, and a last one for the count, if any.
-                     const { peers, parts } = group, full = (list: typeof peers) => list.map(p => txt(p.person.name, locale)).join(', ');
+                     // One that draws everyone: their full names, after the drawn text if that is not part of them.
+                     const { peers, parts } = group;
                      const last = parts[parts.length - 1].text, rest = peers.length - parts.length + 1;
                      const counted = parts.length > 1 && (last.includes(more(rest)) || last.includes('+' + rest));
                      const others = peers.slice(counted ? parts.length - 1 : parts.length);
+                     const names = (others.length ? others : peers).map(p => nameInTree(layout, p, locale)).join(', ');
                      // The first part starts with the arrow and a space; a spouse stub also ends with them.
                      const drawn = parts.map(p => p.text).join('').slice(2, group.kind === 'spouses' ? -2 : undefined);
                      title = t(`timeline.genealogy.stub.${group.kind}`, {
-                        name, peers: others.length ? `${drawn} (${full(others)})` : full(peers),
+                        name, peers: !others.length && names.includes(drawn) ? names : `${drawn} (${names})`,
                      });
                   }
                   return <g key={id} ref={keepFocus} role="button" className={cx('gen-stub gen-clickable', lit && 'gen-lit')}
@@ -387,13 +394,10 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
                      <path className={cx(link ? 'gen-link' : 'gen-spouse', 'gen-stub-stem', lit && 'gen-lit')} d={d}
                         data-from={node.id} data-to={peer.id}
                         data-peers={group?.peers.map(p => p.id).join(' ')} />
-                     <text x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="central"
-                        fontSize={stubFont} strokeWidth={3 / k} textLength={label.textLength} lengthAdjust="spacingAndGlyphs">
-                        {group ? group.parts.map((part, i) => <tspan key={i} onClick={e => {
-                           e.stopPropagation();
-                           clickStub(part.peer.id);
-                        }}>{part.text}</tspan>) : label.name}
-                     </text>
+                     {textOf(label, stubFont, group?.parts.map((part, i) => <tspan key={i} onClick={e => {
+                        e.stopPropagation();
+                        clickStub(part.peer.id);
+                     }}>{part.text}</tspan>))}
                      {/* Over the text: the halo of a tilted arrowhead would cut into the ring beside it. */}
                      <circle className="gen-stub-tip" cx={tip.x} cy={tip.y} r={1.8} />
                   </g>;

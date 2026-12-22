@@ -30,7 +30,7 @@ export function axisPlateY(axis: number, y: number, row: number): number {
 /** World history is 84px: its third row stays clear of the Fulfilments lane name below (design n-8). */
 export const COMPACT_HEIGHT = 800;
 const TALL_HEIGHT = 900;
-export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number, viewport?: { room: number; height: number }) {
+export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number, viewport?: { room: number; height: number }, nameLine = 0) {
    const top = lanes.has('writing') || lanes.has('prophecies');
    const compactPlateRows = 3;
    // Reserve both full stacks even with no pins. Keep the 80-unit chapter field and the 4-unit plate clearance.
@@ -60,17 +60,17 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
    const writingAxis = top ? interpolate(76 + MIN_FIELD, 236) : 30;
    const referredAxis = interpolate(minLanding, tallLanding);
    let y = referredAxis + 54;
-   function lane(id: MainLane, height: number) {
+   function lane(id: MainLane, height: number, line = nameLine) {
       if (!lanes.has(id)) return null;
-      const start = y;
-      y += height;
+      const start = y + line;
+      y = start + height;
       return start;
    }
    const plateRows = !top || referredAxis - writingAxis >= links(SELECTED_ROWS) ? SELECTED_ROWS : compactPlateRows;
    return { compact, plateRows, field, rows, offsets: { writingAxis, referredAxis, names: referredAxis + 17,
       events: lane('events', 22 + EVENT_PITCH * tracks),
       people: lane('people', 28 + PEOPLE_PITCH * tracks), world: lane('world', 84),
-      fulfilments: lane('prophecies', interpolate(detail - detailTrim, detail)),
+      fulfilments: lane('prophecies', interpolate(detail - detailTrim, detail), 0),
       height: Math.max(Math.round(y + 12), 480) } };
 }
 /**

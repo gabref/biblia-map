@@ -352,8 +352,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const counts = new Map(store.prophecies().map(p => [p.id, p.fulfilments.length]));
       return reservedDetailRows(store.chapters(), id => counts.get(id) ?? 0);
    }, [store]);
+   // A phone's lane names stick to the edge of the screen, over the chart: there each has a line of its own.
+   const nameLine = scroll ? 19 : 0;
    const { compact, plateRows, offsets, field, rows: laneRows } = useMemo(
-      () => laneOffsets(lanes, detailRows, canFit ? viewport : undefined), [lanes, detailRows, canFit, viewport]);
+      () => laneOffsets(lanes, detailRows, canFit ? viewport : undefined, nameLine), [lanes, detailRows, canFit, viewport, nameLine]);
    const mouseLine = useYearLine({ enabled: options.yearLine && !touch, yearAt: year => year });
    // Touch: the line follows the selected chapter's writing year until a tap, the slider or "Pin year" sets it by hand.
    const [ handYear, setHandYear ] = useState<number | null>(null);
@@ -549,10 +551,12 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const laneLabel = useChartLaneLabel();
    const pills = (['writing', 'prophecies', 'events', 'people', 'world', 'fulfilments'] as const).flatMap(lane => {
       const y = lane === 'writing' ? lanes.has(lane) ? 40 : null : lane === 'prophecies' ? lanes.has(lane) ? 58 : null
-         : offsets[lane] === null ? null : offsets[lane] + 4;
+         : offsets[lane] === null ? null : offsets[lane] + 4 - (lane === 'fulfilments' ? 0 : nameLine);
       if (y === null) return [];
       return [{ lane, y, ...laneLabel(t(`timeline.main.pill.${lane}`), (rest as Partial<Record<typeof lane, readonly LaneItem[]>>)[lane]?.length, rest.total[lane]) }];
    });
+   /** Where the line of a lane's name is free: past the name. */
+   const pastName = (lane: MainLane) => 30 + pillWidth(pills.find(p => p.lane === lane)?.text ?? '');
    // The pins, then the focus, also when it is a pin: what they add to the chart is placed in this order, so hovering moves
    // nothing of a pinned chapter.
    const lit = useMemo(() => [...pins.filter(p => p !== focus), focus].flatMap(id => {
@@ -568,7 +572,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       });
       // `line`: the row whose y, as drawn below, is the line of the lane's name; that line is free past the name.
       const add = <L extends LaneItem['lane']>(lane: L, rows: number, line: number) => addLit<LaneItem>(rest[lane],
-         items.filter(item => item.lane === lane && lanes.has(lane)), rows, line, 30 + pillWidth(pills.find(p => p.lane === lane)?.text ?? ''), rest.last) as typeof rest[L];
+         items.filter(item => item.lane === lane && lanes.has(lane)), rows, line, pastName(lane), rest.last) as typeof rest[L];
       const bible = add('events', laneRows, -1.47), people = add('people', laneRows, -.87), world = add('world', 3, -3.1);
       rest.last = [...bible, ...people, ...world];
       return { hot, bible, people, world };
@@ -843,7 +847,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const y = offsets.people! + 30 + p.row*23, isSelected = selected === p.id, lit = isSelected || hot.has(p.id), live = livePeople.has(p.id);
          return <g key={p.id} {...entryHit('person', p.id)}>
             {isSelected && <rect x={p.left - 4} y={y - 18} width={p.right - p.left + 6}
-               height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
+               height={p.row < 0 ? 22 : 24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
             <text x={p.nameX} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{p.name}</text>
             <LifeBar {...p} x2={Math.max(p.x1+3,p.x2)} y={y} height={live ? 6 : 4} color={lit ? 'var(--gilt)' : paletteVar(p.person.color)} opacity={lit || live ? 1 : 0.62} />
          </g>;
@@ -857,7 +861,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             <rect x={x1} y={y} width={Math.max(2,x2-x1)} height={16} fill={color} fillOpacity={0.26}
                stroke={selected === group.id ? 'var(--select)' : color} /><text data-group-band={group.id} x={x1+2} y={y+12}>{drawn}</text>
             {/* A band too short for its name has it above, on the line of the lane's name, while it is selected. */}
-            {selected === group.id && drawn !== label && <text x={x1} y={y - 8}>{label}</text>}
+            {selected === group.id && drawn !== label && <text x={scroll ? x1 : Math.max(x1, pastName('world'))} y={y - 8}>{label}</text>}
          </g>;
       })}
       {world.map(e => renderEvent(e, offsets.world! + 40 + e.row*13))}

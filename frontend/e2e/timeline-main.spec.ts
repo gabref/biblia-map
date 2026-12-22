@@ -253,6 +253,35 @@ for (const lang of [ 'en', 'it' ]) test(`the chart stays where it is whatever th
       expect(await top(), `no count at ${width}px`).toBe(rest);
    }
 });
+/** How far a phone's chart is scrolled sideways, once a smooth scroll is over. */
+async function sideways(page: Page): Promise<number> {
+   const read = () => page.locator('.main-well .tl-chart-scroll').evaluate(el => el.scrollLeft);
+   let last = -1;
+   await expect.poll(async () => { const was = last; last = await read(); return last === was; }, { intervals: [ 250 ] }).toBe(true);
+   return last;
+}
+test('phone: the name of a lane never lies over a selected person (owner 2026-12-22)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   test.setTimeout(60_000);
+   await page.unroute('**/generated/timeline/**');
+   for (const id of [ 'ruth', 'nebuchadnezzar' ]) {
+      await gotoReady(page, '/timeline?sel=' + id);
+      const person = page.locator('.main-drawing > svg .main-hit', { has: page.locator('rect[stroke="var(--select)"]') }).first();
+      await expect(person).toBeAttached();
+      await sideways(page);
+      // The name of the lane stays at the left edge of the screen: bring the person there.
+      const under = await person.evaluate(el => {
+         const chart = el.closest('.tl-chart-scroll')!;
+         chart.scrollTo({ left: chart.scrollLeft + el.getBoundingClientRect().left - chart.getBoundingClientRect().left - 4, behavior: 'instant' });
+         const a = el.getBoundingClientRect();
+         return [ ...chart.querySelectorAll('.tl-lane-label') ].filter(label => {
+            const b = label.getBoundingClientRect();
+            return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+         }).map(label => label.textContent);
+      });
+      expect(under, id).toEqual([]);
+   }
+});
 
 test('desktop: a pinned chapter uses the header link instead of a card or a mark tab stop', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));

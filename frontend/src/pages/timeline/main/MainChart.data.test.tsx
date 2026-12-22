@@ -125,6 +125,17 @@ describe.each(views)('selecting moves nothing on the real data: %s', (_, window)
       // Only people and events come in: no year, book name or lane does.
       expect(added).toEqual([]);
    });
+   // The full view is the one whose lane is full.
+   if (!window) it('puts a selected person without a place on the line of the lane’s name, so a full lane hides nobody', { timeout: 120_000 }, async () => {
+      const { container, rerender } = await act(async () => render(draw({})));
+      const people = () => [ ...places(container.querySelector('.main-drawing > svg')!).keys() ].filter(key => key.startsWith('person ')).map(key => key.slice(7).replace(/ [\d.]+$/, ''));
+      const rest = people();
+      expect(rest.length).toBeGreaterThan(20);
+      for (const [ id, name ] of [ [ 'eliezer-of-damascus', 'Eliezer' ], [ 'nebuchadnezzar', 'Nebuchadnezzar' ], [ 'ruth', 'Ruth' ] ]) {
+         rerender(draw({ target: { kind: 'person', id } }));
+         expect(people().sort(), id).toEqual([ ...rest, name ].sort());
+      }
+   });
    it('keeps the years and names of a pinned chapter where they are when another is hovered or the oldest pin goes', { timeout: 120_000 }, async () => {
       const { container, rerender } = await act(async () => render(draw({})));
       const moved: string[] = [], twice: string[] = [], seen = new Set<string>();

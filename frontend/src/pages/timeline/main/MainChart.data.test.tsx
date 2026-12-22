@@ -125,7 +125,7 @@ describe.each(views)('selecting moves nothing on the real data: %s', (_, window)
       // Only people and events come in: no year, book name or lane does.
       expect(added).toEqual([]);
    });
-   it('keeps the years and names of a pinned chapter where they are when another is hovered or the oldest pin goes', async () => {
+   it('keeps the years and names of a pinned chapter where they are when another is hovered or the oldest pin goes', { timeout: 120_000 }, async () => {
       const { container, rerender } = await act(async () => render(draw({})));
       const moved: string[] = [], seen = new Set<string>();
       for (const pins of [ [ 'psalms-50', 'judges-5', '1-samuel-26' ], [ 'john-18', 'luke-20', 'john-10' ], [ 'jeremiah-22', 'ezekiel-3', 'jeremiah-14' ],

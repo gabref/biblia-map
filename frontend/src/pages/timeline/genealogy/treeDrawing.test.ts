@@ -654,13 +654,14 @@ const headOf = (label: Box & { name: string; y: number }, px: number) => {
 };
 
 it.each([
-   ['eglah', 0, true, 'en', 'david', 'bath-sheba'], ['jesse', 0, true, 'it', 'david', 'bath-sheba'],
-   ['jesse', -1, false, 'en', 'david', 'bath-sheba'], ['shem', -2, false, 'en', 'jacob', 'leah'],
-] as const)('keeps a tilted arrowhead off faint lines, and at 125% and 156% too (%s, step %i, phone %s)', (selected, step, phone, locale, node, peer) => {
+   ['eglah', 0, true, 'en', 'david', 'bath-sheba', '→'], ['jesse', 0, true, 'it', 'david', 'bath-sheba', '←'],
+   ['jesse', -1, false, 'en', 'david', 'bath-sheba', '←'], ['shem', -2, false, 'en', 'jacob', 'leah', '↗'],
+] as const)('keeps a tilted arrowhead off faint lines, and at 125% and 156% too (%s, step %i, phone %s)', (selected, step, phone, locale, node, peer, arrow) => {
    const view = phoneView(selected, step, 0, phone ? PHONE_BOX : DESKTOP_BOX, locale), drawing = drawMeasured(view, phone);
    const { label } = drawing.stubs.find(s => !s.link && s.node.id === node && s.peer.id === peer)!;
-   // (An arrow with no clear place stays level.)
-   if (!/[←→]$/.test(label.name)) expect(linesNear(drawing, headOf(label, drawing.stubFont), view.k, 1.7)).toEqual([]);
+   // An arrow with no clear place stays level; a tilted one ends clear of every line.
+   expect(label.name.slice(-1)).toBe(arrow);
+   if (!/[←→]/.test(arrow)) expect(linesNear(drawing, headOf(label, drawing.stubFont), view.k, 1.7)).toEqual([]);
 });
 
 it.each(['sarah', 'laban'])('does not move a label in larger text onto one more line for its arrow (%s at 125%)', selected => {

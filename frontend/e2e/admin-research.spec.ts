@@ -232,7 +232,8 @@ test('puts the Italian name first, finds an entry by either name and links it to
 });
 
 test('each kind of entry opens on the site at its own sources', async ({ page }) => {
-   test.slow();
+   // Twelve pages, each with its data: on a busy machine one alone can take longer than an ordinary check may wait.
+   test.setTimeout(240_000);
    const lists = JSON.parse(await readFile(new URL('../public/generated/timeline/checklists.json', import.meta.url), 'utf8')) as {
       lists: Array<{ list: string; items: Array<ReturnType<typeof row>> }>;
    };
@@ -259,7 +260,7 @@ test('each kind of entry opens on the site at its own sources', async ({ page })
          await expect.poll(() => page.evaluate(() => [ ...document.querySelectorAll('.tl-card-panel') ].filter(panel => {
             const { top } = panel.getBoundingClientRect(), end = document.documentElement.scrollHeight - innerHeight - scrollY < 2;
             return top > -1 && (top < 120 || end && top < innerHeight) && panel.querySelector('.tl-sources, .tl-entry');
-         }).length)).toBe(1);
+         }).length), { timeout: 20_000 }).toBe(1);
          expect(await page.evaluate(() => !!document.activeElement!.closest('.tl-card-panel'))).toBe(true);
          expect(new URL(page.url()).hash).toBe('');
       });

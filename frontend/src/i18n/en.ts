@@ -1108,7 +1108,7 @@ export const en = {
    'timeline.textKind.version': 'Translation',
    'timeline.textKind.edition': 'Edition',
    'timeline.textKind.writer': 'Ancient writer',
-   'timeline.textKind.inscription': 'Inscription',
+   'timeline.textKind.inscription': 'Inscription or record',
    'timeline.textKind.find': 'Find',
    'timeline.main.future': 'future',
    'timeline.main.writtenRefers': 'written {date} → {refers}',

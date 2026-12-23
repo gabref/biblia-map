@@ -554,20 +554,37 @@ describe('the years after the Bible’s time, opened', () => {
       expect(closed).toMatchObject({ nameX: closed.x2 + 8 });
       expect(closed.barFrom).toBeUndefined();
    });
-   it('stands a text on the lowest row that is free of chapters, and leaves out one with no room', async () => {
-      const scale = await scaleOf([ 100, LAST_YEAR ]), texts = [ 'a', 'b', 'c' ].map(id => written(id, year(1000), 'manuscript'));
-      const rows = (count: number, taken = createLabelBoxes()) => textRows(texts, scale, 'en', { writingAxis: 200, rows: count, taken }).map(r => [ r.event.id, r.row ]);
+   it('stands a text on the lowest row that is free of chapters, the ones everyone knows first', async () => {
+      const scale = await scaleOf([ 100, LAST_YEAR ]), texts = [ 'a', 'b', 'c' ].map(id => written(id, year(1000), 'manuscript', { importance: 'normal' }));
+      const rows = (count: number, taken = createLabelBoxes(), of = texts) => textRows(of, scale, 'en', { writingAxis: 200, rows: count, taken, named: true })
+         .map(r => [ r.event.id, r.row ]);
       expect(rows(3)).toEqual([ [ 'a', 0 ], [ 'b', 1 ], [ 'c', 2 ] ]);
-      expect(rows(2)).toEqual([ [ 'a', 0 ], [ 'b', 1 ] ]);
+      expect(rows(3, createLabelBoxes(), [ ...texts.slice(0, 2), { ...texts[2], importance: 'major' } ])).toEqual([ [ 'c', 0 ], [ 'a', 1 ], [ 'b', 2 ] ]);
       const squares = createLabelBoxes();
       squares.fits(scale.x(1000)! - 10, 170, 20, 30);
       expect(rows(4, squares)).toEqual([ [ 'a', 2 ], [ 'b', 3 ] ]);
+   });
+   it('draws only the beginning of a bar that meets the chapters, then the name before the mark, then the mark alone', async () => {
+      const scale = await scaleOf([ 100, LAST_YEAR ]), x = scale.x(1000)!, scroll = written('Scroll', span(1000, 1200), 'manuscript');
+      const alone = (named: boolean, ...squares: Array<[from: number, to: number]>) => {
+         const taken = createLabelBoxes();
+         for (const [from, to] of squares) taken.fits(x + from, 150, to - from, 50);
+         return textRows([ scroll ], scale, 'en', { writingAxis: 200, rows: 1, taken, named })[0];
+      };
+      expect(alone(false)).toMatchObject({ x1: x, label: true });
+      expect(alone(false).x2).toBeGreaterThan(x + 60);
+      expect(alone(false, [ 70, 90 ])).toMatchObject({ x1: x, x2: x, nameX: x + 8, label: true });
+      expect(alone(false, [ 20, 90 ])).toMatchObject({ x1: x, x2: x, nameX: x - 8, before: true, label: true });
+      expect(alone(false, [ -90, -20 ], [ 20, 90 ])).toMatchObject({ x1: x, x2: x, left: x - 5, right: x + 5, label: false });
+      // Among all the chapters of the Bible a mark alone would pass for one of them.
+      expect(alone(true, [ -90, -20 ], [ 20, 90 ])).toBeUndefined();
+      expect(alone(false, [ -90, 90 ])).toBeUndefined();
    });
    it('makes the lanes as tall as what they hold, a few rows at a time', async () => {
       const scale = await scaleOf([ 100, LAST_YEAR ]);
       const need = (texts: number, finds: number, on = lanes) => laterRows([ ...Array.from({ length: texts }, (_, i) => written('t' + i, year(1000), 'manuscript')),
          ...Array.from({ length: finds }, (_, i) => written('f' + i, year(1900), 'find')) ], on, scale, 'en');
-      expect([ need(0, 0), need(1, 1), need(5, 4), need(40, 40) ]).toEqual([ { texts: 0, finds: 0 }, { texts: 4, finds: 3 }, { texts: 8, finds: 6 }, { texts: 12, finds: 6 } ]);
+      expect([ need(0, 0), need(1, 1), need(5, 4), need(40, 40) ]).toEqual([ { texts: 0, finds: 0 }, { texts: 4, finds: 3 }, { texts: 8, finds: 6 }, { texts: 12, finds: 9 } ]);
       const few = laterOffsets(lanes, need(1, 1)).offsets, many = laterOffsets(lanes, need(5, 4)).offsets, none = laterOffsets(lanes, need(1, 0)).offsets;
       expect(few.writingAxis).toBeLessThan(many.writingAxis);
       expect(few).toMatchObject({ people: null, fulfilments: null });

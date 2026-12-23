@@ -16,13 +16,16 @@ interface Props {
 export function PassagesPanel(props: Props): React.ReactElement {
    return <Passages key={props.store.set + '/' + props.id} {...props} />;
 }
-function Passages({ store, id, isPerson, params, onShowInChart, cap = 10 }: Props): React.ReactElement {
+function Passages({ store, id, isPerson, params, onShowInChart, cap = 10 }: Props): React.ReactElement | null {
    const t = useT(), locale = useLocale();
    const { data, error } = usePassages(store, id);
    const [ mode, setMode ] = useState<PassageMode | 'all'>('all');
    const [ more, setMore ] = useState(false);
    if (error) return <ErrorState title={t('timeline.error.title')} error={error} />;
    if (!data) return <Skeleton />;
+   const entry = store.get(id);
+   // What the Bible does not tell has no passage to wait for.
+   if (!data.length && !isPerson && entry && 'scope' in entry.row && entry.row.scope === 'world') return null;
    const filtered = mode === 'all' ? data : data.filter(p => p.mode === mode);
    return <section className="tl-passages">
       <h3>{t(isPerson ? 'timeline.passages.titlePerson' : 'timeline.passages.title', { count: data.length })}</h3>

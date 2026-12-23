@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { clearTimelineCache } from '../data/loader';
 import { mockTimelineFetch, readyStore } from '../__fixtures__/testing';
 import { ReviewMark } from './ReviewMark';
@@ -154,6 +154,20 @@ it('filters passages by mode and links them', async () => {
    fireEvent.click(screen.getByRole('button', { name: /Narrates 1/ }));
    fireEvent.click(screen.getByRole('button', { name: 'In the chart' }));
    expect(onShow).toHaveBeenCalledWith('jeremiah-52');
+});
+
+it('has no empty list of passages for what the Bible does not tell', async () => {
+   const store = await readyStore('all', [ 'core.json', 'events.json' ]);
+   const panel = (scope: 'bible' | 'world') => {
+      const entry = store.get('paul-in-ephesus')!;
+      return render(<PassagesPanel store={Object.assign(Object.create(store), { get: () => ({ ...entry, row: { ...entry.row, scope } }) })}
+         id="no-passages" isPerson={false} params={{}} />);
+   };
+   const { unmount } = panel('bible');
+   expect(await screen.findByText('No passage recorded yet.')).toBeInTheDocument();
+   unmount();
+   const { container } = panel('world');
+   await waitFor(() => expect(container).toBeEmptyDOMElement());
 });
 
 it('gives every range of a passage its own reference and links', async () => {

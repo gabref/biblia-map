@@ -28,7 +28,7 @@ const EVENT_PITCH = 15, PEOPLE_PITCH = 23, WORLD_PITCH = 13;
 /** Rows of world events: beside the world powers, and where they have the room of the people too. */
 export const WORLD_ROWS = 3, LATER_WORLD_ROWS = 9;
 /** The texts' rows stand on the writing axis, as the chapters' squares do; the sixteenth century needs them all. */
-const TEXT_PITCH = 13, TEXT_FOOT = 15, LATER_TEXT_ROWS = 12;
+const TEXT_PITCH = 13, TEXT_FOOT = 15, LATER_TEXT_ROWS = 12, LATER_FIND_ROWS = 9;
 const writingPlateY = 15, landingPlateY = -6;
 /** The same baselines drive the plate rectangles and the space reserved for their deepest rows. */
 export function axisPlateY(axis: number, y: number, row: number): number {
@@ -89,7 +89,7 @@ export function laterRows(events: readonly TimelineEvent[], lanes: ReadonlySet<M
    const of = (lane: 'texts' | 'events') => events.filter(event => drawnLane(event, lanes) === lane);
    const steps = (rows: readonly EventRow[], step: number) => Math.ceil(rows.reduce((most, { row }) => Math.max(most, row + 1), 0) / step) * step;
    return { texts: steps(textRows(of('texts'), scale, locale, { writingAxis: 0, rows: LATER_TEXT_ROWS, taken: createLabelBoxes() }), 4),
-      finds: steps(eventRows(of('events'), scale, locale, 6), 3) };
+      finds: steps(eventRows(of('events'), scale, locale, LATER_FIND_ROWS), 3) };
 }
 /**
  * The lanes of the years after the Bible's time (the opened break): no people and no chapters there, so the names of the
@@ -399,16 +399,26 @@ export const textRowAt = (writingAxis: number, y: number) => (writingAxis - TEXT
 /** How many of them there are below `top`. */
 export const textRowCount = (writingAxis: number, top: number) => Math.max(0, Math.floor((writingAxis - TEXT_FOOT - 7 - top) / TEXT_PITCH) + 1);
 /**
- * The texts above the writing axis, each with its name, on the lowest row where neither a chapter's square nor a book's name
- * (`taken`) is in the way: the ones everyone knows first. One whose name has no room anywhere is left out.
+ * The texts above the writing axis, the ones everyone knows first, each on the lowest row where neither a chapter's square nor
+ * a book's name (`taken`) is in the way. Where its bar meets them only its beginning is drawn, with the name after it or before
+ * it; where the name has no room either, the mark alone, whose card says what it is.
  */
-export function textRows(texts: readonly TimelineEvent[], scale: TimeScale, locale: Locale, { writingAxis, rows, taken }: {
+export function textRows(texts: readonly TimelineEvent[], scale: TimeScale, locale: Locale, { writingAxis, rows, taken, named }: {
    writingAxis: number; rows: number; taken: LabelBoxes;
+   /** Only those whose name has room: among all the chapters of the Bible a mark alone would pass for one of them. */
+   named?: boolean;
 }): EventRow[] {
-   return texts.flatMap(event => eventItem(event, scale, locale)).filter(item => item.right <= scale.end + 12).sort(byImportance).flatMap(item => {
-      const row = Array.from({ length: rows }, (_, i) => i).find(i =>
-         taken.fits(item.left - 1, textY(writingAxis, i) - 6, item.right - item.left + 2, TEXT_PITCH - 1, 1));
-      return row === undefined ? [] : [{ ...item, row }];
+   return texts.flatMap(event => eventItem(event, scale, locale)).sort(byImportance).flatMap(item => {
+      const { x1 } = item, width = textWidth(item.name, 11, 700), mark: EventRow = { ...item, x2: x1, right: x1 + 5, barFrom: undefined, before: undefined };
+      const forms: EventRow[] = [ item, { ...mark, right: x1 + width + 10, nameX: x1 + 8 }, { ...mark, left: x1 - width - 10, nameX: x1 - 8, before: true } ];
+      for (const form of named ? forms : [ ...forms, { ...mark, label: false } ]) {
+         // The drawing's edges cut no name.
+         if (form.left < scale.mainStart - 5 || form.right > scale.end + 12) continue;
+         const row = Array.from({ length: rows }, (_, i) => i).find(i =>
+            taken.fits(form.left - 1, textY(writingAxis, i) - 6, form.right - form.left + 2, TEXT_PITCH - 1, 1));
+         if (row !== undefined) return [{ ...form, row }];
+      }
+      return [];
    });
 }
 /**

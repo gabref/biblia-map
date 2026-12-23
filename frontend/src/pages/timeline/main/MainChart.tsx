@@ -563,7 +563,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          if (mark) taken.fits(mark.x - 6, 56, 12, 12);
       }
       return {
-         texts: textRows(of('texts'), scale, locale, { writingAxis, rows: textMax, taken }),
+         texts: textRows(of('texts'), scale, locale, { writingAxis, rows: textMax, taken, named: !window }),
          events: offsets.events === null ? [] : packEvents(laneRows),
          people: offsets.people === null ? [] : packLives(laneRows, compact),
          world: lanes.has('world') ? eventRows(of('world'), scale, locale, worldRows, later) : [],
@@ -577,7 +577,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          last: [] as LaneItem[],
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
-   }, [store, store.version, events, lanes, scale, locale, minor, laneRows, compact, offsets, marks, books, peopleFile.status]);
+   }, [store, store.version, events, lanes, scale, !window, locale, minor, laneRows, compact, offsets, marks, books, peopleFile.status]);
    /** The world events are under the bands of the world powers; most later windows have none. */
    const worldTop = later && !rest.powers.length ? 26 : 40;
    /** The same for the lit chapters' own labels, at this zoom: on the axes, beside the marks and under the landings. */

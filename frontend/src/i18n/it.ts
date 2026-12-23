@@ -1101,7 +1101,7 @@ export const it: Messages = {
    'timeline.textKind.version': 'Traduzione',
    'timeline.textKind.edition': 'Edizione',
    'timeline.textKind.writer': 'Scrittore antico',
-   'timeline.textKind.inscription': 'Iscrizione',
+   'timeline.textKind.inscription': 'Iscrizione o documento',
    'timeline.textKind.find': 'Ritrovamento',
    'timeline.main.future': 'futuro',
    'timeline.main.writtenRefers': 'scritto {date} → {refers}',

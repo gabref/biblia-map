@@ -199,3 +199,9 @@
 .main-later li button { font: inherit; font-weight: 600; text-align: start; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
 .main-later :is(li button:hover, p a) { text-decoration: underline; }
 .main-later li button[aria-pressed="true"] { background: var(--select-soft); box-shadow: 0 0 0 2px var(--select-soft); border-radius: 2px; }
+.main-later > .main-mini { margin-bottom: var(--space-3); }
+/* Under a finger the whole row picks its text. */
+@media (pointer: coarse) {
+   .main-later li { position: relative; }
+   .main-later li button::after { content: ''; position: absolute; inset: 0; }
+}

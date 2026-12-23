@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Button } from '../../../components/ui/Button';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { bookName, translate, useLocale, useT, type Locale } from '../../../i18n';
@@ -104,10 +104,11 @@ export function EraPanel({ era, layout, params, heading = true, className = 'spi
    const landscape = useMediaQuery(SPIRAL_LANDSCAPE);
    const limit = landscape ? 2 : capped ? 8 : undefined;
    // Expanded lists are local: callers key the panel by era, so another era starts collapsed.
-   const [ open, setOpen ] = useState({ events: false, people: false });
-   const showAll = (list: 'events' | 'people') => setOpen({ ...open, [list]: true });
+   const [ open, setOpen ] = useState({ events: false, world: false, people: false });
+   const showAll = (list: keyof typeof open) => setOpen({ ...open, [list]: true });
    const windowParam: Array<[string, string]> = [['win', [era.lo, era.hi].join('..')]];
-   const events = layout.events.filter(e => era.lo <= e.year && e.year <= era.hi);
+   const world = layout.world.filter(e => era.lo <= e.year && e.year <= era.hi);
+   const events = layout.events.filter(e => era.lo <= e.year && e.year <= era.hi && !world.includes(e));
    const people = layout.people.filter(p => p.lo <= era.hi && p.hi >= era.lo);
    return <section className={className}>
       <p className="eyebrow">{t('timeline.spiral.eraOf', { n: layout.eras.indexOf(era) + 1, total: layout.eras.length })}</p>
@@ -122,13 +123,14 @@ export function EraPanel({ era, layout, params, heading = true, className = 'spi
          <i className="spiral-swatch" style={{ background: chapterColor(book) }} />{bookName(book, locale)} · {count}</span>)}
          {!era.books.size && <p>{t('timeline.spiral.noBooks')}</p>}</div>
       <div className="spiral-summary-lists">
-         <div><h3>{t('timeline.spiral.events')}</h3>
-            <Capped items={events} limit={open.events ? undefined : limit} onShowAll={() => showAll('events')}>
+         <div>{([ [ 'events', events, 'timeline.spiral.events' ], [ 'world', world, 'timeline.main.pill.world' ] ] as const).map(([ list, items, title ]) =>
+            (list === 'events' || items.length > 0) && <Fragment key={list}><h3>{t(title)}</h3>
+            <Capped items={items} limit={open[list] ? undefined : limit} onShowAll={() => showAll(list)}>
                {({ event }) => <li className="spiral-event-row" key={event.id}>
                   <span>{spiralDate(event.when, locale)}</span><span>{txt(event.title, locale)} <ReviewMark review={event.review} /></span>
                   {event.unverifiedLinks > 0 && <UnverifiedLinksNote count={event.unverifiedLinks} />}
                </li>}
-            </Capped></div>
+            </Capped></Fragment>)}</div>
          <div><h3>{t('timeline.spiral.alive')}</h3>
             <Capped items={people} limit={open.people ? undefined : limit} onShowAll={() => showAll('people')}>
                {({ person }) => <li key={person.id}>

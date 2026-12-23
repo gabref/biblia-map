@@ -864,3 +864,30 @@ it.each([false, true])('shows an unlabelled group card without replacing a selec
    fireEvent.click(within(card).getByRole('button', { name: 'Close' }));
    expect(lane).toHaveFocus();
 });
+
+it('cuts the centuries after the first one into periods to pick on the strip', async () => {
+   renderView();
+   fireEvent.click(await screen.findByRole('button', { name: 'After 100 C.E. →' }));
+   await screen.findByRole('slider', { name: 'End of the window', value: { now: 2050 } });
+   const later = [ ...document.querySelectorAll<HTMLElement>('.tl-period-segment') ].filter(segment => segment.title.startsWith('100') || /^\d+–\d+ C\.E\./.test(segment.title));
+   expect(later.map(segment => /^\d+–\d+/.exec(segment.title)?.[0])).toEqual([ '100–500', '500–1000', '1000–1300', '1300–1500', '1500–1700', '1700–1870' ]);
+   fireEvent.click(later[3]);
+   expect(new URLSearchParams(location.search).get('win')).toBe('1288..1512');
+});
+
+it('narrow: the name of a kingdom stays at the start of what is on screen of its band', async () => {
+   mockMedia([ NARROW, '(pointer: coarse)' ]);
+   try {
+      renderView('?win=-700..-500');
+      const name = (await screen.findByText(/^Babylon.*539/, { selector: 'text' }));
+      const scroller = name.closest('.tl-chart-scroll')!, at = () => Number(/translateX\((.+)px\)/.exec(name.style.transform)?.[1] ?? 0);
+      const scroll = (left: number) => { scroller.scrollLeft = left; fireEvent.scroll(scroller); return at(); };
+      expect(scroll(0)).toBe(0);
+      const some = scroll(400), more = scroll(450), room = Number(name.dataset.room);
+      expect(some).toBeGreaterThan(0);
+      expect(more - some).toBe(50);
+      // It never leaves its band.
+      expect(scroll(5000)).toBeCloseTo(room);
+      expect(scroll(0)).toBe(0);
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});

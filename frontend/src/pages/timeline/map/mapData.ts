@@ -2,10 +2,11 @@ import type { Confidence, Leg, Period, Person, Place, Position, Region, Territor
 import { labelBox, type Tick } from '../../../timeline/scale/ticks';
 import { knownBounds, lifeBounds, periodBounds } from '../../../timeline/format/bounds';
 import { countYears, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { importanceRank } from '../../../timeline/person';
 import type { TimelineStore } from '../../../timeline/data/store';
+import { byWeight } from '../../../timeline/weight';
 import { KXW, KYW, LAT_MAX, LAT_MIN, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
 
-export const importanceRank = { major: 0, normal: 1, minor: 2 } as const;
 export function isUncertain(confidence: Confidence): boolean {
    return confidence === 'low' || confidence === 'unverified';
 }
@@ -50,7 +51,14 @@ export function territoriesAt(territories: readonly Territory[], year: number, [
       .map(territory => ({ territory, dashed: isUncertain(territory.confidence) }));
 }
 export type PlaceState = 'notYet' | 'exists' | 'gone';
-export function placeState(place: Place, year: number): PlaceState {
+/** How long before and after the data tells of a place of world history the map draws it. */
+const KNOWN_AROUND = 50;
+/** Null: a place of world history, in years the data tells nothing of it. */
+export function placeState(place: Place, year: number): PlaceState | null {
+   if (place.known) {
+      const [ first, last ] = place.known;
+      return (first === null || year >= first - KNOWN_AROUND) && (last === null || year <= last + KNOWN_AROUND) ? 'exists' : null;
+   }
    const { lo, hi } = whenBounds(place.when);
    if (lo !== null && year < lo) return 'notYet';
    return hi !== null && year > hi ? 'gone' : 'exists';
@@ -105,7 +113,7 @@ export function legStyle(leg: Leg): { dash: string; opacity: number } {
 }
 export function eventsNear(events: readonly TimelineEvent[], year: number, limit = 5): TimelineEvent[] {
    return events.filter(e => e.kind === 'event' && happens(e.when, year, 6))
-      .sort((a, b) => Number(happens(b.when, year)) - Number(happens(a.when, year)) || importanceRank[a.importance] - importanceRank[b.importance])
+      .sort((a, b) => Number(happens(b.when, year)) - Number(happens(a.when, year)) || byWeight(a, b))
       .slice(0, limit);
 }
 

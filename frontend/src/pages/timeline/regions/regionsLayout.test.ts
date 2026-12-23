@@ -6,8 +6,9 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
-import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
+import type { Chapter, Group, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
+import { bandDate, regionDate } from './regionDates';
 import { barShape, bookLabels, fillAxisHoles, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, selectFamily, selectTicks, stripIntensity, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
 
 let store: TimelineStore;
@@ -605,4 +606,48 @@ it('labels a narrow kingdom box with its short name when the full name does not 
    const babylon = groups.find(g => g.group.id === 'babylonian-empire')!;
    expect(babylon.x2 - babylon.x1).toBeLessThan(textWidth('Babylonian Empire') + 8);
    expect(babylon.label).toBe('Babylon');
+});
+
+describe('world history', () => {
+   const at = (year: number): Instant => ({ lo: year, hi: year, q: 'exact', p: 'year' });
+   const secular = (from: number, to: number | null): When => ({ from: at(from), to: to === null ? null : at(to), chronology: 'secular' });
+   function add(patch: Partial<Group>): Group {
+      const group = { ...store.core().groups.find(g => g.id === 'babylonian-empire')!, short: null, refs: [], ...patch };
+      store.core().groups.push(group);
+      return group;
+   }
+   const bands = (window: [ number, number ]) => laneContents(store, scaleFor(window), { lanes: new Set(LANE_TYPES), regions: null })
+      .flatMap(lane => lane.groups.map(group => group.id));
+
+   it('gives a band to every state and dynasty, but of the Bible only to kingdoms and empires', () => {
+      add({ id: 'zhou', kind: 'dynasty', when: secular(-1045, -255) });
+      add({ id: 'levites', kind: 'dynasty', scope: 'bible', when: secular(-1045, -255) });
+      expect(bands([ -700, -500 ])).toEqual([ 'kingdom-of-judah', 'babylonian-empire', 'zhou' ]);
+   });
+
+   it('takes a state that began after the first century to our days, an older open one to 100 C.E. as before', () => {
+      add({ id: 'italy', kind: 'nation', when: secular(1861, null) });
+      add({ id: 'rome', when: secular(-26, null) });
+      expect(bands([ 1900, 2050 ])).toEqual([ 'italy' ]);
+      expect(bands([ 50, 100 ])).toEqual([ 'rome' ]);
+   });
+
+   it('prints only the years on a band of the world, "from" for a state still there; its card says the chronology too', () => {
+      const italy = add({ id: 'italy', kind: 'nation', when: secular(1861, null) });
+      const zhou = add({ id: 'zhou', kind: 'dynasty', when: { ...secular(-1045, -255), alternatives: [ { ...at(-1026), chronology: 'secular', note: null } ] } as unknown as When });
+      expect(bandDate(italy, 'en')).toBe('from 1861 C.E.');
+      expect(bandDate(italy, 'it')).toBe('dal 1861 E.V.');
+      expect(bandDate(zhou, 'en')).toBe('1046–256 B.C.E.');
+      expect(regionDate(italy.when, 'it')).toBe('dal 1861 E.V. · cronologia secolare');
+      expect(regionDate(zhou.when, 'en')).toContain('secular');
+   });
+
+   it('opens on phones the lands of the Bible before busier ones of the world', () => {
+      const scale = scaleFor([ -700, -500 ]), lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
+      const event = lanes.flatMap(l => l.events).find(e => e.scope === 'bible')!, elsewhere = { ...event, scope: 'world' as const, refs: [] };
+      const busy = lanes.map(l => ({ ...l, chapters: [], events: l.region.id === 'judah' ? [ elsewhere, elsewhere, elsewhere ] : l.region.id === 'babylonia' ? [ event ] : [] }));
+      const collapsed = budgetCollapsed(busy, scale, 'en', { ...phone, budget: 1 });
+      expect(collapsed.has('babylonia')).toBe(false);
+      expect(collapsed.has('judah')).toBe(true);
+   });
 });

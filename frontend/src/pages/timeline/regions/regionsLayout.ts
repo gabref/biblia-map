@@ -6,10 +6,13 @@ import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, Timel
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { periodBounds, type Bounds } from '../../../timeline/format/bounds';
 import { countYears, edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { importanceRank } from '../../../timeline/person';
 import { ERA_EVERY_PX, placeEraLabels } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, labelBox, MAIN_STEPS, notableFromCounts, roundYears, tickAnchor, tickLabel, TICK_FONT, TICK_LABEL_GAP, type NotableYear } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type EraSpan, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
-import { regionDate } from './regionDates';
+import { LAST_YEAR } from '../../../timeline/scale/windows';
+import { byWeight } from '../../../timeline/weight';
+import { bandDate } from './regionDates';
 
 export const LANE_TYPES = [ 'people', 'writing', 'events', 'world' ] as const;
 export type LaneType = typeof LANE_TYPES[number];
@@ -39,11 +42,14 @@ export function stripIntensity(people: number, events: number, chapters: number)
 // The years a period's bar covers (R2-1): shared with the Map's scene (Astra finding 1).
 export { periodBounds, type Bounds } from '../../../timeline/format/bounds';
 
-/** Group bars (kingdoms, empires) keep the prototype rule: an open start is the axis start, an open end 100 C.E. */
+/**
+ * Group bars (kingdoms, empires) keep the prototype rule: an open start is the axis start, an open end 100 C.E. One that
+ * began later is still there today.
+ */
 export function groupBounds(when: When | null): { lo: number; hi: number } | null {
    const { lo, hi } = whenBounds(when);
    if (lo === null && hi === null) return null;
-   return { lo: lo ?? MAIN_BOUNDS[0], hi: hi ?? MAIN_BOUNDS[1] };
+   return { lo: lo ?? MAIN_BOUNDS[0], hi: hi ?? (lo! > MAIN_BOUNDS[1] ? LAST_YEAR : MAIN_BOUNDS[1]) };
 }
 
 /** The years the scale draws in its main zone. */
@@ -123,7 +129,7 @@ export function laneContents(store: TimelineStore, scale: TimeScale, options: {
    }
    for (const group of groups) {
       const range = groupBounds(group.when);
-      if ((group.kind === 'kingdom' || group.kind === 'empire') && (world || group.scope === 'bible') && range && range.lo <= to && range.hi >= from) {
+      if ((group.scope === 'world' ? world : group.kind === 'kingdom' || group.kind === 'empire') && range && range.lo <= to && range.hi >= from) {
          const seat = group.places.length ? store.get(group.places[0]) : null;
          byId.get(seat?.kind === 'place' ? seat.row.region : group.regions[0])?.groups.push(group);
       }
@@ -518,7 +524,6 @@ export function bookLabels(points: ReadonlyArray<{ chapter: Chapter; x: number; 
    });
 }
 
-const priority = { major: 0, normal: 1, minor: 2 };
 function openRow(row: Row, scale: TimeScale, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number,
    viewWidth: number, touch: boolean) {
    let y = row.y + 8;
@@ -530,7 +535,7 @@ function openRow(row: Row, scale: TimeScale, locale: Locale, dots: ReturnType<ty
       const slot = groupRows.place(x1, x2, lane.groups.length);
       // The full name with its dates, the name, then the short name (design review M-7). A box under 24 units has no
       // label; its hover card names it.
-      const name = txt(group.name, locale), date = regionDate(group.when, locale);
+      const name = txt(group.name, locale), date = bandDate(group, locale);
       const short = group.short ? txt(group.short, locale) : null;
       const candidates = [ name + ' · ' + date, name, ...short ? [ short + ' · ' + date, short ] : [] ];
       row.groups.push({ group, x1, x2, y: y + slot * 18,
@@ -573,7 +578,7 @@ function openRow(row: Row, scale: TimeScale, locale: Locale, dots: ReturnType<ty
    }
    if (lane.kings.length) y += 22 + used * kingLabelPitch;
 
-   const ordered = [...lane.periods].sort((a, b) => priority[a.person.importance] - priority[b.person.importance] || a.bounds.lo - b.bounds.lo);
+   const ordered = [...lane.periods].sort((a, b) => importanceRank[a.person.importance] - importanceRank[b.person.importance] || a.bounds.lo - b.bounds.lo);
    // Only a row that actually places a name above a bar needs the taller pitch.
    const peopleRows = createRowPacker();
    const besidePitch = 13, abovePitch = 26;
@@ -623,7 +628,7 @@ function openRow(row: Row, scale: TimeScale, locale: Locale, dots: ReturnType<ty
 
    const eventRows = createRowPacker();
    used = 0;
-   for (const event of [...lane.events].sort((a, b) => priority[a.importance] - priority[b.importance])) {
+   for (const event of [...lane.events].sort(byWeight)) {
       const x = markX(scale, event.when), name = txt(event.title, locale);
       const right = x + 7 + textWidth(name);
       let slot = right < viewWidth ? eventRows.place(x - 4, right, 3, 2) : -1;
@@ -793,8 +798,9 @@ export const PHONE_OPEN_BUDGET = 1200;
 
 /**
  * Phones: the lanes that start collapsed when the window or the data changes. Top-level lanes that pass the
- * event-or-chapter rule (`defaultCollapsed`) are ranked by events + chapters in the window, most first, ties in lane
- * order, and opened in that order while the whole chart stays within `budget`; the first-ranked lane always opens.
+ * event-or-chapter rule (`defaultCollapsed`) are ranked by the Bible's events + chapters in the window, then by those of
+ * the world, most first, ties in lane order, and opened in that order while the whole chart stays within `budget`; the
+ * first-ranked lane always opens.
  * Inside an opened lane, child lanes follow the event-or-chapter rule. Lane order on screen does not change.
  *
  * A family's height depends only on its own lanes, so two layouts (opened as the rule says, and fully collapsed)
@@ -808,11 +814,11 @@ export function budgetCollapsed(contents: LaneContent[], scale: TimeScale, local
    const open = new Map(chartLayout(contents, scale, rule, locale, geometry).map(f => [ f.region.id, f.height ]));
    const shut = new Map(chartLayout(contents, scale, collapsed, locale, geometry).map(f => [ f.region.id, f.height ]));
    const byId = new Map(contents.map(lane => [ lane.region.id, lane ]));
-   const marks = (lane: LaneContent): number => lane.events.length + lane.chapters.length
-      + lane.children.reduce((n, child) => n + (byId.has(child.id) ? marks(byId.get(child.id)!) : 0), 0);
-   const ranked = roots.map((lane, index) => ({ id: lane.region.id, marks: marks(lane), index }))
+   const marks = (lane: LaneContent, scope: string): number => lane.events.filter(e => e.scope === scope).length + (scope === 'bible' ? lane.chapters.length : 0)
+      + lane.children.reduce((n, child) => n + (byId.has(child.id) ? marks(byId.get(child.id)!, scope) : 0), 0);
+   const ranked = roots.map((lane, index) => ({ id: lane.region.id, bible: marks(lane, 'bible'), world: marks(lane, 'world'), index }))
       .filter(lane => !rule.has(lane.id) && open.has(lane.id))
-      .sort((a, b) => b.marks - a.marks || a.index - b.index);
+      .sort((a, b) => b.bible - a.bible || b.world - a.world || a.index - b.index);
    let height = [...shut.values()].reduce((sum, h) => sum + h, 0);
    for (const [ i, { id } ] of ranked.entries()) {
       const next = height - shut.get(id)! + open.get(id)!;

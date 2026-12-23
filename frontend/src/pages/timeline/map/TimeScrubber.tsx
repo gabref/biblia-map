@@ -191,7 +191,7 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
          {band && <rect {...band} data-period="" y={Y.era[0]} height={Y.era[1]} fill="var(--select)" fillOpacity={0.16} stroke="var(--select)" strokeOpacity={0.7}>
             <title>{t('timeline.period.label') + ': ' + formatRange(...period!, locale)}</title></rect>}
          {powers.map(power => {
-            if (power.scope === 'bible' ? power.kind !== 'kingdom' : !['kingdom', 'empire'].includes(power.kind)) return null;
+            if (power.scope === 'bible' ? power.kind !== 'kingdom' : power.importance !== 'major') return null;
             const bar = range(power.when);
             if (!bar) return null;
             const world = power.scope === 'world', active = covers(power.when, year);

@@ -65,7 +65,7 @@
 .main-detail dd { margin: 0; }
 .main-detail-ref, .main-detail-links, .main-picker { padding-block: 6px; }
 .main-fulfilments { padding: 0; list-style: none; }
-.main-fulfilments li { display: grid; grid-template-columns: 84px minmax(0,1fr) auto; gap: 6px; border-top: 1px solid var(--line); padding-block: 6px; }
+.main-fulfilments li { display: grid; grid-template-columns: 84px minmax(0,1fr) fit-content(40%); gap: 6px; border-top: 1px solid var(--line); padding-block: 6px; }
 .main-picker input { width: 7em; }
 
 /* ---------- Phones and tablets (design 5.8): rendered narrow under 900px ---------- */

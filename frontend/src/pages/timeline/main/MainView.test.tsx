@@ -76,7 +76,7 @@ it('moves the window to a chapter whose writing overlaps it but whose middle is 
 });
 it('shows the whole view for a period after the Bible’s time, and says where it can be seen', async () => {
    renderView('/timeline?win=1200..1500');
-   const note = await screen.findByText(/^Chosen period: 1200–1500 C.E./);
+   const note = await screen.findByText(/^The chosen period, 1200–1500 C.E.,/);
    expect(within(note).getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions');
    expect(await screen.findByRole('button', { name: 'All', pressed: true })).toBeVisible();
    expect(location.search).toBe('?win=1200..1500');

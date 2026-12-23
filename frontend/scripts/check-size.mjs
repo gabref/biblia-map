@@ -23,8 +23,10 @@ const budgetsKb = {
    // went up by the same 2 KB, 452 → 454, since it had only 960 B left for that route to grow into.
    // Owner, same day: "30 or more if needed". 30 → 31 KB on 2026-12-22 for the names that tell namesakes apart in the
    // tree and a lit line's sources: GenealogyView 29,880 → 30,757 B. The total stays at 454.
+   // Total 454 → 456 KB on 2026-12-23, by the same word of the owner: the period that follows the reader from view to
+   // view, the study map that opens first and world history in every view bring it to 454.7 KB.
    routeChunk: 31,
-   totalJs: 454,
+   totalJs: 456,
 };
 
 const distDir = path.resolve(process.argv[2] ?? 'dist');

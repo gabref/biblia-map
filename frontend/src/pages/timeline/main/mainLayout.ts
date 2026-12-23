@@ -1,11 +1,13 @@
 import { BOOK_ALIASES } from '../../../data/bookAliases';
 import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, TimelineEvent, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
+import { knownBounds } from '../../../timeline/format/bounds';
 import { countYears, edgeKnown, formatDated, formatYear, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, markFaceRatio, textWidth } from '../../../timeline/scale/packing';
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, FILL_GAP, FILL_PITCH, HOLE_PX, labelBox, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type AxisFill, type FillYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
+import { elsewhere } from '../../../timeline/weight';
 import { yearFlagGeometry } from '../../../timeline/ui/YearFlag';
 import { txt } from '../../../timeline/format/text';
 import { translate, type Locale } from '../../../i18n';
@@ -309,19 +311,23 @@ export function pixels(when: When | null, scale: TimeScale) {
 
 /** An event in view, before it has a row (empty when out of view). */
 export function eventItem(event: TimelineEvent, scale: TimeScale, locale: Locale): EventRow[] {
-   const span = pixels(event.when, scale);
-   if (!span) return [];
+   // Only its known years: "after 1467 B.C.E." is 1467, not every later window (the rule of the Map and of Regions).
+   const known = knownBounds(event.when);
+   if (!known || !scale.visible(known.lo, known.hi)) return [];
+   const { lo, hi } = known;
    // An uncertain instant still has a single mark. Only a span has two ends.
-   const mid = whenMid(event.when);
-   const point = !isSpan(event.when) && mid !== null ? clippedX(mid, scale) : null;
-   const { x1, x2 } = point === null ? span : { x1: point, x2: point }, name = txt(event.title, locale), width = textWidth(name, 11, 700);
+   const point = isSpan(event.when) ? null : clippedX((lo + hi) / 2, scale);
+   const x1 = point ?? clippedX(lo, scale) ?? scale.gapEnd, x2 = point ?? clippedX(hi, scale) ?? scale.mainEnd;
+   const name = txt(event.title, locale), width = textWidth(name, 11, 700);
    return [{ id: event.id, lane: event.scope === 'bible' ? 'events' : 'world', event, name, x1, x2, row: 0, label: true,
       left: x1 - 5, right: x2 + width + 10, nameX: x2 + 8 }];
 }
 export function eventRows(events: readonly TimelineEvent[], scale: TimeScale, locale: Locale, maxRows: number): EventRow[] {
    const packer = createRowPacker();
-   return events.flatMap(event => eventItem(event, scale, locale)).sort((a, b) => majorFirst(a.event, b.event) || a.x1 - b.x1).flatMap(item => {
-      let row = packer.place(item.left, item.right, maxRows, 4);
+   return events.flatMap(event => eventItem(event, scale, locale)).sort((a, b) => majorFirst(a.event, b.event)
+      || Number(elsewhere(a.event)) - Number(elsewhere(b.event)) || a.x1 - b.x1).flatMap(item => {
+      // A name the drawing's edge would cut (12px after the scale's end) is left out: the mark alone, and its card.
+      let row = item.right <= scale.end + 12 ? packer.place(item.left, item.right, maxRows, 4) : -1;
       const label = row >= 0, right = label ? item.right : item.x2 + 5;
       if (!label) row = packer.place(item.left, right, maxRows, 4);
       return row >= 0 ? [{ ...item, right, row, label }] : [];

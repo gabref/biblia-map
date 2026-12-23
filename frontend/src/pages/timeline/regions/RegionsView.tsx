@@ -393,6 +393,9 @@ function RegionsDrawing({ chart, window: committed, liveWindow, scale: committed
    </>;
 }
 
+/** Where the strip cuts the centuries after the Bible's time: the last ones are short enough to show the minor events too. */
+const LATER_PERIODS = [ 500, 1000, 1300, 1500, 1700 ];
+
 function Regions({ store, params }: { store: TimelineStore; params: TimelineViewProps['params'] }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
@@ -540,8 +543,11 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       // The later periods are always on the strip, so it keeps its layout when the window leaves "All" (R2-14).
       for (const zone of core.axis.zones) {
          if ((zone.id !== 'gap' && zone.id !== 'modern') || zone.from === null || zone.to === null) continue;
-         const label = zone.id === 'modern' ? t('timeline.zone.modern') : formatRange(zone.from, zone.to, locale);
-         segments.push({ lo: zone.from, hi: zone.to, label, title: label, gap: zone.id === 'gap' });
+         const cuts = [ zone.from, ...zone.id === 'gap' ? LATER_PERIODS.filter(year => year > zone.from! && year < zone.to!) : [], zone.to ];
+         for (let i = 1; i < cuts.length; i++) {
+            const [ lo, hi ] = [ cuts[i - 1], cuts[i] ], label = zone.id === 'modern' ? t('timeline.zone.modern') : formatRange(lo, hi, locale);
+            segments.push({ lo, hi, label, title: label, gap: zone.id === 'gap' });
+         }
       }
       return segments;
    }, [store, store.version, core, locale, t]);

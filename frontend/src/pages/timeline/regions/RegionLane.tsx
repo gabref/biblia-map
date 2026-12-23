@@ -160,6 +160,8 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
    const marks = useMemo(() => <>
          {rows.map(row => {
             const { lane, strip } = row;
+            // Where a scrolled kingdom's name rests on a phone: after the lane's own, with its arrow and padding.
+            const rest = textWidth(txt(lane.region.short ?? lane.region.name, locale), 11, 700) + 40;
             const kings = row.kings.map((king, i) => {
                const active = selected === king.person.id, mid = (king.x1 + king.x2) / 2;
                return <g key={king.person.id + ':' + king.index} className="regions-hit regions-king" data-person={king.person.id} data-lo={king.bounds.lo} data-hi={king.bounds.hi}
@@ -199,7 +201,7 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
                         <div>{t(`timeline.groupKind.${group.kind}`)} · {regionDate(group.when, locale)}</div></> }) : undefined}>
                      {label && <title>{txt(group.name, locale)} · {regionDate(group.when, locale)}</title>}
                      <rect x={x1} y={y} width={Math.max(1, x2 - x1)} height={15} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={0.6} />
-                     {label && <text x={x1 + 4} y={y + 11} style={{ fill: `light-dark(color-mix(in oklab, ${color} 50%, var(--ink)), color-mix(in oklab, ${color} 68%, var(--ink)))` }}>{label}</text>}</g>;
+                     {label && <text x={x1 + 4} y={y + 11} data-room={x2 - x1 - 8 - textWidth(label)} data-rest={rest} style={{ fill: `light-dark(color-mix(in oklab, ${color} 50%, var(--ink)), color-mix(in oklab, ${color} 68%, var(--ink)))` }}>{label}</text>}</g>;
                })}
                {/* Book names: the shared text shade of a book colour, ≥ 4.5:1 in both themes (design review N-3, I-4). */}
                {row.books.map(b => <text key={b.book + ':' + b.x} x={b.x} y={b.y} textAnchor="middle" className="regions-book"
@@ -269,6 +271,21 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
       apply();
       return yearSource.subscribe(apply);
    }, [marks, yearSource, yearKey, year]);
+   // A phone shows a part of the chart: a kingdom's name stays beside the lane's, at the start of what is on screen of its band.
+   useLayoutEffect(() => {
+      const scroller = narrow && ref.current!.closest('.tl-chart-scroll');
+      const names = [...ref.current!.querySelectorAll<SVGTextElement>('text[data-room]')];
+      if (!scroller || !names.length) return;
+      const follow = () => {
+         for (const name of names) {
+            const shift = Math.max(0, Math.min(Number(name.dataset.room), scroller.scrollLeft + Number(name.dataset.rest) - Number(name.getAttribute('x'))));
+            name.style.transform = shift ? `translateX(${shift}px)` : '';
+         }
+      };
+      follow();
+      scroller.addEventListener('scroll', follow, { passive: true });
+      return () => scroller.removeEventListener('scroll', follow);
+   }, [marks, narrow]);
    return <div ref={ref} {...pointer}>
       <svg className="regions-drawing" viewBox={`0 0 ${viewWidth} ${height}`} role="img"
          aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>

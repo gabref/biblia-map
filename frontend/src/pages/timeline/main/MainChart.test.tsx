@@ -902,3 +902,15 @@ it('pins the year under the mouse in a scaled 992-unit drawing', async () => {
    fireEvent.click(screen.getByRole('img', { name: /written/ }), { clientX: 40 + x * 995 / 992 });
    expect(screen.getByRole('slider', { name: 'Year line' })).toHaveValue('-602');
 });
+it('draws only the great powers as bands of world history, and none of the long break', async () => {
+   const { container } = await renderChart({}, store => {
+      const groups = store.core().groups, power = groups.find(g => g.id === 'babylonian-empire')!, events = store.events();
+      groups.push({ ...power, id: 'zhou', name: { en: 'Zhou dynasty' }, short: null, kind: 'dynasty', importance: 'normal' });
+      const event = { ...events.find(e => e.id === 'fall-of-babylon')!, refs: [], importance: 'normal' as const };
+      vi.spyOn(store, 'events').mockReturnValue([ ...events, { ...event, id: 'confucius', when: year(-550) }, { ...event, id: 'gutenberg', when: year(1455) } ]);
+   });
+   expect(container.querySelector('[data-group-band="babylonian-empire"]')).not.toBeNull();
+   expect(container.querySelector('[data-group-band="zhou"]')).toBeNull();
+   expect(container.querySelector('[data-event="confucius"]')).not.toBeNull();
+   expect(container.querySelector('[data-event="gutenberg"]')).toBeNull();
+});

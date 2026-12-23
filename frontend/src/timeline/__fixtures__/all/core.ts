@@ -26,7 +26,7 @@ function group(id: string, label: LangText, kind: Group['kind'], region: string,
 
 function city(id: string, label: LangText, region: string, lon: number, lat: number): Place {
    return { ...pending, id, name: label, region, lon, lat, kind: 'city', aliases: [], when: null,
-      importance: 'normal', ended: null, today: null, refs: [] };
+      importance: 'normal', known: null, ended: null, today: null, refs: [] };
 }
 
 function book(book: number, slug: string, label: LangText, chapters: number, written: number): Book {

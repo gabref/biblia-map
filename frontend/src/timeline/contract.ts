@@ -219,6 +219,8 @@ export interface Place extends EntryMeta {
    lat: number | null;
    lon: number | null;
    when: When | null;
+   /** First and last year the data tells of it (null = open), for a place of world history without a `when`. */
+   known: [ number | null, number | null ] | null;
    ended: PlaceEnded | null;
    today: PlaceToday | null;
    importance: Importance;

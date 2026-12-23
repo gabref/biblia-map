@@ -37,6 +37,16 @@ describe('map geometry', () => {
       expect(placesAt([ place ], -600, START_VIEW, { gone: true })).toEqual([]);
       expect(placesAt([ place ], -600, { ...view, lon: -100 }, { gone: true })).toEqual([]);
    });
+   it('draws a place of world history only around the years the data tells of it', () => {
+      const ur = core.places.find(p => p.id === 'ur')!, view = { lon: ur.lon!, lat: ur.lat!, zoom: 4 };
+      const beijing = { ...ur, id: 'beijing', when: null, known: [ 1264, 1989 ] as [ number, number ] };
+      expect([ -600, 1213, 1214, 1600, 2039, 2040 ].map(y => placeState(beijing, y))).toEqual([ null, null, 'exists', 'exists', 'exists', null ]);
+      // Neither the layer of the places that are gone brings it back.
+      expect(placesAt([ beijing ], -600, view, { gone: true })).toEqual([]);
+      expect(placesAt([ beijing ], 1600, view, { gone: false })).toHaveLength(1);
+      // A state that is still there keeps its place to our time.
+      expect(placeState({ ...beijing, known: [ 1264, null ] }, 2050)).toBe('exists');
+   });
    it('locates a person from a current period and falls back to its region', () => {
       const daniel = people.people.find(p => p.id === 'daniel')!;
       expect(whereIs(daniel, -600, core)).toMatchObject({ lon: 44.42, lat: 32.54 });
@@ -51,6 +61,9 @@ describe('map geometry', () => {
       const now = events.events.find(e => e.id === 'paul-in-ephesus')!;
       const near = { ...now, id: 'later', importance: 'major' as const, when: { lo: 61, hi: 61, q: 'exact' as const, p: 'year' as const } };
       expect(eventsNear([ near, ...events.events ], 55).map(e => e.id)).toEqual([ now.id, near.id ]);
+      // At the same weight, what the Bible tells comes before what happened elsewhere.
+      const elsewhere = { ...near, id: 'elsewhere', scope: 'world' as const, refs: [] };
+      expect(eventsNear([ elsewhere, near ], 55).map(e => e.id)).toEqual([ 'later', 'elsewhere' ]);
    });
 });
 

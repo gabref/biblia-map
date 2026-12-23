@@ -6,10 +6,12 @@ import { txt } from '../format/text';
 import { Disclosure } from './Disclosure';
 import { useTimelineNarrow } from './TimelineFilters';
 
+/** One item per colour: neighbouring lands can share theirs (Egypt and the rest of Africa). */
 export function landLegend(core: TimelineCore, locale: Locale) {
-   return [ ...core.regions.filter(r => !r.parent).map(r => ({
-      label: txt(r.name, locale), color: paletteVar(r.color), shape: 'diamond' as const,
-   })), { label: translate(locale, 'timeline.legend.otherLands'), color: paletteVar(null), shape: 'diamond' as const } ];
+   const lands = core.regions.filter(r => !r.parent);
+   return [ ...new Set(lands.map(r => r.color)) ].map(color => ({
+      label: lands.filter(r => r.color === color).map(r => txt(r.name, locale)).join(' · '), color: paletteVar(color), shape: 'diamond' as const,
+   })).concat({ label: translate(locale, 'timeline.legend.otherLands'), color: paletteVar(null), shape: 'diamond' as const });
 }
 export function roleLegend(t: TranslateFn) {
    return ROLE_GROUPS.map(group => ({ label: t(group.label), color: paletteVar(group.key), shape: 'bar' as const }));

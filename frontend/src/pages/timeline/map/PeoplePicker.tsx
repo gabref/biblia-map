@@ -6,7 +6,7 @@ import type { Person } from '../../../timeline/contract';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { readStoredValue, writeStoredValue } from '../../../utils/storage';
-import { importanceRank } from './mapData';
+import { importanceRank } from '../../../timeline/person';
 import { formatMapDate } from './mapDates';
 
 type Level = 0 | 1 | 2;

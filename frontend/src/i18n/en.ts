@@ -857,7 +857,7 @@ export const en = {
    'timeline.period.window': 'Window: drag or use the arrow keys to move it',
    'timeline.period.snap': '{name} · {range} · click to show only this',
    'timeline.period.visible': 'In view: {range}',
-   'timeline.period.elsewhere': 'Chosen period: {range}. It cannot be shown on its own here. See it in',
+   'timeline.period.elsewhere': 'The chosen period, {range}, cannot be shown on its own here. See it in',
    'timeline.period.snapTouch': '{name} · {range} · tap to show only this',
    'timeline.zoom.out': 'Zoom out',
    'timeline.zoom.in': 'Zoom in',

@@ -82,6 +82,18 @@ test.describe('verse study', () => {
          await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       };
       const scrollTop = (): Promise<number> => page.evaluate(() => Math.round(document.scrollingElement?.scrollTop ?? 0));
+      // The page scrolls smoothly, also when a click first brings its button into view: its place counts once it has stopped.
+      const atRest = (): Promise<number> => page.evaluate(() => new Promise(resolve => {
+         let top = -1, still = 0;
+         const look = (): void => {
+            const now = Math.round(document.scrollingElement?.scrollTop ?? 0);
+            still = now === top ? still + 1 : 0;
+            top = now;
+            if (still < 20) requestAnimationFrame(look);
+            else resolve(top);
+         };
+         look();
+      }));
       const whole = await viewport.getAttribute('transform');
 
       await swipeUp();
@@ -91,15 +103,16 @@ test.describe('verse study', () => {
       await page.getByRole('button', { name: 'Zoom in' }).click();
       const zoomed = await viewport.getAttribute('transform');
       expect(zoomed).not.toBe(whole);
-      const before = await scrollTop();
+      const before = await atRest();
       await swipeUp();
       await expect.poll(() => viewport.getAttribute('transform')).not.toBe(zoomed);
-      expect(await scrollTop()).toBe(before);
+      expect(await atRest()).toBe(before);
 
       // Back to the whole map, and the page scrolls again.
       await page.getByRole('button', { name: 'Fit' }).click();
       await expect.poll(() => viewport.getAttribute('transform')).toBe(whole);
       await page.evaluate(() => window.scrollTo(0, 0));
+      expect(await atRest()).toBe(0);
       await swipeUp();
       await expect.poll(scrollTop).toBeGreaterThan(60);
    });

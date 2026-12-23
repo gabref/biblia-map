@@ -84,3 +84,6 @@ Si parte dal punto fisso e si va verso l'esterno; non passare al passo dopo senz
 
 18. **Storia del mondo.** Stati, dinastie ed eventi che la Bibbia non racconta hanno date secolari e non poggiano su nessuno dei passi precedenti: si possono verificare in qualsiasi momento, una parte del mondo alla volta. In «Research» sono una lista a parte, «World history».
     Aperto: dubbi, discordanze tra le fonti e scelte da confermare, parte per parte, nel [registro world-02](research-log/world-02.md).
+
+19. **Storia del testo.** Manoscritti, traduzioni, edizioni, scrittori antichi, iscrizioni e ritrovamenti: ognuno ha la sua data e la sua fonte, quindi l'ordine è libero. Conviene partire dall'appendice della Bibbia per lo studio (A3, A4, A5, C4) e da «Tutta la Scrittura», studi 4-9. In «Research» sono la lista «Texts».
+    Aperto: date dubbie e scelte da confermare nel [registro texts-01](research-log/texts-01.md).

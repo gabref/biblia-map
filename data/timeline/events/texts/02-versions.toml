@@ -1,0 +1,569 @@
+# The history of the texts: translations of the Bible and work on its text and canon up to 1450 (batch versions).
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "samaritan-pentateuch"
+title = { en = "The Samaritan Pentateuch", it = "Il Pentateuco samaritano" }
+summary = { en = "The first five books of the Bible as the Samaritans handed them down, in their own characters. It differs from the Hebrew text in thousands of details, mostly small.", it = "I primi cinque libri della Bibbia come li hanno tramandati i samaritani, nei loro caratteri. Differisce dal testo ebraico in migliaia di punti, quasi tutti di poco conto." }
+textKind = "version"
+when = { between = ["400 BCE", "101 BCE"] }
+region = "samaria"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "New World Translation, glossary, “Samaritan Pentateuch”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077426" }, { cite = "“All Scripture Is Inspired of God and Beneficial”, Study 5, “The Hebrew Text of the Holy Scriptures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }]
+notes = "it-2 and the glossary: between the 4th and 2nd centuries BCE. Study 5: about the 4th century, some scholars say the 2nd. It is a transliteration more than a translation; kind \"version\" because the pages list it among the versions."
+
+[[events]]
+id = "septuagint-completed"
+title = { en = "The complete Septuagint", it = "La Settanta completa" }
+summary = { en = "With the other books added to the Pentateuch, all the Hebrew Scriptures could be read in Greek. The writers of the Christian Greek Scriptures often quote this version.", it = "Aggiunti gli altri libri al Pentateuco, tutte le Scritture Ebraiche si potevano leggere in greco. Gli scrittori delle Scritture Greche Cristiane citano spesso questa versione." }
+textKind = "version"
+when = { year = "c. 150 BCE" }
+place = "alexandria"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "w97 8/15 “Part One—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997603" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "New World Translation, glossary, “Septuagint”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077384" }]
+notes = "w97: finished about 150 BCE; it-2: completed during the 2nd century BCE, perhaps by 150; the glossary: completed in the 2nd century. Livius: Prophets and Writings translated in the 2nd century. Alexandria is where the work began; the later books may come from elsewhere."
+
+[[events]]
+id = "hebrew-consonantal-text"
+title = { en = "The standard Hebrew text", it = "Il testo ebraico di riferimento" }
+short = { en = "Standard Hebrew text", it = "Testo ebraico standard" }
+summary = { en = "Hebrew was written without vowels. Scribes in Jerusalem tried to fix a model text for correcting the other scrolls, and from then on the consonants were no longer altered.", it = "L’ebraico si scriveva senza vocali. Alcuni scribi di Gerusalemme cercarono di fissare un testo modello per correggere gli altri rotoli, e da allora le consonanti non furono più alterate." }
+textKind = "edition"
+when = { between = ["1 CE", "200 CE"] }
+region = "judah"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "“All Scripture Is Inspired of God and Beneficial”, Study 5, “The Hebrew Text of the Holy Scriptures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "w95 5/15 “What Is the Masoretic Text?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995366" }]
+notes = "Added by the second reader: the step between the scribes and the Masoretes. Study 5: the consonantal text became fixed between the 1st and 2nd centuries CE, and alterations were no longer made, though copies with other wording went round for some time. w95: scribes in Jerusalem tried from the 1st century; from the 2nd the text was fairly well standardized, not yet fixed by authority."
+
+[[events]]
+id = "aramaic-targums"
+title = { en = "The Aramaic Targums", it = "I Targumim aramaici" }
+summary = { en = "Free translations of the Hebrew Scriptures, first spoken, then written down, with explanations added. The date is that of their final form; two fragments from Qumran are centuries older.", it = "Traduzioni libere delle Scritture Ebraiche, prima orali e poi messe per iscritto, con l’aggiunta di spiegazioni. La data è quella della forma definitiva; due frammenti di Qumran sono più antichi di secoli." }
+textKind = "version"
+when = { between = ["401 CE", "500 CE"], precision = "century" }
+region = []
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "New World Translation, glossary, “Aramaic Targums”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077429" }, { cite = "“All Scripture Is Inspired of God and Beneficial”, Study 5, “The Hebrew Text of the Holy Scriptures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "it-2 and Study 5: present final form no earlier than about the 5th century CE. The date drawn is that final form, not the beginning of the custom. Glossary: oral at first; the oldest copies are two fragments of Leviticus from Qumran, 2nd or 1st century BCE. Treccani: the Targum of the Prophets in its present form is 5th century."
+
+[[events]]
+id = "aquila-greek-version"
+title = { en = "Aquila’s Greek translation", it = "La versione greca di Aquila" }
+short = { en = "Aquila", it = "Aquila" }
+summary = { en = "A very literal Greek translation of the Hebrew Scriptures by a Jewish proselyte from Pontus. Only fragments and quotations remain; in those found at Cairo God’s name is in ancient Hebrew letters.", it = "Una traduzione greca molto letterale delle Scritture Ebraiche, opera di un proselito ebreo del Ponto. Ne restano solo frammenti e citazioni; in quelli trovati al Cairo il nome di Dio è in antiche lettere ebraiche." }
+textKind = "version"
+when = { between = ["101 CE", "200 CE"], precision = "century", alternatives = [{ between = ["130 CE", "150 CE"], chronology = "secular", sources = [{ cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }] }] }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "NWT Reference Bible, appendix 1C “The Divine Name in Ancient Greek Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001060075" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "it-2: in the second century. Treccani: between 130 and 150; several fragments were found in 1897 in the old synagogue of Cairo. Where he worked is not said."
+
+[[events]]
+id = "theodotion-greek-version"
+title = { en = "Theodotion’s Greek version", it = "La versione greca di Teodozione" }
+short = { en = "Theodotion", it = "Teodozione" }
+summary = { en = "Apparently a revision of the Septuagint or of another Greek version, made with an eye on the Hebrew text. No complete copy of it survives.", it = "A quanto pare è una revisione della Settanta o di un’altra versione greca, fatta tenendo d’occhio il testo ebraico. Non ne esiste nessuna copia completa." }
+textKind = "version"
+when = { between = ["101 CE", "200 CE"], precision = "century" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }]
+notes = "it-2: another translation of the same century as Aquila’s."
+
+[[events]]
+id = "symmachus-greek-version"
+title = { en = "Symmachus’ Greek version", it = "La versione greca di Simmaco" }
+short = { en = "Symmachus", it = "Simmaco" }
+summary = { en = "A Greek translation of the Hebrew Scriptures that aimed to give the right sense rather than to follow the words one by one. No complete copy of it survives.", it = "Una traduzione greca delle Scritture Ebraiche che mirava a rendere il giusto senso più che a seguire le parole una per una. Non ne esiste nessuna copia completa." }
+textKind = "version"
+when = { year = "c. 200 CE" }
+region = []
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }]
+notes = "it-2: probably translated about 200 CE."
+
+[[events]]
+id = "marcion-canon"
+title = { en = "Marcion’s list of books", it = "L’elenco di libri di Marcione" }
+short = { en = "Marcion’s list", it = "Lista di Marcione" }
+summary = { en = "Marcion kept only some of Paul’s letters and a cut version of Luke’s Gospel, to suit his teaching. This raised the question of which books Christians should accept.", it = "Marcione tenne solo alcune lettere di Paolo e un Vangelo di Luca accorciato, per adattarli alle sue dottrine. Nacque così la questione di quali libri i cristiani dovessero accettare." }
+textKind = "edition"
+when = { between = ["140 CE", "160 CE"] }
+region = []
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "“All Scripture Is Inspired of God and Beneficial”, Study 4, “The Bible and Its Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990131" }, { cite = "w63 4/15 “Early Catalogues and the Christian Greek Scripture Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1963285" }]
+notes = "Both pages: Marcion came along in the middle of the 2nd century. The window 140-160 is our reading of \"middle of the century\"."
+
+[[events]]
+id = "diatessaron"
+title = { en = "Tatian’s Diatessaron", it = "Il Diatessaron di Taziano" }
+short = { en = "Diatessaron", it = "Diatessaron" }
+summary = { en = "The four Gospels woven into one account, long used by Christians in Syria. It shows that Matthew, Mark, Luke and John were already in wide circulation.", it = "I quattro Vangeli intrecciati in un unico racconto, usato a lungo dai cristiani di Siria. Dimostra che Matteo, Marco, Luca e Giovanni erano già molto diffusi." }
+textKind = "version"
+when = { year = "c. 170 CE" }
+region = "aram"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w10 3/1 “Why You Can Trust the Biblical Gospels”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2010162" }, { cite = "w14 9/1 “The Syriac Peshitta—A Window on the World of Early Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014645" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "w97 8/15 “Part One—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997603" }]
+notes = "w10: Tatian completed it about 170 CE, in Greek or in Syriac, it is not known which. w14: by about 170. w97: as early as 150-170. it-2: perhaps written in Rome in Greek and put into Syriac in Syria, uncertain; region follows its use in Syria."
+
+[[events]]
+id = "muratorian-fragment"
+title = { en = "The Muratorian Fragment", it = "Il Frammento Muratoriano" }
+summary = { en = "The oldest surviving list of the books of the Christian Greek Scriptures, in an eighth-century Latin copy. The beginning is lost; what remains opens with Luke, called the third Gospel.", it = "Il più antico elenco giunto fino a noi dei libri delle Scritture Greche Cristiane, in una copia latina dell’VIII secolo. L’inizio è perduto: quel che resta comincia da Luca, detto il terzo Vangelo." }
+textKind = "edition"
+when = { between = ["170 CE", "200 CE"] }
+region = "italy"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "w06 2/15 “Early Confirmation of the Bible Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006123" }, { cite = "New World Translation, glossary, “Muratorian Fragment”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077436" }, { cite = "“All Scripture Is Inspired of God and Beneficial”, Study 4, “The Bible and Its Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990131" }, { cite = "w97 8/15 “Part One—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997603" }]
+notes = "The date is that of the lost Greek original, not of the copy. w06: between 170 and 200; the glossary: late 2nd century, some scholars early 3rd or later; w97: about 170; the chart of Study 4: Italy, 170. w06: it may have been written in Rome."
+
+[[events]]
+id = "old-latin-versions"
+title = { en = "The Old Latin translations", it = "Le antiche versioni latine" }
+short = { en = "Vetus Latina", it = "Vetus Latina" }
+summary = { en = "Latin translations made before Jerome’s Vulgate: the Hebrew Scriptures from the Septuagint, the Christian ones from the Greek. Several translators worked apart, so there was no single text.", it = "Traduzioni latine anteriori alla Vulgata di Girolamo: le Scritture Ebraiche dalla Settanta, quelle cristiane dal greco. Più traduttori lavorarono separatamente, perciò non esisteva un testo unico." }
+textKind = "version"
+when = { between = ["151 CE", "250 CE"] }
+region = "africa"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "w09 4/1 “Even in a Dead Language, the Bible Is Alive”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009251" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "it-2: probably from the latter part of the 2nd century, earliest evidence from Carthage by 250. w09: seems to have begun in the 2nd century in North Africa. Treccani: for Africa between 150 and 230. Region follows the African evidence."
+
+[[events]]
+id = "old-syriac-gospels"
+title = { en = "The Old Syriac Gospels", it = "L’antica versione siriaca dei Vangeli" }
+short = { en = "Old Syriac", it = "Vetus Syra" }
+summary = { en = "A Syriac translation of the four separate Gospels, different from the Diatessaron. It is known from two incomplete manuscripts, the Curetonian and the Sinaitic.", it = "Una traduzione siriaca dei quattro Vangeli separati, diversa dal Diatessaron. La conosciamo da due manoscritti incompleti, il Curetoniano e il Sinaitico." }
+textKind = "version"
+when = { year = "c. 200 CE" }
+region = []
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "w14 9/1 “The Syriac Peshitta—A Window on the World of Early Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014645" }]
+notes = "it-2: the original may have been made from the Greek about 200 CE; w14: late 2nd or early 3rd century. The two manuscripts belong to the manuscripts batch."
+
+[[events]]
+id = "syriac-peshitta"
+title = { en = "The Syriac Peshitta", it = "La Pescitta siriaca" }
+summary = { en = "The common Bible of Syriac-speaking Christians; its name means “simple”. Its Old Testament was translated from the Hebrew, and many manuscripts of it survive.", it = "La Bibbia comune dei cristiani di lingua siriaca; il nome significa “semplice”. L’Antico Testamento fu tradotto dall’ebraico e ne restano numerosi manoscritti." }
+textKind = "version"
+when = { between = ["101 CE", "300 CE"] }
+region = "mesopotamia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "w14 9/1 “The Syriac Peshitta—A Window on the World of Early Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014645" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "w14: likely made during the 2nd or 3rd century, in general use in northern Mesopotamia by the start of the 5th. it-2 and Treccani agree for the Hebrew Scripture part. Treccani: the New Testament was revised in the early 5th century (Rabbula)."
+
+[[events]]
+id = "coptic-versions"
+title = { en = "The Bible in Coptic", it = "La Bibbia in copto" }
+summary = { en = "Translations into the dialects of the native people of Egypt. The main ones are the Sahidic of Upper Egypt and the Bohairic of Lower Egypt.", it = "Traduzioni nei dialetti della popolazione egiziana. Le principali sono la versione sahidica dell’Alto Egitto e quella bohairica del Basso Egitto." }
+textKind = "version"
+when = { between = ["201 CE", "400 CE"] }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Coptic translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077371" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "w92 9/1 “African Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992641" }]
+notes = "Glossary: portions translated during the 3rd century, most books available by the beginning of the 4th. it-2: the versions were probably produced in the 3rd and 4th centuries."
+
+[[events]]
+id = "origen-hexapla"
+title = { en = "Origen’s Hexapla", it = "L’Esapla di Origene" }
+summary = { en = "The Hebrew Scriptures in six parallel columns: the Hebrew, the Hebrew in Greek letters and four Greek texts. Only fragments of this huge work survive.", it = "Le Scritture Ebraiche in sei colonne parallele: l’ebraico, l’ebraico in lettere greche e quattro testi greci. Di quest’opera enorme restano solo frammenti." }
+textKind = "edition"
+when = { year = "c. 245 CE" }
+region = []
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "“All Scripture Is Inspired of God and Beneficial”, Study 5, “The Hebrew Text of the Holy Scriptures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }]
+notes = "Both give about 245 CE as completion. it-2 calls Origen a scholar of Alexandria; the place where he finished is not stated (Treccani mentions the original kept at Caesarea)."
+
+[[events]]
+id = "lucian-recension"
+title = { en = "Lucian of Antioch’s Greek text", it = "Il testo greco di Luciano di Antiochia" }
+short = { en = "Lucian’s text", it = "Testo di Luciano" }
+summary = { en = "Lucian, who founded a school of Bible study at Antioch, produced a revised Greek text of the sacred books with a smoother style. The Gothic version follows it.", it = "Luciano, fondatore di una scuola di esegesi ad Antiochia, preparò un testo greco riveduto dei libri sacri, dallo stile più scorrevole. La versione gotica lo segue." }
+textKind = "edition"
+when = { between = ["254 CE", "312 CE"], chronology = "secular" }
+place = "antioch-syria"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "Treccani: within fifty years of Origen’s death (254); Lucian died a martyr in 312. The window is our reading."
+
+[[events]]
+id = "ulfilas-gothic-bible"
+title = { en = "Gothic Bible of Ulfilas", it = "La Bibbia gotica di Ulfila" }
+short = { en = "Gothic Bible", it = "Bibbia gotica" }
+summary = { en = "Ulfilas invented an alphabet to put the Bible into Gothic, leaving out the books of Samuel and Kings. It is the first literary work in a Germanic language; parts survive.", it = "Ulfila inventò un alfabeto per tradurre la Bibbia in gotico, tralasciando i libri di Samuele e dei Re. È la prima opera letteraria in una lingua germanica; ne restano parti." }
+textKind = "version"
+when = { from = "350 CE", to = "before 381 CE", alternatives = [{ between = ["364 CE", "378 CE"], chronology = "secular", sources = [{ cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }] }] }
+region = "eastern-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "w94 5/15 “The Gothic Bible—A Remarkable Achievement”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1994364" }, { cite = "w65 11/15 “The Story of the German Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1965845" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "w65: he began translating in 350; w94: finished before 381. Treccani: under the emperor Valens (364-378). it-2: made in Moesia; Samuel and Kings are missing (w94, quoting Durant, says only the Books of Kings, the old name for all four). Codex Argenteus belongs to manuscripts."
+
+[[events]]
+id = "athanasius-canon-list"
+title = { en = "Athanasius’ list of the Bible books", it = "L’elenco dei libri biblici di Atanasio" }
+short = { en = "Athanasius’ list", it = "Lista di Atanasio" }
+summary = { en = "In a letter for Easter the bishop of Alexandria named the books accepted as divine and warned against apocryphal ones. His New Testament has the 27 books known today.", it = "In una lettera per la Pasqua il vescovo di Alessandria indicò i libri accettati come divini e mise in guardia dagli apocrifi. Il suo Nuovo Testamento ha i 27 libri di oggi." }
+textKind = "edition"
+when = { year = "367 CE" }
+place = "alexandria"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired of God and Beneficial”, Study 4, “The Bible and Its Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990131" }, { cite = "Athanasius, Letter 39 (New Advent)", url = "https://www.newadvent.org/fathers/2806039.htm" }]
+notes = "Study 4 chart: Athanasius, Alexandria, 367, all New Testament books accepted. Letter 39 is headed \"For 367\"."
+
+[[events]]
+id = "jerome-latin-gospels"
+title = { en = "Jerome’s Latin Gospels", it = "I Vangeli latini di Girolamo" }
+short = { en = "Jerome’s Gospels", it = "Vangeli di Girolamo" }
+summary = { en = "At the wish of Damasus, bishop of Rome, Jerome corrected the Latin Gospels against Greek manuscripts. It was the first step towards the Vulgate.", it = "Su richiesta di Damaso, vescovo di Roma, Girolamo corresse i Vangeli latini confrontandoli con manoscritti greci. Fu il primo passo verso la Vulgata." }
+textKind = "version"
+when = { between = ["383 CE", "384 CE"] }
+place = "rome"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }, { cite = "w99 1/1 “Jerome—A Controversial Pioneer in Bible Translation”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1999007" }]
+notes = "it-2: published 383 or 384; Treccani: in Rome, 383."
+
+[[events]]
+id = "council-of-carthage-canon"
+title = { en = "The Council of Carthage’s list of books", it = "L’elenco dei libri del Concilio di Cartagine" }
+short = { en = "Carthage list", it = "Lista di Cartagine" }
+summary = { en = "A church council drew up a catalogue of the Bible books and proposed adding seven apocryphal ones. The Catholic Church confirmed these only in 1546, at Trent.", it = "Un concilio compilò un catalogo dei libri biblici e propose di aggiungerne sette apocrifi. La Chiesa Cattolica li confermò definitivamente solo nel 1546, a Trento." }
+textKind = "edition"
+when = { year = "397 CE" }
+place = "carthage"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired of God and Beneficial”, Study 4, “The Bible and Its Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990131" }]
+notes = "Study 4: a catalogue was formulated at Carthage in 397, where seven apocryphal books were proposed; definitely confirmed at Trent in 1546. w63 also names Hippo, 393. The publications stress that the canon was not decided by councils."
+
+[[events]]
+id = "philoxenian-syriac-version"
+title = { en = "The Philoxenian Syriac version", it = "La versione siriaca filosseniana" }
+short = { en = "Philoxenian", it = "Filosseniana" }
+summary = { en = "A revision of the Syriac Bible made for Philoxenus, bishop of Hierapolis. It added to the Syriac New Testament the five books that the Peshitta lacked.", it = "Una revisione della Bibbia siriaca voluta da Filosseno, vescovo di Ierapoli. Aggiunse al Nuovo Testamento siriaco i cinque libri che mancavano nella Pescitta." }
+textKind = "version"
+when = { year = "c. 508 CE" }
+region = "aram"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "w14 9/1 “The Syriac Peshitta—A Window on the World of Early Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014645" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "it-2: made by Polycarp about 508. The five books: 2 Peter, 2 and 3 John, Jude, Revelation. Treccani: Thomas of Harkel revised it about a century later (Harclean; no separate entry, no exact year)."
+
+[[events]]
+id = "syro-hexaplar-version"
+title = { en = "Paul of Tella’s Syriac version", it = "La versione siriaca di Paolo di Tella" }
+short = { en = "Syro-Hexapla", it = "Siro-esaplare" }
+summary = { en = "A Syriac translation of the Greek text of Origen’s Hexapla, made in a monastery near Alexandria. The second half survives in a manuscript of the Ambrosian Library in Milan.", it = "Una traduzione siriaca del testo greco dell’Esapla di Origene, fatta in un monastero presso Alessandria. La seconda metà è conservata in un codice della Biblioteca Ambrosiana di Milano." }
+textKind = "version"
+when = { from = "615 CE", to = "617 CE", chronology = "secular" }
+place = "alexandria"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }, { cite = "Catholic Encyclopedia, “Versions of the Bible”", url = "https://www.newadvent.org/cathen/15367a.htm" }]
+notes = "Treccani: 615-617 at the Ennaton monastery near Alexandria; Catholic Encyclopedia: 617."
+
+[[events]]
+id = "cassiodorus-latin-bibles"
+title = { en = "Cassiodorus’ Latin Bibles", it = "Le Bibbie latine di Cassiodoro" }
+short = { en = "Cassiodorus", it = "Cassiodoro" }
+summary = { en = "At his monastery of Vivarium, in Calabria, scholars carefully checked the Latin text. He seems to have been the first to put the whole Latin Bible in a single volume.", it = "Nel suo monastero di Vivarium, in Calabria, alcuni studiosi controllarono con cura il testo latino. A quanto pare fu il primo a raccogliere tutta la Bibbia latina in un solo volume." }
+textKind = "edition"
+when = { between = ["545 CE", "583 CE"] }
+region = "italy"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w01 5/1 “The Bible in a Single Volume”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2001326" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }, { cite = "Catholic Encyclopedia, “Cassiodorus”", url = "https://www.newadvent.org/cathen/03405c.htm" }]
+notes = "w01: born about 485-490, founded Vivarium when about 60 or 70, died likely about 583. The window is derived from these. w01: one of these Bibles, now lost, went to England in 678 and was the model for Codex Amiatinus (manuscripts batch)."
+
+[[events]]
+id = "georgian-bible"
+title = { en = "The Bible in Georgian", it = "La Bibbia in georgiano" }
+summary = { en = "The version made for the Georgians of the Caucasus. It shows the influence of the Greek, but its basis is Armenian and Syriac.", it = "La versione fatta per i georgiani del Caucaso. Risente dell’influsso del greco, ma ha una base armena e siriaca." }
+textKind = "version"
+when = { between = ["551 CE", "600 CE"] }
+region = "asia-minor"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "it-2: completed toward the end of the 6th century. Treccani: first partial translations 5th or 6th century. No Caucasus region in the data; asia-minor used, next to Armenia."
+
+[[events]]
+id = "masorete-vowel-points"
+title = { en = "The Masoretes’ vowel points", it = "I punti vocalici dei masoreti" }
+short = { en = "The Masoretes", it = "I masoreti" }
+summary = { en = "Jewish copyists devised signs for vowels and accents without changing the consonants, and counted words and letters to avoid mistakes. Many modern Bibles are translated from their text.", it = "Copisti ebrei idearono segni per le vocali e gli accenti senza toccare le consonanti, e contavano parole e lettere per evitare errori. Molte Bibbie moderne sono tradotte dal loro testo." }
+textKind = "edition"
+when = { from = "501 CE", to = "1000 CE" }
+place = "tiberias"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w95 9/15 “Who Were the Masoretes?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995688" }, { cite = "New World Translation, glossary, “Masoretic text”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077424" }, { cite = "“All Scripture Is Inspired of God and Beneficial”, Study 5, “The Hebrew Text of the Holy Scriptures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "w97 8/15 “Part One—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997603" }]
+notes = "w95: Masoretes from the 6th to the 10th century; the system that prevailed is that of Tiberias (Ben Asher family). Babylonian Masoretes also worked. Study 5: second half of the first millennium. The glossary: manuscripts from the 6th century onward; words and letters counted."
+
+[[events]]
+id = "arabic-version-spain"
+title = { en = "The Arabic version made in Spain", it = "La versione araba fatta in Spagna" }
+short = { en = "Arabic Bible of Spain", it = "Bibbia araba di Spagna" }
+summary = { en = "The earliest record of an Arabic version of the Scriptures. Under Muslim rule many in Spain spoke Arabic; most of the translations made there are lost.", it = "La più antica notizia di una versione araba delle Scritture. Sotto il dominio musulmano in Spagna molti parlavano arabo; la maggior parte di quelle traduzioni è andata perduta." }
+textKind = "version"
+when = { year = "724 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "w14 3/1 “Making Known the Word of God in Medieval Spain”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014166" }]
+notes = "it-2: earliest record is a version made in Spain in 724. w14: apparently John, bishop of Seville, translated the whole Bible into Arabic in the 8th century. Treccani knows no Arabic versions before the 8th century."
+
+[[events]]
+id = "bede-translates-john"
+title = { en = "Bede’s English Gospel of John", it = "Il Vangelo di Giovanni tradotto da Beda" }
+short = { en = "Bede’s John", it = "Versione di Beda" }
+summary = { en = "On the day he died Bede was still dictating a translation of John into Old English, according to his pupil Cuthbert. The translation has not survived.", it = "Il giorno della sua morte Beda stava ancora dettando una traduzione di Giovanni in antico inglese, racconta il suo discepolo Cuthbert. La traduzione non ci è pervenuta." }
+textKind = "version"
+when = { year = "735 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Catholic Encyclopedia, “The Venerable Bede”", url = "https://www.newadvent.org/cathen/02384a.htm" }, { cite = "Medievalists.net, “The Age of Bede: How a Monk Shaped Early Medieval England”", url = "https://www.medievalists.net/2025/08/bede-early-medieval-england/" }]
+notes = "He died at Jarrow on 26 May 735. Both pages rest on Cuthbert’s letter about his death; Medievalists.net says that the translation is lost."
+
+[[events]]
+id = "alcuin-revises-vulgate"
+title = { en = "Alcuin’s revised Latin Bible", it = "La Bibbia latina riveduta da Alcuino" }
+short = { en = "Alcuin’s Bible", it = "Bibbia di Alcuino" }
+summary = { en = "By order of Charlemagne, Alcuin corrected the text of the Vulgate, which copyists had altered. His text spread through the whole Carolingian empire.", it = "Per ordine di Carlo Magno, Alcuino corresse il testo della Vulgata, alterato dai copisti. Il suo testo si diffuse in tutto l’impero carolingio." }
+textKind = "edition"
+when = { year = "800 CE", alternatives = [{ year = "801 CE", chronology = "secular", sources = [{ cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }] }] }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w09 4/1 “Even in a Dead Language, the Bible Is Alive”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009251" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }, { cite = "Catholic Encyclopedia, “Alcuin”", url = "https://www.newadvent.org/cathen/01276a.htm" }, { cite = "g82 3/8 “The Catholic Church’s Past Attitude Toward the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101982162" }]
+notes = "w09, picture caption: Alcuin’s version of the Latin Bible, 800 CE. Treccani: presented to Charlemagne in 801. Theodulf of Orléans made another revision at about the same time."
+
+[[events]]
+id = "slavonic-bible"
+title = { en = "Cyril and Methodius’ Slavonic Bible", it = "La Bibbia slava di Cirillo e Metodio" }
+short = { en = "Slavonic Bible", it = "Bibbia slava" }
+summary = { en = "Two brothers from Thessalonica created an alphabet for the Slavs of Moravia and translated the Bible for them. Methodius finished it after Cyril’s death.", it = "Due fratelli di Tessalonica crearono un alfabeto per gli slavi di Moravia e tradussero per loro la Bibbia. Metodio la completò dopo la morte di Cirillo." }
+textKind = "version"
+when = { from = "863 CE", to = "885 CE" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w01 3/1 “Cyril and Methodius—Bible Translators Who Invented an Alphabet”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2001166" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "w97 8/15 “Part One—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997603" }]
+notes = "w01: work began in 863 (alphabet and first books a few months before); Methodius finished the rest and died in 885. The end of the span is his death, not a stated year of completion."
+
+[[events]]
+id = "saadia-arabic-bible"
+title = { en = "Saadia Gaon’s Arabic translation", it = "La traduzione araba di Saadia Gaon" }
+short = { en = "Saadia’s Arabic Bible", it = "Bibbia araba di Saadia" }
+summary = { en = "Saadia, head of the Jewish academy of Sura, put most or all of the Hebrew Scriptures into Arabic, with a commentary. His Pentateuch was later printed in polyglot Bibles.", it = "Saadia, capo dell’accademia ebraica di Sura, tradusse in arabo gran parte o tutte le Scritture Ebraiche, con un commento. Il suo Pentateuco fu poi stampato nelle poliglotte." }
+textKind = "version"
+when = { between = ["901 CE", "942 CE"], chronology = "secular" }
+region = []
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }, { cite = "Jewish Encyclopedia, “Saadia b. Joseph”", url = "https://www.jewishencyclopedia.com/articles/12953-saadia-b-joseph-sa-id-al-fayyumi" }]
+notes = "Treccani: 10th century, from the Hebrew; Jewish Encyclopedia: died 942. The window is derived. He worked in several countries, so no region."
+
+[[events]]
+id = "aldred-english-gloss"
+title = { en = "Aldred’s English gloss on the Lindisfarne Gospels", it = "La glossa inglese di Aldred ai Vangeli di Lindisfarne" }
+short = { en = "Lindisfarne gloss", it = "Glossa di Lindisfarne" }
+summary = { en = "Aldred wrote an Old English translation word by word between the Latin lines. It is the oldest surviving translation of the Gospels into English.", it = "Aldred scrisse tra le righe del latino una traduzione parola per parola in antico inglese. È la più antica traduzione inglese dei Vangeli giunta fino a noi." }
+textKind = "version"
+when = { between = ["950 CE", "960 CE"], chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "A. Wojtyś, “Glossing the Unfamiliar in the Lindisfarne Gospels”, Linguistica Silesiana 42 (2021)", url = "https://czasopisma.pan.pl/Content/120265" }, { cite = "Catholic Encyclopedia, “Versions of the Bible”", url = "https://www.newadvent.org/cathen/15367a.htm" }, { cite = "History of Information, “Aldred the Scribe Glosses the Lindisfarne Gospels into Old English”", url = "https://historyofinformation.com/detail.php?id=1648" }]
+notes = "Wojtyś (University of Warsaw): 10th century, by Aldred of Chester-le-Street, the oldest existing English translation of the Gospels. Catholic Encyclopedia: about 950. History of Information: about 950 to 960. The manuscript itself (c. 698) belongs to the manuscripts batch."
+
+[[events]]
+id = "aelfric-old-english-genesis"
+title = { en = "Ælfric’s Genesis in Old English", it = "La Genesi di Ælfric in antico inglese" }
+short = { en = "Ælfric’s Genesis", it = "Genesi di Ælfric" }
+summary = { en = "The nobleman Æthelweard asked the monk Ælfric to translate Genesis as far as Isaac; someone else had done the rest. Ælfric feared that simple readers would want to live like the patriarchs.", it = "Il nobile Æthelweard chiese al monaco Ælfric di tradurre la Genesi fino a Isacco; il resto l’aveva già fatto un altro. Ælfric temeva che i lettori semplici volessero vivere come i patriarchi." }
+textKind = "version"
+when = { between = ["990 CE", "998 CE"], chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "M. Griffith, “Ælfric’s Preface to Genesis”, SELIM 30 (2025)", url = "https://reunido.uniovi.es/index.php/SELIM/article/view/20932" }, { cite = "B. W. Hawk, “Ælfric’s Preface to Genesis: A Translation”", url = "https://brandonwhawk.net/2014/07/30/aelfrics-preface-to-genesis-a-translation/" }, { cite = "Bibles Across Nations, “Old English Hexateuch”", url = "https://bibleacrossnations.rarebook-ubfc.fr/?page_id=1648" }]
+notes = "The facts come from Ælfric’s own preface, a letter to Æthelweard. No open page gives the year, hence low: Æthelweard died about 998 (Bibles Across Nations), Ælfric was born about 955 (Catholic Encyclopedia); the window is our reading. This Genesis later became part of the Old English Hexateuch."
+
+[[events]]
+id = "langton-chapter-division"
+title = { en = "Stephen Langton’s chapter divisions", it = "La divisione in capitoli di Stephen Langton" }
+short = { en = "Bible chapters", it = "Capitoli della Bibbia" }
+summary = { en = "A teacher in Paris and later archbishop of Canterbury, he gave the Bible one system of chapters when students’ copies were divided in different ways. Most Bibles still use it.", it = "Maestro a Parigi e poi arcivescovo di Canterbury, diede alla Bibbia un unico sistema di capitoli, mentre le copie degli studenti erano divise in modi diversi. La maggior parte delle Bibbie lo usa ancora." }
+textKind = "edition"
+when = { between = ["1201 CE", "1225 CE"], alternatives = [{ year = "c. 1214 CE", chronology = "secular", sources = [{ cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }] }] }
+place = "paris"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "wp16 No. 2 “Chapters and Verses—Who Put Them in the Bible?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2016167" }]
+notes = "wp16: early in the 13th century (window is our reading). Treccani: about 1214. Verse numbers belong to the printed batch."
+
+[[events]]
+id = "first-latin-concordance"
+title = { en = "The first concordance of the Latin Bible", it = "La prima concordanza della Bibbia latina" }
+short = { en = "Latin concordance", it = "Concordanza latina" }
+summary = { en = "Dominican friars of Saint-Jacques, led by Hugh of Saint-Cher, made an index of the words of the Latin Bible, with the book and chapter where they occur.", it = "I frati domenicani di Saint-Jacques, guidati da Ugo di Saint-Cher, compilarono un indice delle parole della Bibbia latina, con il libro e il capitolo in cui ricorrono." }
+textKind = "edition"
+when = { from = "1230 CE", to = "1239 CE", chronology = "secular", alternatives = [{ year = "1230 CE", chronology = "secular", sources = [{ cite = "Catholic Encyclopedia, “Concordances of the Bible”", url = "https://www.newadvent.org/cathen/04195a.htm" }] }] }
+place = "paris"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "R. H. Rouse and M. A. Rouse, “The Verbal Concordance to the Scriptures”, Archivum Fratrum Praedicatorum 44 (1974)", url = "https://heyjoe.fbk.eu/index.php/afp/article/download/12081/12082" }, { cite = "History of Information, “The Emergence in Paris of Concordances and Subject Indexes”", url = "https://historyofinformation.com/detail.php?entryid=2310" }, { cite = "Catholic Encyclopedia, “Concordances of the Bible”", url = "https://www.newadvent.org/cathen/04195a.htm" }]
+notes = "History of Information: compiled from 1230 to 1239 in Paris. Rouse and Rouse, the study on it: 1230 as the year of completion is arbitrary and unlikely; well under way by 1235, a copy existed before 1247. Catholic Encyclopedia: completed in 1230; it gave only the places, without quotations, and the small words (nisi, ex, per) were left out."
+
+[[events]]
+id = "first-italian-bible-books"
+title = { en = "The first Bible books in Italian", it = "I primi libri biblici in italiano" }
+short = { en = "Italian Bible books", it = "Libri biblici in volgare" }
+summary = { en = "Anonymous translators turned single books of the Latin Bible into Tuscan, Venetian and other vernaculars. The copies, made by hand, were very costly.", it = "Traduttori anonimi volsero singoli libri della Bibbia latina in toscano, in veneto e in altri volgari. Le copie, scritte a mano, erano molto costose." }
+textKind = "version"
+when = { between = ["1201 CE", "1300 CE"], precision = "century", alternatives = [{ between = ["1201 CE", "1250 CE"], chronology = "secular", sources = [{ cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }] }] }
+region = "italy"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w05 12/15 “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }, { cite = "Treccani, “Bibbia” (Enciclopedia Italiana)", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "w05: the 13th century saw the first translations; Treccani: the manuscripts point to the first half of the century."
+
+[[events]]
+id = "first-french-bible"
+title = { en = "The first complete Bible in French", it = "La prima Bibbia completa in francese" }
+short = { en = "First French Bible", it = "Prima Bibbia francese" }
+summary = { en = "An anonymous translation. Copies were made by hand and cost so much that hardly anyone but nobles and clergy owned one, so it spread little.", it = "Una traduzione anonima. Le copie si facevano a mano e costavano tanto che le possedevano quasi solo nobili ed ecclesiastici, perciò si diffuse poco." }
+textKind = "version"
+when = { between = ["1251 CE", "1300 CE"] }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g97 12/8 “The French Bible’s Fight for Survival”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101997884" }, { cite = "Catholic Encyclopedia, “Versions of the Bible”", url = "https://www.newadvent.org/cathen/15367a.htm" }]
+notes = "Added by the second reader: Waldo’s partial Bible and the Bible historiale were here, the first complete one was missing. g97: second half of the 13th century; Catholic Encyclopedia: 13th century, the parts of unequal merit."
+
+[[events]]
+id = "alfonsine-bible"
+title = { en = "The Alfonsine Bible in Spanish", it = "La Bibbia alfonsina in spagnolo" }
+short = { en = "Alfonsine Bible", it = "Bibbia alfonsina" }
+summary = { en = "King Alfonso X wanted the Scriptures in the new Castilian language. This Bible, made from the Latin, was the largest Spanish translation of its time.", it = "Il re Alfonso X volle le Scritture nella nuova lingua castigliana. Questa Bibbia, tradotta dal latino, fu la più ampia traduzione spagnola del suo tempo." }
+textKind = "version"
+when = { between = ["1252 CE", "1284 CE"] }
+region = "western-europe"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w14 3/1 “Making Known the Word of God in Medieval Spain”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014166" }]
+notes = "The window is Alfonso X’s reign (1252-1284), given by the page."
+
+[[events]]
+id = "bible-historiale"
+title = { en = "Guyart des Moulins’ Bible historiale", it = "La Bible historiale di Guyart des Moulins" }
+short = { en = "Bible historiale", it = "Bible historiale" }
+summary = { en = "A French Bible that mixes the text with history taken from a school book. It was the most copied French translation for some two hundred years.", it = "Una Bibbia francese che unisce al testo notizie storiche tratte da un manuale scolastico. Per circa duecento anni fu la traduzione francese più copiata." }
+textKind = "version"
+when = { from = "1291 CE", to = "1295 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Binghamton University, “The medieval world of the ‘Bible historiale’”", url = "https://www.binghamton.edu/news/story/3499/customized-bibles-the-medieval-world-of-the-bible-historiale" }, { cite = "University of Edinburgh, “Moulins, Guyart des”", url = "https://archives.collections.ed.ac.uk/agents/people/15671" }]
+notes = "Written from 1291 to 1295 at Aire-sur-la-Lys."
+
+[[events]]
+id = "first-czech-bible"
+title = { en = "The first Bible in Czech", it = "La prima Bibbia in ceco" }
+summary = { en = "The oldest known translation of the whole Bible into Czech, apparently the work of several translators. Its earliest copy, the Dresden Bible, burned at Louvain in 1914; two later copies survive.", it = "La più antica traduzione conosciuta dell’intera Bibbia in ceco, a quanto pare opera di più traduttori. La copia più antica, la Bibbia di Dresda, bruciò a Lovanio nel 1914; ne restano due copie più tarde." }
+textKind = "version"
+when = { year = "c. 1360 CE", chronology = "secular", alternatives = [{ between = ["1340 CE", "1369 CE"], chronology = "secular", sources = [{ cite = "P. Spunar, “První staročeský překlad bible v kulturním kontextu 14. století”, Religio 1 (1993), English abstract", url = "https://journals.phil.muni.cz/religio/article/view/22757" }] }] }
+region = "central-europe"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "M. Theisen, “The Making of the Wenceslas Bible” (2024)", url = "https://manuscripta.at/Ma-zu-Bu/dateien/Theisen-Maria_Making-of-the-Wenceslas-Bible_2024.pdf" }, { cite = "M. Pytlíková, “The Source of Expository Notes to the Oldest Czech Bible” (Czech Academy of Sciences, 2013)", url = "https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-9448b798-eb6f-4c3e-955e-065a96099b3b/c/marketa_pytlikova_119-129.pdf" }]
+notes = "Theisen and Pytlíková: about 1360; Spunar: begun after 1340, finished in the late 1360s. Pytlíková and Spunar: two groups of translators; Theisen: probably one Augustinian or Dominican, a joint work is possible. The Dresden manuscript itself was copied between the 1360s and the 1380s, and burned at Louvain in 1914. The copies: the Litoměřice-Třeboň Bible (1411-14) and the Olomouc Bible (1417)."
+
+[[events]]
+id = "shem-tob-hebrew-matthew"
+title = { en = "Shem-Tob’s Hebrew Gospel of Matthew", it = "Il Matteo ebraico di Shem-Tob" }
+short = { en = "Shem-Tob’s Matthew", it = "Il Matteo di Shem-Tob" }
+summary = { en = "A Jewish physician in Spain included a Hebrew text of Matthew in a work written against Christianity. Where God’s name belongs, this text has “the Name”, written out or abbreviated.", it = "Un medico ebreo di Spagna inserì un testo ebraico di Matteo in un’opera scritta contro il cristianesimo. Al posto del nome di Dio questo testo ha “il Nome”, per esteso o abbreviato." }
+textKind = "version"
+when = { year = "c. 1385 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "New World Translation, appendix C4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070244" }, { cite = "w97 8/15 p. 30 “Questions From Readers”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997608" }, { cite = "w96 8/15 “Jesus’ Coming or Jesus’ Presence—Which?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1996602" }]
+notes = "C4 lists it as J2: Even Bohan by Shem-Tob ben Isaac Ibn Shaprut, Spain, c. 1385. w97: the Hebrew for “the Name” stands there 19 times, written out or abbreviated. The Hebrew text of Matthew may be much older than the book (w96, w97); the date is that of the book."
+
+[[events]]
+id = "alba-bible"
+title = { en = "The Alba Bible", it = "La Bibbia di Alba" }
+summary = { en = "Rabbi Moisés Arragel translated the Hebrew Scriptures into Castilian, with notes, for a Christian nobleman, Luis de Guzmán. It has over 300 miniatures and is kept in Madrid.", it = "Il rabbino Moisés Arragel tradusse in castigliano le Scritture Ebraiche, con note, per un nobile cristiano, Luis de Guzmán. Ha più di 300 miniature ed è conservata a Madrid." }
+textKind = "version"
+when = { from = "1422 CE", to = "1430 CE", chronology = "secular", alternatives = [{ from = { year = "1422 CE", chronology = "secular" }, to = { year = "1433 CE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Coproduced Religions (University of Bern), “The Alba Bible”", url = "https://coproduced-religions.org/resources/sources/the-alba-bible-a-medieval-spanish-co-production-by-a-rabbi-and-the-friars-of-toledo" }] }] }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w14 3/1 “Making Known the Word of God in Medieval Spain”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014166" }, { cite = "Coproduced Religions (University of Bern), “The Alba Bible”", url = "https://coproduced-religions.org/resources/sources/the-alba-bible-a-medieval-spanish-co-production-by-a-rabbi-and-the-friars-of-toledo" }, { cite = "Palacio de Liria, “The Alba Bible: The Medieval Treasure of Liria Palace”", url = "https://www.palaciodeliria.com/en/actualidad/alba-bible-liria-palace" }, { cite = "Ziereis Facsimiles, “Alba Bible”", url = "https://www.facsimiles.com/facsimiles/alba-bible" }]
+notes = "w14 says only \"completed in the 15th century\". Commissioned in 1422 (all); finished 2 June 1430 (Ziereis). Coproduced Religions: translated at Maqueda between 1422 and the early 1430s, 325 miniatures; a study it cites has 1422-1433. The palace, which keeps it, counts 334."
+
+[[events]]
+id = "first-hebrew-concordance"
+title = { en = "The first Hebrew Bible concordance", it = "La prima concordanza ebraica della Bibbia" }
+short = { en = "Hebrew concordance", it = "Concordanza ebraica" }
+summary = { en = "Isaac Nathan arranged the words of the Hebrew Scriptures by their roots, using the Christian chapter numbers, to help Jews in study and in debate.", it = "Isaac Nathan ordinò le parole delle Scritture Ebraiche per radice, usando i capitoli dei cristiani, per aiutare gli ebrei nello studio e nelle dispute." }
+textKind = "edition"
+when = { from = "1437 CE", to = "1447 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Jewish Encyclopedia, “Nathan, Isaac ben Kalonymus”", url = "https://www.jewishencyclopedia.com/articles/11356-nathan-isaac-ben-kalonymus-ben-judah.html" }, { cite = "The Jewish Link, “The First Biblical Concordance in Hebrew (15th Century)”", url = "https://jewishlink.news/the-first-biblical-concordance-in-hebrew-15th-century/" }, { cite = "Catholic Encyclopedia, “Concordances of the Bible”", url = "https://www.newadvent.org/cathen/04195a.htm" }]
+notes = "Jewish Encyclopedia and The Jewish Link: 1437-1447; Catholic Encyclopedia: 1438-1448. The chapters and the two aims are in The Jewish Link. First printed at Venice in 1523. He lived at Arles."
+
+[[events]]
+id = "muratorian-fragment-published"
+title = { en = "Muratori publishes an ancient list of Bible books", it = "Muratori pubblica un antico elenco di libri biblici" }
+short = { en = "Muratori’s find", it = "Scoperta di Muratori" }
+summary = { en = "The historian Ludovico Antonio Muratori had found it in a codex of the Ambrosian Library. Its 85 lines show that most of the Christian Greek Scriptures were already accepted in the second century.", it = "Lo storico Ludovico Antonio Muratori l’aveva scoperto in un codice della Biblioteca Ambrosiana. Le sue 85 righe mostrano che nel II secolo la maggior parte delle Scritture Greche Cristiane era già accettata." }
+textKind = "find"
+finds = ["muratorian-fragment"]
+when = { year = "1740 CE" }
+place = "milan"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w06 2/15 “Early Confirmation of the Bible Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006123" }, { cite = "New World Translation, glossary, “Muratorian Fragment”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077436" }, { cite = "“All Scripture Is Inspired of God and Beneficial”, Study 4, “The Bible and Its Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990131" }]
+notes = "Added by the second reader, the find of muratorian-fragment. All three: found in the Ambrosian Library, published in 1740; the year of the discovery itself is not given."
+
+[[events]]
+id = "hexapla-psalms-found"
+title = { en = "Mercati finds Psalms of the Hexapla in Milan", it = "Mercati scopre a Milano Salmi dell’Esapla" }
+short = { en = "Hexapla Psalms found", it = "Salmi dell’Esapla" }
+summary = { en = "Under later writing, a manuscript of the Ambrosian Library keeps parts of the Psalms from Origen’s work, copied in the ninth century. In all its columns God’s name is in Hebrew letters.", it = "Sotto una scrittura più recente, un codice della Biblioteca Ambrosiana conserva parti dei Salmi dell’opera di Origene, copiate nel IX secolo. In tutte le colonne il nome di Dio è in lettere ebraiche." }
+textKind = "find"
+finds = ["origen-hexapla"]
+when = { year = "1893 CE", chronology = "secular" }
+place = "milan"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Mercati, Giovanni” (Dizionario Biografico degli Italiani)", url = "https://www.treccani.it/enciclopedia/giovanni-mercati_(Dizionario-Biografico)/" }, { cite = "NWT Reference Bible, appendix 1C “The Divine Name in Ancient Greek Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001060075" }, { cite = "g01 7/22 “Milan and Turin—Delightful Cities to Visit”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001527" }]
+notes = "Added by the second reader, a find for origen-hexapla. Treccani: Mercati discovered the fragments in 1893 and announced them in 1896; the edition came out in 1958, after his death. Appendix 1C: Ambrosian O 39 sup., end of the 9th century, five columns, the Tetragrammaton in square Hebrew characters in all five."

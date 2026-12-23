@@ -221,12 +221,15 @@ notes = "Gives the Company rule over Bengal."
 [[events]]
 id = "carey-bengali-bible"
 title = { en = "William Carey issues a complete Bengali Bible", it = "William Carey pubblica una Bibbia completa in bengali" }
+short = { en = "Carey’s Bengali Bible", it = "Bibbia in bengali" }
+summary = { en = "William Carey, once a British shoemaker, set up a press in Bengal; with his helpers he put all or part of the Bible into many languages of India.", it = "William Carey, un tempo calzolaio in Gran Bretagna, impiantò una tipografia nel Bengala e con i collaboratori portò la Bibbia in molte lingue dell’India." }
+textKind = "version"
 when = { year = "1809 CE" }
 region = "india"
 importance = "minor"
-confidence = "medium"
-sources = [{ cite = "Awake! 8 June 1979, pp. 24-26, “Translating the Bible in India” (g79 6/8)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101979409" }]
-notes = "Awake!: press in Calcutta 1798, at Serampore 1800, the whole Bible in Bengali four years after 1805, hence 1809 (derived)."
+confidence = "high"
+sources = [{ cite = "Awake!, 8 June 1979, “Translating the Bible in India”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101979409" }, { cite = "Catholic Encyclopedia, “Versions of the Bible”", url = "https://www.newadvent.org/cathen/15367a.htm" }]
+notes = "Awake!: press in Calcutta 1798, at Serampore 1800, the whole Bible in Bengali four years after 1805, hence 1809. Catholic Encyclopedia: New Testament 1801, Old Testament 1802-09."
 
 [[events]]
 id = "indian-rising-of-1857"

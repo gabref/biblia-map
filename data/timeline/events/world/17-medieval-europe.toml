@@ -277,12 +277,15 @@ notes = "Council of Clermont."
 [[events]]
 id = "waldo-bible-translation"
 title = { en = "Waldo of Lyon preaches and has Bible books translated", it = "Valdo di Lione predica e fa tradurre libri della Bibbia" }
-when = { between = ["1176 CE", "1180 CE"] }
+short = { en = "Waldo’s translation", it = "La Bibbia di Valdo" }
+summary = { en = "A rich merchant, he had two priests put the Gospels and other Bible books into the language of the common people, and had the translation presented to Pope Alexander III.", it = "Ricco mercante, incaricò due preti di tradurre i Vangeli e altri libri biblici nella lingua della gente comune, e fece presentare la traduzione a papa Alessandro III." }
+textKind = "version"
+when = { between = ["1170 CE", "1179 CE"] }
 region = "western-europe"
 importance = "minor"
 confidence = "medium"
-sources = [{ cite = "Watchtower Online Library, “The Waldenses—Heretics or Truth-Seekers?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1981566" }]
-notes = "The article says the preaching began in the late 1170s and gives no year for the translation; the window is our reading. Excommunication in 1184."
+sources = [{ cite = "w02 3/15 “The Waldenses—From Heresy to Protestantism”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2002205" }, { cite = "g97 12/8 “The French Bible’s Fight for Survival”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101997884" }, { cite = "w81 8/1 “The Waldenses—Heretics or Truth-Seekers?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1981566" }]
+notes = "No page gives the year of the translation; the window is our reading: the movement began about 1170 (w02) and the partial Bible was presented to Alexander III at the Third Lateran Council in 1179 (g97). The language: Franco-Provençal of eastern central France (w02), Provençal (g97, w81). Excommunication in 1184."
 
 [[events]]
 id = "magna-carta"
@@ -320,11 +323,14 @@ notes = "Conventional dates."
 [[events]]
 id = "wycliffe-bible-english"
 title = { en = "Wycliffe’s circle puts the Bible into English", it = "Wycliffe e i collaboratori traducono la Bibbia in inglese" }
+short = { en = "Wycliffe’s Bible", it = "Bibbia di Wycliffe" }
+summary = { en = "Wycliffe and his associates translated the Latin Vulgate into English, so that ordinary people could read the Bible themselves. The rendering was very literal.", it = "Wycliffe e i suoi collaboratori tradussero in inglese la Vulgata latina, perché anche la gente comune potesse leggere la Bibbia. La resa era molto letterale." }
+textKind = "version"
 when = { from = "1379 CE", to = "1382 CE" }
 region = "western-europe"
 importance = "normal"
 confidence = "high"
-sources = [{ cite = "Watchtower Online Library, “John Wycliffe, Champion of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1980486" }, { cite = "Watchtower Online Library, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }]
+sources = [{ cite = "w80 7/1 “John Wycliffe, Champion of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1980486" }, { cite = "w97 9/15 “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }]
 notes = "Work of 1379-1382 according to the article; Wycliffe died in 1384."
 
 [[events]]
@@ -424,11 +430,14 @@ notes = "Condemned at Constance on 6 July 1415 and burned outside the town."
 [[events]]
 id = "gutenberg-bible"
 title = { en = "Gutenberg prints the Bible with movable type", it = "Gutenberg stampa la Bibbia a caratteri mobili" }
+short = { en = "Gutenberg Bible", it = "Bibbia di Gutenberg" }
+summary = { en = "The first Bible printed with movable type, an edition of the Latin Vulgate. Within forty years all or part of the Bible was in print in a dozen other languages.", it = "La prima Bibbia stampata a caratteri mobili, un’edizione della Vulgata latina. In quarant’anni la Bibbia, o parte di essa, fu stampata in altre dodici lingue." }
+textKind = "edition"
 when = { year = "c. 1455 CE" }
 place = "mainz"
 importance = "major"
 confidence = "high"
-sources = [{ cite = "Watchtower Online Library, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }, { cite = "Treccani, “Tipografia (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/tipografia_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Gutenberg, Johann”", url = "https://www.treccani.it/enciclopedia/johann-gutenberg/" }]
+sources = [{ cite = "The Watchtower, 15 September 1997, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }, { cite = "Treccani, “Tipografia (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/tipografia_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Gutenberg, Johann”", url = "https://www.treccani.it/enciclopedia/johann-gutenberg/" }]
 notes = "Latin Vulgate, about 1454-55; Mainz is where Gutenberg was then working."
 
 [[events]]

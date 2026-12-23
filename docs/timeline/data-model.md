@@ -888,7 +888,9 @@ Secular dates before that clash with the Flood (2370 BCE) and stay out. What the
   wherever room is short.
 - **After 100 CE** Regions gives the years their full length and shows everything. Main and the spiral
   shorten them, so they leave world history out of the long break and show only `major` events from
-  1870 on.
+  1870 on. The reader can open the break: on Main a period that ends after 100 CE gives those years
+  their full length, with their `major` and `normal` events; on the spiral they are picked like an era
+  and have their own lists.
 - **States and dynasties** of every `kind` are bands in the lane of their land. One that began after
   100 CE and has no end reaches our days.
 - **Places** in a world file are drawn on the map only from 50 years before to 50 years after the time
@@ -900,7 +902,8 @@ Secular dates before that clash with the Flood (2370 BCE) and stay out. What the
 How the Bible reached us, and what else was written around it: copies, translations, printed texts,
 ancient historians, inscriptions, and the day each was found again. These are events with a
 `textKind`, in `events/texts/` or beside the world event they already were. Main and Regions show
-them; on Main the years from 100 to 1870 CE are closed until the reader opens them.
+them; on Main the years from 100 to 1870 CE are closed until the reader opens them, and the spiral
+lists them with the years it skips.
 
 | `textKind` | What it is | `when` |
 | --- | --- | --- |
@@ -915,6 +918,8 @@ them; on Main the years from 100 to 1870 CE are closed until the reader opens th
   when the title is longer than the chart has room for, about 24 characters.
 - Every one needs a `summary` (a warning without it): the reader who does not know the name learns
   from it what the thing is and where it is kept.
+- `importance`: `major` only for the few that everyone has heard of, which come first where room is
+  short; `minor` for what only a closer look needs, shown in windows of 300 years or less.
 - A find names its texts in `finds`. The page draws the line from when a text was written to when it
   was found, and links the two cards both ways. A find cannot come before the text was written.
 - `scope = "world"`, except for what the Bible itself tells.
@@ -1431,7 +1436,7 @@ right, and only the first is to scale with the rest of the page:
 | Zone | What lands there | How it is drawn |
 | --- | --- | --- |
 | `main` | Everything up to 100 CE. | Linear, zoomable: the axis described in the design brief. |
-| `gap` | [World history](#world-history) from 100 to 1870 CE, which only Regions shows. A fulfilment dated here (rare: 455 CE, 1799 CE) is pinned to the notch with its year written out. | A fixed-width break; never zooms. In Regions, once the reader opens the later years, these have their full length. |
+| `gap` | The [history of the texts](#history-of-the-texts) and [of the world](#world-history) from 100 to 1870 CE. A fulfilment dated here (rare: 455 CE, 1799 CE) is pinned to the notch with its year written out. | A fixed-width break until the reader opens it, on Main (a period that ends after 100 CE) or in Regions. Then the axis is one linear scale from the first year of the period to 2050. |
 | `modern` | Fulfilments dated 1870–2050 CE, and the `major` events of world history. | A short linear segment with its own ticks (decades). Fixed width; years are legible, distances are **not** comparable with the main axis. |
 | `future` | `future = true`. | An open-ended area after "today", no ticks. Fulfilments take evenly spaced slots by `order`, unordered ones after them. |
 

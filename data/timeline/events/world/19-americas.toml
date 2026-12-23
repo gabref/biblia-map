@@ -123,11 +123,14 @@ notes = "Treccani New York: Manhattan bought 1626. Other Treccani entries (searc
 [[events]]
 id = "eliot-bible-massachusett"
 title = { en = "John Eliot’s Massachusett Bible is printed", it = "Si stampa la Bibbia di John Eliot in massachusett" }
+short = { en = "Eliot’s Indian Bible", it = "Bibbia di Eliot" }
+summary = { en = "The first complete Bible in a North American Indian language. John Eliot worked fifteen years to learn Massachusett and to devise a way of writing it.", it = "La prima Bibbia completa in una lingua degli indiani del Nordamerica. John Eliot faticò quindici anni per imparare il massachusett e trovare il modo di scriverlo." }
+textKind = "version"
 when = { year = "1663 CE" }
 region = "north-america"
 importance = "minor"
 confidence = "high"
-sources = [{ cite = "Awake! (1999), “Native Americans and the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999327" }]
+sources = [{ cite = "Awake!, 8 May 1999, “Native Americans and the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999327" }]
 notes = "First complete Bible in a North American Indian language."
 
 [[events]]

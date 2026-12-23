@@ -1,0 +1,61 @@
+# Places for the inscriptions batch of the history of the texts.
+
+[[places]]
+id = "dibon"
+name = { en = "Dibon", it = "Dibon" }
+region = "transjordan"
+lat = 31.499
+lon = 35.786
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Dhiban”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Dhiban" }]
+
+[[places]]
+id = "gezer"
+name = { en = "Gezer", it = "Ghezer" }
+region = "canaan"
+lat = 31.859
+lon = 34.919
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Gezer”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Gezer" }]
+
+[[places]]
+id = "mari"
+name = { en = "Mari", it = "Mari" }
+region = "mesopotamia"
+lat = 34.549
+lon = 40.89
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Mari, Syria”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mari,_Syria" }]
+
+[[places]]
+id = "elephantine"
+name = { en = "Elephantine", it = "Elefantina" }
+region = "egypt"
+lat = 24.09
+lon = 32.89
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Elephantine”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Elephantine" }]
+
+[[places]]
+id = "delphi"
+name = { en = "Delphi", it = "Delfi" }
+region = "greece"
+lat = 38.482
+lon = 22.501
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Delphi”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Delphi" }]
+
+[[places]]
+id = "nag-hammadi"
+name = { en = "Nag Hammadi", it = "Nag Hammadi" }
+region = "egypt"
+lat = 26.05
+lon = 32.25
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Nag Hammadi”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nag_Hammadi" }]

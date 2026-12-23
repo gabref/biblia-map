@@ -148,6 +148,9 @@ notes = "Livius: a treaty of 1259 divided Syria between the two powers. Drawn in
 [[events]]
 id = "merneptah-stele-names-israel"
 title = { en = "Merneptah’s victory stele names Israel", it = "La stele di Merneptah nomina Israele" }
+textKind = "inscription"
+short = { en = "Merneptah Stele", it = "Stele di Merneptah" }
+summary = { en = "A hymn on black granite in praise of the king’s victories. It boasts that Israel is laid waste: the oldest known mention of that people outside the Bible. It is in Cairo.", it = "Un inno su granito nero che celebra le vittorie del re. Vanta anche l’annientamento d’Israele: è la più antica menzione nota di quel popolo fuori dalla Bibbia. È al Cairo." }
 when = { year = "c. 1210 BCE", alternatives = [{ year = "c. 1220 BCE", chronology = "secular", sources = [{ cite = "Treccani, Storia della civiltà europea, “Israele e il Levante” (G. Lacerenza)", url = "https://www.treccani.it/enciclopedia/israele-e-il-levante_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }], notes = "Treccani (Lacerenza); its entry on Merenptah has a later reign, 1213-1203. No reason for the publications’ rounder year was found; it falls within the reigns that historians give." }] }
 region = "egypt"
 groups = ["new-kingdom-of-egypt"]
@@ -224,6 +227,9 @@ notes = "Livius and Treccani: 853. Insight (“Chronology”) reports the year a
 [[events]]
 id = "mesha-stele"
 title = { en = "Mesha of Moab records his revolt against Israel", it = "Mesa di Moab narra la sua rivolta contro Israele" }
+textKind = "inscription"
+short = { en = "Mesha Stele", it = "Stele di Mesa" }
+summary = { en = "On this stone the king of Moab tells how he threw off Israel’s rule. It names King Omri of Israel and, in line 18, the God of Israel by name. It is in the Louvre.", it = "Su questa pietra il re di Moab racconta come si liberò dal dominio d’Israele. Nomina il re Omri e, alla riga 18, il Dio d’Israele con il suo nome. È al Louvre." }
 when = { between = ["900 BCE", "876 BCE"], alternatives = [{ year = "c. 840 BCE", chronology = "secular", sources = [{ cite = "Livius, “Dibon, Mesha Stela”", url = "https://www.livius.org/pictures/jordan/dhiban-dibon/mesha-stela/" }, { cite = "Musée du Louvre, Collections, “Stèle de Mesha” (AO 5066)", url = "https://collections.louvre.fr/en/ark:/53355/cl010120339" }, { cite = "Treccani, Storia della civiltà europea, “Israele e il Levante” (G. Lacerenza)", url = "https://www.treccani.it/enciclopedia/israele-e-il-levante_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Livius: about 840; the Louvre: cut shortly after 842 (its catalogue field has 830-805); Treccani puts the events about 840. Why the publications have an earlier date: Moab revolted as soon as Ahab died (2 Ki 3:5), and Insight, counting by the Bible’s own figures for the kings, has Ahab die about 920 BCE; Treccani has him die in 852." }, { year = "830 BCE", sources = [{ cite = "g04 1/22 pp. 5-9 “The Fight Against God’s Name”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102004042" }], notes = "Awake! 2004, in the caption of a picture of the stone, without a reason." }] }
 region = "transjordan"
 groups = ["kingdom-of-moab", "kingdom-of-israel"]
@@ -258,6 +264,9 @@ notes = "Insight (“Money”) reports the common belief that the first coins we
 [[events]]
 id = "ashurbanipal-gathers-his-library"
 title = { en = "Ashurbanipal gathers a great library at Nineveh", it = "Assurbanipal raccoglie una grande biblioteca a Ninive" }
+textKind = "inscription"
+short = { en = "Nineveh library", it = "Biblioteca di Ninive" }
+summary = { en = "The Assyrian king had writings collected from all over his realm: over 20,000 clay tablets on law, history, religion, medicine and trade.", it = "Il re assiro fece raccogliere scritti da tutto il regno: oltre 20.000 tavolette su leggi, storia, religione, medicina e affari." }
 when = { year = "c. 650 BCE" }
 place = "nineveh"
 groups = ["assyrian-empire"]
@@ -292,6 +301,9 @@ notes = "Insight: Cyrus took Ecbatana in 550 BCE and ended the rule of the Medes
 [[events]]
 id = "behistun-inscription"
 title = { en = "Darius I has his victories carved at Behistun", it = "Dario I fa incidere le sue vittorie a Behistun" }
+textKind = "inscription"
+short = { en = "Behistun inscription", it = "Iscrizione di Behistun" }
+summary = { en = "The king’s own account of how he put down revolts, cut high on a cliff in Old Persian, Elamite and Babylonian. The three languages later became the key to cuneiform.", it = "Il racconto del re su come domò le rivolte, inciso in alto sulla roccia in persiano antico, elamico e babilonese. Le tre lingue furono poi la chiave del cuneiforme." }
 when = { from = "520 BCE", to = "519 BCE", chronology = "secular" }
 place = "behistun"
 groups = ["medo-persian-empire"]
@@ -347,17 +359,23 @@ notes = "Awake!: about 300 BCE, on the island of Pharos."
 [[events]]
 id = "septuagint-begun"
 title = { en = "The Greek Septuagint translation begins in Alexandria", it = "Ad Alessandria inizia la traduzione dei Settanta" }
+short = { en = "Septuagint begun", it = "Inizio della Settanta" }
+summary = { en = "The first Greek translation of the Hebrew Scriptures, made for Jews who spoke Greek. It began with the five books of Moses.", it = "La prima traduzione greca delle Scritture Ebraiche, fatta per gli ebrei che parlavano greco. Cominciò con i cinque libri di Mosè." }
+textKind = "version"
 when = { year = "c. 280 BCE" }
 place = "alexandria"
 groups = ["ptolemaic-kingdom"]
-importance = "normal"
+importance = "major"
 confidence = "high"
-sources = [{ cite = "w88 2/1 pp. 23-27 “Part 1—Ancient Egypt—First of the Great World Powers”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988087" }, { cite = "it-1 “Alexandria”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Alexandria/" }, { cite = "Livius, “Septuagint”", url = "https://www.livius.org/sources/about/septuagint/" }]
-notes = "The Watchtower: begun about 280 BCE in Alexandria. Insight links the start with the time of Ptolemy II (285-246 BCE); Livius has the first half of the third century, which agrees. The whole was finished much later."
+sources = [{ cite = "w88 2/1 pp. 23-27 “Part 1—Ancient Egypt—First of the Great World Powers”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988087" }, { cite = "it-1 “Alexandria”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Alexandria/" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "New World Translation, glossary, “Septuagint”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077384" }, { cite = "Livius, “Septuagint”", url = "https://www.livius.org/sources/about/septuagint/" }]
+notes = "The Watchtower: begun about 280 BCE in Alexandria. Insight links the start with the time of Ptolemy II (285-246 BCE); Livius has the first half of the third century, which agrees. it-2 “Versions”: the Pentateuch first, by tradition through 72 scholars, then the other books by degrees. The whole was finished much later."
 
 [[events]]
 id = "rosetta-stone-decree"
 title = { en = "The decree of the Rosetta Stone is issued", it = "È emanato il decreto della Stele di Rosetta" }
+textKind = "inscription"
+short = { en = "Rosetta decree", it = "Decreto di Rosetta" }
+summary = { en = "Egypt’s priests decree new honours for King Ptolemy V; the copy on the Rosetta Stone later became the key to the hieroglyphs.", it = "I sacerdoti egizi decretano nuovi onori per il re Tolomeo V; la copia sulla Stele di Rosetta divenne poi la chiave dei geroglifici." }
 when = { year = "196 BCE" }
 place = "memphis"
 groups = ["ptolemaic-kingdom"]

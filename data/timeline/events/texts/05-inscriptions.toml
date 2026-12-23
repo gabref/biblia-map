@@ -1,0 +1,788 @@
+# The history of the texts: inscriptions, tablets, letters and papyri that are not the Bible, and their discovery (batch inscriptions).
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "hammurabi-law-stele"
+title = { en = "Hammurabi’s law stele", it = "La stele delle leggi di Hammurabi" }
+short = { en = "Hammurabi’s laws", it = "Leggi di Hammurabi" }
+summary = { en = "A black stone over two metres tall with 282 laws of a king of Babylon, often compared with the Law of Moses. A conqueror later took it to Susa; it is now in the Louvre.", it = "Una pietra nera alta più di due metri con 282 leggi di un re di Babilonia, spesso confrontate con la Legge di Mosè. Un conquistatore la portò poi a Susa; oggi è al Louvre." }
+textKind = "inscription"
+when = { between = ["1755 BCE", "1750 BCE"], chronology = "secular", alternatives = [{ year = "1700 BCE", sources = [{ cite = "g88 11/22 pp. 7-8 “When the Battering Will Stop”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101988843" }], notes = "Awake! 1988 gives the laws this round year, without a reason. The publications do not agree among themselves: The Watchtower 2005 has him destroy Mari about 1760, Awake! 2003 in the 18th century, and The Watchtower 1980 passes on a reign of 1728-1686." }] }
+place = "babylon"
+groups = ["old-babylonian-kingdom"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Universität Münster, “Kodex Hammurapi”", url = "https://www.uni-muenster.de/Altoriental/institut/sammlung/foyer/Kodex_Hammurapi.html" }, { cite = "w80 10/1 pp. 5-9 “Archaeology Confirms the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1980722" }, { cite = "it-1 “Crime and Punishment”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001073" }, { cite = "g81 1/22 p. 20 “Did Mosaic Law Copy Hammurabi’s Code?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101981049" }, { cite = "g88 11/22 pp. 7-8 “When the Battering Will Stop”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101988843" }, { cite = "w05 5/15 pp. 10-13 “Mari—Ancient Queen of the Desert”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005364" }, { cite = "g03 2/8 pp. 24-27 “Syria—Echoes of an Interesting Past”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102003090" }]
+notes = "Münster: about 1755-1750 BCE, 2.25 m, 282 sections; it thinks the stele first stood in Sippar. Insight and Awake! 1981 say in the temple of Marduk in Babylon, hence the place. Drawn like the existing event hammurabi-issues-his-laws: the secular date stays because the publications differ among themselves and their two latest words on this king fit it. Low because the date of the king is disputed."
+
+[[events]]
+id = "mari-tablets"
+title = { en = "The palace tablets of Mari", it = "Le tavolette del palazzo di Mari" }
+short = { en = "Mari tablets", it = "Tavolette di Mari" }
+summary = { en = "Some 20,000 cuneiform letters and accounts from a great palace on the Euphrates, showing how people and kings lived in the age of the patriarchs.", it = "Circa 20.000 lettere e registri in cuneiforme da un grande palazzo sull’Eufrate: mostrano come vivevano sudditi e re all’epoca dei patriarchi." }
+textKind = "inscription"
+when = { between = ["2000 BCE", "1760 BCE"] }
+place = "mari"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "w05 5/15 pp. 10-13 “Mari—Ancient Queen of the Desert”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005364" }, { cite = "g03 2/8 pp. 24-27 “Syria—Echoes of an Interesting Past”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102003090" }]
+notes = "The Watchtower 2005: the tablets show life at the beginning of the second millennium BCE, and Hammurabi destroyed the city about 1760, which closes the window. Insight has more than 20,000 tablets, Awake! 2003 at least 15,000."
+
+[[events]]
+id = "amarna-letters"
+title = { en = "The Amarna letters", it = "Le lettere di Amarna" }
+summary = { en = "Clay letters to the kings of Egypt from great rulers and from the lords of towns in Canaan, Jerusalem among them, full of quarrels and pleas for help.", it = "Lettere su argilla ai re d’Egitto da grandi sovrani e da signori di città cananee, anche di Gerusalemme, piene di contese e richieste di aiuto." }
+textKind = "inscription"
+when = { year = "before 1473 BCE", alternatives = [{ between = ["1390 BCE", "1336 BCE"], chronology = "secular", sources = [{ cite = "National Geographic History, “Egypt’s Amarna Letters revealed diplomacy”", url = "https://www.nationalgeographic.com/history/history-magazine/article/pharaohs-amarna-letters-expose-politics-3300-years-ago" }], notes = "National Geographic: the archive runs through the reigns of Amenhotep III (1390-1353) and Akhenaten (1353-1336). Why the publications have an earlier date: the letters show each town of Canaan under a king of its own, as in the book of Joshua, and the stele of Merneptah finds Israel already in the land; so The Watchtower 1988 sets the conquest of 1473 BCE between the two, and Insight (“Canaan”) has the letters come in the centuries before it." }] }
+place = "amarna"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "w88 2/1 pp. 23-27 “Part 1—Ancient Egypt—First of the Great World Powers”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988087" }, { cite = "it-1 “Canaan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000874" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "National Geographic History, “Egypt’s Amarna Letters revealed diplomacy”", url = "https://www.nationalgeographic.com/history/history-magazine/article/pharaohs-amarna-letters-expose-politics-3300-years-ago" }]
+notes = "The Watchtower 1988: perhaps written shortly before Israel entered Canaan; Insight (“Canaan”): during some two centuries before the conquest of 1473 BCE. The existing event akhenaten-promotes-the-sun-disc keeps the secular reign of the king who received many of them, as the rules ask for a foreign ruler, so the letters stand earlier than he does. Insight counts some 380 tablets."
+
+[[events]]
+id = "ugarit-religious-tablets"
+title = { en = "The myth tablets of Ugarit", it = "Le tavolette mitologiche di Ugarit" }
+short = { en = "Ugarit tablets", it = "Tavolette di Ugarit" }
+summary = { en = "Poems and ritual texts on clay from a port in Syria. They tell of Baal and the other gods whose worship the Bible condemns in Canaan.", it = "Poemi e testi rituali su argilla di un porto della Siria. Parlano di Baal e degli altri dèi il cui culto la Bibbia condanna in Canaan." }
+textKind = "inscription"
+when = { between = ["1500 BCE", "1350 BCE"] }
+place = "ugarit"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "w03 7/15 pp. 24-28 “Ugarit—Ancient City in the Shadow of Baal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2003526" }, { cite = "g03 2/8 pp. 24-27 “Syria—Echoes of an Interesting Past”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102003090" }]
+notes = "Insight: hundreds of religious texts thought to be of the 15th and the early 14th century BCE; “early” is read here as its first half."
+
+[[events]]
+id = "gezer-calendar"
+title = { en = "The Gezer calendar", it = "Il calendario di Ghezer" }
+summary = { en = "A small limestone tablet that lists the farm work of the year month by month: one of the oldest Hebrew writings known, perhaps a schoolboy’s exercise. It is in Istanbul.", it = "Una tavoletta di calcare che elenca mese per mese i lavori agricoli: uno dei più antichi scritti ebraici noti, forse l’esercizio di uno scolaro. È a Istanbul." }
+textKind = "inscription"
+when = { between = ["1000 BCE", "901 BCE"], precision = "century" }
+place = "gezer"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w07 6/15 pp. 8-12 “A Year in ‘the Good Land’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2007442" }, { cite = "Biblical Archaeology Society, “The Gezer Calendar”", url = "https://www.biblicalarchaeology.org/daily/biblical-artifacts/inscriptions/the-gezer-calendar/" }, { cite = "it-1 “Gezer”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001673" }, { cite = "it-1 “Hebrew, II”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001953" }]
+notes = "The Watchtower 2007, Insight (“Hebrew, II”) and the Biblical Archaeology Society: believed to be of the tenth century BCE. It is signed Abijah; many, not all, take it for a schoolboy’s exercise."
+
+[[events]]
+id = "tel-dan-stele"
+title = { en = "The Tel Dan stele", it = "La stele di Tel Dan" }
+summary = { en = "A broken victory stone set up by an Aramaean enemy of Israel. It speaks of the “House of David”, the name of David’s royal line.", it = "Una stele di vittoria, spezzata, eretta da un nemico arameo d’Israele. Nomina la “Casa di Davide”, cioè la dinastia del re Davide." }
+textKind = "inscription"
+when = { between = ["900 BCE", "801 BCE"], precision = "century" }
+place = "dan"
+groups = ["kingdom-of-aram-damascus"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w96 10/15 pp. 30-31 “The ‘House of David’—Fact or Fiction?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1996767" }, { cite = "jw.org, “Archaeological Discovery Points to King David as a Historical Person”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/502019226" }]
+notes = "Both pages date it to the ninth century BCE."
+
+[[events]]
+id = "black-obelisk"
+title = { en = "The Black Obelisk of Shalmaneser III", it = "L’obelisco nero di Salmaneser III" }
+short = { en = "Black Obelisk", it = "Obelisco nero" }
+summary = { en = "A monument of the Assyrian king with a carving of tribute from Jehu of Israel, showing the king or his envoy bowing. It is in the British Museum.", it = "Un monumento del re assiro con il rilievo del tributo di Ieu d’Israele: il re o un suo inviato si inchina davanti a lui. È al British Museum." }
+textKind = "inscription"
+when = { year = "825 BCE", chronology = "secular" }
+place = "calah"
+groups = ["assyrian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "British Museum on Google Arts & Culture, “The Black Obelisk of Shalmaneser III”", url = "https://artsandculture.google.com/asset/the-black-obelisk-of-shalmaneser-iii/KgEVw2i89-H2Aw" }, { cite = "it-2 “Shalmaneser”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003936" }, { cite = "Biblical Archaeology Society Library, “The Black Obelisk”", url = "https://library.biblicalarchaeology.org/sidebar/the-black-obelisk/" }]
+notes = "British Museum: set up as a public monument in 825 BCE; the tribute it shows was paid about 841. The publications do not date the stone; Insight has Jehu reign c. 904-877 BCE, so by its count the tribute is earlier."
+
+[[events]]
+id = "sargon-annals"
+title = { en = "The annals of Sargon of Assyria", it = "Gli annali di Sargon d’Assiria" }
+short = { en = "Sargon’s annals", it = "Annali di Sargon" }
+summary = { en = "Texts from the king’s palace at Khorsabad. Sargon, whom the Bible names once, in Isaiah, claims the capture of Samaria and the exile of 27,290 of its people.", it = "Testi dal palazzo del re a Khorsabad. Sargon, che la Bibbia nomina una sola volta, in Isaia, si attribuisce la presa di Samaria e la deportazione di 27.290 abitanti." }
+textKind = "inscription"
+when = { between = ["722 BCE", "705 BCE"], chronology = "secular" }
+region = "assyria"
+refs = ["2 Ki 17:6", "Isa 20:1"]
+groups = ["assyrian-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Posen Library, “Khorsabad Summary Inscription of Sargon II”", url = "https://www.posenlibrary.com/entry/sargon-ii-khorsabad-summary-inscription" }, { cite = "Treccani, Enciclopedia dell’Arte Antica, “Khorsabad”", url = "https://www.treccani.it/enciclopedia/khorsabad_(Enciclopedia-dell%27-Arte-Antica)/" }, { cite = "it-2 “Sargon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003842" }, { cite = "w88 2/15 pp. 24-28 “Part 2—Cruel Assyria—The Second Great World Power”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988127" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "Posen Library: 722-705 BCE, that is the king’s reign; Treccani: his palace city was built in 713-707. The publications do not date the texts. They put the fall of Samaria in 740 BCE (Insight, “Archaeology”), before this secular reign, hold that Sargon probably claimed what the king before him had done, and doubt the 17 years historians give him (Insight, “Sargon”)."
+
+[[events]]
+id = "siloam-inscription"
+title = { en = "The Siloam inscription", it = "L’iscrizione di Siloam" }
+summary = { en = "Six lines in old Hebrew cut inside Jerusalem’s water tunnel, telling how two teams of diggers met. The stone is now kept in Istanbul.", it = "Sei righe in ebraico antico incise nella galleria dell’acqua di Gerusalemme: raccontano l’incontro di due squadre di scavatori. Oggi è a Istanbul." }
+textKind = "inscription"
+when = { between = ["745 BCE", "717 BCE"] }
+place = "jerusalem"
+refs = ["2 Ki 20:20", "2 Chron 32:30"]
+groups = ["kingdom-of-judah"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-1 “Hebrew, II”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001953" }, { cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }, { cite = "w76 7/1 pp. 412-415 “Through a Dark Tunnel into the Past!”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1976487" }, { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "Insight (“Hebrew, II”): believed to be of the reign of Hezekiah, 745-717 BCE; study 9 and The Watchtower 1976 connect it with the tunnel he had dug. The Italian name is that of the Italian Bible (John 9:7) and of Insight; Siloe is also in use."
+
+[[events]]
+id = "samaria-ostraca"
+title = { en = "The Samaria ostraca", it = "Gli ostraca di Samaria" }
+summary = { en = "Ink notes on potsherds recording wine and oil sent to the capital of Israel from places round about, with many personal names, some formed with Baal.", it = "Appunti a inchiostro su cocci che registrano vino e olio arrivati alla capitale d’Israele dai dintorni, con molti nomi di persona, alcuni con Baal." }
+textKind = "inscription"
+when = { between = ["800 BCE", "701 BCE"], precision = "century" }
+place = "samaria-city"
+groups = ["kingdom-of-israel"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w07 11/15 “Ancient Potsherds Confirm the Biblical Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2007843" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "Both: eighth century BCE, 63 ostraca."
+
+[[events]]
+id = "sennacherib-prism"
+title = { en = "Sennacherib’s prism", it = "Il prisma di Sennacherib" }
+summary = { en = "The Assyrian king’s own annals on a six-sided clay prism. He boasts of shutting Hezekiah up in Jerusalem but never says he took the city. It is in the British Museum.", it = "Gli annali del re assiro su un prisma d’argilla a sei facce. Si vanta di aver chiuso Ezechia in Gerusalemme, ma non dice di aver preso la città. È al British Museum." }
+textKind = "inscription"
+when = { year = "691 BCE", chronology = "secular" }
+place = "nineveh"
+groups = ["assyrian-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "CDLI Wiki, “The Taylor Prism”", url = "https://cdli.ox.ac.uk/wiki/taylor_prism" }, { cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "CDLI: written down in 691 BC (Taylor Prism). Study 9 says the final edition was apparently made shortly before the king’s death and dates the campaign to 732."
+
+[[events]]
+id = "lachish-letters"
+title = { en = "The Lachish Letters", it = "Le lettere di Lachis" }
+summary = { en = "Messages on potsherds sent to a military commander as Babylon closed in on Judah. They use God’s name and mention names also found in Jeremiah.", it = "Messaggi su cocci inviati a un comandante mentre Babilonia stringeva Giuda. Usano il nome di Dio e citano nomi presenti anche in Geremia." }
+textKind = "inscription"
+when = { between = ["609 BCE", "607 BCE"] }
+place = "lachish"
+groups = ["kingdom-of-judah"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "Study 9: Lachish was reduced in 609-607 BCE; the letters were found in the ashes of that burning (Insight)."
+
+[[events]]
+id = "jehoiachin-ration-tablets"
+title = { en = "The ration tablets of Jehoiachin", it = "Le tavolette delle razioni di Ioiachin" }
+short = { en = "Jehoiachin’s rations", it = "Razioni di Ioiachin" }
+summary = { en = "Storehouse lists from Babylon that record food for Jehoiachin, the captive king of Judah, and for five of his sons. They are now in Berlin.", it = "Registri dei magazzini di Babilonia che annotano viveri per Ioiachin, il re di Giuda prigioniero, e per cinque suoi figli. Ora sono a Berlino." }
+textKind = "inscription"
+when = { between = ["617 BCE", "582 BCE"], alternatives = [{ year = "592 BCE", chronology = "secular", sources = [{ cite = "Center for Online Judaic Studies, “Babylonian Ration List: King Jehoiakhin in Exile”", url = "https://cojs.org/?p=4828" }], notes = "COJS: the only tablet with its date preserved is of the 13th year of Nebuchadnezzar, which it counts as 592/591 BCE. Why the publications have earlier years: Insight (“Chronology”) takes the seventy years of desolation that Jeremiah and Daniel speak of as full years, up to the return of the Jews in 537 BCE; so Jerusalem fell in 607, in the 19th year of Nebuchadnezzar’s actual rule." }] }
+place = "babylon"
+refs = ["2 Ki 25:27-30"]
+groups = ["babylonian-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "w12 6/1 p. 5 “History, Not Myth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2012403" }, { cite = "it-2 “Kings, Books of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002616" }, { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }, { cite = "Center for Online Judaic Studies, “Babylonian Ration List: King Jehoiakhin in Exile”", url = "https://cojs.org/?p=4828" }, { cite = "Livius, “Jehoiachin in Babylonia”", url = "https://www.livius.org/articles/person/jehoiachin-in-babylonia/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Insight (“Archaeology”): tablets of the reign of Nebuchadnezzar; Jehoiachin was taken to Babylon in 617 BCE and that reign ended in 582 (“Nebuchadnezzar”), hence the window. The 13th year would be 612/611 on the publications’ count (624 - 12); a converted year is not a source, so it is not drawn. COJS: the archive runs from the 10th to the 35th year of the king, and only one of the four tablets that name Jehoiachin still has its date. Livius thinks of the time after his release. Insight (“Kings, Books of”) connects the tablets with 2 Ki 25:30."
+
+[[events]]
+id = "nebo-sarsechim-tablet"
+title = { en = "The receipt of Nebo-Sarsechim", it = "La ricevuta di Nebo-Sarsechim" }
+short = { en = "Nebo-Sarsechim tablet", it = "Nebo-Sarsechim" }
+summary = { en = "A small Babylonian receipt for gold given to the temple of Marduk by an official whom Jeremiah names among those present when Jerusalem fell. It is in the British Museum.", it = "Una piccola ricevuta babilonese per oro offerto al tempio di Marduk da un funzionario che Geremia nomina tra i presenti alla caduta di Gerusalemme. È al British Museum." }
+textKind = "inscription"
+when = { between = ["624 BCE", "607 BCE"], alternatives = [{ year = "595 BCE", chronology = "secular", sources = [{ cite = "Archaeology Magazine, Top 10 Discoveries of 2007, “Nebo-Sarsekim Cuneiform Tablet”", url = "https://archive.archaeology.org/0801/topten/cuneiform.html" }], notes = "Archaeology Magazine calls it the ninth year of the king; Awake! 2009 reads the tenth year, eleventh month. Why the publications have earlier years: Insight (“Chronology”) takes the seventy years of desolation that Jeremiah and Daniel speak of as full years, up to the return of the Jews in 537 BCE; so Jerusalem fell in 607, in the 19th year of Nebuchadnezzar’s actual rule." }] }
+region = "babylonia"
+refs = ["Jer 39:3"]
+groups = ["babylonian-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "g 5/09 p. 11 “A Receipt That Corroborates the Bible Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102009166" }, { cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }, { cite = "Archaeology Magazine, Top 10 Discoveries of 2007, “Nebo-Sarsekim Cuneiform Tablet”", url = "https://archive.archaeology.org/0801/topten/cuneiform.html" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Awake! 2009: dated in the 10th year of Nebuchadnezzar, years before Jerusalem fell. He reigned from 624 BCE (Insight, “Nebuchadnezzar”) and the city fell in 607, hence the window. The eleventh month of the 10th year would be early in 614 on that count (624 - 9 = 615/614); a converted year is not a source, so it is not drawn. Dug up near Baghdad (Awake!), among the records of Sippar (Archaeology Magazine)."
+
+[[events]]
+id = "jerusalem-chronicle"
+title = { en = "The Babylonian chronicle on Jerusalem", it = "La cronaca babilonese su Gerusalemme" }
+short = { en = "Babylonian Chronicle", it = "Cronaca babilonese" }
+summary = { en = "A clay tablet with Babylon’s year-by-year record of Nebuchadnezzar’s early campaigns, including the capture of Jerusalem and of its king. It is in the British Museum.", it = "Una tavoletta con il resoconto babilonese, anno per anno, delle prime campagne di Nabucodonosor, compresa la presa di Gerusalemme e del suo re. È al British Museum." }
+textKind = "inscription"
+when = { between = ["617 BCE", "331 BCE"], alternatives = [{ year = "after 594 BCE", chronology = "secular", sources = [{ cite = "Livius, “ABC 5 (Jerusalem Chronicle)”", url = "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/" }, { cite = "Jewish Telegraphic Agency, 27 February 1956, “Clay Tablets Establish Day of Nebuchadnezzar’s Capture of Jerusalem”", url = "https://www.jta.org/archive/clay-tablets-establish-day-of-nebuchadnezzars-capture-of-jerusalem" }], notes = "The press report of 1956 has these chronicles run to 594 BCE, so the tablet is later than that; Livius puts the capture of Jerusalem in 597. Why the publications have earlier years: Insight (“Chronology”) takes the seventy years of desolation that Jeremiah and Daniel speak of as full years, up to the return of the Jews in 537 BCE; so Jerusalem fell in 607, in the 19th year of Nebuchadnezzar’s actual rule. The capture that the tablet tells is ten years earlier, in 617." }] }
+region = "babylonia"
+groups = ["babylonian-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "w69 2/1 pp. 88-92 “Babylonian Chronology—How Reliable?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1969086" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "it-1 “Carchemish”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000889" }, { cite = "Livius, “ABC 5 (Jerusalem Chronicle)”", url = "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/" }, { cite = "Jewish Telegraphic Agency, 27 February 1956, “Clay Tablets Establish Day of Nebuchadnezzar’s Capture of Jerusalem”", url = "https://www.jta.org/archive/clay-tablets-establish-day-of-nebuchadnezzars-capture-of-jerusalem" }]
+notes = "Insight (“Chronology”) and The Watchtower 1969, after D. J. Wiseman: the script of these chronicles allows any time from close to the events to the end of Persian rule, 331 BCE. The window opens with the capture of Jerusalem that the tablet tells, 617 BCE in Insight (“Archaeology”); its last lines are a few years later. BM 21946 (“Carchemish”)."
+
+[[events]]
+id = "nabonidus-chronicle"
+title = { en = "The Nabonidus Chronicle", it = "La cronaca di Nabonedo" }
+summary = { en = "A Babylonian record of the last king’s reign that tells how the army of Cyrus took Babylon without a battle. The tablet, in the British Museum, seems to be a later copy.", it = "Un resoconto babilonese del regno dell’ultimo re: narra come l’esercito di Ciro prese Babilonia senza combattere. La tavoletta, al British Museum, sembra una copia più tarda." }
+textKind = "inscription"
+when = { between = ["312 BCE", "65 BCE"], alternatives = [{ between = ["539 BCE", "331 BCE"], sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Insight (“Chronology”), after D. J. Wiseman, on the chronicles from Nabopolassar to Nabonidus taken together: written at any time from close to the events to the end of Persian rule, 331 BCE." }] }
+place = "babylon"
+groups = ["babylonian-empire", "medo-persian-empire"]
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "it-2 “Nabonidus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003156" }, { cite = "w71 5/15 pp. 315-316 “Testimony of the Nabonidus Chronicle”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1971366" }, { cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "CDLI, “TCS 5, Chronicle 7” (BM 35382)", url = "https://cdli.earth/artifacts/388185" }]
+notes = "Insight (“Nabonidus”) and The Watchtower 1971: by its script the tablet may be of the Seleucid period, 312-65 BCE, and it is almost certainly a copy of an older document. CDLI: dug up at Babylon; it files the tablet under the Neo-Babylonian period (about 626-539 BCE), but a text that tells the fall of Babylon cannot be older than 539. Low because the date rests on the script alone and the pages differ. The fall of Babylon in 539 is what it tells, not when it was written."
+
+[[events]]
+id = "nabonidus-cylinders-of-ur"
+title = { en = "The Ur cylinders that name Belshazzar", it = "I cilindri di Ur che nominano Baldassarre" }
+short = { en = "Belshazzar cylinders", it = "Cilindri di Baldassarre" }
+summary = { en = "Clay cylinders of King Nabonidus from the temple tower of Ur. They hold a prayer for Belshazzar, his eldest son, whom the book of Daniel calls king of Babylon.", it = "Cilindri d’argilla del re Nabonedo dalla torre-tempio di Ur. Contengono una preghiera per Baldassarre, suo figlio maggiore, che il libro di Daniele chiama re di Babilonia." }
+textKind = "inscription"
+when = { year = "c. 540 BCE", chronology = "secular" }
+place = "ur"
+groups = ["babylonian-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Livius, “Nabonidus Cylinder from Ur”", url = "https://www.livius.org/sources/content/nabonidus-cylinder-from-ur?level=2" }, { cite = "dp chap. 2 pp. 12-29 “Daniel—A Book on Trial”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999021" }, { cite = "Penn Museum, The Museum Bulletin (1944), “The Neo-Babylonian Period”", url = "https://www.penn.museum/sites/bulletin/2677/" }, { cite = "it-2 “Nabonidus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003156" }]
+notes = "Livius: a foundation text for the repair of the ziggurat, perhaps the king’s last, which may be of about 540 BCE. The publications do not date the cylinders; the year falls inside the reign Insight gives (“Nabonidus”), about 17 years, 556-539 BCE."
+
+[[events]]
+id = "cyrus-cylinder"
+title = { en = "The Cyrus Cylinder", it = "Il cilindro di Ciro" }
+summary = { en = "A clay cylinder on which Cyrus tells how he took Babylon and sent captive peoples and their gods back home, as the Bible says he did with the Jews. It is in the British Museum.", it = "Un cilindro d’argilla dove Ciro racconta come prese Babilonia e rimandò in patria popoli deportati e i loro dèi. Con gli ebrei, secondo la Bibbia, fece lo stesso. È al British Museum." }
+textKind = "inscription"
+when = { between = ["539 BCE", "530 BCE"] }
+place = "babylon"
+groups = ["medo-persian-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "it-1 “Cyrus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001102" }, { cite = "Livius, “Cyrus Cylinder”", url = "https://www.livius.org/sources/content/cyrus-cylinder/" }]
+notes = "Study 9: made some time after Cyrus began to rule, with his capture of Babylon in 539 BCE; he died in 530 (Insight), which closes the window. Livius stresses that the cylinder does not mention the Jews."
+
+[[events]]
+id = "elephantine-papyri"
+title = { en = "The Elephantine papyri", it = "I papiri di Elefantina" }
+summary = { en = "Aramaic letters and contracts of a Jewish military colony on an island in the Nile, which had a temple of its own there. They also mention Sanballat of Samaria, known from Nehemiah.", it = "Lettere e contratti in aramaico di una colonia militare ebraica su un’isola del Nilo, che lì aveva un proprio tempio. Vi compare anche Sanballat di Samaria, noto dal libro di Neemia." }
+textKind = "inscription"
+when = { from = "495 BCE", to = "400 BCE" }
+place = "elephantine"
+groups = ["medo-persian-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Jewish Women’s Archive, “Elephantine”", url = "https://jwa.org/encyclopedia/article/elephantine" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "Jewish Women’s Archive: the contracts run from 495 to 400 BCE; Insight: fifth century BCE."
+
+[[events]]
+id = "theodotus-inscription"
+title = { en = "The Theodotus inscription", it = "L’iscrizione di Teodoto" }
+short = { en = "Theodotus stone", it = "Pietra di Teodoto" }
+summary = { en = "A Greek stone from a Jerusalem synagogue: Theodotus built it for reading the Law, with rooms and water for visitors from abroad. It is in the Israel Museum in Jerusalem.", it = "Una pietra in greco di una sinagoga di Gerusalemme: Teodoto la costruì per leggere la Legge, con alloggi e acqua per chi veniva da lontano. È al Museo d’Israele." }
+textKind = "inscription"
+when = { between = ["37 BCE", "4 BCE"], chronology = "secular" }
+place = "jerusalem"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "University of Michigan image database, “Jerusalem: The Theodotus Inscription”", url = "https://image-database.nes.lsa.umich.edu/items/show/196" }, { cite = "Israel Museum on Google Arts & Culture, “Greek dedicatory inscription from the synagogue of Theodotus”", url = "https://artsandculture.google.com/asset/greek-dedicatory-inscription-from-the-synagogue-of-theodotus-unknown/pQFOJqa5mPHa_w" }, { cite = "it-1 “Greece, Greeks”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001765" }, { cite = "w15 12/1 p. 11 “Did You Know?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2015888" }, { cite = "Center for Online Judaic Studies, “Theodotus Inscription”", url = "https://cojs.org/?p=8282" }]
+notes = "Michigan dates it by the lettering to the reign of Herod, 37-4 BCE; the Israel Museum also has the days of Herod, first century BCE; COJS: a synagogue of the first century BCE, though its heading says first century CE. The publications quote the text without a date. Insight adds that some connect it with the Synagogue of the Freedmen of Acts 6:9."
+
+[[events]]
+id = "temple-warning-inscription"
+title = { en = "The warning stone of the temple", it = "L’iscrizione di divieto del tempio" }
+short = { en = "Temple warning", it = "Divieto del tempio" }
+summary = { en = "A Greek notice from the low wall in Herod’s temple that no foreigner could pass, on pain of death. Paul was mobbed on a rumour that he had taken a Gentile past it. A whole copy is in Istanbul.", it = "Un avviso in greco, posto sul muretto che nel tempio di Erode nessuno straniero poteva oltrepassare, pena la morte. Paolo fu aggredito perché accusato di averlo fatto varcare a un gentile. Una copia intera è a Istanbul." }
+textKind = "inscription"
+when = { between = ["18 BCE", "70 CE"] }
+place = "jerusalem"
+refs = ["Acts 21:28-29", "Eph 2:14"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w08 7/1 p. 21 “Did You Know?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2008488" }, { cite = "it-2 “Temple”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004359" }, { cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }, { cite = "New World Translation (study edition), study note on Ephesians 2:14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070770" }, { cite = "Biblical Archaeology Society Library, picture of the fragment of the warning", url = "https://library.biblicalarchaeology.org/?p=107408" }, { cite = "Center for Online Judaic Studies, “Warning Inscriptions of the Temple”", url = "https://cojs.org/?p=8516" }]
+notes = "The window is the life of Herod’s temple: work began in 18/17 BCE (Insight, “Herod”) and the temple was destroyed in 70 CE; the notices were on its inner barrier (The Watchtower 2008; Insight, “Temple”). COJS has first century CE. Study note on Eph 2:14: Paul’s wall in between probably alludes to this barrier."
+
+[[events]]
+id = "pilate-stone"
+title = { en = "The Pilate inscription of Caesarea", it = "L’iscrizione di Pilato a Cesarea" }
+short = { en = "Pilate inscription", it = "Iscrizione di Pilato" }
+summary = { en = "A Latin stone with the name of Pontius Pilate, the governor who sentenced Jesus. It records a building that he dedicated in honour of Tiberius.", it = "Una pietra in latino con il nome di Ponzio Pilato, il governatore che condannò Gesù. Ricorda un edificio che egli dedicò in onore di Tiberio." }
+textKind = "inscription"
+when = { between = ["26 CE", "36 CE"] }
+place = "caesarea"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "it-2 “Pilate”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003485" }, { cite = "w68 9/15 pp. 560-565 “Archaeology and the Land Support the Word of Truth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1968683" }]
+notes = "Insight: Tiberius made Pilate governor in 26 CE and his rule lasted ten years (26 + 10 = 36); the stone is from his time in office."
+
+[[events]]
+id = "caiaphas-ossuary"
+title = { en = "The ossuary of Caiaphas", it = "L’ossario di Caiafa" }
+summary = { en = "A finely carved bone box scratched with the name Joseph son of Caiaphas, perhaps that of the high priest who had Jesus condemned. It is in the Israel Museum in Jerusalem.", it = "Un’urna per ossa finemente scolpita con inciso il nome Giuseppe figlio di Caiafa, forse quella del sommo sacerdote che fece condannare Gesù. È al Museo d’Israele, a Gerusalemme." }
+textKind = "inscription"
+when = { between = ["1 CE", "70 CE"] }
+place = "jerusalem"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w97 6/15 pp. 9-13 “Jerusalem in Bible Times—What Does Archaeology Reveal?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997442" }, { cite = "w06 1/15 pp. 10-13 “The High Priest Who Condemned Jesus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006043" }]
+notes = "The Watchtower 1997: such boxes were used mainly in the hundred years before 70 CE, a coin of Herod Agrippa (37-44) lay in another box of the same cave, and the two with the name of Caiaphas may be as early as the beginning of the century. That it is the high priest’s is only likely (The Watchtower 1997 and 2006), hence “perhaps” in the summary."
+
+[[events]]
+id = "gallio-inscription"
+title = { en = "The Gallio inscription at Delphi", it = "L’iscrizione di Gallione a Delfi" }
+short = { en = "Gallio inscription", it = "Iscrizione di Gallione" }
+summary = { en = "A letter of the emperor Claudius cut in stone that names Gallio as proconsul. It helps to date Paul’s stay in Corinth.", it = "Una lettera dell’imperatore Claudio incisa su pietra che nomina Gallione come proconsole. Aiuta a datare il soggiorno di Paolo a Corinto." }
+textKind = "inscription"
+when = { year = "52 CE" }
+place = "delphi"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }, { cite = "New World Translation (study edition), study note on Acts 18:12", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070707" }, { cite = "New World Translation (study edition), “Gallio Inscription”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001072148" }, { cite = "Holy Land Photos, “Gallio Inscription”", url = "https://holylandphotos.org/photos/GCTCDLAR14" }]
+notes = "Insight: the letter was probably written in the first half of 52 CE; Holy Land Photos: April to July 52, nine fragments."
+
+[[events]]
+id = "thessalonica-politarch-inscription"
+title = { en = "The politarch inscription of Thessalonica", it = "L’iscrizione dei politarchi a Tessalonica" }
+short = { en = "Politarch inscription", it = "Iscrizione politarchi" }
+summary = { en = "A list of city officials from an arch at Thessalonica, with the rare title “politarchs” that Acts uses there. It is in the British Museum.", it = "Un elenco di magistrati su un arco di Tessalonica, con il raro titolo di “politarchi” che gli Atti usano per quella città. È al British Museum." }
+textKind = "inscription"
+when = { between = ["101 CE", "200 CE"], precision = "century", chronology = "secular" }
+place = "thessalonica"
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Holy Land Photos, “Politarch Inscription”", url = "https://holylandphotos.org/photos/GNMTTHCT22" }, { cite = "it-1 “City Rulers”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000984" }]
+notes = "Holy Land Photos (after Fant and Reddish): second century CE."
+
+[[events]]
+id = "nag-hammadi-books"
+title = { en = "The Nag Hammadi books", it = "I libri di Nag Hammadi" }
+summary = { en = "Thirteen Coptic papyrus books with 52 writings, among them apocryphal gospels that were never part of the Bible. They are kept in Cairo.", it = "Tredici libri di papiro in copto con 52 scritti, tra cui vangeli apocrifi che non hanno mai fatto parte della Bibbia. Sono conservati al Cairo." }
+textKind = "manuscript"
+when = { between = ["301 CE", "400 CE"], precision = "century" }
+place = "nag-hammadi"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w12 4/1 pp. 18-19 “Apocryphal Gospels—Hidden Truths About Jesus?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2012248" }, { cite = "Treccani, Enciclopedia Italiana (1993), “Naǧ῾ Ḥammādī”", url = "https://www.treccani.it/enciclopedia/nag-hammadi_(Enciclopedia-Italiana)/" }]
+notes = "The Watchtower 2012: 13 manuscripts, 52 texts, fourth century. Treccani: texts in Coptic, now in the Coptic Museum in Cairo."
+
+[[events]]
+id = "rosetta-stone-found"
+title = { en = "The Rosetta Stone is found", it = "Trovata la Stele di Rosetta" }
+short = { en = "Rosetta Stone found", it = "Stele di Rosetta trovata" }
+summary = { en = "French soldiers working on a fort in Egypt came upon a black stone with one decree in Greek and in two Egyptian scripts. It has been in the British Museum since 1802.", it = "Soldati francesi che lavoravano a un forte in Egitto trovarono una pietra nera con un decreto in greco e in due scritture egizie. Dal 1802 è al British Museum." }
+textKind = "find"
+when = { year = "1799 CE" }
+region = "egypt"
+finds = ["rosetta-stone-decree"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g71 11/22 pp. 24-26 “The Rosetta Stone—Key to Egyptian Hieroglyphics”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101971847" }, { cite = "g78 6/22 pp. 9-12 “Exploring Treasures of the British Museum”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101978443" }]
+notes = "Awake! 1971: found in 1799, on show in the British Museum by the end of 1802. The existing event napoleon-invades-egypt also names the find in its title."
+
+[[events]]
+id = "champollion-reads-hieroglyphs"
+title = { en = "Champollion reads the hieroglyphs", it = "Champollion decifra i geroglifici" }
+short = { en = "Hieroglyphs deciphered", it = "Geroglifici decifrati" }
+summary = { en = "Working from the Rosetta Stone and other texts, a French scholar showed how Egyptian writing works, opening the records of ancient Egypt.", it = "Partendo dalla Stele di Rosetta e da altri testi, uno studioso francese spiegò la scrittura egizia e aprì gli archivi dell’antico Egitto." }
+textKind = "find"
+when = { year = "1822 CE" }
+region = "western-europe"
+finds = ["rosetta-stone-decree"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g71 11/22 pp. 24-26 “The Rosetta Stone—Key to Egyptian Hieroglyphics”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101971847" }]
+notes = "Awake! 1971: the evidence was made known in 1822."
+
+[[events]]
+id = "rawlinson-copies-behistun"
+title = { en = "Rawlinson copies the Behistun inscription", it = "Rawlinson copia l’iscrizione di Behistun" }
+short = { en = "Behistun copied", it = "Behistun copiata" }
+summary = { en = "A British officer, helped on the cliff by a Kurdish boy, copied the text high on the rock. Its three languages became the key to reading Assyrian and Babylonian cuneiform.", it = "Un ufficiale britannico, aiutato sulla parete da un ragazzo curdo, copiò il testo in alto sulla roccia. Le tre lingue furono la chiave per leggere il cuneiforme assiro-babilonese." }
+textKind = "find"
+when = { from = "1835 CE", to = "1847 CE" }
+place = "behistun"
+finds = ["behistun-inscription"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "A. J. Booth, The Discovery and Decipherment of the Trilingual Cuneiform Inscriptions (Project Gutenberg)", url = "https://gutenberg.org/cache/epub/71905/pg71905-images.html" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "CDLI Wiki, “The decipherment of cuneiform”", url = "https://cdli.ox.ac.uk/wiki/the_decipherment_of_cuneiform" }]
+notes = "Booth: copies from 1835, work at the rock again after 1844, memoir 1846, Persian version early 1847. CDLI: a working decipherment of cuneiform by the end of the 1850s, with Hincks."
+
+[[events]]
+id = "mesha-stele-found"
+title = { en = "The Mesha Stele is found", it = "Trovata la stele di Mesa" }
+short = { en = "Mesha Stele found", it = "Stele di Mesa trovata" }
+summary = { en = "The missionary F. A. Klein came upon the Moabite king’s stone at Dhiban. Bedouin broke it up before it could be moved, but most pieces were recovered. It is in the Louvre.", it = "Il missionario F. A. Klein scoprì a Dhiban la pietra del re moabita. I beduini la fecero a pezzi prima che fosse portata via, ma la maggior parte fu recuperata. È al Louvre." }
+textKind = "find"
+when = { year = "1868 CE" }
+place = "dibon"
+finds = ["mesha-stele"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "w68 9/15 pp. 560-565 “Archaeology and the Land Support the Word of Truth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1968683" }]
+notes = "Study 9 (Klein, the Bedouin, the pieces), Insight and The Watchtower 1968: 1868."
+
+[[events]]
+id = "amarna-letters-found"
+title = { en = "The Amarna letters are found", it = "Trovate le lettere di Amarna" }
+short = { en = "Amarna letters found", it = "Amarna, lettere trovate" }
+summary = { en = "A peasant woman came upon clay tablets at Tell el-Amarna; some 380 proved to be the diplomatic mail of the Egyptian court.", it = "Una contadina trovò a Tell el-Amarna delle tavolette d’argilla: circa 380 risultarono la corrispondenza diplomatica della corte d’Egitto." }
+textKind = "find"
+when = { year = "1887 CE" }
+place = "amarna"
+finds = ["amarna-letters"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w88 2/1 pp. 23-27 “Part 1—Ancient Egypt—First of the Great World Powers”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988087" }, { cite = "w08 12/15 pp. 21-22 “Ancient Cuneiform and the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2008924" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "w88 and w08: 1887."
+
+[[events]]
+id = "merneptah-stele-found"
+title = { en = "Petrie finds the Merneptah Stele", it = "Petrie trova la stele di Merneptah" }
+short = { en = "Merneptah Stele found", it = "Merneptah, stele trovata" }
+summary = { en = "Digging at the king’s temple in Thebes, Flinders Petrie found the victory stone that names Israel. It is in the Egyptian Museum in Cairo.", it = "Scavando nel tempio del re a Tebe, Flinders Petrie trovò la stele di vittoria che nomina Israele. È al Museo egizio del Cairo." }
+textKind = "find"
+when = { year = "1896 CE" }
+place = "thebes"
+finds = ["merneptah-stele-names-israel"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Past, “The ‘Israel Stela’ of Merenptah”", url = "https://the-past.com/ancient-egypt/148/the-picture-desk/the-israel-stela-of-merenptah/" }, { cite = "g 5/12 pp. 15-18 “The Bible—A Book of Accurate Prophecy, Part 1”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102012167" }, { cite = "g 11/10 pp. 15-18 “A Book You Can Trust—Part 1”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102010407" }]
+notes = "The Past, Awake! 2012 and Awake! 2010: 1896."
+
+[[events]]
+id = "black-obelisk-found"
+title = { en = "Layard finds the Black Obelisk", it = "Layard trova l’obelisco nero" }
+short = { en = "Black Obelisk found", it = "Obelisco nero trovato" }
+summary = { en = "A. H. Layard dug up the obelisk at Nimrud, the Bible’s Calah. A few years later Edward Hincks read on it the name of Jehu, king of Israel.", it = "A. H. Layard riportò alla luce l’obelisco a Nimrud, la Cala della Bibbia. Pochi anni dopo Edward Hincks vi lesse il nome di Ieu, re d’Israele." }
+textKind = "find"
+when = { year = "1846 CE" }
+place = "calah"
+finds = ["black-obelisk"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Biblical Archaeology Society Library, “The Black Obelisk”", url = "https://library.biblicalarchaeology.org/sidebar/the-black-obelisk/" }, { cite = "British Museum on Google Arts & Culture, “The Black Obelisk of Shalmaneser III”", url = "https://artsandculture.google.com/asset/the-black-obelisk-of-shalmaneser-iii/KgEVw2i89-H2Aw" }, { cite = "CDLI Wiki, “The decipherment of cuneiform”", url = "https://cdli.ox.ac.uk/wiki/the_decipherment_of_cuneiform" }, { cite = "w88 2/15 pp. 24-28 “Part 2—Cruel Assyria—The Second Great World Power”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988127" }]
+notes = "Biblical Archaeology Society Library and British Museum: 1846. CDLI: Hincks published the name of Jehu in December 1851. The Watchtower 1988: Nimrud is Calah."
+
+[[events]]
+id = "sargon-palace-found"
+title = { en = "Botta finds the palace of Sargon", it = "Botta scopre il palazzo di Sargon" }
+short = { en = "Sargon’s palace found", it = "Il palazzo di Sargon" }
+summary = { en = "Looking for Nineveh, the French consul dug at Khorsabad. He came upon the palace and the inscriptions of a king who, noted scholars had said, never existed.", it = "Il console francese cercava Ninive e scavò a Khorsabad. Trovò il palazzo e le iscrizioni di un re che, secondo noti studiosi, non era mai esistito." }
+textKind = "find"
+when = { year = "1843 CE" }
+region = "assyria"
+finds = ["sargon-annals"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w88 2/15 pp. 24-28 “Part 2—Cruel Assyria—The Second Great World Power”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988127" }, { cite = "g 11/07 pp. 15-18 “Does Archaeology Support the Bible?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102007410" }, { cite = "it-2 “Sargon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003842" }, { cite = "Treccani, Enciclopedia Italiana (1933), “Khorsābād”", url = "https://www.treccani.it/enciclopedia/khorsabad_(Enciclopedia-Italiana)/" }]
+notes = "The Watchtower 1988, Awake! 2007, Insight (from 1843 on) and Treccani: 1843."
+
+[[events]]
+id = "belshazzar-cylinders-found"
+title = { en = "The name of Belshazzar is found at Ur", it = "A Ur si trova il nome di Baldassarre" }
+short = { en = "Belshazzar’s name found", it = "Il nome di Baldassarre" }
+summary = { en = "A critic had called this king an invention of the writer of Daniel. Then J. E. Taylor dug up clay cylinders on which Nabonidus prays for him as his eldest son.", it = "Un critico aveva detto che questo re era un’invenzione dell’autore di Daniele. Poi J. E. Taylor dissotterrò dei cilindri d’argilla su cui Nabonedo prega per lui, suo figlio maggiore." }
+textKind = "find"
+when = { year = "1854 CE" }
+place = "ur"
+finds = ["nabonidus-cylinders-of-ur"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "dp chap. 2 pp. 12-29 “Daniel—A Book on Trial”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999021" }, { cite = "Penn Museum, The Museum Bulletin (1944), “The Neo-Babylonian Period”", url = "https://www.penn.museum/sites/bulletin/2677/" }, { cite = "w80 10/1 pp. 5-9 “Archaeology Confirms the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1980722" }]
+notes = "“Pay Attention to Daniel’s Prophecy!”: found at Ur in 1854, four years after Ferdinand Hitzig had denied that Belshazzar existed; Penn Museum: found by Taylor in 1854 on the second stage of the ziggurat. The Watchtower 1980: the cylinders also showed that the place was Ur."
+
+[[events]]
+id = "sennacherib-prism-acquired"
+title = { en = "Colonel Taylor obtains Sennacherib’s prism", it = "Il colonnello Taylor ottiene il prisma di Sennacherib" }
+short = { en = "Taylor Prism obtained", it = "Prisma Taylor acquisito" }
+summary = { en = "The clay prism had come to light in the ruins of Nineveh and passed to the British consul in Baghdad. It bears his name today and is in the British Museum.", it = "Il prisma d’argilla, venuto alla luce tra le rovine di Ninive, passò al console britannico a Baghdad. Oggi porta il suo nome ed è al British Museum." }
+textKind = "find"
+when = { year = "1830 CE" }
+place = "nineveh"
+finds = ["sennacherib-prism"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "CDLI Wiki, “The Taylor Prism”", url = "https://cdli.ox.ac.uk/wiki/taylor_prism" }, { cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }]
+notes = "CDLI: acquired in 1830."
+
+[[events]]
+id = "ashurbanipal-library-found"
+title = { en = "Ashurbanipal’s library is dug up", it = "Scoperta la biblioteca di Assurbanipal" }
+short = { en = "Nineveh library found", it = "Tavolette di Ninive" }
+summary = { en = "The excavators working for Layard, and then Hormuzd Rassam, found the king’s thousands of tablets in the ruins of Nineveh.", it = "Gli scavi di Layard, poi guidati da Hormuzd Rassam, riportarono alla luce nelle rovine di Ninive le migliaia di tavolette del re." }
+textKind = "find"
+when = { from = "1849 CE", to = "1854 CE" }
+place = "nineveh"
+finds = ["ashurbanipal-gathers-his-library"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Linda Hall Library, “Hormuzd Rassam”", url = "https://www.lindahall.org/about/news/scientist-of-the-day/hormuzd-rassam/" }, { cite = "National Geographic History, “Discovering Gilgamesh”", url = "https://www.nationalgeographic.com/history/world-history-magazine/article/history-gilgamesh-epic-discovery" }]
+notes = "Linda Hall: the two campaigns at Nineveh, Layard in 1849-51 with Rassam as his helper, Rassam on his own in 1853-54; some 15,000 tablets sent to the British Museum."
+
+[[events]]
+id = "george-smith-flood-tablet"
+title = { en = "George Smith reads the flood tablet", it = "George Smith legge la tavoletta del diluvio" }
+short = { en = "Flood tablet read", it = "La tavoletta del diluvio" }
+summary = { en = "At the British Museum a self-taught scholar found on a Nineveh tablet a Babylonian story of a great flood, with a ship and a dove.", it = "Al British Museum uno studioso autodidatta riconobbe su una tavoletta di Ninive il racconto babilonese di un diluvio, con una nave e una colomba." }
+textKind = "find"
+when = { year = "1872 CE" }
+place = "london"
+finds = ["ashurbanipal-gathers-his-library"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Linda Hall Library, “George Smith”", url = "https://www.lindahall.org/about/news/scientist-of-the-day/george-smith/" }, { cite = "National Geographic History, “Discovering Gilgamesh”", url = "https://www.nationalgeographic.com/history/world-history-magazine/article/history-gilgamesh-epic-discovery" }]
+notes = "He read it to the Society of Biblical Archaeology on 3 December 1872. The tablet belongs to the Nineveh library."
+
+[[events]]
+id = "siloam-inscription-found"
+title = { en = "A boy finds the Siloam inscription", it = "Un ragazzo trova l’iscrizione di Siloam" }
+short = { en = "Siloam text found", it = "Siloam, testo trovato" }
+summary = { en = "A boy playing at the outlet of the Jerusalem tunnel fell into the water and, getting up, noticed letters carved in the wall.", it = "Un ragazzo che giocava allo sbocco della galleria di Gerusalemme cadde in acqua e, rialzandosi, notò delle lettere incise sulla parete." }
+textKind = "find"
+when = { year = "1880 CE" }
+place = "jerusalem"
+finds = ["siloam-inscription"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w76 7/1 pp. 412-415 “Through a Dark Tunnel into the Past!”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1976487" }, { cite = "it-1 “Gihon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001691" }]
+notes = "The Watchtower 1976 and Insight (“Gihon”): 1880."
+
+[[events]]
+id = "gezer-calendar-found"
+title = { en = "The Gezer calendar is found", it = "Trovato il calendario di Ghezer" }
+short = { en = "Gezer calendar found", it = "Ghezer, testo trovato" }
+summary = { en = "The Irish archaeologist R. A. S. Macalister found the little tablet while digging at Gezer for the Palestine Exploration Fund.", it = "L’archeologo irlandese R. A. S. Macalister trovò la tavoletta mentre scavava a Ghezer per il Palestine Exploration Fund." }
+textKind = "find"
+when = { year = "1908 CE" }
+place = "gezer"
+finds = ["gezer-calendar"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w07 6/15 pp. 8-12 “A Year in ‘the Good Land’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2007442" }, { cite = "Biblical Archaeology Society, “The Gezer Calendar”", url = "https://www.biblicalarchaeology.org/daily/biblical-artifacts/inscriptions/the-gezer-calendar/" }]
+notes = "Both: 1908."
+
+[[events]]
+id = "samaria-ostraca-found"
+title = { en = "The Samaria ostraca are found", it = "Trovati gli ostraca di Samaria" }
+short = { en = "Samaria ostraca found", it = "Samaria, ostraca trovati" }
+summary = { en = "Archaeologists digging the old capital of Israel came upon 63 inscribed potsherds with records of deliveries.", it = "Gli archeologi che scavavano l’antica capitale d’Israele trovarono 63 cocci con iscrizioni che registravano consegne." }
+textKind = "find"
+when = { year = "1910 CE" }
+place = "samaria-city"
+finds = ["samaria-ostraca"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w07 11/15 “Ancient Potsherds Confirm the Biblical Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2007843" }]
+notes = "The Watchtower 2007: 1910."
+
+[[events]]
+id = "lachish-letters-found"
+title = { en = "The Lachish Letters are found", it = "Trovate le lettere di Lachis" }
+short = { en = "Lachish Letters found", it = "Lachis, lettere trovate" }
+summary = { en = "Eighteen inscribed potsherds came out of a burnt guardroom in the city gate, and three more were found later.", it = "Diciotto cocci iscritti uscirono da un corpo di guardia bruciato nella porta della città, e altri tre furono trovati in seguito." }
+textKind = "find"
+when = { from = "1935 CE", to = "1938 CE" }
+place = "lachish"
+finds = ["lachish-letters"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }]
+notes = "Study 9: eighteen in 1935, three more in 1938. The Watchtower 2007 speaks of excavations in 1930; study 9 is the more exact of the two."
+
+[[events]]
+id = "wiseman-publishes-chronicle"
+title = { en = "Wiseman publishes the chronicle on Jerusalem", it = "Wiseman pubblica la cronaca su Gerusalemme" }
+short = { en = "Wiseman’s chronicle", it = "Wiseman e la cronaca" }
+summary = { en = "D. J. Wiseman of the British Museum made known a tablet that gives the date on which Nebuchadnezzar took the city of Judah.", it = "D. J. Wiseman del British Museum fece conoscere una tavoletta che indica il giorno in cui Nabucodonosor prese la città di Giuda." }
+textKind = "find"
+when = { year = "1956 CE" }
+place = "london"
+finds = ["jerusalem-chronicle"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Jewish Telegraphic Agency, 27 February 1956, “Clay Tablets Establish Day of Nebuchadnezzar’s Capture of Jerusalem”", url = "https://www.jta.org/archive/clay-tablets-establish-day-of-nebuchadnezzars-capture-of-jerusalem" }]
+notes = "JTA, February 1956: announced in a lecture to the British Academy; the book came out that year."
+
+[[events]]
+id = "babylon-ration-tablets-dug-up"
+title = { en = "The ration tablets are dug up in Babylon", it = "A Babilonia si trovano le liste delle razioni" }
+short = { en = "Ration lists found", it = "Scavi a Babilonia" }
+summary = { en = "Robert Koldewey’s German expedition found the storehouse lists in the ruins of Babylon; they were taken to Berlin.", it = "La spedizione tedesca di Robert Koldewey trovò i registri dei magazzini tra le rovine di Babilonia; furono portati a Berlino." }
+textKind = "find"
+when = { between = ["1899 CE", "1917 CE"] }
+place = "babylon"
+finds = ["jehoiachin-ration-tablets"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Livius, “Babylon”", url = "https://www.livius.org/articles/place/babylon/" }, { cite = "Livius, “Jehoiachin in Babylonia”", url = "https://www.livius.org/articles/person/jehoiachin-in-babylonia/" }, { cite = "Center for Online Judaic Studies, “Babylonian Ration List: King Jehoiakhin in Exile”", url = "https://cojs.org/?p=4828" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "Livius: Koldewey dug at Babylon from 1899 to 1917 and found these lists, now in Berlin; COJS: at the beginning of the 20th century. When Jehoiachin’s name was first read on them could not be checked on a page."
+
+[[events]]
+id = "nebo-sarsechim-recognised"
+title = { en = "Jursa recognises Nebo-Sarsechim", it = "Jursa riconosce Nebo-Sarsechim" }
+short = { en = "Nebo-Sarsechim read", it = "Nebo-Sarsechim letto" }
+summary = { en = "Reading a tablet unearthed long before and kept in the British Museum, the Vienna scholar Michael Jursa saw the name of the official in Jeremiah.", it = "Leggendo una tavoletta scavata da tempo e conservata al British Museum, lo studioso viennese Michael Jursa vi riconobbe il nome citato da Geremia." }
+textKind = "find"
+when = { year = "2007 CE" }
+place = "london"
+finds = ["nebo-sarsechim-tablet"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g 5/09 p. 11 “A Receipt That Corroborates the Bible Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102009166" }, { cite = "Archaeology Magazine, Top 10 Discoveries of 2007, “Nebo-Sarsekim Cuneiform Tablet”", url = "https://archive.archaeology.org/0801/topten/cuneiform.html" }]
+notes = "Awake! 2009 and Archaeology Magazine: 2007."
+
+[[events]]
+id = "cyrus-cylinder-found"
+title = { en = "The Cyrus Cylinder is found", it = "Trovato il cilindro di Ciro" }
+short = { en = "Cyrus Cylinder found", it = "Cilindro di Ciro trovato" }
+summary = { en = "Hormuzd Rassam came upon it while digging in the ruins of Babylon for the British Museum. Another piece of it was recognised in 1970.", it = "Hormuzd Rassam lo trovò scavando tra le rovine di Babilonia per conto del British Museum. Un altro suo frammento fu riconosciuto nel 1970." }
+textKind = "find"
+when = { year = "1879 CE" }
+place = "babylon"
+finds = ["cyrus-cylinder"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g83 7/8 pp. 3-6 “Is the Bible Really True?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101983481" }, { cite = "Livius, “Cyrus Cylinder”", url = "https://www.livius.org/sources/content/cyrus-cylinder/" }, { cite = "g 2/11 pp. 16-18 “A Book You Can Trust—Part 4”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102011047" }, { cite = "Linda Hall Library, “Hormuzd Rassam”", url = "https://www.lindahall.org/about/news/scientist-of-the-day/hormuzd-rassam/" }]
+notes = "Awake! 1983 (Rassam, Babylon, the piece of 1970), Livius and Awake! 2011: 1879."
+
+[[events]]
+id = "nabonidus-chronicle-found"
+title = { en = "The Nabonidus Chronicle comes to light", it = "Viene alla luce la cronaca di Nabonedo" }
+short = { en = "Nabonidus tablet found", it = "Nabonedo, testo trovato" }
+summary = { en = "Excavations near Baghdad yielded many tablets, this one among them. It showed that Belshazzar ruled in Babylon beside his father.", it = "Scavi presso Baghdad restituirono molte tavolette, tra cui questa. Mostrò che Baldassarre regnò a Babilonia accanto al padre." }
+textKind = "find"
+when = { year = "1879 CE" }
+region = "babylonia"
+finds = ["nabonidus-chronicle"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w68 8/15 pp. 488-494 “The Book of Truthful Historical Dates”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1968601" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "“All Scripture Is Inspired”, study 9 “Archaeology and the Inspired Record”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990136" }]
+notes = "The Watchtower 1968: found in ruins near Baghdad in 1879. Insight and study 9 say more widely the latter half of the 19th century."
+
+[[events]]
+id = "elephantine-papyri-come-to-light"
+title = { en = "The Elephantine papyri come to light", it = "Vengono alla luce i papiri di Elefantina" }
+short = { en = "Elephantine papyri found", it = "Scoperte a Elefantina" }
+summary = { en = "Papyri and potsherds were bought from dealers and dug up on the island; one family archive lay unpublished until 1953.", it = "Papiri e cocci furono comprati da antiquari e scavati sull’isola; l’archivio di una famiglia rimase inedito fino al 1953." }
+textKind = "find"
+when = { from = "1893 CE", to = "1910 CE" }
+place = "elephantine"
+finds = ["elephantine-papyri"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Jewish Women’s Archive, “Elephantine”", url = "https://jwa.org/encyclopedia/article/elephantine" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "JWA: 1893-1910; Insight names 1903."
+
+[[events]]
+id = "hammurabi-stele-found"
+title = { en = "Hammurabi’s laws are found at Susa", it = "A Susa si trovano le leggi di Hammurabi" }
+short = { en = "Hammurabi stele found", it = "Hammurabi, stele trovata" }
+summary = { en = "A French excavation found the stele in three pieces in the ancient capital of Elam, where a conqueror had carried it.", it = "Uno scavo francese trovò la stele in tre pezzi nell’antica capitale dell’Elam, dove un conquistatore l’aveva portata." }
+textKind = "find"
+when = { year = "1902 CE" }
+place = "shushan"
+finds = ["hammurabi-law-stele"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g81 1/22 p. 20 “Did Mosaic Law Copy Hammurabi’s Code?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101981049" }, { cite = "it-1 “Crime and Punishment”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001073" }, { cite = "Universität Münster, “Kodex Hammurapi”", url = "https://www.uni-muenster.de/Altoriental/institut/sammlung/foyer/Kodex_Hammurapi.html" }]
+notes = "Awake! 1981 and Insight: 1902; Münster: winter 1901/1902."
+
+[[events]]
+id = "ugarit-excavations-begin"
+title = { en = "Ugarit and its tablets are uncovered", it = "Si scoprono Ugarit e le sue tavolette" }
+short = { en = "Ugarit uncovered", it = "Scoperta Ugarit" }
+summary = { en = "A farmer’s plough struck a tomb at Ras Shamra in Syria. The French team that came to dig found clay tablets in an unknown alphabet written with wedges.", it = "A Ras Shamra, in Siria, l’aratro di un contadino urtò una tomba. La squadra francese venuta a scavare trovò tavolette in un alfabeto sconosciuto scritto a cunei." }
+textKind = "find"
+when = { year = "1929 CE" }
+place = "ugarit"
+finds = ["ugarit-religious-tablets"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g03 2/8 pp. 24-27 “Syria—Echoes of an Interesting Past”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102003090" }, { cite = "w03 7/15 pp. 24-28 “Ugarit—Ancient City in the Shadow of Baal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2003526" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }]
+notes = "Awake! 2003: French archaeologists have worked there since 1929; The Watchtower 2003: the farmer’s find was in 1928, then came Claude Schaeffer’s team."
+
+[[events]]
+id = "mari-excavations-begin"
+title = { en = "Mari and its archives are uncovered", it = "Si scoprono Mari e i suoi archivi" }
+short = { en = "Mari uncovered", it = "Scoperta Mari" }
+summary = { en = "André Parrot’s French team began to excavate Tell Hariri and in the palace found some 20,000 tablets.", it = "La squadra francese di André Parrot iniziò a scavare Tell Hariri e nel palazzo trovò circa 20.000 tavolette." }
+textKind = "find"
+when = { year = "1933 CE" }
+place = "mari"
+finds = ["mari-tablets"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w05 5/15 pp. 10-13 “Mari—Ancient Queen of the Desert”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005364" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "g03 2/8 pp. 24-27 “Syria—Echoes of an Interesting Past”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102003090" }]
+notes = "Dig from 1933."
+
+[[events]]
+id = "tel-dan-stele-found"
+title = { en = "The Tel Dan stele is found", it = "Trovata la stele di Tel Dan" }
+short = { en = "Tel Dan stele found", it = "Stele di Tel Dan trovata" }
+summary = { en = "Avraham Biran’s team noticed letters on a basalt stone by the city gate of Dan; two more pieces turned up the next year.", it = "La squadra di Avraham Biran notò delle lettere su una pietra di basalto presso la porta di Dan; l’anno dopo emersero altri due frammenti." }
+textKind = "find"
+when = { year = "1993 CE" }
+place = "dan"
+finds = ["tel-dan-stele"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w96 10/15 pp. 30-31 “The ‘House of David’—Fact or Fiction?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1996767" }, { cite = "jw.org, “Archaeological Discovery Points to King David as a Historical Person”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/502019226" }]
+notes = "The Watchtower 1996: 1993, and the next year two more pieces."
+
+[[events]]
+id = "pilate-stone-found"
+title = { en = "The Pilate inscription is found", it = "Trovata l’iscrizione di Pilato" }
+short = { en = "Pilate stone found", it = "Pietra di Pilato trovata" }
+summary = { en = "An Italian expedition from Milan found the stone slab while excavating at Caesarea.", it = "Una spedizione italiana di Milano trovò la lastra di pietra mentre scavava a Cesarea." }
+textKind = "find"
+when = { year = "1961 CE" }
+place = "caesarea"
+finds = ["pilate-stone"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w68 9/15 pp. 560-565 “Archaeology and the Land Support the Word of Truth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1968683" }, { cite = "it-2 “Pilate”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003485" }]
+notes = "w68 and Insight: 1961."
+
+[[events]]
+id = "gallio-inscription-found"
+title = { en = "The Gallio inscription is published", it = "Pubblicata l’iscrizione di Gallione" }
+short = { en = "Gallio text published", it = "Gallione, prima edizione" }
+summary = { en = "Broken pieces of the emperor’s letter had turned up at Delphi over the years. Émile Bourguet published four of them, and scholars soon used them to date Paul’s stay in Corinth.", it = "A Delfi erano riemersi negli anni vari frammenti della lettera dell’imperatore. Émile Bourguet ne pubblicò quattro, e gli studiosi se ne servirono presto per datare il soggiorno di Paolo a Corinto." }
+textKind = "find"
+when = { year = "1905 CE" }
+place = "delphi"
+finds = ["gallio-inscription"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "A. Deissmann, St. Paul (1912), Appendix I “The Proconsulate of L. Junius Gallio”", url = "https://archive.org/stream/stpaulstudyinsoc00deisrich/stpaulstudyinsoc00deisrich_djvu.txt" }, { cite = "Holy Land Photos, “Gallio Inscription”", url = "https://holylandphotos.org/photos/GCTCDLAR14" }]
+notes = "Deissmann, who had it from the scholars themselves: Pomtow took an impression of one piece in 1887, Nikitsky drew one, Bourguet published four in 1905, and three more were known by 1911. So 1905 is the year of publication, not of the finding."
+
+[[events]]
+id = "temple-warning-found"
+title = { en = "The temple warning stone is found", it = "Trovata l’iscrizione di divieto del tempio" }
+short = { en = "Temple warning found", it = "Tempio, avviso trovato" }
+summary = { en = "The French scholar Charles Clermont-Ganneau found a complete copy of the notice in Jerusalem. A piece of a second one came to light in the 1930s.", it = "Lo studioso francese Charles Clermont-Ganneau trovò a Gerusalemme una copia intera dell’avviso. Un frammento di una seconda emerse negli anni Trenta del Novecento." }
+textKind = "find"
+when = { year = "1871 CE" }
+place = "jerusalem"
+finds = ["temple-warning-inscription"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "A. Deissmann, Light from the Ancient East (1910), pp. 74-75", url = "https://archive.org/stream/lightfromancient00deis/lightfromancient00deis_djvu.txt" }, { cite = "Center for Online Judaic Studies, “Warning Inscriptions of the Temple”", url = "https://cojs.org/?p=8516" }, { cite = "Biblical Archaeology Society Library, picture of the fragment found in 1935", url = "https://library.biblicalarchaeology.org/?p=118103" }, { cite = "Treccani, “Clermont-Ganneau, Charles”", url = "https://www.treccani.it/enciclopedia/charles-clermont-ganneau/" }]
+notes = "Deissmann: found by Clermont-Ganneau in 1871, by then in the museum of Constantinople. COJS: the complete one in 1871, a fragment in 1936; the Biblical Archaeology Society has 1935 for the fragment."
+
+[[events]]
+id = "caiaphas-ossuary-found"
+title = { en = "The Caiaphas ossuary is found", it = "Trovato l’ossario di Caiafa" }
+short = { en = "Caiaphas ossuary found", it = "Trovata l’urna di Caiafa" }
+summary = { en = "A tractor broke the roof of a burial cave south of the Old City of Jerusalem; inside were twelve bone boxes.", it = "Un trattore sfondò la volta di una grotta funeraria a sud della Città Vecchia di Gerusalemme: dentro c’erano dodici urne per ossa." }
+textKind = "find"
+when = { year = "1990 CE" }
+place = "jerusalem"
+finds = ["caiaphas-ossuary"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w06 1/15 pp. 10-13 “The High Priest Who Condemned Jesus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006043" }, { cite = "w97 6/15 pp. 9-13 “Jerusalem in Bible Times—What Does Archaeology Reveal?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997442" }]
+notes = "The Watchtower 2006 and 1997: November 1990."
+
+[[events]]
+id = "nag-hammadi-books-found"
+title = { en = "The Nag Hammadi books are found", it = "Trovati i libri di Nag Hammadi" }
+short = { en = "Nag Hammadi books found", it = "Scoperte a Nag Hammadi" }
+summary = { en = "Peasants in Upper Egypt chanced upon 13 papyrus manuscripts holding 52 texts, among them so-called gospels about Jesus.", it = "Alcuni contadini dell’Alto Egitto trovarono per caso 13 manoscritti di papiro con 52 testi, tra cui cosiddetti vangeli su Gesù." }
+textKind = "find"
+when = { year = "1945 CE" }
+place = "nag-hammadi"
+finds = ["nag-hammadi-books"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w12 4/1 pp. 18-19 “Apocryphal Gospels—Hidden Truths About Jesus?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2012248" }, { cite = "Treccani, Enciclopedia Italiana (1993), “Naǧ῾ Ḥammādī”", url = "https://www.treccani.it/enciclopedia/nag-hammadi_(Enciclopedia-Italiana)/" }]
+notes = "The Watchtower 2012: December 1945; Treccani: 1945."

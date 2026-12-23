@@ -102,12 +102,15 @@ notes = "Treccani “Africa” about 350; “Etiopia” mid-4th century. SAHO sa
 [[events]]
 id = "bible-translated-into-ethiopic"
 title = { en = "The Bible is translated into Ethiopic (Ge’ez)", it = "La Bibbia viene tradotta in etiopico (ge’ez)" }
-when = { between = ["301 CE", "500 CE"], alternatives = [{ between = ["401 CE", "700 CE"], chronology = "secular", sources = [{ cite = "Treccani, “Etiopia”", url = "https://www.treccani.it/enciclopedia/etiopia/" }] }, { between = ["501 CE", "700 CE"], sources = [{ cite = "The Watchtower 1992, “African Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992641" }] }] }
+short = { en = "Ethiopic Bible", it = "Bibbia etiopica" }
+summary = { en = "The version in Ge’ez, the old language of Ethiopia. It was one of the early translations made in Africa, after the Coptic versions of Egypt.", it = "La versione in ge’ez, l’antica lingua dell’Etiopia. Fu una delle prime traduzioni fatte in Africa, dopo le versioni copte dell’Egitto." }
+textKind = "version"
+when = { between = ["301 CE", "500 CE"], alternatives = [{ between = ["401 CE", "700 CE"], chronology = "secular", sources = [{ cite = "Treccani, “Etiopia”", url = "https://www.treccani.it/enciclopedia/etiopia/" }] }, { between = ["501 CE", "700 CE"], sources = [{ cite = "w92 9/1 “African Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992641" }] }] }
 region = "africa"
 groups = ["aksumite-kingdom"]
 importance = "minor"
 confidence = "low"
-sources = [{ cite = "Insight on the Scriptures, “Versions”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Versions/" }, { cite = "The Watchtower 1992, “African Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992641" }]
+sources = [{ cite = "it-2 “Versions”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Versions/" }, { cite = "w92 9/1 “African Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992641" }]
 notes = "Insight: perhaps about the 4th or 5th century (used). Treccani “Etiopia”: from about the 5th-6th to the 7th century. The Watchtower 1992: about three centuries after the Coptic versions (3rd-4th century), so about the 6th-7th."
 
 [[events]]

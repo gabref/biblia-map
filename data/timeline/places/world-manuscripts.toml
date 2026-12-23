@@ -1,0 +1,56 @@
+# Places for the history of the texts (batch manuscripts).
+
+[[places]]
+id = "oxyrhynchus"
+name = { en = "Oxyrhynchus", it = "Ossirinco" }
+region = "egypt"
+lat = 28.531
+lon = 30.647
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Oxyrhynchus”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Oxyrhynchus" }]
+
+[[places]]
+id = "nahal-hever"
+name = { en = "Nahal Hever", it = "Nahal Hever" }
+kind = "site"
+region = "judah"
+lat = 31.413
+lon = 35.366
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Nahal Hever”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nahal_Hever" }]
+notes = "The point is the one given for the valley as a whole. The scroll of the Minor Prophets came from its Cave of Horrors (New World Translation, glossary)."
+
+[[places]]
+id = "en-gedi"
+name = { en = "En-gedi", it = "En-Ghedi" }
+aliases = ["Ein Gedi"]
+region = "judah"
+lat = 31.467
+lon = 35.394
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Ein Gedi Nature Reserve”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Ein_Gedi_Nature_Reserve" }, { cite = "it-1 “En-gedi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001365" }]
+notes = "The point is that of the nature reserve; it-1 “En-gedi” puts the ancient city at Tell Jurn, near the modern settlement."
+
+[[places]]
+id = "ravenna"
+name = { en = "Ravenna", it = "Ravenna" }
+region = "italy"
+lat = 44.416
+lon = 12.202
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Ravenna”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Ravenna" }]
+
+[[places]]
+id = "jarrow"
+name = { en = "Jarrow", it = "Jarrow" }
+region = "western-europe"
+lat = 54.981
+lon = -1.49
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Jarrow”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Jarrow" }]
+notes = "Stands for the twin monasteries of Wearmouth and Jarrow, in Northumbria (w01 5/1 p. 29)."

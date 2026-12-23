@@ -1,0 +1,738 @@
+# History of the texts: copies of the Bible and how they came to light (batch manuscripts).
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "ketef-hinnom-silver-scrolls"
+title = { en = "Silver scrolls of Ketef Hinnom", it = "Rotoli d’argento di Ketef Hinnom" }
+short = { en = "Silver scrolls", it = "Rotoli d’argento" }
+summary = { en = "Two tiny rolled sheets of silver with God’s name and words of the priestly blessing of Numbers 6: the earliest known quotations of Bible text. They are in the Israel Museum in Jerusalem.", it = "Due minuscole lamine d’argento arrotolate, con il nome di Dio e parole della benedizione sacerdotale di Numeri 6: le più antiche citazioni bibliche note. Sono al Museo di Israele, a Gerusalemme." }
+textKind = "manuscript"
+when = { between = ["625 BCE", "607 BCE"] }
+place = "jerusalem"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "w06 1/15 p. 32 “The Earliest Known Citations of Biblical Texts”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006049" }, { cite = "w97 6/15 pp. 9-13 “Jerusalem in Bible Times—What Does Archaeology Reveal?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997442" }]
+notes = "w06: the things found with them, the script and the spelling point to the end of the 7th century BCE, before the destruction of Jerusalem in 607; the window is ours. Some scholars had argued for the 2nd century BCE. The place is where they were found, a burial cave of the Hinnom Valley."
+
+[[events]]
+id = "dead-sea-scrolls"
+title = { en = "Dead Sea Scrolls", it = "Rotoli del Mar Morto" }
+summary = { en = "Some 930 Jewish manuscripts from eleven caves near Qumran. About a quarter are Bible texts, from every book of the Hebrew Scriptures except Esther, some a thousand years older than the copies known before.", it = "Circa 930 manoscritti giudaici da undici grotte presso Qumran. Un quarto circa sono testi biblici, di tutti i libri delle Scritture Ebraiche tranne Ester, più antichi di un migliaio di anni delle copie note prima." }
+textKind = "manuscript"
+when = { from = "250 BCE", to = "50 CE" }
+place = "qumran"
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "New World Translation, glossary, “Dead Sea Scrolls”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077425" }, { cite = "w01 2/15 pp. 3-5 “What Is the Truth About the Dead Sea Scrolls?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2001120" }]
+notes = "it-2: from about 250 BCE to about the middle of the 1st century CE; the glossary and w01: 3rd century BCE to 1st century CE. The numbers are the glossary’s; w01 says about 800 manuscripts, just over 200 of them biblical. Drawn as copying that lasted. The place is where they were found: w01 thinks many had been copied elsewhere."
+
+[[events]]
+id = "great-isaiah-scroll"
+title = { en = "Great Isaiah Scroll (1QIsa)", it = "Grande rotolo di Isaia (1QIsa)" }
+short = { en = "Isaiah scroll", it = "Rotolo di Isaia" }
+summary = { en = "A leather roll with the whole book of Isaiah, a few gaps apart, from a cave at Qumran. Over 7 metres long, it is about a thousand years older than any Hebrew copy of the book known before. It is kept in Jerusalem.", it = "Un rotolo di pelle con l’intero libro di Isaia, a parte alcune lacune, da una grotta di Qumran. Lungo oltre 7 metri, è di circa mille anni più antico delle copie ebraiche del libro note prima. È conservato a Gerusalemme." }
+textKind = "manuscript"
+when = { between = ["125 BCE", "100 BCE"] }
+place = "qumran"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "nwtsty “The Great Isaiah Scroll”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001072081" }, { cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "New World Translation, glossary, “Dead Sea Scrolls”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077425" }, { cite = "si Study 5, charts on pp. 313-314", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }]
+notes = "The study Bible: believed to date from 125 to 100 BCE; it-2 and si: toward the end of the 2nd century BCE. The place is the area of the cave where it was found in 1947; where it was copied is not stated."
+
+[[events]]
+id = "nash-papyrus"
+title = { en = "Nash Papyrus", it = "Papiro Nash" }
+summary = { en = "Four small Hebrew fragments found in Egypt: the Ten Commandments and verses of Deuteronomy, with God’s name. Until the Dead Sea Scrolls no older Hebrew manuscript leaf was known. They are in Cambridge.", it = "Quattro piccoli frammenti ebraici trovati in Egitto: i Dieci Comandamenti e versetti di Deuteronomio, con il nome di Dio. Prima dei Rotoli del Mar Morto non si conoscevano fogli ebraici più antichi. Sono a Cambridge." }
+textKind = "manuscript"
+when = { between = ["200 BCE", "1 BCE"] }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w92 12/15 p. 29 “The Value of the Nash Papyrus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992927" }]
+notes = "2nd or 1st century BCE (it-2, w92). The region is where it was found (it-2); where it was copied is not stated. w92: not a piece of a Bible scroll but a sheet of mixed texts, probably for teaching."
+
+[[events]]
+id = "papyrus-fouad-266"
+title = { en = "Papyrus Fouad 266", it = "Papiro Fouad 266" }
+summary = { en = "Fragments of Genesis and of the second half of Deuteronomy in Greek, found in Egypt and kept in Cairo. In Deuteronomy God’s name stands in square Hebrew letters inside the Greek text.", it = "Frammenti in greco di Genesi e della seconda metà di Deuteronomio, trovati in Egitto e conservati al Cairo. In Deuteronomio il nome di Dio è scritto in lettere ebraiche quadrate dentro il testo greco." }
+textKind = "manuscript"
+when = { between = ["100 BCE", "1 BCE"], precision = "century" }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "si Study 5, par. 13", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "NWT Reference Bible, appendix 1C “The Divine Name in Ancient Greek Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001060075" }]
+notes = "1st century BCE (it-2, si, appendix 1C). The region is where it was found (si, appendix 1C)."
+
+[[events]]
+id = "papyrus-rylands-458"
+title = { en = "Papyrus Rylands 458", it = "Papiro Rylands 458" }
+summary = { en = "Fragments of Deuteronomy 23 to 28 in the Greek Septuagint, from a copy made before the Christian era. They are kept in Manchester.", it = "Frammenti di Deuteronomio, capitoli 23-28, nella Settanta greca, da una copia fatta prima dell’era cristiana. Sono conservati a Manchester." }
+textKind = "manuscript"
+when = { between = ["200 BCE", "101 BCE"], precision = "century" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "si Study 5, charts on pp. 313-314", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }]
+notes = "2nd century BCE (it-2, si). No page that could be opened says where it was found or copied, so the region stays empty."
+
+[[events]]
+id = "nahal-hever-greek-prophets-scroll"
+title = { en = "Greek Prophets scroll of Nahal Hever", it = "Rotolo greco dei Profeti di Nahal Hever" }
+short = { en = "Greek Prophets scroll", it = "Profeti in greco" }
+summary = { en = "Fragments of a leather scroll of the Minor Prophets in Greek, from a cave in the Judean Desert: Jonah, Micah, Habakkuk, Zephaniah and Zechariah. God’s name stands in ancient Hebrew letters.", it = "Frammenti di un rotolo di pelle dei Profeti Minori in greco, da una grotta del deserto di Giuda: Giona, Michea, Abacuc, Sofonia e Zaccaria. Il nome di Dio è scritto in antiche lettere ebraiche." }
+textKind = "manuscript"
+when = { between = ["50 BCE", "50 CE"], alternatives = [{ between = ["50 CE", "100 CE"], sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "NWT Reference Bible, appendix 1C “The Divine Name in Ancient Greek Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001060075" }], notes = "it-2 and appendix 1C: end of the 1st century CE; appendix 1C puts one part of the scroll in the middle of that century." }] }
+place = "nahal-hever"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "New World Translation (Study Edition), appendix C3, book of Acts", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001079344" }, { cite = "New World Translation, glossary, “Dead Sea Scrolls”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077425" }, { cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "NWT Reference Bible, appendix 1C “The Divine Name in Ancient Greek Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001060075" }]
+notes = "Appendix C3 of the study Bible, the newer of the publications, dates the scroll between 50 BCE and 50 CE: that date is drawn. The place is where it was found, the Cave of Horrors of Nahal Hever (glossary)."
+
+[[events]]
+id = "papyrus-oxyrhynchus-3522"
+title = { en = "Job fragment from Oxyrhynchus (P.Oxy. 3522)", it = "Frammento di Giobbe di Ossirinco (P.Oxy. 3522)" }
+short = { en = "Oxyrhynchus Job", it = "Giobbe di Ossirinco" }
+summary = { en = "A scrap of the Greek Septuagint with Job 42:11, 12, found in Egypt: God’s name appears in ancient Hebrew characters.", it = "Un pezzetto della Settanta greca con Giobbe 42:11, 12, trovato in Egitto: il nome di Dio vi compare in antichi caratteri ebraici." }
+textKind = "manuscript"
+when = { between = ["1 CE", "100 CE"], precision = "century" }
+place = "oxyrhynchus"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w02 6/1 p. 30 “The Tetragrammaton in the Septuagint”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2002406" }]
+notes = "1st century CE (w02). The place is where it was found."
+
+[[events]]
+id = "ein-gedi-leviticus-scroll"
+title = { en = "Ein Gedi scroll of Leviticus", it = "Rotolo di Levitico di En-Ghedi" }
+short = { en = "Ein Gedi scroll", it = "Rotolo di En-Ghedi" }
+summary = { en = "A scroll charred when a synagogue by the Dead Sea burned. It holds verses from the opening of Leviticus, with God’s name: the oldest Hebrew Bible scroll found since those of Qumran.", it = "Un rotolo carbonizzato nell’incendio di una sinagoga presso il Mar Morto. Contiene versetti dell’inizio di Levitico, con il nome di Dio: è il più antico rotolo biblico ebraico trovato dopo quelli di Qumran." }
+textKind = "manuscript"
+when = { between = ["51 CE", "400 CE"] }
+place = "en-gedi"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w19 June p. 31 “An Ancient Scroll ‘Unwrapped’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2019446" }, { cite = "W. B. Seales and others, “From damage to discovery via virtual unwrapping: Reading the scroll from En-Gedi”, Science Advances, 2016", url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5031465" }]
+notes = "w19: from the second half of the 1st century to the 4th century CE. The team that read it: radiocarbon points to the 3rd or 4th century, the shape of the letters to the 1st or 2nd. The place is where it was found."
+
+[[events]]
+id = "papyrus-chester-beatty-numbers-deuteronomy"
+title = { en = "Chester Beatty Numbers and Deuteronomy (P. 963)", it = "Numeri e Deuteronomio Chester Beatty (P. 963)" }
+short = { en = "Beatty Deuteronomy", it = "Deuteronomio Beatty" }
+summary = { en = "Parts of 50 leaves of a Greek papyrus book of Numbers and Deuteronomy, found in Egypt. The leaves are now shared between Dublin and Ann Arbor (United States).", it = "Resti di 50 fogli di un libro di papiro in greco con Numeri e Deuteronomio, trovato in Egitto. I fogli sono oggi divisi tra Dublino e Ann Arbor (Stati Uniti)." }
+textKind = "manuscript"
+when = { between = ["101 CE", "200 CE"], precision = "century" }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "si Study 5, charts on pp. 313-314", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "w62 8/15 pp. 501-505 “The Early Christian Codex” (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1962605" }]
+notes = "si chart: Chester Beatty 6, 2nd century CE; w62 chart: first half of the 2nd century, parts of 50 leaves. The region is where it was found (w62: at Aphroditopolis)."
+
+[[events]]
+id = "papyrus-52"
+title = { en = "Rylands fragment of John (P52)", it = "Frammento Rylands di Giovanni (P52)" }
+short = { en = "Papyrus P52", it = "Papiro P52" }
+summary = { en = "A few verses of John 18 on papyrus, found in Egypt: the oldest known piece of the Christian Greek Scriptures. It is kept in Manchester.", it = "Pochi versetti di Giovanni 18 su papiro, trovati in Egitto: il più antico pezzo noto delle Scritture Greche Cristiane. È conservato a Manchester." }
+textKind = "manuscript"
+when = { year = "c. 125 CE" }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w15 4/1 pp. 10-11 “Rescuing an Ancient Gem From the Trash”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2015245" }, { cite = "nwtsty “Oldest Known Fragment of the Christian Greek Scriptures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001072125" }, { cite = "si Study 6, par. 11", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }]
+notes = "First half of the 2nd century, about 125 CE (it-2, si). w15 adds that another scholar allows any time in the 2nd century. The region is where it was found (it-2); the study Bible says it was acquired there in 1920."
+
+[[events]]
+id = "papyrus-45"
+title = { en = "Chester Beatty Gospels and Acts (P45)", it = "Vangeli e Atti Chester Beatty (P45)" }
+short = { en = "Papyrus P45", it = "Papiro P45" }
+summary = { en = "Parts of 30 leaves of a book that once held the four Gospels and Acts together, found in Egypt. It is in the Chester Beatty collection in Dublin.", it = "Resti di 30 fogli di un libro che riuniva i quattro Vangeli e gli Atti, trovato in Egitto. Fa parte della collezione Chester Beatty a Dublino." }
+textKind = "manuscript"
+when = { between = ["201 CE", "300 CE"], precision = "century" }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w04 9/15 pp. 29-31 “A Look at the Chester Beatty Treasures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2004688" }]
+notes = "it-2: believed to be from the 3rd century. The region is where it was found, about 1930 (it-2)."
+
+[[events]]
+id = "papyrus-46"
+title = { en = "Chester Beatty letters of Paul (P46)", it = "Lettere di Paolo Chester Beatty (P46)" }
+short = { en = "Papyrus P46", it = "Papiro P46" }
+summary = { en = "86 damaged leaves found in Egypt, with nine of Paul’s letters, Hebrews among them: the oldest collection of his letters known. They are shared between Dublin and Ann Arbor (United States).", it = "86 fogli rovinati, trovati in Egitto, con nove lettere di Paolo, compresa Ebrei: è la più antica raccolta delle sue lettere che si conosca. Sono divisi tra Dublino e Ann Arbor (Stati Uniti)." }
+textKind = "manuscript"
+when = { year = "c. 200 CE" }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "nwtsty 2Co 4:13, study note on “I exercised faith”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070753" }, { cite = "si Study 5, charts on pp. 313-314", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }]
+notes = "About 200 CE (it-2, si, the study note). The region is where it was found, about 1930 (it-2)."
+
+[[events]]
+id = "papyrus-47"
+title = { en = "Chester Beatty Revelation (P47)", it = "Rivelazione Chester Beatty (P47)" }
+short = { en = "Papyrus P47", it = "Papiro P47" }
+summary = { en = "Ten somewhat damaged leaves of a papyrus book found in Egypt, with about a third of Revelation. They are in the Chester Beatty collection in Dublin.", it = "Dieci fogli alquanto rovinati di un libro di papiro trovato in Egitto, con circa un terzo di Rivelazione. Sono nella collezione Chester Beatty di Dublino." }
+textKind = "manuscript"
+when = { between = ["201 CE", "300 CE"], precision = "century" }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w04 9/15 pp. 29-31 “A Look at the Chester Beatty Treasures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2004688" }]
+notes = "it-2: believed to be from the 3rd century. The region is where it was found, about 1930 (it-2)."
+
+[[events]]
+id = "papyrus-66"
+title = { en = "Bodmer papyrus of John (P66)", it = "Papiro Bodmer di Giovanni (P66)" }
+short = { en = "Papyrus P66", it = "Papiro P66" }
+summary = { en = "A papyrus codex with most of the Gospel of John, one of the Bodmer papyri found in Egypt. It is kept in Geneva.", it = "Un codice di papiro con gran parte del Vangelo di Giovanni, uno dei papiri Bodmer trovati in Egitto. È conservato a Ginevra." }
+textKind = "manuscript"
+when = { year = "c. 200 CE" }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "si Study 5, charts on pp. 313-314", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "PBS News, 2024, “The Crosby-Schøyen Codex, one of the oldest surviving books”", url = "https://www.pbs.org/newshour/amp/arts/the-crosby-schoyen-codex-one-of-the-oldest-surviving-books-just-sold-for-3-9-million-heres-what-to-know" }]
+notes = "it-2 and the si chart: about 200 CE; si Study 6: early 3rd century. The region is where the Bodmer papyri were found, near Dishna in Egypt (PBS)."
+
+[[events]]
+id = "papyrus-75"
+title = { en = "Bodmer papyrus of Luke and John (P75)", it = "Papiro Bodmer di Luca e Giovanni (P75)" }
+short = { en = "Papyrus P75", it = "Papiro P75" }
+summary = { en = "A papyrus found in Egypt with much of Luke and John. Its text is very close to that of Codex Vaticanus, copied more than a century later.", it = "Un papiro trovato in Egitto, con gran parte di Luca e Giovanni. Il testo è molto vicino a quello del Codice Vaticano, copiato più di un secolo dopo." }
+textKind = "manuscript"
+when = { year = "c. 200 CE" }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w09 10/1 pp. 18-20 “The Vatican Codex—Why a Treasure?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009727" }, { cite = "PBS News, 2024, “The Crosby-Schøyen Codex, one of the oldest surviving books”", url = "https://www.pbs.org/newshour/amp/arts/the-crosby-schoyen-codex-one-of-the-oldest-surviving-books-just-sold-for-3-9-million-heres-what-to-know" }]
+notes = "it-2: about 200 CE; si chart: 3rd century; w62 chart: between 175 and 225. The region is where the Bodmer papyri were found, near Dishna in Egypt (PBS)."
+
+[[events]]
+id = "papyrus-72"
+title = { en = "Bodmer letters of Peter and Jude (P72)", it = "Lettere di Pietro e Giuda Bodmer (P72)" }
+short = { en = "Papyrus P72", it = "Papiro P72" }
+summary = { en = "A papyrus copy of Jude and of the two letters of Peter, one of the Bodmer papyri found in Egypt. It is shared between Geneva and the Vatican Library.", it = "Una copia su papiro di Giuda e delle due lettere di Pietro, tra i papiri Bodmer trovati in Egitto. È divisa tra Ginevra e la Biblioteca Vaticana." }
+textKind = "manuscript"
+when = { between = ["201 CE", "400 CE"] }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "si Study 5, charts on pp. 313-314", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "PBS News, 2024, “The Crosby-Schøyen Codex, one of the oldest surviving books”", url = "https://www.pbs.org/newshour/amp/arts/the-crosby-schoyen-codex-one-of-the-oldest-surviving-books-just-sold-for-3-9-million-heres-what-to-know" }]
+notes = "si chart: 3rd or 4th century. The region is where the Bodmer papyri were found, near Dishna in Egypt (PBS)."
+
+[[events]]
+id = "papyrus-1"
+title = { en = "Oxyrhynchus papyrus of Matthew (P1)", it = "Papiro di Matteo di Ossirinco (P1)" }
+short = { en = "Papyrus P1", it = "Papiro P1" }
+summary = { en = "Verses of Matthew’s first chapter from the rubbish heaps of Oxyrhynchus, the first in the list of papyri of the Christian Greek Scriptures. It is in Philadelphia.", it = "Versetti del primo capitolo di Matteo dai cumuli di rifiuti di Ossirinco: è il primo nell’elenco dei papiri delle Scritture Greche Cristiane. Si trova a Filadelfia." }
+textKind = "manuscript"
+when = { between = ["201 CE", "300 CE"], precision = "century" }
+place = "oxyrhynchus"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w92 2/15 pp. 26-28 “Treasure From Egyptian Garbage Heaps”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992126" }]
+notes = "3rd century, in capital letters (w92). The place is where it was found."
+
+[[events]]
+id = "codex-vaticanus"
+title = { en = "Codex Vaticanus", it = "Codice Vaticano" }
+summary = { en = "A Greek Bible that lacks only some parts, among the most valued witnesses to the text. Perhaps made in Egypt, it has been in the Vatican Library since at least the 15th century.", it = "Una Bibbia greca a cui mancano solo alcune parti, tra i testimoni più apprezzati del testo. Fatta forse in Egitto, è nella Biblioteca Vaticana almeno dal XV secolo." }
+textKind = "manuscript"
+when = { between = ["301 CE", "400 CE"], precision = "century" }
+region = "egypt"
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "New World Translation, glossary, “Codex Vaticanus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077422" }, { cite = "w09 10/1 pp. 18-20 “The Vatican Codex—Why a Treasure?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009727" }]
+notes = "4th century. The region is where it is believed to have been made (glossary), without certainty: it-2 says possibly Alexandria; w09 lists Egypt, Caesarea and Rome."
+
+[[events]]
+id = "codex-sinaiticus"
+title = { en = "Codex Sinaiticus", it = "Codice Sinaitico" }
+summary = { en = "A Greek Bible on parchment with all of the Christian Greek Scriptures and part of the Hebrew Scriptures. Most of its leaves are in the British Library in London.", it = "Una Bibbia greca su pergamena con tutte le Scritture Greche Cristiane e parte delle Scritture Ebraiche. La maggior parte dei fogli è alla British Library di Londra." }
+textKind = "manuscript"
+when = { between = ["301 CE", "400 CE"], precision = "century" }
+region = []
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "New World Translation, glossary, “Codex Sinaiticus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077421" }, { cite = "w88 10/15 pp. 30-31 “Rescuing the Codex Sinaiticus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988769" }]
+notes = "4th century; Vaticanus may be a little older (it-2). Little is known of its origin: Rome, Caesarea and Alexandria have been suggested (glossary), so the region stays empty."
+
+[[events]]
+id = "codex-alexandrinus"
+title = { en = "Codex Alexandrinus", it = "Codice Alessandrino" }
+summary = { en = "An almost complete Greek Bible, Revelation included: 773 of perhaps 820 leaves survive. It belonged to the patriarchs of Alexandria, hence the name, and is now in the British Library in London.", it = "Una Bibbia greca quasi completa, Rivelazione inclusa: restano 773 di forse 820 fogli. Appartenne ai patriarchi di Alessandria, da cui il nome; oggi è alla British Library di Londra." }
+textKind = "manuscript"
+when = { between = ["401 CE", "450 CE"] }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "New World Translation, glossary, “Codex Alexandrinus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077420" }, { cite = "Catholic Encyclopedia, “Codex Alexandrinus”", url = "https://www.newadvent.org/cathen/04080c.htm" }]
+notes = "First half of the 5th century (it-2); the glossary says the beginning of the century. The region is where it was probably made: its letters and its history point to Egypt (Catholic Encyclopedia)."
+
+[[events]]
+id = "codex-ephraemi"
+title = { en = "Codex Ephraemi", it = "Codex Ephraemi" }
+summary = { en = "A Greek Bible scraped off in the 12th century to copy sermons of Ephraem over it; the erased text has been read again. It is in Paris.", it = "Una Bibbia greca raschiata nel XII secolo per scriverci sopra sermoni di Efrem; il testo cancellato è stato riletto. È a Parigi." }
+textKind = "manuscript"
+when = { between = ["401 CE", "500 CE"], precision = "century" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w09 9/1 pp. 16-17 “Recovering a Bible Treasure”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009648" }]
+notes = "5th century; 209 leaves survive (w09). Where it was made is unknown; Tischendorf thought of Egypt (w09)."
+
+[[events]]
+id = "codex-bezae"
+title = { en = "Codex Bezae", it = "Codice di Beza" }
+summary = { en = "The Gospels and Acts with Greek on the left page and Latin on the right, in a text that often differs from the others. Theodore Beza gave it to Cambridge in 1581.", it = "Vangeli e Atti con il greco a sinistra e il latino a destra, in un testo spesso diverso da quello degli altri codici. Theodore Beza lo donò a Cambridge nel 1581." }
+textKind = "manuscript"
+when = { between = ["401 CE", "500 CE"], precision = "century" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w90 2/15 p. 24 “Codex Bezae—A Unique Manuscript”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1990127" }]
+notes = "5th century. Where it was made is unknown (it-2); w90 thinks North Africa or Egypt most likely. It came to light at Lyons in 1562 (w90)."
+
+[[events]]
+id = "codex-washingtonianus"
+title = { en = "Washington Codex of the Gospels", it = "Codice di Freer dei Vangeli" }
+short = { en = "Washington Codex", it = "Codice di Freer" }
+summary = { en = "The four Gospels in Greek, in the order Matthew, John, Luke, Mark, with a mixed kind of text. Bought in Egypt, it is now in the Freer Gallery of Art in Washington.", it = "I quattro Vangeli in greco, nell’ordine Matteo, Giovanni, Luca, Marco, con un testo di tipo misto. Comprato in Egitto, è oggi alla Freer Gallery of Art di Washington ed è detto anche Codex Washingtonianus." }
+textKind = "manuscript"
+when = { between = ["401 CE", "500 CE"], precision = "century", alternatives = [{ between = ["376 CE", "425 CE"], sources = [{ cite = "w90 5/1 pp. 14-15 “The Washington Codex of the Gospels”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1990324" }], notes = "w90: end of the 4th or beginning of the 5th century; the window is ours." }] }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w90 5/1 pp. 14-15 “The Washington Codex of the Gospels”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1990324" }]
+notes = "it-2: thought to be of the 5th century; part of John was replaced in the 7th. The region is where it was found: bought in Giza, it probably came from the ruins of a monastery nearby (w90)."
+
+[[events]]
+id = "codex-claromontanus"
+title = { en = "Codex Claromontanus", it = "Codex Claromontanus" }
+summary = { en = "Paul’s letters, Hebrews included, with Greek and Latin on facing pages. Theodore Beza owned it; it is now in the national library in Paris.", it = "Le lettere di Paolo, compresa Ebrei, con greco e latino a fronte. Appartenne a Theodore Beza; oggi è alla biblioteca nazionale di Parigi." }
+textKind = "manuscript"
+when = { between = ["501 CE", "600 CE"], precision = "century" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }]
+notes = "it-2: considered to be of the 6th century and reportedly found in the monastery at Clermont, in France. Where it was copied is not stated."
+
+[[events]]
+id = "sinaitic-syriac-gospels"
+title = { en = "Sinaitic Syriac Gospels", it = "Vangeli siriaci sinaitici" }
+short = { en = "Sinaitic Syriac", it = "Sinaitico siriaco" }
+summary = { en = "An almost complete Syriac copy of the four Gospels, erased and written over; like Vaticanus and Sinaiticus it lacks the long ending of Mark.", it = "Una copia siriaca quasi completa dei quattro Vangeli, cancellata e riscritta; come il Vaticano e il Sinaitico, non ha la finale lunga di Marco." }
+textKind = "manuscript"
+when = { between = ["376 CE", "400 CE"] }
+region = []
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w14 9/1 pp. 13-15 “The Syriac Peshitta—A Window on the World of Early Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014645" }]
+notes = "w14: late 4th century, drawn as its last quarter (the window is ours); the translation goes back to the late 2nd or early 3rd century. It was found at Mount Sinai; where it was copied is not stated."
+
+[[events]]
+id = "curetonian-gospels"
+title = { en = "Curetonian Syriac Gospels", it = "Vangeli siriaci curetoniani" }
+short = { en = "Curetonian Gospels", it = "Curetoniano siriaco" }
+summary = { en = "The four Gospels in an old Syriac translation, from a monastery in the Egyptian desert; William Cureton of the British Museum published them.", it = "I quattro Vangeli in un’antica traduzione siriaca, provenienti da un monastero del deserto egiziano; li pubblicò William Cureton del British Museum." }
+textKind = "manuscript"
+when = { between = ["401 CE", "500 CE"], precision = "century" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w14 9/1 pp. 13-15 “The Syriac Peshitta—A Window on the World of Early Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014645" }]
+notes = "5th century (w14). The British Museum acquired it in 1842 from a monastery in the Nitrian Desert of Egypt; where it was copied is not stated."
+
+[[events]]
+id = "peshitta-pentateuch-464"
+title = { en = "Syriac Pentateuch of 464", it = "Pentateuco siriaco del 464" }
+short = { en = "Peshitta of 464", it = "Pescitta del 464" }
+summary = { en = "The first five books of the Bible in the Syriac Peshitta. The copy carries its date: it is one of the two oldest dated manuscripts of Bible text.", it = "I primi cinque libri della Bibbia nella Pescitta siriaca. La copia porta la data: è uno dei due più antichi manoscritti biblici datati." }
+textKind = "manuscript"
+when = { year = "464 CE" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w14 9/1 pp. 13-15 “The Syriac Peshitta—A Window on the World of Early Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014645" }]
+notes = "Picture caption of w14: the second-oldest dated manuscript of Bible text; the oldest is another copy of the Peshitta, of 459/460. Where it was copied is not stated."
+
+[[events]]
+id = "aquila-kings-palimpsest"
+title = { en = "Aquila palimpsest of Kings (Cairo Geniza)", it = "Palinsesto di Aquila con i libri dei Re" }
+short = { en = "Aquila palimpsest", it = "Palinsesto di Aquila" }
+summary = { en = "Leaves scraped and written over. The erased text is from 1 and 2 Kings in Aquila’s Greek translation, with God’s name in ancient Hebrew letters. They come from the storeroom of a synagogue in Cairo.", it = "Fogli raschiati e riscritti. Il testo cancellato è di 1 e 2 Re nella traduzione greca di Aquila, con il nome di Dio in antiche lettere ebraiche. Vengono dal deposito di una sinagoga del Cairo." }
+textKind = "manuscript"
+when = { between = ["476 CE", "525 CE"] }
+place = "cairo"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "NWT Reference Bible, appendix 1C “The Divine Name in Ancient Greek Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001060075" }, { cite = "g88 7/22 pp. 19-23 “I Wanted to See for Myself”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101988527" }]
+notes = "Appendix 1C: end of the 5th or beginning of the 6th century CE (the window is ours); published by F. C. Burkitt at Cambridge in 1898. The place is where it was found. The translation itself is the entry aquila-greek-version."
+
+[[events]]
+id = "codex-argenteus"
+title = { en = "Codex Argenteus", it = "Codex Argenteus" }
+summary = { en = "The Gospels in the Gothic translation of Ulfilas, in silver ink on purple parchment, probably copied in Ravenna. Most surviving leaves are at Uppsala, in Sweden.", it = "I Vangeli nella traduzione gotica di Ulfila, con inchiostro d’argento su pergamena purpurea, copiati probabilmente a Ravenna. I fogli rimasti sono quasi tutti a Uppsala, in Svezia." }
+textKind = "manuscript"
+when = { between = ["501 CE", "525 CE"] }
+place = "ravenna"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w94 5/15 pp. 8-9 “The Gothic Bible—A Remarkable Achievement”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1994364" }]
+notes = "w94: thought to have been made in the scriptorium of Ravenna at the beginning of the 6th century, drawn as its first quarter (the window is ours)."
+
+[[events]]
+id = "codex-amiatinus"
+title = { en = "Codex Amiatinus", it = "Codice Amiatino" }
+summary = { en = "The oldest surviving complete Latin Bible in a single volume, made by monks in northern England. It weighs some 34 kilos and is in the Laurentian Library in Florence.", it = "La più antica Bibbia latina completa in un solo volume giunta fino a noi, fatta da monaci nel nord dell’Inghilterra. Pesa circa 34 chili ed è alla Biblioteca Laurenziana di Firenze." }
+textKind = "manuscript"
+when = { between = ["678 CE", "716 CE"] }
+place = "jarrow"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w01 5/1 pp. 29-30 “The Bible in a Single Volume”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2001326" }]
+notes = "Window worked out from w01: Abbot Ceolfrith brought the model home in 678 and set out for Rome with this copy shortly before he died in 716. The place stands for the twin monasteries of Wearmouth and Jarrow, where it was made."
+
+[[events]]
+id = "codex-vercellensis"
+title = { en = "Codex Vercellensis", it = "Codex Vercellensis" }
+summary = { en = "The Gospels in Old Latin, in a translation older than Jerome’s Vulgate. Tradition links the codex to Eusebius of Vercelli, the city where it is kept.", it = "I Vangeli in latino antico, in una traduzione più antica della Vulgata di Girolamo. La tradizione lega il codice a Eusebio di Vercelli, la città dove è conservato." }
+textKind = "manuscript"
+when = { between = ["340 CE", "400 CE"], chronology = "secular" }
+region = "italy"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Museo del Tesoro del Duomo di Vercelli, “Codex Vercellensis Evangeliorum” (Google Arts & Culture)", url = "https://artsandculture.google.com/story/TgKSdG9TdAajLA" }]
+notes = "The museum page says both the middle and the second half of the 4th century. The region is where it is thought to have been made (the page: a local scriptorium)."
+
+[[events]]
+id = "crosby-schoyen-codex"
+title = { en = "Crosby-Schøyen Codex", it = "Codice Crosby-Schøyen" }
+short = { en = "Crosby-Schøyen", it = "Crosby-Schøyen" }
+summary = { en = "A Coptic papyrus book from Egypt with Jonah, 1 Peter and part of 2 Maccabees among other texts: one of the oldest surviving books. It was sold in London in 2024.", it = "Un libro di papiro in copto, venuto dall’Egitto, con Giona, 1 Pietro e parte di 2 Maccabei insieme ad altri testi: uno dei libri più antichi rimasti. È stato venduto a Londra nel 2024." }
+textKind = "manuscript"
+when = { between = ["325 CE", "350 CE"], chronology = "secular" }
+region = "egypt"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "PBS News, 2024, “The Crosby-Schøyen Codex, one of the oldest surviving books”", url = "https://www.pbs.org/newshour/amp/arts/the-crosby-schoyen-codex-one-of-the-oldest-surviving-books-just-sold-for-3-9-million-heres-what-to-know" }]
+notes = "The scholar who writes on the PBS page: roughly 325 to 350, from radiocarbon and a related manuscript; a picture caption says about 250 to 350. The region is where it was found, near Dishna, and by the caption also made."
+
+[[events]]
+id = "song-of-the-sea-scroll"
+title = { en = "Song of the Sea scroll fragment", it = "Frammento del Canto del Mare" }
+short = { en = "Song of the Sea", it = "Canto del Mare" }
+summary = { en = "A piece of a Hebrew scroll with Israel’s victory song of Exodus 15, from the centuries with almost no Hebrew manuscripts. It is thought to come from a synagogue in Cairo and was shown at the Israel Museum in 2007.", it = "Un pezzo di rotolo ebraico con il canto di vittoria di Esodo 15, dei secoli quasi privi di manoscritti ebraici. Si pensa che venga da una sinagoga del Cairo; nel 2007 è stato esposto al Museo di Israele." }
+textKind = "manuscript"
+when = { between = ["601 CE", "800 CE"] }
+place = "cairo"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w08 11/15 p. 32 “‘The Song of the Sea’—A Manuscript That Bridges a Gap”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2008851" }]
+notes = "7th or 8th century (w08). The place is where it is believed to have been found, a synagogue of Cairo, toward the end of the 19th century. The page does not name Schechter, so the fragment is not linked to that find."
+
+[[events]]
+id = "cairo-codex-of-the-prophets"
+title = { en = "Cairo Codex of the Prophets", it = "Codice dei Profeti del Cairo" }
+short = { en = "Cairo Codex", it = "Codice del Cairo" }
+summary = { en = "A Hebrew copy of the Former and Latter Prophets with vowel signs and Masoretic notes. A note at the end names the man who completed it, Moses ben Asher of Tiberias.", it = "Una copia ebraica dei Profeti anteriori e posteriori con vocali e note masoretiche. Una nota finale nomina chi la completò, Mosheh ben Asher di Tiberiade." }
+textKind = "manuscript"
+when = { year = "c. 895 CE" }
+place = "tiberias"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "si Study 5, charts on pp. 313-314", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }]
+notes = "About 895 CE (it-2, si); a footnote of w95 has 896 in English and 895 in Italian. The place is the city of Moses ben Asher, who completed it (it-2)."
+
+[[events]]
+id = "petersburg-codex-of-the-prophets"
+title = { en = "Petersburg Codex of the Prophets", it = "Codice Petropolitano dei Profeti" }
+short = { en = "Petersburg Codex", it = "Codice Petropolitano" }
+summary = { en = "A Hebrew copy of Isaiah, Jeremiah, Ezekiel and the twelve Minor Prophets, with vowel signs written above the letters. It is in Saint Petersburg.", it = "Una copia ebraica di Isaia, Geremia, Ezechiele e dei dodici Profeti Minori, con le vocali scritte sopra le lettere. È a San Pietroburgo." }
+textKind = "manuscript"
+when = { year = "916 CE" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "si Study 5, par. 22 and chart on p. 314", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w05 7/15 pp. 10-13 “‘Clear Light’ on the Bible From Russia’s Oldest Library”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005523" }]
+notes = "Dated 916; its vowel signs are of the Babylonian type (si). Firkovich found it in the storeroom of a synagogue (w05); where it was copied is not stated."
+
+[[events]]
+id = "leningrad-codex"
+title = { en = "Leningrad Codex", it = "Codice di Leningrado" }
+summary = { en = "The oldest complete copy of the Hebrew Scriptures, made in Old Cairo by Samuel ben Jacob. Most modern critical editions of the Hebrew text rest on it. It is in Saint Petersburg.", it = "La più antica copia completa delle Scritture Ebraiche, fatta al Cairo Vecchio da Samuel ben Jacob. Vi si basa la maggior parte delle edizioni critiche moderne del testo ebraico. È a San Pietroburgo." }
+textKind = "manuscript"
+when = { year = "1008 CE" }
+place = "cairo"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "New World Translation, glossary, “Leningrad Codex”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077432" }, { cite = "w05 7/15 pp. 10-13 “‘Clear Light’ on the Bible From Russia’s Oldest Library”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005523" }]
+notes = "1008 (it-2, w05); the glossary says 1008/1009. The place is where it was copied, al-Fustat or Old Cairo (glossary)."
+
+[[events]]
+id = "tischendorf-finds-codex-sinaiticus"
+title = { en = "Tischendorf finds Codex Sinaiticus", it = "Tischendorf trova il Codice Sinaitico" }
+short = { en = "Sinaiticus found", it = "Scoperto il Sinaitico" }
+summary = { en = "In a basket of old parchments meant for the fire, at Saint Catherine’s Monastery, Konstantin von Tischendorf saw leaves of a Greek Bible and got 43 of them. Fifteen years later he was shown the rest.", it = "In una cesta di vecchie pergamene destinate al fuoco, nel monastero di Santa Caterina, Konstantin von Tischendorf vide fogli di una Bibbia greca e ne ebbe 43. Quindici anni dopo gli mostrarono il resto." }
+textKind = "find"
+when = { from = "1844 CE", to = "1859 CE" }
+place = "mount-sinai"
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w88 10/15 pp. 30-31 “Rescuing the Codex Sinaiticus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988769" }]
+finds = ["codex-sinaiticus"]
+notes = "One portion in 1844, another in 1859 (it-2). w88 tells the story."
+
+[[events]]
+id = "tischendorf-reads-codex-ephraemi"
+title = { en = "Tischendorf reads the erased Codex Ephraemi", it = "Tischendorf legge il Codex Ephraemi cancellato" }
+short = { en = "Ephraemi deciphered", it = "Ephraemi decifrato" }
+summary = { en = "Holding the parchment to the light, Tischendorf made out the Bible text under the sermons and published what others had given up as lost.", it = "Tenendo la pergamena controluce, Tischendorf distinse il testo biblico sotto i sermoni e pubblicò ciò che altri davano per perduto." }
+textKind = "find"
+when = { from = "1843 CE", to = "1845 CE" }
+place = "paris"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w09 9/1 pp. 16-17 “Recovering a Bible Treasure”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009648" }]
+finds = ["codex-ephraemi"]
+notes = "Published in 1843 and 1845, after two years of work (w09)."
+
+[[events]]
+id = "codex-alexandrinus-reaches-england"
+title = { en = "Codex Alexandrinus reaches England", it = "Il Codice Alessandrino arriva in Inghilterra" }
+short = { en = "Alexandrinus to England", it = "Arriva l’Alessandrino" }
+summary = { en = "Cyril Lucaris, patriarch of Constantinople, offered it to the English ambassador for King James I; it was handed over to Charles I.", it = "Cirillo Lucaris, patriarca di Costantinopoli, lo offrì all’ambasciatore inglese per il re Giacomo I; fu consegnato a Carlo I." }
+textKind = "find"
+when = { year = "1627 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w00 2/15 pp. 26-29 “Cyril Lucaris—A Man Who Valued the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2000126" }]
+finds = ["codex-alexandrinus"]
+notes = "Offered in 1624, handed over three years later (w00). The Catholic Encyclopedia also says 1627."
+
+[[events]]
+id = "codex-argenteus-rediscovered"
+title = { en = "Codex Argenteus comes to light again", it = "Riappare il Codex Argenteus" }
+short = { en = "Argenteus reappears", it = "Riappare l’Argenteus" }
+summary = { en = "Lost since the Goths vanished, it turned up in the abbey of Werden near Cologne; the Swedes carried it off in 1648, and since 1669 it has been at Uppsala.", it = "Scomparso con la fine dei goti, riapparve nel monastero di Werden, vicino a Colonia; gli svedesi lo portarono via nel 1648 e dal 1669 è a Uppsala." }
+textKind = "find"
+when = { between = ["1540 CE", "1560 CE"] }
+region = "central-europe"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w94 5/15 pp. 8-9 “The Gothic Bible—A Remarkable Achievement”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1994364" }]
+finds = ["codex-argenteus"]
+notes = "w94: it came to light in the middle of the 16th century; the window is ours."
+
+[[events]]
+id = "codex-vaticanus-facsimile"
+title = { en = "The Vatican publishes its codex in photographs", it = "Il Vaticano pubblica il suo codice in fotografia" }
+short = { en = "Vaticanus facsimile", it = "Facsimile Vaticano" }
+summary = { en = "For a long time the Vatican Library had limited access to the manuscript. A full photographic facsimile let scholars everywhere study it.", it = "Dopo aver limitato a lungo l’accesso, la Biblioteca Vaticana pubblicò un facsimile fotografico completo, che permise agli studiosi di esaminare il codice." }
+textKind = "find"
+when = { from = "1889 CE", to = "1890 CE" }
+place = "rome"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w09 10/1 pp. 18-20 “The Vatican Codex—Why a Treasure?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009727" }]
+finds = ["codex-vaticanus"]
+notes = "it-2: photographic facsimile of the whole codex, 1889-1890."
+
+[[events]]
+id = "sinaitic-syriac-found"
+title = { en = "Agnes Smith Lewis finds the Sinaitic Syriac", it = "Agnes Smith Lewis trova il Sinaitico siriaco" }
+short = { en = "Sinaitic Syriac found", it = "Trovati Vangeli siriaci" }
+summary = { en = "Nine days on camels took the twins Agnes and Margaret to Saint Catherine’s Monastery. In a dark closet Agnes noticed words of the Gospels under a later text about holy women.", it = "Nove giorni di cammello portarono le gemelle Agnes e Margaret al monastero di Santa Caterina. In uno stanzino buio Agnes notò parole dei Vangeli sotto un testo più tardo con biografie di sante." }
+textKind = "find"
+when = { year = "1892 CE" }
+place = "mount-sinai"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w14 9/1 pp. 13-15 “The Syriac Peshitta—A Window on the World of Early Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2014645" }]
+finds = ["sinaitic-syriac-gospels"]
+notes = "w14. Her sister was Margaret Dunlop Gibson."
+
+[[events]]
+id = "firkovich-manuscripts-reach-saint-petersburg"
+title = { en = "The Imperial Library buys Firkovich’s manuscripts", it = "La Biblioteca Imperiale compra i codici di Firkovich" }
+short = { en = "Firkovich collection", it = "Raccolta Firkovich" }
+summary = { en = "Abraham Firkovich, a Karaite scholar, had searched the storerooms of old synagogues, starting in the Crimea. The collection held the Leningrad Codex and the Petersburg Codex; the czar helped to pay for it.", it = "Abraham Firkovich, studioso caraita, aveva frugato nei depositi di antiche sinagoghe, a cominciare dalla Crimea. La raccolta conteneva il Codice di Leningrado e il Petropolitano; lo zar contribuì all’acquisto." }
+textKind = "find"
+when = { year = "1862 CE" }
+place = "saint-petersburg"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w05 7/15 pp. 10-13 “‘Clear Light’ on the Bible From Russia’s Oldest Library”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005523" }]
+finds = ["leningrad-codex", "petersburg-codex-of-the-prophets"]
+notes = "Offered in 1859, bought in 1862 with the help of Alexander II (w05). The codex of 916 came from one of the storerooms; the page does not say where the Leningrad Codex was found."
+
+[[events]]
+id = "grenfell-and-hunt-dig-at-oxyrhynchus"
+title = { en = "Grenfell and Hunt find papyri at Oxyrhynchus", it = "Grenfell e Hunt trovano papiri a Ossirinco" }
+short = { en = "Oxyrhynchus papyri", it = "Papiri di Ossirinco" }
+summary = { en = "In the rubbish heaps of an old Egyptian town two Oxford scholars dug out almost two tons of papyri in just over three months: letters, contracts and also pieces of the Bible.", it = "Nei cumuli di rifiuti di un’antica città egiziana due studiosi di Oxford recuperarono in poco più di tre mesi quasi due tonnellate di papiri: lettere, contratti e anche pezzi della Bibbia." }
+textKind = "find"
+when = { year = "1897 CE" }
+place = "oxyrhynchus"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w92 2/15 pp. 26-28 “Treasure From Egyptian Garbage Heaps”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992126" }, { cite = "w02 6/1 p. 30 “The Tetragrammaton in the Septuagint”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2002406" }]
+finds = ["papyrus-1", "papyrus-oxyrhynchus-3522"]
+notes = "Trial trench in January 1897; they came back every winter for ten years (w92). The Job fragment 3522 is from the same place (w02, which points to w92 for the story); in which winter it came up is not stated."
+
+[[events]]
+id = "schechter-takes-cairo-geniza-to-cambridge"
+title = { en = "Schechter brings the Cairo Geniza to Cambridge", it = "Schechter porta la Genizah del Cairo a Cambridge" }
+short = { en = "Cairo Geniza", it = "Genizah del Cairo" }
+summary = { en = "The storeroom of a synagogue in Old Cairo had kept worn-out texts for about a thousand years. Solomon Schechter was allowed to take away some 193,000 manuscripts, Bible texts among them.", it = "Il deposito di una sinagoga del Cairo Vecchio conservava testi logori da circa mille anni. Solomon Schechter ottenne di portare via circa 193.000 manoscritti, tra cui testi biblici." }
+textKind = "find"
+when = { from = "1896 CE", to = "1898 CE", alternatives = [{ year = "1897 CE", chronology = "secular", sources = [{ cite = "University of Cambridge, “Discarded history” (Cairo Genizah)", url = "https://www.cam.ac.uk/stories/discarded-history-treasures-of-the-cairo-genizah" }], notes = "University of Cambridge: Schechter went to Cairo and brought the manuscripts back in 1897." }] }
+place = "cairo"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "g88 7/22 pp. 19-23 “I Wanted to See for Myself”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101988527" }, { cite = "w90 7/15 pp. 27-29 “Do We Really Need the Originals?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1990528" }, { cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "University of Cambridge, “Discarded history” (Cairo Genizah)", url = "https://www.cam.ac.uk/stories/discarded-history-treasures-of-the-cairo-genizah" }]
+finds = ["aquila-kings-palimpsest"]
+notes = "The publications differ: w90 says a scholar found the manuscripts in 1896 (90,000 of them), g88 that Schechter got leave to bring them to Cambridge in 1898; the span joins the two. The number is that of Cambridge. it-2 puts the examination after the synagogue was rebuilt in 1890."
+
+[[events]]
+id = "nash-papyrus-acquired"
+title = { en = "W. L. Nash buys an ancient Hebrew papyrus", it = "W. L. Nash compra un antico papiro ebraico" }
+short = { en = "Nash Papyrus bought", it = "Papiro Nash comprato" }
+summary = { en = "The four fragments came from an Egyptian dealer. They were published the next year and given to Cambridge University Library.", it = "I quattro frammenti venivano da un mercante egiziano. Furono pubblicati l’anno dopo e donati alla biblioteca dell’Università di Cambridge." }
+textKind = "find"
+when = { year = "1902 CE" }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w92 12/15 p. 29 “The Value of the Nash Papyrus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992927" }]
+finds = ["nash-papyrus"]
+notes = "Acquired in 1902, published in 1903 (w92)."
+
+[[events]]
+id = "freer-buys-washington-codex"
+title = { en = "Charles Freer buys the Washington Codex", it = "Charles Freer compra un codice dei Vangeli in Egitto" }
+short = { en = "Freer manuscripts", it = "Acquisto di Freer" }
+summary = { en = "The American collector got it from a dealer in Giza, together with other old manuscripts of the Bible. It probably came from the ruins of a monastery near the pyramids.", it = "Il collezionista americano lo ebbe da un mercante di Giza, insieme ad altri antichi manoscritti della Bibbia. Proveniva probabilmente dalle rovine di un monastero vicino alle piramidi." }
+textKind = "find"
+when = { year = "1906 CE", label = { en = "December", it = "dicembre" } }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w90 5/1 pp. 14-15 “The Washington Codex of the Gospels”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1990324" }, { cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }]
+finds = ["codex-washingtonianus"]
+notes = "w90: December 1906; the dealer named another monastery, but the ruins near the third pyramid of Giza are more likely. it-2: 1906."
+
+[[events]]
+id = "chester-beatty-papyri-announced"
+title = { en = "The Chester Beatty papyri are announced", it = "Annunciati i papiri Chester Beatty" }
+short = { en = "Chester Beatty papyri", it = "Papiri Chester Beatty" }
+summary = { en = "Papyrus books dug up in an old graveyard in Egypt, most of them bought by the collector A. Chester Beatty: parts of 11 codices with 8 books of the Hebrew Scriptures and 15 of the Christian Greek Scriptures.", it = "Libri di papiro dissotterrati in un antico cimitero in Egitto, comprati in gran parte dal collezionista A. Chester Beatty: parti di 11 codici con 8 libri delle Scritture Ebraiche e 15 delle Scritture Greche Cristiane." }
+textKind = "find"
+when = { year = "1931 CE" }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "si Study 6, pars. 13-15", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }, { cite = "w89 2/1 pp. 27-30 “The Word of God—Evidences of Authenticity”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1989087" }, { cite = "w04 9/15 pp. 29-31 “A Look at the Chester Beatty Treasures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2004688" }]
+finds = ["papyrus-45", "papyrus-46", "papyrus-47", "papyrus-chester-beatty-numbers-deuteronomy"]
+notes = "Found about 1930, the purchase announced in 1931 (it-2, si). w89: dug out of a Coptic graveyard."
+
+[[events]]
+id = "papyrus-fouad-266-found"
+title = { en = "Papyrus Fouad 266 is found", it = "Scoperto il papiro Fouad 266" }
+short = { en = "Fouad 266 found", it = "Trovato il Fouad 266" }
+summary = { en = "Fragments discovered in Egypt showed that an early Greek copy of Deuteronomy kept God’s name in Hebrew letters. Twelve of them were printed in the New World Translation of 1950.", it = "I frammenti scoperti in Egitto mostrarono che un’antica copia greca di Deuteronomio conservava il nome di Dio in lettere ebraiche. Dodici furono stampati nella Traduzione del Nuovo Mondo del 1950." }
+textKind = "find"
+when = { year = "1939 CE" }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "si Study 5, par. 13", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "NWT Reference Bible, appendix 1C “The Divine Name in Ancient Greek Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001060075" }]
+finds = ["papyrus-fouad-266"]
+notes = "si: discovered in Egypt in 1939. Appendix 1C: a first fragment published in 1944, twelve in the New World Translation of the Christian Greek Scriptures of 1950."
+
+[[events]]
+id = "papyrus-52-published"
+title = { en = "The oldest fragment of John is identified", it = "Identificato il più antico frammento di Giovanni" }
+short = { en = "P52 identified", it = "Identificato il P52" }
+summary = { en = "Sorting papyri bought in Egypt for the John Rylands Library, Colin H. Roberts spotted words of John 18 on a scrap of 9 by 6 centimetres and asked three experts to date it.", it = "Riordinando papiri comprati in Egitto per la John Rylands Library, Colin H. Roberts riconobbe parole di Giovanni 18 su un pezzetto di 9 centimetri per 6 e chiese a tre esperti di datarlo." }
+textKind = "find"
+when = { from = "1934 CE", to = "1935 CE" }
+region = "western-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "w15 4/1 pp. 10-11 “Rescuing an Ancient Gem From the Trash”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2015245" }, { cite = "w88 11/15 pp. 30-31 “Evidence of Divine Preservation”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988848" }, { cite = "w62 8/15 pp. 501-505 “The Early Christian Codex” (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1962605" }]
+finds = ["papyrus-52"]
+notes = "w88: acquired in 1920 and recognised by Roberts fourteen years later, 1920 + 14 = 1934; w62 chart: published in 1935. The region is that of the library, in Manchester."
+
+[[events]]
+id = "bodmer-papyri-published"
+title = { en = "The Bodmer papyri are published", it = "Pubblicati i papiri Bodmer" }
+short = { en = "Bodmer papyri", it = "Papiri Bodmer" }
+summary = { en = "Found near Dishna in Egypt in 1952 and named after the collector Martin Bodmer, they include early copies of Luke and John, very close to the text of Codex Vaticanus.", it = "Trovati nel 1952 presso Dishna, in Egitto, portano il nome del collezionista Martin Bodmer: tra essi ci sono antiche copie di Luca e Giovanni, molto vicine al testo del Codice Vaticano." }
+textKind = "find"
+when = { from = "1956 CE", to = "1961 CE" }
+place = "geneva"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "si Study 6, par. 14", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }, { cite = "w09 10/1 pp. 18-20 “The Vatican Codex—Why a Treasure?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009727" }, { cite = "PBS News, 2024, “The Crosby-Schøyen Codex, one of the oldest surviving books”", url = "https://www.pbs.org/newshour/amp/arts/the-crosby-schoyen-codex-one-of-the-oldest-surviving-books-just-sold-for-3-9-million-heres-what-to-know" }]
+finds = ["papyrus-66", "papyrus-75", "papyrus-72"]
+notes = "Published from 1956 to 1961 (it-2), in Geneva (si). Found near Dishna in 1952 (PBS)."
+
+[[events]]
+id = "aleppo-codex-reaches-jerusalem"
+title = { en = "The Aleppo Codex turns up in Jerusalem", it = "Il Codice di Aleppo ricompare a Gerusalemme" }
+short = { en = "Aleppo Codex saved", it = "Codice di Aleppo salvo" }
+summary = { en = "Rioters had burned the synagogue of Aleppo, and the codex was given up for lost. It had been hidden: with 294 of its leaves it was smuggled out of Syria by way of Turkey.", it = "La sinagoga di Aleppo era stata incendiata durante dei disordini e il codice era dato per distrutto. Invece era stato nascosto: con 294 dei suoi fogli lasciò la Siria di contrabbando, passando per la Turchia." }
+textKind = "find"
+when = { year = "1958 CE", chronology = "secular" }
+place = "jerusalem"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Yad Izhak Ben-Zvi, “The Aleppo Codex”", url = "https://ybz.org.il/?p=162954" }, { cite = "w92 10/15 pp. 28-29 “A Model Hebrew Bible Manuscript”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992767" }]
+finds = ["aleppo-codex-produced"]
+notes = "Yad Ben-Zvi: the synagogue was burned in the riots of 1947; in 1958 the codex was smuggled out and given to President Ben-Zvi. w92: riots of 1948, and some ten years later the news that about three quarters had survived."
+
+[[events]]
+id = "greek-prophets-scroll-published"
+title = { en = "The Greek Prophets scroll is published", it = "Pubblicato il rotolo greco dei Profeti" }
+short = { en = "Greek Prophets scroll", it = "Rotolo greco dei Profeti" }
+summary = { en = "Fragments from a cave of Nahal Hever appeared in print: a Greek translation of the Minor Prophets that kept God’s name in Hebrew letters.", it = "Uscirono a stampa i frammenti di una grotta di Nahal Hever: una traduzione greca dei Profeti Minori che conservava il nome di Dio in lettere ebraiche." }
+textKind = "find"
+when = { year = "1963 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "NWT Reference Bible, appendix 1C “The Divine Name in Ancient Greek Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001060075" }]
+finds = ["nahal-hever-greek-prophets-scroll"]
+notes = "Appendix 1C: published in Supplements to Vetus Testamentum, volume X, Leiden, 1963."
+
+[[events]]
+id = "ketef-hinnom-scrolls-found"
+title = { en = "Silver scrolls are found at Ketef Hinnom", it = "Trovati i rotoli d’argento a Ketef Hinnom" }
+short = { en = "Silver scrolls found", it = "Rotoli d’argento trovati" }
+summary = { en = "In a burial cave on the slope of the Hinnom Valley, Gabriel Barkay’s dig turned up two silver rolls bearing God’s name.", it = "In una grotta sepolcrale sul pendio della valle di Innom, lo scavo di Gabriel Barkay portò alla luce due rotolini d’argento con il nome di Dio." }
+textKind = "find"
+when = { between = ["1979 CE", "1980 CE"] }
+place = "jerusalem"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w97 6/15 pp. 9-13 “Jerusalem in Bible Times—What Does Archaeology Reveal?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997442" }]
+finds = ["ketef-hinnom-silver-scrolls"]
+notes = "Burial caves excavated in 1979/80 (w97)."
+
+[[events]]
+id = "ein-gedi-scroll-read"
+title = { en = "The burned Ein Gedi scroll is read", it = "Letto il rotolo bruciato di En-Ghedi" }
+short = { en = "Ein Gedi scroll read", it = "Rotolo di En-Ghedi letto" }
+summary = { en = "Dug up in 1970, it could not be unrolled without damage. A 3-D scan and new software opened it on the screen and showed verses of Leviticus.", it = "Portato alla luce nel 1970, non si poteva srotolare senza rovinarlo. Una scansione 3D e un nuovo software lo hanno aperto sullo schermo: conteneva versetti di Levitico." }
+textKind = "find"
+when = { year = "2015 CE", chronology = "secular" }
+place = "en-gedi"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "University of Kentucky, “Virtually Unwrapping the En-Gedi Scroll”", url = "https://research.uky.edu/news/virtually-unwrapping-en-gedi-scroll" }, { cite = "w19 June p. 31 “An Ancient Scroll ‘Unwrapped’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2019446" }]
+finds = ["ein-gedi-leviticus-scroll"]
+notes = "University of Kentucky: the first eight verses were shown in 2015, the study came out in September 2016. w19 tells the story without a year for the reading."

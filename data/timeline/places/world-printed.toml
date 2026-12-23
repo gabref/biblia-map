@@ -1,0 +1,75 @@
+# Places for the history of printed Bibles (batch printed).
+
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "alcala-de-henares"
+name = { en = "Alcalá de Henares", it = "Alcalá de Henares" }
+region = "western-europe"
+lat = 40.47
+lon = -3.37
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Alcalá de Henares”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&coprimary=all&titles=Alcal%C3%A1%20de%20Henares" }]
+
+[[places]]
+id = "amsterdam"
+name = { en = "Amsterdam", it = "Amsterdam" }
+region = "western-europe"
+lat = 52.37
+lon = 4.89
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Amsterdam”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&coprimary=all&titles=Amsterdam" }]
+
+[[places]]
+id = "antwerp"
+name = { en = "Antwerp", it = "Anversa" }
+region = "western-europe"
+lat = 51.22
+lon = 4.4
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Antwerp”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&coprimary=all&titles=Antwerp" }]
+
+[[places]]
+id = "basel"
+name = { en = "Basel", it = "Basilea" }
+region = "central-europe"
+lat = 47.56
+lon = 7.59
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Basel”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&coprimary=all&titles=Basel" }]
+
+[[places]]
+id = "neuchatel"
+name = { en = "Neuchâtel", it = "Neuchâtel" }
+region = "central-europe"
+lat = 47.0
+lon = 6.93
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Neuchâtel”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&coprimary=all&titles=Neuch%C3%A2tel" }]
+
+[[places]]
+id = "nuremberg"
+name = { en = "Nuremberg", it = "Norimberga" }
+region = "central-europe"
+lat = 49.45
+lon = 11.08
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Nuremberg”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&coprimary=all&titles=Nuremberg" }]
+
+[[places]]
+id = "soncino"
+name = { en = "Soncino", it = "Soncino" }
+region = "italy"
+lat = 45.4
+lon = 9.87
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Soncino, Lombardy”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&coprimary=all&titles=Soncino%2C%20Lombardy" }]

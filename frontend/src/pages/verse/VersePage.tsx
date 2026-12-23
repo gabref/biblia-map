@@ -262,6 +262,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
       [ graph, toItem ],
    );
    const itemByKey = useMemo(() => new Map([ ...items, ...farItems ].map((item) => [ item.key, item ])), [ farItems, items ]);
+   // For event handlers only: while a new verse is being drawn it still holds the previous one's items.
    const itemsRef = useRef(itemByKey);
 
    useEffect(() => {
@@ -459,7 +460,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
          linkParams: params.ds ? { ds: params.ds } : undefined,
          lang,
          passageVerses,
-         labelOf: (key) => itemsRef.current.get(key)?.label ?? null,
+         labelOf: (key) => itemByKey.get(key)?.label ?? null,
          chapterHref: readHref,
          jwLibraryHref,
          onStudy: studyKey,
@@ -467,7 +468,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
          onCopy: copyKey,
          onNavigate: handleInternalLink,
       }),
-      [ base.manifest, bookMap, catalog, copyKey, datasetId, handleInternalLink, handleSelect, jwLibraryHref, lang, params.ds, passageVerses, readHref, studyKey ],
+      [ base.manifest, bookMap, catalog, copyKey, datasetId, handleInternalLink, handleSelect, itemByKey, jwLibraryHref, lang, params.ds, passageVerses, readHref, studyKey ],
    );
    const renderDetail = useCallback(
       (item: ConnectionItem): React.ReactNode => <DetailPanel node={item.node} label={item.label} context={detailContext} />,
@@ -475,7 +476,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
    );
    const describeNode = useCallback(
       (key: string): string => {
-         const item = itemsRef.current.get(key);
+         const item = itemByKey.get(key);
 
          if (!item) {
             return t('verse.graph.node.center', { verse: catalog.byId(Number(key.split('-')[0]))?.label ?? '' });
@@ -490,8 +491,6 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
             ? t('verse.graph.node.far', { verse: named, count: item.node.score })
             : t(`verse.graph.node.${item.node.direction}`, { verse: named });
       },
-      // Labels depend on the items; rebuild when they do.
-      // eslint-disable-next-line react-hooks/exhaustive-deps
       [ bookMap, catalog, itemByKey, nodeLabel, t ],
    );
    const preview = useCallback(

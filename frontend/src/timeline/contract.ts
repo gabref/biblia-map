@@ -287,7 +287,17 @@ export interface TimelineEvent extends EntryMeta {
    color: PaletteKey | null;
    refs: VerseRange[];
    tags: string[];
+   /** What it is, in a sentence or two. */
+   summary?: LangText;
+   /** Its place in the history of texts; absent on every other event. */
+   textKind?: TextKind;
+   /** The texts a find brought back, and the other way round. */
+   finds?: string[];
+   foundBy?: string[];
 }
+
+/** A copy of the Bible, a translation, work on its text, an ancient author's work, another document of the time, a find. */
+export type TextKind = 'manuscript' | 'version' | 'edition' | 'writer' | 'inscription' | 'find';
 
 /** Shape of both `events.json` (major and normal) and `events-minor.json` (minor). */
 export interface TimelineEventsFile {

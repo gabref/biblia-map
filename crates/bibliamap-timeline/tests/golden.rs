@@ -114,6 +114,24 @@ place = "lower-ford"
 
 [[events.passages]]
 refs = "Gen 7:10"
+
+[[events]]
+id = "valley-roll"
+title = { en = "The roll of the fords", it = "Il rotolo dei guadi" }
+short = { en = "Roll", it = "Rotolo" }
+summary = { en = "A copy of the treaty.", it = "Una copia del trattato." }
+textKind = "inscription"
+when = "700 BCE"
+place = "lower-ford"
+
+[[events]]
+id = "valley-roll-found"
+title = { en = "The roll is found", it = "Si trova il rotolo" }
+summary = { en = "A shepherd finds it.", it = "La trova un pastore." }
+textKind = "find"
+finds = ["valley-roll"]
+when = "1850 CE"
+place = "lower-ford"
 "#,
    ),
    (
@@ -582,7 +600,7 @@ fn walk_links(
          | "people" | "person" | "spouses" | "partOf" | "parts" | "territories" | "within"
          | "divisions" | "of" | "journey" | "event" | "events" | "extends" | "extendedBy"
          | "by" | "writers" | "prophecy" | "prophecies" | "fulfilment" | "chapter" | "chapters"
-         | "about" | "lineages" | "through" | "via" | "stops" => {
+         | "about" | "lineages" | "through" | "via" | "stops" | "finds" | "foundBy" => {
             // Some names also occur on row arrays or numeric book/chapter fields.
             if let Some(id) = child.as_str() {
                check_entry(id);

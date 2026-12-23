@@ -78,6 +78,12 @@ fn candidates(ctx: &Context) -> BTreeMap<String, Candidate> {
          elsewhere(place.id.get_ref(), file.data.defaults.scope, &place.refs);
       }
    }
+   // The history of the Bible's text and of other ancient writings too.
+   for event in ctx.parsed.events.iter().flat_map(|file| &file.data.events) {
+      if event.text_kind.is_some() {
+         candidates.get_mut(event.id.get_ref()).unwrap().list = "texts";
+      }
+   }
    for file in &ctx.parsed.prophecies {
       let defaults = (&file.data.defaults).into();
       for prophecy in &file.data.prophecies {

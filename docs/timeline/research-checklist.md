@@ -13,7 +13,8 @@ The authored lists are in [`data/checklists/*.csv`](../../data/checklists/). The
 keeps those rows in order. It adds a row for each person, place, event, prophecy, fulfilment,
 region, territory, journey, group, lineage or article not already linked in a CSV. Generated
 rows are ordered by ID after the CSV rows in their list. The events, states and places of world history
-that the Bible does not tell are a list of their own, **World history**. Prayers are a CSV list. Chapters can
+that the Bible does not tell are a list of their own, **World history**; manuscripts, translations, ancient
+writers, inscriptions and finds are another, **Texts**. Prayers are a CSV list. Chapters can
 be linked from a CSV, but the compiler does not generate rows for them.
 
 The result is [`frontend/public/generated/timeline/checklists.json`](../../frontend/public/generated/timeline/checklists.json).

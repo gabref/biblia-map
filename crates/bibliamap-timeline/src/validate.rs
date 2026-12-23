@@ -428,6 +428,8 @@ struct Checker {
    listed: Vec<passages::Cited>,
    /// Event → `partOf`.
    events: HashMap<String, Option<String>>,
+   /// The events that are texts, or the finding of one.
+   texts: HashMap<String, raw::TextKind>,
    /// Person → (born, died) bounds, for "was the writer alive?" checks.
    lifespans: HashMap<String, Bounds>,
    event_bounds: HashMap<String, Bounds>,
@@ -1399,6 +1401,7 @@ pub fn validate(sources: &[Source]) -> Report {
       referred: Vec::new(),
       listed: Vec::new(),
       events: HashMap::new(),
+      texts: HashMap::new(),
       lifespans: HashMap::new(),
       event_bounds: HashMap::new(),
       group_bounds: HashMap::new(),
@@ -1496,6 +1499,9 @@ pub fn validate(sources: &[Source]) -> Report {
          checker
             .events
             .insert(event.id.get_ref().clone(), event.part_of.clone());
+         if let Some(kind) = event.text_kind {
+            checker.texts.insert(event.id.get_ref().clone(), kind);
+         }
          checker
             .event_bounds
             .insert(event.id.get_ref().clone(), raw_bounds(Some(&event.when)));
@@ -2112,9 +2118,16 @@ fn check_event(checker: &mut Checker, src: Src, event: &raw::Event, defaults: Me
 
    checker.check_text(&event.title, &format!("{what} title"), at);
    checker.check_optional_text(&event.short, &format!("{what} short"), at);
-   if event.short.is_some() && event.kind != raw::EventKind::Era {
-      checker.error(at, format!("{what}: `short` is only for eras"));
+   if let Some(short) = &event.short
+      && event.kind != raw::EventKind::Era
+   {
+      if event.text_kind.is_some() {
+         check_shorter(checker, short, &event.title, &what, at);
+      } else {
+         checker.error(at, format!("{what}: `short` is only for eras and texts"));
+      }
    }
+   check_text_history(checker, event, &what, at);
    let meta = checker.check_meta(defaults, event.confidence, &event.sources, true, &what, at);
    let when = checker.check_when(&event.when, "when", at, meta);
 
@@ -2169,6 +2182,62 @@ fn check_event(checker: &mut Checker, src: Src, event: &raw::Event, defaults: Me
             at,
             format!("`{id}` is `partOf = \"{parent}\"` but falls outside its dates"),
          );
+      }
+   }
+}
+
+/// Longest `summary`, in characters: it is read in a card beside the chart.
+const SUMMARY_MAX: usize = 240;
+
+fn check_text_history(checker: &mut Checker, event: &raw::Event, what: &str, at: At) {
+   checker.check_optional_text(&event.summary, &format!("{what} summary"), at);
+   if let Some(summary) = &event.summary {
+      let summary = LangText::from_raw(summary);
+      for lang in [Lang::En, Lang::It, Lang::Pt] {
+         let length = summary.get(lang).chars().count();
+         if length > SUMMARY_MAX {
+            checker.error(
+               at,
+               format!("{what} summary ({lang:?}) has {length} characters: {SUMMARY_MAX} at most"),
+            );
+         }
+      }
+   }
+   if event.text_kind.is_some() {
+      if event.kind == raw::EventKind::Era {
+         checker.error(at, format!("{what}: an era has no `textKind`"));
+      }
+      if event.summary.is_none() {
+         checker.warn(
+            at,
+            format!("{what} has a `textKind` but no `summary`: say what it is"),
+         );
+      }
+   }
+   if event.finds.is_empty() {
+      return;
+   }
+   if event.text_kind != Some(raw::TextKind::Find) {
+      checker.error(
+         at,
+         format!("{what}: `finds` is only for `textKind = \"find\"`"),
+      );
+   }
+   checker.check_ids(&event.finds, "event", at);
+   let found = raw_bounds(Some(&event.when));
+   for id in event.finds.iter() {
+      match checker.texts.get(id) {
+         None if !checker.events.contains_key(id) => {}
+         None | Some(raw::TextKind::Find) => checker.error(
+            at,
+            format!("{what} `finds` `{id}`, which is no text: it needs a `textKind` of its own"),
+         ),
+         Some(_) => {
+            let written = checker.event_bounds.get(id).copied().unwrap_or_default();
+            if matches!((found.1, written.0), (Some(found), Some(written)) if found < written) {
+               checker.error(at, format!("{what} finds `{id}` before it was written"));
+            }
+         }
       }
    }
 }
@@ -3978,7 +4047,7 @@ importance = "major"
    }
 
    #[test]
-   fn only_eras_take_a_short_name() {
+   fn only_eras_and_texts_take_a_short_name() {
       let event = |kind: &str| {
          let text = format!(
             "[[events]]\nid = \"divided-kingdom\"\ntitle = {{ en = \"The divided kingdom\", it = \"Il regno diviso\" }}\nshort = {{ en = \"Two kingdoms\", it = \"Due regni\" }}\nwhen = \"997-607 BCE\"\nregion = \"judah\"\n{kind}"
@@ -3988,8 +4057,67 @@ importance = "major"
       assert!(event("kind = \"era\"\n").is_empty());
       assert!(has(
          &event(""),
-         "event `divided-kingdom`: `short` is only for eras"
+         "event `divided-kingdom`: `short` is only for eras and texts"
       ));
+   }
+
+   #[test]
+   fn the_history_of_texts() {
+      let scroll = |extra: &str| {
+         format!(
+            "[[events]]\nid = \"great-scroll\"\ntitle = {{ en = \"The great scroll\", it = \"Il grande rotolo\" }}\nwhen = \"c. 125 BCE\"\nregion = \"judah\"\n{extra}"
+         )
+      };
+      let run = |text: &str| check(&[("events/world/texts.toml", FileKind::Events, text)]);
+      let summary = "summary = { en = \"A copy of Isaiah.\", it = \"Una copia di Isaia.\" }\n";
+      let manuscript = scroll(&format!(
+         "textKind = \"manuscript\"\nshort = {{ en = \"Scroll\", it = \"Rotolo\" }}\n{summary}"
+      ));
+      let found = |year: &str, finds: &str| {
+         format!(
+            "{manuscript}\n[[events]]\nid = \"scroll-found\"\ntitle = {{ en = \"The scroll is found\", it = \"Si trova il rotolo\" }}\nwhen = \"{year}\"\nregion = \"judah\"\ntextKind = \"find\"\n{summary}finds = [\"{finds}\"]\n"
+         )
+      };
+
+      let (errors, warnings) = run(&found("1947 CE", "great-scroll"));
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(warnings.is_empty(), "{warnings:?}");
+
+      let (errors, _) = run(&found("200 BCE", "great-scroll"));
+      let early = "event `scroll-found` finds `great-scroll` before it was written";
+      assert!(has(&errors, early), "{errors:?}");
+      let (errors, _) = run(&found("1947 CE", "fall-of-jerusalem"));
+      assert!(
+         has(&errors, "`finds` `fall-of-jerusalem`, which is no text"),
+         "{errors:?}"
+      );
+      let (errors, _) = run(&found("1947 CE", "lost-scroll"));
+      assert!(has(&errors, "unknown event `lost-scroll`"), "{errors:?}");
+
+      let (_, warnings) = run(&scroll("textKind = \"manuscript\"\n"));
+      assert!(
+         has(&warnings, "has a `textKind` but no `summary`"),
+         "{warnings:?}"
+      );
+      let long = "a".repeat(241);
+      let (errors, _) = run(&scroll(&format!(
+         "summary = {{ en = \"{long}\", it = \"b\" }}\n"
+      )));
+      assert!(
+         has(&errors, "has 241 characters: 240 at most"),
+         "{errors:?}"
+      );
+      let (errors, _) = run(&scroll(&format!(
+         "textKind = \"version\"\n{summary}finds = [\"great-scroll\"]\n"
+      )));
+      assert!(has(&errors, "`finds` is only for"), "{errors:?}");
+      let (errors, _) = run(&scroll("textKind = \"scroll\"\n"));
+      assert!(has(&errors, "unknown variant `scroll`"), "{errors:?}");
+      let short = "short = { en = \"The great scroll of Isaiah\", it = \"Rotolo\" }\n";
+      let (errors, _) = run(&scroll(&format!(
+         "textKind = \"manuscript\"\n{summary}{short}"
+      )));
+      assert!(has(&errors, "(en) is not shorter"), "{errors:?}");
    }
 
    #[test]

@@ -284,7 +284,10 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
       };
       follow();
       scroller.addEventListener('scroll', follow, { passive: true });
-      return () => scroller.removeEventListener('scroll', follow);
+      return () => {
+         scroller.removeEventListener('scroll', follow);
+         for (const name of names) name.style.transform = '';
+      };
    }, [marks, narrow]);
    return <div ref={ref} {...pointer}>
       <svg className="regions-drawing" viewBox={`0 0 ${viewWidth} ${height}`} role="img"

@@ -441,8 +441,8 @@ struct Checker {
    chapter_written: HashMap<(u8, u16), Bounds>,
    /// People named as writers anywhere; their writings place them on the time axis.
    writers: BTreeSet<String>,
-   /// Places an entry names as where it was.
-   used_places: HashSet<String>,
+   /// Places with a dated event or group: these tell the map when to draw a place of world history.
+   told_places: HashSet<String>,
 }
 
 /// File + line context for messages.
@@ -742,7 +742,6 @@ impl Checker {
       self.check_ids(regions, "region", at);
 
       for place in places.iter() {
-         self.used_places.insert(place.to_owned());
          if !self.check_id(place, "place", at) || regions.is_empty() {
             continue;
          }
@@ -1408,7 +1407,7 @@ pub fn validate(sources: &[Source]) -> Report {
       future_fulfilments: HashSet::new(),
       chapter_written: HashMap::new(),
       writers: BTreeSet::new(),
-      used_places: HashSet::new(),
+      told_places: HashSet::new(),
    };
 
    // Pass 1: check entry reviews and declare ids before resolving cross-file references.
@@ -1787,12 +1786,10 @@ pub fn validate(sources: &[Source]) -> Report {
       }
       for place in &file.places {
          let id = place.id.get_ref();
-         if !checker.used_places.contains(id) {
+         if !checker.told_places.contains(id) {
             checker.warn(
                src.at(&place.id),
-               format!(
-                  "nothing in the world history is at `{id}`: the map cannot tell when to draw it"
-               ),
+               format!("no event or group is at `{id}`: the map cannot tell when to draw it"),
             );
          }
       }
@@ -1913,6 +1910,9 @@ fn check_group(checker: &mut Checker, src: Src, group: &raw::Group, defaults: Me
 
    if let Some(when) = &group.when {
       checker.check_when(when, "when", at, meta);
+      checker
+         .told_places
+         .extend(group.place.iter().map(str::to_owned));
    }
 
    checker.check_location(&group.region, &group.place, at);
@@ -2133,6 +2133,9 @@ fn check_event(checker: &mut Checker, src: Src, event: &raw::Event, defaults: Me
    }
 
    let no_region = ScalarList::default();
+   checker
+      .told_places
+      .extend(event.place.iter().map(str::to_owned));
    checker.check_location(
       event.region.as_ref().unwrap_or(&no_region),
       &event.place,
@@ -3903,7 +3906,21 @@ importance = "major"
       let (errors, warnings) = check(&[("places/world.toml", FileKind::Places, place)]);
       assert!(errors.is_empty(), "{errors:?}");
       assert!(
-         has(&warnings, "nothing in the world history is at `kyoto`"),
+         has(&warnings, "no event or group is at `kyoto`"),
+         "{warnings:?}"
+      );
+
+      // A person’s stay there does not tell the map when to draw it.
+      let (_, warnings) = check(&[
+         ("places/world.toml", FileKind::Places, place),
+         (
+            "people/world/99-more.toml",
+            FileKind::People,
+            "[[people]]\nid = \"basho\"\nname = { en = \"Basho\", it = \"Basho\" }\nsex = \"male\"\n\n[[people.periods]]\nplace = \"kyoto\"\nwhen = \"50 CE\"\nrole = \"lived\"\n",
+         ),
+      ]);
+      assert!(
+         has(&warnings, "no event or group is at `kyoto`"),
          "{warnings:?}"
       );
 

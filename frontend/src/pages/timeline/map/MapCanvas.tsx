@@ -14,8 +14,8 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { COAST_DETAIL_ZOOM, useBaseMap, useDetailedCoastline } from './baseMap';
-import { BIBLE_LANDS_BOX, clampLensCentre, inside, keepFrameOnStage, lensAtHome, lensConnector, clearOfBoxes, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, type Box, type Lens, type MapLayer, type MapPick } from './mapData';
-import { clampView, coastlineTransform, KYW, MAP_SIZE, mapProjection, pxPerDegree, sameView, startView, viewBounds, worldView, zoomAt, zoomMin, type MapSize, type MapView } from './projection';
+import { BIBLE_LANDS_BOX, clampLensCentre, inside, keepFrameOnStage, lensAtHome, lensConnector, clearOfBoxes, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, placeState, showsPlace, type Box, type Lens, type MapLayer, type MapPick } from './mapData';
+import { clampView, coastlineTransform, KYW, MAP_SIZE, mapProjection, pxPerDegree, sameView, startView, viewBounds, worldView, zoomAt, zoomMin, type Bounds, type MapSize, type MapView } from './projection';
 import './map.css';
 
 export interface MapCanvasProps {
@@ -136,14 +136,14 @@ function Geography({ features, projection, borders, props, inset = false, labels
          const showAncient = !modern && props.layers.has('places');
          const { name, extra, x: labelX, y: labelY } = labels.get(place.id)!;
          const picked = props.pick?.id === place.id;
-         const uncertain = isUncertain(place.confidence);
+         const hollow = isUncertain(place.confidence) || state !== 'exists';
          const ink = showAncient ? 'var(--ink)' : 'var(--accent)';
          return <g key={place.id} data-place={inset ? undefined : place.id} transform={`translate(${x} ${y})`}
             onClick={e => { e.stopPropagation(); props.onPick({ kind: 'place', id: place.id }); }}>
             {picked && <circle r={7} fill="var(--select-soft)" stroke="var(--select)" />}
             {state === 'gone' && showAncient ? <path d="M0 -4L4 0 0 4 -4 0Z" fill="none" stroke="var(--ink)" />
-               : <circle r={place.importance === 'major' ? 3.4 : 2.6} fill={uncertain ? 'none' : ink}
-                  stroke={uncertain ? ink : undefined} pointerEvents="all" />}
+               : <circle r={place.importance === 'major' ? 3.4 : 2.6} fill={hollow ? 'none' : ink}
+                  stroke={hollow ? ink : undefined} pointerEvents="all" />}
             {labelX !== undefined && <text x={labelX - x} y={labelY - y} className="map-label" fill={ink}>{name}
                <tspan fill="var(--accent)">{extra}</tspan></text>}
          </g>;
@@ -336,7 +336,16 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    // label's box has above its letters); then place labels, then people labels around them.
    const peopleLabels = createLabelBoxes();
    if (detail && lensBox) peopleLabels.fits(lensBox.left, lensBox.top, lensBox.right - lensBox.left, lensBox.bottom - lensBox.top - 2 * labelScale);
-   const placeLabels = layoutPlaceLabels(main.places, projection, props, locale, peopleLabels, labelScale, world);
+   // The picked place is there whatever the year and the zoom (a link to a place asks where it is), last of the places:
+   // its name yields to the others.
+   const spot = props.pick?.kind === 'place' ? store.core().places.find(place => place.id === props.pick!.id) : undefined;
+   function withPicked(features: typeof main, [ w, s, e, n ]: Bounds): typeof main {
+      if (!spot || spot.lon === null || spot.lat === null || !inside(spot.lon, spot.lat, [ w, s, e, n ]) || !showsPlace(spot, props)
+         || features.places.some(({ place }) => place.id === spot.id)) return features;
+      return { ...features, places: [ ...features.places, { place: spot, state: placeState(spot, year) } ] };
+   }
+   const drawn = withPicked(main, viewBounds(view, size.w, size.h));
+   const placeLabels = layoutPlaceLabels(drawn.places, projection, props, locale, peopleLabels, labelScale, world);
    function endPointer(id: number) {
       pointers.current.delete(id);
       if (pinch.current && pointers.current.size < 2) {
@@ -458,7 +467,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
          <svg viewBox={`0 0 ${size.w} ${size.h}`} role="img" aria-label={t('timeline.map.takeaway', { year: formatYear(year, locale),
             territories: content.territoryCount, places: content.places.length, people: scene.length })}>
             <Coastline path={(detailed && fineLand) || land.land} view={view} size={size} />
-            <Geography {...geography} projection={projection} features={main} labels={placeLabels} />
+            <Geography {...geography} projection={projection} features={drawn} labels={placeLabels} />
             <Routes props={props} projection={projection} journeys={journeys} size={size} phone={!!measured} labelScale={labelScale} />
             {scene.map(({ person, lon, lat }) => {
                const [ x, y ] = projection([ lon, lat ])!, selected = props.selected?.id === person.id;
@@ -547,7 +556,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
             onClickCapture={event => { if (lensDragged.current) { event.stopPropagation(); lensDragged.current = false; } }}
             onClick={() => props.onPick(null)}>
             <Coastline path={fineLand ?? land.land} view={lensView} size={{ w: width, h: height }} />
-            <Geography {...geography} inset projection={lensProjection} features={detail} labelScale={lensLabelScale} />
+            <Geography {...geography} inset projection={lensProjection} features={withPicked(detail, viewBounds(lensView, width, height))} labelScale={lensLabelScale} />
          </svg>
          <div className="map-lens-head">
             {/* Only the place is announced when the lens moves; zooming changes the magnification, which stays quiet (n-1). */}

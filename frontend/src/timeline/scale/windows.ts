@@ -37,6 +37,8 @@ export function panWindow([ lo, hi ]: Window, fraction: number, bounds: Bounds =
    const dx = Math.round((hi - lo) * fraction);
    return clampWindow(lo + dx, hi + dx, bounds) ?? [ ...bounds ];
 }
+/** The year a view with a year of its own opens on: the middle of the period, else 601 B.C.E. */
+export const openingYear = (period: Window | null) => period ? (period[0] + period[1]) / 2 : -600;
 export function windowLabel(window: Window | null, locale: Locale): string {
    return window ? formatRange(...window, locale) : translate(locale, 'timeline.period.all');
 }

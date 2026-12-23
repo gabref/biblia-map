@@ -55,6 +55,25 @@ it('draws current territories, dashes uncertain edges and picks a place', async 
    fireEvent.click(container.querySelector('[data-place="jerusalem"]')!);
    expect(props.onPick).toHaveBeenLastCalledWith({ kind: 'place', id: 'jerusalem' });
 });
+it('marks the picked place in any year and at any zoom, and moves none of the others', async () => {
+   const marks = (container: HTMLElement) => [ ...container.querySelectorAll('[data-place]') ].map(mark => mark.outerHTML);
+   const { container, props, rerender } = await renderCanvas({ lens: 'off' });
+   const before = marks(container), { store } = props;
+   const core = store.core(), hidden = { ...core.places.find(place => place.id === 'ur')!, id: 'far-away', name: { en: 'Far away', it: 'Lontano' },
+      when: null, known: [ 1400, 1500 ] as [ number, number ], importance: 'minor' as const, lon: 20, lat: 30 };
+   const other = Object.create(store, { core: { value: () => ({ ...core, places: [ ...core.places, hidden ] }) } }) as typeof store;
+   rerender(<MapCanvas {...props} store={other} />);
+   expect(marks(container)).toEqual(before);
+   rerender(<MapCanvas {...props} store={other} pick={{ kind: 'place', id: 'far-away' }} />);
+   const mark = container.querySelector('[data-place="far-away"]')!;
+   expect(mark).toHaveTextContent('Far away');
+   // Hollow, inside the ring of a selection: it is not there in this year.
+   expect([ ...mark.querySelectorAll('circle') ].map(circle => circle.getAttribute('fill'))).toEqual([ 'var(--select-soft)', 'none' ]);
+   expect(marks(container).filter(html => !html.includes('far-away'))).toEqual(before);
+   // The layer of the places is still the reader's to turn off.
+   rerender(<MapCanvas {...props} store={other} pick={{ kind: 'place', id: 'far-away' }} layers={new Set([ 'terr' ])} />);
+   expect(container.querySelector('[data-place="far-away"]')).toBeNull();
+});
 it('keeps the coastline path when panning or zooming within a detail level', async () => {
    const schedule = controlAtlasIdle();
    const { props, rerender } = await renderCanvas({ lens: 'off' });

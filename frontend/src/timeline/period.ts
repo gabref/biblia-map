@@ -1,7 +1,8 @@
-import { onLink, parseLocation } from '../routing/routes';
+import { NAVIGATE_EVENT, onLink, parseLocation } from '../routing/routes';
 import type { EntryRef, TimelineStore } from './data/store';
 import { activityBounds, knownBounds } from './format/bounds';
-import { clampWindow, LAST_YEAR, WINDOW_BOUNDS } from './scale/windows';
+import { isSpan, whenBounds } from './format/dates';
+import { clampWindow, LAST_YEAR, openingYear, WINDOW_BOUNDS } from './scale/windows';
 import { formatWindow, parseWindow, parseYear } from './urlState';
 
 /**
@@ -17,9 +18,16 @@ const AROUND_A_YEAR = 200;
 
 let store: TimelineStore | null = null;
 /** The data on screen, where the dates of eras, journeys and linked entries come from. */
-export function showsPeriodOf(shown: TimelineStore): void { store = shown; }
-/** The period of the view the reader left last: for the way back from a page that has none. */
-let last: Period = { win: null, year: null };
+export function showsPeriodOf(shown: TimelineStore): void {
+   store = shown;
+   remember();
+}
+/** The address of the view the reader saw last: its period is for the way back from a page that has none. */
+let last: URL | null = null;
+function remember(): void {
+   const here = new URL(window.location.href);
+   if (viewOf(here)) last = here;
+}
 /** The year handed over without a period: while the reader leaves it there, it does not become one. */
 let given: number | null = null;
 
@@ -27,9 +35,20 @@ const holds = ([ lo, hi ]: Years, year: number) => lo <= year && year <= hi;
 /** As many years around this one: null when that is every year there is. */
 const around = (year: number, span: number) => clampWindow(year - span / 2, year + span / 2, [ WINDOW_BOUNDS[0], LAST_YEAR ]);
 
-/** The years an entry is on the charts for, one range per mark: a prophecy has the day it was given and each fulfilment. */
+/**
+ * The years an entry is on the charts for, one range per mark: a prophecy has the day it was given and each fulfilment.
+ * What stays there (a city, a state, a border) has no end when none is known, and a place of world history has the years
+ * the data tells of it.
+ */
 function datesOf(entry: EntryRef): Years[] {
    const { row } = entry;
+   const span = (lo: number | null, hi: number | null): Years[] =>
+      lo === null && hi === null ? [] : [ [ lo ?? -Infinity, hi ?? Infinity ] ];
+   if (entry.kind === 'place' && entry.row.known) return span(...entry.row.known);
+   if ((entry.kind === 'place' || entry.kind === 'group' || entry.kind === 'territory') && entry.row.when && isSpan(entry.row.when)) {
+      const { lo, hi } = whenBounds(entry.row.when);
+      return span(lo, hi);
+   }
    const dates = entry.kind === 'person' ? [ activityBounds(entry.row) ]
       : (entry.kind === 'prophecy' ? [ entry.row.spoken, ...entry.row.fulfilments.map(f => f.when) ]
          : [ 'written' in row ? row.written : 'when' in row ? row.when : null ]).map(knownBounds);
@@ -53,7 +72,8 @@ function periodOf(url: URL, view: string): Period {
    const q = url.searchParams;
    let win = parseWindow(q.get('win')), year = parseYear(q.get('year'));
    const own = view === 'map' || q.get('mode') === 'conv';
-   const picked = view === 'spiral' ? find(q.get('era')) : own && year === null ? find(q.get('journey')) : null;
+   const era = view === 'spiral' ? find(q.get('era')) : null;
+   const picked = era?.kind === 'event' && era.row.kind === 'era' ? era : own && year === null ? find(q.get('journey')) : null;
    const dates = picked && datesOf(picked)[0];
    if (dates && view === 'spiral') win = dates;
    else if (dates) [ year ] = dates;
@@ -66,13 +86,13 @@ function periodOf(url: URL, view: string): Period {
 
 /** The address of a followed link with the period in it, or null to leave the link as it is. */
 function withPeriod(target: URL): string | null {
-   const here = new URL(window.location.href), from = viewOf(here), to = viewOf(target), q = target.searchParams;
-   if (from) last = periodOf(here, from);
-   if (!to || q.has('win') || q.has('era')) return null;
+   remember();
+   const from = viewOf(new URL(window.location.href)), to = viewOf(target), q = target.searchParams;
+   if (!last || !to || q.has('win') || q.has('era')) return null;
    const id = q.get('sel') ?? q.get('pin')?.split(',').at(-1) ?? q.get('journey') ?? q.get('pick')?.split(':')[1];
    // From another page, a link to one entry opens as it always did; in the same view, a year is the one on screen.
    if (from ? from === to && q.has('year') : id || q.has('year') || q.has('line') || q.has('mode')) return null;
-   let { win, year } = last;
+   let { win, year } = periodOf(last, viewOf(last)!);
    if (q.has('year')) {
       year = parseYear(q.get('year'));
       if (!win || year === null || !holds(win, year)) return null;
@@ -81,9 +101,15 @@ function withPeriod(target: URL): string | null {
       if (!entry) return null;
       const dates = datesOf(entry), inside = dates.find(([ lo, hi ]) => !win || (lo <= win[1] && hi >= win[0]));
       const shown = inside ?? dates[0];
-      // The entry the link opens is on screen: the period slides to it, and so does the year.
-      if (win && shown && !inside) win = around((shown[0] + shown[1]) / 2, win[1] - win[0]);
-      if (year !== null && shown && !holds(shown, year)) year = Math.max(shown[0], win?.[0] ?? shown[0]);
+      // The entry the link opens is on screen: the period slides to it, and so does the year. A side with no end is no
+      // middle: the other one, when the entry begins or ends, stands for it.
+      const known = shown?.filter(Number.isFinite);
+      if (win && known && !inside) win = around((known[0] + known.at(-1)!) / 2, win[1] - win[0]);
+      // The map opens on a year of its own: it has to be one in which the place is there.
+      if (shown && !holds(shown, year ?? (to === 'map' && q.has('pick') ? openingYear(win) : shown[0]))) {
+         year = Math.max(shown[0], win?.[0] ?? shown[0]);
+         if (!Number.isFinite(year)) year = shown[1];
+      }
    }
    given = win ? null : year;
    if (!win && year === null) return null;
@@ -92,3 +118,6 @@ function withPeriod(target: URL): string | null {
    return target.pathname + target.search + target.hash;
 }
 onLink(withPeriod);
+// A period chosen, ended or left with the browser's own buttons counts too: none of these follow a link.
+window.addEventListener(NAVIGATE_EVENT, remember);
+window.addEventListener('popstate', remember);

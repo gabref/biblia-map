@@ -54,8 +54,9 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
    const emptyChart = store.set === 'checked' && !layout.positions.size && !store.events().length && !store.people().length;
    const selected = eraId ? store.get(eraId) : null;
    const selectedEra = layout.eras.find(e => e.event === selected?.row);
-   // The era with most of the period kept from another view (owner 2026-12-23), else the one with most chapters.
-   const years = (e: SpiralEra) => period ? Math.max(0, Math.min(e.hi, period[1]) - Math.max(e.lo, period[0])) : 0;
+   // The era with most of the period kept from another view (owner 2026-12-23), the nearest when none has a part of it;
+   // without a period, the one with most chapters.
+   const years = (e: SpiralEra) => period ? Math.min(e.hi, period[1]) - Math.max(e.lo, period[0]) : 0;
    const era = selectedEra
       ?? layout.eras.reduce<SpiralEra | undefined>((best, e) =>
          !best || (years(e) - years(best) || e.chapters.length - best.chapters.length) > 0 ? e : best, undefined);

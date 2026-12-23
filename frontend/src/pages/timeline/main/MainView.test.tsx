@@ -77,13 +77,27 @@ it('moves the window to a chapter whose writing overlaps it but whose middle is 
 it('shows the whole view for a period after the Bible’s time, and says where it can be seen', async () => {
    renderView('/timeline?win=1200..1500');
    const note = await screen.findByText(/^The chosen period, 1200–1500 C.E.,/);
-   expect(within(note).getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions');
+   // The link names the period itself, whatever this view shows by the time it is followed.
+   expect(within(note).getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions?win=1200..1500');
    expect(await screen.findByRole('button', { name: 'All', pressed: true })).toBeVisible();
    expect(location.search).toBe('?win=1200..1500');
    // Another period: the line goes, its room stays, so the pressed button does not move.
    fireEvent.click(screen.getByRole('button', { name: /Divided kingdom/ }));
    await waitFor(() => expect(note).not.toBeVisible());
    expect(note).toBeInTheDocument();
+});
+it.each([ '1200..1500', '80..2050', '-700..-500' ])('leaves the period %s as it is when the next chapter needs no other', async win => {
+   renderView('/timeline?pin=jeremiah-25&win=' + win);
+   fireEvent.click(await screen.findByRole('button', { name: 'Next chapter' }));
+   const query = new URLSearchParams(location.search);
+   expect(query.get('pin')).not.toBe('jeremiah-25');
+   expect(query.get('win')).toBe(win);
+});
+it('moves a period to the next chapter as wide as it was, even the part after the Bible’s time', async () => {
+   renderView('/timeline?pin=jeremiah-25&win=0..200');
+   fireEvent.click(await screen.findByRole('button', { name: 'Next chapter' }));
+   const [ lo, hi ] = new URLSearchParams(location.search).get('win')!.split('..').map(Number);
+   expect(hi - lo).toBe(200);
 });
 it('writes the visible period to the URL without adding history', async () => {
    renderView('/timeline');

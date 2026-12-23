@@ -44,13 +44,17 @@ it('opens on the era with most of the period kept from another view, and keeps t
    expect(await screen.findByRole('heading', { name: 'Patriarchs' })).toBeVisible();
    expect(window.location.search).toBe('?win=-1900..-1000');
    cleanup();
-   // Outside every era: the usual one, and a line that says where the period can be seen.
-   renderView();
-   const usual = (await screen.findByRole('button', { name: /^(Patriarchs|Divided|Exile|First)/, pressed: true })).textContent;
+   // Outside every era: the nearest one, and after the Bible's time a line that says where the period can be seen.
+   renderView('?win=-500..-400');
+   expect(await screen.findByRole('button', { name: /^Exile/, pressed: true })).toBeVisible();
    cleanup();
    renderView('?win=1200..1500');
-   expect(await screen.findByRole('button', { name: /^(Patriarchs|Divided|Exile|First)/, pressed: true })).toHaveTextContent(usual!);
-   expect(screen.getByText(/^The chosen period, 1200–1500 C.E.,/)).toHaveTextContent(/See it in Regions and people$/);
+   expect(await screen.findByRole('button', { name: /^First century/, pressed: true })).toBeVisible();
+   const line = screen.getByText(/^The chosen period, 1200–1500 C.E.,/);
+   expect(line).toHaveTextContent(/See it in Regions and people$/);
+   // Its link keeps to the period it names once an era is picked.
+   fireEvent.click(screen.getByRole('button', { name: /^Exile/ }));
+   expect(within(line).getByRole('link', { hidden: true })).toHaveAttribute('href', '/timeline/regions?win=1200..1500');
 });
 
 it('names the highlighted chapter and counts chapters written in each era', async () => {

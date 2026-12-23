@@ -891,3 +891,20 @@ it('narrow: the name of a kingdom stays at the start of what is on screen of its
       expect(scroll(0)).toBe(0);
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
+it('the name of a kingdom goes back to its place when a tablet is turned', async () => {
+   let narrow = true;
+   const lists = new Set<() => void>();
+   vi.stubGlobal('matchMedia', (query: string) => ({ media: query, get matches() { return query === '(pointer: coarse)' || (narrow && query === NARROW); },
+      addEventListener: (_: string, changed: () => void) => lists.add(changed), removeEventListener: (_: string, changed: () => void) => lists.delete(changed) }));
+   try {
+      renderView('?win=-700..-500');
+      const name = () => screen.findByText(/^Babylon.*539/, { selector: 'text' });
+      const scroller = (await name()).closest('.tl-chart-scroll')!;
+      scroller.scrollLeft = 400;
+      fireEvent.scroll(scroller);
+      expect((await name()).style.transform).toMatch(/^translateX/);
+      narrow = false;
+      await act(async () => { for (const changed of [ ...lists ]) changed(); });
+      expect((await name()).style.transform).toBe('');
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});

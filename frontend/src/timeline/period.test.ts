@@ -1,11 +1,22 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { navigate } from '../routing/routes';
+import { year as at1 } from './__fixtures__/all/core';
 import { readyStore } from './__fixtures__/testing';
+import type { EntryRef, TimelineStore } from './data/store';
 import { showsPeriodOf } from './period';
 import { shownWindow } from './scale/windows';
+import { setViewParams } from './urlState';
 
-beforeAll(async () => showsPeriodOf(await readyStore('all', [ 'core.json', 'chapters.json', 'events.json', 'people.json',
+let store: TimelineStore;
+beforeAll(async () => showsPeriodOf(store = await readyStore('all', [ 'core.json', 'chapters.json', 'events.json', 'people.json',
    'prophecies.json', 'territories.json', 'journeys.json' ])));
+/** The data with other dates on some entries. */
+function dated(changes: Record<string, object>) {
+   showsPeriodOf(Object.create(store, { get: { value(id: string) {
+      const entry = store.get(id);
+      return entry && changes[id] ? { ...entry, row: { ...entry.row, ...changes[id] } } as EntryRef : entry;
+   } } }) as TimelineStore);
+}
 /** The page the reader is on, and no period remembered from the test before. */
 function at(url: string) {
    window.history.replaceState(null, '', '/timeline');
@@ -16,7 +27,14 @@ function follow(href: string, options?: { replace?: boolean }) {
    navigate(href, options);
    return window.location.pathname + decodeURIComponent(window.location.search);
 }
-beforeEach(() => at('/'));
+const back = () => new Promise<void>(done => {
+   window.addEventListener('popstate', () => done(), { once: true });
+   window.history.back();
+});
+beforeEach(() => {
+   showsPeriodOf(store);
+   at('/');
+});
 
 describe('the period on screen follows the reader to another timeline view', () => {
    it.each([
@@ -52,6 +70,25 @@ describe('the period on screen follows the reader to another timeline view', () 
    });
 });
 
+describe('the browser’s own buttons', () => {
+   it('leave the period of the view for the way back', async () => {
+      window.history.replaceState(null, '', '/read/john/3');
+      follow('/timeline');
+      setViewParams({ win: '-618..-524' });
+      await back();
+      expect(window.location.pathname).toBe('/read/john/3');
+      expect(follow('/timeline')).toBe('/timeline?win=-618..-524');
+   });
+   it('do not bring back a period the reader ended', async () => {
+      at('/timeline?win=-618..-524');
+      follow('/read/john/4');
+      expect(follow('/timeline')).toBe('/timeline?win=-618..-524');
+      setViewParams({ win: null });
+      await back();
+      expect(follow('/timeline')).toBe('/timeline');
+   });
+});
+
 describe('a view with a year of its own', () => {
    it('gives the years around it', () => {
       at('/timeline/map?year=-1000');
@@ -82,6 +119,47 @@ describe('a view with a year of its own', () => {
    it('gives the years of the era picked on the spiral', () => {
       at('/timeline/spiral?win=-1100..-900&era=era-exile');
       expect(follow('/timeline')).toBe('/timeline?win=-606..-536');
+      // Anything else in its place is no period.
+      at('/timeline/spiral?win=-1100..-900&era=fall-of-jerusalem');
+      expect(follow('/timeline')).toBe('/timeline?win=-1100..-900');
+   });
+});
+
+describe('a link to what goes on being there', () => {
+   const city = (from: number | null, to: number | null) => ({ when: { from: from === null ? null : at1(from), to: to === null ? null : at1(to) } });
+   it('keeps the period and the year of a city, a state or a border with no known end', () => {
+      dated({ jerusalem: city(-752, null), 'babylonian-empire': city(-752, null), 'babylon-605': city(-752, null) });
+      for (const link of [ '/timeline/map?pick=place:jerusalem', '/timeline?sel=babylonian-empire', '/timeline/map?pick=territory:babylon-605' ]) {
+         at('/timeline/regions?win=-13..104&year=60');
+         expect(follow(link)).toBe(link + '&win=-13..104&year=60');
+      }
+      at('/timeline/map?year=60&sel=paul');
+      expect(follow('/timeline?sel=babylonian-empire')).toBe('/timeline?sel=babylonian-empire&win=-40..160&year=60');
+   });
+   it('and with no known beginning', () => {
+      dated({ jerusalem: city(null, -631) });
+      at('/timeline/regions?win=-1000..-800');
+      expect(follow('/timeline/map?pick=place:jerusalem')).toBe('/timeline/map?pick=place:jerusalem&win=-1000..-800');
+      // After it ended the period slides to its end, and so does a year alone.
+      at('/timeline/regions?win=-500..-300');
+      expect(follow('/timeline/map?pick=place:jerusalem')).toBe('/timeline/map?pick=place:jerusalem&win=-731..-531');
+      at('/timeline/regions?year=60');
+      expect(follow('/timeline/map?pick=place:jerusalem')).toBe('/timeline/map?pick=place:jerusalem&year=-631');
+   });
+   it('slides to its first years from a period before it', () => {
+      dated({ jerusalem: city(-752, null) });
+      at('/timeline/regions?win=-1100..-900');
+      expect(follow('/timeline/map?pick=place:jerusalem')).toBe('/timeline/map?pick=place:jerusalem&win=-852..-652');
+   });
+   it('opens the map in the years the data tells of a place of world history', () => {
+      dated({ jerusalem: { known: [ -489, -489 ] } });
+      at('/timeline');
+      expect(follow('/timeline/map?pick=place:jerusalem')).toBe('/timeline/map?pick=place:jerusalem&year=-489');
+      // Inside a period that holds them, not in its middle, where the place is not told of.
+      at('/timeline?win=-700..-400');
+      expect(follow('/timeline/map?pick=place:jerusalem')).toBe('/timeline/map?pick=place:jerusalem&win=-700..-400&year=-489');
+      at('/timeline?win=-1100..-900');
+      expect(follow('/timeline/map?pick=place:jerusalem')).toBe('/timeline/map?pick=place:jerusalem&win=-589..-389');
    });
 });
 

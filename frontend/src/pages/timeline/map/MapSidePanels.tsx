@@ -6,7 +6,7 @@ import type { RouteParams } from '../../../routing/routes';
 import type { Journey, Leg, Person, Territory, TravelBy } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
-import { formatYear, whenBounds, whenSources } from '../../../timeline/format/dates';
+import { formatRange, formatYear, whenBounds, whenSources } from '../../../timeline/format/dates';
 import { entryName } from '../../../timeline/format/entries';
 import { newSources } from '../../../timeline/format/sources';
 import { txt } from '../../../timeline/format/text';
@@ -66,13 +66,18 @@ export function ScenePanels({ year, store, scene, selected, onSelect, onPick, sh
       </section>
    </div>;
 }
+/** What the picked entry is in the year. A place of world history the data tells nothing of in those years says so. */
+function pickStatus(entry: Picked, year: number) {
+   return entry.kind === 'place' ? placeState(entry.row, year) ?? 'untold'
+      : entry.kind === 'territory' ? covers(entry.row.when, year) ? 'active' : 'inactive' : null;
+}
 export function PickPanel({ entry, year, params, store, divisions, onDivisions, onClose }: Context & {
    entry: Picked; divisions: Territory | null; onDivisions(territory: Territory): void; onClose(): void;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const { row } = entry;
    const place = entry.kind === 'place' ? entry.row : null, territory = entry.kind === 'territory' ? entry.row : null;
-   const status = place ? placeState(place, year) : territory ? covers(territory.when, year) ? 'active' : 'inactive' : null;
+   const status = pickStatus(entry, year), told = place?.known;
    const color = 'color' in row ? paletteVar(row.color) : 'var(--ink-2)';
    const uncertain = (place || territory) && isUncertain(row.confidence);
    const region = place?.region ?? (entry.kind === 'region' ? entry.row.parent : null);
@@ -84,7 +89,9 @@ export function PickPanel({ entry, year, params, store, divisions, onDivisions, 
          {txt(row.name, locale)}</h2><ReviewMark review={row.review} /><UnverifiedLinksNote count={row.unverifiedLinks} />
       {status && <p className="map-status">{t(`timeline.map.status.${status}`, { year: formatYear(year, locale) })}</p>}
       {place && uncertain && <p>{t('timeline.map.positionUncertain')}</p>}
-      <dl>{'when' in row && <><dt>{t('timeline.entry.when')}</dt><dd>{formatMapDate(row.when, locale)}</dd></>}
+      <dl>{told ? <><dt>{t('timeline.map.told')}</dt><dd>{told[0] !== null && told[1] === null
+         ? t('timeline.main.from', { date: formatYear(told[0], locale) }) : formatRange(...told, locale)}</dd></>
+         : 'when' in row && <><dt>{t('timeline.entry.when')}</dt><dd>{formatMapDate(row.when, locale)}</dd></>}
          {region && <><dt>{t('timeline.kind.region')}</dt><dd>{nameOf(region, store, locale)}</dd></>}
          {territory && <><dt>{t('timeline.kind.group')}</dt><dd>{nameOf(territory.group, store, locale)}</dd></>}
          {place?.today && <><dt>{t('timeline.entry.today')}</dt><dd>{[ txt(place.today.name, locale), place.today.state && t(`timeline.map.today.${place.today.state}`) ].filter(Boolean).join(' · ') || t('timeline.map.unknown')}</dd></>}
@@ -195,7 +202,7 @@ export function PickSummary({ entry, year, divisions, onDivisions }: Pick<Contex
 }): React.ReactElement | null {
    const t = useT(), locale = useLocale();
    const place = entry.kind === 'place' ? entry.row : null, territory = entry.kind === 'territory' ? entry.row : null;
-   const status = place ? placeState(place, year) : territory ? covers(territory.when, year) ? 'active' : 'inactive' : null;
+   const status = pickStatus(entry, year);
    if (!status) return null;
    return <div className="map-pick-summary">
       <p className="map-status">{t(`timeline.map.status.${status}`, { year: formatYear(year, locale) })}</p>

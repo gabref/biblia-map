@@ -35,6 +35,7 @@ test('a period picked in one view is on in all the others', async ({ page }, tes
    await open(page, mobile, 'spiral');
    await expect(page.getByRole('img', { name: /^Time spiral · Exile ·/ })).toBeVisible();
    await open(page, mobile, 'genealogy');
+   expect(period(page)).toBe(picked);
    await open(page, mobile, 'prophecies');
    expect(period(page)).toBe(picked);
    await expect(page.locator('.tl-period').getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'false');

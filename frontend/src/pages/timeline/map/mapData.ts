@@ -66,7 +66,9 @@ export function placeState(place: Place, year: number): PlaceState | null {
 export function inside(lon: number, lat: number, [ w, s, e, n ]: Bounds): boolean {
    return lon >= w && lon <= e && lat >= s && lat <= n;
 }
-export function placesAt(places: readonly Place[], year: number, view: MapView, options: { gone: boolean }, bounds = viewBounds(view)) {
+/** A place on the map and what it is in the year. */
+export interface PlaceMark { place: Place; state: PlaceState | null }
+export function placesAt(places: readonly Place[], year: number, view: MapView, options: { gone: boolean }, bounds = viewBounds(view)): PlaceMark[] {
    const thresholds = { major: 0, normal: 12, minor: 40 };
    return places.flatMap(place => {
       if (place.lon === null || place.lat === null || !inside(place.lon, place.lat, bounds)
@@ -236,6 +238,10 @@ export function lensRegion(centre: Position, regions: readonly Region[]): Region
 interface FeatureOptions {
    base: 'old' | 'new'; divisions?: Territory | null; store: TimelineStore; year: number; layers: ReadonlySet<MapLayer>;
 }
+/** Whether the layers on the map show a place at all: old names, or today's when it has one. */
+export function showsPlace(place: Place, { base, layers }: Pick<FeatureOptions, 'base' | 'layers'>): boolean {
+   return (base === 'old' && layers.has('places')) || ((base === 'new' || layers.has('mcity')) && !!place.today?.name);
+}
 function mapFeatures(props: FeatureOptions, view: MapView, width = MAP_W, height = MAP_H) {
    const { base, divisions, store, year, layers } = props;
    const bounds = viewBounds(view, width, height);
@@ -243,8 +249,7 @@ function mapFeatures(props: FeatureOptions, view: MapView, width = MAP_W, height
    const territories = modern || !layers.has('terr') ? [] : territoriesAt(store.territories(), year, bounds)
       .filter(({ territory }) => !divisions || divisions.divisions.includes(territory.id));
    const candidates = placesAt(store.core().places, year, view, { gone: layers.has('gone') }, bounds);
-   const places = candidates.filter(({ place }) => modern ? !!place.today?.name : layers.has('places')
-      || (layers.has('mcity') && !!place.today?.name));
+   const places = candidates.filter(({ place }) => showsPlace(place, props));
    return { territories, places };
 }
 

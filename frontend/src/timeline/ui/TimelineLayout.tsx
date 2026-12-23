@@ -8,7 +8,7 @@ import { researchHref, timelineHref, useRoute, type RouteParams } from '../../ro
 import type { SetId } from '../contract';
 import { formatRange } from '../format/dates';
 import { shownWindow } from '../scale/windows';
-import { parseWindow, useViewParam } from '../urlState';
+import { formatWindow, parseWindow, useViewParam } from '../urlState';
 import type { TimelineViewId } from '../views';
 import { ManifestSetSwitch } from './SetSwitch';
 import { TimelineFiltersContext, useTimelineNarrow } from './TimelineFilters';
@@ -18,13 +18,15 @@ import './timeline.css';
 /** The period kept from Regions when this view cannot draw it alone: only Regions goes on after the Bible's time. */
 function PeriodElsewhere({ params }: { params: RouteParams }): React.ReactElement | null {
    const t = useT(), locale = useLocale(), period = parseWindow(useViewParam('win'));
-   const now = period && !shownWindow(period) ? formatRange(...period, locale) : null;
+   const now = period && !shownWindow(period) ? formatWindow(period) : null;
    // The line keeps its room once drawn: choosing another period must not move the chart under the finger.
-   const [ range, setRange ] = useState(now);
-   if (now && now !== range) setRange(now);
-   if (!range) return null;
-   return <p role="status" style={now ? undefined : { visibility: 'hidden' }}>{t('timeline.period.elsewhere', { range })}{' '}
-      <AppLink href={timelineHref('regions', params)}>{t('timeline.view.regions.title')}</AppLink></p>;
+   const [ win, setWin ] = useState(now);
+   if (now && now !== win) setWin(now);
+   if (!win) return null;
+   // The link names the period itself: the view may show other years by now (an era of the spiral, a year of the map).
+   return <p role="status" style={now ? undefined : { visibility: 'hidden' }}>
+      {t('timeline.period.elsewhere', { range: formatRange(...parseWindow(win)!, locale) })}{' '}
+      <AppLink href={timelineHref('regions', params, [ [ 'win', win ] ])}>{t('timeline.view.regions.title')}</AppLink></p>;
 }
 
 /**

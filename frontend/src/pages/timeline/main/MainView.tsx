@@ -168,12 +168,10 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       const next = pins.slice(0, -1).filter(p => p !== id);
       setHover(null);
       setKept(null);
-      let range = window;
-      if (window && year !== null && !markVisible(entry.row, scale)) {
-         const half = (window[1] - window[0]) / 2;
-         range = clampWindow(year - half, year + half);
-      }
-      setViewParams({ pin: writePins([...next, id]), win: formatWindow(range) });
+      // The period moves only to show the chapter, as wide as it is: one that goes on after the Bible's time stays whole.
+      const period = window && year !== null && !markVisible(entry.row, scale) ? parseWindow(rawWindow) : null;
+      const half = period ? (period[1] - period[0]) / 2 : 0;
+      setViewParams({ pin: writePins([...next, id]), ...(period && { win: formatWindow(clampWindow(year! - half, year! + half)) }) });
    }
    function onWindow(value: MainWindow, kind?: 'pan' | 'zoom') {
       setHover(null);

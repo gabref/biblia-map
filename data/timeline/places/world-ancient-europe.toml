@@ -1,0 +1,132 @@
+# World history, ancient Europe: cities and sites.
+
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "knossos"
+name = { en = "Knossos", it = "Cnosso" }
+region = "crete"
+lat = 35.3
+lon = 25.16
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Knossos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "mycenae"
+name = { en = "Mycenae", it = "Micene" }
+region = "greece"
+lat = 37.73
+lon = 22.76
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Mycenae”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "troy"
+name = { en = "Troy", it = "Troia" }
+aliases = ["Hisarlik", "Ilion"]
+region = "asia-minor"
+lat = 39.96
+lon = 26.24
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Troy”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "olympia"
+name = { en = "Olympia", it = "Olimpia" }
+region = "greece"
+lat = 37.64
+lon = 21.63
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Olympia, Greece”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "marathon"
+name = { en = "Marathon", it = "Maratona" }
+region = "greece"
+lat = 38.15
+lon = 23.96
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Marathon, Greece”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "salamis-island"
+name = { en = "Salamis (island near Athens)", it = "Salamina (isola presso Atene)" }
+region = "greece"
+lat = 37.93
+lon = 23.5
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Salamis Island”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "carthage"
+name = { en = "Carthage", it = "Cartagine" }
+region = "africa"
+lat = 36.85
+lon = 10.32
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Carthage”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "pompeii"
+name = { en = "Pompeii", it = "Pompei" }
+region = "italy"
+lat = 40.75
+lon = 14.49
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Pompeii”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "milan"
+name = { en = "Milan", it = "Milano" }
+aliases = ["Mediolanum"]
+region = "italy"
+lat = 45.47
+lon = 9.19
+today = { name = { en = "Milan", it = "Milano" }, state = "inhabited" }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Milan”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "constantinople"
+name = { en = "Constantinople", it = "Costantinopoli" }
+aliases = ["Byzantium", "Istanbul"]
+region = "asia-minor"
+lat = 41.01
+lon = 28.98
+today = { name = { en = "Istanbul", it = "Istanbul" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Constantinople”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "nicaea"
+name = { en = "Nicaea", it = "Nicea" }
+region = "asia-minor"
+lat = 40.43
+lon = 29.72
+today = { name = { en = "İznik", it = "İznik" }, state = "inhabited" }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “İznik”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]
+
+[[places]]
+id = "adrianople"
+name = { en = "Adrianople", it = "Adrianopoli" }
+region = "eastern-europe"
+lat = 41.68
+lon = 26.56
+today = { name = { en = "Edirne", it = "Edirne" }, state = "inhabited" }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Edirne”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Knossos%7CMycenae%7CTroy%7COlympia,_Greece%7CMarathon,_Greece%7CSalamis_Island%7CCarthage%7CPompeii%7CMilan%7CConstantinople%7C%C4%B0znik%7CEdirne" }]

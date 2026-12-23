@@ -31,7 +31,7 @@ room for "I only know this much", and a validator that points at the line you go
 
 ```text
 data/timeline/
-  regions/regions.toml                 17 regions (9 top-level groups + children): the lanes
+  regions/regions.toml                 45 regions (16 top-level lands + children): the lanes
   places/places.toml                   cities, mountains, sites: points inside a region
   groups/groups.toml                   kingdoms, empires, nations, tribes, sects
   territories/*.toml                   land held by a group during one period
@@ -314,14 +314,16 @@ never prose from jw.org publications. `notes` are for your own words.
 
 | Field | Values | Meaning |
 | --- | --- | --- |
-| `scope` | `"bible"` (default) \| `"world"` | `world` = secular history, drawn on the World lane: empires, their rulers, events the Bible does not narrate. A file can set `scope = "world"` under `[defaults]`. |
+| `scope` | `"bible"` (default) \| `"world"` | `world` = secular history, drawn on the World lane: empires, their rulers, events the Bible does not narrate. A file can set `scope = "world"` under `[defaults]`; in a places file that is the only way to set it, and it means [places of world history](#world-history). |
 | `importance` | `"major"` \| `"normal"` (default) \| `"minor"` | Level of detail: `major` stays visible when the whole axis is on screen, `minor` appears only when zoomed in. Use `major` sparingly for anchor events. People reject this field. Their [importance](importance.md) comes from named verses and article length. Prophecies, places, journeys and territories take `importance` too. |
 
 ### Colour
 
 Regions, groups and journeys take an optional `color`. Use a palette key from `c1` through
 `c12`. Hex values are errors. The palette keeps colours readable in both themes and reserves red
-for danger. Without a key the page will assign a colour in a stable order.
+for danger. Without a key, a group takes the colour of its parent group, else of the land it
+belongs to (the top-level region of its first `region`), so that a kingdom's bands match its lane.
+Regions and journeys without a key get one in a stable order.
 
 A territory takes its group's colour. Events take the colour of the land where they happened,
 through the top-level region of their `region`. A world event with `groups` takes the colour of
@@ -519,6 +521,12 @@ Seed groups: `egypt`, `sinai`, `midian`, `canaan` (› `judah`, `samaria`, `gali
 `transjordan`, `aram`, `mesopotamia` (› `babylonia`, `assyria`), `persia`,
 `greco-roman-world` (› `asia-minor`, `greece`, `italy`).
 
+After the lands of the Bible come those of the rest of the world, for [world history](#world-history):
+`arabia`, `asia` (› `china`, `korea`, `japan`, `india`, `southeast-asia`, `central-asia`), `europe`
+(› `western-europe`, `central-europe`, `eastern-europe`), `africa`, `americas` (› `north-america`,
+`central-america`, `south-america`) and `oceania`. Their `color` is chosen by hand, and so is that of
+every land before them: a new land never moves the colour of an old one.
+
 ## Places
 
 `places/*.toml`, entries `[[places]]`. A place is a point finer than a region: a city, a
@@ -579,7 +587,7 @@ are groups with `scope = "world"`; their rulers are people whose reign is `of` t
 | `short` | | text | A shorter display form of `name` for narrow views, such as a world power's band on the timeline: `{ en = "Medo-Persia", it = "Medo-Persia" }` for the Medo-Persian Empire. It abbreviates the name, so it needs no source of its own. In every language it must be shorter than the name. |
 | `aliases` | | list | |
 | `kind` | | `"nation"` (default) \| `"kingdom"` \| `"empire"` \| `"tribe"` \| `"dynasty"` \| `"sect"` \| `"congregation"` \| `"other"` | |
-| `color` | | palette key | Used by its territories and world events. See [Colour](#colour). |
+| `color` | | palette key | Used by its territories and world events. Left out, it takes its parent group's, else its land's. See [Colour](#colour). |
 | `parent` | | group id | Tribe → nation, dynasty → empire. Cycles are errors. |
 | `when` | | when | When it existed or, for a world power, dominated. Open ends are fine: `{ to = "539 BCE" }`. |
 | `region`, `place` | | | Territory; `place` is the capital or seat. |
@@ -859,10 +867,30 @@ chronology = "secular"
 notes = "Usual secular date (587 or 586 BCE)."
 ```
 
-**World history** lives in `events/world/` (and, when needed, `people/world/`), in files that
-start with `[defaults]` and `scope = "world"`. A world event is dated on the same chronology as
-everything else, so it lines up with the Bible lanes; the secular date goes in `alternatives`.
-Entries that JW publications do not date at all take `chronology = "secular"` on the date itself.
+### World history
+
+World history lives in `events/world/`, `groups/world-*.toml` and `places/world-*.toml` (and, when
+needed, `people/world/`), in files that start with `[defaults]` and `scope = "world"`. A world event
+is dated on the same chronology as everything else, so it lines up with the Bible lanes; the secular
+date goes in `alternatives`. Entries that JW publications do not date at all take
+`chronology = "secular"` on the date itself.
+
+It covers the main events, states and dynasties of the whole world, from about 2200 BCE to our time.
+Secular dates before that clash with the Flood (2370 BCE) and stay out. What the views do with it:
+
+- **`importance`** decides where an entry shows. A `major` event is one that everyone knows. A `major`
+  group is a world power, with a band on Main and on the map’s bar: the six powers from Egypt to Rome
+  and no other. `minor` events appear in windows of 300 years or less.
+- **A world event with `refs`** is one the Bible tells of. It comes before the others of its importance
+  wherever room is short.
+- **After 100 CE** Regions gives the years their full length and shows everything. Main and the spiral
+  shorten them, so they leave world history out of the long break and show only `major` events from
+  1870 on.
+- **States and dynasties** of every `kind` are bands in the lane of their land. One that began after
+  100 CE and has no end reaches our days.
+- **Places** in a world file are drawn on the map only from 50 years before to 50 years after the time
+  the entries at that place tell of, unless the place has its own `when`. A place that no event or
+  group names gives a warning.
 
 ## Journeys
 
@@ -1267,12 +1295,13 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | `refersTo` without a target or with two; `refs` of another book | Year before 4026 BCE or after 2100 CE |
 | `era` with a single year; `composed` with a single year | `composed` ending after `written` |
 | `verses` on several chapters, malformed, or overlapping another section | A named writer dead (or not yet born) when the chapter originated |
-| `[defaults].scope` in region, place, lineage, journey, territory, writing or prophecy files. The error reads `` `scope` under `[defaults]` only applies to people, events and groups ``. | Writing filename missing the `NN-` prefix for its `book`; book without `written`; override that changes nothing; books with no file |
+| `[defaults].scope` in region, lineage, journey, territory, writing or prophecy files. The error reads `` `scope` under `[defaults]` only applies to people, events, groups and places ``. | Writing filename missing the `NN-` prefix for its `book`; book without `written`; override that changes nothing; books with no file |
 | Prophecy without `refs`; fulfilment without exactly one of `event` / `when` / `future = true`; `order` without `future`; antitype without `extends`; fulfilment before the prophecy (unless a `type`) or before the one it extends | |
 | A person listed as their own parent or ancestor, or a cycle over any mix of `parents` and `ancestors` (reported on each person in the cycle) | An ancestor already reached through a chain of `parents` |
 | | `` role `{role}` is listed twice `` |
 | Lineage with no way over `parents` and `ancestors` between consecutive people in `from` → `through` → `to` | |
 | A `passages` item without refs, or `mode = "speaks"` on an event | Overlapping verses in `passages` and an effective `refersTo` for the same entry and mode (including whole chapters, excluding `speaks`) |
+| | A place of a world file that no event or group names |
 | `today` with neither `name` nor `state` | Place with explicit `importance` and missing coordinates |
 | Unknown `color` on a region, group or journey (anything outside `c1`…`c12`), or `short` on an event other than an era | |
 | A region's, group's or person's `short` that is not shorter than its `name` in some language (each compared as the reader sees it, falling back to English) | |
@@ -1364,8 +1393,8 @@ right, and only the first is to scale with the rest of the page:
 | Zone | What lands there | How it is drawn |
 | --- | --- | --- |
 | `main` | Everything up to 100 CE. | Linear, zoomable: the axis described in the design brief. |
-| `gap` | Nothing by design. A date that does fall here (rare: 455 CE, 1799 CE) is pinned to the notch with its year written out. | A fixed-width break; never zooms. |
-| `modern` | Fulfilments dated 1870–2050 CE. | A short linear segment with its own ticks (decades). Fixed width; years are legible, distances are **not** comparable with the main axis. |
+| `gap` | [World history](#world-history) from 100 to 1870 CE, which only Regions shows. A fulfilment dated here (rare: 455 CE, 1799 CE) is pinned to the notch with its year written out. | A fixed-width break; never zooms. In Regions, once the reader opens the later years, these have their full length. |
+| `modern` | Fulfilments dated 1870–2050 CE, and the `major` events of world history. | A short linear segment with its own ticks (decades). Fixed width; years are legible, distances are **not** comparable with the main axis. |
 | `future` | `future = true`. | An open-ended area after "today", no ticks. Fulfilments take evenly spaced slots by `order`, unordered ones after them. |
 
 Rules the compile step applies, so that every renderer agrees:
@@ -1392,7 +1421,7 @@ Settled (each was an open question of an earlier draft):
    `[defaults]`; `high` requires a source.
 4. **Secular dating → `alternatives` + `chronology`, and a World lane.** One chronology (JW) is
    drawn so every lane lines up; the secular date is one click away, never a second axis.
-   World history is `scope = "world"` on events, people and groups.
+   World history is `scope = "world"` on events, people, groups and the places of a world file.
 5. **People grouping → both, from the same data.** `periods` are the truth (a bar per region the
    person lived in, hopping lanes); `region` is only the home lane for the collapsed view and for
    sorting. No schema change.

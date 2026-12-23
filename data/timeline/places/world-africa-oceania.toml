@@ -1,0 +1,152 @@
+# Places of Africa and Oceania for world history.
+
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "kerma"
+name = { en = "Kerma", it = "Kerma" }
+kind = "city"
+region = "africa"
+lat = 19.6
+lon = 30.41
+today = { state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kerma”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "meroe"
+name = { en = "Meroe", it = "Meroe" }
+kind = "city"
+region = "africa"
+lat = 16.93
+lon = 33.73
+today = { state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Meroë”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "aksum"
+name = { en = "Aksum", it = "Aksum" }
+aliases = ["Axum"]
+kind = "city"
+region = "africa"
+lat = 14.12
+lon = 38.73
+today = { state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Axum”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "lalibela"
+name = { en = "Lalibela", it = "Lalibela" }
+kind = "city"
+region = "africa"
+lat = 12.03
+lon = 39.04
+today = { state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Lalibela”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "adwa"
+name = { en = "Adwa", it = "Adua" }
+kind = "city"
+region = "africa"
+lat = 14.17
+lon = 38.9
+today = { state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Adwa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "timbuktu"
+name = { en = "Timbuktu", it = "Timbuctu" }
+kind = "city"
+region = "africa"
+lat = 16.78
+lon = -3.01
+today = { state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Timbuktu”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "kilwa"
+name = { en = "Kilwa", it = "Kilwa" }
+kind = "city"
+region = "africa"
+lat = -8.96
+lon = 39.51
+today = { state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kilwa Kisiwani”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "great-zimbabwe"
+name = { en = "Great Zimbabwe", it = "Grande Zimbabwe" }
+kind = "site"
+region = "africa"
+lat = -20.27
+lon = 30.93
+today = { state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Great Zimbabwe”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "cape-town"
+name = { en = "Cape Town", it = "Città del Capo" }
+kind = "city"
+region = "africa"
+lat = -33.93
+lon = 18.42
+when = { from = "1652 CE", chronology = "secular" }
+today = { state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Cape Town”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "kimberley"
+name = { en = "Kimberley", it = "Kimberley" }
+kind = "city"
+region = "africa"
+lat = -28.74
+lon = 24.76
+today = { state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kimberley, South Africa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "sydney"
+name = { en = "Sydney", it = "Sydney" }
+kind = "city"
+region = "oceania"
+lat = -33.87
+lon = 151.21
+when = { from = "1788 CE", chronology = "secular" }
+today = { state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Sydney”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]
+
+[[places]]
+id = "waitangi"
+name = { en = "Waitangi", it = "Waitangi" }
+kind = "site"
+region = "oceania"
+lat = -35.27
+lon = 174.08
+today = { state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Waitangi, Northland”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mero%C3%AB%7CAxum%7CJebel+Barkal%7CTimbuktu%7CGreat+Zimbabwe%7CKilwa+Kisiwani%7CLalibela%7CAdwa%7CKumasi%7CBenin+City%7CCape+Town%7CWaitangi,+Northland%7CSydney%7CKimberley,+Northern+Cape%7CKerma" }]

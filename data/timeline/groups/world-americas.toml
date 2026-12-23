@@ -1,0 +1,236 @@
+# World history, the Americas: cultures and states.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "olmec-civilization"
+name = { en = "Olmec civilization", it = "Civiltà olmeca" }
+short = { en = "Olmecs", it = "Olmechi" }
+kind = "other"
+when = { from = "c. 1200 BCE", to = "c. 400 BCE", chronology = "secular" }
+region = "central-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }]
+notes = "Treccani: from c. 1200 BC, influence fading c. 400 BC."
+
+[[groups]]
+id = "maya-classic"
+name = { en = "Maya cities of the Classic period", it = "Città maya del periodo classico" }
+short = { en = "Maya", it = "Maya" }
+kind = "other"
+when = { from = { year = "250 CE", alternatives = [{ year = "c. 200 CE", chronology = "secular", sources = [{ cite = "Treccani, “Maya”", url = "https://www.treccani.it/enciclopedia/maya/" }] }] }, to = "900 CE" }
+region = "central-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake! (8 Sept 2001), “The Maya—Yesterday and Today”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001645" }, { cite = "Treccani, “Maya”", url = "https://www.treccani.it/enciclopedia/maya/" }]
+notes = "Awake! 250-900; Treccani c. 200-900."
+
+[[groups]]
+id = "teotihuacan-state"
+name = { en = "Teotihuacan civilization", it = "Civiltà di Teotihuacan" }
+short = { en = "Teotihuacan", it = "Teotihuacan" }
+kind = "other"
+when = { from = "c. 1 CE", to = "c. 650 CE", chronology = "secular" }
+region = "central-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Teotihuacan”", url = "https://www.treccani.it/enciclopedia/teotihuacan/" }, { cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Treccani: 1st-7th century; other Treccani entries put the sack c. 750."
+
+[[groups]]
+id = "zapotec-monte-alban"
+name = { en = "Zapotecs of Monte Albán", it = "Zapotechi di Monte Albán" }
+short = { en = "Zapotecs", it = "Zapotechi" }
+kind = "other"
+when = { from = { year = "c. 750 BCE", alternatives = [{ year = "c. 500 BCE", chronology = "secular", sources = [{ cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }, { cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }] }] }, to = { year = "900 CE", alternatives = [{ year = "c. 800 CE", chronology = "secular", sources = [{ cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }] }] } }
+region = "central-america"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Awake! (2002), “Exploring the Treasures of Oaxaca”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102002448" }, { cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }, { cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Awake!: construction may date to the 8th century BCE, abandoned by 900; Treccani: c. 500 BC-800 AD."
+
+[[groups]]
+id = "toltec-culture"
+name = { en = "Toltec culture", it = "Cultura tolteca" }
+short = { en = "Toltecs", it = "Toltechi" }
+kind = "other"
+when = { from = "c. 950 CE", to = "c. 1150 CE", chronology = "secular" }
+region = "central-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Messico”", url = "https://www.treccani.it/enciclopedia/messico/" }, { cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }]
+notes = "Treccani Messico: c. 950-1150; Mesoamerica: Tula falls in the early 13th century."
+
+[[groups]]
+id = "aztec-empire"
+name = { en = "Aztec Empire", it = "Impero azteco" }
+short = { en = "Aztecs", it = "Aztechi" }
+kind = "empire"
+when = { from = "1428 CE", to = "1521 CE", chronology = "secular" }
+region = "central-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Aztechi”", url = "https://www.treccani.it/enciclopedia/aztechi/" }, { cite = "Treccani, “La conquista dell’America (Storia della civiltà europea)”", url = "https://www.treccani.it/enciclopedia/la-conquista-dell-america_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "1428 alliance with Texcoco and Tlacopán (Treccani Aztechi); city taken 1521."
+
+[[groups]]
+id = "new-spain"
+name = { en = "Viceroyalty of New Spain", it = "Vicereame della Nuova Spagna" }
+short = { en = "New Spain", it = "Nuova Spagna" }
+kind = "other"
+when = { from = { year = "1535 CE", chronology = "secular", alternatives = [{ year = "1529 CE", chronology = "secular", sources = [{ cite = "Treccani, “Nuova Spagna (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/nuova-spagna_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Messico”", url = "https://www.treccani.it/enciclopedia/messico/" }] }] }, to = { year = "1821 CE", chronology = "secular" } }
+region = "central-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "US National Park Service, Coronado National Memorial, “Antonio de Mendoza”", url = "https://www.nps.gov/coro/learn/historyculture/antonio-de-mendoza.htm" }, { cite = "Treccani, “Nuova Spagna (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/nuova-spagna_(Dizionario-di-Storia)/" }]
+notes = "NPS: first viceroy 1535-1550; Treccani says established 1529."
+
+[[groups]]
+id = "mexico"
+name = { en = "Mexico", it = "Messico" }
+kind = "nation"
+when = { from = "1821 CE", chronology = "secular" }
+region = "central-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Messico”", url = "https://www.treccani.it/enciclopedia/messico/" }]
+
+[[groups]]
+id = "chavin-culture-group"
+name = { en = "Chavín culture", it = "Cultura Chavín" }
+short = { en = "Chavín", it = "Chavín" }
+kind = "other"
+when = { from = "c. 900 BCE", to = "c. 200 BCE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }]
+notes = "Treccani Perù dates the Early Horizon, the time of the Chavín style, c. 900-200 BCE."
+
+[[groups]]
+id = "nazca-culture"
+name = { en = "Nazca culture", it = "Cultura Nazca" }
+short = { en = "Nazca", it = "Nazca" }
+kind = "other"
+when = { from = "c. 1 CE", to = "c. 700 CE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Nazca”", url = "https://www.treccani.it/enciclopedia/nazca/" }]
+
+[[groups]]
+id = "moche-culture"
+name = { en = "Moche culture", it = "Cultura Moche" }
+short = { en = "Moche", it = "Moche" }
+kind = "other"
+when = { from = { year = "c. 100 CE", chronology = "secular", alternatives = [{ year = "c. 200 BCE", chronology = "secular", sources = [{ cite = "Treccani, “Mochica”", url = "https://www.treccani.it/enciclopedia/mochica/" }, { cite = "EBSCO Research Starters, “Moche Culture”", url = "https://ebsco.com/research-starters/history/moche-culture" }] }] }, to = { year = "c. 700 CE", chronology = "secular", alternatives = [{ year = "c. 1000 CE", chronology = "secular", sources = [{ cite = "Treccani, “Mochica”", url = "https://www.treccani.it/enciclopedia/mochica/" }] }] } }
+region = "south-america"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "EBSCO Research Starters, “Moche Build the Huaca del Sol and Huaca de la Luna”", url = "https://www.ebsco.com/research-starters/architecture/moche-build-huaca-del-sol-and-huaca-de-la-luna" }, { cite = "EBSCO Research Starters, “Moche Culture”", url = "https://ebsco.com/research-starters/history/moche-culture" }, { cite = "Treccani, “Mochica”", url = "https://www.treccani.it/enciclopedia/mochica/" }]
+notes = "Sources differ widely: EBSCO c. 100-700 (and elsewhere 200/100 BCE-600 CE), Treccani c. 200 BCE-1000 CE."
+
+[[groups]]
+id = "tiwanaku-state"
+name = { en = "Tiwanaku culture", it = "Cultura di Tiahuanaco" }
+short = { en = "Tiwanaku", it = "Tiahuanaco" }
+kind = "other"
+when = { from = "c. 100 CE", to = "c. 1100 CE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Tiahuanaco”", url = "https://www.treccani.it/enciclopedia/tiahuanaco/" }]
+notes = "First centuries CE to 11th century; years derived from that."
+
+[[groups]]
+id = "wari-empire-group"
+name = { en = "Wari Empire", it = "Impero Wari" }
+short = { en = "Wari", it = "Wari" }
+kind = "empire"
+when = { from = "c. 500 CE", to = "c. 900 CE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }]
+notes = "The years are those of the Middle Horizon, in which Treccani places the Wari."
+
+[[groups]]
+id = "chimu-kingdom"
+name = { en = "Chimú kingdom", it = "Regno Chimú" }
+short = { en = "Chimú", it = "Chimú" }
+kind = "kingdom"
+when = { from = "c. 900 CE", to = "c. 1470 CE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }, { cite = "Treccani, “Chimú”", url = "https://www.treccani.it/enciclopedia/chimu/" }]
+
+[[groups]]
+id = "inca-empire"
+name = { en = "Inca Empire", it = "Impero inca" }
+short = { en = "Inca", it = "Inca" }
+kind = "empire"
+when = { from = "1438 CE", to = "1533 CE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Inca”", url = "https://www.treccani.it/enciclopedia/inca/" }, { cite = "Treccani, “La conquista dell’America (Storia della civiltà europea)”", url = "https://www.treccani.it/enciclopedia/la-conquista-dell-america_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "Expansion from 1438; Atahualpa executed and Cuzco entered in 1533."
+
+[[groups]]
+id = "viceroyalty-of-peru"
+name = { en = "Viceroyalty of Peru", it = "Vicereame del Perù" }
+kind = "other"
+when = { from = "1542 CE", to = "1824 CE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }]
+notes = "Established 1542; end taken from the 1824 royalist defeat at Ayacucho."
+
+[[groups]]
+id = "brazil"
+name = { en = "Brazil", it = "Brasile" }
+kind = "nation"
+when = { from = "1822 CE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Brasile”", url = "https://www.treccani.it/enciclopedia/brasile/" }]
+
+[[groups]]
+id = "mississippian-culture"
+name = { en = "Mississippian culture", it = "Cultura del Mississippi" }
+short = { en = "Mississippians", it = "Mississippi" }
+kind = "other"
+when = { from = "c. 700 CE", to = "c. 1400 CE", chronology = "secular" }
+region = "north-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }, { cite = "US National Park Service, “Cahokia Mounds State Historic Site”", url = "https://www.nps.gov/articles/000/cahokia-mounds-state-historic-site-world-heritage-site.htm" }]
+notes = "Treccani: AD 700-1400; NPS: Cahokia c. 1000-1350."
+
+[[groups]]
+id = "united-states-of-america"
+name = { en = "United States of America", it = "Stati Uniti d’America" }
+short = { en = "United States", it = "Stati Uniti" }
+kind = "nation"
+when = { from = "1776 CE", chronology = "secular" }
+region = "north-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US National Archives, “Declaration of Independence”", url = "https://www.archives.gov/milestone-documents/declaration-of-independence" }, { cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+
+[[groups]]
+id = "canada"
+name = { en = "Canada", it = "Canada" }
+kind = "nation"
+when = { from = "1867 CE", chronology = "secular" }
+region = "north-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Canada”", url = "https://www.treccani.it/enciclopedia/canada/" }]
+notes = "Dominion of Canada."

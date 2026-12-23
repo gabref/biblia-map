@@ -1,0 +1,117 @@
+# World history, ancient Europe: peoples, kingdoms and states.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "minoan-civilization"
+name = { en = "Minoan Crete", it = "Creta minoica" }
+short = { en = "Minoans", it = "Minoici" }
+kind = "other"
+when = { from = "c. 1900 BCE", to = "c. 1425 BCE", chronology = "secular" }
+region = "crete"
+place = "knossos"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Alle origini della civiltà greca: minoici e micenei”", url = "https://www.treccani.it/enciclopedia/alle-origini-della-civilta-greca-minoici-e-micenei_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Livius, “Crete”", url = "https://www.livius.org/articles/place/crete/" }]
+notes = "Treccani: 1900-1425 BCE, the palace age. Livius starts Minoan culture much earlier (before the Flood date) and puts Mycenaean domination from about 1500."
+
+[[groups]]
+id = "mycenaean-greece"
+name = { en = "Mycenaean Greece", it = "Grecia micenea" }
+short = { en = "Mycenaeans", it = "Micenei" }
+kind = "other"
+when = { from = { year = "c. 1600 BCE", chronology = "secular", alternatives = [{ year = "c. 1700 BCE", chronology = "secular", notes = "Treccani, Dizionario di Storia." }] }, to = { year = "c. 1200 BCE", chronology = "secular", alternatives = [{ year = "c. 1100 BCE", chronology = "secular", notes = "Treccani, Dizionario di Storia: collapse from the late 13th century, end about 1100." }] } }
+region = "greece"
+place = "mycenae"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Alle origini della civiltà greca: minoici e micenei”", url = "https://www.treccani.it/enciclopedia/alle-origini-della-civilta-greca-minoici-e-micenei_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Treccani, Dizionario di Storia, “Micenea, civiltà”", url = "https://www.treccani.it/enciclopedia/civilta-micenea_(Dizionario-di-Storia)/" }]
+notes = "Treccani (Eco) gives 1600-1200; the Dizionario di Storia 1700-1100, with collapse from the late 13th century."
+
+[[groups]]
+id = "etruscan-cities"
+name = { en = "Etruscan cities", it = "Città etrusche" }
+short = { en = "Etruscans", it = "Etruschi" }
+kind = "nation"
+when = { from = "c. 750 BCE", to = "264 BCE", chronology = "secular" }
+region = "italy"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Etruschi”", url = "https://www.treccani.it/enciclopedia/etruschi_(Dizionario-di-Storia)/" }]
+notes = "Treccani: political rise in the 8th century BCE; the fall of Volsinii in 264 ends Etruscan independence. The culture is older."
+
+[[groups]]
+id = "carthage-state"
+name = { en = "Carthage", it = "Cartagine" }
+kind = "other"
+when = { from = "c. 814 BCE", to = "146 BCE" }
+region = "africa"
+place = "carthage"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Awake!, 8 November 2001, “Carthage: The City That Nearly Toppled Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001806" }, { cite = "Livius, “Carthage”", url = "https://www.livius.org/articles/place/carthage/" }]
+notes = "814 is the traditional founding date; radiocarbon gives the late 9th century."
+
+[[groups]]
+id = "kingdom-of-macedonia"
+name = { en = "Kingdom of Macedonia", it = "Regno di Macedonia" }
+short = { en = "Macedon", it = "Macedonia" }
+kind = "kingdom"
+when = { from = "c. 650 BCE", to = "168 BCE", chronology = "secular" }
+region = "greece"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Macedonia”", url = "https://www.treccani.it/enciclopedia/macedonia/" }]
+notes = "Start derived from “Argead dynasty from the 7th century BCE”; end at Pydna. Overlaps the band of Alexander’s empire."
+
+[[groups]]
+id = "la-tene-celts"
+name = { en = "Celts of the La Tène culture", it = "Celti della cultura di La Tène" }
+short = { en = "Celts", it = "Celti" }
+kind = "other"
+when = { from = "c. 500 BCE", to = "c. 1 BCE", chronology = "secular" }
+region = "central-europe"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Celtiche, popolazioni”", url = "https://www.treccani.it/enciclopedia/popolazioni-celtiche_(Dizionario-di-Storia)/" }]
+notes = "Treccani: La Tène culture 5th to 1st century BCE; the limits vary by region and it lasted longer in Ireland. A culture, not a state."
+
+[[groups]]
+id = "roman-republic"
+name = { en = "Roman Republic", it = "Repubblica romana" }
+short = { en = "Republic", it = "Repubblica" }
+kind = "nation"
+when = { from = "509 BCE", to = "27 BCE", chronology = "secular" }
+region = "italy"
+place = "rome"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Roma”", url = "https://www.treccani.it/enciclopedia/roma/" }, { cite = "Treccani, Enciclopedia Italiana, “Augusto”", url = "https://www.treccani.it/enciclopedia/gaio-giulio-cesare-ottaviano-augusto_(Enciclopedia-Italiana)/" }]
+notes = "509 is the traditional date. 27 BCE: Octavian is named Augustus (where the group roman-empire begins); Treccani “Roma” closes the republic in 29."
+
+[[groups]]
+id = "visigothic-kingdom"
+name = { en = "Visigothic kingdom", it = "Regno dei visigoti" }
+short = { en = "Visigoths", it = "Visigoti" }
+kind = "kingdom"
+when = { from = "418 CE", to = "711 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Visigoti”", url = "https://www.treccani.it/enciclopedia/visigoti/" }]
+notes = "Kingdom of Toulouse from 418, then Spain until 711."
+
+[[groups]]
+id = "vandal-kingdom"
+name = { en = "Vandal kingdom in Africa", it = "Regno dei vandali in Africa" }
+short = { en = "Vandals", it = "Vandali" }
+kind = "kingdom"
+when = { from = "429 CE", to = "533 CE", chronology = "secular" }
+region = "africa"
+place = "carthage"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Vandali”", url = "https://www.treccani.it/enciclopedia/vandali_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Vandali”", url = "https://www.treccani.it/enciclopedia/vandali/" }]
+notes = "From the crossing of 429 (Carthage taken 439) to Gelimer’s defeat in 533; a last revolt in 536."

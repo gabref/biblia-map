@@ -1,0 +1,193 @@
+# Medieval European states.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "byzantine-empire"
+name = { en = "Byzantine Empire", it = "Impero bizantino" }
+short = { en = "Byzantium", it = "Bisanzio" }
+kind = "empire"
+when = { from = { year = "330 CE", chronology = "secular", alternatives = [{ year = "395 CE", chronology = "secular", notes = "Division of the empire between the sons of Theodosius I." }] }, to = "1453 CE", chronology = "secular" }
+region = "asia-minor"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Impero bizantino”", url = "https://www.treccani.it/enciclopedia/impero-bizantino/" }, { cite = "Treccani, “Teodosio I”", url = "https://www.treccani.it/enciclopedia/teodosio-i-imperatore-detto-il-grande/" }]
+notes = "Start taken as the move of the capital to Byzantium (330); the alternative is the division of 395."
+
+[[groups]]
+id = "ostrogothic-kingdom"
+name = { en = "Ostrogothic kingdom in Italy", it = "Regno ostrogoto in Italia" }
+short = { en = "Ostrogoths", it = "Ostrogoti" }
+kind = "kingdom"
+when = { from = "493 CE", to = { year = "553 CE", chronology = "secular", alternatives = [{ year = "552 CE", chronology = "secular", notes = "Defeat of the last Gothic king, Teia." }] }, chronology = "secular" }
+region = "italy"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Teodorico, re degli Ostrogoti (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/teodorico-re-degli-ostrogoti_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Italia”", url = "https://www.treccani.it/enciclopedia/italia/" }, { cite = "Treccani, “Giustiniano e la riconquista dell’Occidente”", url = "https://www.treccani.it/enciclopedia/giustiniano-e-la-riconquista-dell-occidente_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "493 from the Theodoric entry; 553 from the period heading 493-553 of the Italy article; the decisive defeat is 552."
+
+[[groups]]
+id = "lombard-kingdom"
+name = { en = "Lombard kingdom in Italy", it = "Regno longobardo in Italia" }
+short = { en = "Lombards", it = "Longobardi" }
+kind = "kingdom"
+when = { from = { year = "569 CE", chronology = "secular", alternatives = [{ year = "568 CE", chronology = "secular", notes = "The Treccani article on Justinian gives 568 or 569." }] }, to = "774 CE", chronology = "secular" }
+region = "italy"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Longobardi”", url = "https://www.treccani.it/enciclopedia/longobardi/" }, { cite = "Treccani, “Giustiniano e la riconquista dell’Occidente”", url = "https://www.treccani.it/enciclopedia/giustiniano-e-la-riconquista-dell-occidente_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "Start is the invasion of 569."
+
+[[groups]]
+id = "frankish-kingdom"
+name = { en = "Frankish kingdom and Carolingian Empire", it = "Regno dei franchi e impero carolingio" }
+short = { en = "Franks", it = "Franchi" }
+kind = "kingdom"
+when = { from = { year = "482 CE", chronology = "secular", alternatives = [{ year = "481 CE", chronology = "secular", notes = "Treccani, Clodoveo I: year Clovis became king." }] }, to = "887 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Francia (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/francia_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Clodoveo I”", url = "https://www.treccani.it/enciclopedia/clodoveo-i-re-dei-franchi/" }]
+notes = "From Clovis (482) to the deposition of Charles the Fat (887); one band for Merovingians and Carolingians."
+
+[[groups]]
+id = "cordoba-emirate-caliphate"
+name = { en = "Emirate and caliphate of Córdoba", it = "Emirato e califfato di Cordova" }
+short = { en = "Córdoba", it = "Cordova" }
+kind = "dynasty"
+when = { from = { year = "756 CE", chronology = "secular", alternatives = [{ year = "755 CE", chronology = "secular", notes = "Treccani, Omayyadi." }] }, to = "1031 CE", chronology = "secular" }
+place = "cordoba"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Omayyadi”", url = "https://www.treccani.it/enciclopedia/omayyadi/" }, { cite = "Treccani, “Spagna”", url = "https://www.treccani.it/enciclopedia/spagna/" }]
+notes = "Umayyads of Spain."
+
+[[groups]]
+id = "kingdom-of-england"
+name = { en = "Kingdom of England", it = "Regno d’Inghilterra" }
+short = { en = "England", it = "Inghilterra" }
+kind = "kingdom"
+when = { from = "927 CE", to = "1707 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "University of Cambridge, “England’s first king”", url = "https://www.cam.ac.uk/stories/englands-first-king" }, { cite = "royal.uk, “Athelstan (r. 924-939)”", url = "https://www.royal.uk/athelstan-r924-939" }, { cite = "Treccani, “Il Regno Unito”", url = "https://www.treccani.it/enciclopedia/il-regno-unito_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "927: Athelstan takes York and rules all the English; some historians do not count it, as the kingdom broke up after 939. End: Act of Union 1707."
+
+[[groups]]
+id = "kingdom-of-france"
+name = { en = "Kingdom of France", it = "Regno di Francia" }
+short = { en = "France", it = "Francia" }
+kind = "kingdom"
+when = { from = "987 CE", to = "1792 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Francia (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/francia_(Dizionario-di-Storia)/" }]
+notes = "Start taken as Hugh Capet (987); end with the Republic of 1792."
+
+[[groups]]
+id = "holy-roman-empire"
+name = { en = "Holy Roman Empire", it = "Sacro Romano Impero" }
+kind = "empire"
+when = { from = "962 CE", to = "1806 CE", chronology = "secular" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Sacro Romano Impero”", url = "https://www.treccani.it/enciclopedia/sacro-romano-impero/" }]
+notes = "From Otto I to the abdication of Francis II."
+
+[[groups]]
+id = "kievan-rus"
+name = { en = "Kievan Rus’", it = "Rus’ di Kiev" }
+kind = "kingdom"
+when = { from = "c. 878 CE", to = "1240 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Russia di Kiev (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/russia-di-kiev_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Russia”", url = "https://www.treccani.it/enciclopedia/russia/" }]
+notes = "Oleg takes Kiev about 878; the Mongols take it in 1240."
+
+[[groups]]
+id = "kingdom-of-hungary"
+name = { en = "Kingdom of Hungary", it = "Regno d’Ungheria" }
+short = { en = "Hungary", it = "Ungheria" }
+kind = "kingdom"
+when = { from = "1000 CE", to = "1946 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Stefano I il Santo (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/stefano-i-il-santo-primo-re-d-ungheria_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Ungheria”", url = "https://www.treccani.it/enciclopedia/ungheria/" }]
+notes = "Monarchy falls 1918, is restored in form in 1920 under a regent, and the republic is proclaimed in 1946. Divided under Ottoman and Habsburg rule after 1526."
+
+[[groups]]
+id = "kingdom-of-poland"
+name = { en = "Kingdom of Poland", it = "Regno di Polonia" }
+short = { en = "Poland", it = "Polonia" }
+kind = "kingdom"
+when = { from = { year = "1024 CE", chronology = "secular", alternatives = [{ year = "1025 CE", chronology = "secular", notes = "Year usually given for the coronation of Bolesław I; Universalis gives it in its heading." }] }, to = "1795 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Polonia”", url = "https://www.treccani.it/enciclopedia/polonia/" }, { cite = "Encyclopædia Universalis, “Boleslas Ier Chrobry”", url = "https://www.universalis.fr/encyclopedie/boleslas-ier-chrobry-le-vaillant/" }]
+notes = "Royal crown of Bolesław 1024; third partition 1795."
+
+[[groups]]
+id = "republic-of-venice"
+name = { en = "Republic of Venice", it = "Repubblica di Venezia" }
+short = { en = "Venice", it = "Venezia" }
+kind = "nation"
+when = { from = "751 CE", to = "1797 CE", chronology = "secular" }
+region = "italy"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Repubblica di Venezia”", url = "https://www.treccani.it/enciclopedia/repubblica-di-venezia/" }]
+notes = "751: the duchy is left autonomous from Byzantium; 1797 Campoformio."
+
+[[groups]]
+id = "papal-states"
+name = { en = "Papal States", it = "Stato della Chiesa" }
+kind = "nation"
+when = { from = { year = "756 CE", chronology = "secular", alternatives = [{ year = "754 CE", chronology = "secular", notes = "Treccani, Pipino: the first of the two campaigns after which the lands were given." }] }, to = "1870 CE", chronology = "secular" }
+region = "italy"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Pipino il Breve (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/pipino-il-breve_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Stato Pontificio”", url = "https://www.treccani.it/enciclopedia/stato-pontificio/" }]
+notes = "Pippin’s gift of 756 to the annexation of Rome in 1870."
+
+[[groups]]
+id = "grand-duchy-of-moscow"
+name = { en = "Grand Duchy of Moscow", it = "Granducato di Mosca" }
+short = { en = "Moscow", it = "Mosca" }
+kind = "kingdom"
+when = { from = "1328 CE", to = "1547 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Mosca, principato di (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/principato-di-mosca_(Dizionario-di-Storia)/" }]
+notes = "From Ivan Kalita as grand prince to Ivan IV taking the title of tsar."
+
+[[groups]]
+id = "kingdom-of-portugal"
+name = { en = "Kingdom of Portugal", it = "Regno del Portogallo" }
+short = { en = "Portugal", it = "Portogallo" }
+kind = "kingdom"
+when = { from = { year = "1143 CE", chronology = "secular", alternatives = [{ year = "1179 CE", chronology = "secular", notes = "Year Pope Alexander III recognised the royal title." }] }, to = "1910 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Portogallo”", url = "https://www.treccani.it/enciclopedia/portogallo/" }]
+notes = "Alfonso VII recognises Afonso Henriques as king in 1143; republic proclaimed in 1910."
+
+[[groups]]
+id = "spain"
+name = { en = "Spain", it = "Spagna" }
+kind = "nation"
+when = { from = { year = "1479 CE", chronology = "secular", alternatives = [{ year = "1469 CE", chronology = "secular", notes = "Marriage of Isabella and Ferdinand." }] } }
+region = "western-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Spagna”", url = "https://www.treccani.it/enciclopedia/spagna/" }]
+notes = "Union of Castile and Aragon when Ferdinand becomes king of Aragon; at first only a personal union."

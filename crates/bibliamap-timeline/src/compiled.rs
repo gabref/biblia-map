@@ -426,6 +426,8 @@ pub struct Place {
    pub lat: Option<f64>,
    pub lon: Option<f64>,
    pub when: Option<When>,
+   /// First and last year the data tells of it (null = open), for a place of world history without a `when`.
+   pub known: Option<[Option<i32>; 2]>,
    pub ended: Option<PlaceEnded>,
    pub today: Option<PlaceToday>,
    pub importance: Importance,

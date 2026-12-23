@@ -1,0 +1,210 @@
+# World history: kingdoms and states of South and Southeast Asia.
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "maurya-empire"
+name = { en = "Maurya Empire", it = "Impero Maurya" }
+short = { en = "Maurya", it = "Maurya" }
+kind = "empire"
+when = { from = "c. 321 BCE", to = "c. 185 BCE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Maurya”", url = "https://www.livius.org/articles/dynasty/maurya/" }, { cite = "Treccani, Dizionario di Storia, “Maurya”", url = "https://www.treccani.it/enciclopedia/maurya_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "gupta-empire"
+name = { en = "Gupta Empire", it = "Impero Gupta" }
+short = { en = "Gupta", it = "Gupta" }
+kind = "empire"
+when = { from = "320 CE", to = "c. 550 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Gupta”", url = "https://www.treccani.it/enciclopedia/gupta_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "chola-kingdom"
+name = { en = "Chola kingdom", it = "Regno Chola" }
+short = { en = "Chola", it = "Chola" }
+kind = "kingdom"
+when = { from = "871 CE", to = "c. 1250 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Chola”", url = "https://www.treccani.it/enciclopedia/chola_(Dizionario-di-Storia)/" }]
+notes = "Chiefs from the 1st century BCE and a kingdom at Thanjavur from the 8th century; drawn from the consolidation under Aditya (871-907) to the loss of dominance in the 13th century (end year estimated)."
+
+[[groups]]
+id = "delhi-sultanate"
+name = { en = "Delhi Sultanate", it = "Sultanato di Delhi" }
+kind = "kingdom"
+when = { from = "1206 CE", to = "1526 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Delhi, sultanato di”", url = "https://www.treccani.it/enciclopedia/sultanato-di-delhi/" }]
+notes = "A series of dynasties. AFE says 1192-1526; Treccani India 1210 for Iltutmish."
+
+[[groups]]
+id = "vijayanagara-empire"
+name = { en = "Vijayanagara Empire", it = "Impero di Vijayanagara" }
+short = { en = "Vijayanagara", it = "Vijayanagara" }
+kind = "empire"
+when = { from = "1336 CE", to = { year = "1565 CE", alternatives = [{ year = "1646 CE", chronology = "secular", notes = "AFE." }] }, chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Vijayanagar”", url = "https://www.treccani.it/enciclopedia/vijayanagar/" }, { cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "Ends at Talikota 1565 in Treccani; AFE gives 1336-1646 and Treccani India 1336-1653 for the successor state."
+
+[[groups]]
+id = "mughal-empire"
+name = { en = "Mughal Empire", it = "Impero Moghul" }
+short = { en = "Mughals", it = "Moghul" }
+kind = "empire"
+when = { from = "1526 CE", to = "1858 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Mughal, impero”", url = "https://www.treccani.it/enciclopedia/impero-mughal_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+
+[[groups]]
+id = "british-rule-india"
+name = { en = "British rule in India", it = "Dominio britannico in India" }
+short = { en = "British India", it = "India britannica" }
+kind = "other"
+when = { from = { year = "1757 CE", alternatives = [{ year = "1858 CE", chronology = "secular", notes = "AFE, British Raj." }] }, to = "1947 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "From Plassey (East India Company), from 1858 under the Crown; AFE dates the British Raj 1858-1947."
+
+[[groups]]
+id = "republic-of-india"
+name = { en = "Republic of India", it = "Repubblica dell’India" }
+short = { en = "India", it = "India" }
+kind = "nation"
+when = { from = "1950 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }, { cite = "Treccani, Enciclopedia dei ragazzi, “India, storia della”", url = "https://www.treccani.it/enciclopedia/storia-della-india_(Enciclopedia-dei-ragazzi)/" }]
+notes = "Independent from 15 August 1947; republic with the constitution of January 1950."
+
+[[groups]]
+id = "pakistan"
+name = { en = "Pakistan", it = "Pakistan" }
+kind = "nation"
+when = { from = "1947 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Pakistan”", url = "https://www.treccani.it/enciclopedia/pakistan_(Dizionario-di-Storia)/" }, { cite = "Office of the Historian, US Department of State, “India”", url = "https://history.state.gov/countries/india" }]
+
+[[groups]]
+id = "champa-kingdom"
+name = { en = "Champa kingdom", it = "Regno di Champa" }
+short = { en = "Champa", it = "Champa" }
+kind = "kingdom"
+when = { from = "c. 192 CE", to = "1471 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Champa”", url = "https://www.treccani.it/enciclopedia/champa_(Dizionario-di-Storia)/" }, { cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Vietnam”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-vietnam_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Treccani: at its height 3rd-15th century, almost destroyed by Vietnam in 1471; founded c. 190-193. The archaeology entry says the last southern Cham state lasted to the early 19th century."
+
+[[groups]]
+id = "srivijaya"
+name = { en = "Srivijaya", it = "Srivijaya" }
+kind = "kingdom"
+when = { from = "c. 670 CE", to = "c. 1300 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Srivijaya”", url = "https://www.treccani.it/enciclopedia/srivijaya_(Dizionario-di-Storia)/" }, { cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Indonesia”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-indonesia_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Treccani: active 7th-13th century; name gone from the sources by the 14th. The Dizionario gives 1200 for a Javanese conquest, which predates Majapahit."
+
+[[groups]]
+id = "khmer-empire"
+name = { en = "Khmer Empire", it = "Impero khmer" }
+short = { en = "Khmer", it = "Khmer" }
+kind = "empire"
+when = { from = "802 CE", to = "1431 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Cambogia”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-cambogia_(Il-Mondo-dell'Archeologia)/" }]
+notes = "1431: Ayutthaya takes Angkor."
+
+[[groups]]
+id = "pagan-kingdom"
+name = { en = "Pagan kingdom", it = "Regno di Pagan" }
+short = { en = "Pagan", it = "Pagan" }
+kind = "kingdom"
+when = { from = "849 CE", to = "1287 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Pagan”", url = "https://www.treccani.it/enciclopedia/pagan_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Birmania”", url = "https://www.treccani.it/enciclopedia/birmania_(Dizionario-di-Storia)/" }]
+notes = "Dizionario: from 849, empire 1044-1287. Treccani Birmania puts the Mongol destruction about 1285."
+
+[[groups]]
+id = "dai-viet"
+name = { en = "Dai Viet", it = "Dai Viet" }
+kind = "kingdom"
+when = { from = "1010 CE", to = "1802 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }, { cite = "Treccani, “Vietnam”", url = "https://www.treccani.it/enciclopedia/vietnam/" }]
+notes = "Ly dynasty establishes Dai Viet from 1010 (AFE). End derived: the Nguyen unify the country in 1802 and it takes the name Vietnam in the early 19th century. Ming occupation 1407-1427."
+
+[[groups]]
+id = "majapahit"
+name = { en = "Majapahit", it = "Majapahit" }
+kind = "kingdom"
+when = { from = "1293 CE", to = "1528 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Majapahit”", url = "https://www.treccani.it/enciclopedia/majapahit_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "ayutthaya-kingdom"
+name = { en = "Ayutthaya kingdom", it = "Regno di Ayutthaya" }
+short = { en = "Ayutthaya", it = "Ayutthaya" }
+kind = "kingdom"
+when = { from = "1351 CE", to = "1767 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Ayutthaya”", url = "https://www.treccani.it/enciclopedia/ayutthaya/" }]
+notes = "1351 is the traditional foundation."
+
+[[groups]]
+id = "dutch-east-indies"
+name = { en = "Dutch East Indies", it = "Indie orientali olandesi" }
+short = { en = "Dutch Indies", it = "Indie olandesi" }
+kind = "other"
+when = { from = "c. 1800 CE", to = "1949 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Indie olandesi”", url = "https://www.treccani.it/enciclopedia/indie-olandesi_(Enciclopedia-Italiana)/" }, { cite = "Treccani, Dizionario di Storia, “Indonesia”", url = "https://www.treccani.it/enciclopedia/indonesia_(Dizionario-di-Storia)/" }, { cite = "Treccani, Enciclopedia dei ragazzi, “Indonesia, storia della”", url = "https://www.treccani.it/enciclopedia/storia-della-indonesia_(Enciclopedia-dei-ragazzi)/" }]
+notes = "State rule after the Company is wound up 1798-1800; occupied by Japan 1942-45; the Netherlands recognizes independence in 1949."
+
+[[groups]]
+id = "french-indochina"
+name = { en = "French Indochina", it = "Indocina francese" }
+short = { en = "Indochina", it = "Indocina" }
+kind = "other"
+when = { from = "1887 CE", to = "1954 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Vietnam”", url = "https://www.treccani.it/enciclopedia/vietnam/" }, { cite = "Treccani, Dizionario di Storia, “Vietnam”", url = "https://www.treccani.it/enciclopedia/vietnam_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Cambogia”", url = "https://www.treccani.it/enciclopedia/cambogia/" }]
+notes = "French protectorate in Cambodia from 1863; ends with the Geneva agreements."

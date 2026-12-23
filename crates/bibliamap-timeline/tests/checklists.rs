@@ -197,6 +197,37 @@ fn a_bare_id_links_only_to_an_entry_of_the_lists_kind() {
 }
 
 #[test]
+fn world_history_the_bible_does_not_tell_has_a_list_of_its_own() {
+   let output = compile_fixture(&[
+      ("people/kings.toml", PEOPLE),
+      (
+         "events/world/01.toml",
+         "[defaults]\nscope = 'world'\n\n[[events]]\nid = 'babylon-falls'\ntitle = 'Babylon falls'\nwhen = '539 BCE'\nrefs = ['Dan 5:30']\n\n[[events]]\nid = 'confucius-is-born'\ntitle = 'Confucius is born'\nwhen = '551 BCE'\nplace = 'qufu'\n",
+      ),
+      (
+         "groups/world.toml",
+         "[defaults]\nscope = 'world'\n\n[[groups]]\nid = 'zhou'\nname = 'Zhou'\nkind = 'dynasty'\nregion = 'judah'\n",
+      ),
+      (
+         "places/world.toml",
+         "[defaults]\nscope = 'world'\n\n[[places]]\nid = 'qufu'\nname = 'Qufu'\nregion = 'judah'\n",
+      ),
+   ]);
+   let file = json(&output, "checklists.json");
+   let ids = |name: &str| -> Vec<&str> {
+      let list = (file["lists"].as_array().unwrap().iter()).find(|l| l["list"] == name);
+      list.map_or(Vec::new(), |l| {
+         let items = l["items"].as_array().unwrap().iter();
+         items.map(|item| item["id"].as_str().unwrap()).collect()
+      })
+   };
+   assert_eq!(ids("world-history"), ["confucius-is-born", "qufu", "zhou"]);
+   assert!(ids("events").contains(&"babylon-falls"));
+   assert_eq!(ids("groups"), ["kingdom-of-judah"]);
+   assert_eq!(ids("places"), ["jerusalem"]);
+}
+
+#[test]
 fn former_entry_is_redirected() {
    let csv = format!("{HEADER}\nking,King,,,,,,,,old-david");
    let files = [

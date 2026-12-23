@@ -1,0 +1,519 @@
+# World history: China.
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "oracle-bone-writing-in-china"
+title = { en = "The Shang write on oracle bones", it = "Gli Shang scrivono sulle ossa oracolari" }
+when = { year = "c. 1200 BCE", chronology = "secular" }
+place = "anyang"
+groups = ["shang-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators, “Oracle-Bone Inscriptions of the Late Shang Dynasty”", url = "https://afe.easia.columbia.edu/main_pop/ps/ps_china-oracle-bone-general.htm" }, { cite = "Treccani, “Anyang”", url = "https://www.treccani.it/enciclopedia/anyang/" }]
+notes = "Columbia: the surviving inscriptions start with King Wu Ding, so written history begins about 1200 BCE. Anyang was the last Shang capital."
+
+[[events]]
+id = "zhou-overthrow-shang"
+title = { en = "The Zhou overthrow the Shang", it = "I Zhou rovesciano gli Shang" }
+region = "china"
+groups = ["zhou-dynasty", "shang-dynasty"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Columbia dates the Zhou from 1046 BCE; Treccani puts the conquest about 1070 BCE."
+
+[events.when]
+year = "c. 1046 BCE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "c. 1070 BCE"
+chronology = "secular"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
+notes = "Treccani's date for the end of the Shang (the general entry also gives about 1066)."
+
+[[events]]
+id = "birth-of-confucius"
+title = { en = "Confucius is born", it = "Nasce Confucio" }
+when = { year = "c. 551 BCE", chronology = "secular" }
+region = "china"
+groups = ["zhou-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Confucio”", url = "https://www.treccani.it/enciclopedia/confucio/" }, { cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+notes = "Both give about 551 BCE; he died in 479 BCE."
+
+[[events]]
+id = "warring-states-period"
+title = { en = "Rival kingdoms fight in the Warring States period", it = "Regni rivali in guerra: l’età degli Stati combattenti" }
+region = "china"
+groups = ["zhou-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }]
+notes = "Columbia timeline: about 475-221; its key points page says about 480."
+
+[events.when]
+from = "c. 475 BCE"
+to = "221 BCE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "c. 480 BCE"
+chronology = "secular"
+sources = [{ cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }]
+notes = "Start of the period on the Columbia key points page."
+
+[[events]]
+id = "qin-unifies-china"
+title = { en = "Qin unifies China under its first emperor", it = "I Qin unificano la Cina sotto il primo imperatore" }
+when = { year = "221 BCE", chronology = "secular" }
+region = "china"
+groups = ["qin-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Qin”", url = "https://www.treccani.it/enciclopedia/qin_(Dizionario-di-Storia)/" }]
+notes = "Both give 221 BCE."
+
+[[events]]
+id = "first-great-wall-of-china"
+title = { en = "The first emperor joins old walls into the Great Wall", it = "Il primo imperatore unisce le mura nella Grande Muraglia" }
+when = { from = "221 BCE", to = "210 BCE", chronology = "secular" }
+region = "china"
+groups = ["qin-dynasty"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Grande muraglia”", url = "https://www.treccani.it/enciclopedia/grande-muraglia_(Dizionario-di-Storia)/" }]
+notes = "Treccani: most of the wall built under Qin Shi Huangdi, 221-210 BCE; the Ming did the last works."
+
+[[events]]
+id = "terracotta-army-made"
+title = { en = "The first emperor’s tomb and clay army are made", it = "Nasce il mausoleo di Qin con l’esercito di terracotta" }
+when = { from = "246 BCE", to = "210 BCE", chronology = "secular" }
+place = "chang-an"
+groups = ["qin-dynasty"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
+notes = "Treccani: the whole funerary complex, clay army included, was begun in 246 BCE and unfinished at the emperor’s death in 210; the years for the army are derived from that. Found in 1974 near Xi’an."
+
+[[events]]
+id = "han-dynasty-takes-power"
+title = { en = "The Han dynasty takes power", it = "La dinastia Han prende il potere" }
+region = "china"
+groups = ["han-dynasty"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Asia for Educators, “The Han Empire and the Roman Empire”, viewing guide", url = "https://video.afe.easia.columbia.edu/teaching-guides/the-han-empire-and-the-roman-empire-in-comparative-perspective-viewing-guide/" }, { cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }]
+notes = "206 BCE on the Columbia timeline; other Columbia pages give 202 BCE for Liu Bang’s founding."
+
+[events.when]
+year = "206 BCE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "202 BCE"
+chronology = "secular"
+sources = [{ cite = "Asia for Educators, “The Han Empire and the Roman Empire”, viewing guide", url = "https://video.afe.easia.columbia.edu/teaching-guides/the-han-empire-and-the-roman-empire-in-comparative-perspective-viewing-guide/" }, { cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }]
+notes = "Year Liu Bang founds the empire after the civil war."
+
+[[events]]
+id = "zhang-qian-silk-road"
+title = { en = "Zhang Qian’s mission west opens the way of the Silk Road", it = "La missione di Zhang Qian apre la Via della seta" }
+when = { from = "138 BCE", to = "126 BCE", chronology = "secular" }
+region = "china"
+groups = ["han-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "D. Bodde, “China’s Gifts to the West” (Asia for Educators)", url = "https://afe.easia.columbia.edu/chinawh/web/s10/gifts.pdf" }, { cite = "Asia for Educators, “The Han Empire and the Roman Empire”, viewing guide", url = "https://video.afe.easia.columbia.edu/teaching-guides/the-han-empire-and-the-roman-empire-in-comparative-perspective-viewing-guide/" }]
+notes = "Bodde: Zhang Qian left in 138 and returned in 126 BCE; the trade route followed."
+
+[[events]]
+id = "buddhism-reaches-china"
+title = { en = "Buddhism reaches China", it = "Il buddhismo arriva in Cina" }
+when = { between = ["1 CE", "100 CE"], chronology = "secular" }
+region = "china"
+groups = ["han-dynasty"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }, { cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }]
+notes = "Treccani: from the 1st century CE (Baima monastery, 68). Columbia also mentions spread in 220-589."
+
+[[events]]
+id = "paper-invented-in-china"
+title = { en = "Paper is made in China by a new process", it = "In Cina si fabbrica la carta con un nuovo metodo" }
+when = { year = "c. 105 CE" }
+region = "china"
+groups = ["han-dynasty"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 November 1985, “Paper—That Versatile Product!”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101985808" }, { cite = "D. Bodde, “China’s Gifts to the West” (Asia for Educators)", url = "https://afe.easia.columbia.edu/chinawh/web/s10/gifts.pdf" }]
+notes = "Awake! and Bodde both give about 105 CE (Cai Lun). Some hold paper existed earlier."
+
+[[events]]
+id = "end-of-han-dynasty"
+title = { en = "The Han dynasty ends and China splits in three", it = "Finisce la dinastia Han e la Cina si divide in tre" }
+when = { year = "220 CE", chronology = "secular" }
+region = "china"
+groups = ["han-dynasty", "three-kingdoms-china"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Asia for Educators, “The Han Empire and the Roman Empire”, viewing guide", url = "https://video.afe.easia.columbia.edu/teaching-guides/the-han-empire-and-the-roman-empire-in-comparative-perspective-viewing-guide/" }]
+notes = "Last Han emperor abdicates in 220; Three Kingdoms follow."
+
+[[events]]
+id = "sui-reunify-china"
+title = { en = "The Sui reunite China", it = "I Sui riunificano la Cina" }
+region = "china"
+groups = ["sui-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Yang Jian”", url = "https://www.treccani.it/enciclopedia/yang-jian_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }]
+notes = "Treccani: Sui from 581, China reunited in 589. Columbia key points date the reunification to 581."
+
+[events.when]
+year = "589 CE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "581 CE"
+chronology = "secular"
+sources = [{ cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }]
+notes = "Start of the Sui, which Columbia gives as the reunification."
+
+[[events]]
+id = "grand-canal-completed"
+title = { en = "The Sui complete the first Grand Canal", it = "I Sui completano il primo Canale imperiale" }
+when = { year = "605 CE", chronology = "secular" }
+region = "china"
+groups = ["sui-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Asia for Educators, “China’s arteries” (Grand Canal)", url = "https://afe.easia.columbia.edu/china/geog/arteries.htm" }]
+notes = "Columbia: original canal completed in 605 by linking older sections."
+
+[[events]]
+id = "xian-christian-stele"
+title = { en = "A stele records the Christians of the East in China", it = "Una stele ricorda i cristiani d’Oriente in Cina" }
+when = { year = "781 CE", chronology = "secular" }
+place = "chang-an"
+groups = ["tang-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Fordham Internet History Sourcebooks, “The Nestorian Tablet”, 781", url = "https://sourcebooks.fordham.edu/eastasia/781nestorian.asp" }]
+notes = "The stele was set up in 781; its text dates the arrival of the first missionary to 635."
+
+[[events]]
+id = "tang-takes-power"
+title = { en = "Li Yuan founds the Tang dynasty", it = "Li Yuan fonda la dinastia Tang" }
+when = { year = "618 CE", chronology = "secular" }
+region = "china"
+groups = ["tang-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Silk Road Seattle (University of Washington), Tang essay", url = "https://depts.washington.edu/silkroad/exhibit/tang/essay1.html" }, { cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
+notes = "Li Yuan proclaims himself emperor in 618."
+
+[[events]]
+id = "an-lushan-rebellion"
+title = { en = "An Lushan rebels against the Tang", it = "An Lushan si ribella ai Tang" }
+when = { from = "755 CE", to = "763 CE", chronology = "secular" }
+region = "china"
+groups = ["tang-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Silk Road Seattle (University of Washington), Tang essay", url = "https://depts.washington.edu/silkroad/exhibit/tang/essay1.html" }]
+notes = "Silk Road Seattle: 755-763; the empire never fully recovered."
+
+[[events]]
+id = "diamond-sutra-printed"
+title = { en = "The Diamond Sutra, oldest dated printed book, is made", it = "Si stampa il Sutra del diamante, il più antico datato" }
+when = { year = "868 CE", chronology = "secular" }
+region = "china"
+groups = ["tang-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "D. Bodde, “China’s Gifts to the West” (Asia for Educators)", url = "https://afe.easia.columbia.edu/chinawh/web/s10/gifts.pdf" }]
+notes = "Bodde: the oldest surviving printed book, a Buddhist text dated 868, found in a cave in northwest China."
+
+[[events]]
+id = "gunpowder-formula-recorded"
+title = { en = "A Song military manual records a gunpowder formula", it = "Un testo militare Song dà la formula della polvere da sparo" }
+when = { year = "1044 CE", chronology = "secular" }
+region = "china"
+groups = ["song-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Asia for Educators, “Gunpowder” (Song Dynasty China)", url = "https://afe.easia.columbia.edu/songdynasty-module/tech-gunpowder.html" }]
+notes = "Wujing zongyao, 1044. Earlier, less developed formulas are reported but were not checked."
+
+[[events]]
+id = "movable-type-invented-in-china"
+title = { en = "Bi Sheng makes movable type from baked clay", it = "Bi Sheng crea caratteri mobili in terracotta" }
+when = { between = ["1041 CE", "1049 CE"], chronology = "secular" }
+region = "china"
+groups = ["song-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "D. Bodde, “China’s Gifts to the West” (Asia for Educators)", url = "https://afe.easia.columbia.edu/chinawh/web/s10/gifts.pdf" }]
+notes = "Bodde: between 1041 and 1049."
+
+[[events]]
+id = "jurchen-take-kaifeng"
+title = { en = "The Jurchen take Kaifeng; the Song move south", it = "Gli jurchen prendono Kaifeng; i Song vanno a sud" }
+place = "kaifeng"
+groups = ["song-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Silk Road Seattle (University of Washington), Song essay", url = "https://depts.washington.edu/silkroad/exhibit/song/essay.html" }, { cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Columbia and Silk Road Seattle: 1127. Treccani Dizionario di Storia: 1126."
+
+[events.when]
+year = "1127 CE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "1126 CE"
+chronology = "secular"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Year Treccani gives for the loss of the capital."
+
+[[events]]
+id = "kublai-founds-yuan"
+title = { en = "Kublai Khan founds the Yuan dynasty", it = "Kublai Khan fonda la dinastia Yuan" }
+place = "beijing"
+groups = ["yuan-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Yuan”", url = "https://www.treccani.it/enciclopedia/yuan_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+notes = "1271 is the proclamation; Columbia dates the dynasty from 1279, when the last Song fell."
+
+[events.when]
+year = "1271 CE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "1279 CE"
+chronology = "secular"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Asia for Educators, key points 1000-1450 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_1000-1450ce.htm" }]
+notes = "Start of Yuan rule over all China."
+
+[[events]]
+id = "marco-polo-in-china"
+title = { en = "Marco Polo stays in China", it = "Marco Polo soggiorna in Cina" }
+when = { from = "c. 1275 CE", to = "c. 1291 CE", chronology = "secular" }
+region = "china"
+groups = ["yuan-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Asia for Educators, key points 1000-1450 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_1000-1450ce.htm" }, { cite = "D. Bodde, “China’s Gifts to the West” (Asia for Educators)", url = "https://afe.easia.columbia.edu/chinawh/web/s10/gifts.pdf" }]
+notes = "Columbia: roughly 1275-1291."
+
+[[events]]
+id = "ming-dynasty-founded"
+title = { en = "Zhu Yuanzhang founds the Ming dynasty", it = "Zhu Yuanzhang fonda la dinastia Ming" }
+when = { year = "1368 CE", chronology = "secular" }
+region = "china"
+groups = ["ming-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Silk Road Seattle (University of Washington), Ming essay", url = "https://depts.washington.edu/silkroad/exhibit/ming/essay.html" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Both give 1368."
+
+[[events]]
+id = "zheng-he-voyages"
+title = { en = "Zheng He leads Ming fleets across the Indian Ocean", it = "Zheng He guida le flotte Ming nell’Oceano Indiano" }
+when = { from = "1405 CE", to = "1433 CE", chronology = "secular" }
+region = "china"
+groups = ["ming-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Zheng He”", url = "https://www.treccani.it/enciclopedia/zheng-he_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators, key points 1000-1450 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_1000-1450ce.htm" }]
+notes = "Seven voyages."
+
+[[events]]
+id = "forbidden-city-completed"
+title = { en = "The Forbidden City is completed in Beijing", it = "A Pechino si completa la Città proibita" }
+when = { year = "1420 CE", chronology = "secular" }
+place = "beijing"
+groups = ["ming-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Palace Museum, “About the Palace Museum”", url = "https://intl.dpm.org.cn/about_us/126.html" }]
+notes = "Palace Museum: built 1406-1420. The court moved from Nanjing in 1421."
+
+[[events]]
+id = "matteo-ricci-in-china"
+title = { en = "The Jesuit Matteo Ricci works in China", it = "Il gesuita Matteo Ricci opera in Cina" }
+when = { from = "1582 CE", to = "1610 CE", chronology = "secular" }
+region = "china"
+groups = ["ming-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Matteo Ricci”", url = "https://www.treccani.it/enciclopedia/matteo-ricci/" }]
+notes = "Macao 1582, Beijing 1601, death 1610."
+
+[[events]]
+id = "qing-take-beijing"
+title = { en = "The Manchus take Beijing; Qing rule begins", it = "I manciù prendono Pechino: inizia il dominio Qing" }
+when = { year = "1644 CE", chronology = "secular" }
+place = "beijing"
+groups = ["qing-dynasty", "ming-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+notes = "Li Zicheng takes Beijing, then the Manchus; Qing dynasty from 1644."
+
+[[events]]
+id = "morrison-chinese-bible"
+title = { en = "Robert Morrison publishes the Bible in Chinese", it = "Robert Morrison pubblica la Bibbia in cinese" }
+when = { year = "1823 CE", chronology = "secular" }
+region = "china"
+groups = ["qing-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Robert Morrison”", url = "https://www.treccani.it/enciclopedia/robert-morrison_(Enciclopedia-Italiana)/" }, { cite = "The Watchtower, 1 June 2009, “They Loved the Word of God”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009402" }]
+notes = "Treccani: published 1823. The Watchtower says the translation was finished on 25 November 1819."
+
+[[events]]
+id = "first-opium-war"
+title = { en = "Britain defeats China in the First Opium War", it = "La Gran Bretagna vince la prima guerra dell’oppio" }
+when = { from = "1839 CE", to = "1842 CE", chronology = "secular" }
+region = "china"
+groups = ["qing-dynasty"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
+notes = "1839-42, ending with the Treaty of Nanjing."
+
+[[events]]
+id = "taiping-rebellion"
+title = { en = "The Taiping rebellion shakes southern and central China", it = "La rivolta dei Taiping sconvolge la Cina" }
+place = "nanjing"
+groups = ["qing-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Taiping, rivolta dei”", url = "https://www.treccani.it/enciclopedia/rivolta-dei-taiping_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Dedicated entry: 1851 to about 1864; the Dizionario di Storia Cina entry gives 1849-64."
+
+[events.when]
+from = "1851 CE"
+to = "c. 1864 CE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "1849 CE"
+chronology = "secular"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Start year in the Cina entry."
+
+[[events]]
+id = "boxer-rising"
+title = { en = "Foreign powers end the Boxer siege in Beijing", it = "Le potenze straniere liberano le legazioni dai Boxer" }
+when = { year = "1900 CE", chronology = "secular" }
+place = "beijing"
+groups = ["qing-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Boxers”", url = "https://www.treccani.it/enciclopedia/boxers_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "The legations were besieged from 11 June to 16 August 1900; an international expedition intervened in August. The rising itself began in 1898."
+
+[[events]]
+id = "chinese-revolution-ends-empire"
+title = { en = "Revolution ends the empire; China becomes a republic", it = "La rivoluzione abbatte l’impero: nasce la repubblica" }
+when = { from = "1911 CE", to = "1912 CE", chronology = "secular" }
+place = "wuhan"
+groups = ["qing-dynasty", "republic-of-china"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Office of the Historian (US Department of State), “The Chinese Revolution of 1911”", url = "https://history.state.gov/milestones/1899-1913/chinese-rev" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Rising at Wuchang in October 1911; the emperor abdicates in February 1912."
+
+[[events]]
+id = "second-sino-japanese-war"
+title = { en = "China and Japan are at war", it = "Guerra tra Cina e Giappone" }
+when = { from = "1937 CE", to = "1945 CE", chronology = "secular" }
+region = "china"
+groups = ["republic-of-china"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+notes = "War from 1937 to the Japanese surrender in 1945."
+
+[[events]]
+id = "peoples-republic-proclaimed"
+title = { en = "Mao proclaims the People’s Republic of China", it = "Mao proclama la Repubblica popolare cinese" }
+when = { year = "1949 CE", chronology = "secular", label = { en = "1 October", it = "1º ottobre" } }
+place = "beijing"
+groups = ["peoples-republic-of-china", "republic-of-china"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Office of the Historian (US Department of State), “China”", url = "https://history.state.gov/countries/china" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "1 October 1949; the Republic of China government moves to Taiwan."
+
+[[events]]
+id = "great-chinese-famine"
+title = { en = "Famine follows the Great Leap Forward", it = "Una grande carestia segue il Grande balzo in avanti" }
+when = { from = "1958 CE", to = "1962 CE", chronology = "secular" }
+region = "china"
+groups = ["peoples-republic-of-china"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Our World in Data, “Famines”", url = "https://ourworldindata.org/famines" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Our World in Data: 1958-1962; death estimates vary widely (tens of millions)."
+
+[[events]]
+id = "chinese-cultural-revolution"
+title = { en = "Mao launches the Cultural Revolution", it = "Mao avvia la Rivoluzione culturale" }
+region = "china"
+groups = ["peoples-republic-of-china"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Rivoluzione culturale”", url = "https://www.treccani.it/enciclopedia/rivoluzione-culturale_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Treccani: 1966-1976; the active phase formally ends with the party congress of April 1969. The Cina entry has autumn 1965 to 1969."
+
+[events.when]
+from = "1966 CE"
+to = "1976 CE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "1969 CE"
+chronology = "secular"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "End of the active phase, at the ninth party congress."
+
+[[events]]
+id = "chinese-economic-reforms"
+title = { en = "China begins its market reforms", it = "La Cina avvia le riforme economiche" }
+when = { year = "1978 CE", chronology = "secular" }
+region = "china"
+groups = ["peoples-republic-of-china"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+notes = "Party plenum of 1978."
+
+[[events]]
+id = "tiananmen-protests"
+title = { en = "The army ends the Tiananmen Square protests", it = "L’esercito pone fine alle proteste di Tiananmen" }
+when = { year = "1989 CE", chronology = "secular", label = { en = "June", it = "giugno" } }
+place = "beijing"
+groups = ["peoples-republic-of-china"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
+notes = "Protests April-June; the army moves in on 3 June."
+
+[[events]]
+id = "covid-19-first-reported-in-wuhan"
+title = { en = "First COVID-19 cases are reported in Wuhan", it = "A Wuhan sono segnalati i primi casi di COVID-19" }
+when = { year = "2019 CE", chronology = "secular", label = { en = "31 December", it = "31 dicembre" } }
+place = "wuhan"
+groups = ["peoples-republic-of-china"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "World Health Organization, “WHO Timeline - COVID-19”", url = "https://www.who.int/news/item/27-04-2020-who-timeline---covid-19" }]
+notes = "31 December 2019: Wuhan health commission reports a cluster of pneumonia cases."

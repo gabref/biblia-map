@@ -12,7 +12,8 @@ change the source data until the owner applies an export.
 The authored lists are in [`data/checklists/*.csv`](../../data/checklists/). The timeline compiler
 keeps those rows in order. It adds a row for each person, place, event, prophecy, fulfilment,
 region, territory, journey, group, lineage or article not already linked in a CSV. Generated
-rows are ordered by ID after the CSV rows in their list. Prayers are a CSV list. Chapters can
+rows are ordered by ID after the CSV rows in their list. The events, states and places of world history
+that the Bible does not tell are a list of their own, **World history**. Prayers are a CSV list. Chapters can
 be linked from a CSV, but the compiler does not generate rows for them.
 
 The result is [`frontend/public/generated/timeline/checklists.json`](../../frontend/public/generated/timeline/checklists.json).
@@ -37,7 +38,7 @@ the list's kind: the town Debir in the places list does not stand for the man De
 `#entry`). The card lists the sources by what they back: the entry itself, its dates, each period
 of a life, the parents and the other ties. A journey shows its own under **Sources** in the Map, a
 line of descent in its card beside the Family tree. An entry without any source shows the verses that
-name it; 17 regions have neither and say “No source recorded.”
+name it; 35 regions have neither and say “No source recorded.”
 
 ## Apply ticks to the data
 

@@ -1,0 +1,104 @@
+# Places for the European events from 1500 (batch modern-europe).
+
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "wittenberg"
+name = { en = "Wittenberg", it = "Wittenberg" }
+region = "central-europe"
+lat = 51.87
+lon = 12.65
+today = { name = { en = "Wittenberg", it = "Wittenberg" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Wittenberg”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]
+
+[[places]]
+id = "worms"
+name = { en = "Worms", it = "Worms" }
+region = "central-europe"
+lat = 49.63
+lon = 8.37
+today = { name = { en = "Worms", it = "Worms" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Worms, Germany”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]
+
+[[places]]
+id = "geneva"
+name = { en = "Geneva", it = "Ginevra" }
+region = "central-europe"
+lat = 46.20
+lon = 6.15
+today = { name = { en = "Geneva", it = "Ginevra" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Geneva”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]
+
+[[places]]
+id = "berlin"
+name = { en = "Berlin", it = "Berlino" }
+region = "central-europe"
+lat = 52.52
+lon = 13.41
+today = { name = { en = "Berlin", it = "Berlino" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Berlin”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]
+
+[[places]]
+id = "trento"
+name = { en = "Trent", it = "Trento" }
+region = "italy"
+lat = 46.07
+lon = 11.12
+today = { name = { en = "Trent", it = "Trento" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Trento”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]
+
+[[places]]
+id = "london"
+name = { en = "London", it = "Londra" }
+region = "western-europe"
+lat = 51.51
+lon = -0.13
+today = { name = { en = "London", it = "Londra" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “London”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]
+
+[[places]]
+id = "paris"
+name = { en = "Paris", it = "Parigi" }
+region = "western-europe"
+lat = 48.86
+lon = 2.35
+today = { name = { en = "Paris", it = "Parigi" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Paris”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]
+
+[[places]]
+id = "versailles"
+name = { en = "Versailles", it = "Versailles" }
+region = "western-europe"
+lat = 48.81
+lon = 2.14
+today = { name = { en = "Versailles", it = "Versailles" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Versailles, Yvelines”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]
+
+[[places]]
+id = "saint-petersburg"
+name = { en = "Saint Petersburg", it = "San Pietroburgo" }
+region = "eastern-europe"
+lat = 59.94
+lon = 30.31
+today = { name = { en = "Saint Petersburg", it = "San Pietroburgo" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Saint Petersburg”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Wittenberg%7CGeneva%7CTrento%7CLondon%7CParis%7CSaint+Petersburg%7CMoscow%7CBerlin%7CVienna%7CWorms,+Germany%7CVersailles,+Yvelines" }]

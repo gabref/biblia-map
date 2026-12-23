@@ -1,0 +1,714 @@
+# World history, the Americas: North America, Mexico and the Caribbean, South America.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "poverty-point-mounds"
+title = { en = "Mound builders raise Poverty Point in Louisiana", it = "In Louisiana si costruiscono i tumuli di Poverty Point" }
+when = { from = "c. 1650 BCE", to = "c. 700 BCE", chronology = "secular" }
+region = "north-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "US National Park Service, “Louisiana: Poverty Point National Monument”", url = "https://www.nps.gov/articles/povertypoint.htm" }, { cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }]
+notes = "NPS: built c. 1650-700 BC. Treccani: development begins c. 1700-1400 BC."
+
+[[events]]
+id = "maize-grown-in-north-american-southwest"
+title = { en = "Maize is grown in the North American Southwest", it = "Si coltiva il mais nel Sud-ovest nordamericano" }
+when = { year = "c. 1450 BCE", chronology = "secular" }
+region = "north-america"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Treccani: maize cultivated from about 1450 BC. Other studies (seen only in search) say c. 2000 BC."
+
+[[events]]
+id = "hopewell-earthworks"
+title = { en = "The Hopewell culture builds great earthworks", it = "La cultura Hopewell innalza grandi terrapieni" }
+when = { from = "1 CE", to = "400 CE", chronology = "secular" }
+region = "north-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US National Park Service, Hopewell Culture, “History & Culture”", url = "https://www.nps.gov/hocu/learn/historyculture/index.htm" }]
+notes = "NPS: flourished 1-400 CE."
+
+[[events]]
+id = "mesa-verde-cliff-dwellings"
+title = { en = "Pueblo ancestors build cliff dwellings at Mesa Verde", it = "I pueblo antichi costruiscono case nella roccia a Mesa Verde" }
+when = { from = "c. 1190 CE", to = "c. 1280 CE", chronology = "secular" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US National Park Service, “Mesa Verde”", url = "https://www.nps.gov/articles/mesaverde.htm" }]
+notes = "NPS: most cliff dwellings built late 1190s to late 1270s; region nearly empty by 1300."
+
+[[events]]
+id = "cahokia-flourishes"
+title = { en = "Cahokia is a great city on the Mississippi", it = "Cahokia è una grande città sul Mississippi" }
+when = { from = "c. 1000 CE", to = "c. 1350 CE", chronology = "secular" }
+place = "cahokia"
+region = "north-america"
+groups = ["mississippian-culture"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "US National Park Service, “Cahokia Mounds State Historic Site”", url = "https://www.nps.gov/articles/000/cahokia-mounds-state-historic-site-world-heritage-site.htm" }, { cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }, { cite = "Cahokia Mounds Museum Society, home page", url = "https://cahokiamounds.org/" }]
+notes = "NPS: flourished c. 1000-1350; Treccani: peak c. 1050-1250; museum society: peak c. 1100."
+
+[[events]]
+id = "norse-reach-newfoundland"
+title = { en = "Norse seafarers settle briefly in Newfoundland", it = "I norreni si stabiliscono per poco a Terranova" }
+when = { year = "c. 1000 CE", chronology = "secular" }
+place = "l-anse-aux-meadows"
+region = "north-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Parks Canada, L’Anse aux Meadows, “Culture and history”", url = "https://parks.canada.ca/lhn-nhs/nl/meadows/culture" }, { cite = "Treccani, “Canada”", url = "https://www.treccani.it/enciclopedia/canada/" }]
+notes = "Parks Canada: 11th century, style of just before and after 1000. Treccani: 11th century, short-lived settlements."
+
+[[events]]
+id = "cabot-reaches-north-america"
+title = { en = "John Cabot reaches the coast of Canada", it = "Giovanni Caboto raggiunge le coste del Canada" }
+when = { year = "1497 CE", chronology = "secular" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Canada”", url = "https://www.treccani.it/enciclopedia/canada/" }]
+notes = "Treccani: John and Sebastian Cabot land near Cape Breton for England."
+
+[[events]]
+id = "jamestown-founded"
+title = { en = "English settlers found Jamestown", it = "Coloni inglesi fondano Jamestown" }
+when = { year = "1607 CE", chronology = "secular" }
+place = "jamestown"
+region = "north-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+notes = "Treccani: Virginia colony, 1607."
+
+[[events]]
+id = "quebec-city-founded"
+title = { en = "Champlain founds Quebec", it = "Champlain fonda Québec" }
+when = { year = "1608 CE", chronology = "secular" }
+place = "quebec-city"
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Canada”", url = "https://www.treccani.it/enciclopedia/canada/" }]
+notes = "Capital of New France."
+
+[[events]]
+id = "mayflower-founds-plymouth"
+title = { en = "The Mayflower brings settlers to Plymouth", it = "La Mayflower porta i coloni a Plymouth" }
+when = { year = "1620 CE", chronology = "secular" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+notes = "Treccani: about a hundred settlers, Cape Cod, Plymouth."
+
+[[events]]
+id = "new-amsterdam-founded"
+title = { en = "The Dutch found New Amsterdam on Manhattan", it = "Gli olandesi fondano Nuova Amsterdam a Manhattan" }
+when = { year = "1626 CE", chronology = "secular" }
+place = "new-york-city"
+region = "north-america"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “New York”", url = "https://www.treccani.it/enciclopedia/new-york/" }]
+notes = "Treccani New York: Manhattan bought 1626. Other Treccani entries (search only) give 1624 or 1625. English take it in 1664."
+
+[[events]]
+id = "eliot-bible-massachusett"
+title = { en = "John Eliot’s Massachusett Bible is printed", it = "Si stampa la Bibbia di John Eliot in massachusett" }
+when = { year = "1663 CE" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Awake! (1999), “Native Americans and the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999327" }]
+notes = "First complete Bible in a North American Indian language."
+
+[[events]]
+id = "treaty-of-paris-ends-seven-years-war"
+title = { en = "France cedes Canada after the Seven Years’ War", it = "Dopo la guerra dei Sette anni la Francia cede il Canada" }
+when = { year = "1763 CE", chronology = "secular" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Canada”", url = "https://www.treccani.it/enciclopedia/canada/" }, { cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+notes = "Treaty of Paris."
+
+[[events]]
+id = "us-declaration-of-independence"
+title = { en = "The thirteen colonies declare independence", it = "Le tredici colonie dichiarano l’indipendenza" }
+when = { year = "1776 CE", chronology = "secular", label = { en = "4 July", it = "4 luglio" } }
+place = "philadelphia"
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US National Archives, “Declaration of Independence”", url = "https://www.archives.gov/milestone-documents/declaration-of-independence" }, { cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }, { cite = "US National Archives, “The Declaration of Independence: A History”", url = "https://www.archives.gov/founding-docs/declaration-history" }]
+
+[[events]]
+id = "us-constitution-signed"
+title = { en = "The United States Constitution is signed", it = "Viene firmata la Costituzione degli Stati Uniti" }
+when = { year = "1787 CE", chronology = "secular", label = { en = "17 September", it = "17 settembre" } }
+place = "philadelphia"
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US National Archives, “Constitution of the United States”", url = "https://www.archives.gov/milestone-documents/constitution" }, { cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+notes = "Drafted in Philadelphia."
+
+[[events]]
+id = "louisiana-purchase"
+title = { en = "The United States buys Louisiana from France", it = "Gli Stati Uniti comprano la Louisiana dalla Francia" }
+when = { year = "1803 CE", chronology = "secular" }
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Department of State, Office of the Historian, “Louisiana Purchase, 1803”", url = "https://history.state.gov/milestones/1801-1829/louisiana-purchase" }]
+notes = "Bought for 15 million dollars."
+
+[[events]]
+id = "monroe-doctrine"
+title = { en = "Monroe warns Europe against new colonies in America", it = "Monroe si oppone a nuove colonie europee in America" }
+when = { year = "1823 CE", chronology = "secular", label = { en = "2 December", it = "2 dicembre" } }
+region = ["north-america", "south-america"]
+groups = ["united-states-of-america"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Department of State, Office of the Historian, “Monroe Doctrine, 1823”", url = "https://history.state.gov/milestones/1801-1829/monroe" }]
+notes = "Monroe Doctrine, address to Congress."
+
+[[events]]
+id = "mexican-american-war"
+title = { en = "War between the United States and Mexico", it = "Guerra tra Stati Uniti e Messico" }
+when = { from = "1846 CE", to = "1848 CE", chronology = "secular" }
+region = ["north-america", "central-america"]
+groups = ["united-states-of-america", "mexico"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US National Archives, “Treaty of Guadalupe Hidalgo”", url = "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo" }]
+notes = "The 1848 treaty moves about half of Mexico’s territory to the United States."
+
+[[events]]
+id = "california-gold-rush"
+title = { en = "Gold found in California starts a gold rush", it = "L’oro scoperto in California scatena la corsa all’oro" }
+when = { year = "1848 CE", chronology = "secular" }
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US National Park Service, Death Valley, “The Lost ’49ers”", url = "https://www.nps.gov/deva/learn/historyculture/the-lost-49ers.htm" }]
+
+[[events]]
+id = "american-civil-war"
+title = { en = "Civil war in the United States; slavery is abolished", it = "Guerra civile negli Stati Uniti; abolita la schiavitù" }
+when = { from = "1861 CE", to = "1865 CE", chronology = "secular" }
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }, { cite = "US National Archives, “13th Amendment”", url = "https://www.archives.gov/milestone-documents/13th-amendment" }]
+notes = "War 1861-1865; the 13th Amendment takes effect on 6 December 1865."
+
+[[events]]
+id = "first-transcontinental-railroad"
+title = { en = "The first railway across the United States is completed", it = "Completata la prima ferrovia attraverso gli Stati Uniti" }
+when = { year = "1869 CE", chronology = "secular", label = { en = "10 May", it = "10 maggio" } }
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US National Park Service, “The Last Spike: History at a Glance”", url = "https://www.nps.gov/gosp/learn/historyculture/the-last-spike-history-at-a-glance.htm" }]
+
+[[events]]
+id = "bell-patents-telephone"
+title = { en = "Bell applies for a telephone patent", it = "Bell chiede il brevetto del telefono" }
+when = { year = "1876 CE", chronology = "secular" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Bell, Alexander Graham”", url = "https://www.treccani.it/enciclopedia/alexander-graham-bell/" }]
+notes = "Application 6 February 1876. Priority of Antonio Meucci is disputed."
+
+[[events]]
+id = "wall-street-crash"
+title = { en = "The Wall Street crash opens the Great Depression", it = "Il crollo di Wall Street apre la Grande depressione" }
+when = { year = "1929 CE", chronology = "secular" }
+place = "new-york-city"
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }, { cite = "Treccani, “Grande depressione (Dizionario di Economia e Finanza)”", url = "https://www.treccani.it/enciclopedia/grande-depressione_(Dizionario-di-Economia-e-Finanza)/" }]
+
+[[events]]
+id = "trinity-atomic-test"
+title = { en = "The first atomic bomb is tested in New Mexico", it = "In Nuovo Messico si prova la prima bomba atomica" }
+when = { year = "1945 CE", chronology = "secular", label = { en = "16 July", it = "16 luglio" } }
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US National Park Service, “Trinity Site”", url = "https://www.nps.gov/places/000/trinity-site.htm" }]
+
+[[events]]
+id = "united-nations-founded"
+title = { en = "The United Nations is founded", it = "Nasce l’Organizzazione delle Nazioni Unite" }
+when = { year = "1945 CE", chronology = "secular" }
+place = "san-francisco"
+region = "north-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Department of State, Office of the Historian, “The Formation of the United Nations, 1945”", url = "https://history.state.gov/milestones/1937-1945/un" }, { cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+notes = "Charter signed in San Francisco on 26 June; in force 24 October 1945."
+
+[[events]]
+id = "kennedy-assassinated"
+title = { en = "President Kennedy is assassinated", it = "Il presidente Kennedy è assassinato" }
+when = { year = "1963 CE", chronology = "secular", label = { en = "22 November", it = "22 novembre" } }
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+notes = "Dallas."
+
+[[events]]
+id = "martin-luther-king-assassinated"
+title = { en = "Martin Luther King is assassinated", it = "Martin Luther King è assassinato" }
+when = { year = "1968 CE", chronology = "secular" }
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US National Park Service, “Martin Luther King, Jr.”", url = "https://www.nps.gov/subjects/civilrights/martin-luther-king.htm" }, { cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+notes = "NPS: 1968, Memphis; Treccani: April 1968. He led the civil rights movement."
+
+[[events]]
+id = "apollo-11-moon-landing"
+title = { en = "Apollo 11: the first people walk on the Moon", it = "Apollo 11: i primi uomini camminano sulla Luna" }
+when = { year = "1969 CE", chronology = "secular", label = { en = "20 July", it = "20 luglio" } }
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "NASA, “Apollo 11”", url = "https://www.nasa.gov/mission/apollo-11/" }, { cite = "Treccani, “Armstrong, Neil (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/neil-armstrong_(Dizionario-di-Storia)/" }]
+notes = "NASA gives 20 July (US time); Treccani gives 21 July (Italian time)."
+
+[[events]]
+id = "september-11-attacks"
+title = { en = "Attacks of 11 September strike the United States", it = "Gli attentati dell’11 settembre colpiscono gli Stati Uniti" }
+when = { year = "2001 CE", chronology = "secular" }
+place = "new-york-city"
+region = "north-america"
+groups = ["united-states-of-america"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Stati Uniti d’America”", url = "https://www.treccani.it/enciclopedia/stati-uniti-d-america/" }]
+
+[[events]]
+id = "olmec-civilization-arises"
+title = { en = "The Olmecs rise on the Gulf of Mexico coast", it = "Sulla costa del Golfo del Messico nascono gli olmechi" }
+when = { year = "c. 1200 BCE" }
+region = "central-america"
+groups = ["olmec-civilization"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake! (1999), “The Aztecs—Their Fascinating Struggle to Survive”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999325" }, { cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }, { cite = "Treccani, “Olmechi”", url = "https://www.treccani.it/enciclopedia/olmechi/" }]
+notes = "Awake! (“according to some authorities”) and Treccani agree on c. 1200 BCE."
+
+[[events]]
+id = "monte-alban-founded"
+title = { en = "Monte Albán rises in the Oaxaca valley", it = "Nella valle di Oaxaca sorge Monte Albán" }
+when = { between = ["800 BCE", "701 BCE"], alternatives = [{ year = "c. 500 BCE", chronology = "secular", sources = [{ cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }] }] }
+place = "monte-alban"
+region = "central-america"
+groups = ["zapotec-monte-alban"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Awake! (2002), “Exploring the Treasures of Oaxaca”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102002448" }, { cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }]
+notes = "Awake!: initial construction may date to the 8th century BCE. Treccani: c. 500 BCE."
+
+[[events]]
+id = "earliest-maya-writing"
+title = { en = "The earliest known Maya writing is painted", it = "Si dipinge la più antica scrittura maya conosciuta" }
+when = { between = ["300 BCE", "200 BCE"], chronology = "secular" }
+region = "central-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Mesoweb, “Evidence of Earliest Maya Writing” (San Bartolo)", url = "https://www.mesoweb.com/reports/SanBartoloWriting.html" }]
+notes = "San Bartolo glyphs, radiocarbon 300-200 BC."
+
+[[events]]
+id = "early-long-count-date"
+title = { en = "One of the oldest Long Count dates is carved in Mexico", it = "In Messico si scolpisce una delle prime date del Lungo computo" }
+when = { year = "36 BCE", chronology = "secular" }
+region = "central-america"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Mexicolore, “The use of Zero as a placeholder by the Maya”", url = "https://www.mexicolore.co.uk/maya/home/the-maya-and-zero/1000" }]
+notes = "Chiapa de Corzo stela 2, 36 BCE, the oldest the page cites. Treccani “Olmechi” calls 31 BCE (Tres Zapotes) the oldest written date, so the title does not say it is the oldest."
+
+[[events]]
+id = "teotihuacan-pyramids"
+title = { en = "Teotihuacan begins the Pyramid of the Sun", it = "Teotihuacan inizia a costruire la Piramide del Sole" }
+when = { between = ["1 CE", "100 CE"], chronology = "secular" }
+place = "teotihuacan"
+region = "central-america"
+groups = ["teotihuacan-state"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Teotihuacan”", url = "https://www.treccani.it/enciclopedia/teotihuacan/" }]
+notes = "1st century CE."
+
+[[events]]
+id = "maya-classic-period-begins"
+title = { en = "The Classic period of Maya civilization begins", it = "Inizia il periodo classico della civiltà maya" }
+when = { year = "250 CE", alternatives = [{ year = "c. 200 CE", chronology = "secular", sources = [{ cite = "Treccani, “Maya”", url = "https://www.treccani.it/enciclopedia/maya/" }] }] }
+region = "central-america"
+groups = ["maya-classic"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake! (8 Sept 2001), “The Maya—Yesterday and Today”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001645" }, { cite = "Treccani, “Maya”", url = "https://www.treccani.it/enciclopedia/maya/" }]
+notes = "Awake!: Classic period about 250-900; Treccani: about 200-900. The whole period is drawn by the maya-classic band."
+
+[[events]]
+id = "teotihuacan-falls"
+title = { en = "Teotihuacan is sacked and declines", it = "Teotihuacan è devastata e decade" }
+when = { year = "c. 650 CE", chronology = "secular", alternatives = [{ year = "c. 750 CE", chronology = "secular", sources = [{ cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }, { cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }] }] }
+place = "teotihuacan"
+region = "central-america"
+groups = ["teotihuacan-state"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Teotihuacan”", url = "https://www.treccani.it/enciclopedia/teotihuacan/" }, { cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }, { cite = "Treccani, “Dai primi insediamenti al fenomeno urbano. Americhe”", url = "https://www.treccani.it/enciclopedia/dai-primi-insediamenti-al-fenomeno-urbano-americhe_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Treccani Teotihuacan: collapse mid-7th century; the two other Treccani entries: c. 750."
+
+[[events]]
+id = "maya-cities-abandoned"
+title = { en = "Maya cities of the central lowlands decline", it = "Decadono le città maya delle pianure centrali" }
+when = { from = "c. 800 CE", to = "c. 909 CE", chronology = "secular" }
+region = "central-america"
+groups = ["maya-classic"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Maya”", url = "https://www.treccani.it/enciclopedia/maya/" }]
+notes = "Treccani: decline of the central lowlands after the late 8th century, last dated monument 909. Awake! (8 Sept 2001) puts the sharp decline after 900."
+
+[[events]]
+id = "chichen-itza-flourishes"
+title = { en = "Chichén Itzá dominates Yucatán", it = "Chichén Itzá domina lo Yucatán" }
+when = { from = "c. 950 CE", to = "c. 1200 CE", chronology = "secular" }
+place = "chichen-itza"
+region = "central-america"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Maya”", url = "https://www.treccani.it/enciclopedia/maya/" }]
+notes = "Treccani: occupied in the 10th century, dominant until about 1200."
+
+[[events]]
+id = "tenochtitlan-founded"
+title = { en = "The Aztecs found Tenochtitlan", it = "Gli aztechi fondano Tenochtitlan" }
+when = { year = "1325 CE", chronology = "secular", alternatives = [{ year = "1370 CE", chronology = "secular", sources = [{ cite = "Treccani, “Aztechi”", url = "https://www.treccani.it/enciclopedia/aztechi/" }] }] }
+place = "tenochtitlan"
+region = "central-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Mesoamerica”", url = "https://www.treccani.it/enciclopedia/mesoamerica/" }, { cite = "Treccani, “Aztechi”", url = "https://www.treccani.it/enciclopedia/aztechi/" }]
+notes = "Treccani Aztechi gives 1325 or 1370."
+
+[[events]]
+id = "columbus-reaches-america"
+title = { en = "Columbus reaches the Americas", it = "Colombo raggiunge le Americhe" }
+when = { year = "1492 CE", chronology = "secular", label = { en = "12 October", it = "12 ottobre" } }
+region = ["central-america", "south-america"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "Treccani, “Colombo, Cristoforo”", url = "https://www.treccani.it/enciclopedia/cristoforo-colombo/" }, { cite = "Treccani, “Cuba”", url = "https://www.treccani.it/enciclopedia/cuba/" }]
+notes = "First landfall in the Bahamas; Cuba reached the same year."
+
+[[events]]
+id = "epidemics-devastate-native-americans"
+title = { en = "Smallpox and other epidemics devastate native peoples", it = "Vaiolo e altre epidemie decimano i popoli nativi" }
+when = { from = "1518 CE", to = "c. 1650 CE", chronology = "secular" }
+region = ["central-america", "south-america"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Vaiolo”", url = "https://www.treccani.it/enciclopedia/vaiolo/" }, { cite = "Treccani, “La conquista dell’America (Storia della civiltà europea)”", url = "https://www.treccani.it/enciclopedia/la-conquista-dell-america_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "Treccani Vaiolo: smallpox on Hispaniola 1518, Mexico 1520. Treccani (conquest): successive epidemics, the fall in population lasts about a century and turns only after the mid 17th century; the end year is derived from that."
+
+[[events]]
+id = "fall-of-tenochtitlan"
+title = { en = "Cortés and native allies take Tenochtitlan", it = "Cortés e gli alleati indigeni prendono Tenochtitlan" }
+when = { year = "1521 CE", label = { en = "13 August", it = "13 agosto" } }
+place = "tenochtitlan"
+region = "central-america"
+groups = ["aztec-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake! (1999), “The Aztecs—Their Fascinating Struggle to Survive”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999325" }, { cite = "Treccani, “La conquista dell’America (Storia della civiltà europea)”", url = "https://www.treccani.it/enciclopedia/la-conquista-dell-america_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+
+[[events]]
+id = "haiti-independence"
+title = { en = "Haiti proclaims independence", it = "Haiti proclama l’indipendenza" }
+when = { year = "1804 CE", chronology = "secular" }
+region = "central-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Haiti”", url = "https://www.treccani.it/enciclopedia/haiti/" }]
+notes = "After the slave insurrection begun in 1791."
+
+[[events]]
+id = "mexico-independence"
+title = { en = "Mexico becomes independent from Spain", it = "Il Messico diventa indipendente dalla Spagna" }
+when = { year = "1821 CE", chronology = "secular" }
+region = "central-america"
+groups = ["mexico"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Messico”", url = "https://www.treccani.it/enciclopedia/messico/" }, { cite = "Treccani, “Messico, Storia del (Enciclopedia dei ragazzi)”", url = "https://www.treccani.it/enciclopedia/storia-del-messico_%28Enciclopedia-dei-ragazzi%29/" }]
+
+[[events]]
+id = "panama-canal-opens"
+title = { en = "The Panama Canal opens", it = "Si apre il canale di Panama" }
+when = { year = "1914 CE", chronology = "secular", label = { en = "15 August", it = "15 agosto" } }
+region = "central-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Panama”", url = "https://www.treccani.it/enciclopedia/panama/" }]
+
+[[events]]
+id = "mexican-revolution"
+title = { en = "The Mexican Revolution", it = "La Rivoluzione messicana" }
+when = { from = "1910 CE", to = "1920 CE", chronology = "secular" }
+region = "central-america"
+groups = ["mexico"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Messico”", url = "https://www.treccani.it/enciclopedia/messico/" }, { cite = "Treccani, “Messico, Storia del (Enciclopedia dei ragazzi)”", url = "https://www.treccani.it/enciclopedia/storia-del-messico_%28Enciclopedia-dei-ragazzi%29/" }]
+notes = "Treccani “Messico” calls it the revolution of 1910-20; the constitution dates from 1917. The Enciclopedia dei ragazzi gives the start only."
+
+[[events]]
+id = "cuban-revolution"
+title = { en = "Fidel Castro’s revolution takes power in Cuba", it = "La rivoluzione di Castro prende il potere a Cuba" }
+when = { year = "1959 CE", chronology = "secular" }
+region = "central-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Cuba”", url = "https://www.treccani.it/enciclopedia/cuba/" }]
+
+[[events]]
+id = "cuban-missile-crisis"
+title = { en = "Cuban missile crisis", it = "Crisi dei missili di Cuba" }
+when = { year = "1962 CE", chronology = "secular", label = { en = "October", it = "ottobre" } }
+region = ["central-america", "north-america"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Department of State, Office of the Historian, “The Cuban Missile Crisis, October 1962”", url = "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis" }, { cite = "Treccani, “Cuba”", url = "https://www.treccani.it/enciclopedia/cuba/" }]
+
+[[events]]
+id = "haiti-earthquake"
+title = { en = "An earthquake devastates Haiti", it = "Un terremoto devasta Haiti" }
+when = { year = "2010 CE", chronology = "secular", label = { en = "January", it = "gennaio" } }
+region = "central-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Haiti”", url = "https://www.treccani.it/enciclopedia/haiti/" }]
+notes = "Over 200,000 dead."
+
+[[events]]
+id = "andean-ceremonial-centres"
+title = { en = "Andean peoples build mounds and ceremonial centres", it = "Nelle Ande sorgono tumuli e centri cerimoniali" }
+when = { year = "c. 2000 BCE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }]
+notes = "Treccani Perù: stable centres at the end of the preceramic phase."
+
+[[events]]
+id = "chavin-old-temple-built"
+title = { en = "The Old Temple is built at Chavín de Huántar", it = "A Chavín de Huántar si costruisce il Tempio antico" }
+when = { year = "c. 900 BCE", chronology = "secular" }
+place = "chavin-de-huantar"
+region = "south-america"
+groups = ["chavin-culture-group"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "EBSCO Research Starters, “Chavín de Huántar Is Peru’s Urban Center”", url = "https://www.ebsco.com/research-starters/anthropology/chavin-de-huantar-perus-urban-center/" }, { cite = "Treccani, “Chavín”", url = "https://www.treccani.it/enciclopedia/chavin/" }]
+notes = "EBSCO: Old Temple c. 900 BCE. Treccani: the site was built in several stages from c. 2000 BCE, the Old Temple first, without its own date."
+
+[[events]]
+id = "moche-build-huacas"
+title = { en = "The Moche build the temples of the Sun and the Moon", it = "I moche costruiscono i templi del Sole e della Luna" }
+when = { from = "c. 100 CE", to = "c. 700 CE", chronology = "secular" }
+region = "south-america"
+groups = ["moche-culture"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "EBSCO Research Starters, “Moche Build the Huaca del Sol and Huaca de la Luna”", url = "https://www.ebsco.com/research-starters/architecture/moche-build-huaca-del-sol-and-huaca-de-la-luna" }]
+notes = "EBSCO: c. 100-700 CE, built in many phases over several centuries."
+
+[[events]]
+id = "nazca-lines"
+title = { en = "The Nazca draw vast figures in the desert", it = "I nazca tracciano grandi figure nel deserto" }
+when = { from = "c. 200 BCE", to = "c. 500 CE", chronology = "secular" }
+region = "south-america"
+groups = ["nazca-culture"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "EBSCO Research Starters, “Nazca Lines (archaeological site), Peru”", url = "https://www.ebsco.com/research-starters/social-sciences-and-humanities/nazca-lines-archaeological-site-peru" }]
+notes = "EBSCO: 200 BCE-500 CE; Treccani dates the Nazca culture to the 1st-7th century CE."
+
+[[events]]
+id = "tiwanaku-rises"
+title = { en = "Tiwanaku rises near Lake Titicaca", it = "Tiahuanaco sorge presso il lago Titicaca" }
+when = { year = "c. 100 CE", chronology = "secular" }
+region = "south-america"
+groups = ["tiwanaku-state"]
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Treccani, “Tiahuanaco”", url = "https://www.treccani.it/enciclopedia/tiahuanaco/" }]
+notes = "Treccani: early phases in the first centuries CE; the year is an estimate."
+
+[[events]]
+id = "wari-empire"
+title = { en = "The Wari form the first Andean empire", it = "I wari formano il primo impero andino" }
+when = { year = "c. 500 CE", chronology = "secular" }
+region = "south-america"
+groups = ["wari-empire-group"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }]
+notes = "Treccani: the Wari grew in the Middle Horizon (500-900) into the first Andean empire; the start year is that of the period. Its span is drawn by the band."
+
+[[events]]
+id = "inca-conquer-chimu"
+title = { en = "The Inca subdue the Chimú kingdom", it = "Gli inca sottomettono il regno Chimú" }
+when = { year = "c. 1470 CE", chronology = "secular" }
+region = "south-america"
+groups = ["chimu-kingdom", "inca-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Chimú”", url = "https://www.treccani.it/enciclopedia/chimu/" }]
+notes = "Treccani: the Inca subdued the Chimú around 1470."
+
+[[events]]
+id = "inca-expansion-under-pachacuti"
+title = { en = "The Inca, under Pachacuti, begin their expansion", it = "Con Pachacuti gli inca avviano l’espansione" }
+when = { year = "1438 CE", chronology = "secular" }
+place = "cusco"
+region = "south-america"
+groups = ["inca-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Inca”", url = "https://www.treccani.it/enciclopedia/inca/" }, { cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }]
+notes = "Treccani Inca: 1438 victory over the Chanca; Perù: expansion from c. 1440."
+
+[[events]]
+id = "machu-picchu-built"
+title = { en = "Machu Picchu is inhabited in the Andes", it = "Sulle Ande è abitata Machu Picchu" }
+when = { from = "c. 1420 CE", to = "c. 1530 CE", chronology = "secular" }
+place = "machu-picchu"
+region = "south-america"
+groups = ["inca-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Yale News, “Machu Picchu older than expected, study reveals” (2021)", url = "https://news.yale.edu/2021/08/04/machu-picchu-older-expected-study-reveals" }, { cite = "Treccani, “Machu Picchu (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/machu-picchu_(Dizionario-di-Storia)/" }]
+notes = "Yale: radiocarbon 2021, in use c. 1420-1530; colonial accounts had placed its building after 1440. The Treccani entry gives no date for the site."
+
+[[events]]
+id = "cabral-reaches-brazil"
+title = { en = "Cabral reaches Brazil", it = "Cabral raggiunge il Brasile" }
+when = { year = "1500 CE", chronology = "secular", label = { en = "April", it = "aprile" } }
+region = "south-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Brasile”", url = "https://www.treccani.it/enciclopedia/brasile/" }]
+
+[[events]]
+id = "pizarro-captures-atahualpa"
+title = { en = "Pizarro captures the Inca ruler Atahualpa", it = "Pizarro cattura il sovrano inca Atahualpa" }
+when = { year = "1532 CE", chronology = "secular", label = { en = "November", it = "novembre" } }
+region = "south-america"
+groups = ["inca-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “La conquista dell’America (Storia della civiltà europea)”", url = "https://www.treccani.it/enciclopedia/la-conquista-dell-america_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }]
+notes = "At Cajamarca, 1532. Treccani “Inca” dates the execution to 1533."
+
+[[events]]
+id = "argentina-declares-independence"
+title = { en = "Argentina declares independence", it = "L’Argentina dichiara l’indipendenza" }
+when = { year = "1816 CE", chronology = "secular", label = { en = "9 July", it = "9 luglio" } }
+region = "south-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Argentina”", url = "https://www.treccani.it/enciclopedia/argentina/" }]
+notes = "Congress of Tucumán."
+
+[[events]]
+id = "gran-colombia-proclaimed"
+title = { en = "Gran Colombia, led by Bolívar, proclaims independence", it = "La Grande Colombia di Bolívar si proclama indipendente" }
+when = { year = "1819 CE", chronology = "secular" }
+region = "south-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Colombia”", url = "https://www.treccani.it/enciclopedia/colombia/" }, { cite = "Treccani, “Venezuela”", url = "https://www.treccani.it/enciclopedia/venezuela/" }]
+notes = "Venezuela, Colombia, Ecuador; splits 1830-1831."
+
+[[events]]
+id = "peru-independence-san-martin"
+title = { en = "San Martín proclaims the independence of Peru", it = "San Martín proclama l’indipendenza del Perù" }
+when = { year = "1821 CE", chronology = "secular", label = { en = "28 July", it = "28 luglio" } }
+region = "south-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Perù”", url = "https://www.treccani.it/enciclopedia/peru/" }, { cite = "Treccani, “San Martín, José de (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/san-martin-jose-de_(Enciclopedia-Italiana)/" }]
+notes = "Royalists finally defeated at Ayacucho in 1824."
+
+[[events]]
+id = "brazil-independence"
+title = { en = "Brazil becomes an independent empire", it = "Il Brasile diventa un impero indipendente" }
+when = { year = "1822 CE", chronology = "secular" }
+region = "south-america"
+groups = ["brazil"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Brasile”", url = "https://www.treccani.it/enciclopedia/brasile/" }]
+
+[[events]]
+id = "brazil-abolishes-slavery"
+title = { en = "Brazil abolishes slavery", it = "Il Brasile abolisce la schiavitù" }
+when = { year = "1888 CE", chronology = "secular" }
+region = "south-america"
+groups = ["brazil"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Brasile”", url = "https://www.treccani.it/enciclopedia/brasile/" }]
+
+[[events]]
+id = "chile-coup"
+title = { en = "A military coup overthrows Allende in Chile", it = "Un colpo di Stato militare rovescia Allende in Cile" }
+when = { year = "1973 CE", chronology = "secular", label = { en = "September", it = "settembre" } }
+region = "south-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Cile”", url = "https://www.treccani.it/enciclopedia/cile/" }]
+
+[[events]]
+id = "falklands-war"
+title = { en = "Argentina and Britain fight over the Falklands", it = "Guerra delle Falkland tra Argentina e Regno Unito" }
+when = { year = "1982 CE", chronology = "secular" }
+region = "south-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Falkland, guerra delle (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/guerra-delle-falkland_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Argentina”", url = "https://www.treccani.it/enciclopedia/argentina/" }]
+notes = "2 April to 14 June."

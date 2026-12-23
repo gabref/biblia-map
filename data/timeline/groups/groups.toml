@@ -14,6 +14,7 @@ id = "united-kingdom-of-israel"
 name = { en = "United kingdom of Israel", it = "Regno unito d’Israele" }
 short = { en = "United Israel", it = "Israele unito" }
 kind = "kingdom"
+color = "c1"
 when = "1117-997 BCE"
 region = "canaan"
 refs = ["1 Sam 10:1", "1 Ki 12:16-20"]
@@ -22,6 +23,7 @@ refs = ["1 Sam 10:1", "1 Ki 12:16-20"]
 id = "kingdom-of-judah"
 name = { en = "Kingdom of Judah (two tribes)", it = "Regno di Giuda (due tribù)" }
 kind = "kingdom"
+color = "c2"
 when = "997-607 BCE"
 region = "judah"
 place = "jerusalem"
@@ -31,6 +33,7 @@ refs = ["1 Ki 12:21-24", "2 Ki 25:1-21"]
 id = "kingdom-of-israel"
 name = { en = "Kingdom of Israel (ten tribes)", it = "Regno d’Israele (dieci tribù)" }
 kind = "kingdom"
+color = "c3"
 when = "997-740 BCE"
 region = "samaria"
 refs = ["1 Ki 12:20", "2 Ki 17:6"]
@@ -40,6 +43,7 @@ id = "babylonian-empire"
 name = { en = "Babylonian Empire", it = "Impero babilonese" }
 short = { en = "Babylon", it = "Babilonia" }
 kind = "empire"
+color = "c4"
 scope = "world"
 importance = "major"
 when = { to = "539 BCE" }
@@ -53,6 +57,7 @@ id = "medo-persian-empire"
 name = { en = "Medo-Persian Empire", it = "Impero medo-persiano" }
 short = { en = "Medo-Persia", it = "Medo-Persia" }
 kind = "empire"
+color = "c5"
 scope = "world"
 importance = "major"
 when = { from = "539 BCE", to = "331 BCE" }
@@ -69,6 +74,7 @@ id = "kingdom-of-egypt"
 name = { en = "Egypt (pharaohs)", it = "Egitto (faraoni)" }
 short = { en = "Egypt", it = "Egitto" }
 kind = "kingdom"
+color = "c6"
 scope = "world"
 importance = "major"
 region = "egypt"
@@ -82,6 +88,7 @@ id = "assyrian-empire"
 name = { en = "Assyrian Empire", it = "Impero assiro" }
 short = { en = "Assyria", it = "Assiria" }
 kind = "empire"
+color = "c7"
 scope = "world"
 importance = "major"
 region = "assyria"
@@ -96,6 +103,7 @@ id = "greek-empire"
 name = { en = "Greek (Macedonian) Empire", it = "Impero greco (macedone)" }
 short = { en = "Greece", it = "Grecia" }
 kind = "empire"
+color = "c8"
 scope = "world"
 importance = "major"
 when = "336-301 BCE"
@@ -110,15 +118,16 @@ id = "roman-empire"
 name = { en = "Roman Empire", it = "Impero romano" }
 short = { en = "Rome", it = "Roma" }
 kind = "empire"
+color = "c9"
 scope = "world"
 importance = "major"
-when = { from = "27 BCE" }
+when = "27 BCE - 476 CE"
 region = "italy"
 place = "rome"
 refs = ["Luke 2:1", "Luke 3:1", "Acts 25:11"]
 confidence = "medium"
 sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
-notes = "Start = 27 BCE, when Octavian was proclaimed Augustus and became emperor (it-2 “Rome”). Octavian was sole ruler from 31 BCE; Rome had taken Judea in 63 BCE (event pompey-takes-jerusalem), long before it had emperors. The existing people augustus, tiberius and claudius (06-first-century.toml) carry no `of`; the project manager can add `of = \"roman-empire\"`. End left open (Rome fell in 476 CE per the same article; far beyond the Bible's time)."
+notes = "Start = 27 BCE, when Octavian was proclaimed Augustus and became emperor (it-2 “Rome”). Octavian was sole ruler from 31 BCE; Rome had taken Judea in 63 BCE (event pompey-takes-jerusalem), long before it had emperors. The existing people augustus, tiberius and claudius (06-first-century.toml) carry no `of`; the project manager can add `of = \"roman-empire\"`. End = 476 CE: Rome fell, and Odoacer became its first “barbarian” king (same article). The eastern half went on (group byzantine-empire)."
 
 # ---- Neighbouring nations of the time of the kings (batch gaps-kingdom-01) ----
 # No dates: no source opened dates the beginning or end of these kingdoms, so they have none. They are
@@ -130,6 +139,7 @@ name = { en = "Kingdom of Tyre", it = "Regno di Tiro" }
 short = { en = "Tyre", it = "Tiro" }
 aliases = ["Phoenicia"]
 kind = "kingdom"
+color = "c10"
 region = "phoenicia"
 place = "tyre"
 refs = ["2 Sam 5:11", "1 Ki 5:1", "1 Ki 9:10-14"]
@@ -142,6 +152,7 @@ id = "kingdom-of-aram-damascus"
 name = { en = "Syria of Damascus (Aram)", it = "Siria di Damasco (Aram)" }
 short = { en = "Damascus", it = "Damasco" }
 kind = "kingdom"
+color = "c11"
 region = "aram"
 place = "damascus"
 refs = ["1 Ki 15:18", "1 Ki 20:1", "2 Ki 13:3", "2 Ki 16:9"]
@@ -154,6 +165,7 @@ id = "kingdom-of-moab"
 name = { en = "Kingdom of Moab", it = "Regno di Moab" }
 short = { en = "Moab", it = "Moab" }
 kind = "kingdom"
+color = "c12"
 region = "transjordan"
 refs = ["2 Sam 8:2", "2 Ki 3:4-27"]
 confidence = "medium"
@@ -165,6 +177,7 @@ id = "kingdom-of-edom"
 name = { en = "Kingdom of Edom", it = "Regno di Edom" }
 short = { en = "Edom", it = "Edom" }
 kind = "kingdom"
+color = "c1"
 refs = ["2 Sam 8:13-14", "2 Ki 8:20-22", "2 Ki 16:6"]
 confidence = "medium"
 sources = ["2 Sam 8:14", "2 Ki 8:20"]
@@ -175,6 +188,7 @@ id = "kingdom-of-ammon"
 name = { en = "Kingdom of Ammon", it = "Regno di Ammon" }
 short = { en = "Ammon", it = "Ammon" }
 kind = "kingdom"
+color = "c2"
 region = "transjordan"
 refs = ["2 Sam 10:1-2", "2 Sam 12:26-31"]
 confidence = "medium"
@@ -185,6 +199,7 @@ notes = "A kingdom with its own king (Hanun) in David’s time."
 id = "philistines"
 name = { en = "Philistines", it = "Filistei" }
 kind = "nation"
+color = "c3"
 refs = ["1 Sam 31:1-2", "2 Sam 5:17-25", "2 Sam 8:1"]
 confidence = "medium"
 sources = ["2 Sam 8:1"]

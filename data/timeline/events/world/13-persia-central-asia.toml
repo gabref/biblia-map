@@ -1,0 +1,493 @@
+# World history: Persia and Iran, Central Asia, Armenia.
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "arsaces-founds-parthian-kingdom"
+title = { en = "Arsaces founds the Parthian kingdom", it = "Arsace fonda il regno dei parti" }
+when = { year = "248 BCE", chronology = "secular", alternatives = [{ year = "250 BCE", chronology = "secular", sources = [{ cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }] }] }
+region = "persia"
+groups = ["parthian-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Parti”", url = "https://www.treccani.it/enciclopedia/parti/" }, { cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }]
+notes = "Treccani “Parti” gives 248 BCE; the two Treccani “Iran” entries give 250. Both are kept."
+
+[[events]]
+id = "battle-of-carrhae"
+title = { en = "Parthians defeat the Roman army of Crassus at Carrhae", it = "I parti sconfiggono l’esercito di Crasso a Carre" }
+when = { year = "53 BCE", chronology = "secular" }
+place = "haran"
+groups = ["parthian-empire", "roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Carrhae (53 BCE)”", url = "https://www.livius.org/articles/battle/carrhae-53-bce/" }]
+notes = "Livius: 53 BCE, plain east of Harran; Surena commanded for Orodes II against Crassus."
+
+[[events]]
+id = "ardashir-founds-sasanian-empire"
+title = { en = "Ardashir overthrows the Parthians: Sasanian rule begins", it = "Ardashir abbatte i parti: inizia il dominio sasanide" }
+when = { year = "224 CE", chronology = "secular", alternatives = [{ year = "226 CE", chronology = "secular", sources = [{ cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }] }] }
+region = "persia"
+groups = ["parthian-empire", "sasanian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Sasanidi”", url = "https://www.treccani.it/enciclopedia/sasanidi/" }, { cite = "Treccani, “La Mesopotamia seleucide, partica e sasanide”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-vicino-oriente-la-mesopotamia-seleucide-partica-e-sasanide_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }]
+notes = "224 is the defeat of the last Parthian king (Treccani “Sasanidi” and the archaeology article); other Treccani pages give 226, when Ardashir entered Ctesiphon."
+
+[[events]]
+id = "zoroastrianism-state-religion-persia"
+title = { en = "Zoroastrianism is the state religion of Sasanian Persia", it = "Lo zoroastrismo è religione di Stato nella Persia sasanide" }
+when = { from = "224 CE", to = "651 CE", chronology = "secular" }
+region = "persia"
+groups = ["sasanian-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Sasanidi”", url = "https://www.treccani.it/enciclopedia/sasanidi/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }]
+notes = "Both pages say the Sasanians made it the state religion, without a year; the span is that of the dynasty."
+
+[[events]]
+id = "mani-begins-preaching"
+title = { en = "Mani spreads his new religion in Persia", it = "Mani diffonde la sua nuova religione in Persia" }
+when = { year = "c. 242 CE", chronology = "secular" }
+region = "persia"
+groups = ["sasanian-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Mani”", url = "https://www.treccani.it/enciclopedia/mani/" }]
+notes = "Born 216; his teaching was largely formed by about 242; Shapur I let him preach; died in prison in 277."
+
+[[events]]
+id = "shapur-i-captures-valerian"
+title = { en = "Shapur I captures the Roman emperor Valerian", it = "Sapore I cattura l’imperatore romano Valeriano" }
+when = { year = "260 CE", chronology = "secular" }
+region = "aram"
+groups = ["sasanian-empire", "roman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Livius, “Palmyra (4)”", url = "https://www.livius.org/articles/place/palmyra/palmyra-4/" }, { cite = "Livius, “Naqš-e Rustam, Relief of Shapur I”", url = "https://www.livius.org/articles/place/naqs-e-rustam/naqs-e-rustam-photos/naqs-e-rustam-relief-of-shapur-i/" }]
+notes = "Livius: Valerian taken captive in 260 near Edessa."
+
+[[events]]
+id = "persecution-of-christians-in-persia"
+title = { en = "Shapur II’s persecution of Christians in Persia", it = "Persecuzione dei cristiani in Persia sotto Sapore II" }
+when = { year = "c. 340 CE", chronology = "secular" }
+region = "persia"
+groups = ["sasanian-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Il cristianesimo siriaco (Enciclopedia Costantiniana)”", url = "https://www.treccani.it/enciclopedia/il-cristianesimo-siriaco-protagonisti-stagioni-e-nodi-problematici-dalla-prima-evangelizzazione-all-esordio-del-v-secolo_(Enciclopedia-Costantiniana)/" }]
+notes = "Treccani dates a wide persecution to about 340, under Shapur II."
+
+[[events]]
+id = "persians-take-jerusalem"
+title = { en = "Persian army of Khosrow II takes Jerusalem", it = "L’esercito persiano di Cosroe II prende Gerusalemme" }
+when = { year = "614 CE", chronology = "secular" }
+place = "jerusalem"
+groups = ["sasanian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Cosroe II (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/cosroe-ii_(Dizionario-di-Storia)/" }]
+notes = "Treccani: Khosrow II sacked Jerusalem in 614; he was deposed and killed in 628."
+
+[[events]]
+id = "arab-conquest-of-persia"
+title = { en = "Arab armies conquer Persia; the Sasanians fall", it = "Gli arabi conquistano la Persia; cadono i Sasanidi" }
+when = { from = "636 CE", to = "651 CE", chronology = "secular" }
+region = "persia"
+groups = ["sasanian-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Sasanidi”", url = "https://www.treccani.it/enciclopedia/sasanidi/" }, { cite = "Treccani, “La Mesopotamia seleucide, partica e sasanide”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-vicino-oriente-la-mesopotamia-seleucide-partica-e-sasanide_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }]
+notes = "Invasion of lower Mesopotamia in 636 (archaeology article); last king killed in 651 (Sasanidi); Treccani “Iran” says largely complete about 650."
+
+[[events]]
+id = "ferdowsi-book-of-kings"
+title = { en = "Ferdowsi completes the Book of Kings", it = "Firdusi completa il Libro dei re" }
+when = { year = "1010 CE", chronology = "secular" }
+region = "persia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Firdusi (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/firdusi_(Enciclopedia-Italiana)/" }]
+notes = "Final version presented to Mahmud of Ghazna in 1010; an earlier one in 999."
+
+[[events]]
+id = "mongol-ilkhanate-in-persia"
+title = { en = "The Mongol Ilkhanate rules Persia", it = "L’Ilkhanato mongolo governa la Persia" }
+when = { from = "1256 CE", to = { year = "1349 CE", alternatives = [{ year = "1335 CE", chronology = "secular", sources = [{ cite = "Treccani, “Ilkhan (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/ilkhan_(Dizionario-di-Storia)/" }] }] }, chronology = "secular" }
+region = "persia"
+groups = ["mongol-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Mongoli (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/mongoli_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Ilkhan (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/ilkhan_(Dizionario-di-Storia)/" }]
+notes = "1256-1349 in Treccani “Iran”. The direct line ended in 1335 and collateral lines lasted to about 1350 (“Ilkhan”); the last nominal ruler died in 1353 (“Mongoli”)."
+
+[[events]]
+id = "safavids-make-shia-state-religion"
+title = { en = "The Safavids make Shia Islam Persia’s state religion", it = "I Safavidi fanno dello sciismo la religione di Stato" }
+when = { year = "1501 CE", chronology = "secular", alternatives = [{ year = "1502 CE", chronology = "secular", sources = [{ cite = "Treccani, “Isma'il I (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/isma-il-i_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }] }] }
+region = "persia"
+groups = ["safavid-dynasty"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Encyclopedia.com, “Isma’il I, Shah (1487–1524)” (Encyclopedia of Islam and the Muslim World)", url = "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ismail-i-shah-1487-1524" }, { cite = "Treccani, “Isma'il I (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/isma-il-i_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }]
+notes = "Encyclopedia.com: crowned at Tabriz in 1501, Twelver Shiism made the state religion. Treccani gives 1502 (Hegira year 907 runs across both)."
+
+[[events]]
+id = "isfahan-becomes-safavid-capital"
+title = { en = "Abbas I makes Isfahan his capital", it = "Abbas I fa di Isfahan la sua capitale" }
+when = { year = "1598 CE", chronology = "secular", alternatives = [{ year = "1587 CE", chronology = "secular", sources = [{ cite = "Treccani, “Esfahan”", url = "https://www.treccani.it/enciclopedia/esfahan/" }] }] }
+place = "isfahan"
+groups = ["safavid-dynasty"]
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Learn Persian Online, “Isfahan, Half the World”", url = "https://www.learnpersianonline.com/iran/history/safavid-empire/isfahan-half-the-world/" }, { cite = "Treccani, “Esfahan”", url = "https://www.treccani.it/enciclopedia/esfahan/" }]
+notes = "Sources differ: Treccani “Esfahan” says 1587 (the year Abbas took the throne); the other page says the court moved in 1596-98, capital from 1598."
+
+[[events]]
+id = "nader-shah-takes-the-throne"
+title = { en = "Nader Shah takes the Persian throne", it = "Nadir Shah sale sul trono di Persia" }
+when = { year = "1736 CE", chronology = "secular" }
+region = "persia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Safavidi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/safavidi_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }]
+notes = "Nader took the throne in 1736 and ruled to 1747."
+
+[[events]]
+id = "persian-constitution"
+title = { en = "Persia receives a constitution", it = "La Persia ottiene una costituzione" }
+when = { year = "1906 CE", chronology = "secular" }
+place = "tehran"
+groups = ["qajar-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Persia (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/persia_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }]
+notes = "Fundamental law of 30 December 1906, supplemented in 1907. Treccani “Iran” gives the constitutional struggle as 1905-1909."
+
+[[events]]
+id = "oil-discovered-in-persia"
+title = { en = "Oil is struck in Persia", it = "Trovato il petrolio in Persia" }
+when = { year = "1908 CE", chronology = "secular" }
+region = "persia"
+groups = ["qajar-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "EBSCO Research Starters, “Oil Is Discovered in Persia”", url = "https://ebsco.com/research-starters/history/oil-discovered-persia" }, { cite = "Treccani, “Petrolio”", url = "https://www.treccani.it/enciclopedia/petrolio/" }]
+notes = "EBSCO: strike at Masjed Soleyman on 26 May 1908; Treccani: a major discovery in Iran in 1908."
+
+[[events]]
+id = "persia-officially-named-iran"
+title = { en = "Persia officially takes the name Iran", it = "La Persia assume ufficialmente il nome di Iran" }
+when = { year = "1935 CE", chronology = "secular" }
+region = "persia"
+groups = ["pahlavi-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }]
+notes = "Both Treccani pages: 1935."
+
+[[events]]
+id = "overthrow-of-mosaddegh"
+title = { en = "Mosaddegh’s government is overthrown in Iran", it = "In Iran è rovesciato il governo di Mossadeq" }
+when = { year = "1953 CE", chronology = "secular" }
+place = "tehran"
+groups = ["pahlavi-dynasty"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "U.S. Department of State, Office of the Historian, FRUS 1951-54, Iran (2nd ed.), document 347", url = "https://history.state.gov/historicaldocuments/frus1951-54IranEd2/d347" }, { cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }]
+notes = "19 August 1953; US and British support (Treccani “Iran”)."
+
+[[events]]
+id = "iranian-revolution"
+title = { en = "Revolution in Iran: the Islamic Republic is proclaimed", it = "Rivoluzione in Iran: proclamata la Repubblica islamica" }
+when = { year = "1979 CE", chronology = "secular" }
+place = "tehran"
+groups = ["pahlavi-dynasty", "islamic-republic-of-iran"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }]
+notes = "Shah left in January; republic proclaimed 1 April 1979."
+
+[[events]]
+id = "iran-iraq-war"
+title = { en = "War between Iran and Iraq", it = "Guerra tra Iran e Iraq" }
+when = { from = "1980 CE", to = "1988 CE", chronology = "secular" }
+region = "persia"
+groups = ["islamic-republic-of-iran"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }]
+notes = "Began with the Iraqi invasion of 1980."
+
+[[events]]
+id = "modu-unites-the-xiongnu"
+title = { en = "The Xiongnu unite the steppe under Maodun", it = "Gli xiongnu uniscono le steppe sotto Maodun" }
+when = { year = "209 BCE", chronology = "secular" }
+region = "central-asia"
+groups = ["xiongnu"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "University of Washington, Silk Road Seattle, “The Xiongnu”", url = "https://depts.washington.edu/silkroad/exhibit/xiongnu/essay.html" }]
+notes = "The essay dates the confederation's peak 209-128 BCE and says Maodun founded it; 209 is taken as his start."
+
+[[events]]
+id = "kanishka-supports-buddhism"
+title = { en = "Under Kanishka the Kushans favour Buddhism", it = "Sotto Kanishka i Kushana favoriscono il buddhismo" }
+when = { from = { year = "c. 100 CE", alternatives = [{ year = "78 CE", chronology = "secular", sources = [{ cite = "University of Washington, Silk Road Seattle, “The Kushans”", url = "https://depts.washington.edu/silkroad/exhibit/kushans/essay.html" }] }] }, to = "c. 125 CE", chronology = "secular" }
+region = "central-asia"
+groups = ["kushan-empire"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "University of Washington, Silk Road Seattle, “The Kushans”", url = "https://depts.washington.edu/silkroad/exhibit/kushans/essay.html" }, { cite = "Treccani, “Kushana (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/kushana_(Dizionario-di-Storia)/" }]
+notes = "UW: scholars are moving from the traditional 78 CE for the start of Kanishka’s era to about 100-120; he reigned 23 years (Treccani), so the end is derived."
+
+[[events]]
+id = "turks-found-first-khaganate"
+title = { en = "The Turks found their first great empire", it = "I turchi fondano il loro primo grande impero" }
+when = { year = "552 CE", chronology = "secular" }
+region = "central-asia"
+groups = ["first-turkic-khaganate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Turchi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/turchi_(Dizionario-di-Storia)/" }]
+notes = "Treccani dates the empire from 552 (to 740)."
+
+[[events]]
+id = "uyghurs-replace-the-turks"
+title = { en = "The Uyghurs take over from the Turks in Mongolia", it = "Gli uiguri subentrano ai turchi in Mongolia" }
+when = { year = "744 CE", chronology = "secular", alternatives = [{ year = "745 CE", chronology = "secular", sources = [{ cite = "Treccani, “Mongoli (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/mongoli_(Enciclopedia-Italiana)/" }] }] }
+region = "central-asia"
+groups = ["uyghur-khaganate"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Uiguri (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/uiguri_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Mongoli (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/mongoli_(Enciclopedia-Italiana)/" }]
+notes = "744 (Dizionario di Storia); the Enciclopedia Italiana gives 745. Manichaeism became the state religion in 763."
+
+[[events]]
+id = "battle-of-talas"
+title = { en = "Arab army defeats Tang China at Talas", it = "Gli arabi sconfiggono la Cina dei Tang al Talas" }
+when = { year = "751 CE", chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timeline of Chinese History and Dynasties”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, “Uiguri (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/uiguri_(Dizionario-di-Storia)/" }]
+notes = "AfE: Tang expansion ended by the Arab victory at Talas in 751; the Uyghur entry gives the battle and the year. It does not name the winner."
+
+[[events]]
+id = "paper-made-in-samarkand"
+title = { en = "Samarkand makes paper, which then moves west", it = "A Samarcanda si fa la carta, che poi va a ovest" }
+when = { year = "751 CE", chronology = "secular" }
+place = "samarkand"
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Treccani, “I supporti della scrittura (Storia della Scienza)”", url = "https://www.treccani.it/enciclopedia/la-civilta-islamica-condizioni-materiali-e-intellettuali-i-supporti-della-scrittura_(Storia-della-Scienza)/" }]
+notes = "The article says Muslims are believed to have first made paper there in 751, learned from Chinese prisoners; Chinese paper was already known in Sogdiana."
+
+[[events]]
+id = "buddhism-state-religion-in-tibet"
+title = { en = "Buddhism becomes the state religion of Tibet", it = "Il buddhismo diventa religione di Stato in Tibet" }
+when = { between = ["750 CE", "797 CE"], chronology = "secular" }
+place = "lhasa"
+groups = ["tibetan-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Tri song de tsen (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/tri-song-de-tsen_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Tibet”", url = "https://www.treccani.it/enciclopedia/tibet/" }]
+notes = "Under Tri Song Detsen (742-797), second half of the 8th century; his army also briefly held Chang'an in 763."
+
+[[events]]
+id = "genghis-khan-proclaimed"
+title = { en = "Genghis Khan is proclaimed ruler of the Mongols", it = "Gengis Khan è proclamato sovrano dei mongoli" }
+when = { year = "1206 CE", chronology = "secular" }
+region = "central-asia"
+groups = ["mongol-empire"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "Treccani, “Mongoli”", url = "https://www.treccani.it/enciclopedia/mongoli/" }, { cite = "University of Washington, Silk Road Seattle, “The Mongols”", url = "https://depts.washington.edu/silkroad/exhibit/mongols/essay.html" }]
+notes = "Assembly on the Onon River, 1206."
+
+[[events]]
+id = "mongols-conquer-khwarazm"
+title = { en = "Genghis Khan’s armies overrun Khwarazm", it = "Le armate di Gengis Khan travolgono il Khwarizm" }
+when = { from = "1219 CE", to = "1221 CE", chronology = "secular" }
+region = "central-asia"
+groups = ["mongol-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "University of Washington, Silk Road Seattle, “The Mongols”", url = "https://depts.washington.edu/silkroad/exhibit/mongols/essay.html" }, { cite = "Treccani, “Mongoli (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/mongoli_(Enciclopedia-Italiana)/" }]
+notes = "UW: invasion 1219-1220; Treccani: 1221."
+
+[[events]]
+id = "karakorum-walled"
+title = { en = "Ögedei walls Karakorum, the Mongol capital", it = "Ögödei cinge di mura Karakorum, capitale mongola" }
+when = { year = "1235 CE", chronology = "secular" }
+place = "karakorum"
+groups = ["mongol-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Mongoli (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/mongoli_(Enciclopedia-Italiana)/" }]
+notes = "1235; other Treccani entries say Genghis already made the site his capital."
+
+[[events]]
+id = "pax-mongolica"
+title = { en = "Pax Mongolica: trade and travel across Eurasia", it = "Pax mongolica: commerci e viaggi attraverso l’Eurasia" }
+when = { from = "c. 1250 CE", to = "c. 1350 CE", chronology = "secular" }
+region = "central-asia"
+groups = ["mongol-empire"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), “The Mongols in World History”", url = "https://afe.easia.columbia.edu/mongols/history/history5.htm" }, { cite = "University of Washington, Silk Road Seattle, “The Mongols”", url = "https://depts.washington.edu/silkroad/exhibit/mongols/essay.html" }]
+notes = "AfE speaks of about 100 years; UW puts the widest extent in the 13th century and the Ilkhanate's break-up in the 1330s. The two end years are our rounding."
+
+[[events]]
+id = "timur-makes-samarkand-capital"
+title = { en = "Timur takes power and rules from Samarkand", it = "Tamerlano prende il potere e regna da Samarcanda" }
+when = { from = "1370 CE", to = "1405 CE", chronology = "secular" }
+place = "samarkand"
+groups = ["timurid-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “L’Asia islamica: Asia centrale”", url = "https://www.treccani.it/enciclopedia/l-asia-islamica-asia-centrale_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Tamerlano”", url = "https://www.treccani.it/enciclopedia/tamerlano/" }]
+notes = "Reign 1370-1405 with Samarkand as capital; “Tamerlano” says his conquests began about 1360."
+
+[[events]]
+id = "ulugh-beg-observatory"
+title = { en = "Ulugh Beg builds an observatory at Samarkand", it = "Ulugh Beg costruisce un osservatorio a Samarcanda" }
+when = { year = "1428 CE", chronology = "secular" }
+place = "samarkand"
+groups = ["timurid-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Ulugh Beg (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/ulugh-beg_(Dizionario-di-Storia)/" }]
+notes = "Treccani states 1428."
+
+[[events]]
+id = "fifth-dalai-lama-rules-tibet"
+title = { en = "The Fifth Dalai Lama gains political rule of Tibet", it = "Il quinto Dalai Lama ottiene il governo del Tibet" }
+when = { year = "1642 CE", chronology = "secular" }
+place = "lhasa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Dalai lama (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/dalai-lama_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Tibet”", url = "https://www.treccani.it/enciclopedia/tibet/" }]
+notes = "Gushri Khan gave him temporal power in 1642. The title Dalai Lama dates from 1578."
+
+[[events]]
+id = "ahmad-shah-founds-afghan-state"
+title = { en = "Ahmad Shah Durrani founds an Afghan kingdom", it = "Ahmad Shah Durrani fonda un regno afghano" }
+when = { year = "1747 CE", chronology = "secular" }
+region = "central-asia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Afghanistan”", url = "https://www.treccani.it/enciclopedia/afghanistan/" }]
+notes = "Proclaimed king at Kandahar after Nader Shah's death."
+
+[[events]]
+id = "russia-conquers-central-asia"
+title = { en = "Russia conquers much of Central Asia", it = "La Russia conquista gran parte dell’Asia centrale" }
+when = { from = "1865 CE", to = "1876 CE", chronology = "secular" }
+region = "central-asia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Taskent (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/taskent_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Turkestan (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/turkestan_(Dizionario-di-Storia)/" }]
+notes = "Tashkent 1865; Bukhara and Samarkand 1868; Khiva 1873; Kokand 1876."
+
+[[events]]
+id = "anglo-afghan-wars"
+title = { en = "Three wars between Britain and Afghanistan", it = "Tre guerre tra Gran Bretagna e Afghanistan" }
+when = { from = "1839 CE", to = "1919 CE", chronology = "secular" }
+place = "kabul"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Afghanistan”", url = "https://www.treccani.it/enciclopedia/afghanistan/" }]
+notes = "1839-42, 1878-79 and 1919; the third ends with British recognition of independence."
+
+[[events]]
+id = "soviet-invasion-of-afghanistan"
+title = { en = "Soviet troops intervene in Afghanistan", it = "Le truppe sovietiche intervengono in Afghanistan" }
+when = { from = "1979 CE", to = "1989 CE", chronology = "secular" }
+place = "kabul"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Afghanistan”", url = "https://www.treccani.it/enciclopedia/afghanistan/" }]
+notes = "Intervention in 1979; withdrawal complete on 15 February 1989."
+
+[[events]]
+id = "tibetan-uprising"
+title = { en = "Uprising in Lhasa; the Dalai Lama leaves for India", it = "Rivolta a Lhasa; il Dalai Lama si rifugia in India" }
+when = { year = "1959 CE", chronology = "secular" }
+place = "lhasa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Tibet”", url = "https://www.treccani.it/enciclopedia/tibet/" }]
+notes = "March 1959. China had resumed control of Tibet in 1951."
+
+[[events]]
+id = "china-takes-control-of-tibet"
+title = { en = "China takes control of Tibet", it = "La Cina assume il controllo del Tibet" }
+when = { year = "1951 CE", chronology = "secular" }
+place = "lhasa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Tibet”", url = "https://www.treccani.it/enciclopedia/tibet/" }]
+notes = "Treccani: in 1951 China resumed military and economic control of Tibet, undertaking to respect the Dalai Lama’s prerogatives."
+
+[[events]]
+id = "central-asian-states-independent"
+title = { en = "Five Central Asian republics become independent", it = "Cinque repubbliche dell’Asia centrale diventano indipendenti" }
+when = { year = "1991 CE", chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Turkestan (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/turkestan_(Dizionario-di-Storia)/" }]
+notes = "Independence after the end of the USSR."
+
+[[events]]
+id = "war-in-afghanistan-2001"
+title = { en = "US-led forces attack Afghanistan; the Taliban fall", it = "Attacco guidato dagli USA in Afghanistan; cadono i talebani" }
+when = { year = "2001 CE", chronology = "secular" }
+place = "kabul"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Afghanistan”", url = "https://www.treccani.it/enciclopedia/afghanistan/" }]
+notes = "After the attacks of 11 September; Kabul fell on 13 November."
+
+[[events]]
+id = "taliban-return-to-kabul"
+title = { en = "The Taliban take Kabul again", it = "I talebani riprendono Kabul" }
+when = { year = "2021 CE", chronology = "secular" }
+place = "kabul"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Afghanistan”", url = "https://www.treccani.it/enciclopedia/afghanistan/" }]
+notes = "August 2021, as NATO forces withdrew."
+
+[[events]]
+id = "armenia-adopts-christianity"
+title = { en = "Armenia adopts Christianity as state religion", it = "L’Armenia adotta il cristianesimo come religione di Stato" }
+when = { year = "301 CE", chronology = "secular" }
+region = "asia-minor"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Vatican, John Paul II, Apostolic Letter on the 1700th anniversary of the Baptism of Armenia (2001)", url = "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2001/documents/hf_jp-ii_apl_20010217_battesimo-armenia.html" }, { cite = "Treccani, “Armenia”", url = "https://www.treccani.it/enciclopedia/armenia/" }]
+notes = "301 is the traditional date (Vatican letter); Treccani says only the beginning of the 4th century."
+
+[[events]]
+id = "armenian-alphabet-and-bible"
+title = { en = "An Armenian alphabet opens the way to an Armenian Bible", it = "Nasce l’alfabeto armeno, via alla Bibbia in armeno" }
+when = { between = ["405 CE", "406 CE"], chronology = "secular" }
+region = "asia-minor"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Caucaso, culture del (Enciclopedia dell’Arte Antica)”", url = "https://www.treccani.it/enciclopedia/culture-del-caucaso_(Enciclopedia-dell'-Arte-Antica)/" }, { cite = "Treccani, “Armenia”", url = "https://www.treccani.it/enciclopedia/armenia/" }, { cite = "it-2 “Versions” (Armenian)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }]
+notes = "Alphabet 405-406 (Treccani), tradition credits Mesrop; it-2 dates the Armenian version to the 5th century."
+
+[[events]]
+id = "armenian-massacres-and-deportations"
+title = { en = "Massacres and deportations of Armenians", it = "Massacri e deportazioni degli armeni" }
+when = { from = "1915 CE", to = { year = "1916 CE", alternatives = [{ year = "1918 CE", chronology = "secular", sources = [{ cite = "Treccani, “Armenia”", url = "https://www.treccani.it/enciclopedia/armenia/" }] }] }, chronology = "secular" }
+region = "asia-minor"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "United States Holocaust Memorial Museum, Holocaust Encyclopedia, “The Armenian Genocide (1915-16): Overview”", url = "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview" }, { cite = "Treccani, “Armenia”", url = "https://www.treccani.it/enciclopedia/armenia/" }]
+notes = "In the Ottoman Empire, spring 1915 to autumn 1916 (USHMM); Treccani gives 1915-18. Both sources call it genocide."

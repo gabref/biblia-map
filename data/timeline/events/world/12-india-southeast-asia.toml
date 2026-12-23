@@ -1,0 +1,531 @@
+# World history: India, South Asia and Southeast Asia (batch india-southeast-asia).
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "indus-cities-decline"
+title = { en = "The cities of the Indus valley decline", it = "Declinano le città della valle dell’Indo" }
+when = { year = "c. 1750 BCE", chronology = "secular", alternatives = [{ year = "c. 1500 BCE", chronology = "secular", notes = "Treccani: end of the civilization with the arrival of Indo-European peoples." }] }
+region = "india"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }]
+notes = "AFE gives the Indus civilization as 2300-1750 BCE; Treccani (Dizionario di Storia) 2600-1750, and elsewhere in the same work and in the India entry its end is put c. 1500. Only the decline is drawn."
+
+[[events]]
+id = "vedic-age-india"
+title = { en = "The age of the Vedas in northern India", it = "L’età dei Veda nell’India settentrionale" }
+when = { from = "c. 1500 BCE", to = "c. 1000 BCE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “India”", url = "https://www.treccani.it/enciclopedia/india/" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "Treccani dates the Vedic age c. 1500-1000 BCE. AFE speaks of an Indo-Aryan migration c. 1750-1000 BCE and does not name the Vedas."
+
+[[events]]
+id = "first-cities-on-the-ganges"
+title = { en = "Cities grow in the Ganges plain", it = "Nascono le città nella pianura del Gange" }
+when = { between = ["600 BCE", "400 BCE"], chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del subcontinente indiano. La pianura gangetica”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-subcontinente-indiano-la-pianura-gangetica_(Il-Mondo-dell'Archeologia)/" }]
+notes = "The page: a village at Rajgir in the 6th century BCE, Pataliputra probably founded in the 5th, first cities and full urban centres from about 400 BCE."
+
+[[events]]
+id = "buddha-teaches"
+title = { en = "The Buddha teaches in northern India", it = "Il Buddha insegna nell’India settentrionale" }
+when = { year = "c. 500 BCE", chronology = "secular", alternatives = [{ year = "c. 450 BCE", chronology = "secular", notes = "SEP: many scholars now put the death c. 405 BCE." }] }
+region = "india"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Buddha”", url = "https://www.treccani.it/enciclopedia/buddha/" }, { cite = "Stanford Encyclopedia of Philosophy, “Buddha”", url = "https://plato.stanford.edu/entries/buddha/" }]
+notes = "Treccani: born c. 560, died 480 BCE. SEP: traditionally c. 560-480, many scholars now put the death c. 405 BCE (floruit c. 450)."
+
+[[events]]
+id = "mahavira-jainism"
+title = { en = "Mahavira reforms and spreads Jainism", it = "Mahavira riforma e diffonde il giainismo" }
+when = { between = ["600 BCE", "501 BCE"], chronology = "secular" }
+region = "india"
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Treccani, “Mahavira”", url = "https://www.treccani.it/enciclopedia/mahavira/" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "Treccani places Mahavira in the 6th century BCE, a little before the Buddha; AFE puts Buddhism and Jainism c. 500 BCE."
+
+[[events]]
+id = "alexander-reaches-india"
+title = { en = "Alexander reaches India and wins at the Hydaspes", it = "Alessandro arriva in India e vince sull’Idaspe" }
+when = { year = "326 BCE", label = { en = "May", it = "maggio" }, chronology = "secular" }
+region = "india"
+groups = ["greek-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Hydaspes (326 BCE)”", url = "https://www.livius.org/articles/battle/hydaspes" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "Battle against Porus, May 326 BCE (Livius)."
+
+[[events]]
+id = "chandragupta-takes-magadha"
+title = { en = "Chandragupta Maurya takes power in Magadha", it = "Chandragupta Maurya prende il potere nel Magadha" }
+when = { year = "c. 321 BCE", chronology = "secular", alternatives = [{ year = "c. 322 BCE", chronology = "secular", notes = "Treccani, Dizionario di Storia." }] }
+place = "pataliputra"
+groups = ["maurya-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Maurya”", url = "https://www.livius.org/articles/dynasty/maurya/" }, { cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }]
+notes = "Livius 321 BCE; Treccani c. 322."
+
+[[events]]
+id = "ashoka-edicts"
+title = { en = "Ashoka rules and has his edicts carved", it = "Ashoka regna e fa incidere i suoi editti" }
+when = { from = { year = "c. 269 BCE", alternatives = [{ year = "274 BCE", chronology = "secular", notes = "Treccani, Dizionario di Storia." }, { year = "272 BCE", chronology = "secular", notes = "Livius, article “Maurya”." }] }, to = "232 BCE", chronology = "secular" }
+place = "pataliputra"
+groups = ["maurya-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Livius, “Maurya”", url = "https://www.livius.org/articles/dynasty/maurya/" }, { cite = "Livius, “Ashoka’s Rock Edicts”", url = "https://www.livius.org/sources/content/ashoka-s-rock-edicts/" }, { cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }]
+notes = "The span is the reign: Livius (edicts page) 269-232, Livius (Maurya) accession 272, Treccani 274-232. The edicts fall within it."
+
+[[events]]
+id = "buddhism-reaches-sri-lanka"
+title = { en = "Buddhism reaches Sri Lanka", it = "Il buddhismo arriva in Sri Lanka" }
+when = { between = ["250 BCE", "201 BCE"], chronology = "secular" }
+place = "anuradhapura"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Tissa”", url = "https://www.treccani.it/enciclopedia/tissa_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Mahinda”", url = "https://www.treccani.it/enciclopedia/mahinda_(Dizionario-di-Storia)/" }]
+notes = "Tradition: Mahinda, son of Ashoka, converts king Tissa, who reigned in the second half of the 3rd century BCE. Treccani (Mahinda) says the story is not historically proven."
+
+[[events]]
+id = "south-india-roman-trade"
+title = { en = "South India trades with the Roman world", it = "L’India meridionale commercia con il mondo romano" }
+when = { from = "c. 1 CE", to = "c. 200 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Enciclopedia dell’arte antica, “Arikamedu”", url = "https://www.treccani.it/enciclopedia/arikamedu_(Enciclopedia-dell'-Arte-Antica)/" }, { cite = "Treccani, “India”", url = "https://www.treccani.it/enciclopedia/india/" }]
+notes = "Arikamedu entry: Indo-Roman trading station, Arretine ware c. 20-50 CE; the Treccani India entry mentions sea trade with Rome in the Andhra kingdom. Span is an estimate from these two."
+
+[[events]]
+id = "brahmagupta-rules-for-zero"
+title = { en = "Brahmagupta sets out rules for zero", it = "Brahmagupta formula le regole dello zero" }
+when = { year = "628 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "MacTutor (University of St Andrews), “Brahmagupta”", url = "https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/" }, { cite = "MacTutor (University of St Andrews), “A history of Zero”", url = "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/" }]
+notes = "Brahmasphutasiddhanta, 628. The history of zero page says the first undisputed dated inscription with zero is 876; so the title does not say India invented it in the Gupta age."
+
+[[events]]
+id = "arabs-conquer-sindh"
+title = { en = "Arab armies conquer Sindh", it = "Gli arabi conquistano il Sind" }
+when = { year = "711 CE", chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "AFE: Arabs take Sind in 711."
+
+[[events]]
+id = "chola-temple-at-thanjavur"
+title = { en = "Rajaraja I builds the great temple of Thanjavur", it = "Rajaraja I fa costruire il grande tempio di Thanjavur" }
+when = { between = ["985 CE", "1014 CE"], chronology = "secular" }
+place = "thanjavur"
+groups = ["chola-kingdom"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Chola”", url = "https://www.treccani.it/enciclopedia/chola_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Rajaraja I”", url = "https://www.treccani.it/enciclopedia/rajaraja-i-detto-il-grande_(Dizionario-di-Storia)/" }]
+
+[[events]]
+id = "mahmud-ghazni-raids-india"
+title = { en = "Mahmud of Ghazni raids northern India", it = "Mahmud di Ghazna compie incursioni nel nord dell’India" }
+when = { from = { year = "1001 CE", alternatives = [{ year = "997 CE", chronology = "secular", notes = "AFE." }] }, to = { year = "1026 CE", alternatives = [{ year = "1027 CE", chronology = "secular", notes = "AFE." }] }, chronology = "secular" }
+region = "india"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Mahmud di Ghazna”", url = "https://www.treccani.it/enciclopedia/mahmud-di-ghazna_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "Treccani 1001-1026 (Punjab campaigns); AFE 997-1027."
+
+[[events]]
+id = "timur-sacks-delhi"
+title = { en = "Timur sacks Delhi", it = "Tamerlano saccheggia Delhi" }
+when = { year = "1398 CE", chronology = "secular" }
+place = "delhi"
+groups = ["delhi-sultanate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Delhi, sultanato di”", url = "https://www.treccani.it/enciclopedia/sultanato-di-delhi/" }, { cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }]
+
+[[events]]
+id = "vasco-da-gama-reaches-calicut"
+title = { en = "Vasco da Gama reaches India by sea", it = "Vasco da Gama arriva in India via mare" }
+when = { year = "1498 CE", label = { en = "18 May", it = "18 maggio" }, chronology = "secular" }
+place = "calicut"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia dei ragazzi, “Gama, Vasco da”", url = "https://www.treccani.it/enciclopedia/vasco-da-gama_(Enciclopedia-dei-ragazzi)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "Lands at Calicut."
+
+[[events]]
+id = "guru-nanak-founds-sikh-community"
+title = { en = "Guru Nanak founds the Sikh community", it = "Guru Nanak fonda la comunità sikh" }
+when = { between = ["1500 CE", "1538 CE"], chronology = "secular" }
+region = "india"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Nanak”", url = "https://www.treccani.it/enciclopedia/nanak/" }, { cite = "Treccani, “India”", url = "https://www.treccani.it/enciclopedia/india/" }]
+notes = "Treccani: Nanak lived 1469-1538; the India entry says Sikhism arises in the 16th century. No founding year stated, so the range is derived."
+
+[[events]]
+id = "babur-founds-mughal-rule"
+title = { en = "Babur wins at Panipat and founds Mughal rule", it = "Babur vince a Panipat e fonda il dominio moghul" }
+when = { year = "1526 CE", chronology = "secular" }
+region = "india"
+groups = ["mughal-empire", "delhi-sultanate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Mughal, impero”", url = "https://www.treccani.it/enciclopedia/impero-mughal_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Delhi, sultanato di”", url = "https://www.treccani.it/enciclopedia/sultanato-di-delhi/" }]
+
+[[events]]
+id = "east-india-company-chartered"
+title = { en = "England charters the East India Company", it = "L’Inghilterra concede la carta alla Compagnia delle Indie" }
+when = { year = "1600 CE", chronology = "secular" }
+region = "india"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia dei ragazzi, “Indie, Compagnie delle”", url = "https://www.treccani.it/enciclopedia/compagnie-delle-indie_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, Dizionario di Storia, “East India Company”", url = "https://www.treccani.it/enciclopedia/east-india-company_(Dizionario-di-Storia)/" }]
+notes = "Founded in London in 1599; charter from Elizabeth I in 1600."
+
+[[events]]
+id = "taj-mahal-built"
+title = { en = "Shah Jahan builds the Taj Mahal at Agra", it = "Shah Jahan fa costruire il Taj Mahal ad Agra" }
+when = { from = { year = "1632 CE", alternatives = [{ year = "1631 CE", chronology = "secular", notes = "Official Taj Mahal site: works begin about 1631." }] }, to = { year = "1648 CE", alternatives = [{ year = "1653 CE", chronology = "secular", notes = "Outlying buildings and gardens finished (official Taj Mahal site)." }] }, chronology = "secular" }
+place = "agra"
+groups = ["mughal-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Government of Uttar Pradesh, Taj Mahal official site, “Creation history of Taj Mahal”", url = "https://tajmahal.gov.in/creation-history-of-taj-mahal.aspx" }, { cite = "Treccani, “Agra”", url = "https://www.treccani.it/enciclopedia/agra/" }, { cite = "Treccani, Dizionario di Storia, “Mughal, impero”", url = "https://www.treccani.it/enciclopedia/impero-mughal_(Dizionario-di-Storia)/" }]
+notes = "Treccani (Agra) gives 1632 for the mausoleum; the official site has works from about 1631, mausoleum complete 1648, whole complex 1653."
+
+[[events]]
+id = "battle-of-plassey"
+title = { en = "The East India Company wins at Plassey", it = "La Compagnia delle Indie vince a Plassey" }
+when = { year = "1757 CE", chronology = "secular" }
+region = "india"
+groups = ["british-rule-india", "mughal-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “East India Company”", url = "https://www.treccani.it/enciclopedia/east-india-company_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: South Asia”", url = "https://afe.easia.columbia.edu/timelines/southasia_timeline.htm" }]
+notes = "Gives the Company rule over Bengal."
+
+[[events]]
+id = "carey-bengali-bible"
+title = { en = "William Carey issues a complete Bengali Bible", it = "William Carey pubblica una Bibbia completa in bengali" }
+when = { year = "1809 CE" }
+region = "india"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Awake! 8 June 1979, pp. 24-26, “Translating the Bible in India” (g79 6/8)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101979409" }]
+notes = "Awake!: press in Calcutta 1798, at Serampore 1800, the whole Bible in Bengali four years after 1805, hence 1809 (derived)."
+
+[[events]]
+id = "indian-rising-of-1857"
+title = { en = "Rising against East India Company rule", it = "Rivolta contro il dominio della Compagnia delle Indie" }
+when = { year = "1857 CE", chronology = "secular" }
+region = "india"
+groups = ["british-rule-india", "mughal-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Mughal, impero”", url = "https://www.treccani.it/enciclopedia/impero-mughal_(Dizionario-di-Storia)/" }]
+notes = "Begins as a mutiny of Indian soldiers; suppressed by 1858."
+
+[[events]]
+id = "british-crown-takes-over-india"
+title = { en = "The British Crown takes over rule of India", it = "La Corona britannica assume il governo dell’India" }
+when = { year = "1858 CE", chronology = "secular" }
+region = "india"
+groups = ["british-rule-india"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “East India Company”", url = "https://www.treccani.it/enciclopedia/east-india-company_(Dizionario-di-Storia)/" }]
+
+[[events]]
+id = "gandhi-salt-march"
+title = { en = "Gandhi leads the Salt March", it = "Gandhi guida la marcia del sale" }
+when = { year = "1930 CE", chronology = "secular" }
+region = "india"
+groups = ["british-rule-india"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Atlante, “Settant’anni senza Gandhi”", url = "https://www.treccani.it/magazine/atlante/cultura/Settant_anni_senza_Gandhi.html" }]
+notes = "320 km in 24 days from Ahmedabad to Dandi."
+
+[[events]]
+id = "independence-and-partition-of-india"
+title = { en = "India and Pakistan become independent", it = "India e Pakistan diventano indipendenti" }
+when = { year = "1947 CE", label = { en = "15 August", it = "15 agosto" }, chronology = "secular" }
+region = "india"
+groups = ["pakistan", "british-rule-india"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “India”", url = "https://www.treccani.it/enciclopedia/india_(Dizionario-di-Storia)/" }, { cite = "Office of the Historian, US Department of State, “India”", url = "https://history.state.gov/countries/india" }]
+notes = "Partition of British India."
+
+[[events]]
+id = "gandhi-assassinated"
+title = { en = "Gandhi is assassinated in Delhi", it = "Gandhi viene assassinato a Delhi" }
+when = { year = "1948 CE", label = { en = "30 January", it = "30 gennaio" }, chronology = "secular" }
+place = "delhi"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Atlante, “Settant’anni senza Gandhi”", url = "https://www.treccani.it/magazine/atlante/cultura/Settant_anni_senza_Gandhi.html" }, { cite = "Treccani, Enciclopedia dei ragazzi, “India, storia della”", url = "https://www.treccani.it/enciclopedia/storia-della-india_(Enciclopedia-dei-ragazzi)/" }]
+
+[[events]]
+id = "sri-lanka-becomes-independent"
+title = { en = "Ceylon (Sri Lanka) becomes independent", it = "Ceylon (Sri Lanka) diventa indipendente" }
+when = { year = "1948 CE", chronology = "secular" }
+region = "india"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Sri Lanka”", url = "https://www.treccani.it/enciclopedia/sri-lanka_(Dizionario-di-Storia)/" }]
+notes = "Within the Commonwealth."
+
+[[events]]
+id = "burma-becomes-independent"
+title = { en = "Burma becomes independent from Britain", it = "La Birmania diventa indipendente dal Regno Unito" }
+when = { year = "1948 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Birmania”", url = "https://www.treccani.it/enciclopedia/birmania_(Dizionario-di-Storia)/" }]
+notes = "British rule ends January 1948."
+
+[[events]]
+id = "bangladesh-becomes-independent"
+title = { en = "Bangladesh becomes independent from Pakistan", it = "Il Bangladesh diventa indipendente dal Pakistan" }
+when = { year = "1971 CE", chronology = "secular" }
+region = "india"
+groups = ["pakistan"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Bangladesh”", url = "https://www.treccani.it/enciclopedia/bangladesh_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Pakistan”", url = "https://www.treccani.it/enciclopedia/pakistan_(Dizionario-di-Storia)/" }]
+notes = "Independence declared 26 March 1971, then war."
+
+[[events]]
+id = "dong-son-bronzes"
+title = { en = "Dong Son bronze drums in northern Vietnam", it = "I tamburi di bronzo di Dong Son in Vietnam" }
+when = { year = "c. 500 BCE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Vietnam”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-vietnam_(Il-Mondo-dell'Archeologia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }]
+notes = "AFE: Dong Son culture c. 500 BCE; Treccani: develops in the mid first millennium BCE, necropolis radiocarbon dates from c. 800 BCE to c. 200 CE."
+
+[[events]]
+id = "han-conquer-northern-vietnam"
+title = { en = "Han China conquers northern Vietnam", it = "La Cina degli Han conquista il nord del Vietnam" }
+when = { year = "111 BCE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Vietnam”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-vietnam_(Il-Mondo-dell'Archeologia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }]
+notes = "Nan Yue conquered by Han Wudi."
+
+[[events]]
+id = "trung-sisters-revolt"
+title = { en = "The Trung sisters revolt against Chinese rule", it = "Le sorelle Trung si ribellano al dominio cinese" }
+when = { from = "40 CE", to = "43 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Vietnam”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-vietnam_(Il-Mondo-dell'Archeologia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }]
+notes = "Suppressed by Ma Yuan."
+
+[[events]]
+id = "funan-sea-trade"
+title = { en = "Funan trades between India and China", it = "Il Funan commercia tra India e Cina" }
+when = { from = "c. 150 CE", to = "c. 550 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Cambogia”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-cambogia_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Cambogia”", url = "https://www.treccani.it/enciclopedia/cambogia/" }]
+notes = "Indian influence spreads through such ports. AFE (Vietnam) puts Funan as early as 111 BCE."
+
+[[events]]
+id = "borobudur-built"
+title = { en = "Borobudur is built in Java", it = "A Giava viene costruito il Borobudur" }
+when = { year = "c. 800 CE", chronology = "secular" }
+place = "borobudur"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Indonesia”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-indonesia_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Indonesia”", url = "https://www.treccani.it/enciclopedia/indonesia/" }]
+notes = "Treccani (archaeology): c. 800 is a scholarly dating; an inscription shows it already built in 842. Sailendra dynasty."
+
+[[events]]
+id = "vietnam-wins-independence-939"
+title = { en = "Vietnam breaks free from Chinese rule", it = "Il Vietnam si libera dal dominio cinese" }
+when = { year = "939 CE", chronology = "secular", alternatives = [{ year = "968 CE", chronology = "secular", notes = "Treccani, Il mondo dell’archeologia." }] }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }, { cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Vietnam”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-vietnam_(Il-Mondo-dell'Archeologia)/" }]
+notes = "AFE: Ngo Quyen ends Chinese political domination in 939. Treccani (archaeology) speaks of 968 and the expulsion of the Song by a Le dynasty."
+
+[[events]]
+id = "angkor-wat-built"
+title = { en = "Suryavarman II builds Angkor Wat", it = "Suryavarman II fa costruire Angkor Wat" }
+when = { between = ["1113 CE", "1150 CE"], chronology = "secular" }
+place = "angkor"
+groups = ["khmer-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Il mondo dell’archeologia, “L’archeologia del Sud-Est asiatico. Cambogia”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-sud-est-asiatico-cambogia_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Reign c. 1113-1150."
+
+[[events]]
+id = "vietnam-repels-mongols"
+title = { en = "Vietnam repels the Mongol invasions", it = "Il Vietnam respinge le invasioni mongole" }
+when = { between = ["1280 CE", "1289 CE"], chronology = "secular" }
+region = "southeast-asia"
+groups = ["dai-viet"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }]
+notes = "AFE: Mongol invasions repelled in the 1280s. The 1293 expedition to Java is the start of the Majapahit group."
+
+[[events]]
+id = "islam-spreads-in-southeast-asia"
+title = { en = "Islam spreads through the islands of Southeast Asia", it = "L’islam si diffonde nelle isole del Sud-est asiatico" }
+when = { from = "c. 1300 CE", to = "c. 1600 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Enciclopedia dei ragazzi, “Indonesia, storia della”", url = "https://www.treccani.it/enciclopedia/storia-della-indonesia_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Indonesia”", url = "https://www.treccani.it/enciclopedia/indonesia/" }]
+notes = "Treccani (ragazzi): sultanates from the 14th century, majority religion by the end of the 16th; the Indonesia entry says 15th century."
+
+[[events]]
+id = "portuguese-take-malacca"
+title = { en = "The Portuguese take Malacca", it = "I portoghesi conquistano Malacca" }
+when = { year = "1511 CE", chronology = "secular" }
+place = "malacca"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Malaysia”", url = "https://www.treccani.it/enciclopedia/malaysia/" }]
+
+[[events]]
+id = "magellan-reaches-philippines"
+title = { en = "Magellan reaches the Philippines", it = "Magellano arriva nelle Filippine" }
+when = { year = "1521 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Filippine”", url = "https://www.treccani.it/enciclopedia/filippine_(Dizionario-di-Storia)/" }]
+
+[[events]]
+id = "dutch-found-batavia"
+title = { en = "The Dutch found Batavia, now Jakarta", it = "Gli olandesi fondano Batavia, l’odierna Giacarta" }
+when = { year = "1619 CE", chronology = "secular" }
+place = "jakarta"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Indie olandesi”", url = "https://www.treccani.it/enciclopedia/indie-olandesi_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Indonesia”", url = "https://www.treccani.it/enciclopedia/indonesia/" }]
+notes = "Governor-general Coen builds it on the ruins of Jacatra."
+
+[[events]]
+id = "krakatoa-eruption"
+title = { en = "Krakatoa erupts; about 36,000 die", it = "Eruzione del Krakatoa: circa 36.000 morti" }
+when = { year = "1883 CE", label = { en = "26-27 August", it = "26-27 agosto" }, chronology = "secular" }
+region = "southeast-asia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Krakatoa”", url = "https://www.treccani.it/enciclopedia/krakatoa_(Enciclopedia-Italiana)/" }]
+
+[[events]]
+id = "philippine-revolution"
+title = { en = "Revolution in the Philippines; Rizal is executed", it = "Rivoluzione nelle Filippine; Rizal viene giustiziato" }
+when = { from = "1896 CE", to = "1898 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Filippine”", url = "https://www.treccani.it/enciclopedia/filippine_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Rizal y Alonso, José”", url = "https://www.treccani.it/enciclopedia/rizal-y-alonso-jose/" }]
+notes = "Independence proclaimed 1898; the islands then pass to the United States."
+
+[[events]]
+id = "japan-occupies-southeast-asia"
+title = { en = "Japan occupies much of Southeast Asia", it = "Il Giappone occupa gran parte del Sud-est asiatico" }
+when = { from = "1942 CE", to = "1945 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Atlante, “Cronologia della Seconda guerra mondiale”", url = "https://www.treccani.it/magazine/atlante/cultura/cronologia-della-seconda-guerra-mondiale.html" }, { cite = "Treccani, Dizionario di Storia, “Indonesia”", url = "https://www.treccani.it/enciclopedia/indonesia_(Dizionario-di-Storia)/" }]
+notes = "Manila January, Singapore February, Java March 1942; ends with Japan's surrender in 1945. Japan was in Indochina from 1940-41."
+
+[[events]]
+id = "indonesia-and-vietnam-declare-independence"
+title = { en = "Indonesia and Vietnam declare independence", it = "Indonesia e Vietnam proclamano l’indipendenza" }
+when = { year = "1945 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Indonesia”", url = "https://www.treccani.it/enciclopedia/indonesia_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Vietnam”", url = "https://www.treccani.it/enciclopedia/vietnam_(Dizionario-di-Storia)/" }]
+notes = "Indonesia 17 August; Democratic Republic of Vietnam proclaimed after Japan's surrender."
+
+[[events]]
+id = "battle-of-dien-bien-phu"
+title = { en = "The French are defeated at Dien Bien Phu", it = "I francesi sono sconfitti a Dien Bien Phu" }
+when = { year = "1954 CE", chronology = "secular" }
+place = "dien-bien-phu"
+groups = ["french-indochina"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Vietnam”", url = "https://www.treccani.it/enciclopedia/vietnam_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }]
+notes = "Followed by the Geneva agreements and the division of Vietnam."
+
+[[events]]
+id = "malaya-becomes-independent"
+title = { en = "Malaya becomes independent", it = "La Malesia diventa indipendente" }
+when = { year = "1957 CE", label = { en = "31 August", it = "31 agosto" }, chronology = "secular" }
+region = "southeast-asia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Malaysia”", url = "https://www.treccani.it/enciclopedia/malaysia/" }]
+notes = "31 August 1957; the federation becomes Malaysia in 1963."
+
+[[events]]
+id = "vietnam-war"
+title = { en = "The Vietnam War with United States involvement", it = "La guerra del Vietnam con l’intervento degli Stati Uniti" }
+when = { from = { year = "1965 CE", alternatives = [{ year = "1956 CE", chronology = "secular", notes = "AFE, start of the war." }] }, to = "1975 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Office of the Historian, US Department of State, “The Gulf of Tonkin and Escalation, 1964”", url = "https://history.state.gov/milestones/1961-1968/gulf-of-tonkin" }, { cite = "Office of the Historian, US Department of State, “Ending the Vietnam War, 1969-1973”", url = "https://history.state.gov/milestones/1969-1976/ending-vietnam" }, { cite = "Asia for Educators (Columbia University), “Timeline: Vietnam”", url = "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm" }]
+notes = "US bombing and ground troops from 1965, Saigon taken 30 April 1975. AFE counts the war from 1956."
+
+[[events]]
+id = "singapore-leaves-malaysia"
+title = { en = "Singapore leaves Malaysia and becomes independent", it = "Singapore esce dalla Malaysia e diventa indipendente" }
+when = { year = "1965 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Malaysia”", url = "https://www.treccani.it/enciclopedia/malaysia/" }]
+notes = "The page says Singapore was expelled from the federation in 1965."
+
+[[events]]
+id = "khmer-rouge-rule"
+title = { en = "The Khmer Rouge rule Cambodia; mass deaths", it = "I khmer rossi governano la Cambogia: stragi di massa" }
+when = { from = "1975 CE", to = "1979 CE", chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Cambogia”", url = "https://www.treccani.it/enciclopedia/cambogia/" }]
+
+[[events]]
+id = "indian-ocean-tsunami-2004"
+title = { en = "Earthquake and tsunami strike the Indian Ocean", it = "Terremoto e tsunami colpiscono l’Oceano Indiano" }
+when = { year = "2004 CE", label = { en = "December", it = "dicembre" }, chronology = "secular" }
+region = "southeast-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Indonesia”", url = "https://www.treccani.it/enciclopedia/indonesia/" }]
+notes = "Quake off Sumatra; hundreds of thousands of deaths, many in Aceh."

@@ -1,0 +1,507 @@
+# World history: Japan and Korea (research batch japan-korea).
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "rice-farming-spreads-in-japan"
+title = { en = "Irrigated rice farming spreads in Japan", it = "La risaia irrigata si diffonde in Giappone" }
+when = { year = "c. 300 BCE", chronology = "secular" }
+region = "japan"
+groups = ["yayoi-period"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "AfE puts the Yayoi culture about 300 BCE; Treccani dictionary from the 3rd century BCE; the Treccani encyclopedia article speaks of the 3rd century without BCE."
+
+[[events]]
+id = "japanese-envoy-reaches-han-court"
+title = { en = "A ruler in Japan receives a seal from the Han emperor", it = "Un sovrano in Giappone riceve un sigillo dall’imperatore Han" }
+when = { year = "57 CE", chronology = "secular" }
+region = ["japan", "china"]
+groups = ["yayoi-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Fukuoka City Museum, the gold seal (金印)", url = "https://museum.city.fukuoka.jp/gold/index.html" }]
+notes = "Museum: the accepted reading ties the gold seal to the Later Han book entry of 57 CE; authenticity has been debated."
+
+[[events]]
+id = "buddhism-reaches-japan"
+title = { en = "Buddhism reaches Japan from Baekje", it = "Il buddhismo arriva in Giappone da Baekje" }
+when = { year = "552 CE", chronology = "secular", alternatives = [{ year = "538 CE", chronology = "secular", sources = [{ cite = "New World Encyclopedia, “Asuka period”", url = "https://www.newworldencyclopedia.org/entry/Asuka_period" }] }] }
+region = ["japan", "korea"]
+groups = ["asuka-period"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }, { cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "New World Encyclopedia, “Asuka period”", url = "https://www.newworldencyclopedia.org/entry/Asuka_period" }]
+notes = "AfE, Treccani (traditional date) and the Korean book give 552; New World Encyclopedia gives 538."
+
+[[events]]
+id = "shotoku-becomes-regent"
+title = { en = "Prince Shotoku becomes regent of Japan", it = "Il principe Shotoku diventa reggente in Giappone" }
+when = { year = "593 CE", chronology = "secular" }
+region = "japan"
+groups = ["asuka-period"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "New World Encyclopedia, “Asuka period”", url = "https://www.newworldencyclopedia.org/entry/Asuka_period" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+notes = "593 from New World Encyclopedia (regency; constitution of 17 articles in 604). Treccani places Shotoku’s reforms at the start of the 7th century."
+
+[[events]]
+id = "taika-reforms"
+title = { en = "Taika reforms reorganise Japan on Chinese models", it = "Le riforme Taika riordinano il Giappone su modello cinese" }
+when = { year = "645 CE", chronology = "secular" }
+region = "japan"
+groups = ["asuka-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }]
+
+[[events]]
+id = "nara-becomes-capital"
+title = { en = "Nara becomes capital; the Kojiki chronicle follows", it = "Nara diventa capitale; segue la cronaca Kojiki" }
+when = { from = "710 CE", to = "712 CE", chronology = "secular" }
+place = "nara"
+groups = ["nara-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }]
+notes = "Capital 710; Kojiki, the oldest surviving Japanese text, 712."
+
+[[events]]
+id = "kyoto-becomes-capital"
+title = { en = "Heian-kyo (Kyoto) becomes the capital of Japan", it = "Heian-kyo (Kyoto) diventa capitale del Giappone" }
+when = { year = "794 CE", chronology = "secular" }
+place = "kyoto"
+groups = ["heian-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }]
+
+[[events]]
+id = "tale-of-genji-written"
+title = { en = "Murasaki Shikibu writes The Tale of Genji", it = "Murasaki Shikibu scrive il Genji monogatari" }
+when = { year = "c. 1001 CE", chronology = "secular" }
+place = "kyoto"
+groups = ["heian-period"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }]
+notes = "Treccani: written about 1001."
+
+[[events]]
+id = "first-shogunate-in-japan"
+title = { en = "Minamoto Yoritomo becomes shogun at Kamakura", it = "Minamoto Yoritomo diventa shogun a Kamakura" }
+when = { year = "1192 CE", chronology = "secular" }
+place = "kamakura"
+groups = ["kamakura-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }]
+notes = "AfE dates the Kamakura period from 1185."
+
+[[events]]
+id = "mongol-attacks-on-japan"
+title = { en = "Japan repels two Mongol invasions", it = "Il Giappone respinge due invasioni mongole" }
+when = { from = "1274 CE", to = "1281 CE", chronology = "secular", label = { en = "1274 and 1281", it = "1274 e 1281" } }
+region = ["japan", "korea", "china"]
+groups = ["kamakura-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }]
+notes = "Two separate expeditions, 1274 and 1281."
+
+[[events]]
+id = "onin-war"
+title = { en = "Onin War opens a century of civil wars in Japan", it = "La guerra Onin apre un secolo di guerre civili in Giappone" }
+when = { from = "1467 CE", to = "1477 CE", chronology = "secular" }
+place = "kyoto"
+groups = ["muromachi-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }, { cite = "Treccani, Storia della civiltà europea, “L’Asia degli asiatici”", url = "https://www.treccani.it/enciclopedia/l-asia-degli-asiatici_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+
+[[events]]
+id = "portuguese-reach-japan"
+title = { en = "Portuguese bring firearms; Francis Xavier follows", it = "I portoghesi portano armi da fuoco; poi Francesco Saverio" }
+when = { from = "1543 CE", to = "1549 CE", chronology = "secular", alternatives = [{ year = "1542 CE", chronology = "secular", sources = [{ cite = "Treccani, Storia della civiltà europea, “L’Asia degli asiatici”", url = "https://www.treccani.it/enciclopedia/l-asia-degli-asiatici_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }] }] }
+region = "japan"
+groups = ["muromachi-period"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Storia della civiltà europea, “L’Asia degli asiatici”", url = "https://www.treccani.it/enciclopedia/l-asia-degli-asiatici_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "Arrival 1542 or 1543 (Treccani “L’Asia degli asiatici”); Francis Xavier 1549."
+
+[[events]]
+id = "tokugawa-shogunate-begins"
+title = { en = "Tokugawa Ieyasu wins at Sekigahara, then rules as shogun", it = "Tokugawa Ieyasu vince a Sekigahara e diventa shogun" }
+when = { from = "1600 CE", to = "1603 CE", chronology = "secular" }
+place = "tokyo"
+groups = ["edo-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Edo, periodo”", url = "https://www.treccani.it/enciclopedia/periodo-edo_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+notes = "Battle 21 October 1600; shogun 1603 with the seat at Edo (Tokyo)."
+
+[[events]]
+id = "japan-closes-to-foreigners"
+title = { en = "Japan bans Christianity, then closes to most foreigners", it = "Il Giappone vieta il cristianesimo, poi chiude le porte" }
+when = { from = "1614 CE", to = "1641 CE", chronology = "secular" }
+region = "japan"
+groups = ["edo-period"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario Biografico degli Italiani, “Navarro, Paolo Pietro”", url = "https://www.treccani.it/enciclopedia/navarro-paolo-pietro-beato_(Dizionario-Biografico)/" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+notes = "Ban edict 27 January 1614 (earlier measure 1587); Treccani dates the start of sakoku to 1641, and its religion section mentions 1624 for closure to some foreigners."
+
+[[events]]
+id = "perry-reaches-japan"
+title = { en = "American ships under Perry arrive in Japan", it = "Le navi americane di Perry arrivano in Giappone" }
+when = { from = "1853 CE", to = "1854 CE", chronology = "secular" }
+region = ["japan", "north-america"]
+groups = ["edo-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }]
+notes = "Arrival 8 July 1853; treaty of 31 March 1854."
+
+[[events]]
+id = "meiji-restoration"
+title = { en = "Meiji restoration ends the shogunate", it = "La restaurazione Meiji pone fine allo shogunato" }
+when = { from = "1867 CE", to = "1868 CE", chronology = "secular" }
+place = "tokyo"
+groups = ["meiji-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }, { cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "Shogunate ended by edict in November 1867; Meiji era from 1868."
+
+[[events]]
+id = "meiji-constitution"
+title = { en = "Japan promulgates the Meiji Constitution", it = "Il Giappone promulga la Costituzione Meiji" }
+when = { year = "1889 CE", chronology = "secular", label = { en = "11 February", it = "11 febbraio" } }
+place = "tokyo"
+groups = ["meiji-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+
+[[events]]
+id = "japan-wins-wars-with-china-and-russia"
+title = { en = "Japan wins wars against China and then Russia", it = "Il Giappone vince le guerre contro la Cina e poi la Russia" }
+when = { from = "1894 CE", to = "1905 CE", chronology = "secular", label = { en = "1894–95 and 1904–05", it = "1894–95 e 1904–05" } }
+region = ["japan", "china", "korea"]
+groups = ["meiji-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "Two wars: 1894–95 (Shimonoseki) and 1904–05 (Portsmouth)."
+
+[[events]]
+id = "great-kanto-earthquake"
+title = { en = "Great Kanto earthquake devastates Tokyo region", it = "Il grande terremoto del Kanto devasta la regione di Tokyo" }
+when = { year = "1923 CE", chronology = "secular", label = { en = "1 September", it = "1° settembre" } }
+place = "tokyo"
+groups = ["taisho-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }]
+
+[[events]]
+id = "pearl-harbor-attack"
+title = { en = "Japan attacks Pearl Harbor; war with the United States", it = "Il Giappone attacca Pearl Harbor: guerra con gli Stati Uniti" }
+when = { year = "1941 CE", chronology = "secular", label = { en = "7 December", it = "7 dicembre" } }
+region = ["japan", "north-america", "oceania"]
+groups = ["showa-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "7 December in Hawaii; 8 December in Japan (NDL)."
+
+[[events]]
+id = "atomic-bombs-on-japan"
+title = { en = "Atomic bombs hit Hiroshima and Nagasaki; Japan surrenders", it = "Bombe atomiche su Hiroshima e Nagasaki; il Giappone si arrende" }
+when = { year = "1945 CE", chronology = "secular", label = { en = "August–September", it = "agosto–settembre" } }
+place = "hiroshima"
+groups = ["showa-period"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "Bombs 6 and 9 August; surrender announced 15 August, signed 2 September."
+
+[[events]]
+id = "postwar-constitution-of-japan"
+title = { en = "Japan’s new constitution takes effect", it = "Entra in vigore la nuova Costituzione del Giappone" }
+when = { year = "1947 CE", chronology = "secular", label = { en = "3 May", it = "3 maggio" } }
+place = "tokyo"
+groups = ["showa-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+
+[[events]]
+id = "tokyo-olympics-1964"
+title = { en = "Tokyo hosts the Olympic Games", it = "Tokyo ospita i Giochi olimpici" }
+when = { year = "1964 CE", chronology = "secular", label = { en = "10–24 October", it = "10–24 ottobre" } }
+place = "tokyo"
+groups = ["showa-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Olimpici, giochi”", url = "https://www.treccani.it/enciclopedia/giochi-olimpici_(Enciclopedia-Italiana)/" }]
+notes = "10 to 24 October 1964. The page does not say it was the first in Asia, so the title does not either."
+
+[[events]]
+id = "japan-earthquake-and-tsunami-2011"
+title = { en = "Earthquake and tsunami strike north-east Japan", it = "Terremoto e tsunami colpiscono il nord-est del Giappone" }
+when = { year = "2011 CE", chronology = "secular", label = { en = "11 March", it = "11 marzo" } }
+region = "japan"
+groups = ["heisei-period"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Japan Meteorological Agency, the 2011 Great East Japan Earthquake", url = "https://www.jma.go.jp/jma/en/2011_Earthquake/2011_Earthquake.html" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "Magnitude 9.0; damage to the Fukushima nuclear plant (Treccani)."
+
+[[events]]
+id = "silla-founded-traditional"
+title = { en = "Silla is founded, by its traditional date", it = "Nasce il regno di Silla, secondo la data tradizionale" }
+when = { year = "57 BCE", chronology = "secular" }
+region = "korea"
+groups = ["silla"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }]
+notes = "Traditional date. Goguryeo 37 BCE, Baekje 18 BCE. Treccani dates the Three Kingdoms period to 300-668 CE."
+
+[[events]]
+id = "wiman-takes-gojoseon"
+title = { en = "Wiman seizes the throne of Gojoseon", it = "Wiman si impadronisce del trono di Gojoseon" }
+when = { year = "194 BCE", chronology = "secular" }
+region = "korea"
+groups = ["gojoseon"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+notes = "Chronology table of the book."
+
+[[events]]
+id = "han-conquers-gojoseon"
+title = { en = "Han China conquers Gojoseon and sets up commanderies", it = "La Cina Han conquista Gojoseon e vi crea prefetture" }
+when = { year = "108 BCE", chronology = "secular" }
+region = ["korea", "china"]
+groups = ["gojoseon"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }]
+
+[[events]]
+id = "goguryeo-takes-lelang"
+title = { en = "Goguryeo takes Lelang, the Chinese commandery", it = "Goguryeo conquista Lelang, prefettura cinese" }
+when = { year = "313 CE", chronology = "secular" }
+region = ["korea", "china"]
+groups = ["goguryeo"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }]
+notes = "Treccani speaks of the end of Han rule at Lelang about 200 CE."
+
+[[events]]
+id = "buddhism-reaches-korea"
+title = { en = "Buddhism reaches Goguryeo, then Baekje", it = "Il buddhismo arriva a Goguryeo, poi a Baekje" }
+when = { from = "372 CE", to = "384 CE", chronology = "secular" }
+region = "korea"
+groups = ["goguryeo", "baekje"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }]
+notes = "Silla recognises it in 527/528."
+
+[[events]]
+id = "silla-unifies-korea"
+title = { en = "Silla and Tang defeat Goguryeo; Silla unifies Korea", it = "Silla e i Tang vincono Goguryeo; Silla unifica la Corea" }
+when = { year = "668 CE", chronology = "secular", alternatives = [{ year = "676 CE", chronology = "secular", sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }] }] }
+region = ["korea", "china"]
+groups = ["silla", "goguryeo"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }, { cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }]
+notes = "Baekje fell in 660; the book counts unification from 676, when the war with Tang ends."
+
+[[events]]
+id = "balhae-founded"
+title = { en = "Dae Joyeong founds the state of Balhae", it = "Dae Joyeong fonda lo stato di Balhae" }
+when = { year = "698 CE", chronology = "secular" }
+region = ["korea", "china"]
+groups = ["balhae"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+
+[[events]]
+id = "goryeo-founded"
+title = { en = "Wang Geon founds Goryeo, the source of the name Korea", it = "Wang Geon fonda Goryeo, da cui il nome Corea" }
+when = { year = "918 CE", chronology = "secular", alternatives = [{ year = "935 CE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Koryo”", url = "https://www.treccani.it/enciclopedia/koryo_(Dizionario-di-Storia)/" }] }] }
+place = "kaesong"
+groups = ["goryeo"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }, { cite = "Treccani, Dizionario di Storia, “Koryo”", url = "https://www.treccani.it/enciclopedia/koryo_(Dizionario-di-Storia)/" }]
+notes = "918 foundation; Treccani dictionary counts the dynasty from 935; reunification completed 936."
+
+[[events]]
+id = "mongols-invade-korea"
+title = { en = "Mongols invade Goryeo; war lasts until 1259", it = "I mongoli invadono Goryeo; la guerra dura fino al 1259" }
+when = { from = "1231 CE", to = "1259 CE", chronology = "secular" }
+region = ["korea", "central-asia"]
+groups = ["goryeo"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Dizionario di Storia, “Koryo”", url = "https://www.treccani.it/enciclopedia/koryo_(Dizionario-di-Storia)/" }]
+
+[[events]]
+id = "tripitaka-koreana-completed"
+title = { en = "The Tripitaka Koreana woodblocks are completed", it = "Completate le matrici in legno del Tripitaka coreano" }
+when = { year = "1251 CE", chronology = "secular" }
+region = "korea"
+groups = ["goryeo"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+notes = "Carved from the 1230s."
+
+[[events]]
+id = "jikji-printed"
+title = { en = "Jikji printed: oldest surviving book in metal type", it = "Il Jikji, il più antico libro a caratteri metallici conservato" }
+when = { year = "1377 CE", chronology = "secular" }
+region = "korea"
+groups = ["goryeo"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Korea.net, on the Jikji", url = "https://www.korea.net/NewsFocus/Culture/view?articleId=231185" }, { cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+
+[[events]]
+id = "joseon-founded"
+title = { en = "Joseon dynasty begins; in 1394 Seoul becomes capital", it = "Inizia la dinastia Joseon; nel 1394 Seoul diventa capitale" }
+when = { from = "1392 CE", to = "1394 CE", chronology = "secular", label = { en = "1392 and 1394", it = "1392 e 1394" } }
+place = "seoul"
+groups = ["joseon"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }, { cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }, { cite = "Seoul Museum of History, permanent exhibition, Joseon Seoul", url = "https://museum.seoul.go.kr/eng/exhibition/permanent/permExhibit/permExhibit1.jsp" }, { cite = "New World Encyclopedia, “Joseon Dynasty”", url = "https://www.newworldencyclopedia.org/entry/Joseon_Dynasty" }]
+notes = "Accession 1392. Seoul Museum of History and New World Encyclopedia date the move to Hanyang (Seoul) 1394; both Treccani articles give it together with 1392."
+
+[[events]]
+id = "korean-alphabet-created"
+title = { en = "King Sejong creates the Korean alphabet, Hangeul", it = "Il re Sejong crea l’alfabeto coreano (hangul)" }
+when = { year = "1443 CE", chronology = "secular", alternatives = [{ year = "1446 CE", chronology = "secular", sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }] }] }
+place = "seoul"
+groups = ["joseon"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Korea.net, on “The King’s Letters” and Hangeul", url = "https://www.korea.net/NewsFocus/Culture/view?articleId=172178" }, { cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }, { cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+notes = "Created 1443, promulgated 1446."
+
+[[events]]
+id = "japanese-invasions-of-korea"
+title = { en = "Japan invades Korea; Yi Sun-sin’s fleet resists", it = "Il Giappone invade la Corea; resiste la flotta di Yi Sun-sin" }
+when = { from = "1592 CE", to = "1598 CE", chronology = "secular" }
+region = ["korea", "japan", "china"]
+groups = ["joseon", "azuchi-momoyama-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Korea.net, tribute to Admiral Yi Sun-sin", url = "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=195238" }, { cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }]
+
+[[events]]
+id = "manchu-invasions-of-korea"
+title = { en = "Manchu invasions force Joseon to submit to the Qing", it = "Le invasioni mancesi sottomettono Joseon ai Qing" }
+when = { from = "1627 CE", to = "1636 CE", chronology = "secular", label = { en = "1627 and 1636", it = "1627 e 1636" } }
+region = ["korea", "china"]
+groups = ["joseon"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+notes = "The book: Later Jin, later Qing, invaded in 1627 and 1636 and Joseon capitulated."
+
+[[events]]
+id = "first-korean-catholic-baptism"
+title = { en = "First Korean Catholic baptised, in China", it = "Battezzato in Cina il primo cattolico coreano" }
+when = { year = "1784 CE", chronology = "secular", alternatives = [{ year = "1783 CE", chronology = "secular", sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }] }] }
+region = ["korea", "china"]
+groups = ["joseon"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+notes = "The book’s chronology table says 1784; its text says 1783 for Yi Seunghun."
+
+[[events]]
+id = "japan-korea-treaty-of-1876"
+title = { en = "A treaty with Japan opens Korea’s ports", it = "Un trattato con il Giappone apre i porti coreani" }
+when = { year = "1876 CE", chronology = "secular", label = { en = "February", it = "febbraio" } }
+region = ["korea", "japan"]
+groups = ["joseon"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }]
+
+[[events]]
+id = "japan-annexes-korea"
+title = { en = "Japan annexes Korea", it = "Il Giappone annette la Corea" }
+when = { year = "1910 CE", chronology = "secular", label = { en = "22 August", it = "22 agosto" } }
+place = "seoul"
+groups = ["korea-under-japanese-rule", "meiji-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }, { cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }]
+notes = "Protectorate since 1905."
+
+[[events]]
+id = "march-first-movement"
+title = { en = "March First Movement calls for Korean independence", it = "Il Movimento del 1° marzo chiede l’indipendenza della Corea" }
+when = { year = "1919 CE", chronology = "secular", label = { en = "1 March", it = "1° marzo" } }
+place = "seoul"
+groups = ["korea-under-japanese-rule"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "National Diet Library, “Modern Japan in Archives”, chronological table", url = "https://www.ndl.go.jp/modern/e/utility/chronology.html" }]
+
+[[events]]
+id = "korea-liberated-and-divided"
+title = { en = "Japanese rule ends; Korea is divided at the 38th parallel", it = "Fine del dominio giapponese; Corea divisa al 38° parallelo" }
+when = { year = "1945 CE", chronology = "secular" }
+region = "korea"
+groups = ["korea-under-japanese-rule"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }, { cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }]
+notes = "Soviet occupation in the north, American in the south; two states in 1948."
+
+[[events]]
+id = "korean-war"
+title = { en = "Korean War, ended by an armistice", it = "Guerra di Corea, chiusa da un armistizio" }
+when = { from = "1950 CE", to = "1953 CE", chronology = "secular" }
+region = ["korea", "china", "north-america"]
+groups = ["republic-of-korea", "north-korea"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }, { cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+notes = "25 June 1950 to 27 July 1953."
+
+[[events]]
+id = "seoul-olympics-1988"
+title = { en = "Seoul hosts the Olympic Games", it = "Seoul ospita i Giochi olimpici" }
+when = { year = "1988 CE", chronology = "secular", label = { en = "17 September – 2 October", it = "17 settembre – 2 ottobre" } }
+place = "seoul"
+groups = ["republic-of-korea"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia dello Sport, “Olimpiadi estive: Seul 1988”", url = "https://www.treccani.it/enciclopedia/olimpiadi-estive-seul-1988_(Enciclopedia-dello-Sport)/" }]
+
+[[events]]
+id = "japan-regains-independence"
+title = { en = "Occupation ends; Japan regains its independence", it = "Finisce l’occupazione: il Giappone torna indipendente" }
+when = { year = "1952 CE", chronology = "secular" }
+region = "japan"
+groups = ["showa-period"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "US occupation 1945-1952; peace treaty of San Francisco signed in 1951."

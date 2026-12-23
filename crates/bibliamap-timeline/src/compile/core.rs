@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
-use super::{Context, context::Links};
+use super::{Context, chapters::bounds, context::Links};
 use crate::{
-   compiled::{Group, Place, PlaceEnded, PlaceToday, Region},
+   compiled::{Group, Place, PlaceEnded, PlaceToday, Region, Scope},
    raw::{ScalarList, StrOr},
 };
 
@@ -69,9 +69,32 @@ pub(super) fn groups(ctx: &Context) -> Vec<Group> {
    groups
 }
 
+/// First and last year of the events and groups at each place, `None` = open. Checked or not: it only tells the map when
+/// to draw a place of world history.
+fn years_told(ctx: &Context) -> BTreeMap<String, [Option<i32>; 2]> {
+   let events = ctx.parsed.events.iter().flat_map(|file| &file.data.events);
+   let groups = ctx.parsed.groups.iter().flat_map(|file| &file.data.groups);
+   let mut years = BTreeMap::<String, [Option<i32>; 2]>::new();
+   for (places, when) in events
+      .map(|event| (&event.place, Some(&event.when)))
+      .chain(groups.map(|group| (&group.place, group.when.as_ref())))
+   {
+      let Some(when) = when else { continue };
+      let (from, to) = bounds(&ctx.when(when));
+      for place in places.iter() {
+         let [first, last] = years.entry(place.to_owned()).or_insert([from, to]);
+         *first = (*first).min(from);
+         *last = last.zip(to).map(|(a, b)| a.max(b));
+      }
+   }
+   years
+}
+
 pub(super) fn places(ctx: &Context) -> Vec<Place> {
    let mut places = Vec::new();
+   let told = years_told(ctx);
    for file in &ctx.parsed.places {
+      let world = file.data.defaults.scope == Some(Scope::World);
       for place in &file.data.places {
          let id = place.id.get_ref();
          if !ctx.has(id) {
@@ -95,6 +118,9 @@ pub(super) fn places(ctx: &Context) -> Vec<Place> {
             lat: place.lat,
             lon: place.lon,
             when: place.when.as_ref().map(|when| ctx.when(when)),
+            known: (world && place.when.is_none())
+               .then(|| told.get(id).copied())
+               .flatten(),
             ended,
             today: place.today.as_ref().map(|today| PlaceToday {
                name: today.name.as_ref().map(|name| ctx.text(name)),

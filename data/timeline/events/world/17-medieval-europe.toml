@@ -1,0 +1,515 @@
+# World history: medieval Europe and Byzantium, 476-1500 CE.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "justinian-law-code"
+title = { en = "Justinian’s code of Roman law is published", it = "Pubblicato il Codice di diritto romano di Giustiniano" }
+when = { from = "529 CE", to = "534 CE", chronology = "secular" }
+place = "constantinople"
+groups = ["byzantine-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Corpus iuris civilis”", url = "https://www.treccani.it/enciclopedia/corpus-iuris-civilis/" }]
+notes = "First Codex 529, Digest and Institutes 533, revised Codex 534."
+
+[[events]]
+id = "hagia-sophia-built"
+title = { en = "Justinian builds Hagia Sophia", it = "Giustiniano fa costruire Santa Sofia" }
+when = { from = "532 CE", to = "537 CE", chronology = "secular" }
+place = "constantinople"
+groups = ["byzantine-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Impero bizantino”", url = "https://www.treccani.it/enciclopedia/impero-bizantino/" }]
+notes = "The page dates the construction 532-537."
+
+[[events]]
+id = "plague-of-justinian"
+title = { en = "Plague strikes the empire in Justinian’s reign", it = "La peste colpisce l’impero sotto Giustiniano" }
+when = { from = "541 CE", to = "542 CE", chronology = "secular" }
+place = "constantinople"
+groups = ["byzantine-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Giustiniano e la riconquista dell’Occidente”", url = "https://www.treccani.it/enciclopedia/giustiniano-e-la-riconquista-dell-occidente_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Treccani, “La peste nera”", url = "https://www.treccani.it/enciclopedia/la-peste-nera_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "Egypt 541, Constantinople through 542; it came back later (558)."
+
+[[events]]
+id = "byzantine-iconoclasm"
+title = { en = "Byzantine quarrel over religious images", it = "A Bisanzio la contesa sulle immagini sacre" }
+when = { from = { year = "726 CE", chronology = "secular", alternatives = [{ year = "727 CE", chronology = "secular", notes = "Treccani, Dizionario di Storia: year of Leo III’s measures." }] }, to = "843 CE", chronology = "secular" }
+region = "asia-minor"
+groups = ["byzantine-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Iconoclastia”", url = "https://www.treccani.it/enciclopedia/iconoclastia/" }, { cite = "Treccani, “Impero bizantino”", url = "https://www.treccani.it/enciclopedia/impero-bizantino/" }, { cite = "Treccani, “Iconoclastia (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iconoclastia_(Dizionario-di-Storia)/" }]
+notes = "First measures 726 (Dizionario di Storia: 727), Second Council of Nicaea 787, veneration restored 843."
+
+[[events]]
+id = "great-schism-east-west"
+title = { en = "The churches of Rome and Constantinople split", it = "Scisma tra le Chiese di Roma e Costantinopoli" }
+when = { year = "1054 CE", chronology = "secular" }
+region = ["asia-minor", "italy"]
+groups = ["byzantine-empire", "papal-states"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Scisma”", url = "https://www.treccani.it/enciclopedia/scisma/" }, { cite = "Treccani, “Costantinopoli”", url = "https://www.treccani.it/enciclopedia/costantinopoli/" }]
+notes = "Mutual break of 1054, papal legates excommunicate the patriarch."
+
+[[events]]
+id = "crusaders-sack-constantinople"
+title = { en = "Crusaders sack Constantinople", it = "I crociati saccheggiano Costantinopoli" }
+when = { year = "1204 CE", chronology = "secular" }
+place = "constantinople"
+groups = ["byzantine-empire", "republic-of-venice"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Crociate”", url = "https://www.treccani.it/enciclopedia/crociate/" }, { cite = "Treccani, “Impero bizantino”", url = "https://www.treccani.it/enciclopedia/impero-bizantino/" }]
+notes = "Start of the Latin Empire; Constantinople retaken in 1261."
+
+[[events]]
+id = "theodoric-rules-italy"
+title = { en = "Theodoric the Ostrogoth becomes ruler of Italy", it = "Teodorico, re degli ostrogoti, diventa signore d’Italia" }
+when = { year = "493 CE", chronology = "secular" }
+region = "italy"
+groups = ["ostrogothic-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Teodorico, re degli Ostrogoti (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/teodorico-re-degli-ostrogoti_(Dizionario-di-Storia)/" }]
+notes = "Odoacer surrenders at Ravenna in 493; Constantinople recognises the kingdom in 498."
+
+[[events]]
+id = "benedict-founds-monte-cassino"
+title = { en = "Benedict founds the monastery of Monte Cassino", it = "Benedetto fonda il monastero di Montecassino" }
+when = { year = "c. 528 CE", chronology = "secular" }
+region = "italy"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Benedetto da Norcia (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/benedetto-da-norcia-santo_(Dizionario-di-Storia)/" }]
+notes = "c. 528 is the date of the abbey; the page gives no year for the Rule, so the event is dated by the foundation."
+
+[[events]]
+id = "lombards-invade-italy"
+title = { en = "The Lombards invade Italy", it = "I longobardi invadono l’Italia" }
+when = { year = "569 CE", chronology = "secular", alternatives = [{ year = "568 CE", chronology = "secular", notes = "The Treccani article on Justinian gives 568 or 569." }] }
+region = "italy"
+groups = ["lombard-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Longobardi”", url = "https://www.treccani.it/enciclopedia/longobardi/" }, { cite = "Treccani, “Giustiniano e la riconquista dell’Occidente”", url = "https://www.treccani.it/enciclopedia/giustiniano-e-la-riconquista-dell-occidente_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "The second page says 568 or 569."
+
+[[events]]
+id = "gregory-ix-inquisition"
+title = { en = "Pope Gregory IX sets up inquisition courts", it = "Gregorio IX istituisce i tribunali dell’Inquisizione" }
+when = { from = "1231 CE", to = "1235 CE", chronology = "secular" }
+region = ["italy", "western-europe"]
+groups = ["papal-states"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Inquisizione”", url = "https://www.treccani.it/enciclopedia/inquisizione/" }]
+notes = "Permanent tribunals 1231-1235, entrusted to the Dominicans."
+
+[[events]]
+id = "dante-divine-comedy"
+title = { en = "Dante writes the Divine Comedy", it = "Dante scrive la Divina Commedia" }
+when = { from = "c. 1307 CE", to = "1321 CE", chronology = "secular" }
+region = "italy"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Dante Alighieri”", url = "https://www.treccani.it/enciclopedia/dante-alighieri/" }]
+notes = "The page puts the idea about 1307 and his death in 1321; the range is derived from these."
+
+[[events]]
+id = "western-schism"
+title = { en = "Western schism: rival popes divide the Catholic Church", it = "Scisma d’Occidente: papi rivali dividono la Chiesa cattolica" }
+when = { from = "1378 CE", to = "1417 CE", chronology = "secular" }
+region = ["italy", "western-europe"]
+groups = ["papal-states"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Scisma”", url = "https://www.treccani.it/enciclopedia/scisma/" }]
+notes = "From the double election of 1378 to Martin V in 1417 at Constance."
+
+[[events]]
+id = "cosimo-de-medici-rules-florence"
+title = { en = "Cosimo de’ Medici takes control of Florence", it = "Cosimo de’ Medici prende il controllo di Firenze" }
+when = { year = "1434 CE", chronology = "secular" }
+place = "florence"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Firenze (Enciclopedia dei ragazzi)”", url = "https://www.treccani.it/enciclopedia/firenze_(Enciclopedia-dei-ragazzi)/" }]
+notes = "Used as the landmark for the Medici and Florentine Renaissance."
+
+[[events]]
+id = "printing-reaches-venice"
+title = { en = "Printing reaches Venice", it = "La stampa arriva a Venezia" }
+when = { year = "1469 CE", chronology = "secular" }
+place = "venice"
+groups = ["republic-of-venice"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Tipografia (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/tipografia_(Enciclopedia-Italiana)/" }]
+notes = "Giovanni da Spira introduced printing there in 1469."
+
+[[events]]
+id = "savonarola-executed"
+title = { en = "Savonarola is executed in Florence", it = "Savonarola è messo a morte a Firenze" }
+when = { year = "1498 CE", chronology = "secular" }
+place = "florence"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Girolamo Savonarola”", url = "https://www.treccani.it/enciclopedia/girolamo-savonarola/" }, { cite = "Treccani, “Firenze (Enciclopedia dei ragazzi)”", url = "https://www.treccani.it/enciclopedia/firenze_(Enciclopedia-dei-ragazzi)/" }]
+notes = "Excommunicated 1497, executed and burned 1498."
+
+[[events]]
+id = "clovis-baptized"
+title = { en = "Clovis, king of the Franks, is baptized", it = "Clodoveo, re dei franchi, è battezzato" }
+region = "western-europe"
+groups = ["frankish-kingdom"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Merovingi”", url = "https://www.treccani.it/enciclopedia/merovingi/" }, { cite = "Treccani, “Clodoveo I”", url = "https://www.treccani.it/enciclopedia/clodoveo-i-re-dei-franchi/" }]
+notes = "Sources differ: 496, 498 or 506."
+
+[events.when]
+year = "c. 496 CE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "498 CE"
+chronology = "secular"
+notes = "Treccani “Merovingi” gives it as one possibility."
+
+[[events.when.alternatives]]
+year = "506 CE"
+chronology = "secular"
+notes = "Treccani “Merovingi” gives it as one possibility."
+
+[[events]]
+id = "augustine-mission-england"
+title = { en = "Augustine brings Roman Christianity to England", it = "Agostino porta il cristianesimo di Roma in Inghilterra" }
+when = { year = "597 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "royal.uk, “Anglo-Saxon kings”", url = "https://www.royal.uk/anglo-saxon-kings" }]
+notes = "Mission sent by the pope in the reign of Ethelbert of Kent."
+
+[[events]]
+id = "arabs-conquer-spain"
+title = { en = "Arab and Berber armies conquer most of Spain", it = "Arabi e berberi conquistano gran parte della Spagna" }
+when = { year = "711 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Spagna”", url = "https://www.treccani.it/enciclopedia/spagna/" }]
+notes = "Landing in 710, most of the territory taken in 711."
+
+[[events]]
+id = "battle-of-poitiers-732"
+title = { en = "Charles Martel stops an Arab army near Poitiers", it = "Carlo Martello ferma gli arabi presso Poitiers" }
+when = { year = "732 CE", chronology = "secular", alternatives = [{ year = "733 CE", chronology = "secular", notes = "Treccani, Dizionario di Storia, France: 732 or 733." }] }
+region = "western-europe"
+groups = ["frankish-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Poitiers, battaglia di”", url = "https://www.treccani.it/enciclopedia/battaglia-di-poitiers/" }, { cite = "Treccani, “Francia (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/francia_(Dizionario-di-Storia)/" }]
+notes = "The Dizionario di Storia says 732 or 733."
+
+[[events]]
+id = "charlemagne-crowned-emperor"
+title = { en = "Charlemagne is crowned emperor in Rome", it = "Carlo Magno è incoronato imperatore a Roma" }
+when = { year = "800 CE", chronology = "secular" }
+place = "rome"
+groups = ["frankish-kingdom", "papal-states"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Sacro Romano Impero”", url = "https://www.treccani.it/enciclopedia/sacro-romano-impero/" }, { cite = "Treccani, “Francia (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/francia_(Dizionario-di-Storia)/" }]
+notes = "Crowned by Leo III on 25 December."
+
+[[events]]
+id = "vikings-raid-europe"
+title = { en = "Viking expeditions reach the coasts of Europe", it = "Le spedizioni vichinghe raggiungono le coste d’Europa" }
+when = { from = "c. 800 CE", to = "c. 930 CE", chronology = "secular" }
+region = ["western-europe", "central-europe"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Vichinghi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/vichinghi_(Dizionario-di-Storia)/" }]
+notes = "The page gives this first phase from 800 to about 930, and says the wider expansion began in the 8th century."
+
+[[events]]
+id = "treaty-of-verdun"
+title = { en = "Treaty of Verdun divides Charlemagne’s empire", it = "Il trattato di Verdun divide l’impero di Carlo Magno" }
+when = { year = "843 CE", chronology = "secular" }
+region = ["western-europe", "central-europe", "italy"]
+groups = ["frankish-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Francia”", url = "https://www.treccani.it/enciclopedia/francia/" }, { cite = "Treccani, “Francia (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/francia_(Dizionario-di-Storia)/" }]
+notes = "Division into three kingdoms."
+
+[[events]]
+id = "battle-of-hastings"
+title = { en = "Normans win at Hastings and take England", it = "I normanni vincono a Hastings e prendono l’Inghilterra" }
+when = { year = "1066 CE", chronology = "secular" }
+place = "hastings"
+groups = ["kingdom-of-england"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "royal.uk, “William the Conqueror”", url = "https://www.royal.uk/william-the-conqueror" }]
+notes = "Battle on 14 October."
+
+[[events]]
+id = "first-crusade-called"
+title = { en = "Pope Urban II calls the First Crusade", it = "Urbano II indice la prima crociata" }
+when = { year = "1095 CE", chronology = "secular" }
+region = ["western-europe", "italy"]
+groups = ["papal-states"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Crociate”", url = "https://www.treccani.it/enciclopedia/crociate/" }]
+notes = "Council of Clermont."
+
+[[events]]
+id = "waldo-bible-translation"
+title = { en = "Waldo of Lyon preaches and has Bible books translated", it = "Valdo di Lione predica e fa tradurre libri della Bibbia" }
+when = { between = ["1176 CE", "1180 CE"] }
+region = "western-europe"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Watchtower Online Library, “The Waldenses—Heretics or Truth-Seekers?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1981566" }]
+notes = "The article says the preaching began in the late 1170s and gives no year for the translation; the window is our reading. Excommunication in 1184."
+
+[[events]]
+id = "magna-carta"
+title = { en = "King John of England grants Magna Carta", it = "Giovanni d’Inghilterra concede la Magna Carta" }
+when = { year = "1215 CE", chronology = "secular" }
+region = "western-europe"
+groups = ["kingdom-of-england"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Magna charta (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/magna-charta_(Dizionario-di-Storia)/" }]
+notes = "15 June 1215 at Runnymede."
+
+[[events]]
+id = "popes-at-avignon"
+title = { en = "The popes reside at Avignon", it = "I papi risiedono ad Avignone" }
+when = { from = { year = "1309 CE", chronology = "secular", alternatives = [{ year = "1308 CE", chronology = "secular", notes = "Treccani, Stato Pontificio, dates the period 1308-1377." }] }, to = "1377 CE", chronology = "secular" }
+place = "avignon"
+groups = ["papal-states"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Francia”", url = "https://www.treccani.it/enciclopedia/francia/" }, { cite = "Treccani, “Stato Pontificio”", url = "https://www.treccani.it/enciclopedia/stato-pontificio/" }]
+notes = "France page: seat moved in 1309; the other page dates the Avignon period 1308-1377."
+
+[[events]]
+id = "hundred-years-war"
+title = { en = "Hundred Years’ War between England and France", it = "Guerra dei cent’anni tra Inghilterra e Francia" }
+when = { from = "1337 CE", to = "1453 CE", chronology = "secular" }
+region = "western-europe"
+groups = ["kingdom-of-england", "kingdom-of-france"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “La peste nera e la crisi del Trecento”", url = "https://www.treccani.it/enciclopedia/la-peste-nera-e-la-crisi-del-trecento_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "royal.uk, “Edward III”", url = "https://www.royal.uk/edward-iii" }]
+notes = "Conventional dates."
+
+[[events]]
+id = "wycliffe-bible-english"
+title = { en = "Wycliffe’s circle puts the Bible into English", it = "Wycliffe e i collaboratori traducono la Bibbia in inglese" }
+when = { from = "1379 CE", to = "1382 CE" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Watchtower Online Library, “John Wycliffe, Champion of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1980486" }, { cite = "Watchtower Online Library, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }]
+notes = "Work of 1379-1382 according to the article; Wycliffe died in 1384."
+
+[[events]]
+id = "joan-of-arc"
+title = { en = "Joan of Arc leads French troops; burned at Rouen", it = "Giovanna d’Arco guida i francesi; arsa sul rogo a Rouen" }
+when = { from = "1429 CE", to = "1431 CE", chronology = "secular" }
+region = "western-europe"
+groups = ["kingdom-of-france"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Giovanna d’Arco, santa”", url = "https://www.treccani.it/enciclopedia/santa-giovanna-d-arco/" }]
+notes = "Orléans relieved 1429, burned 30 May 1431."
+
+[[events]]
+id = "spanish-inquisition-established"
+title = { en = "The Spanish Inquisition is authorised", it = "Autorizzata l’Inquisizione spagnola" }
+when = { year = "1478 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Inquisizione”", url = "https://www.treccani.it/enciclopedia/inquisizione/" }]
+notes = "Sixtus IV lets Ferdinand and Isabella appoint inquisitors."
+
+[[events]]
+id = "fall-of-granada"
+title = { en = "Granada falls: end of Muslim rule in Spain", it = "Cade Granada: fine del dominio musulmano in Spagna" }
+when = { year = "1492 CE", chronology = "secular" }
+place = "granada"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Spagna”", url = "https://www.treccani.it/enciclopedia/spagna/" }]
+notes = "End of the Reconquista."
+
+[[events]]
+id = "jews-expelled-from-spain"
+title = { en = "Jews are expelled from Spain", it = "Gli ebrei sono espulsi dalla Spagna" }
+when = { year = "1492 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Spagna”", url = "https://www.treccani.it/enciclopedia/spagna/" }, { cite = "Treccani, “Inquisizione”", url = "https://www.treccani.it/enciclopedia/inquisizione/" }]
+notes = "The second page speaks of a forced choice between leaving and converting."
+
+[[events]]
+id = "cyril-methodius-mission"
+title = { en = "Cyril and Methodius take Slavonic Scripture to Moravia", it = "Cirillo e Metodio portano in Moravia le Scritture in slavo" }
+when = { year = "863 CE" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Watchtower Online Library, “Cyril and Methodius—Bible Translators Who Invented an Alphabet”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2001166" }, { cite = "Treccani, “Russia”", url = "https://www.treccani.it/enciclopedia/russia/" }]
+notes = "Mission to Moravia in 863."
+
+[[events]]
+id = "otto-i-crowned-emperor"
+title = { en = "Otto I is crowned emperor: Holy Roman Empire", it = "Ottone I è incoronato imperatore: Sacro Romano Impero" }
+when = { year = "962 CE", chronology = "secular" }
+region = ["central-europe", "italy"]
+groups = ["holy-roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Sacro Romano Impero”", url = "https://www.treccani.it/enciclopedia/sacro-romano-impero/" }, { cite = "Treccani, “Stato Pontificio”", url = "https://www.treccani.it/enciclopedia/stato-pontificio/" }]
+notes = "The coronation year 962 is the usual start of the empire of the German kings."
+
+[[events]]
+id = "henry-iv-at-canossa"
+title = { en = "Henry IV submits to Pope Gregory VII at Canossa", it = "Enrico IV si sottomette a Gregorio VII a Canossa" }
+when = { year = "1077 CE", chronology = "secular" }
+place = "canossa"
+groups = ["holy-roman-empire", "papal-states"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Canossa”", url = "https://www.treccani.it/enciclopedia/canossa/" }]
+notes = "The page speaks of Henry’s public humiliation before the pope in 1077."
+
+[[events]]
+id = "bologna-students-privileges"
+title = { en = "Barbarossa grants privileges to Bologna’s students", it = "Il Barbarossa concede privilegi agli studenti di Bologna" }
+when = { year = "1158 CE", chronology = "secular" }
+region = "italy"
+groups = ["holy-roman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Università”", url = "https://www.treccani.it/enciclopedia/universita/" }]
+notes = "Origins of the oldest universities cannot be dated exactly; 1158 is a landmark."
+
+[[events]]
+id = "jan-hus-burned"
+title = { en = "Jan Hus is burned at the Council of Constance", it = "Jan Hus è arso sul rogo al concilio di Costanza" }
+when = { year = "1415 CE" }
+place = "constance"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Watchtower Online Library, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }, { cite = "Watchtower Online Library, “He Obeyed God as Ruler Rather Than Men”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1986449" }]
+notes = "Condemned at Constance on 6 July 1415 and burned outside the town."
+
+[[events]]
+id = "gutenberg-bible"
+title = { en = "Gutenberg prints the Bible with movable type", it = "Gutenberg stampa la Bibbia a caratteri mobili" }
+when = { year = "c. 1455 CE" }
+place = "mainz"
+importance = "major"
+confidence = "high"
+sources = [{ cite = "Watchtower Online Library, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }, { cite = "Treccani, “Tipografia (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/tipografia_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Gutenberg, Johann”", url = "https://www.treccani.it/enciclopedia/johann-gutenberg/" }]
+notes = "Latin Vulgate, about 1454-55; Mainz is where Gutenberg was then working."
+
+[[events]]
+id = "black-death"
+title = { en = "The Black Death sweeps Europe", it = "La peste nera dilaga in Europa" }
+when = { from = "1347 CE", to = "c. 1350 CE", chronology = "secular" }
+region = ["italy", "western-europe", "central-europe", "eastern-europe"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "Treccani, “La peste nera”", url = "https://www.treccani.it/enciclopedia/la-peste-nera_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "royal.uk, “Edward III”", url = "https://www.royal.uk/edward-iii" }]
+notes = "Europe from late 1347 to about 1350; the royal.uk page dates the outbreak in England 1348-9."
+
+[[events]]
+id = "poland-adopts-christianity"
+title = { en = "Mieszko I of Poland adopts Christianity", it = "Miecislao I di Polonia adotta il cristianesimo" }
+when = { year = "966 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Polonia”", url = "https://www.treccani.it/enciclopedia/polonia/" }]
+notes = "Traditional landmark of the Polish state."
+
+[[events]]
+id = "vladimir-baptized"
+title = { en = "Vladimir of Kiev adopts Byzantine Christianity", it = "Vladimiro di Kiev adotta il cristianesimo bizantino" }
+region = "eastern-europe"
+groups = ["kievan-rus"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia”", url = "https://www.treccani.it/enciclopedia/russia/" }, { cite = "Treccani, “Russia di Kiev (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/russia-di-kiev_(Dizionario-di-Storia)/" }]
+notes = "The Dizionario di Storia says 989."
+
+[events.when]
+year = "988 CE"
+chronology = "secular"
+
+[[events.when.alternatives]]
+year = "989 CE"
+chronology = "secular"
+notes = "Treccani, “Russia di Kiev” (Dizionario di Storia)."
+
+[[events]]
+id = "stephen-crowned-king-of-hungary"
+title = { en = "Stephen I is crowned king of Hungary", it = "Stefano I è incoronato re d’Ungheria" }
+when = { year = "1000 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["kingdom-of-hungary"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Stefano I il Santo (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/stefano-i-il-santo-primo-re-d-ungheria_(Enciclopedia-Italiana)/" }]
+notes = "Crowned at Christmas 1000."
+
+[[events]]
+id = "mongols-conquer-kiev"
+title = { en = "Mongols invade the Rus’ lands and take Kiev", it = "I mongoli invadono le terre russe e prendono Kiev" }
+when = { from = "1237 CE", to = "1240 CE", chronology = "secular" }
+place = "kiev"
+groups = ["kievan-rus"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia”", url = "https://www.treccani.it/enciclopedia/russia/" }]
+notes = "Mongols appear in 1237, Kiev in 1240."
+
+[[events]]
+id = "mongols-invade-hungary-poland"
+title = { en = "Mongols overrun Poland and Hungary", it = "I mongoli devastano Polonia e Ungheria" }
+when = { year = "1241 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["kingdom-of-hungary", "kingdom-of-poland"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Ungheria”", url = "https://www.treccani.it/enciclopedia/ungheria/" }, { cite = "Treccani, “Polonia”", url = "https://www.treccani.it/enciclopedia/polonia/" }]
+notes = "Both pages give 1241."
+
+[[events]]
+id = "moscow-ends-tatar-rule"
+title = { en = "Moscow throws off Tatar rule", it = "Mosca si libera dal dominio tartaro" }
+when = { year = "1480 CE", chronology = "secular" }
+place = "moscow"
+groups = ["grand-duchy-of-moscow"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia”", url = "https://www.treccani.it/enciclopedia/russia/" }, { cite = "Treccani, “Mosca, principato di (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/principato-di-mosca_(Dizionario-di-Storia)/" }]
+notes = "Ivan III."

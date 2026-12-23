@@ -842,7 +842,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const targetEvents = new Map([...bible.filter(e => e.label).map(e => [e.event.id, offsets.events! + 22 + e.row * 15] as const),
       ...world.filter(e => e.label).map(e => [e.event.id, offsets.world! + worldTop + e.row * 13] as const)]);
    let nextDetail = (offsets.fulfilments ?? 0) + 22;
-   const summary = !props.focus ? t('timeline.main.later.takeaway', { texts: rest.texts.length, finds: rest.events.length, world: rest.world.length }) : t('timeline.main.takeaway', { chapter: chapterName(focus, store, locale), date: formatDated(focused?.written ?? null, locale),
+   const summary = !props.focus ? t('timeline.main.later.title') + ': ' + t('timeline.main.later.count', { texts: rest.texts.length, finds: rest.events.length, world: rest.world.length }) + '.' : t('timeline.main.takeaway', { chapter: chapterName(focus, store, locale), date: formatDated(focused?.written ?? null, locale),
       count: focused?.refersTo?.length ?? 0, forward: focused?.refersTo?.filter(r => r.forward).length ?? 0 });
    const axis = store.core().axis;
    const segments = useMemo(() => [...buildPeriodSegments(store.eras(), locale), ...laterSegments(axis, locale)], [store, store.version, axis, locale]);

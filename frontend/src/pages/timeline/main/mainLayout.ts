@@ -428,7 +428,7 @@ export function addLit<T extends LaneItem>(rest: readonly T[], lit: readonly T[]
       let best = drawn, least = 99;
       for (const row of stay[i] ? [item.row] : old ? [old.row] : [line, ...Array(rows).keys()]) {
          const spot = { ...item, row };
-         if (row < 0 && item.left < from) {
+         if (row === line && item.left < from) {
             // A life that reaches past the lane's name keeps its bar under it, with the person's name after it.
             if (item.lane !== 'people' || item.x2 + 4 < from) continue;
             spot.left = spot.nameX = from;

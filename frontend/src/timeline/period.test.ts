@@ -122,6 +122,9 @@ describe('a view with a year of its own', () => {
       // Anything else in its place is no period.
       at('/timeline/spiral?win=-1100..-900&era=fall-of-jerusalem');
       expect(follow('/timeline')).toBe('/timeline?win=-1100..-900');
+      // The years it skips are picked like one.
+      at('/timeline/spiral?win=-1100..-900&era=later');
+      expect(follow('/timeline')).toBe('/timeline?win=100..1870');
    });
 });
 

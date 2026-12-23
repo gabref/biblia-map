@@ -70,14 +70,16 @@ it('draws a short tick across the spine at each year, and lists the labelled tic
    expect(spiralTickYears([ { year: -599, label: '600' }, { year: -549, label: '' }, { year: 1, label: '1 C.E.' } ])).toEqual([ -599, 1, 1914, 2000 ]);
 });
 
-it('marks on the spine the Bible’s events and, of the rest of the world, only what everyone knows', async () => {
+it('marks on the spine the Bible’s events and, of the rest of the world, only what everyone knows; the break keeps what it skips', async () => {
    const store = await readyStore('all', FIRST_FILES.spiral), events = store.events();
    const base = { ...events.find(e => e.id === 'fall-of-babylon')!, refs: [] };
    vi.spyOn(store, 'events').mockReturnValue([ ...events.filter(e => e.id !== base.id),
       { ...base, id: 'told', refs: [ [ 27005030, 27005031 ] ] },
       { ...base, id: 'great', when: year(-331) }, { ...base, id: 'confucius', when: year(-550), importance: 'normal' },
-      { ...base, id: 'printing', when: year(1455) }, { ...base, id: 'world-war', when: year(1914) } ]);
+      { ...base, id: 'printing', when: year(1455) }, { ...base, id: 'codex', when: year(330), importance: 'normal', textKind: 'manuscript' },
+      { ...base, id: 'less-known', when: year(1456), importance: 'minor' }, { ...base, id: 'world-war', when: year(1914) } ]);
    const layout = layoutSpiral(store);
    expect(layout.events.map(e => e.event.id).sort()).toEqual([ 'fall-of-jerusalem', 'great', 'paul-in-ephesus', 'told', 'world-war' ]);
-   expect(layout.world.map(e => e.event.id).sort()).toEqual([ 'confucius', 'great', 'world-war' ]);
+   expect(layout.dated.map(e => e.event.id)).toEqual([ 'fall-of-jerusalem', 'confucius', 'told', 'great', 'paul-in-ephesus', 'world-war' ]);
+   expect(layout.later.map(e => e.event.id)).toEqual([ 'codex', 'printing' ]);
 });

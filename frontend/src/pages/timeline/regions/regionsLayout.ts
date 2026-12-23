@@ -626,10 +626,13 @@ function openRow(row: Row, scale: TimeScale, locale: Locale, dots: ReturnType<ty
    const eventRows = createRowPacker();
    used = 0;
    for (const event of [...lane.events].sort(byWeight)) {
-      const x = markX(scale, event.when), name = txt(event.title, locale);
-      const right = x + 7 + textWidth(name);
-      let slot = right < viewWidth ? eventRows.place(x - 4, right, 3, 2) : -1;
-      const label = slot >= 0 ? name : '';
+      const x = markX(scale, event.when);
+      // The title, or the short name of a text where the title has no room, or the mark alone.
+      let slot = -1, label = '';
+      for (const name of new Set([ txt(event.title, locale), txt(event.short, locale) ].filter(Boolean))) {
+         const right = x + 7 + textWidth(name);
+         if (slot < 0 && right < viewWidth && (slot = eventRows.place(x - 4, right, 3, 2)) >= 0) label = name;
+      }
       if (slot < 0) slot = eventRows.place(x - 4, x + 4, 3, 2);
       if (slot < 0) continue;
       row.events.push({ event, x, y: y + (slot + 0.5) * eventRowHeight, label });

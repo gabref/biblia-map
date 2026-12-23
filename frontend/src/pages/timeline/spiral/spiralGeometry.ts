@@ -6,6 +6,7 @@ import { countYears, edgeKnown, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
+import { SKIPPED_YEARS } from '../../../timeline/scale/windows';
 import { elsewhere, onShortAxis } from '../../../timeline/weight';
 import type { Locale } from '../../../i18n';
 
@@ -167,12 +168,13 @@ export function layoutSpiral(store: TimelineStore) {
       /** How far out from the spine the book's dots reach: its name goes beyond them (design re-review m-10). */
       rim: bookRims.get(book) ?? 8,
    })).sort((a, b) => b.count - a.count);
-   const dated = store.events().filter(e => e.kind === 'event' && e.importance !== 'minor' && onShortAxis(e)).flatMap(event => {
+   const all = store.events().filter(e => e.kind === 'event' && e.importance !== 'minor').flatMap(event => {
       const year = whenMid(event.when);
-      return year === null ? [] : [{ event, year, point: spiralPoint(time(year)) }];
+      return year === null ? [] : [{ event, year }];
    }).sort((a, b) => a.year - b.year);
-   // The rest of the world is in the era's list. On the spine, only what everyone knows.
-   const world = dated.filter(({ event }) => elsewhere(event)), events = dated.filter(e => !world.includes(e) || e.event.importance === 'major');
+   // The rest of the world is in the era's list (`dated`). On the spine, only what everyone knows.
+   const dated = all.filter(({ event }) => onShortAxis(event)), later = all.filter(e => !dated.includes(e) && e.year < SKIPPED_YEARS[1]);
+   const events = dated.filter(({ event }) => !elsewhere(event) || event.importance === 'major').map(e => ({ ...e, point: spiralPoint(time(e.year)) }));
 
    const people = store.people().filter(p => p.importance !== 'minor').flatMap(person => {
       const bounds = activityBounds(person);
@@ -205,7 +207,9 @@ export function layoutSpiral(store: TimelineStore) {
    const future = (order: number | null) => spiralFutureT(order, futureSlots);
    // Busy years (countYears): many chapters written or events, labelled before round years on the spine.
    const notable = notableFromCounts(countYears([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
-   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, world, people, arcs, notable };
+   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, dated,
+      /** What the break stands for: how the Bible's text came down to us, and the history of the world. */
+      later, people, arcs, notable };
 }
 
 export type SpiralLayout = ReturnType<typeof layoutSpiral>;

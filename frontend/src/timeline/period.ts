@@ -2,7 +2,7 @@ import { NAVIGATE_EVENT, onLink, parseLocation } from '../routing/routes';
 import type { EntryRef, TimelineStore } from './data/store';
 import { activityBounds, knownBounds } from './format/bounds';
 import { isSpan, whenBounds } from './format/dates';
-import { clampWindow, LAST_YEAR, openingYear, WINDOW_BOUNDS } from './scale/windows';
+import { clampWindow, LAST_YEAR, openingYear, SKIPPED_ERA, SKIPPED_YEARS, WINDOW_BOUNDS } from './scale/windows';
 import { formatWindow, parseWindow, parseYear } from './urlState';
 
 /**
@@ -74,7 +74,7 @@ function periodOf(url: URL, view: string): Period {
    const own = view === 'map' || q.get('mode') === 'conv';
    const era = view === 'spiral' ? find(q.get('era')) : null;
    const picked = era?.kind === 'event' && era.row.kind === 'era' ? era : own && year === null ? find(q.get('journey')) : null;
-   const dates = picked && datesOf(picked)[0];
+   const dates = view === 'spiral' && q.get('era') === SKIPPED_ERA ? [ ...SKIPPED_YEARS ] as Years : picked && datesOf(picked)[0];
    if (dates && view === 'spiral') win = dates;
    else if (dates) [ year ] = dates;
    if (year !== null && !(win && holds(win, year))) {

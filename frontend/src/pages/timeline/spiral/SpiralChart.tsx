@@ -17,19 +17,20 @@ import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
+import { SKIPPED_ERA } from '../../../timeline/scale/windows';
 import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { chapterBibliaMapHref, chapterWriter, personDates, prophecyName } from './SpiralPanels';
 import { formatDated, formatYear, singleYear } from '../../../timeline/format/dates';
 import { tickLabel, type Tick } from '../../../timeline/scale/ticks';
-import { SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
+import { SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralLayout } from './spiralGeometry';
 
 export const LABELS = ['books', 'events', 'people', 'eras', 'years'] as const;
 export type Label = typeof LABELS[number];
 type Hit = Chapter | Person;
 
 const zones = [
-   { start: 0, end: 1 }, { start: 1, end: 1.03, band: '--zone-gap', dash: '2 4' },
+   { start: 0, end: 1 }, { start: 1, end: 1.03, band: '--zone-gap', dash: '2 4', id: SKIPPED_ERA },
    { start: 1.03, end: 1.11, band: '--zone-modern' }, { start: 1.11, end: 1.17, band: '--zone-gap', dash: '1 4' },
 ].map(z => ({ ...z, guide: spiralArc(z.start, z.end), path: z.band && spiralArc(z.start, z.end, 4) }));
 
@@ -206,8 +207,8 @@ export function clampSpiralView(view: PanZoomView, size: { w: number; h: number 
    };
 }
 
-export function SpiralChart({ store, params, layout, labels, era, chapter, summary, onHover, pinnedChapter, pinnedPerson, onPerson, onPick, viewport, regionLabel }: {
-   store: TimelineStore; params: RouteParams; layout: SpiralLayout; labels: Set<Label>; era?: SpiralEra; chapter?: Chapter; summary: string;
+export function SpiralChart({ store, params, layout, labels, eraId, chapter, summary, onHover, pinnedChapter, pinnedPerson, onPerson, onPick, viewport, regionLabel }: {
+   store: TimelineStore; params: RouteParams; layout: SpiralLayout; labels: Set<Label>; eraId?: string; chapter?: Chapter; summary: string;
    onHover(chapter: Chapter | undefined): void; pinnedChapter?: Chapter; pinnedPerson: string | null; onPerson(id: string | null): void;
    /** Narrow pages (design 4.5): a tap on an era or a chapter also opens the selection sheet. */
    onPick?(kind: 'era' | 'chapter', id: string): void;
@@ -358,13 +359,16 @@ export function SpiralChart({ store, params, layout, labels, era, chapter, summa
    const actions = useCommittedRef({ hover, selectPerson, hit, isTouchClick });
    const eraNodes = useRef(new Map<string, SVGPathElement>());
    const personNodes = useRef(new Map<string, SVGGElement>());
-   const eraLayer = useMemo(() => <g>
-      {zones.map(z => z.path && <path key={z.start} d={z.path} fill="none" stroke={`var(${z.band})`} strokeWidth={44} />)}
-      {layout.eras.map((e, i) => <path key={e.event.id} data-era={e.event.id} d={bands[i]} fill="none" strokeWidth={84}
-         ref={el => { if (el) eraNodes.current.set(e.event.id, el); else eraNodes.current.delete(e.event.id); }}
+   const eraLayer = useMemo(() => {
+      const pickable = (id: string) => ({ 'data-era': id,
+         ref: (el: SVGPathElement | null) => { if (el) eraNodes.current.set(id, el); else eraNodes.current.delete(id); } });
+      return <g>
+      {zones.map(z => z.path && <path key={z.start} d={z.path} fill="none" strokeWidth={44} {...z.id && layout.later.length ? pickable(z.id) : undefined}
+         stroke={`var(--spiral-era-stroke, var(${z.band}))`} strokeOpacity="var(--spiral-era-opacity, 1)" />)}
+      {layout.eras.map((e, i) => <path key={e.event.id} {...pickable(e.event.id)} d={bands[i]} fill="none" strokeWidth={84}
          stroke="var(--spiral-era-stroke, var(--ink-3))" strokeOpacity={`var(--spiral-era-opacity, ${i % 2 ? 0.11 : 0.05})`} />)}
       <g fill="none" stroke="var(--ink-3)" pointerEvents="none">{zones.map(z => <path key={z.start} d={z.guide} strokeDasharray={z.dash} />)}</g>
-   </g>, [layout, bands]);
+   </g>; }, [layout, bands]);
    const peopleLayer = useMemo(() => labels.has('people') && <g>{layout.arcs.map(({ person, d, edges }) =>
       <g key={person.id} data-person={person.id} data-pinned={false} fill="none" stroke="var(--spiral-person-stroke, var(--ink-2))"
          ref={el => { if (el) personNodes.current.set(person.id, el); else personNodes.current.delete(person.id); }}
@@ -386,7 +390,7 @@ export function SpiralChart({ store, params, layout, labels, era, chapter, summa
       [labels, layout, locale]);
    const chapterLayer = useMemo(() => [...layout.paths].map(([color, d]) => <path key={color} data-chapter-marks="" d={d} fill={color} />), [layout]);
    useLayoutEffect(() => {
-      const node = era && eraNodes.current.get(era.event.id);
+      const node = eraId && eraNodes.current.get(eraId);
       if (!node) return;
       node.style.setProperty('--spiral-era-stroke', 'var(--select)');
       node.style.setProperty('--spiral-era-opacity', '0.2');
@@ -394,7 +398,7 @@ export function SpiralChart({ store, params, layout, labels, era, chapter, summa
          node.style.removeProperty('--spiral-era-stroke');
          node.style.removeProperty('--spiral-era-opacity');
       };
-   }, [era, eraLayer]);
+   }, [eraId, eraLayer]);
    useLayoutEffect(() => {
       const pinned = pinnedPerson ? personNodes.current.get(pinnedPerson) : undefined;
       const visible = visiblePerson ? personNodes.current.get(visiblePerson) : undefined;

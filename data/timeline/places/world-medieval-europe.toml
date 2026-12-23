@@ -1,0 +1,117 @@
+# Places of medieval European history.
+
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "florence"
+name = { en = "Florence", it = "Firenze" }
+region = "italy"
+lat = 43.77
+lon = 11.25
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Florence”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Florence" }]
+
+[[places]]
+id = "venice"
+name = { en = "Venice", it = "Venezia" }
+region = "italy"
+lat = 45.44
+lon = 12.34
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Venice”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Venice" }]
+
+[[places]]
+id = "canossa"
+name = { en = "Canossa", it = "Canossa" }
+region = "italy"
+lat = 44.58
+lon = 10.46
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Canossa Castle”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Canossa%20Castle" }]
+
+[[places]]
+id = "cordoba"
+name = { en = "Córdoba", it = "Cordova" }
+region = "western-europe"
+lat = 37.89
+lon = -4.78
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Córdoba, Spain”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=C%C3%B3rdoba%2C%20Spain" }]
+
+[[places]]
+id = "granada"
+name = { en = "Granada", it = "Granada" }
+region = "western-europe"
+lat = 37.18
+lon = -3.6
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Granada”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Granada" }]
+
+[[places]]
+id = "avignon"
+name = { en = "Avignon", it = "Avignone" }
+region = "western-europe"
+lat = 43.95
+lon = 4.81
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Avignon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Avignon" }]
+
+[[places]]
+id = "hastings"
+name = { en = "Hastings", it = "Hastings" }
+region = "western-europe"
+lat = 50.86
+lon = 0.58
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Hastings”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hastings" }]
+
+[[places]]
+id = "constance"
+name = { en = "Constance", it = "Costanza" }
+aliases = ["Konstanz"]
+region = "central-europe"
+lat = 47.67
+lon = 9.18
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Konstanz”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Konstanz" }]
+
+[[places]]
+id = "mainz"
+name = { en = "Mainz", it = "Magonza" }
+region = "central-europe"
+lat = 50.0
+lon = 8.27
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Mainz”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Mainz" }]
+
+[[places]]
+id = "kiev"
+name = { en = "Kyiv", it = "Kiev" }
+aliases = ["Kiev"]
+region = "eastern-europe"
+lat = 50.45
+lon = 30.52
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kyiv”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Kyiv" }]
+
+[[places]]
+id = "moscow"
+name = { en = "Moscow", it = "Mosca" }
+region = "eastern-europe"
+lat = 55.76
+lon = 37.62
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Moscow”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Moscow" }]

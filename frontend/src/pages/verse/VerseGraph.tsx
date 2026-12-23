@@ -36,6 +36,8 @@ export interface VerseGraphProps {
    originKey: string | null;
    /** Dim the picture while newer data loads (never blank it). */
    busy: boolean;
+   /** Phone: a narrow picture, with the zoom buttons in a row below it instead of over it. */
+   compact: boolean;
    onHover: (key: string | null) => void;
    onSelect: (key: string | null) => void;
    onStudy: (key: string) => void;
@@ -95,6 +97,7 @@ export const VerseGraph = memo(function VerseGraph({
    flashKey,
    originKey,
    busy,
+   compact,
    onHover,
    onSelect,
    onStudy,
@@ -136,6 +139,8 @@ export const VerseGraph = memo(function VerseGraph({
       const { x, y, k } = view.current;
 
       viewportRef.current?.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${k.toFixed(4)})`);
+      // While everything is in view a finger scrolls the page (verse.css); once zoomed or moved, it pans the map.
+      svgRef.current?.classList.toggle('is-moved', userMoved.current);
       // Zoomed far out, labels are too small to read: drop them rather than draw noise.
       svgRef.current?.classList.toggle('is-small', k < 0.5);
       svgRef.current?.classList.toggle('is-tiny', k < 0.36);
@@ -330,14 +335,14 @@ export const VerseGraph = memo(function VerseGraph({
 
    // Keep the picture fitted to its box until the student pans or zooms.
    useLayoutEffect(() => {
-      const shell = shellRef.current;
+      const svg = svgRef.current;
 
-      if (!shell) {
+      if (!svg) {
          return undefined;
       }
 
       const measure = (): void => {
-         const rect = shell.getBoundingClientRect();
+         const rect = svg.getBoundingClientRect();
          const changed = rect.width !== size.current.width || rect.height !== size.current.height;
 
          size.current = { width: rect.width, height: rect.height };
@@ -361,7 +366,7 @@ export const VerseGraph = memo(function VerseGraph({
 
       const observer = new ResizeObserver(measure);
 
-      observer.observe(shell);
+      observer.observe(svg);
 
       return () => observer.disconnect();
    }, [ fit ]);
@@ -389,9 +394,20 @@ export const VerseGraph = memo(function VerseGraph({
          zoomAt(Math.exp(-delta * (event.ctrlKey ? 0.01 : 0.0018)), { x: event.clientX - rect.left, y: event.clientY - rect.top });
       };
 
-      shell.addEventListener('wheel', handleWheel, { passive: false });
+      // Two fingers always belong to the map, also where one finger scrolls the page.
+      const handleTouchMove = (event: TouchEvent): void => {
+         if (event.touches.length > 1 && event.cancelable) {
+            event.preventDefault();
+         }
+      };
 
-      return () => shell.removeEventListener('wheel', handleWheel);
+      shell.addEventListener('wheel', handleWheel, { passive: false });
+      shell.addEventListener('touchmove', handleTouchMove, { passive: false });
+
+      return () => {
+         shell.removeEventListener('wheel', handleWheel);
+         shell.removeEventListener('touchmove', handleTouchMove);
+      };
    }, [ zoomAt ]);
 
    // Focus + context: the active node, its direct relations and the centre stay lit; the rest dims.
@@ -498,7 +514,8 @@ export const VerseGraph = memo(function VerseGraph({
          return;
       }
 
-      if (pointers.current.size !== 1) {
+      // One finger on a map that is all in view: the page scrolls, there is nothing to pan to.
+      if (pointers.current.size !== 1 || (event.pointerType === 'touch' && !userMoved.current)) {
          return;
       }
 
@@ -685,7 +702,7 @@ export const VerseGraph = memo(function VerseGraph({
    }, [ current ]);
 
    return (
-      <div ref={shellRef} className={cx('vs-graph', busy && 'is-busy')}>
+      <div ref={shellRef} className={cx('vs-graph', compact && 'vs-graph--compact', busy && 'is-busy')}>
          <p id={`${uid}-desc`} className="visually-hidden">
             {description}
          </p>

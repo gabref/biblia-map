@@ -9,7 +9,7 @@ use crate::{
       ChecklistsFile, LangText, Review,
    },
    index::{EntryKind, Resolved},
-   raw::ScalarList,
+   raw::{ScalarList, Scope},
 };
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -55,6 +55,29 @@ fn candidates(ctx: &Context) -> BTreeMap<String, Candidate> {
    collect_entries!(ctx, lineages, "lineages", refs);
    collect_entries!(ctx, events, "events", refs);
    collect_entries!(ctx, journeys, "journeys", refs);
+   // What the Bible does not tell has a list of its own, not to stand among the Bible's entries.
+   let mut elsewhere = |id: &str, scope: Option<Scope>, refs: &ScalarList| {
+      if scope == Some(Scope::World) && refs.0.is_empty() {
+         candidates.get_mut(id).unwrap().list = "world-history";
+      }
+   };
+   for file in &ctx.parsed.events {
+      for event in &file.data.events {
+         let scope = event.scope.or(file.data.defaults.scope);
+         elsewhere(event.id.get_ref(), scope, &event.refs);
+      }
+   }
+   for file in &ctx.parsed.groups {
+      for group in &file.data.groups {
+         let scope = group.scope.or(file.data.defaults.scope);
+         elsewhere(group.id.get_ref(), scope, &group.refs);
+      }
+   }
+   for file in &ctx.parsed.places {
+      for place in &file.data.places {
+         elsewhere(place.id.get_ref(), file.data.defaults.scope, &place.refs);
+      }
+   }
    for file in &ctx.parsed.prophecies {
       let defaults = (&file.data.defaults).into();
       for prophecy in &file.data.prophecies {

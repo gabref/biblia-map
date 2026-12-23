@@ -386,6 +386,7 @@ constants of [the extended axis](data-model.md#the-extended-axis-modern-era-and-
 | `region` | string | Its one region. |
 | `lat`, `lon` | `number \| null` | Both or neither. |
 | `when` | `When \| null` | When it was inhabited. `null` means no limit is known. |
+| `known` | `[number \| null, number \| null] \| null` | For a place of a world file without `when`: the first and the last year of the events and groups at it, whatever their review. An end is `null` when one of them is open there. The map draws the place around those years only. `null` for every other place. |
 | `ended` | `{ event: string } \| { text: LangText } \| null` | How habitation ended. |
 | `today` | `{ name: LangText \| null, state: 'inhabited'\|'ruins'\|'unknown'\|null } \| null` | |
 | `importance` | | Map zoom level, default `normal`. |
@@ -765,8 +766,9 @@ The palette is `c1` … `c12`. Colours are assigned in the compile step, not by 
 - **Regions.** Use the region's own `color`, else the parent's effective colour. A top-level region
   without a colour takes the next key, in lane order, from the keys that no top-level region has
   chosen. Once every key is taken, assignment cycles from `c1`.
-- **Groups.** Use the group's own colour, else the parent group's colour. A group without either
-  takes a key the same way, counting over the groups that have neither, in file order.
+- **Groups.** Use the group's own colour, else the parent group's colour, else the colour of the
+  top-level region of `regions[0]`. A group with none of these takes a key the same way, counting
+  over such groups in file order.
 - **Journeys.** Use the journey's own colour, else the same scheme over journeys in file order.
 - **Territories** take their group's colour.
 - **Events.** A `world` event with `groups` takes the colour of its first group. Otherwise an event
@@ -914,7 +916,7 @@ What each view reads, so that no view needs anything outside its files:
   (world powers), axis zones. Curves use `refersTo[].at`, so minor targets need no fetch. "Who speaks of it" is computed from `chapters[].refersTo` and `prophecies`.
 - **Regions**: regions (lanes, `top`, collapse), people `periods` (bars per lane, `role` for the
   bar shape), events, eras (`short` for the period strip), chapters (hover), groups.
-- **Map**: places (`lat`/`lon`, `when`, `ended`, `today`, `importance`), territories
+- **Map**: places (`lat`/`lon`, `when`, `known`, `ended`, `today`, `importance`), territories
   (`polygons`, `within`/`divisions`, `color`, dashed by `confidence`), journeys (legs, `path`,
   `supposed`, `distanceKm`, `days`, `by`), people `periods` with places (where each person is in
   a year), regions `lat`/`lon`.
@@ -1012,8 +1014,8 @@ Field names are kept wherever the field existed. The changes are:
   `refs` are now always present (`null` and `[]`), and `when` on a person item is always present
   (`null` means the whole life).
 - **New keys:** `aliases` everywhere a name exists. On regions: `top`, `color`. On groups:
-  `aliases`, `color`, `territories`, `refs`, `tags`. On places: `aliases`, `when`, `ended`,
-  `today`, `importance`, `refs`. On people: `ancestors`, `descendants`, `relatedFrom`, `lineages`.
+  `aliases`, `color`, `territories`, `refs`, `tags`. On places: `aliases`, `when`, `known`,
+  `ended`, `today`, `importance`, `refs`. On people: `ancestors`, `descendants`, `relatedFrom`, `lineages`.
   On periods: `journey`, `sources`. On events: `short`, `parts`, `color`. On fulfilments: `review`.
 - **New collections:** `lineages` (in `core`), territories, journeys, passages, research.
 - **`demo` and `note`** (in the demo file only) are not part of the contract.
@@ -1246,6 +1248,10 @@ timeline entry with that id exists and is of the list's kind: a person in `peopl
 or territory in `places`; an event or journey in `events`; a prophecy or fulfilment in `prophecies`;
 any kind in the other lists. A town and a man can share a name (`debir`), so the id alone never links
 one to the other. Otherwise there is none. Former ids are redirected.
+
+**The `world-history` list** has no CSV. It holds the events, groups and places of `scope = "world"`
+without `refs`, the ones the Bible does not tell, so they do not stand among the Bible's own entries
+or lower their percentage. One that a CSV row links stays in that list.
 
 **Status** (derived from the **`all`** data):
 

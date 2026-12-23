@@ -1,10 +1,12 @@
-import type { Chapter, Person, TimelineEvent } from '../../../timeline/contract';
+import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
+import { activityBounds } from '../../../timeline/format/bounds';
 import { chapterColor } from '../../../timeline/format/colors';
 import { countYears, edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
+import { elsewhere, onShortAxis } from '../../../timeline/weight';
 import type { Locale } from '../../../i18n';
 
 export const SPIRAL = { W: 860, H: 800, CX: 430, CY: 420, R0: 50, R1: 310, TURNS: 2.5, SLOTS: 7 } as const;
@@ -123,13 +125,6 @@ function markPath(chapter: Chapter, point: [number, number]): string {
    return chapter.writtenFrom === 'composed' ? square + `M${x - 1.3},${y - 1.3}v2.6h2.6v-2.6z` : square;
 }
 
-function activityBounds(person: Person) {
-   const years = [person.born, person.died, ...person.periods.map(p => p.when)]
-      .flatMap(when => Object.values(whenBounds(when))).filter((y): y is number => y !== null);
-   if (!years.length) return null;
-   return { lo: person.born?.lo ?? Math.min(...years), hi: person.died?.hi ?? Math.max(...years) };
-}
-
 export function layoutSpiral(store: TimelineStore) {
    const eras: SpiralEra[] = store.eras().filter(e => e.importance !== 'minor').flatMap(event => {
       const { lo, hi } = whenBounds(event.when);
@@ -172,10 +167,12 @@ export function layoutSpiral(store: TimelineStore) {
       /** How far out from the spine the book's dots reach: its name goes beyond them (design re-review m-10). */
       rim: bookRims.get(book) ?? 8,
    })).sort((a, b) => b.count - a.count);
-   const events = store.events().filter(e => e.kind === 'event' && e.importance !== 'minor').flatMap(event => {
+   const dated = store.events().filter(e => e.kind === 'event' && e.importance !== 'minor' && onShortAxis(e)).flatMap(event => {
       const year = whenMid(event.when);
       return year === null ? [] : [{ event, year, point: spiralPoint(time(year)) }];
    }).sort((a, b) => a.year - b.year);
+   // The rest of the world is in the era's list. On the spine, only what everyone knows.
+   const world = dated.filter(({ event }) => elsewhere(event)), events = dated.filter(e => !world.includes(e) || e.event.importance === 'major');
 
    const people = store.people().filter(p => p.importance !== 'minor').flatMap(person => {
       const bounds = activityBounds(person);
@@ -208,7 +205,7 @@ export function layoutSpiral(store: TimelineStore) {
    const future = (order: number | null) => spiralFutureT(order, futureSlots);
    // Busy years (countYears): many chapters written or events, labelled before round years on the spine.
    const notable = notableFromCounts(countYears([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
-   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, people, arcs, notable };
+   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, world, people, arcs, notable };
 }
 
 export type SpiralLayout = ReturnType<typeof layoutSpiral>;

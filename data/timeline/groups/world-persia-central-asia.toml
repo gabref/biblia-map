@@ -1,0 +1,183 @@
+# World history: states of Persia and Central Asia.
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "parthian-empire"
+name = { en = "Parthian Empire", it = "Impero dei parti" }
+short = { en = "Parthians", it = "Parti" }
+kind = "empire"
+when = { from = { year = "248 BCE", alternatives = [{ year = "250 BCE", chronology = "secular", sources = [{ cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }] }] }, to = { year = "224 CE", alternatives = [{ year = "226 CE", chronology = "secular", sources = [{ cite = "Treccani, “Parti”", url = "https://www.treccani.it/enciclopedia/parti/" }] }] }, chronology = "secular" }
+region = "persia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Parti”", url = "https://www.treccani.it/enciclopedia/parti/" }, { cite = "Treccani, “La Mesopotamia seleucide, partica e sasanide”", url = "https://www.treccani.it/enciclopedia/l-archeologia-del-vicino-oriente-la-mesopotamia-seleucide-partica-e-sasanide_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Start about 248 (250 in “Iran”); end 224 (226 in some Treccani pages)."
+
+[[groups]]
+id = "sasanian-empire"
+name = { en = "Sasanian Empire", it = "Impero sasanide" }
+short = { en = "Sasanians", it = "Sasanidi" }
+kind = "empire"
+when = { from = "224 CE", to = "651 CE", chronology = "secular" }
+region = "persia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Sasanidi”", url = "https://www.treccani.it/enciclopedia/sasanidi/" }]
+notes = "224 to the death of the last king in 651."
+
+[[groups]]
+id = "safavid-dynasty"
+name = { en = "Safavid dynasty", it = "Dinastia safavide" }
+short = { en = "Safavids", it = "Safavidi" }
+kind = "dynasty"
+when = { from = { year = "1501 CE", alternatives = [{ year = "1502 CE", chronology = "secular", sources = [{ cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }] }] }, to = "1736 CE", chronology = "secular" }
+region = "persia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Encyclopedia.com, “Isma’il I, Shah (1487–1524)” (Encyclopedia of Islam and the Muslim World)", url = "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ismail-i-shah-1487-1524" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Safavidi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/safavidi_(Dizionario-di-Storia)/" }]
+notes = "Start 1501 (Encyclopedia.com) or 1502 (Treccani); end 1736."
+
+[[groups]]
+id = "qajar-dynasty"
+name = { en = "Qajar dynasty", it = "Dinastia Qajar" }
+short = { en = "Qajar", it = "Qajar" }
+kind = "dynasty"
+when = { from = "1794 CE", to = "1925 CE", chronology = "secular" }
+region = "persia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }]
+notes = "1794-1925."
+
+[[groups]]
+id = "pahlavi-dynasty"
+name = { en = "Pahlavi dynasty", it = "Dinastia Pahlavi" }
+short = { en = "Pahlavi", it = "Pahlavi" }
+kind = "dynasty"
+when = { from = "1925 CE", to = "1979 CE", chronology = "secular" }
+region = "persia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }, { cite = "Treccani, “Iran (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/iran_(Dizionario-di-Storia)/" }]
+notes = "Founded by Reza Khan; ended with the revolution."
+
+[[groups]]
+id = "islamic-republic-of-iran"
+name = { en = "Islamic Republic of Iran", it = "Repubblica islamica dell’Iran" }
+short = { en = "Iran", it = "Iran" }
+kind = "nation"
+when = { from = "1979 CE", chronology = "secular" }
+region = "persia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Iran”", url = "https://www.treccani.it/enciclopedia/iran/" }]
+notes = "Proclaimed 1 April 1979."
+
+[[groups]]
+id = "xiongnu"
+name = { en = "Xiongnu confederation", it = "Confederazione degli xiongnu" }
+short = { en = "Xiongnu", it = "Xiongnu" }
+kind = "empire"
+when = { from = "209 BCE", to = "91 CE", chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "University of Washington, Silk Road Seattle, “The Xiongnu”", url = "https://depts.washington.edu/silkroad/exhibit/xiongnu/essay.html" }]
+notes = "Split in 47 CE; the northern branch was driven west in 91."
+
+[[groups]]
+id = "kushan-empire"
+name = { en = "Kushan Empire", it = "Impero kushana" }
+short = { en = "Kushans", it = "Kushana" }
+kind = "empire"
+when = { from = "c. 50 CE", to = "c. 250 CE", chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "University of Washington, Silk Road Seattle, “The Kushans”", url = "https://depts.washington.edu/silkroad/exhibit/kushans/essay.html" }, { cite = "Treccani, “Kushana (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/kushana_(Dizionario-di-Storia)/" }]
+notes = "1st to 3rd century; later rulers lasted to about 300."
+
+[[groups]]
+id = "first-turkic-khaganate"
+name = { en = "Turkic Khaganate", it = "Khaganato turco" }
+short = { en = "Turks", it = "Turchi" }
+kind = "empire"
+when = { from = "552 CE", to = { year = "744 CE", alternatives = [{ year = "740 CE", chronology = "secular", sources = [{ cite = "Treccani, “Turchi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/turchi_(Dizionario-di-Storia)/" }] }] }, chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Turchi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/turchi_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Uiguri (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/uiguri_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Mongoli (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/mongoli_(Enciclopedia-Italiana)/" }]
+notes = "Uyghurs took its place in 744; “Turchi” gives 552-740 with a break from about 650 to the end of the century; “Mongoli” has it destroyed in 745. It split into eastern and western parts."
+
+[[groups]]
+id = "tibetan-empire"
+name = { en = "Tibetan Empire", it = "Impero tibetano" }
+short = { en = "Tibet", it = "Tibet" }
+kind = "empire"
+when = { from = "c. 620 CE", to = { year = "841 CE", alternatives = [{ year = "842 CE", chronology = "secular", sources = [{ cite = "Treccani, “Tibet (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/tibet_(Dizionario-di-Storia)/" }] }] }, chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Tibet”", url = "https://www.treccani.it/enciclopedia/tibet/" }, { cite = "Treccani, “Tibet (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/tibet_(Dizionario-di-Storia)/" }]
+notes = "Unified in the early 7th century (c. 620 is our rounding); monarchy ended in 841, or 842 in the Dizionario di Storia."
+
+[[groups]]
+id = "uyghur-khaganate"
+name = { en = "Uyghur Khaganate", it = "Khaganato uiguro" }
+short = { en = "Uyghurs", it = "Uiguri" }
+kind = "empire"
+when = { from = "744 CE", to = "840 CE", chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Uiguri (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/uiguri_(Dizionario-di-Storia)/" }]
+notes = "744-840; some entries give 745-841."
+
+[[groups]]
+id = "mongol-empire"
+name = { en = "Mongol Empire", it = "Impero mongolo" }
+short = { en = "Mongols", it = "Mongoli" }
+kind = "empire"
+when = { from = "1206 CE", to = { year = "1368 CE", alternatives = [{ year = "1259 CE", chronology = "secular", sources = [{ cite = "Treccani, “Mongoli (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/mongoli_(Dizionario-di-Storia)/" }] }] }, chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Mongoli”", url = "https://www.treccani.it/enciclopedia/mongoli/" }, { cite = "University of Washington, Silk Road Seattle, “The Mongols”", url = "https://depts.washington.edu/silkroad/exhibit/mongols/essay.html" }, { cite = "Treccani, “Mongoli (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/mongoli_(Dizionario-di-Storia)/" }]
+notes = "1368 is the fall of the Yuan. As one empire it divided after Möngke’s death in 1259; its parts were independent by the end of the 13th century."
+
+[[groups]]
+id = "timurid-empire"
+name = { en = "Timurid Empire", it = "Impero timuride" }
+short = { en = "Timurids", it = "Timuridi" }
+kind = "empire"
+when = { from = "1370 CE", to = "c. 1500 CE", chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “L’Asia islamica: Asia centrale”", url = "https://www.treccani.it/enciclopedia/l-asia-islamica-asia-centrale_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Timuridi”", url = "https://www.treccani.it/enciclopedia/timuridi/" }]
+notes = "End: the last decade of the 15th century, taken as about 1500."
+
+[[groups]]
+id = "dzungar-khanate"
+name = { en = "Dzungar Khanate", it = "Khanato degli zungari" }
+short = { en = "Dzungars", it = "Zungari" }
+kind = "kingdom"
+when = { from = "c. 1630 CE", to = "1757 CE", chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Zungari (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/zungari_(Dizionario-di-Storia)/" }]
+notes = "A strong state after 1630 (c. 1630 is derived); destroyed in 1757."
+
+[[groups]]
+id = "soviet-central-asia"
+name = { en = "Soviet Central Asia", it = "Asia centrale sovietica" }
+kind = "other"
+when = { from = "1924 CE", to = "1991 CE", chronology = "secular" }
+region = "central-asia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Turkestan (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/turkestan_(Dizionario-di-Storia)/" }]
+notes = "Separate Soviet republics from 1924."

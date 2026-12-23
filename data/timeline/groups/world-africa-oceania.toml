@@ -1,0 +1,193 @@
+# Kingdoms and states of Africa and Oceania.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "kingdom-of-kush"
+name = { en = "Kingdom of Kush (Napata and Meroe)", it = "Regno di Kush (Napata e Meroe)" }
+short = { en = "Kush", it = "Kush" }
+kind = "kingdom"
+when = { from = "c. 750 BCE", to = "c. 350 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Kush”", url = "https://www.treccani.it/enciclopedia/kush_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Africa”", url = "https://www.treccani.it/enciclopedia/africa_(Dizionario-di-Storia)/" }, { cite = "Livius, “Nubia”", url = "https://www.livius.org/articles/place/nubia/" }, { cite = "Institute for the Study of Ancient Cultures (University of Chicago), “History of Ancient Nubia”", url = "https://isac.uchicago.edu/history-of-ancient-nubia" }]
+notes = "The independent kingdom from the 8th century BCE. University of Chicago: from about 750 BCE, Meroe invaded by Aksum in the mid 4th century. End: the Meroe kingdom to the 4th century (Treccani “Africa”); the Kush entry speaks of break-up in the early 6th century. The earlier Kerma kingdom is not in the band."
+
+[[groups]]
+id = "aksumite-kingdom"
+name = { en = "Kingdom of Aksum", it = "Regno di Aksum" }
+short = { en = "Aksum", it = "Aksum" }
+kind = "kingdom"
+when = { from = "c. 350 BCE", to = "c. 900 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Aksum”", url = "https://www.treccani.it/enciclopedia/aksum/" }, { cite = "Treccani, Dizionario di Storia, “Africa”", url = "https://www.treccani.it/enciclopedia/africa_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Aksum”", url = "https://www.treccani.it/enciclopedia/aksum_(Dizionario-di-Storia)/" }]
+notes = "Treccani online: 4th century BCE to 9th century CE. The dictionary says the culture is attested from the 5th century BCE, Aksum became capital in the 1st century CE and declined from the 7th; the Arte Antica entry places the civilization in the first centuries CE."
+
+[[groups]]
+id = "ghana-empire"
+name = { en = "Ghana Empire", it = "Impero del Ghana" }
+short = { en = "Ghana", it = "Ghana" }
+kind = "empire"
+when = { from = "c. 350 CE", to = "1240 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Ghana, regno del”", url = "https://www.treccani.it/enciclopedia/regno-del-ghana_(Dizionario-di-Storia)/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Perhaps already there about the 4th century; height 8th-11th centuries; last ruler defeated 1240 (SAHO ends it in 1230). Not the modern state of Ghana."
+
+[[groups]]
+id = "mali-empire"
+name = { en = "Mali Empire", it = "Impero del Mali" }
+short = { en = "Mali", it = "Mali" }
+kind = "empire"
+when = { from = "c. 1235 CE", to = "c. 1450 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }, { cite = "Exploring Africa (Michigan State University), “History of Africa during the time of the great West African kingdoms”", url = "https://exploringafrica.matrix.msu.edu/activity-3-history-of-africa-during-the-time-of-the-great-west-african-kingdoms-expand/" }, { cite = "Treccani, Il Mondo dell’Archeologia, “L’Africa subsahariana nel II millennio d.C.”", url = "https://www.treccani.it/enciclopedia/l-africa-subsahariana-nel-ii-millennio-d-c_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Sources say 13th-15th centuries (one Treccani entry 1200-1400). The end year is my estimate."
+
+[[groups]]
+id = "songhai-empire"
+name = { en = "Songhai Empire", it = "Impero Songhai" }
+short = { en = "Songhai", it = "Songhai" }
+kind = "empire"
+when = { from = "1464 CE", to = "1591 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Songhai”", url = "https://www.treccani.it/enciclopedia/songhai_(Dizionario-di-Storia)/" }, { cite = "Exploring Africa (Michigan State University), “History of Africa during the time of the great West African kingdoms”", url = "https://exploringafrica.matrix.msu.edu/activity-3-history-of-africa-during-the-time-of-the-great-west-african-kingdoms-expand/" }]
+notes = "From Sonni Ali to the Moroccan invasion. The Songhai state is older (9th century, or 1350 in Michigan State)."
+
+[[groups]]
+id = "kanem-bornu"
+name = { en = "Kanem-Bornu", it = "Kanem-Bornu" }
+kind = "kingdom"
+when = { from = "c. 700 CE", to = "1846 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Kanem”", url = "https://www.treccani.it/enciclopedia/kanem_(Dizionario-di-Storia)/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Treccani: founded between the 6th and 8th centuries (SAHO: 9th). SAHO: the Sefuwa line ruled Bornu until 1846."
+
+[[groups]]
+id = "great-zimbabwe-kingdom"
+name = { en = "Kingdom of Great Zimbabwe", it = "Regno di Grande Zimbabwe" }
+short = { en = "Great Zimbabwe", it = "Grande Zimbabwe" }
+kind = "kingdom"
+when = { from = "c. 1100 CE", to = "c. 1450 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Exploring Africa (Michigan State University), “History of Africa during the time of the Kingdom of Great Zimbabwe”", url = "https://exploringafrica.matrix.msu.edu/history-of-africa-during-the-time-of-the-kingdom-of-great-zimbabweexpand/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "About 12th-15th centuries; SAHO gives 1220 for the kingdom and abandonment in the 1450s; Treccani about the 8th century for the start."
+
+[[groups]]
+id = "kingdom-of-kongo"
+name = { en = "Kingdom of Kongo", it = "Regno del Congo" }
+short = { en = "Kongo", it = "Congo" }
+kind = "kingdom"
+when = { from = "c. 1390 CE", to = "1914 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Congo, regno del”", url = "https://www.treccani.it/enciclopedia/regno-del-congo_(Dizionario-di-Storia)/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Founded 14th-15th century (SAHO 1390); Portuguese protectorate 1857; title of king abolished 1914."
+
+[[groups]]
+id = "kingdom-of-benin"
+name = { en = "Kingdom of Benin", it = "Regno del Benin" }
+short = { en = "Benin", it = "Benin" }
+kind = "kingdom"
+when = { from = "c. 950 CE", to = "1897 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Benin, regno del”", url = "https://www.treccani.it/enciclopedia/regno-del-benin_(Dizionario-di-Storia)/" }]
+notes = "A city-state already in the 10th century; British conquest 1897. Lay in present-day Nigeria, not the modern state of Benin."
+
+[[groups]]
+id = "ethiopian-empire"
+name = { en = "Ethiopian Empire", it = "Impero d’Etiopia" }
+short = { en = "Ethiopia", it = "Etiopia" }
+kind = "empire"
+when = { from = "c. 1270 CE", to = "1974 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Etiopia”", url = "https://www.treccani.it/enciclopedia/etiopia/" }]
+notes = "From the Solomonic dynasty to the deposition of Haile Selassie. Italian occupation 1936-1941 falls inside."
+
+[[groups]]
+id = "asante-kingdom"
+name = { en = "Asante kingdom", it = "Regno Ashanti" }
+short = { en = "Asante", it = "Ashanti" }
+kind = "kingdom"
+when = { from = "c. 1680 CE", to = "1900 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Asante”", url = "https://www.treccani.it/enciclopedia/asante_(Dizionario-di-Storia)/" }]
+notes = "Late 17th century; absorbed into the Gold Coast colony in 1900 (the title was restored in 1935 under British rule)."
+
+[[groups]]
+id = "zulu-kingdom"
+name = { en = "Zulu kingdom", it = "Regno zulu" }
+short = { en = "Zulu", it = "Zulu" }
+kind = "kingdom"
+when = { from = "c. 1816 CE", to = "1897 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Zulu”", url = "https://www.treccani.it/enciclopedia/zulu_(Dizionario-di-Storia)/" }]
+notes = "Created by Shaka; absorbed into Natal in 1897."
+
+[[groups]]
+id = "south-africa"
+name = { en = "South Africa", it = "Sudafrica" }
+kind = "nation"
+when = { from = "1910 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Sudafricana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-sudafricana_(Dizionario-di-Storia)/" }]
+notes = "Union from 31 May 1910, republic from 1961."
+
+[[groups]]
+id = "kingdom-of-hawaii"
+name = { en = "Kingdom of Hawaii", it = "Regno delle Hawaii" }
+short = { en = "Hawaii", it = "Hawaii" }
+kind = "kingdom"
+when = { from = "1810 CE", to = "1893 CE", chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Department of State, Office of the Historian, “Hawaii”", url = "https://history.state.gov/countries/hawaii" }, { cite = "US National Archives, “Joint Resolution to Provide for Annexing the Hawaiian Islands”", url = "https://www.archives.gov/milestone-documents/joint-resolution-for-annexing-the-hawaiian-islands" }]
+notes = "Unified by Kamehameha I; monarchy overthrown 17 January 1893, annexed by the US in 1898. The Treccani “Hawaii” entry dates the deposition 1894, the year the republic was proclaimed."
+
+[[groups]]
+id = "australia"
+name = { en = "Australia", it = "Australia" }
+kind = "nation"
+when = { from = "1901 CE", chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Parliamentary Education Office (Australia), “Australian Parliament history timeline”", url = "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline" }]
+notes = "Commonwealth of Australia."
+
+[[groups]]
+id = "new-zealand"
+name = { en = "New Zealand", it = "Nuova Zelanda" }
+kind = "nation"
+when = { from = "1907 CE", chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Nuova Zelanda”", url = "https://www.treccani.it/enciclopedia/nuova-zelanda_(Dizionario-di-Storia)/" }]
+notes = "Dominion from 1907, sovereign state from 1931."

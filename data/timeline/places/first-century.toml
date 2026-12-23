@@ -210,6 +210,7 @@ notes = "Port of Lycia where Paul changed to a ship for Phoenicia (Acts 21:1-2).
 [[places]]
 id = "ptolemais"
 name = { en = "Ptolemais", it = "Tolemaide" }
+aliases = ["Acre", "Acri", "Akko"]
 region = "phoenicia"
 lat = 32.93
 lon = 35.08

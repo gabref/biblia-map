@@ -1,0 +1,614 @@
+# World history: Europe from 1500, with Italy, Greece and Russia (batch modern-europe).
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "luther-ninety-five-theses"
+title = { en = "Luther publishes his 95 theses", it = "Lutero pubblica le 95 tesi" }
+when = { year = "1517 CE" }
+place = "wittenberg"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 September 2003, “Martin Luther—The Man and His Legacy”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2003686" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Both give 1517; The Watchtower says autumn."
+
+[[events]]
+id = "tyndale-new-testament"
+title = { en = "Tyndale’s English New Testament is printed", it = "Stampato il Nuovo Testamento inglese di Tyndale" }
+when = { year = "1526 CE" }
+place = "worms"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Tyndale, William”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077434" }, { cite = "Awake!, 8 May 1998, “Early Bible Translation Survives”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101998334" }]
+notes = "Printed secretly in Worms."
+
+[[events]]
+id = "english-church-breaks-with-rome"
+title = { en = "The English church breaks with Rome", it = "La Chiesa inglese si separa da Roma" }
+when = { year = "1534 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Royal Family, “Henry VIII”", url = "https://www.royal.uk/henry-viii" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "royal.uk dates the break from 1533; the Act of Supremacy, in both, is 1534 (the date used)."
+
+[[events]]
+id = "luther-complete-german-bible"
+title = { en = "Luther’s complete German Bible appears", it = "Esce la Bibbia tedesca completa di Lutero" }
+when = { year = "1534 CE" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 September 1984, “Luther—A New Force for Unity?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101984644" }, { cite = "The Watchtower, 15 September 2003, “Martin Luther—The Man and His Legacy”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2003686" }]
+notes = "Both pages: the translation was complete by 1534."
+
+[[events]]
+id = "calvin-leads-reform-in-geneva"
+title = { en = "Calvin leads the Reformation in Geneva", it = "Calvino guida la Riforma a Ginevra" }
+when = { from = "1541 CE", to = "1564 CE", chronology = "secular" }
+place = "geneva"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Giovanni Calvino”", url = "https://www.treccani.it/enciclopedia/giovanni-calvino/" }]
+notes = "First stay c. 1536-1538; he returned in September 1541 and stayed until his death in 1564."
+
+[[events]]
+id = "copernicus-publishes-heliocentrism"
+title = { en = "Copernicus: the Earth goes round the Sun", it = "Copernico: la Terra gira intorno al Sole" }
+when = { year = "1543 CE", chronology = "secular" }
+region = "central-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "MacTutor History of Mathematics (St Andrews), “Nicolaus Copernicus”", url = "https://mathshistory.st-andrews.ac.uk/Biographies/Copernicus/" }]
+notes = "De revolutionibus, printed at Nuremberg."
+
+[[events]]
+id = "council-of-trent"
+title = { en = "The Catholic Church holds the Council of Trent", it = "La Chiesa cattolica tiene il Concilio di Trento" }
+when = { from = "1545 CE", to = "1563 CE", chronology = "secular" }
+place = "trento"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Concilio di Trento”", url = "https://www.treccani.it/enciclopedia/concilio-di-trento/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Opened December 1545, closed 4 December 1563, with interruptions."
+
+[[events]]
+id = "gregorian-calendar-introduced"
+title = { en = "Pope Gregory XIII introduces a new calendar", it = "Gregorio XIII introduce il nuovo calendario" }
+when = { year = "1582 CE", label = { en = "October", it = "ottobre" }, chronology = "secular" }
+place = "rome"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "MacTutor History of Mathematics (St Andrews), “Christopher Clavius”", url = "https://mathshistory.st-andrews.ac.uk/Biographies/Clavius/" }]
+notes = "4 October was followed by 15 October."
+
+[[events]]
+id = "spanish-armada-fails"
+title = { en = "The Spanish Armada fails against England", it = "L’Invincibile Armata fallisce contro l’Inghilterra" }
+when = { year = "1588 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Royal Family, “Elizabeth I”", url = "https://www.royal.uk/elizabeth-i" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[events]]
+id = "edict-of-nantes"
+title = { en = "Edict of Nantes grants rights to French Protestants", it = "Editto di Nantes: diritti ai protestanti francesi" }
+when = { year = "1598 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Francia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-francia_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[events]]
+id = "diodati-italian-bible"
+title = { en = "Diodati’s Italian Bible is published in Geneva", it = "A Ginevra esce la Bibbia italiana di Diodati" }
+when = { year = "1607 CE" }
+place = "geneva"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }, { cite = "Treccani, “Diodati, Giovanni”", url = "https://www.treccani.it/enciclopedia/giovanni-diodati/" }]
+notes = "Drawn at Geneva, where it was published."
+
+[[events]]
+id = "king-james-bible"
+title = { en = "The King James Version is published", it = "Pubblicata la Bibbia di re Giacomo" }
+when = { year = "1611 CE" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 September 1997, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }, { cite = "New World Translation, glossary, “Tyndale, William”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077434" }]
+
+[[events]]
+id = "thirty-years-war"
+title = { en = "Thirty Years’ War, ended by the Peace of Westphalia", it = "Guerra dei Trent’anni, chiusa dalla pace di Vestfalia" }
+when = { from = "1618 CE", to = "1648 CE", chronology = "secular" }
+region = ["central-europe", "western-europe"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }, { cite = "Treccani, “Francia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-francia_(Enciclopedia-dei-ragazzi)/" }]
+
+[[events]]
+id = "galileo-trial"
+title = { en = "Galileo is tried in Rome and recants", it = "Galileo, processato a Roma, abiura" }
+when = { year = "1633 CE", chronology = "secular" }
+place = "rome"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Galileo Galilei”", url = "https://www.treccani.it/enciclopedia/galileo-galilei/" }]
+notes = "Abjuration 22 June 1633."
+
+[[events]]
+id = "english-civil-war"
+title = { en = "Civil war in England; Charles I is executed", it = "Guerra civile in Inghilterra; Carlo I è giustiziato" }
+when = { from = "1642 CE", to = "1649 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Royal Family, “Charles I”", url = "https://www.royal.uk/charles-i" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "War from August 1642; execution January 1649."
+
+[[events]]
+id = "louis-xiv-reign"
+title = { en = "Louis XIV reigns over France", it = "Regno di Luigi XIV in Francia" }
+when = { from = "1643 CE", to = "1715 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Francia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-francia_(Enciclopedia-dei-ragazzi)/" }]
+
+[[events]]
+id = "plague-and-great-fire-of-london"
+title = { en = "Plague, then the Great Fire, strike London", it = "A Londra la peste e poi il Grande incendio" }
+when = { from = "1665 CE", to = "1666 CE", chronology = "secular" }
+place = "london"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Royal Museums Greenwich, “The Great Plague”", url = "https://www.rmg.co.uk/stories/royal-history/great-plague" }, { cite = "London Fire Brigade, “The Great Fire of London”", url = "https://www.london-fire.gov.uk/museum/london-fire-brigade-history-and-stories/fires-and-incidents-that-changed-history/the-great-fire-of-london/" }]
+notes = "Plague 1665 (receding in 1666); fire from 2 September 1666."
+
+[[events]]
+id = "newton-principia"
+title = { en = "Newton publishes the Principia", it = "Newton pubblica i Principia" }
+when = { year = "1687 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "MacTutor History of Mathematics (St Andrews), “Isaac Newton”", url = "https://mathshistory.st-andrews.ac.uk/Biographies/Newton/" }]
+
+[[events]]
+id = "peter-the-great-founds-saint-petersburg"
+title = { en = "Peter the Great founds Saint Petersburg", it = "Pietro il Grande fonda San Pietroburgo" }
+when = { year = "1703 CE", chronology = "secular" }
+place = "saint-petersburg"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia” (Enciclopedia online), history", url = "https://www.treccani.it/enciclopedia/russia/" }, { cite = "Treccani, “Russia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-russia_(Enciclopedia-dei-ragazzi)/" }]
+notes = "Founded 1703, capital from 1712 (Russia entry); the second page dates his reign 1689-1725."
+
+[[events]]
+id = "watt-steam-engine"
+title = { en = "James Watt develops the steam engine", it = "James Watt perfeziona la macchina a vapore" }
+when = { from = "1765 CE", to = "1781 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Rivoluzione industriale” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/rivoluzione-industriale_(Enciclopedia-dei-ragazzi)/" }]
+notes = "The page gives 1765-1781 for invention and improvement; engines existed before Watt, hence ‘develops’."
+
+[[events]]
+id = "partitions-of-poland"
+title = { en = "Russia, Prussia and Austria partition Poland", it = "Russia, Prussia e Austria si spartiscono la Polonia" }
+when = { from = "1772 CE", to = "1795 CE", chronology = "secular" }
+region = ["eastern-europe", "central-europe"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Polonia” (Dizionario di Storia)", url = "https://www.treccani.it/enciclopedia/polonia_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Three partitions: 1772, 1793 (Russia and Prussia only), 1795."
+
+[[events]]
+id = "french-revolution"
+title = { en = "The French Revolution begins", it = "Inizia la Rivoluzione francese" }
+when = { year = "1789 CE", chronology = "secular" }
+place = "paris"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Francia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-francia_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[events]]
+id = "british-and-foreign-bible-society"
+title = { en = "British and Foreign Bible Society is formed", it = "Nasce la Società Biblica Britannica e Forestiera" }
+when = { year = "1804 CE" }
+region = "western-europe"
+groups = ["united-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 October 1997, “Part Three—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997763" }]
+
+[[events]]
+id = "waterloo-and-congress-of-vienna"
+title = { en = "Waterloo; the Congress of Vienna redraws Europe", it = "Waterloo; il Congresso di Vienna ridisegna l’Europa" }
+when = { from = "1814 CE", to = "1815 CE", chronology = "secular" }
+region = ["western-europe", "central-europe"]
+groups = ["first-french-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }, { cite = "Treccani, “Napoleone Bonaparte” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/napoleone-bonaparte_(Enciclopedia-dei-ragazzi)/" }]
+notes = "Congress 1814-1815; Waterloo 18 June 1815."
+
+[[events]]
+id = "greek-war-of-independence"
+title = { en = "Greece wins independence from the Ottomans", it = "La Grecia conquista l’indipendenza dagli Ottomani" }
+when = { from = "1821 CE", to = "1830 CE", chronology = "secular" }
+region = "greece"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Grecia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-grecia_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Rising 1821, independence recognised 1829-30. The Europe chronology puts the declaration in 1822."
+
+[[events]]
+id = "first-public-railway"
+title = { en = "The first railway line opens in England", it = "In Inghilterra apre la prima ferrovia" }
+when = { year = "1825 CE", chronology = "secular" }
+region = "western-europe"
+groups = ["united-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Rivoluzione industriale” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/rivoluzione-industriale_(Enciclopedia-dei-ragazzi)/" }]
+
+[[events]]
+id = "revolutions-of-1848"
+title = { en = "Revolutions break out across Europe", it = "Rivoluzioni in tutta Europa" }
+when = { year = "1848 CE", chronology = "secular" }
+region = ["western-europe", "central-europe", "italy"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }, { cite = "Treccani, “Francia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-francia_(Enciclopedia-dei-ragazzi)/" }]
+
+[[events]]
+id = "darwin-origin-of-species"
+title = { en = "Darwin publishes On the Origin of Species", it = "Darwin pubblica L’origine delle specie" }
+when = { year = "1859 CE", chronology = "secular" }
+region = "western-europe"
+groups = ["united-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Darwin Online, R. B. Freeman, “On the Origin of Species”", url = "https://darwin-online.org.uk/EditorialIntroductions/Freeman_OntheOriginofSpecies.html" }]
+notes = "24 November."
+
+[[events]]
+id = "kingdom-of-italy-proclaimed"
+title = { en = "The Kingdom of Italy is proclaimed", it = "Proclamato il Regno d’Italia" }
+when = { year = "1861 CE", label = { en = "17 March", it = "17 marzo" }, chronology = "secular" }
+region = "italy"
+groups = ["kingdom-of-italy"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Risorgimento” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/risorgimento_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "17 March."
+
+[[events]]
+id = "russia-abolishes-serfdom"
+title = { en = "Russia abolishes serfdom", it = "In Russia è abolita la servitù della gleba" }
+when = { year = "1861 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["russian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-russia_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Russia” (Enciclopedia online), history", url = "https://www.treccani.it/enciclopedia/russia/" }]
+
+[[events]]
+id = "rome-capital-of-italy"
+title = { en = "Italy takes Rome and makes it the capital", it = "L’Italia prende Roma e ne fa la capitale" }
+when = { from = "1870 CE", to = "1871 CE", chronology = "secular" }
+place = "rome"
+groups = ["kingdom-of-italy"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Le città” (L’Unificazione)", url = "https://www.treccani.it/enciclopedia/le-citta_(L'Unificazione)/" }, { cite = "Treccani, “Risorgimento” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/risorgimento_(Enciclopedia-dei-ragazzi)/" }]
+notes = "Taken 20 September 1870; the move was complete in July 1871."
+
+[[events]]
+id = "first-world-war"
+title = { en = "First World War", it = "Prima guerra mondiale" }
+when = { from = "1914 CE", to = "1918 CE", chronology = "secular" }
+region = ["central-europe", "western-europe", "eastern-europe", "italy"]
+groups = ["german-empire", "austrian-empire", "russian-empire", "kingdom-of-italy", "united-kingdom"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “World War I”", url = "https://encyclopedia.ushmm.org/content/en/article/world-war-i" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Armistice 11 November 1918. Italy entered in 1915."
+
+[[events]]
+id = "russian-revolution"
+title = { en = "Revolutions in Russia: the Bolsheviks take power", it = "Rivoluzioni in Russia: i bolscevichi al potere" }
+when = { year = "1917 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["russian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, “World War I and Its Aftermath: Key Dates”", url = "https://encyclopedia.ushmm.org/content/en/article/world-war-i-and-its-aftermath-key-dates" }, { cite = "Treccani, “Russia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-russia_(Enciclopedia-dei-ragazzi)/" }]
+notes = "February and October revolutions (old calendar)."
+
+[[events]]
+id = "influenza-pandemic-1918"
+title = { en = "A deadly influenza pandemic sweeps the world", it = "Una micidiale pandemia influenzale colpisce il mondo" }
+when = { year = "1918 CE", chronology = "secular" }
+region = ["western-europe", "central-europe", "italy"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US National Archives, “The Deadly Virus: The Influenza Epidemic of 1918”", url = "https://www.archives.gov/exhibits/influenza-epidemic/" }, { cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “World War I”", url = "https://encyclopedia.ushmm.org/content/en/article/world-war-i" }]
+notes = "The National Archives page says it swept the world in 1918."
+
+[[events]]
+id = "treaty-of-versailles"
+title = { en = "Treaty of Versailles; a League of Nations follows", it = "Trattato di Versailles; nasce la Società delle Nazioni" }
+when = { year = "1919 CE", chronology = "secular" }
+place = "versailles"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, “World War I and Its Aftermath: Key Dates”", url = "https://encyclopedia.ushmm.org/content/en/article/world-war-i-and-its-aftermath-key-dates" }, { cite = "US Office of the Historian, Milestones, “The Paris Peace Conference and the Treaty of Versailles”", url = "https://history.state.gov/milestones/1914-1920/paris-peace" }]
+notes = "Signed 28 June 1919. The treaty included the planned League of Nations."
+
+[[events]]
+id = "mussolini-takes-power"
+title = { en = "Mussolini comes to power in Italy", it = "Mussolini sale al potere in Italia" }
+when = { year = "1922 CE", chronology = "secular" }
+place = "rome"
+groups = ["kingdom-of-italy"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “Benito Mussolini”", url = "https://encyclopedia.ushmm.org/content/en/article/benito-mussolini-1" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Prime minister in 1922 after the March on Rome."
+
+[[events]]
+id = "soviet-union-formed"
+title = { en = "The Soviet Union is formed", it = "Nasce l’Unione Sovietica" }
+when = { year = "1922 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["soviet-union"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-russia_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[events]]
+id = "lateran-treaty"
+title = { en = "Lateran Pacts between Italy and the Holy See", it = "Patti Lateranensi tra Italia e Santa Sede" }
+when = { year = "1929 CE", label = { en = "11 February", it = "11 febbraio" }, chronology = "secular" }
+place = "rome"
+groups = ["kingdom-of-italy"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Holy See, Patti Lateranensi, Trattato (11 February 1929)", url = "https://www.vatican.va/roman_curia/secretariat_state/archivio/documents/rc_seg-st_19290211_patti-lateranensi_it.html" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[events]]
+id = "hitler-becomes-chancellor"
+title = { en = "Hitler becomes chancellor of Germany", it = "Hitler diventa cancelliere della Germania" }
+when = { year = "1933 CE", chronology = "secular" }
+place = "berlin"
+groups = ["nazi-germany"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “Introduction to the Holocaust”", url = "https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust" }, { cite = "Treccani, “Germania, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-germania_(Enciclopedia-dei-ragazzi)/" }]
+notes = "January 1933."
+
+[[events]]
+id = "holocaust"
+title = { en = "The Holocaust: six million Jews are murdered", it = "La Shoah: sei milioni di ebrei assassinati" }
+when = { from = "1933 CE", to = "1945 CE", chronology = "secular" }
+region = ["central-europe", "eastern-europe"]
+groups = ["nazi-germany"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “Introduction to the Holocaust”", url = "https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust" }, { cite = "Treccani, “Germania, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-germania_(Enciclopedia-dei-ragazzi)/" }]
+notes = "USHMM frames the Holocaust as 1933-1945; most killings took place during the war."
+
+[[events]]
+id = "spanish-civil-war"
+title = { en = "Spanish Civil War", it = "Guerra civile spagnola" }
+when = { from = "1936 CE", to = "1939 CE", chronology = "secular" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “Spanish Civil War”", url = "https://encyclopedia.ushmm.org/content/en/article/spanish-civil-war" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[events]]
+id = "second-world-war-europe"
+title = { en = "Second World War", it = "Seconda guerra mondiale" }
+when = { from = "1939 CE", to = "1945 CE", chronology = "secular" }
+region = ["central-europe", "western-europe", "eastern-europe", "italy", "greece"]
+groups = ["nazi-germany", "soviet-union", "kingdom-of-italy", "united-kingdom"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “World War II in Europe”", url = "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-europe" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "From 1 September 1939; German surrender 7-9 May 1945. The war in Asia ended in September 1945."
+
+[[events]]
+id = "d-day-normandy-landings"
+title = { en = "Allied forces land in Normandy", it = "Gli Alleati sbarcano in Normandia" }
+when = { year = "1944 CE", label = { en = "6 June", it = "6 giugno" }, chronology = "secular" }
+region = "western-europe"
+groups = ["nazi-germany"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “World War II in Europe”", url = "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-europe" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[events]]
+id = "end-of-war-in-europe"
+title = { en = "Germany surrenders: the war ends in Europe", it = "La Germania si arrende: finisce la guerra in Europa" }
+when = { year = "1945 CE", label = { en = "May", it = "maggio" }, chronology = "secular" }
+region = "central-europe"
+groups = ["nazi-germany"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “World War II in Europe”", url = "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-europe" }]
+
+[[events]]
+id = "italy-becomes-republic"
+title = { en = "Italians vote for a republic", it = "Gli italiani scelgono la repubblica" }
+when = { year = "1946 CE", label = { en = "2 June", it = "2 giugno" }, chronology = "secular" }
+place = "rome"
+groups = ["italian-republic"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Italiana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-italiana/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Referendum of 2 June."
+
+[[events]]
+id = "marshall-plan"
+title = { en = "The US launches the Marshall Plan for Europe", it = "Gli USA avviano il piano Marshall per l’Europa" }
+when = { year = "1948 CE", chronology = "secular" }
+region = ["western-europe", "central-europe", "italy", "greece"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Office of the Historian, Milestones, “Marshall Plan, 1948”", url = "https://history.state.gov/milestones/1945-1952/marshall-plan" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Proposed June 1947 (the year Treccani gives for the launch), enacted March 1948."
+
+[[events]]
+id = "treaty-of-rome-eec"
+title = { en = "Treaty of Rome creates the European Economic Community", it = "Il Trattato di Roma crea la Comunità economica europea" }
+when = { year = "1957 CE", label = { en = "25 March", it = "25 marzo" }, chronology = "secular" }
+place = "rome"
+groups = ["italian-republic"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "European Union, “History of the EU, 1945-59”", url = "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Signed 25 March 1957; the Community began on 1 January 1958."
+
+[[events]]
+id = "sputnik-first-satellite"
+title = { en = "The Soviet Union launches the first satellite", it = "L’URSS lancia il primo satellite artificiale" }
+when = { year = "1957 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["soviet-union"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Office of the Historian, Milestones, “Sputnik, 1957”", url = "https://history.state.gov/milestones/1953-1960/sputnik" }]
+notes = "4 October; launched from Kazakhstan, drawn in the Soviet lane."
+
+[[events]]
+id = "gagarin-first-human-in-space"
+title = { en = "Gagarin is the first person in space", it = "Gagarin è il primo uomo nello spazio" }
+when = { year = "1961 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["soviet-union"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "NASA, “Remembering Yuri Gagarin 50 Years Later”", url = "https://www.nasa.gov/history/remembering-yuri-gagarin-50-years-later/" }]
+notes = "12 April."
+
+[[events]]
+id = "chernobyl-accident"
+title = { en = "Nuclear accident at Chernobyl", it = "Incidente nucleare di Černobyl’" }
+when = { year = "1986 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["soviet-union"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Černobyl´, incidente nucleare di” (Dizionario di Storia)", url = "https://www.treccani.it/enciclopedia/incidente-nucleare-di-cernobyl_(Dizionario-di-Storia)/" }]
+notes = "26 April."
+
+[[events]]
+id = "berlin-wall"
+title = { en = "The Berlin Wall divides the city, until 1989", it = "Il Muro di Berlino divide la città fino al 1989" }
+when = { from = "1961 CE", to = "1989 CE", chronology = "secular" }
+place = "berlin"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Office of the Historian, Milestones, “The Berlin Crises”", url = "https://history.state.gov/milestones/1953-1960/berlin-crises" }, { cite = "US Office of the Historian, Short History, “The Berlin Wall Falls and USSR Dissolves”", url = "https://history.state.gov/departmenthistory/short-history/berlinwall" }, { cite = "Treccani, “Germania, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-germania_(Enciclopedia-dei-ragazzi)/" }]
+notes = "Built 13 August 1961; opened 9 November 1989."
+
+[[events]]
+id = "cern-world-wide-web"
+title = { en = "The World Wide Web is proposed at CERN", it = "Al CERN nasce il progetto del World Wide Web" }
+when = { year = "1989 CE", chronology = "secular" }
+place = "geneva"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "CERN, “A short history of the Web”", url = "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/" }]
+notes = "Proposal March 1989; software released royalty-free 30 April 1993."
+
+[[events]]
+id = "germany-reunified"
+title = { en = "Germany is reunified", it = "La Germania si riunifica" }
+when = { year = "1990 CE", label = { en = "October", it = "ottobre" }, chronology = "secular" }
+place = "berlin"
+groups = ["federal-republic-of-germany"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Office of the Historian, Short History, “The Berlin Wall Falls and USSR Dissolves”", url = "https://history.state.gov/departmenthistory/short-history/berlinwall" }, { cite = "Treccani, “Germania, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-germania_(Enciclopedia-dei-ragazzi)/" }]
+
+[[events]]
+id = "soviet-union-dissolves"
+title = { en = "The Soviet Union is dissolved", it = "Si scioglie l’Unione Sovietica" }
+when = { year = "1991 CE", chronology = "secular" }
+region = "eastern-europe"
+groups = ["soviet-union", "russian-federation"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Office of the Historian, Short History, “The Berlin Wall Falls and USSR Dissolves”", url = "https://history.state.gov/departmenthistory/short-history/berlinwall" }, { cite = "Treccani, “Russia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-russia_(Enciclopedia-dei-ragazzi)/" }]
+notes = "25 December 1991."
+
+[[events]]
+id = "yugoslav-wars"
+title = { en = "Wars in the former Yugoslavia", it = "Guerre nell’ex Jugoslavia" }
+when = { from = "1991 CE", to = "1995 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }, { cite = "US Department of State, National Museum of American Diplomacy, “Diplomacy Ends a War: The Dayton Accords”", url = "https://diplomacy.state.gov/online-exhibits/diplomacy-ends-a-war-the-dayton-accords/" }]
+notes = "Europe chronology: 1991 secessions to 1995; the Dayton talks of November 1995 ended the war in Bosnia. The Kosovo war of 1998-99 is not included."
+
+[[events]]
+id = "maastricht-creates-european-union"
+title = { en = "Maastricht Treaty creates the European Union", it = "Il Trattato di Maastricht crea l’Unione europea" }
+when = { year = "1992 CE", label = { en = "7 February", it = "7 febbraio" }, chronology = "secular" }
+region = ["western-europe", "central-europe", "italy", "greece"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "European Union, “History of the EU, 1990-99”", url = "https://european-union.europa.eu/principles-countries-history/history-eu/1990-99_en" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Signed 7 February 1992; in force from 1 November 1993."
+
+[[events]]
+id = "euro-enters-circulation"
+title = { en = "Euro notes and coins enter circulation", it = "Entrano in circolazione banconote e monete in euro" }
+when = { year = "2002 CE", label = { en = "1 January", it = "1º gennaio" }, chronology = "secular" }
+region = ["western-europe", "central-europe", "italy", "greece"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "European Union, “History of the EU, 2000-09”", url = "https://european-union.europa.eu/principles-countries-history/history-eu/2000-09_en" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Notes and coins in 12 countries."
+
+[[events]]
+id = "united-kingdom-leaves-eu"
+title = { en = "The United Kingdom leaves the European Union", it = "Il Regno Unito lascia l’Unione europea" }
+when = { year = "2020 CE", label = { en = "31 January", it = "31 gennaio" }, chronology = "secular" }
+region = "western-europe"
+groups = ["united-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "European Union, “History of the EU, 2020-today”", url = "https://european-union.europa.eu/principles-countries-history/history-eu/2020-today_en" }]
+notes = "31 January."
+
+[[events]]
+id = "covid-19-pandemic-declared"
+title = { en = "WHO says COVID-19 is a pandemic", it = "L’OMS dichiara la pandemia di COVID-19" }
+when = { year = "2020 CE", label = { en = "11 March", it = "11 marzo" }, chronology = "secular" }
+place = "geneva"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "World Health Organization, Director-General’s remarks, 11 March 2020", url = "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020" }]
+notes = "Remarks of 11 March; the page does not name Geneva, where WHO has its headquarters."
+
+[[events]]
+id = "russia-invades-ukraine"
+title = { en = "Russia invades Ukraine; war follows", it = "La Russia invade l’Ucraina; segue la guerra" }
+when = { year = "2022 CE", label = { en = "February", it = "febbraio" }, chronology = "secular" }
+region = "eastern-europe"
+groups = ["russian-federation"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "European Union, “History of the EU, 2020-today”", url = "https://european-union.europa.eu/principles-countries-history/history-eu/2020-today_en" }]
+notes = "February 2022."

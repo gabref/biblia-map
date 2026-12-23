@@ -2,10 +2,11 @@ import type { Confidence, Leg, Period, Person, Place, Position, Region, Territor
 import { labelBox, type Tick } from '../../../timeline/scale/ticks';
 import { knownBounds, lifeBounds, periodBounds } from '../../../timeline/format/bounds';
 import { countYears, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { importanceRank } from '../../../timeline/person';
 import type { TimelineStore } from '../../../timeline/data/store';
+import { byWeight } from '../../../timeline/weight';
 import { KXW, KYW, LAT_MAX, LAT_MIN, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
 
-export const importanceRank = { major: 0, normal: 1, minor: 2 } as const;
 export function isUncertain(confidence: Confidence): boolean {
    return confidence === 'low' || confidence === 'unverified';
 }
@@ -50,7 +51,14 @@ export function territoriesAt(territories: readonly Territory[], year: number, [
       .map(territory => ({ territory, dashed: isUncertain(territory.confidence) }));
 }
 export type PlaceState = 'notYet' | 'exists' | 'gone';
-export function placeState(place: Place, year: number): PlaceState {
+/** How long before and after the data tells of a place of world history the map draws it. */
+const KNOWN_AROUND = 50;
+/** Null: a place of world history, in years the data tells nothing of it. */
+export function placeState(place: Place, year: number): PlaceState | null {
+   if (place.known) {
+      const [ first, last ] = place.known;
+      return (first === null || year >= first - KNOWN_AROUND) && (last === null || year <= last + KNOWN_AROUND) ? 'exists' : null;
+   }
    const { lo, hi } = whenBounds(place.when);
    if (lo !== null && year < lo) return 'notYet';
    return hi !== null && year > hi ? 'gone' : 'exists';
@@ -58,7 +66,9 @@ export function placeState(place: Place, year: number): PlaceState {
 export function inside(lon: number, lat: number, [ w, s, e, n ]: Bounds): boolean {
    return lon >= w && lon <= e && lat >= s && lat <= n;
 }
-export function placesAt(places: readonly Place[], year: number, view: MapView, options: { gone: boolean }, bounds = viewBounds(view)) {
+/** A place on the map and what it is in the year. */
+export interface PlaceMark { place: Place; state: PlaceState | null }
+export function placesAt(places: readonly Place[], year: number, view: MapView, options: { gone: boolean }, bounds = viewBounds(view)): PlaceMark[] {
    const thresholds = { major: 0, normal: 12, minor: 40 };
    return places.flatMap(place => {
       if (place.lon === null || place.lat === null || !inside(place.lon, place.lat, bounds)
@@ -105,7 +115,7 @@ export function legStyle(leg: Leg): { dash: string; opacity: number } {
 }
 export function eventsNear(events: readonly TimelineEvent[], year: number, limit = 5): TimelineEvent[] {
    return events.filter(e => e.kind === 'event' && happens(e.when, year, 6))
-      .sort((a, b) => Number(happens(b.when, year)) - Number(happens(a.when, year)) || importanceRank[a.importance] - importanceRank[b.importance])
+      .sort((a, b) => Number(happens(b.when, year)) - Number(happens(a.when, year)) || byWeight(a, b))
       .slice(0, limit);
 }
 
@@ -228,6 +238,10 @@ export function lensRegion(centre: Position, regions: readonly Region[]): Region
 interface FeatureOptions {
    base: 'old' | 'new'; divisions?: Territory | null; store: TimelineStore; year: number; layers: ReadonlySet<MapLayer>;
 }
+/** Whether the layers on the map show a place at all: old names, or today's when it has one. */
+export function showsPlace(place: Place, { base, layers }: Pick<FeatureOptions, 'base' | 'layers'>): boolean {
+   return (base === 'old' && layers.has('places')) || ((base === 'new' || layers.has('mcity')) && !!place.today?.name);
+}
 function mapFeatures(props: FeatureOptions, view: MapView, width = MAP_W, height = MAP_H) {
    const { base, divisions, store, year, layers } = props;
    const bounds = viewBounds(view, width, height);
@@ -235,8 +249,7 @@ function mapFeatures(props: FeatureOptions, view: MapView, width = MAP_W, height
    const territories = modern || !layers.has('terr') ? [] : territoriesAt(store.territories(), year, bounds)
       .filter(({ territory }) => !divisions || divisions.divisions.includes(territory.id));
    const candidates = placesAt(store.core().places, year, view, { gone: layers.has('gone') }, bounds);
-   const places = candidates.filter(({ place }) => modern ? !!place.today?.name : layers.has('places')
-      || (layers.has('mcity') && !!place.today?.name));
+   const places = candidates.filter(({ place }) => showsPlace(place, props));
    return { territories, places };
 }
 

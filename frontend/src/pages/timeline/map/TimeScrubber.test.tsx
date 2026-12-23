@@ -108,3 +108,12 @@ it('on a desktop keeps Play, the four steps and the year in one row', async () =
    expect([ ...container.querySelectorAll('.map-controls button') ].map(button => button.getAttribute('aria-label') ?? button.textContent))
       .toEqual([ 'Play', 'Back 50 years', 'Back 5 years', 'Forward 5 years', 'Forward 50 years' ]);
 });
+it('draws the great powers of the world and the kingdoms of the Bible, no other state', async () => {
+   const store = await readyStore('all', FIRST_FILES.map), { groups, axis } = store.core();
+   const power = groups.find(group => group.id === 'babylonian-empire')!;
+   const { container } = render(<TimeScrubber year={-600} onYear={vi.fn()} eras={store.eras()} selected={null} axis={axis}
+      powers={[ ...groups, { ...power, id: 'median-kingdom', name: { en: 'Kingdom of Media' }, importance: 'normal' } ]} />);
+   const names = [ ...container.querySelectorAll('title') ].map(title => title.textContent);
+   expect(names).toEqual(expect.arrayContaining([ 'Kingdom of Judah', 'Babylonian Empire' ]));
+   expect(names).not.toContain('Kingdom of Media');
+});

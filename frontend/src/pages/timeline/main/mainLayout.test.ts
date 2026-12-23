@@ -3,9 +3,9 @@ import { readyStore } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
-import type { Chapter, When } from '../../../timeline/contract';
+import type { Chapter, TimelineEvent, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { addLit, axisPlateY, PLATE_HEIGHT, axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, type LaneItem, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { addLit, eventRows, axisPlateY, PLATE_HEIGHT, axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, type LaneItem, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve, type Plate } from './mainLayout';
 import { SELECTED_ROWS, SPAN_ENDS_PX } from '../../../timeline/scale/ticks';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
@@ -481,4 +481,37 @@ it('keeps full writing and landing plate stacks clear even when all plates share
       const highestLandingTop = Math.min(...plates.map(p => axisPlateY(1, referredAxis, p.row) - 12));
       expect(highestLandingTop - deepestWritingBottom).toBeGreaterThanOrEqual(PLATE_GAP);
    }
+});
+
+describe('rows of events', () => {
+   const setup = async (window: [ number, number ] | null) => {
+      const store = await readyStore('all', FIRST_FILES.main);
+      const scale = mainScale(store, window, widths), base = store.events().find(e => e.id === 'fall-of-jerusalem')!;
+      const event = (id: string, when: When, patch: Partial<TimelineEvent> = {}) => ({ ...base, id, when, title: { en: id }, ...patch });
+      return { scale, event };
+   };
+
+   it('places an event with an open date at its known year only, never in every later window', async () => {
+      const after: When = { lo: -1466, hi: null, q: 'after', p: 'year' }, open: When = { from: year(-442), to: null };
+      const own = await setup([ -1500, -1400 ]), later = await setup([ -700, -500 ]), end = await setup([ -500, -400 ]);
+      expect(eventRows([ own.event('joshua', after) ], own.scale, 'en', 3)).toMatchObject([ { x1: own.scale.x(-1466), x2: own.scale.x(-1466) } ]);
+      expect(eventRows([ later.event('joshua', after) ], later.scale, 'en', 3)).toEqual([]);
+      // Its bar does not run on to today either.
+      const [ nehemiah ] = eventRows([ end.event('nehemiah', open) ], end.scale, 'en', 3);
+      expect(nehemiah.x2).toBe(nehemiah.x1);
+   });
+
+   it('gives the room to what the Bible tells before the rest of the world', async () => {
+      const { scale, event } = await setup([ -700, -500 ]);
+      const world = (id: string, refs: TimelineEvent['refs']) => event(id, year(-600), { scope: 'world', refs });
+      const rows = eventRows([ world('elsewhere', []), world('told', [ [ 24025001, 24025001 ] ]) ], scale, 'en', 1);
+      expect(rows.map(r => r.id)).toEqual([ 'told' ]);
+   });
+
+   it('leaves out a name the edge of the drawing would cut, and keeps its mark', async () => {
+      const { scale, event } = await setup(null);
+      const rows = eventRows([ event('a name far too long for the room that is left here', year(2040)), event('short', year(-600)) ], scale, 'en', 3);
+      expect(Object.fromEntries(rows.map(r => [ r.id, r.label ]))).toEqual({ 'a name far too long for the room that is left here': false, short: true });
+      for (const row of rows) expect(row.right).toBeLessThanOrEqual(scale.end + 12);
+   });
 });

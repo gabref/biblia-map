@@ -10,7 +10,7 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import { formatDated, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName } from '../../../timeline/format/entries';
-import { clampWindow, WINDOW_BOUNDS, zoomWindow } from '../../../timeline/scale/windows';
+import { clampWindow, shownWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartDetailsLink } from '../../../timeline/ui/ChartCard';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
@@ -117,10 +117,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const target = useMemo<Target | null>(() =>
       entry ? { kind: entry.kind, id: entry.row.id } : targetId ? null : selection, [entry, targetId, selection]);
    const rawWindow = useViewParam('win');
-   const window = useMemo<MainWindow>(() => {
-      const parsed = parseWindow(rawWindow);
-      return parsed ? clampWindow(...parsed) ?? [...WINDOW_BOUNDS] : null;
-   }, [rawWindow]);
+   const window = useMemo<MainWindow>(() => shownWindow(parseWindow(rawWindow)), [rawWindow]);
    const [hover, setHover] = useState<string | null>(null);
    useKeepPressed(pins + ' ' + (target && formatTarget(target)));
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
@@ -171,12 +168,10 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       const next = pins.slice(0, -1).filter(p => p !== id);
       setHover(null);
       setKept(null);
-      let range = window;
-      if (window && year !== null && !markVisible(entry.row, scale)) {
-         const half = (window[1] - window[0]) / 2;
-         range = clampWindow(year - half, year + half);
-      }
-      setViewParams({ pin: writePins([...next, id]), win: formatWindow(range) });
+      // The period moves only to show the chapter, as wide as it is: one that goes on after the Bible's time stays whole.
+      const period = window && year !== null && !markVisible(entry.row, scale) ? parseWindow(rawWindow) : null;
+      const half = period ? (period[1] - period[0]) / 2 : 0;
+      setViewParams({ pin: writePins([...next, id]), ...(period && { win: formatWindow(clampWindow(year! - half, year! + half)) }) });
    }
    function onWindow(value: MainWindow, kind?: 'pan' | 'zoom') {
       setHover(null);

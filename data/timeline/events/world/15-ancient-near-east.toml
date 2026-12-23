@@ -1,0 +1,390 @@
+# World history, ancient Near East up to 100 CE: Egypt, Mesopotamia, the Hittites, Syria, Phoenicia, Persia.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "ziggurat-of-ur-built"
+title = { en = "Ur-Nammu builds the ziggurat of Ur", it = "Ur-Nammu costruisce la ziqqurat di Ur" }
+when = { between = ["2112 BCE", "2095 BCE"], chronology = "secular" }
+place = "ur"
+groups = ["third-dynasty-of-ur"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Livius, “Ur”", url = "https://www.livius.org/articles/place/ur/" }, { cite = "Treccani, Dizionario di Storia, “Ur-Nammu”", url = "https://www.treccani.it/enciclopedia/ur-nammu_(Dizionario-di-Storia)/" }, { cite = "it-2 “Ur”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Ur/" }]
+notes = "Livius names Ur-Nammu as the builder and gives his reign as 2112-2095 on the Middle Chronology; Treccani has the same years as approximate and counts the ziggurats of Ur and other Sumerian cities among his works. The window is the whole reign. Low because Mesopotamian dates this old depend on the chronology chosen. Insight describes the tower and its moon-god without a date. Against the Bible’s dates: the reign falls inside the window the data gives for the tower of Babel (2269-2030 BCE), so it sits tightly there; nothing was shifted."
+
+[[events]]
+id = "first-alphabetic-writing-in-sinai"
+title = { en = "Early alphabetic writing appears in Sinai", it = "Nel Sinai compare una prima scrittura alfabetica" }
+when = { between = ["1900 BCE", "1701 BCE"], alternatives = [{ between = ["1500 BCE", "1401 BCE"], chronology = "secular", sources = [{ cite = "Treccani, Storia della civiltà europea, “La nascita e l’evoluzione della scrittura” (G. Manetti)", url = "https://www.treccani.it/enciclopedia/la-nascita-e-l-evoluzione-della-scrittura_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }], notes = "Treccani puts the inscriptions of Serabit el-Khadim in the 15th century BCE. The Aid book gives its earlier date as the one believed, without arguing it; the Antiquity article supports it." }] }
+place = "serabit-el-khadim"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "ad pp. 57-58 “Alphabet”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200010212" }, { cite = "Höflmayer, Misgav, Webster, Streit, “Early alphabetic writing in the ancient Near East”, Antiquity 95 (2021)", url = "https://www.cambridge.org/core/journals/antiquity/article/early-alphabetic-writing-in-the-ancient-near-east-the-missing-link-from-tel-lachish/C73F769B7CF3A7E4E2607958A096B7D8" }]
+notes = "The Aid book puts the inscriptions of Serabit el-Khadim in the 19th or 18th century BCE; the window is those two centuries turned into years. The Antiquity article dates the earliest evidence from Sinai and Egypt to the 19th century and concludes that the script grew up among Canaanite miners in Sinai in the 18th; it also lists scholars who come down to after 1500, or to the 14th or 13th century. The Insight articles opened give no date for these inscriptions."
+
+[[events]]
+id = "hammurabi-issues-his-laws"
+title = { en = "Hammurabi rules Babylon and issues his laws", it = "Hammurabi regna su Babilonia ed emana le sue leggi" }
+when = { from = "1792 BCE", to = "1750 BCE", chronology = "secular", alternatives = [{ year = "1700 BCE", sources = [{ cite = "g88 11/22 pp. 7-8 “When the Battering Will Stop”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101988843" }, { cite = "g89 2/22 pp. 17-20 “Part 4—1513-607 B.C.E.—A Nation Set Apart, Unlike All Others”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101989126" }], notes = "Awake! 1988 gives the code this round year, without a reason. Awake! 1989 has him rule more than 150 years before Israel became a nation (1513 BCE), which suits either dating." }, { from = { year = "1728 BCE", chronology = "secular" }, to = { year = "1686 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "w80 10/1 pp. 5-9 “Archaeology Confirms the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1980722" }, { cite = "Livius, “Mesopotamian Chronology”", url = "https://www.livius.org/articles/misc/mesopotamian-chronology" }], notes = "The Low Chronology. The Watchtower 1980 passes on these years as what is said of him, without adopting them." }] }
+place = "babylon"
+groups = ["old-babylonian-kingdom"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Hammurabi”", url = "https://www.treccani.it/enciclopedia/hammurabi/" }, { cite = "Livius, “Babylonian Empire”", url = "https://www.livius.org/articles/place/babylonian-empire" }, { cite = "Musée du Louvre, “The Code of Hammurabi”", url = "https://www.louvre.fr/en/the-code-of-hammurabi" }, { cite = "w05 5/15 pp. 10-13 “Mari—Ancient Queen of the Desert”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005364" }, { cite = "g03 2/8 pp. 24-27 “Syria—Echoes of an Interesting Past”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102003090" }, { cite = "it-1 “Crime and Punishment”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Crime-and-Punishment/" }]
+notes = "Secular reign on the Middle Chronology, in Treccani and, with a question mark, in Livius. The laws are not dated to a year; the Louvre puts the text about 1750, at the end of the reign. The publications do not agree among themselves (see the alternatives). The secular reign is kept as the value because the two latest fit it: he destroys Mari about 1760 in The Watchtower 2005, in the 18th century in Awake! 2003. Low because the four chronologies in use place him up to 150 years apart. Insight gives him no date; it describes the code as a collection of case decisions and does not see it as the source of the Mosaic Law. Against the Bible’s dates: he would rule in the lifetime of Isaac and Jacob."
+
+[[events]]
+id = "hyksos-rule-northern-egypt"
+title = { en = "Hyksos kings rule northern Egypt", it = "Re hyksos regnano sul nord dell’Egitto" }
+when = { from = "c. 1650 BCE", to = "c. 1550 BCE", chronology = "secular", alternatives = [{ from = { year = "c. 1648 BCE", chronology = "secular" }, to = { year = "1540 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Livius, “15th Dynasty (Hyksos)”", url = "https://www.livius.org/articles/dynasty/15-dynasty-hyksos" }, { cite = "Livius, “Pharaoh” (list of dynasties)", url = "https://www.livius.org/articles/concept/pharaoh/" }], notes = "Livius, 15th dynasty. No JW page opened dates the period." }] }
+region = "egypt"
+groups = ["kingdom-of-egypt"]
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Hyksos”", url = "https://www.treccani.it/enciclopedia/hyksos_(Dizionario-di-Storia)/" }, { cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }, { cite = "w71 6/15 pp. 381-382 “The Role of the Hyksos in Egyptian History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1971448" }]
+notes = "Treccani: Asian chiefs held the Nile Delta about 1650-1550, after a slow infiltration; the end agrees with the start of the New Kingdom drawn here (1550). Livius gives 1648-1540 for the 15th dynasty. Low: Insight calls this period obscure, because the account goes back to Manetho as quoted by later writers, and gives no dates; The Watchtower 1971 draws no firm conclusion on whether there was such a period. Against the Bible’s dates: Jacob’s family entered Egypt in 1728 and Israel left in 1513 BCE, so the whole span would fall within that stay."
+
+[[events]]
+id = "hittites-sack-babylon"
+title = { en = "The Hittites sack Babylon", it = "Gli ittiti saccheggiano Babilonia" }
+when = { year = "1595 BCE", chronology = "secular", alternatives = [{ year = "1587 BCE", chronology = "secular", sources = [{ cite = "Livius, “Hittites”", url = "https://www.livius.org/articles/people/hittites/" }], notes = "Livius on the Hittites, by the lower form of the Middle Chronology." }, { year = "1531 BCE", chronology = "secular", sources = [{ cite = "Livius, “Mesopotamian Chronology”", url = "https://www.livius.org/articles/misc/mesopotamian-chronology" }, { cite = "Treccani, “Ittiti”", url = "https://www.treccani.it/enciclopedia/ittiti/" }], notes = "The Low Chronology in Livius; the Treccani entry on the Hittites has about 1530." }] }
+place = "babylon"
+groups = ["hittite-kingdom", "old-babylonian-kingdom"]
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Treccani, Storia della civiltà europea, “La Babilonia all’epoca di Hammurabi” (N. De Zorzi)", url = "https://www.treccani.it/enciclopedia/la-babilonia-all-epoca-di-hammurabi_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Livius, “Babylonian Empire”", url = "https://www.livius.org/articles/place/babylonian-empire" }]
+notes = "Treccani: King Murshili took the city in 1595; Livius has the same year with a question mark. It is the Middle Chronology; the High and the Ultra-low have 1651 and 1499, hence low. The raid ended the dynasty of Hammurabi."
+
+[[events]]
+id = "new-kingdom-of-egypt-begins"
+title = { en = "Ahmose drives out the Hyksos; the New Kingdom begins", it = "Ahmosi caccia gli hyksos: inizia il Nuovo Regno" }
+when = { year = "1550 BCE", chronology = "secular", alternatives = [{ year = "1540 BCE", chronology = "secular", sources = [{ cite = "Livius, “18th Dynasty”", url = "https://www.livius.org/articles/dynasty/18-dynasty/" }], notes = "Livius starts the 18th dynasty with Ahmose in 1540." }] }
+region = "egypt"
+groups = ["new-kingdom-of-egypt"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Storia della civiltà europea, “L’Egitto del Nuovo Regno” (E. Ciampini)", url = "https://www.treccani.it/enciclopedia/l-egitto-del-nuovo-regno_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Treccani, Dizionario di Storia, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto_(Dizionario-di-Storia)/" }, { cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }]
+notes = "Two Treccani articles start the 18th dynasty in 1550. The year drawn is the start of the dynasty: no page opened dates the expulsion itself, which came within the reign of Ahmose, hence medium. No publication opened dates the change of dynasty, and Insight calls the secular dates for early Egypt very uncertain. Against the Bible’s dates: the Exodus (1513 BCE) follows some 37 years later."
+
+[[events]]
+id = "hatshepsut-rules-egypt"
+title = { en = "Hatshepsut rules Egypt as pharaoh", it = "Hatshepsut regna sull’Egitto come faraone" }
+when = { from = "1473 BCE", to = "1458 BCE", chronology = "secular", alternatives = [{ from = { year = "1479 BCE", chronology = "secular" }, to = { year = "1457 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Livius, “18th Dynasty”", url = "https://www.livius.org/articles/dynasty/18-dynasty/" }], notes = "Livius; 1479 is also the first year of Thutmose III on that page." }] }
+region = "egypt"
+groups = ["new-kingdom-of-egypt"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Hatshepsut”", url = "https://www.treccani.it/enciclopedia/hatshepsut_(Dizionario-di-Storia)/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "g78 3/22 pp. 24-26 “Plying Ocean Highways”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101978208" }]
+notes = "Treccani: first regent, then pharaoh herself, 1473-1458. This is the secular reign. Insight (“Chronology”) recalls that Thutmose III had her name cut out of the reliefs, and gives no date; Awake! 1978 puts an expedition of hers, with a “perhaps”, in 1500 BCE, before these years. Against the Bible’s dates: Israel enters Canaan in 1473 BCE."
+
+[[events]]
+id = "thutmose-iii-takes-megiddo"
+title = { en = "Thutmose III of Egypt takes Megiddo", it = "Thutmosi III d’Egitto conquista Meghiddo" }
+when = { year = "1457 BCE", chronology = "secular", alternatives = [{ year = "c. 1468 BCE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Megiddo, battaglia di”", url = "https://www.treccani.it/enciclopedia/battaglia-di-megiddo_(Dizionario-di-Storia)/" }], notes = "Treccani, Dizionario di Storia." }] }
+place = "megiddo"
+groups = ["new-kingdom-of-egypt"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Livius, “Megiddo”", url = "https://www.livius.org/articles/place/megiddo/" }, { cite = "Livius, “18th Dynasty”", url = "https://www.livius.org/articles/dynasty/18-dynasty/" }, { cite = "it-1 “Beth-shean”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000709" }, { cite = "it-1 “Chinnereth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000958" }, { cite = "it-1 “Canaan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000874" }]
+notes = "Livius dates the conquest of Canaan by Thutmose III to 1457; Treccani tells of the battle against a league of Syrian and Canaanite kingdoms backed by Mitanni, and of the siege until the city gave in. This is the secular year. Insight places the victory only towards the middle of the second millennium BCE (“Beth-shean”) and passes on a 16th-century date for the reign (“Chinnereth”). Against the Bible’s dates: Israel conquers Canaan in 1473-1467 BCE, so the campaign would fall just after it, while Insight (“Canaan”) has Egypt hold the land in the two centuries before."
+
+[[events]]
+id = "akhenaten-promotes-the-sun-disc"
+title = { en = "Akhenaten promotes the worship of the sun disc Aten", it = "Akhenaton promuove il culto del disco solare Aton" }
+when = { from = "1353 BCE", to = "1336 BCE", chronology = "secular", alternatives = [{ year = "before 1473 BCE", sources = [{ cite = "w88 2/1 pp. 23-27 “Part 1—Ancient Egypt—First of the Great World Powers”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988087" }, { cite = "it-1 “Canaan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000874" }], notes = "The Watchtower 1988: the conquest of Canaan in 1473 BCE has to fall between the letters he received at Amarna and the days of Merneptah. Insight (“Canaan”) also sets those letters before the conquest. Reasons given: the letters show each town under a king of its own, as in the book of Joshua, and the stele of Merneptah finds Israel already in the land." }] }
+place = "amarna"
+groups = ["new-kingdom-of-egypt"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Livius, “18th Dynasty”", url = "https://www.livius.org/articles/dynasty/18-dynasty/" }, { cite = "Treccani, Dizionario di Storia, “Akhetaton”", url = "https://www.treccani.it/enciclopedia/akhetaton_(Dizionario-di-Storia)/" }, { cite = "w99 4/1 pp. 9-14 “Life After Death—What Do People Believe?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1999242" }]
+notes = "The span is his secular reign: 1353-1336 in Livius, 1352-1336 in Treccani. Livius describes the new cult and the move of the court to Akhetaten (Amarna); Treccani says the city was built on empty ground and left soon after his death. The publications give him no reign years, so the secular reign is drawn and not shifted; the letters he received, which they place before 1473 BCE, fall some 120 years before it begins, hence medium. The Watchtower 1999 passes on the 14th century for the building of his city."
+
+[[events]]
+id = "tutankhamun-buried"
+title = { en = "Tutankhamun is buried in the Valley of the Kings", it = "Tutankhamon è sepolto nella Valle dei Re" }
+when = { year = "c. 1327 BCE", chronology = "secular" }
+place = "thebes"
+groups = ["new-kingdom-of-egypt"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Tutankhamon”", url = "https://www.treccani.it/enciclopedia/tutankhamon_(Dizionario-di-Storia)/" }, { cite = "Livius, “18th Dynasty”", url = "https://www.livius.org/articles/dynasty/18-dynasty/" }, { cite = "g02 2/8 p. 31 “Perfume Through the Ages”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102002093" }]
+notes = "Treccani and Livius both end his reign in 1327. The burial is put in the year his reign ended, which neither page says in so many words, hence medium. Awake! 2002 has the 14th century BCE for the tomb, which agrees. Treccani: he died at nineteen, and the tomb at Thebes was found untouched in 1922."
+
+[[events]]
+id = "cuneiform-alphabet-at-ugarit"
+title = { en = "A cuneiform alphabet appears at Ugarit", it = "A Ugarit compare un alfabeto cuneiforme" }
+when = { between = ["1500 BCE", "1350 BCE"], alternatives = [{ between = ["1400 BCE", "1301 BCE"], chronology = "secular", sources = [{ cite = "Treccani, Storia della civiltà europea, “La nascita e l’evoluzione della scrittura” (G. Manetti)", url = "https://www.treccani.it/enciclopedia/la-nascita-e-l-evoluzione-della-scrittura_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Livius, “Ugarit, alphabet tablet”", url = "https://www.livius.org/pictures/syria/ras-shamra-ugarit/ugarit-alphabet-tablet/" }], notes = "Treccani: 14th century BCE. Livius dates a tablet with the signs in order to about 1300-1175. Insight does not argue its earlier date." }] }
+place = "ugarit"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "ad pp. 57-58 “Alphabet”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200010212" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "it-1 “Canaan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000874" }, { cite = "w03 7/15 pp. 24-28 “Ugarit—Ancient City in the Shadow of Baal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2003526" }]
+notes = "The Aid book assigns the clay tablets of Ras Shamra with a cuneiform alphabet to the 15th and 14th centuries BCE. Insight (“Archaeology”) reports that the religious texts found at Ugarit are held to date from the 15th and early 14th centuries BCE; the window turns that into 1500-1350. Insight (“Canaan”) lets them go back only to the 14th, which fits the secular date. The Watchtower counts 30 signs and calls it one of the oldest alphabets found."
+
+[[events]]
+id = "battle-of-kadesh"
+title = { en = "Ramses II fights the Hittites at Kadesh", it = "Ramses II affronta gli ittiti a Qadesh" }
+when = { year = "1274 BCE", chronology = "secular", alternatives = [{ year = "c. 1296 BCE", chronology = "secular", sources = [{ cite = "Treccani, “Ittiti”", url = "https://www.treccani.it/enciclopedia/ittiti/" }, { cite = "Treccani, Enciclopedia dell’Arte Antica, “Tell Nebi Mend”", url = "https://www.treccani.it/enciclopedia/tell-nebi-mend_(Enciclopedia-dell'-Arte-Antica)/" }], notes = "Treccani, entry on the Hittites; its entry on Tell Nebi Mend has 1300." }] }
+place = "kadesh-on-the-orontes"
+groups = ["new-kingdom-of-egypt", "hittite-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Hittites”", url = "https://www.livius.org/articles/people/hittites/" }, { cite = "University of Memphis, Karnak Great Hypostyle Hall Project", url = "https://www.memphis.edu/hypostyle/welcome/index.php" }, { cite = "g95 11/22 pp. 28-29 “Watching the World”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101995848" }]
+notes = "Livius: a battle of chariots on the plain of the Orontes against Muwatalli II in 1274. The University of Memphis dates the reign of Ramses II to about 1279-1213 and Awake! 1995 to the 13th century BCE, which agree. No publication opened dates the battle."
+
+[[events]]
+id = "egyptian-hittite-peace-treaty"
+title = { en = "Egypt and the Hittites make a peace treaty", it = "Egitto e ittiti concludono un trattato di pace" }
+when = { year = "1259 BCE", chronology = "secular", alternatives = [{ year = "c. 1258 BCE", chronology = "secular", sources = [{ cite = "University of Memphis, Karnak Great Hypostyle Hall Project", url = "https://www.memphis.edu/hypostyle/welcome/index.php" }], notes = "University of Memphis: hostilities end in the 21st year of Ramses II." }] }
+region = ["egypt", "asia-minor"]
+groups = ["new-kingdom-of-egypt", "hittite-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Livius, “Hittites”", url = "https://www.livius.org/articles/people/hittites/" }]
+notes = "Livius: a treaty of 1259 divided Syria between the two powers. Drawn in the lane of Egypt, where Ramses II belongs."
+
+[[events]]
+id = "merneptah-stele-names-israel"
+title = { en = "Merneptah’s victory stele names Israel", it = "La stele di Merneptah nomina Israele" }
+when = { year = "c. 1210 BCE", alternatives = [{ year = "c. 1220 BCE", chronology = "secular", sources = [{ cite = "Treccani, Storia della civiltà europea, “Israele e il Levante” (G. Lacerenza)", url = "https://www.treccani.it/enciclopedia/israele-e-il-levante_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }], notes = "Treccani (Lacerenza); its entry on Merenptah has a later reign, 1213-1203. No reason for the publications’ rounder year was found; it falls within the reigns that historians give." }] }
+region = "egypt"
+groups = ["new-kingdom-of-egypt"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "g 5/12 pp. 15-18 “The Bible—A Book of Accurate Prophecy, Part 1”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102012167" }, { cite = "w06 7/15 p. 24 “A Non-Biblical Reference to a People Called Israel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006526" }, { cite = "g 11/10 pp. 15-18 “A Book You Can Trust—Part 1”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102010407" }, { cite = "Treccani, Dizionario di Storia, “Merenptah”", url = "https://www.treccani.it/enciclopedia/merenptah_(Dizionario-di-Storia)/" }, { cite = "Livius, “Sea People”", url = "https://www.livius.org/articles/people/sea-people" }]
+notes = "Awake! 2012 dates the campaign the stele boasts of to about 1210 BCE; the stone itself is not dated more closely, hence medium. The Watchtower 2006 passes on a reign of about 1212-1202 as scholars reckon it, Treccani and Livius have 1213-1203, and Livius puts the fifth year of the king in 1209/1208: all agree. The Watchtower places him towards the end of the time of the Judges: it is the oldest known mention of Israel outside the Bible, and it fits a people already living in Canaan. Found in 1896 at Thebes."
+
+[[events]]
+id = "fall-of-the-hittite-empire"
+title = { en = "The Hittite Empire falls; Hattusa is abandoned", it = "Cade l’impero ittita; Hattusa è abbandonata" }
+when = { year = "c. 1190 BCE", chronology = "secular", alternatives = [{ year = "c. 1200 BCE", chronology = "secular", sources = [{ cite = "Livius, “Hattusa”", url = "https://www.livius.org/articles/place/hattusa-bogazkale/" }], notes = "Livius on Hattusa: the capital was left about 1200, under Suppiluliuma II." }] }
+place = "hattusa"
+groups = ["hittite-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Hittites”", url = "https://www.livius.org/articles/people/hittites/" }, { cite = "Treccani, Storia della civiltà europea, “L’impero ittita e lo scontro con l’Egitto” (E. Devecchi)", url = "https://www.treccani.it/enciclopedia/l-impero-ittita-e-lo-scontro-con-l-egitto_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "it-1 “Hittites”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002040" }]
+notes = "Livius: after about 1190 power passed to the vice-kings of Tarhuntassa and Carchemish. Treccani lets the collapse begin at the end of the 13th century. Insight holds that the link between this empire and the Hittites of the Bible is not proved, so no Bible reference is given."
+
+[[events]]
+id = "ramses-iii-repels-the-sea-peoples"
+title = { en = "Ramses III repels the Sea Peoples", it = "Ramses III respinge i popoli del mare" }
+when = { year = "c. 1177 BCE", chronology = "secular", alternatives = [{ year = "c. 1190 BCE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Popoli del mare”", url = "https://www.treccani.it/enciclopedia/popoli-del-mare_(Dizionario-di-Storia)/" }], notes = "Treccani, Dizionario di Storia; the same entry has the clash under Merenptah about 1230." }] }
+region = "egypt"
+groups = ["new-kingdom-of-egypt"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Livius, “Sea People”", url = "https://www.livius.org/articles/people/sea-people" }, { cite = "Livius, “Pharaoh” (list of dynasties)", url = "https://www.livius.org/articles/concept/pharaoh/" }]
+notes = "Livius: the eighth year of Ramses III, probably about 1177. Livius doubts that these peoples caused the general collapse of the age, so the title names only the clash. It identifies one of them, the Peleset, with the Philistines; the Bible already has Philistines in the land in Abraham’s day (Gen 21:32)."
+
+[[events]]
+id = "phoenician-alphabet-at-byblos"
+title = { en = "The Phoenician alphabet is in use at Byblos", it = "A Ghebal (Biblo) è in uso l’alfabeto fenicio" }
+when = { year = "c. 1000 BCE", alternatives = [{ between = ["1000 BCE", "901 BCE"], chronology = "secular", sources = [{ cite = "Treccani, “Aḥīrām di Biblo”", url = "https://www.treccani.it/enciclopedia/ahiram-di-biblo/" }], notes = "Treccani: probably the 10th century BCE. Insight does not argue its date; the two nearly agree." }] }
+place = "gebal"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-1 “Hebrew, II”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001953" }, { cite = "Treccani, “Aḥīrām di Biblo”", url = "https://www.treccani.it/enciclopedia/ahiram-di-biblo/" }, { cite = "Treccani, Storia della civiltà europea, “La nascita e l’evoluzione della scrittura” (G. Manetti)", url = "https://www.treccani.it/enciclopedia/la-nascita-e-l-evoluzione-della-scrittura_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "The title does not say the alphabet began then: the sources put its beginning earlier. Insight sets the inscription on the coffin of King Ahiram of Byblos at the start of the first millennium BCE, read here as about 1000. Treccani counts it among the oldest examples of the Phoenician script; another Treccani article has that alphabet begin in the 12th or 11th century, and the older Aid book has about 1100 for the inscriptions of Byblos."
+
+[[events]]
+id = "ashurnasirpal-ii-makes-calah-his-capital"
+title = { en = "Ashurnasirpal II makes Calah (Nimrud) his capital", it = "Assurnasirpal II fa di Cala (Nimrud) la sua capitale" }
+when = { between = ["883 BCE", "859 BCE"], chronology = "secular" }
+place = "calah"
+groups = ["assyrian-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "it-1 “Calah”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Calah/" }, { cite = "Livius, “Kalhu (Nimrud)”", url = "https://www.livius.org/articles/place/kalhu-nimrud/" }, { cite = "Treccani, Dizionario di Storia, “Assurnasirpal”", url = "https://www.treccani.it/enciclopedia/assurnasirpal_(Dizionario-di-Storia)/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Insight: in the 9th century BCE he restored the city, made it his capital and feasted 69,574 guests when it was finished. Livius and Treccani date his reign 883-859; the window is that reign, since no page opened gives the year of the move, hence medium. The publications give no reign years for the Assyrian kings: Insight explains that the usual dates come from lists of officials turned into years. The city itself is older (Gen 10:11, 12)."
+
+[[events]]
+id = "phoenicians-found-carthage"
+title = { en = "Phoenicians from Tyre found Carthage", it = "Fenici di Tiro fondano Cartagine" }
+when = { year = "814 BCE" }
+place = "carthage"
+groups = ["kingdom-of-tyre", "carthage-state"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "g01 11/8 pp. 14-18 “Carthage—The City That Nearly Toppled Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001806" }, { cite = "Treccani, Dizionario di Storia, “Fenici”", url = "https://www.treccani.it/enciclopedia/fenici_(Dizionario-di-Storia)/" }]
+notes = "Traditional date, hence low. Awake! 2001 and Treccani (814-813, exiles from Tyre) both give it as tradition."
+
+[[events]]
+id = "battle-of-qarqar"
+title = { en = "Shalmaneser III fights a league of kings at Qarqar", it = "Salmaneser III affronta una lega di re a Qarqar" }
+when = { year = "853 BCE", chronology = "secular" }
+place = "qarqar"
+groups = ["assyrian-empire", "kingdom-of-aram-damascus"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Livius, “Qarqar (853 BCE)”", url = "https://www.livius.org/articles/battle/qarqar-853-bce/" }, { cite = "Treccani, Storia della civiltà europea, “Israele e il Levante” (G. Lacerenza)", url = "https://www.treccani.it/enciclopedia/israele-e-il-levante_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "it-2 “Shalmaneser”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Shalmaneser/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Livius and Treccani: 853. Insight (“Chronology”) reports the year as the one chronologists arrive at, without adopting it. His inscription lists an “Ahab the Israelite” among twelve allied kings. The title leaves him out because Insight gives reasons to doubt that he is King Ahab: the Bible knows of no such alliance with Damascus, 2,000 chariots are hard to believe for Israel, and the Bible counts about 14 years between Ahab’s death and Jehu. In the chronology of the publications Ahab dies about 920 BCE, some 67 years before this date, which is why the two do not meet on the chart. The battle was not decisive."
+
+[[events]]
+id = "mesha-stele"
+title = { en = "Mesha of Moab records his revolt against Israel", it = "Mesa di Moab narra la sua rivolta contro Israele" }
+when = { between = ["900 BCE", "876 BCE"], alternatives = [{ year = "c. 840 BCE", chronology = "secular", sources = [{ cite = "Livius, “Dibon, Mesha Stela”", url = "https://www.livius.org/pictures/jordan/dhiban-dibon/mesha-stela/" }, { cite = "Musée du Louvre, Collections, “Stèle de Mesha” (AO 5066)", url = "https://collections.louvre.fr/en/ark:/53355/cl010120339" }, { cite = "Treccani, Storia della civiltà europea, “Israele e il Levante” (G. Lacerenza)", url = "https://www.treccani.it/enciclopedia/israele-e-il-levante_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Livius: about 840; the Louvre: cut shortly after 842 (its catalogue field has 830-805); Treccani puts the events about 840. Why the publications have an earlier date: Moab revolted as soon as Ahab died (2 Ki 3:5), and Insight, counting by the Bible’s own figures for the kings, has Ahab die about 920 BCE; Treccani has him die in 852." }, { year = "830 BCE", sources = [{ cite = "g04 1/22 pp. 5-9 “The Fight Against God’s Name”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102004042" }], notes = "Awake! 2004, in the caption of a picture of the stone, without a reason." }] }
+region = "transjordan"
+groups = ["kingdom-of-moab", "kingdom-of-israel"]
+refs = ["2 Ki 3:4-5"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-1 “Hebrew, II”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001953" }, { cite = "it-2 “Mesha”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Mesha/" }, { cite = "it-1 “Bezer”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000723" }, "2 Ki 3:4-5"]
+notes = "Insight dates the stone to the early ninth century BCE (“Hebrew, II”), read here as its first quarter, and starts the events it tells with those of 2 Ki 3. The revolt itself came after the death of Ahab, about 920 BCE (“Bezer”): the entry dates the stone, not the revolt. It was found in 1868 at Dhiban, the Dibon of the Bible."
+
+[[events]]
+id = "nubian-kings-rule-egypt"
+title = { en = "Kings from Nubia rule Egypt", it = "Re venuti dalla Nubia regnano sull’Egitto" }
+when = { from = "c. 744 BCE", to = "c. 684 BCE", alternatives = [{ from = { year = "712 BCE", chronology = "secular" }, to = { year = "666 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Livius, “25th Dynasty (Nubians)”", url = "https://www.livius.org/articles/dynasty/25-dynasty-nubians/" }, { cite = "Livius, “Pharaoh” (list of dynasties)", url = "https://www.livius.org/articles/concept/pharaoh/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Livius: its list of dynasties runs the 25th from 712 to 671; its page on the dynasty has the Nubians rule Egypt from the late 8th century to 666, after a campaign of Piye that it cannot date. Why the publications have earlier years: Insight goes by the Bible’s own count, in which Tirhakah, a king of this line, faces Sennacherib in 732 BCE, and does not take the usual Assyrian and Egyptian dates as settled (“Chronology”)." }] }
+region = "egypt"
+groups = ["kingdom-of-egypt", "kingdom-of-kush"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-1 “Cush”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001089" }, { cite = "g90 6/22 pp. 24-26 “Meroë—Testimony to Forgotten Grandeur”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101990450" }]
+notes = "Insight (“Cush”): Ethiopia, that is Nubia, conquered Egypt in the latter part of the eighth century BCE and held it for some 60 years, until Ashurbanipal destroyed Thebes about 684 BCE. The start is derived: 684 + 60 = about 744 BCE, hence medium. Awake! 1990 has the same start and length. The Tirhakah of 2 Ki 19:9 (732 BCE) falls inside this span. The existing events esar-haddon-conquers-egypt (671) and ashurbanipal-sacks-thebes (667/666) stand on secular dates, so they are drawn after its end."
+
+[[events]]
+id = "first-coins-in-lydia"
+title = { en = "The first coins are struck in Lydia", it = "In Lidia si coniano le prime monete" }
+when = { year = "c. 700 BCE", alternatives = [{ between = ["630 BCE", "600 BCE"], chronology = "secular", sources = [{ cite = "Treccani, Enciclopedia dell’Arte Antica, “Moneta”", url = "https://www.treccani.it/enciclopedia/moneta_(Enciclopedia-dell'-Arte-Antica)/" }], notes = "Treccani: traditionally 630-620, now rather about 600. No reason for the earlier date was found in the publications opened." }] }
+place = "sardis"
+groups = ["kingdom-of-lydia"]
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "it-2 “Money”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003106" }, { cite = "w11 5/1 “Life in Bible Times—Money”", url = "https://www.jw.org/en/library/magazines/wp20110501/Life-in-Bible-Times-Money/" }, { cite = "w08 4/1 pp. 21-23 “How the Ancient Kingdom of Lydia Affects Us Today”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2008247" }, { cite = "g92 1/8 pp. 6-8 “Part 1c—At the Root of Money Worries”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101992003" }, { cite = "Livius, “Sardes”", url = "https://www.livius.org/articles/place/sardes" }]
+notes = "Insight (“Money”) reports the common belief that the first coins were struck about 700 BCE, and names no place. The Watchtower 2011 puts them probably in Lydia, somewhat before 700, and an issue of 2008 adds that they were of electrum, a mixture of gold and silver; Awake! 1992 has the seventh century for the Lydian pieces. Livius links them with Sardis. Low: the publications themselves call it only likely, and the secular date is up to a century later."
+
+[[events]]
+id = "ashurbanipal-gathers-his-library"
+title = { en = "Ashurbanipal gathers a great library at Nineveh", it = "Assurbanipal raccoglie una grande biblioteca a Ninive" }
+when = { year = "c. 650 BCE" }
+place = "nineveh"
+groups = ["assyrian-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "g05 5/22 pp. 18-21 “Libraries—Gateways to Knowledge”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102005365" }, { cite = "it-1 “Asenappar”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Asenappar/" }, { cite = "Livius, “Nineveh (Mosul)”", url = "https://www.livius.org/articles/place/nineveh-mosul" }, { cite = "Livius, “Aššurbanipal”", url = "https://www.livius.org/articles/person/assurbanipal/" }]
+notes = "Awake! sets its picture of the library in 650 BCE and speaks of more than 20,000 tablets, Insight of about 22,000, Livius of more than 30,000. Livius dates the reign 668-631, so 650 falls near its middle; Insight gives no years for the reign. Medium because the year is that of a scene, not of a founding."
+
+[[events]]
+id = "nebuchadnezzar-rebuilds-babylon"
+title = { en = "Nebuchadnezzar rebuilds and enlarges Babylon", it = "Nabucodonosor ricostruisce e ingrandisce Babilonia" }
+when = { from = "624 BCE", to = "582 BCE", alternatives = [{ from = { year = "605 BCE", chronology = "secular" }, to = { year = "562 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Livius, “Nebuchadnezzar II”", url = "https://www.livius.org/articles/person/nebuchadnezzar-ii/" }, { cite = "Livius, “Babylon”", url = "https://www.livius.org/articles/place/babylon/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Livius. Why the publications have earlier years: Insight (“Chronology”) counts the seventy years of desolation (2 Chr 36:21; Dan 9:2) back from the return in 537 to the fall of Jerusalem in 607, the 19th year of Nebuchadnezzar from his accession in 625. It also finds it unwise to take the traditional reign lengths as settled: Berossus survives only in fragments, and Ptolemy wrote over 600 years later from sources of the Seleucid age." }] }
+place = "babylon"
+groups = ["babylonian-empire"]
+refs = ["Dan 4:30"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "it-2 “Nebuchadnezzar”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Nebuchadnezzar/" }, "Dan 4:30"]
+notes = "The span is his reign of 43 years in Insight, which tells of his temples, palaces and walls; the single works are not dated, hence medium. Insight mentions the Hanging Gardens only as a report, so the title leaves them out."
+
+[[events]]
+id = "cyrus-defeats-the-medes"
+title = { en = "Cyrus defeats the Medes; the Persian Empire begins", it = "Ciro sconfigge i medi: nasce l’impero persiano" }
+when = { year = "550 BCE" }
+place = "ecbatana"
+groups = ["medo-persian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Persia, Persians”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Persia-Persians/" }, { cite = "Livius, “Medes”", url = "https://www.livius.org/articles/people/medes/" }, { cite = "Livius, “Cyrus the Great”", url = "https://www.livius.org/articles/person/cyrus-the-great" }]
+notes = "Insight: Cyrus took Ecbatana in 550 BCE and ended the rule of the Medes. Livius puts the fall of Astyages in the sixth year of Nabonidus, 550/549. The existing group medo-persian-empire starts in 539, when Babylon fell, because it counts the world power of the Bible."
+
+[[events]]
+id = "behistun-inscription"
+title = { en = "Darius I has his victories carved at Behistun", it = "Dario I fa incidere le sue vittorie a Behistun" }
+when = { from = "520 BCE", to = "519 BCE", chronology = "secular" }
+place = "behistun"
+groups = ["medo-persian-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Livius, “Behistun”", url = "https://www.livius.org/articles/place/behistun" }, { cite = "Livius, “Darius the Great: Organizing the Empire”", url = "https://www.livius.org/articles/person/darius-the-great/6-organizing-the-empire/" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "it-1 “Elam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001274" }]
+notes = "Livius: the relief was being cut during the wars of 520-519, and it was finished in 519. The text is in Old Persian, Elamite and Babylonian. Insight agrees on the king (521-486 BCE), the three languages and the sixth century, without the year."
+
+[[events]]
+id = "persian-royal-road"
+title = { en = "The Persian royal road links Susa with Sardis", it = "La via regia persiana collega Susa a Sardi" }
+when = { between = ["521 BCE", "486 BCE"] }
+region = ["persia", "asia-minor"]
+groups = ["medo-persian-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-2 “Persia, Persians”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Persia-Persians/" }, { cite = "it-1 “Archaeology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000344" }, { cite = "Livius, “Darius the Great: Organizing the Empire”", url = "https://www.livius.org/articles/person/darius-the-great/6-organizing-the-empire/" }, { cite = "Livius, “Royal Road”", url = "https://www.livius.org/articles/concept/royal-road" }]
+notes = "No page opened gives a year. Insight mentions the royal highway from Shushan to Sardis; Livius credits Darius I with organising the royal roads and their stations, on routes that were centuries older. The window is the reign of Darius in Insight, 521-486 BCE, hence medium."
+
+[[events]]
+id = "seleucus-takes-babylon"
+title = { en = "Seleucus takes Babylon; the Seleucid era begins", it = "Seleuco prende Babilonia: inizia l’era seleucide" }
+when = { year = "312 BCE", alternatives = [{ year = "311 BCE", chronology = "secular", sources = [{ cite = "Livius, “Seleucid Era”", url = "https://www.livius.org/articles/concept/seleucid-era/" }, { cite = "Livius, “Seleucus I Nicator”", url = "https://www.livius.org/articles/person/seleucus-i-nicator" }], notes = "Livius: he took the city in May 311. Insight gives its year without arguing it." }] }
+place = "babylon"
+groups = ["seleucid-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-1 “Babylon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000530" }, { cite = "Treccani, “Seleucidi”", url = "https://www.treccani.it/enciclopedia/seleucidi/" }, { cite = "Livius, “Seleucid Era”", url = "https://www.livius.org/articles/concept/seleucid-era/" }]
+notes = "Insight (“Babylon”): Seleucus took the city in 312 BCE and used its materials for Seleucia, his new capital on the Tigris. Treccani also has 312 and starts the era there; Livius counts the years of the era from 312/311, in autumn by the Macedonian calendar and in spring by the Babylonian."
+
+[[events]]
+id = "library-of-alexandria-founded"
+title = { en = "The library of Alexandria is founded", it = "È fondata la biblioteca di Alessandria" }
+when = { year = "c. 300 BCE" }
+place = "alexandria"
+groups = ["ptolemaic-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g05 5/22 pp. 18-21 “Libraries—Gateways to Knowledge”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102005365" }, { cite = "g05 1/8 pp. 12-14 “The Library of Alexandria Lives Again”", url = "https://www.jw.org/en/library/magazines/g20050108/The-Library-of-Alexandria-Lives-Again/" }]
+notes = "Awake! 5/22: built about 300 BCE by Ptolemy I; Awake! 1/8: early in the third century BCE. No secular page opened gives a year."
+
+[[events]]
+id = "lighthouse-of-alexandria-built"
+title = { en = "The lighthouse of Alexandria is built", it = "Si costruisce il faro di Alessandria" }
+when = { year = "c. 300 BCE", alternatives = [{ from = { year = "299 BCE", chronology = "secular" }, to = { year = "279 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Livius, “Alexandria, Lighthouse”", url = "https://www.livius.org/articles/place/alexandria/alexandria-lighthouse/" }], notes = "Livius: ordered under Ptolemy I and finished under Ptolemy II, the work of Sostratus. The magazine gives a round figure, so the two hardly disagree." }] }
+place = "alexandria"
+groups = ["ptolemaic-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g99 1/22 pp. 20-23 “A Light That Saves Lives”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999047" }]
+notes = "Awake!: about 300 BCE, on the island of Pharos."
+
+[[events]]
+id = "septuagint-begun"
+title = { en = "The Greek Septuagint translation begins in Alexandria", it = "Ad Alessandria inizia la traduzione dei Settanta" }
+when = { year = "c. 280 BCE" }
+place = "alexandria"
+groups = ["ptolemaic-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w88 2/1 pp. 23-27 “Part 1—Ancient Egypt—First of the Great World Powers”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1988087" }, { cite = "it-1 “Alexandria”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Alexandria/" }, { cite = "Livius, “Septuagint”", url = "https://www.livius.org/sources/about/septuagint/" }]
+notes = "The Watchtower: begun about 280 BCE in Alexandria. Insight links the start with the time of Ptolemy II (285-246 BCE); Livius has the first half of the third century, which agrees. The whole was finished much later."
+
+[[events]]
+id = "rosetta-stone-decree"
+title = { en = "The decree of the Rosetta Stone is issued", it = "È emanato il decreto della Stele di Rosetta" }
+when = { year = "196 BCE" }
+place = "memphis"
+groups = ["ptolemaic-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }, { cite = "Livius, “Ptolemy V Epiphanes”", url = "https://www.livius.org/articles/person/ptolemy-v-epiphanes" }]
+notes = "Insight: the stone carries a decree of 196 BCE and was found in 1799. Livius: the priests issued it after the coronation of Ptolemy V at Memphis in March of that year."
+
+[[events]]
+id = "maccabean-revolt"
+title = { en = "Maccabean revolt; the temple is rededicated", it = "Rivolta dei Maccabei; il tempio è riconsacrato" }
+when = { from = "167 BCE", to = "165 BCE", alternatives = [{ from = { year = "168 BCE", chronology = "jw" }, to = { year = "165 BCE", chronology = "jw" }, chronology = "jw", sources = [{ cite = "g90 12/8 pp. 11-13 “Hanukkah—Is It a ‘Jewish Christmas’?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101990884" }, { cite = "it-1 “Festival of Dedication”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001506" }], notes = "Awake! 1990 has the resistance start in the year the altar was desecrated, 168, and Judas take the lead in 167. Insight also has the desecration in 168." }, { from = { year = "167 BCE", chronology = "jw" }, to = { year = "164 BCE", chronology = "jw" }, chronology = "jw", sources = [{ cite = "dp chap. 13 pp. 210-229 “Two Kings in Conflict”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }], notes = "Daniel’s Prophecy: pagan altar in December 167, rededication in 164, which The Watchtower 1998 also leaves open. Neither gives a reason for the difference from Insight (168 and 165)." }] }
+place = "jerusalem"
+groups = ["hasmonean-dynasty", "seleucid-kingdom"]
+refs = ["John 10:22"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w98 11/15 pp. 21-24 “Who Were the Maccabees?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1998847" }, { cite = "g89 5/22 pp. 19-22 “Part 10—537 B.C.E. onward—Still Awaiting a Messiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101989366" }, { cite = "it-1 “Festival of Dedication”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001506" }, { cite = "Livius, “Hasmonaeans”", url = "https://www.livius.org/articles/dynasty/hasmonaeans/" }, "John 10:22"]
+notes = "Awake! 1989 and Livius both have the revolt under Mattathias from 167 and the temple recovered in 165. The Watchtower 1998 agrees: the altar to Zeus in December 167, the rededication in December 165, with 164 as a possibility. Insight dates the rededication to Chislev 25, 165 BCE. The festival that recalls it is the one of John 10:22."
+
+[[events]]
+id = "egypt-becomes-a-roman-province"
+title = { en = "Cleopatra dies; Egypt becomes a Roman province", it = "Muore Cleopatra; l’Egitto diventa provincia romana" }
+when = { year = "30 BCE", label = { en = "August", it = "agosto" } }
+place = "alexandria"
+groups = ["ptolemaic-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }, { cite = "dp chap. 13 pp. 210-229 “Two Kings in Conflict”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }, { cite = "Livius, “Cleopatra VII Philopator”", url = "https://www.livius.org/articles/person/cleopatra-vii/" }]
+notes = "Insight: Octavian conquered Egypt in 30 BCE and it became a Roman province; Daniel’s Prophecy ends the line of the Ptolemies in the same year. Livius: Cleopatra died on 12 August 30."

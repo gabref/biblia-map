@@ -55,6 +55,25 @@ it('draws current territories, dashes uncertain edges and picks a place', async 
    fireEvent.click(container.querySelector('[data-place="jerusalem"]')!);
    expect(props.onPick).toHaveBeenLastCalledWith({ kind: 'place', id: 'jerusalem' });
 });
+it('marks the picked place in any year and at any zoom, and moves none of the others', async () => {
+   const marks = (container: HTMLElement) => [ ...container.querySelectorAll('[data-place]') ].map(mark => mark.outerHTML);
+   const { container, props, rerender } = await renderCanvas({ lens: 'off' });
+   const before = marks(container), { store } = props;
+   const core = store.core(), hidden = { ...core.places.find(place => place.id === 'ur')!, id: 'far-away', name: { en: 'Far away', it: 'Lontano' },
+      when: null, known: [ 1400, 1500 ] as [ number, number ], importance: 'minor' as const, lon: 20, lat: 30 };
+   const other = Object.create(store, { core: { value: () => ({ ...core, places: [ ...core.places, hidden ] }) } }) as typeof store;
+   rerender(<MapCanvas {...props} store={other} />);
+   expect(marks(container)).toEqual(before);
+   rerender(<MapCanvas {...props} store={other} pick={{ kind: 'place', id: 'far-away' }} />);
+   const mark = container.querySelector('[data-place="far-away"]')!;
+   expect(mark).toHaveTextContent('Far away');
+   // Hollow, inside the ring of a selection: it is not there in this year.
+   expect([ ...mark.querySelectorAll('circle') ].map(circle => circle.getAttribute('fill'))).toEqual([ 'var(--select-soft)', 'none' ]);
+   expect(marks(container).filter(html => !html.includes('far-away'))).toEqual(before);
+   // The layer of the places is still the reader's to turn off.
+   rerender(<MapCanvas {...props} store={other} pick={{ kind: 'place', id: 'far-away' }} layers={new Set([ 'terr' ])} />);
+   expect(container.querySelector('[data-place="far-away"]')).toBeNull();
+});
 it('keeps the coastline path when panning or zooming within a detail level', async () => {
    const schedule = controlAtlasIdle();
    const { props, rerender } = await renderCanvas({ lens: 'off' });
@@ -160,6 +179,28 @@ function frameCentre(container: HTMLElement): [ number, number ] {
    const mark = container.querySelector('.map-lens-frame-mark')!, n = (name: string) => Number(mark.getAttribute(name));
    return [ n('x') + n('width') / 2, n('y') + n('height') / 2 ];
 }
+it('writes no name of the main map under the lens', async () => {
+   const spots = (container: HTMLElement) => Array.from(container.querySelectorAll('[data-place]'), mark => {
+      const [ x, y ] = mark.getAttribute('transform')!.match(/-?[\d.]+/g)!.map(Number), label = mark.querySelector('text');
+      return { id: mark.getAttribute('data-place'), x, y, from: label && x + Number(label.getAttribute('x')), width: textWidth(label?.textContent ?? '', 11) };
+   });
+   let lens = new DOMRect(0, 0, 0, 0);
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.classList.contains('map-lens') ? lens : new DOMRect(0, 0, 900, 560);
+   });
+   const free = await renderCanvas();
+   // A place with its name on the right: the lens is put just past its dot.
+   const place = spots(free.container).find(({ x, from }) => from !== null && from > x)!;
+   free.unmount();
+   lens = new DOMRect(place.x + 5, place.y - 60, 190, 250);
+
+   const { container } = await renderCanvas();
+   // The letters stand on a line 3 above the dot and are 8 high.
+   const under = spots(container).filter(({ from, width, y }) => from !== null && from < lens.right && from + width > lens.left
+      && y - 3 > lens.top && y - 11 < lens.bottom);
+
+   expect(under).toEqual([]);
+});
 it('moves the lens by its frame on the map, inside the lens and with the arrow keys, and resets it (MAP-1)', async () => {
    const onLensCentre = vi.fn();
    const { props, rerender, container } = await renderCanvas({ lensCentre: [ 35.3, 32.1 ], onLensCentre });

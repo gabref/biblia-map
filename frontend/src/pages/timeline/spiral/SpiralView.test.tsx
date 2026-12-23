@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
 import { textWidth } from '../../../timeline/scale/packing';
 import { chartLabels, chosenLabels } from './SpiralChart';
@@ -37,6 +37,24 @@ it('selects an era from the list and links its summary to the same window', asyn
    expect(window.location.search).toContain('pin=daniel-2');
    fireEvent.click(screen.getByRole('button', { name: /^Patriarchs/ }));
    expect(screen.getByRole('heading', { name: 'Daniel 2' })).toBeVisible();
+});
+
+it('opens on the era with most of the period kept from another view, and keeps the period', async () => {
+   renderView('?win=-1900..-1000');
+   expect(await screen.findByRole('heading', { name: 'Patriarchs' })).toBeVisible();
+   expect(window.location.search).toBe('?win=-1900..-1000');
+   cleanup();
+   // Outside every era: the nearest one, and after the Bible's time a line that says where the period can be seen.
+   renderView('?win=-500..-400');
+   expect(await screen.findByRole('button', { name: /^Exile/, pressed: true })).toBeVisible();
+   cleanup();
+   renderView('?win=1200..1500');
+   expect(await screen.findByRole('button', { name: /^First century/, pressed: true })).toBeVisible();
+   const line = screen.getByText(/^The chosen period, 1200–1500 C.E.,/);
+   expect(line).toHaveTextContent(/See it in Regions and people$/);
+   // Its link keeps to the period it names once an era is picked.
+   fireEvent.click(screen.getByRole('button', { name: /^Exile/ }));
+   expect(within(line).getByRole('link', { hidden: true })).toHaveAttribute('href', '/timeline/regions?win=1200..1500');
 });
 
 it('names the highlighted chapter and counts chapters written in each era', async () => {
@@ -615,4 +633,16 @@ it('puts the chosen year outside the spine when a year label sits under it, so b
    const busy = { x: 0, year: -606, label: '607', zone: 'main', kind: 'notable', anchor: 'middle' } as const;
    const texts = chosenLabels(chartLabels(layout, new Set([ 'years' ]), 'en', [ busy ], 12), layout, writtenIn(-624), [], 'en', 12).map(l => l.text);
    expect(texts).toEqual(expect.arrayContaining([ '625 B.C.E.', expect.stringMatching(/^607/) ]));
+});
+
+it('lists the rest of the world apart in the era, what the Bible tells of it with the events', async () => {
+   const base = { ...events.events.find(e => e.id === 'fall-of-babylon')!, refs: [ [ 27005030, 27005031 ] ] };
+   const world = (id: string, year: number, importance: 'major' | 'normal') => ({ ...base, id, title: { en: id }, importance, refs: [],
+      when: { lo: year, hi: year, q: 'exact', p: 'year' } });
+   renderView('?era=era-exile', { 'all/events.json': { events: [ ...events.events.filter(e => e.id !== base.id), base, world('Cyrus rises', -558, 'major'), world('Confucius is born', -550, 'normal') ] } });
+   const list = (await screen.findByRole('heading', { name: 'World history' })).nextElementSibling as HTMLElement;
+   expect([ ...list.querySelectorAll('li') ].map(row => row.textContent)).toEqual([ expect.stringContaining('Cyrus rises'), expect.stringContaining('Confucius is born') ]);
+   const own = screen.getByRole('heading', { name: 'Events' }).nextElementSibling as HTMLElement;
+   expect(own).toHaveTextContent('Fall of Babylon');
+   expect(own).not.toHaveTextContent('Confucius');
 });

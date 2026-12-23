@@ -42,18 +42,27 @@ export interface GraphLayout {
 }
 
 export const CENTER_RADIUS = 13;
-const FIRST_RADIUS = 205;
 const ARC_GAP = 125;
 const SECOND_GAP = 150;
-const ROW = 16;
 const ROW_SECOND = 13;
 const MAX_PER_ARC = 44;
 const MAX_PER_SECOND_ARC = 56;
 const BOTH_START = 92;
 const BOTH_STEP = 24;
 
+/** First-hop arcs: reach at the middle, how much they draw in at the ends, distance between rows. */
+interface ArcShape {
+   radius: number;
+   bulge: number;
+   row: number;
+}
+
+const WIDE: ArcShape = { radius: 205, bulge: 0.4, row: 16 };
+/** On a phone the width decides the scale: close, almost straight arcs keep the labels readable. */
+const COMPACT: ArcShape = { radius: 105, bulge: 0.16, row: 14 };
+
 /** Horizontal reach of an arc at relative height `t` (-1…1): widest at the middle. */
-function arcShape(t: number, bulge = 0.4): number {
+function arcShape(t: number, bulge: number): number {
    return 1 - bulge + bulge * Math.cos((Math.max(-1, Math.min(1, t)) * Math.PI) / 2);
 }
 
@@ -94,18 +103,19 @@ function placeArcs(
    side: -1 | 1,
    centerKey: string,
    label: (node: NeighborNode) => string,
+   shape: ArcShape,
 ): { placed: LayoutNode[]; outerRadius: number } {
    const arcs = Math.max(1, Math.ceil(nodes.length / MAX_PER_ARC));
-   const step = rowSpacing(nodes.length, ROW) / arcs;
+   const step = rowSpacing(nodes.length, shape.row) / arcs;
    const height = (nodes.length - 1) * step;
    const half = Math.max(height / 2, 180);
    const placed = nodes.map((node, index): LayoutNode => {
       const y = -height / 2 + index * step;
-      const radius = FIRST_RADIUS + (index % arcs) * ARC_GAP;
+      const radius = shape.radius + (index % arcs) * ARC_GAP;
 
       return {
          key: node.key,
-         x: side * radius * arcShape(y / half),
+         x: side * radius * arcShape(y / half, shape.bulge),
          y,
          r: firstHopRadius(node),
          depth: 1,
@@ -116,7 +126,7 @@ function placeArcs(
       };
    });
 
-   return { placed, outerRadius: nodes.length > 0 ? FIRST_RADIUS + (arcs - 1) * ARC_GAP : 0 };
+   return { placed, outerRadius: nodes.length > 0 ? shape.radius + (arcs - 1) * ARC_GAP : 0 };
 }
 
 function labelWidth(node: LayoutNode): number {
@@ -144,9 +154,12 @@ export interface LayoutOptions {
    /** Label drawn next to a node (short form, e.g. "1 Cor. 13:4-7"). */
    label: (node: NeighborNode) => string;
    centerLabel: string;
+   /** Narrow picture for a phone. */
+   compact?: boolean;
 }
 
-export function computeLayout(graph: EgoGraph, { label, centerLabel }: LayoutOptions): GraphLayout {
+export function computeLayout(graph: EgoGraph, { label, centerLabel, compact = false }: LayoutOptions): GraphLayout {
+   const shape = compact ? COMPACT : WIDE;
    const center: LayoutNode = {
       key: graph.centerKey,
       x: 0,
@@ -160,8 +173,8 @@ export function computeLayout(graph: EgoGraph, { label, centerLabel }: LayoutOpt
    };
    const firstHop = graph.nodes.filter((node) => node.depth === 1);
    const secondHop = graph.nodes.filter((node) => node.depth === 2);
-   const right = placeArcs(firstHop.filter((node) => node.direction === 'outgoing'), 1, graph.centerKey, label);
-   const left = placeArcs(firstHop.filter((node) => node.direction === 'incoming'), -1, graph.centerKey, label);
+   const right = placeArcs(firstHop.filter((node) => node.direction === 'outgoing'), 1, graph.centerKey, label, shape);
+   const left = placeArcs(firstHop.filter((node) => node.direction === 'incoming'), -1, graph.centerKey, label, shape);
    const both = firstHop
       .filter((node) => node.direction === 'both')
       .map((node, index): LayoutNode => {
@@ -211,7 +224,7 @@ export function computeLayout(graph: EgoGraph, { label, centerLabel }: LayoutOpt
       const arcs = Math.max(1, Math.ceil(group.length / MAX_PER_SECOND_ARC));
       const ys = spreadWithGap(group.map((item) => item.anchor), ROW_SECOND / arcs);
       const half = Math.max(180, ...ys.map((y) => Math.abs(y)));
-      const base = Math.max(side === 1 ? right.outerRadius : left.outerRadius, FIRST_RADIUS - ARC_GAP) + SECOND_GAP;
+      const base = Math.max(side === 1 ? right.outerRadius : left.outerRadius, shape.radius - ARC_GAP) + SECOND_GAP;
 
       group.forEach((item, position) => {
          const y = ys[position];

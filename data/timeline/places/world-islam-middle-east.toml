@@ -1,0 +1,104 @@
+# Places of world history: Arabia, Islam and the Middle East.
+
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "mecca"
+name = { en = "Mecca", it = "La Mecca" }
+aliases = ["Makkah"]
+region = "arabia"
+lat = 21.42
+lon = 39.82
+today = { name = { en = "Mecca", it = "La Mecca" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Mecca”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Mecca%7CMedina%7CMarib%7CPetra%7CBaghdad%7CCairo%7CConstantinople%7CQumran%7CTiberias%7CPalmyra" }]
+
+[[places]]
+id = "medina"
+name = { en = "Medina", it = "Medina" }
+aliases = ["Yathrib"]
+region = "arabia"
+lat = 24.47
+lon = 39.61
+today = { name = { en = "Medina", it = "Medina" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Medina”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Mecca%7CMedina%7CMarib%7CPetra%7CBaghdad%7CCairo%7CConstantinople%7CQumran%7CTiberias%7CPalmyra" }]
+
+[[places]]
+id = "marib"
+name = { en = "Marib", it = "Marib" }
+region = "arabia"
+lat = 15.46
+lon = 45.33
+today = { name = { en = "Marib, Yemen", it = "Marib, Yemen" }, state = "inhabited" }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Marib”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Mecca%7CMedina%7CMarib%7CPetra%7CBaghdad%7CCairo%7CConstantinople%7CQumran%7CTiberias%7CPalmyra" }, { cite = "Treccani, “Sabei”", url = "https://www.treccani.it/enciclopedia/sabei/" }]
+notes = "Capital of the Sabaeans (Treccani)."
+
+[[places]]
+id = "petra"
+name = { en = "Petra", it = "Petra" }
+region = "edom"
+lat = 30.33
+lon = 35.44
+today = { name = { en = "Ruins of Petra, Jordan", it = "Rovine di Petra, Giordania" }, state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Petra”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Mecca%7CMedina%7CMarib%7CPetra%7CBaghdad%7CCairo%7CConstantinople%7CQumran%7CTiberias%7CPalmyra" }, { cite = "nwtsty “Petra—The Nabataean Capital”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001072329" }]
+notes = "Capital of the Nabataeans, in the land of Edom."
+
+[[places]]
+id = "baghdad"
+name = { en = "Baghdad", it = "Baghdad" }
+region = "babylonia"
+lat = 33.32
+lon = 44.37
+when = { from = "762 CE", chronology = "secular" }
+today = { name = { en = "Baghdad", it = "Baghdad" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Baghdad”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Mecca%7CMedina%7CMarib%7CPetra%7CBaghdad%7CCairo%7CConstantinople%7CQumran%7CTiberias%7CPalmyra" }, { cite = "Treccani, “Baghdad”", url = "https://www.treccani.it/enciclopedia/baghdad/" }]
+
+[[places]]
+id = "cairo"
+name = { en = "Cairo", it = "Il Cairo" }
+region = "egypt"
+lat = 30.04
+lon = 31.24
+when = { from = "969 CE", chronology = "secular" }
+today = { name = { en = "Cairo", it = "Il Cairo" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Cairo”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Mecca%7CMedina%7CMarib%7CPetra%7CBaghdad%7CCairo%7CConstantinople%7CQumran%7CTiberias%7CPalmyra" }, { cite = "Treccani, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto/" }]
+notes = "Founded by the Fatimids in 969 (Treccani)."
+
+[[places]]
+id = "qumran"
+name = { en = "Qumran", it = "Qumran" }
+region = "judah"
+lat = 31.74
+lon = 35.46
+today = { name = { en = "Khirbet Qumran", it = "Khirbet Qumran" }, state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Qumran”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Mecca%7CMedina%7CMarib%7CPetra%7CBaghdad%7CCairo%7CConstantinople%7CQumran%7CTiberias%7CPalmyra" }, { cite = "Treccani, “Qumran”", url = "https://www.treccani.it/enciclopedia/qumran/" }]
+notes = "Near the north-western shore of the Dead Sea; seat of a religious community from the 2nd century BCE to the 1st century CE (Treccani)."
+
+[[places]]
+id = "tiberias"
+name = { en = "Tiberias", it = "Tiberiade" }
+region = "galilee"
+lat = 32.79
+lon = 35.53
+when = { from = "c. 18 CE" }
+today = { name = { en = "Tiberias", it = "Tiberiade" }, state = "inhabited" }
+importance = "minor"
+refs = ["John 6:23"]
+confidence = "medium"
+sources = [{ cite = "it-2 “Tiberias”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004397" }, { cite = "Wikipedia, coordinates of “Tiberias”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Mecca%7CMedina%7CMarib%7CPetra%7CBaghdad%7CCairo%7CConstantinople%7CQumran%7CTiberias%7CPalmyra" }]
+notes = "Founded by Herod Antipas about 18 CE on the western shore of the Sea of Galilee (it-2)."

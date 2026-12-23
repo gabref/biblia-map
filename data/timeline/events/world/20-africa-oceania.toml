@@ -1,0 +1,552 @@
+# World history: Africa (outside Egypt) and Oceania.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "egypt-destroys-kerma"
+title = { en = "Egypt destroys Kerma, capital of early Kush", it = "L’Egitto distrugge Kerma, capitale dell’antica Kush" }
+when = { year = "c. 1500 BCE", chronology = "secular" }
+place = "kerma"
+groups = ["kingdom-of-egypt"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Kush”", url = "https://www.treccani.it/enciclopedia/kush_(Dizionario-di-Storia)/" }, { cite = "Livius, “Nubia”", url = "https://www.livius.org/articles/place/nubia/" }]
+notes = "Treccani: Thutmose I destroys Kerma about 1500 BCE. Livius dates the Kerma kingdom about 2500-1500 BCE. The rise of Kerma (before 2200 BCE in places) is left out."
+
+[[events]]
+id = "bantu-peoples-begin-to-spread"
+title = { en = "Bantu-speaking peoples begin to spread from West Africa", it = "I popoli bantu iniziano a espandersi dall’Africa occidentale" }
+when = { year = "c. 1000 BCE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Treccani and South African History Online both give about 1000 BCE. A slow movement lasting many centuries; the start is an estimate."
+
+[[events]]
+id = "nok-culture-smelts-iron"
+title = { en = "The Nok culture of Nigeria works iron", it = "La cultura Nok della Nigeria lavora il ferro" }
+when = { year = "c. 500 BCE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }, { cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }]
+notes = "SAHO: Nok established 1000 BCE, smelting iron by 500 BCE. Treccani gives 500-300 BCE for the Iron Age Nok culture. Dates of the culture differ widely between works."
+
+[[events]]
+id = "meroe-becomes-capital-of-kush"
+title = { en = "Meroe becomes the capital of Kush", it = "Meroe diventa la capitale di Kush" }
+when = { year = "540 BCE", alternatives = [{ between = ["300 BCE", "201 BCE"], chronology = "secular", sources = [{ cite = "Institute for the Study of Ancient Cultures (University of Chicago), “History of Ancient Nubia”", url = "https://isac.uchicago.edu/history-of-ancient-nubia" }, { cite = "Treccani, Dizionario di Storia, “Kush”", url = "https://www.treccani.it/enciclopedia/kush_(Dizionario-di-Storia)/" }] }, { year = "c. 593 BCE", chronology = "secular", sources = [{ cite = "Livius, “Psammetichus II”", url = "https://www.livius.org/articles/person/psammetichus-ii/" }] }] }
+region = "africa"
+groups = ["kingdom-of-kush"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "g90 6/22 pp. 24-26 “Meroë—Testimony to Forgotten Grandeur”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101990450" }, { cite = "Institute for the Study of Ancient Cultures (University of Chicago), “History of Ancient Nubia”", url = "https://isac.uchicago.edu/history-of-ancient-nubia" }, { cite = "Treccani, Dizionario di Storia, “Kush”", url = "https://www.treccani.it/enciclopedia/kush_(Dizionario-di-Storia)/" }]
+notes = "Awake! 1990: after Napata, Meroe began its time as capital in 540 BCE; no reason is given for the year. University of Chicago: in the 3rd century BCE; Treccani: Napata until the 3rd century. Livius (Psammetichus II) puts the move after the Egyptian attack of c. 593 BCE."
+
+[[events]]
+id = "jenne-jeno-is-settled"
+title = { en = "Jenne-jeno is settled in the inland Niger delta", it = "Nasce Jenne-jeno, nel delta interno del Niger" }
+when = { year = "c. 250 BCE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "eHRAF Archaeology (Yale), “Excavations at Jenné-Jeno, Hambarketolo, and Kaniana: the 1981 season”", url = "https://ehrafarchaeology.yale.edu/traditions/fa75/documents/003" }, { cite = "Penn Museum, Expedition, “Forgotten Tells of Mali”", url = "https://www.penn.museum/sites/expedition/forgotten-tells-of-mali/" }]
+notes = "Excavation summary: occupied from about 250 BCE to 1400 CE. Penn Museum: founded by the 3rd century BCE; a true city before 600-800 CE. South African History Online gives 300 BCE."
+
+[[events]]
+id = "kush-royal-pyramids-of-meroe"
+title = { en = "Kush builds royal pyramids at Meroe", it = "A Meroe sorgono le piramidi dei re di Kush" }
+when = { from = "c. 300 BCE", to = "c. 300 CE", chronology = "secular" }
+place = "meroe"
+groups = ["kingdom-of-kush"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Livius, “Meroe, Northern Pyramids”", url = "https://www.livius.org/pictures/sudan/meroe/meroe-northern-pyramids-4/" }, { cite = "Livius, “Psammetichus II”", url = "https://www.livius.org/articles/person/psammetichus-ii/" }, { cite = "Treccani, Dizionario di Storia, “Kush”", url = "https://www.treccani.it/enciclopedia/kush_(Dizionario-di-Storia)/" }]
+notes = "Livius dates the northern pyramids about 300 BCE - 300 CE. On the capital: Livius says it moved from Napata to Meroe around 593 BCE; Treccani says the dynasty resided at Napata until the 3rd century BCE."
+
+[[events]]
+id = "kush-and-rome-clash-on-egypts-border"
+title = { en = "Kush raids southern Egypt and Rome strikes back", it = "Kush attacca il sud dell’Egitto e Roma contrattacca" }
+when = { year = "23 BCE", chronology = "secular" }
+region = ["africa", "egypt"]
+groups = ["kingdom-of-kush", "roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Meroe”", url = "https://www.livius.org/articles/place/nubia/meroe/" }]
+notes = "Livius: Meroitic raid as far as Philae in 23 BCE, then the campaign of Petronius to Napata; relations were friendly afterwards. Some accounts give a span of 24-22 BCE."
+
+[[events]]
+id = "periplus-describes-red-sea-trade"
+title = { en = "A Greek guide describes East African sea trade", it = "Una guida greca descrive i commerci dell’Africa orientale" }
+when = { year = "c. 50 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Silk Road Seattle (University of Washington), “The Voyage around the Erythraean Sea”", url = "https://depts.washington.edu/silkroad/texts/periplus/periplus.html" }]
+notes = "The Periplus of the Erythraean Sea, dated by the page to about the middle of the 1st century: Adulis, the people of Aksum, the coast down to Rhapta."
+
+[[events]]
+id = "aksum-adopts-christianity"
+title = { en = "Aksum’s king Ezana adopts Christianity", it = "Il re Ezana di Aksum adotta il cristianesimo" }
+when = { year = "c. 350 CE", chronology = "secular" }
+place = "aksum"
+groups = ["aksumite-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }, { cite = "Treccani, “Etiopia”", url = "https://www.treccani.it/enciclopedia/etiopia/" }]
+notes = "Treccani “Africa” about 350; “Etiopia” mid-4th century. SAHO says 4th century."
+
+[[events]]
+id = "bible-translated-into-ethiopic"
+title = { en = "The Bible is translated into Ethiopic (Ge’ez)", it = "La Bibbia viene tradotta in etiopico (ge’ez)" }
+when = { between = ["301 CE", "500 CE"], alternatives = [{ between = ["401 CE", "700 CE"], chronology = "secular", sources = [{ cite = "Treccani, “Etiopia”", url = "https://www.treccani.it/enciclopedia/etiopia/" }] }, { between = ["501 CE", "700 CE"], sources = [{ cite = "The Watchtower 1992, “African Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992641" }] }] }
+region = "africa"
+groups = ["aksumite-kingdom"]
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Insight on the Scriptures, “Versions”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Versions/" }, { cite = "The Watchtower 1992, “African Bible Translations”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992641" }]
+notes = "Insight: perhaps about the 4th or 5th century (used). Treccani “Etiopia”: from about the 5th-6th to the 7th century. The Watchtower 1992: about three centuries after the Coptic versions (3rd-4th century), so about the 6th-7th."
+
+[[events]]
+id = "arabs-conquer-north-africa"
+title = { en = "Arab armies conquer North Africa", it = "Gli arabi conquistano l’Africa settentrionale" }
+when = { from = "640 CE", to = "711 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Africa”", url = "https://www.treccani.it/enciclopedia/africa_(Dizionario-di-Storia)/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Treccani 640-711 (the other Treccani “Africa” entry: 640-708). Egypt is the start; the Egyptian side belongs to another batch."
+
+[[events]]
+id = "kilwa-and-swahili-cities-trade"
+title = { en = "Kilwa and other Swahili cities thrive on sea trade", it = "Kilwa e le città swahili fioriscono con i commerci" }
+when = { from = "c. 1100 CE", to = "c. 1400 CE", label = { en = "12th-14th centuries", it = "XII-XIV secolo" }, chronology = "secular" }
+place = "kilwa"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Kilwa”", url = "https://www.treccani.it/enciclopedia/kilwa_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Africa”", url = "https://www.treccani.it/enciclopedia/africa_(Dizionario-di-Storia)/" }]
+notes = "Treccani: Kilwa a great trading centre in the 12th-14th centuries; Swahili city-states prosper from the 10th. The year limits stand for those centuries."
+
+[[events]]
+id = "great-zimbabwe-flourishes"
+title = { en = "Great Zimbabwe’s stone city flourishes", it = "Fiorisce la città di pietra di Grande Zimbabwe" }
+when = { from = "c. 1100 CE", to = "c. 1450 CE", chronology = "secular" }
+place = "great-zimbabwe"
+groups = ["great-zimbabwe-kingdom"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Exploring Africa (Michigan State University), “History of Africa during the time of the Kingdom of Great Zimbabwe”", url = "https://exploringafrica.matrix.msu.edu/history-of-africa-during-the-time-of-the-kingdom-of-great-zimbabweexpand/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Michigan State: about the 12th-15th centuries. SAHO: abandoned in the 1450s. Treccani puts the start of the kingdom about the 8th century."
+
+[[events]]
+id = "rock-churches-of-lalibela"
+title = { en = "Churches are cut from the rock at Lalibela", it = "A Lalibela si scavano chiese nella roccia" }
+when = { between = ["1101 CE", "1300 CE"], chronology = "secular" }
+place = "lalibela"
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Treccani, “Lalibela”", url = "https://www.treccani.it/enciclopedia/lalibela/" }]
+notes = "Treccani: by tradition, 12th-13th centuries."
+
+[[events]]
+id = "sundiata-founds-mali-empire"
+title = { en = "Sundiata Keita founds the Mali empire", it = "Sundiata Keita fonda l’impero del Mali" }
+when = { year = "c. 1235 CE", chronology = "secular" }
+region = "africa"
+groups = ["mali-empire"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }, { cite = "Treccani, Il Mondo dell’Archeologia, “L’Africa subsahariana nel II millennio d.C.”", url = "https://www.treccani.it/enciclopedia/l-africa-subsahariana-nel-ii-millennio-d-c_(Il-Mondo-dell'Archeologia)/" }, { cite = "Treccani, “Mali”", url = "https://www.treccani.it/enciclopedia/mali/" }]
+notes = "SAHO: empire established 1235 after Kirina. Treccani: Sundiata reigns 1230-1255 by tradition; the Ghana entry gives 1240 for the defeat of Sumaguru."
+
+[[events]]
+id = "mansa-musa-pilgrimage-to-mecca"
+title = { en = "Mansa Musa of Mali makes a pilgrimage to Mecca", it = "Mansa Musa del Mali va in pellegrinaggio alla Mecca" }
+when = { year = "1324 CE", chronology = "secular" }
+region = "africa"
+groups = ["mali-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }, { cite = "Treccani, Il Mondo dell’Archeologia, “L’Africa subsahariana nel II millennio d.C.”", url = "https://www.treccani.it/enciclopedia/l-africa-subsahariana-nel-ii-millennio-d-c_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Treccani gives 1324-1325 and links the great mosque of Timbuktu (about 1325) to Musa."
+
+[[events]]
+id = "dias-rounds-cape-of-good-hope"
+title = { en = "Bartolomeu Dias rounds the Cape of Good Hope", it = "Bartolomeu Dias doppia il Capo di Buona Speranza" }
+when = { between = ["1487 CE", "1488 CE"], chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Africa”", url = "https://www.treccani.it/enciclopedia/africa_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Sudafricana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-sudafricana_(Dizionario-di-Storia)/" }]
+notes = "Treccani: 1487-88."
+
+[[events]]
+id = "atlantic-slave-trade-to-the-americas"
+title = { en = "The Atlantic slave trade carries millions from Africa", it = "La tratta atlantica deporta milioni di africani" }
+when = { from = { year = "1502 CE", alternatives = [{ year = "c. 1450 CE", chronology = "secular", sources = [{ cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }] }] }, to = { year = "c. 1870 CE", alternatives = [{ year = "c. 1880 CE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Tratta negriera”", url = "https://www.treccani.it/enciclopedia/tratta-negriera_(Dizionario-di-Storia)/" }] }] }, chronology = "secular" }
+region = ["africa", "central-america"]
+importance = "major"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Schiavitù”", url = "https://www.treccani.it/enciclopedia/schiavitu_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Africa”", url = "https://www.treccani.it/enciclopedia/africa_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Tratta negriera”", url = "https://www.treccani.it/enciclopedia/tratta-negriera_(Dizionario-di-Storia)/" }, { cite = "Dizionario storico della Svizzera, “Schiavitù”", url = "https://hls-dhs-dss.ch/it/articles/008963/" }]
+notes = "Start: first documented shipment to Hispaniola 1502 (Treccani “Schiavitù”); Treccani “Africa” starts the trade in the second half of the 15th century. End: the Swiss dictionary says the last third of the 19th century, Treccani “Africa” the second half, “Tratta negriera” the 1880s; c. 1870 is derived. About 12 million people crossed (Treccani), 10-11 million (Swiss dictionary)."
+
+[[events]]
+id = "moroccans-defeat-songhai"
+title = { en = "Morocco’s army invades Songhai", it = "L’esercito del Marocco invade il Songhai" }
+when = { year = "1591 CE", chronology = "secular" }
+place = "timbuktu"
+groups = ["songhai-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Songhai”", url = "https://www.treccani.it/enciclopedia/songhai_(Dizionario-di-Storia)/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Both give 1591. Treccani says the Askia line lasted until 1660 in what remained."
+
+[[events]]
+id = "dutch-settle-at-the-cape"
+title = { en = "The Dutch found a settlement at the Cape", it = "Gli olandesi fondano un insediamento al Capo" }
+when = { year = "1652 CE", chronology = "secular" }
+place = "cape-town"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Sudafricana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-sudafricana_(Dizionario-di-Storia)/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "A supply post for the Dutch East India Company under Jan van Riebeeck."
+
+[[events]]
+id = "britain-and-united-states-ban-slave-trade"
+title = { en = "Britain and the US ban the slave trade", it = "Gran Bretagna e Stati Uniti vietano la tratta degli schiavi" }
+when = { year = "1807 CE", chronology = "secular" }
+region = ["africa", "western-europe", "north-america"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Schiavitù”", url = "https://www.treccani.it/enciclopedia/schiavitu_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }]
+notes = "Ban of the trade, not of slavery itself; the trade went on illegally."
+
+[[events]]
+id = "freed-slaves-settle-liberia"
+title = { en = "Freed American slaves begin settling Liberia", it = "Ex schiavi statunitensi iniziano a insediarsi in Liberia" }
+when = { year = "1822 CE", chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Department of State, Office of the Historian, “Liberia”", url = "https://history.state.gov/countries/liberia" }, { cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }]
+notes = "Settlement founded by the American Colonization Society; republic declared in 1847."
+
+[[events]]
+id = "livingstone-explores-africa"
+title = { en = "David Livingstone explores southern and central Africa", it = "David Livingstone esplora l’Africa australe e centrale" }
+when = { from = "1840 CE", to = "1873 CE", chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Livingstone, David”", url = "https://www.treccani.it/enciclopedia/david-livingstone/" }]
+notes = "Missionary and explorer: from his arrival in 1840 to his death in 1873."
+
+[[events]]
+id = "diamonds-found-in-south-africa"
+title = { en = "Diamonds are found at Kimberley in southern Africa", it = "A Kimberley, nell’Africa australe, si scoprono diamanti" }
+when = { year = "1868 CE", chronology = "secular" }
+place = "kimberley"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Sudafricana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-sudafricana_(Dizionario-di-Storia)/" }]
+notes = "Diamonds at Kimberley 1868; gold in the Transvaal 1886."
+
+[[events]]
+id = "berlin-conference-on-africa"
+title = { en = "The Berlin Conference on the partition of Africa", it = "Conferenza di Berlino sulla spartizione dell’Africa" }
+when = { from = "1884 CE", to = "1885 CE", chronology = "secular" }
+region = ["africa", "central-europe"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Treccani dates it 1885, SAHO 1884; it ran from the one year into the other."
+
+[[events]]
+id = "leopold-ii-rules-the-congo"
+title = { en = "Leopold II rules the Congo as his own state", it = "Leopoldo II governa il Congo come Stato personale" }
+when = { from = "1885 CE", to = "1908 CE", chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Department of State, Office of the Historian, “The Congo Free State”", url = "https://history.state.gov/countries/congo-free-state" }, { cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }]
+notes = "Belgium annexed the territory on 15 November 1908 after international outcry over the treatment of the people."
+
+[[events]]
+id = "ethiopia-defeats-italy-at-adwa"
+title = { en = "Ethiopia defeats Italy at Adwa", it = "L’Etiopia sconfigge l’Italia ad Adua" }
+when = { year = "1896 CE", chronology = "secular" }
+place = "adwa"
+groups = ["ethiopian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Etiopia”", url = "https://www.treccani.it/enciclopedia/etiopia/" }, { cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }]
+notes = "Secured recognition of Ethiopia’s independence."
+
+[[events]]
+id = "anglo-boer-war"
+title = { en = "War between Britain and the Boer republics", it = "Guerra tra Gran Bretagna e repubbliche boere" }
+when = { from = "1899 CE", to = "1902 CE", chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Sudafricana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-sudafricana_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }]
+notes = "The second Anglo-Boer War, ending 31 May 1902."
+
+[[events]]
+id = "apartheid-in-south-africa"
+title = { en = "Apartheid in South Africa", it = "L’apartheid in Sudafrica" }
+when = { from = "1948 CE", to = "1994 CE", chronology = "secular" }
+region = "africa"
+groups = ["south-africa"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Sudafricana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-sudafricana_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Africa”", url = "https://www.treccani.it/enciclopedia/africa/" }]
+notes = "From the National Party victory of 1948 to the first universal elections of 1994; the main segregation laws were repealed in 1991."
+
+[[events]]
+id = "algerian-war-of-independence"
+title = { en = "War of independence in Algeria", it = "Guerra d’indipendenza in Algeria" }
+when = { from = "1954 CE", to = "1962 CE", chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Begins 1 November 1954; independence 1962. The Treccani dictionary entry “Africa” prints 1963 for independence."
+
+[[events]]
+id = "ghana-becomes-independent"
+title = { en = "Ghana becomes independent from Britain", it = "Il Ghana diventa indipendente dalla Gran Bretagna" }
+when = { year = "1957 CE", label = { en = "6 March", it = "6 marzo" }, chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "US Department of State, Office of the Historian, “Ghana”", url = "https://history.state.gov/countries/ghana" }]
+notes = "Former Gold Coast."
+
+[[events]]
+id = "year-of-african-independence"
+title = { en = "Many African states become independent", it = "Molti Stati africani diventano indipendenti" }
+when = { year = "1960 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }, { cite = "Treccani, Dizionario di Storia, “Africa”", url = "https://www.treccani.it/enciclopedia/africa_(Dizionario-di-Storia)/" }]
+notes = "The “year of Africa”."
+
+[[events]]
+id = "biafra-war-in-nigeria"
+title = { en = "Biafra tries to secede; civil war in Nigeria", it = "Guerra del Biafra in Nigeria" }
+when = { from = "1967 CE", to = "1970 CE", chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Biafra”", url = "https://www.treccani.it/enciclopedia/biafra/" }]
+notes = "Treccani: over a million dead, mostly civilians, largely from famine."
+
+[[events]]
+id = "mandela-becomes-president"
+title = { en = "Nelson Mandela is elected president of South Africa", it = "Nelson Mandela è eletto presidente del Sudafrica" }
+when = { year = "1994 CE", label = { en = "9 May", it = "9 maggio" }, chronology = "secular" }
+region = "africa"
+groups = ["south-africa"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "South African History Online, “Nelson Mandela Timeline 1990-1999”", url = "https://sahistory.org.za/article/nelson-mandela-timeline-1990-1999" }, { cite = "Treccani, Dizionario di Storia, “Sudafricana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-sudafricana_(Dizionario-di-Storia)/" }]
+notes = "After the first universal-suffrage elections in April; Mandela had been freed on 11 February 1990."
+
+[[events]]
+id = "genocide-in-rwanda"
+title = { en = "Genocide in Rwanda: most victims are Tutsi", it = "Genocidio in Ruanda: vittime in gran parte tutsi" }
+when = { year = "1994 CE", chronology = "secular" }
+region = "africa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "US Holocaust Memorial Museum, “The Rwanda Genocide”", url = "https://encyclopedia.ushmm.org/content/en/article/the-rwanda-genocide" }]
+notes = "April-July 1994."
+
+[[events]]
+id = "african-union-is-established"
+title = { en = "The African Union replaces the OAU", it = "Nasce l’Unione africana al posto dell’OUA" }
+when = { year = "2002 CE", chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Africa”", url = "https://www.treccani.it/enciclopedia/africa_(Dizionario-di-Storia)/" }, { cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "SAHO: the OAU replaced in 2001, the Union launched in South Africa in 2002."
+
+[[events]]
+id = "ebola-epidemic-in-west-africa"
+title = { en = "Ebola epidemic in West Africa", it = "Epidemia di ebola in Africa occidentale" }
+when = { year = "2014 CE", chronology = "secular" }
+region = "africa"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "South African History Online, “Africa Timeline”", url = "https://sahistory.org.za/article/africa-timeline" }]
+notes = "Described by SAHO as the largest outbreak so far."
+
+[[events]]
+id = "lapita-people-appear-in-the-pacific"
+title = { en = "The Lapita people settle islands of the western Pacific", it = "Le genti Lapita si stanziano in isole del Pacifico occidentale" }
+when = { between = ["1500 BCE", "1300 BCE"], chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Science Learning Hub (University of Waikato), “Lapita cultural complex”", url = "https://www.sciencelearn.org.nz/resources/3205-lapita-cultural-complex" }]
+notes = "Earliest Lapita appearance by radiocarbon; earliest sites around the Bismarck Archipelago."
+
+[[events]]
+id = "lapita-people-reach-tonga-and-samoa"
+title = { en = "Lapita seafarers reach Tonga and Samoa", it = "I navigatori Lapita raggiungono Tonga e Samoa" }
+when = { from = "c. 880 BCE", to = "c. 800 BCE", chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Burley, Weisler and Zhao, “High Precision U/Th Dating of First Polynesian Settlement”, PLoS One 2012", url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492438/" }, { cite = "University of Hawaiʻi, Mālamalama, “Polynesian settlement patterns indicate relatively rapid, recent colonization”", url = "https://www.hawaii.edu/malamalama/2011/04/polynesia/" }]
+notes = "Derived: the study dates the first landing in Tonga to 2838 years before 1950, about 888 BCE; the University of Hawaiʻi article gives about 800 BCE for Samoa."
+
+[[events]]
+id = "polynesians-settle-hawaii"
+title = { en = "Polynesians settle the Hawaiian Islands", it = "I polinesiani si stabiliscono alle Hawaii" }
+when = { between = ["1190 CE", "1290 CE"], alternatives = [{ between = ["1000 CE", "1200 CE"], chronology = "secular", sources = [{ cite = "US National Park Service, Hawaiʻi Volcanoes, “Native Hawaiians”", url = "https://www.nps.gov/havo/learn/historyculture/native-hawaiians.htm" }] }], chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "University of Hawaiʻi, Mālamalama, “Polynesian settlement patterns indicate relatively rapid, recent colonization”", url = "https://www.hawaii.edu/malamalama/2011/04/polynesia/" }, { cite = "Science Learning Hub (University of Waikato), “Lapita cultural complex”", url = "https://www.sciencelearn.org.nz/resources/3205-lapita-cultural-complex" }]
+notes = "University of Hawaiʻi and Science Learning Hub: 1190-1290 (radiocarbon). National Park Service: 1000-1200. Older estimates were centuries earlier."
+
+[[events]]
+id = "maori-settle-new-zealand"
+title = { en = "Polynesian ancestors of the Maori settle New Zealand", it = "Gli antenati polinesiani dei maori arrivano in Nuova Zelanda" }
+when = { between = ["1190 CE", "1290 CE"], alternatives = [{ between = ["901 CE", "1400 CE"], sources = [{ cite = "Treccani, Dizionario di Storia, “Nuova Zelanda”", url = "https://www.treccani.it/enciclopedia/nuova-zelanda_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Maori”", url = "https://www.treccani.it/enciclopedia/maori_(Dizionario-di-Storia)/" }], chronology = "secular" }], chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "University of Hawaiʻi, Mālamalama, “Polynesian settlement patterns indicate relatively rapid, recent colonization”", url = "https://www.hawaii.edu/malamalama/2011/04/polynesia/" }, { cite = "Science Learning Hub (University of Waikato), “Lapita cultural complex”", url = "https://www.sciencelearn.org.nz/resources/3205-lapita-cultural-complex" }, { cite = "Treccani, Dizionario di Storia, “Nuova Zelanda”", url = "https://www.treccani.it/enciclopedia/nuova-zelanda_(Dizionario-di-Storia)/" }]
+notes = "Radiocarbon studies: 1190-1290. Treccani: waves between the 10th and 14th centuries; Maori tradition begins in the 10th."
+
+[[events]]
+id = "polynesians-settle-easter-island"
+title = { en = "Polynesians settle Easter Island and carve its statues", it = "I polinesiani popolano l’isola di Pasqua e scolpiscono i moai" }
+when = { from = "c. 1200 CE", to = "c. 1700 CE", chronology = "secular" }
+region = "oceania"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "PLOS One, “Megalithic statue (moai) production on Rapa Nui”", url = "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0336251" }]
+notes = "Settlement in the 13th century; statues made and set up between the 13th and 17th centuries (end year stands for the end of the 17th)."
+
+[[events]]
+id = "tasman-reaches-tasmania-and-new-zealand"
+title = { en = "Abel Tasman reaches Tasmania and New Zealand", it = "Abel Tasman raggiunge la Tasmania e la Nuova Zelanda" }
+when = { year = "1642 CE", chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Australia”", url = "https://www.treccani.it/enciclopedia/australia_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Nuova Zelanda”", url = "https://www.treccani.it/enciclopedia/nuova-zelanda_(Dizionario-di-Storia)/" }]
+notes = "Expedition for the Dutch East India Company; New Zealand 1642-43."
+
+[[events]]
+id = "cook-charts-eastern-australia"
+title = { en = "James Cook charts the east coast of Australia", it = "James Cook rileva la costa orientale dell’Australia" }
+when = { year = "1770 CE", chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Australian National Maritime Museum, “Cook’s Secret Instructions on display to mark 250 years since east coast charting”", url = "https://www.sea.museum/about/media/media-releases/media/2021/02/26/03/38/cooks-secret-instructions-on-display-to-mark-250-years-since-east-coast-charting" }, { cite = "Treccani, “Cook, James”", url = "https://www.treccani.it/enciclopedia/james-cook/" }]
+notes = "The museum dates the charting 1770; the Treccani biography dates the whole first voyage 1768-1771. The Treccani “Australia” dictionary entry prints 1668-70, a misprint."
+
+[[events]]
+id = "britain-founds-colony-at-sydney"
+title = { en = "Britain founds a penal colony at Sydney", it = "La Gran Bretagna fonda una colonia penale a Sydney" }
+when = { year = "1788 CE", chronology = "secular" }
+place = "sydney"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Sydney”", url = "https://www.treccani.it/enciclopedia/sydney/" }]
+notes = "First British colony in Australia; the land was already inhabited by Aboriginal peoples. The Treccani “Australia” dictionary entry prints 1787."
+
+[[events]]
+id = "treaty-of-waitangi"
+title = { en = "Maori chiefs and Britain sign the Treaty of Waitangi", it = "Capi maori e britannici firmano il trattato di Waitangi" }
+when = { year = "1840 CE", label = { en = "6 February", it = "6 febbraio" }, chronology = "secular" }
+place = "waitangi"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Waitangi Tribunal, “About the Treaty”", url = "https://www.waitangitribunal.govt.nz/en/about/the-treaty/about-the-treaty" }, { cite = "Treccani, Dizionario di Storia, “Nuova Zelanda”", url = "https://www.treccani.it/enciclopedia/nuova-zelanda_(Dizionario-di-Storia)/" }]
+notes = "The English and Maori texts differ on sovereignty; the title only records the signing."
+
+[[events]]
+id = "gold-rush-in-australia"
+title = { en = "Gold is found in Australia and a rush follows", it = "In Australia si trova l’oro: inizia la corsa" }
+when = { year = "1851 CE", chronology = "secular" }
+region = "oceania"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Australia”", url = "https://www.treccani.it/enciclopedia/australia_(Dizionario-di-Storia)/" }]
+notes = "Treccani: gold found near Bathurst."
+
+[[events]]
+id = "new-zealand-women-gain-the-vote"
+title = { en = "New Zealand gives women the right to vote", it = "La Nuova Zelanda riconosce il voto alle donne" }
+when = { year = "1893 CE", chronology = "secular" }
+region = "oceania"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Nuova Zelanda”", url = "https://www.treccani.it/enciclopedia/nuova-zelanda_(Dizionario-di-Storia)/" }]
+notes = "Treccani calls it the first country to do so."
+
+[[events]]
+id = "australian-colonies-federate"
+title = { en = "Six colonies unite as the Commonwealth of Australia", it = "Sei colonie si uniscono nel Commonwealth d’Australia" }
+when = { year = "1901 CE", label = { en = "1 January", it = "1º gennaio" }, chronology = "secular" }
+region = "oceania"
+groups = ["australia"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Parliamentary Education Office (Australia), “Australian Parliament history timeline”", url = "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline" }, { cite = "Treccani, Dizionario di Storia, “Australia”", url = "https://www.treccani.it/enciclopedia/australia_(Dizionario-di-Storia)/" }]
+notes = "Federation."
+
+[[events]]
+id = "australians-land-at-gallipoli"
+title = { en = "Australian and New Zealand troops land at Gallipoli", it = "Truppe australiane e neozelandesi sbarcano a Gallipoli" }
+when = { year = "1915 CE", label = { en = "25 April", it = "25 aprile" }, chronology = "secular" }
+region = ["oceania", "asia-minor"]
+groups = ["australia", "new-zealand"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Australian War Memorial, “Gallipoli”", url = "https://www.awm.gov.au/articles/encyclopedia/gallipoli" }, { cite = "Australian War Memorial, “The Gallipoli landing and the first Anzac Day”", url = "https://www.awm.gov.au/articles/blog/the-gallipoli-landing-and-the-first-anzac-day" }]
+notes = "The ANZAC landing; British and French forces landed elsewhere on the peninsula."
+
+[[events]]
+id = "nuclear-tests-in-the-pacific"
+title = { en = "The US and France test nuclear weapons in the Pacific", it = "Gli USA e la Francia fanno test nucleari nel Pacifico" }
+when = { from = "1946 CE", to = "1996 CE", chronology = "secular" }
+region = "oceania"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Bikini”", url = "https://www.treccani.it/enciclopedia/bikini/" }, { cite = "Treccani, “Hao”", url = "https://www.treccani.it/enciclopedia/hao/" }]
+notes = "US tests at Bikini 1946-1958, French tests in French Polynesia 1966-1996 (the Treccani “Mururoa” dictionary entry says they began in 1963). British tests in Australia are not dated here."
+
+[[events]]
+id = "australian-referendum-on-aboriginal-people"
+title = { en = "Referendum counts Aboriginal people in the population", it = "Referendum: gli aborigeni entrano nel conteggio della popolazione" }
+when = { year = "1967 CE", label = { en = "27 May", it = "27 maggio" }, chronology = "secular" }
+region = "oceania"
+groups = ["australia"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Australian Electoral Commission, “Referendum dates and results”", url = "https://www.aec.gov.au/elections/referendums/referendum_dates_and_results.htm" }, { cite = "Parliamentary Education Office (Australia), “Australian Parliament history timeline”", url = "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline" }]
+notes = "90.77% yes: the federal parliament could make laws for Aboriginal people and they were counted in the population. It did not grant the vote."
+
+[[events]]
+id = "australian-apology-to-stolen-generations"
+title = { en = "Australia apologises to the Stolen Generations", it = "L’Australia chiede scusa alle “generazioni rubate”" }
+when = { year = "2008 CE", label = { en = "13 February", it = "13 febbraio" }, chronology = "secular" }
+region = "oceania"
+groups = ["australia"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Parliamentary Education Office (Australia), “Australian Parliament history timeline”", url = "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline" }]
+notes = "Apology by the prime minister in parliament to Indigenous children taken from their families."

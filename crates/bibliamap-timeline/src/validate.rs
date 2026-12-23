@@ -441,6 +441,8 @@ struct Checker {
    chapter_written: HashMap<(u8, u16), Bounds>,
    /// People named as writers anywhere; their writings place them on the time axis.
    writers: BTreeSet<String>,
+   /// Places with a dated event or group: these tell the map when to draw a place of world history.
+   told_places: HashSet<String>,
 }
 
 /// File + line context for messages.
@@ -1405,6 +1407,7 @@ pub fn validate(sources: &[Source]) -> Report {
       future_fulfilments: HashSet::new(),
       chapter_written: HashMap::new(),
       writers: BTreeSet::new(),
+      told_places: HashSet::new(),
    };
 
    // Pass 1: check entry reviews and declare ids before resolving cross-file references.
@@ -1641,7 +1644,6 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.places.iter().map(Loaded::parts) {
-      check_no_scope(&mut checker, src, &file.defaults);
       let meta = Meta::defaults(&file.defaults);
 
       for place in &file.places {
@@ -1778,6 +1780,21 @@ pub fn validate(sources: &[Source]) -> Report {
       ..checker.report.stats
    };
 
+   for (src, file) in parsed.places.iter().map(Loaded::parts) {
+      if file.defaults.scope != Some(raw::Scope::World) {
+         continue;
+      }
+      for place in &file.places {
+         let id = place.id.get_ref();
+         if !checker.told_places.contains(id) {
+            checker.warn(
+               src.at(&place.id),
+               format!("no event or group is at `{id}`: the map cannot tell when to draw it"),
+            );
+         }
+      }
+   }
+
    research::check_articles(&mut checker, &parsed, &index);
    checklists::check_checklists(&mut checker, &parsed, &index);
    passages::check_passage_overlaps(&mut checker);
@@ -1791,7 +1808,7 @@ fn check_no_scope(checker: &mut Checker, src: Src, defaults: &raw::Defaults) {
             path: src.path,
             line: 0,
          },
-         "`scope` under `[defaults]` only applies to people, events and groups",
+         "`scope` under `[defaults]` only applies to people, events, groups and places",
       );
    }
 }
@@ -1893,6 +1910,9 @@ fn check_group(checker: &mut Checker, src: Src, group: &raw::Group, defaults: Me
 
    if let Some(when) = &group.when {
       checker.check_when(when, "when", at, meta);
+      checker
+         .told_places
+         .extend(group.place.iter().map(str::to_owned));
    }
 
    checker.check_location(&group.region, &group.place, at);
@@ -2113,6 +2133,9 @@ fn check_event(checker: &mut Checker, src: Src, event: &raw::Event, defaults: Me
    }
 
    let no_region = ScalarList::default();
+   checker
+      .told_places
+      .extend(event.place.iter().map(str::to_owned));
    checker.check_location(
       event.region.as_ref().unwrap_or(&no_region),
       &event.place,
@@ -3382,7 +3405,7 @@ periods = [{ region = "judah", when = "610-590 BCE", role = "reigned", of = "kin
       assert!(has(&errors, "event `loop-a` is its own ancestor"));
       assert!(has(
          &errors,
-         "`scope` under `[defaults]` only applies to people, events and groups"
+         "`scope` under `[defaults]` only applies to people, events, groups and places"
       ));
       assert!(has(
          &warnings,
@@ -3417,7 +3440,7 @@ periods = [{ region = "judah", when = "610-590 BCE", role = "reigned", of = "kin
          assert_eq!(
             errors,
             [format!(
-               "{path}: `scope` under `[defaults]` only applies to people, events and groups"
+               "{path}: `scope` under `[defaults]` only applies to people, events, groups and places"
             )],
             "{path}"
          );
@@ -3875,6 +3898,41 @@ importance = "major"
 
       let (errors, _) = nineveh("when = \"632-700 BCE\"\n");
       assert!(!errors.is_empty(), "a period that ends before it starts");
+   }
+
+   #[test]
+   fn a_place_of_world_history_needs_something_there() {
+      let place = "[defaults]\nscope = \"world\"\n\n[[places]]\nid = \"kyoto\"\nname = { en = \"Kyoto\", it = \"Kyoto\" }\nregion = \"canaan\"\n";
+      let (errors, warnings) = check(&[("places/world.toml", FileKind::Places, place)]);
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(
+         has(&warnings, "no event or group is at `kyoto`"),
+         "{warnings:?}"
+      );
+
+      // A person’s stay there does not tell the map when to draw it.
+      let (_, warnings) = check(&[
+         ("places/world.toml", FileKind::Places, place),
+         (
+            "people/world/99-more.toml",
+            FileKind::People,
+            "[[people]]\nid = \"basho\"\nname = { en = \"Basho\", it = \"Basho\" }\nsex = \"male\"\n\n[[people.periods]]\nplace = \"kyoto\"\nwhen = \"50 CE\"\nrole = \"lived\"\n",
+         ),
+      ]);
+      assert!(
+         has(&warnings, "no event or group is at `kyoto`"),
+         "{warnings:?}"
+      );
+
+      let (_, warnings) = check(&[
+         ("places/world.toml", FileKind::Places, place),
+         (
+            "events/world/99-more.toml",
+            FileKind::Events,
+            "[defaults]\nscope = \"world\"\n\n[[events]]\nid = \"new-capital\"\ntitle = { en = \"A new capital\", it = \"Una nuova capitale\" }\nwhen = \"50 CE\"\nplace = \"kyoto\"\n",
+         ),
+      ]);
+      assert!(!has(&warnings, "`kyoto`"), "{warnings:?}");
    }
 
    #[test]

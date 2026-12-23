@@ -1,0 +1,161 @@
+# States of Europe from 1500 (batch modern-europe).
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "russian-empire"
+name = { en = "Russian Empire", it = "Impero russo" }
+kind = "empire"
+when = { from = "1721 CE", to = "1917 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia” (Enciclopedia online), history", url = "https://www.treccani.it/enciclopedia/russia/" }, { cite = "Treccani, “Russia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-russia_(Enciclopedia-dei-ragazzi)/" }]
+
+[[groups]]
+id = "soviet-union"
+name = { en = "Soviet Union", it = "Unione Sovietica" }
+short = { en = "USSR", it = "URSS" }
+kind = "nation"
+when = { from = "1922 CE", to = "1991 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-russia_(Enciclopedia-dei-ragazzi)/" }, { cite = "US Office of the Historian, Short History, “The Berlin Wall Falls and USSR Dissolves”", url = "https://history.state.gov/departmenthistory/short-history/berlinwall" }]
+
+[[groups]]
+id = "russian-federation"
+name = { en = "Russian Federation", it = "Federazione Russa" }
+short = { en = "Russia", it = "Russia" }
+kind = "nation"
+when = { from = "1991 CE", chronology = "secular" }
+region = "eastern-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Russia” (Enciclopedia online), history", url = "https://www.treccani.it/enciclopedia/russia/" }, { cite = "Treccani, “Russia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-russia_(Enciclopedia-dei-ragazzi)/" }]
+
+[[groups]]
+id = "kingdom-of-prussia"
+name = { en = "Kingdom of Prussia", it = "Regno di Prussia" }
+short = { en = "Prussia", it = "Prussia" }
+kind = "kingdom"
+when = { from = "1701 CE", to = "1918 CE", chronology = "secular" }
+region = "central-europe"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Prussia” (Dizionario di Storia)", url = "https://www.treccani.it/enciclopedia/prussia_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Start 1701; end taken from the end of the German monarchy in 1918 (constitution in force until then)."
+
+[[groups]]
+id = "austrian-empire"
+name = { en = "Austrian and Austro-Hungarian Empire", it = "Impero austriaco e austro-ungarico" }
+short = { en = "Austria", it = "Austria" }
+kind = "empire"
+when = { from = "1804 CE", to = "1918 CE", chronology = "secular" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Austria” (Dizionario di Storia)", url = "https://www.treccani.it/enciclopedia/austria_(Dizionario-di-Storia)/" }]
+notes = "Dual monarchy from 1867."
+
+[[groups]]
+id = "german-empire"
+name = { en = "German Empire", it = "Impero tedesco" }
+kind = "empire"
+when = { from = "1871 CE", to = "1918 CE", chronology = "secular" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Germania, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-germania_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[groups]]
+id = "nazi-germany"
+name = { en = "Nazi Germany", it = "Germania nazista" }
+kind = "nation"
+when = { from = "1933 CE", to = "1945 CE", chronology = "secular" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Germania, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-germania_(Enciclopedia-dei-ragazzi)/" }, { cite = "US Holocaust Memorial Museum, Holocaust Encyclopedia, “Introduction to the Holocaust”", url = "https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust" }]
+
+[[groups]]
+id = "federal-republic-of-germany"
+name = { en = "Federal Republic of Germany", it = "Repubblica Federale di Germania" }
+short = { en = "Germany", it = "Germania" }
+kind = "nation"
+when = { from = "1949 CE", chronology = "secular" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Germania, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-germania_(Enciclopedia-dei-ragazzi)/" }]
+
+[[groups]]
+id = "first-french-empire"
+name = { en = "First French Empire", it = "Primo Impero francese" }
+short = { en = "Napoleon’s Empire", it = "Impero napoleonico" }
+kind = "empire"
+when = { from = "1804 CE", to = "1815 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Napoleone Bonaparte” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/napoleone-bonaparte_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+
+[[groups]]
+id = "united-kingdom"
+name = { en = "Great Britain, later United Kingdom", it = "Gran Bretagna, poi Regno Unito" }
+short = { en = "United Kingdom", it = "Regno Unito" }
+kind = "kingdom"
+when = { from = "1707 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Union with England Act 1707, section I (legislation.gov.uk)", url = "https://www.legislation.gov.uk/aosp/1707/7/section/I" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Great Britain from the union of England and Scotland (1707); United Kingdom with Ireland from 1801."
+
+[[groups]]
+id = "french-republic"
+name = { en = "French Republic", it = "Repubblica francese" }
+short = { en = "France", it = "Francia" }
+kind = "nation"
+when = { from = "1870 CE", chronology = "secular" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Francia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-francia_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Europa” (Enciclopedia online), chronology", url = "https://www.treccani.it/enciclopedia/europa/" }]
+notes = "Third Republic from 1870, then the Fourth and Fifth; the band does not show the break of the Vichy government during the Second World War."
+
+[[groups]]
+id = "kingdom-of-italy"
+name = { en = "Kingdom of Italy", it = "Regno d’Italia" }
+short = { en = "Italy", it = "Italia" }
+kind = "kingdom"
+when = { from = "1861 CE", to = "1946 CE", chronology = "secular" }
+region = "italy"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Risorgimento” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/risorgimento_(Enciclopedia-dei-ragazzi)/" }, { cite = "Treccani, “Italiana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-italiana/" }]
+
+[[groups]]
+id = "italian-republic"
+name = { en = "Italian Republic", it = "Repubblica Italiana" }
+short = { en = "Italy", it = "Italia" }
+kind = "nation"
+when = { from = "1946 CE", chronology = "secular" }
+region = "italy"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Italiana, Repubblica”", url = "https://www.treccani.it/enciclopedia/repubblica-italiana/" }]
+
+[[groups]]
+id = "modern-greece"
+name = { en = "Modern Greece", it = "Grecia moderna" }
+short = { en = "Greece", it = "Grecia" }
+kind = "nation"
+when = { from = "1830 CE", chronology = "secular" }
+region = "greece"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Grecia, storia della” (Enciclopedia dei ragazzi)", url = "https://www.treccani.it/enciclopedia/storia-della-grecia_(Enciclopedia-dei-ragazzi)/" }]
+notes = "Independent from 1829-30; monarchy and republic alternate until 1974."

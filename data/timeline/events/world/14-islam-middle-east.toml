@@ -1,0 +1,507 @@
+# World history: Arabia, the Bible lands after 70 CE, Islam and the caliphates, the Ottomans, the modern Middle East.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+# ---- Arabia before Islam, Judea and Syria after 70 CE ----
+
+[[events]]
+id = "sabaean-caravans-carry-incense"
+title = { en = "Sabaean camel caravans carry incense north", it = "Carovane sabee di cammelli portano l’incenso a nord" }
+when = { year = "c. 750 BCE", chronology = "secular" }
+place = "marib"
+groups = ["sabaean-kingdom"]
+refs = ["Isa 60:6", "Jer 6:20", "Ezek 27:22"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Saba (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/saba_(Dizionario-di-Storia)/" }, { cite = "Livius, “Incense Route”", url = "https://www.livius.org/articles/place/incense-route" }, { cite = "it-2 “Sheba”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003970" }]
+notes = "Treccani: about 750 BCE a king on the middle Euphrates reports that Sabaean caravans already traded incense, myrrh and spices with the north. Livius has the caravans go through Marib, the capital of Saba. Insight: Sheba was in all probability in south-western Arabia and known for its incense traders."
+
+[[events]]
+id = "nabataeans-repel-antigonus"
+title = { en = "Nabataeans at Petra repel the armies of Antigonus", it = "I nabatei di Petra respingono gli eserciti di Antigono" }
+when = { year = "312 BCE", chronology = "secular" }
+place = "petra"
+groups = ["nabataean-kingdom"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Nabatea, Arte (Enciclopedia dell’Arte Antica)”", url = "https://www.treccani.it/enciclopedia/arte-nabatea_res-5b408616-66be-11e1-b491-d5ce3506d72e_(Enciclopedia-dell'-Arte-Antica)/" }, { cite = "Livius, “Nabataeans”", url = "https://www.livius.org/articles/people/nabataeans/" }]
+notes = "First mention of the Nabataeans in history: two attempts of Antigonus Monophthalmus against the Rock (Petra) fail. w57 8/15 (cited at the group) says that they held Petra by 312 BCE."
+
+[[events]]
+id = "bar-kokhba-revolt"
+title = { en = "Bar Kokhba revolt; Jerusalem becomes Aelia Capitolina", it = "Rivolta di Bar Kokhba; Gerusalemme diventa Aelia Capitolina" }
+when = { from = "132 CE", to = "135 CE" }
+region = "judah"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Jerusalem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002436" }, { cite = "Livius, “Bar Kochba”", url = "https://www.livius.org/articles/concept/roman-jewish-wars/roman-jewish-wars-8/" }, { cite = "Treccani, “Gerusalemme”", url = "https://www.treccani.it/enciclopedia/gerusalemme/" }]
+notes = "Hadrian ordered the new city about 130 CE, which provoked the revolt (it-2). Livius: last dated letter 6 November 135; the tradition that puts the end in 136 is doubtful."
+
+[[events]]
+id = "mishnah-compiled"
+title = { en = "Judah ha-Nasi compiles the Mishnah", it = "Giuda ha-Nasi compila la Mishnah" }
+when = { year = "c. 200 CE", alternatives = [{ year = "c. 190 CE", chronology = "secular", sources = [{ cite = "Treccani, “Talmūd (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/talmud_(Enciclopedia-Italiana)/" }], notes = "Treccani: towards the end of the 2nd century CE; the round year is ours." }] }
+region = "galilee"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w98 5/15 pp. 28-31 “What Is the Talmud?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1998367" }, { cite = "w97 11/15 pp. 25-28 “The Mishnah and God’s Law to Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997845" }, { cite = "Treccani, “Talmūd (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/talmud_(Enciclopedia-Italiana)/" }]
+notes = "Round year for two statements: by the beginning of the 3rd century CE (w98) and towards the end of the 2nd (Treccani). His academy was at Bet She’arim and then at Sepphoris in Galilee (w97)."
+
+[[events]]
+id = "zenobia-rules-from-palmyra"
+title = { en = "Queen Zenobia of Palmyra rules from Egypt to the Euphrates", it = "Zenobia, regina di Palmira, regna dall’Egitto all’Eufrate" }
+when = { from = "269 CE", to = "272 CE" }
+region = ["aram", "egypt"]
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "w99 1/15 pp. 28-31 “The Dark-Haired Mistress of the Syrian Wild”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1999046" }, { cite = "it-1 “Arabia”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Arabia/" }, { cite = "Livius, “Palmyra (4)”", url = "https://www.livius.org/articles/place/palmyra/palmyra-4/" }]
+notes = "w99 dates the campaign in Egypt to 269 and the surrender of Palmyra to Aurelian to 272. Insight: Egypt held by 270, defeat in 272. Livius: Egypt taken again in 270, Palmyra captured in 272, a last revolt in 273."
+
+[[events]]
+id = "jerusalem-talmud-completed"
+title = { en = "The Jerusalem Talmud is completed in Galilee", it = "In Galilea si completa il Talmud di Gerusalemme" }
+when = { between = ["350 CE", "400 CE"], alternatives = [{ year = "c. 425 CE", chronology = "secular", sources = [{ cite = "Treccani, “Talmūd (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/talmud_(Enciclopedia-Italiana)/" }], notes = "Treccani: it had about its present form within the first quarter of the 5th century, after the patriarchate ended (about 425)." }] }
+place = "tiberias"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w98 5/15 pp. 28-31 “What Is the Talmud?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1998367" }, { cite = "Treccani, “Talmūd (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/talmud_(Enciclopedia-Italiana)/" }]
+notes = "w98: compiled in the latter part of the 4th century CE; it gives no reason for that date. Place from Treccani: most tractates come from the academy of Tiberias, one from Caesarea."
+
+# ---- Islam, the caliphates, the crusader states ----
+
+[[events]]
+id = "hijra-from-mecca-to-medina"
+title = { en = "Muhammad moves from Mecca to Medina: the Hijra", it = "Maometto si trasferisce dalla Mecca a Medina: l’Egira" }
+when = { year = "622 CE", label = { en = "September", it = "settembre" } }
+place = "mecca"
+importance = "major"
+confidence = "high"
+sources = [{ cite = "sh chap. 12 pp. 284-305 “Islām—The Way to God by Submission”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990044" }, { cite = "Treccani, “Egira”", url = "https://www.treccani.it/enciclopedia/egira/" }, { cite = "Treccani, “Maometto”", url = "https://www.treccani.it/enciclopedia/maometto/" }]
+notes = "The Islamic calendar counts from this year (from 16 July 622, Treccani). Placed at Mecca, where the move began."
+
+[[events]]
+id = "mecca-surrenders-to-muhammad"
+title = { en = "Mecca surrenders to Muhammad", it = "La Mecca si arrende a Maometto" }
+when = { year = "630 CE", label = { en = "January", it = "gennaio" } }
+place = "mecca"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "sh chap. 12 pp. 284-305 “Islām—The Way to God by Submission”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990044" }, { cite = "Treccani, “Maometto”", url = "https://www.treccani.it/enciclopedia/maometto/" }]
+notes = "sh: January 630. Treccani: occupied in 630 almost without fighting."
+
+[[events]]
+id = "death-of-muhammad"
+title = { en = "Muhammad dies at Medina; Abu Bakr is the first caliph", it = "Maometto muore a Medina; Abu Bakr è il primo califfo" }
+when = { year = "632 CE", label = { en = "June", it = "giugno" } }
+place = "medina"
+groups = ["first-caliphs"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "sh chap. 12 pp. 284-305 “Islām—The Way to God by Submission”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990044" }, { cite = "Treccani, “Maometto”", url = "https://www.treccani.it/enciclopedia/maometto/" }, { cite = "Treccani, “Califfato”", url = "https://www.treccani.it/enciclopedia/califfato/" }]
+notes = "sh gives 632 CE and has Abu Bakr chosen on 8 June. Treccani places the death at Medina. Sunnis count Abu Bakr as the rightful successor, Shiites hold that it was Ali (sh); the title only says who became caliph."
+
+[[events]]
+id = "jerusalem-surrenders-to-omar"
+title = { en = "Arabs take Syria; Jerusalem surrenders to the caliph Omar", it = "Gli arabi prendono la Siria; Gerusalemme si arrende a Omar" }
+when = { year = "637 CE", alternatives = [{ year = "638 CE", chronology = "secular", sources = [{ cite = "Treccani, “Palestina (Enciclopedia dell’Arte Medievale)”", url = "https://www.treccani.it/enciclopedia/palestina_(Enciclopedia-dell'-Arte-Medievale)/" }] }] }
+place = "jerusalem"
+region = ["judah", "aram"]
+groups = ["first-caliphs"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w64 11/1 pp. 648-662 “Jerusalem—‘A Burdensome Stone to All the Peoples’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1964802" }, { cite = "Treccani, “Gerusalemme”", url = "https://www.treccani.it/enciclopedia/gerusalemme/" }, { cite = "Treccani, “Yarmuk, battaglia dello (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/battaglia-dello-yarmuk_(Dizionario-di-Storia)/" }]
+notes = "Syria was decided at the battle of the Yarmuk in August 636 (Treccani); Jerusalem followed in 637 (w64, two Treccani articles). One Treccani article has 638."
+
+[[events]]
+id = "arabs-conquer-egypt"
+title = { en = "Arab army under Amr conquers Egypt", it = "Gli arabi di Amr conquistano l’Egitto" }
+when = { year = "641 CE" }
+region = "egypt"
+groups = ["first-caliphs"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w60 6/15 pp. 377-381 “Your Will Be Done on Earth”, part 40 (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960447" }, { cite = "Treccani, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto/" }]
+notes = "w60 chart: Egypt becomes a province of the caliphs in 641. Treccani: in 641 Amr beats the Byzantines and takes the fortress of Babylon in Egypt."
+
+[[events]]
+id = "damascus-becomes-umayyad-capital"
+title = { en = "Damascus becomes the capital of the Umayyad caliphate", it = "Damasco diventa la capitale del califfato omayyade" }
+when = { year = "661 CE", chronology = "secular", alternatives = [{ year = "660 CE", chronology = "secular", sources = [{ cite = "Treccani, “Damasco”", url = "https://www.treccani.it/enciclopedia/damasco/" }] }] }
+place = "damascus"
+groups = ["umayyad-caliphate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Califfato”", url = "https://www.treccani.it/enciclopedia/califfato/" }, { cite = "Treccani, “Siria”", url = "https://www.treccani.it/enciclopedia/siria/" }]
+notes = "The article on Damascus counts its years as Umayyad capital from 660."
+
+[[events]]
+id = "dome-of-the-rock-built"
+title = { en = "The Dome of the Rock is built in Jerusalem", it = "A Gerusalemme si costruisce la Cupola della Roccia" }
+when = { from = "685 CE", to = { year = "691 CE", alternatives = [{ year = "688 CE", sources = [{ cite = "w60 6/15 pp. 377-381 “Your Will Be Done on Earth”, part 40 (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960447" }], notes = "Year of the chart." }] } }
+place = "jerusalem"
+groups = ["umayyad-caliphate"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g03 10/8 pp. 16-19 “Mosaics—Paintings in Stone”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102003727" }, { cite = "it-2 “Jerusalem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002436" }, { cite = "Treccani, “Gerusalemme (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/gerusalemme_%28Enciclopedia-Italiana%29/" }]
+notes = "Built 685-691 (g03, caption) by the caliph Abd al-Malik, late in the 7th century (it-2). Treccani: about 691; its article on the caliphate has the work begin in 692. The w60 6/15 chart gives 688."
+
+[[events]]
+id = "baghdad-founded"
+title = { en = "Al-Mansur founds Baghdad, the Abbasid capital", it = "Al-Mansur fonda Baghdad, capitale degli Abbasidi" }
+when = { year = "762 CE", chronology = "secular" }
+place = "baghdad"
+groups = ["abbasid-caliphate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Baghdad”", url = "https://www.treccani.it/enciclopedia/baghdad/" }]
+notes = "Founded in 762 by the caliph al-Mansur."
+
+[[events]]
+id = "al-khwarizmi-writes-on-algebra"
+title = { en = "Al-Khwarizmi writes on algebra at the House of Wisdom", it = "Al-Khwarizmi scrive di algebra nella Casa della sapienza" }
+when = { year = "c. 830 CE", chronology = "secular" }
+place = "baghdad"
+groups = ["abbasid-caliphate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “al-Khuwarizmi (Enciclopedia della Matematica)”", url = "https://www.treccani.it/enciclopedia/al-khuwarizmi_(Enciclopedia-della-Matematica)/" }, { cite = "Treccani, Storia della Scienza, “L’algebra e il suo ruolo unificante”", url = "https://www.treccani.it/enciclopedia/la-civilta-islamica-antiche-e-nuove-tradizioni-in-matematica-l-algebra-e-il-suo-ruolo-unificante_(Storia-della-Scienza)/" }, { cite = "MacTutor (University of St Andrews), “Al-Khwarizmi”", url = "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" }, { cite = "g 2/12 pp. 26-28 “How Arabic Became the Language of the Learned”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102012051" }, { cite = "Treccani, “Casa della sapienza (Dizionario di filosofia)”", url = "https://www.treccani.it/enciclopedia/casa-della-sapienza_(Dizionario-di-filosofia)/" }]
+notes = "Treccani dates the treatise about 830, elsewhere between 813 and 833, the reign of al-Ma’mun, to whom it is dedicated. The word algebra comes from its title (MacTutor). Who founded the House of Wisdom, and when, is debated (Treccani, Dizionario di filosofia); MacTutor and g 2/12 name al-Ma’mun."
+
+[[events]]
+id = "aleppo-codex-produced"
+title = { en = "Aaron ben Asher corrects and points the Aleppo Codex", it = "Aaron ben Asher corregge e vocalizza il Codice di Aleppo" }
+when = { year = "c. 930 CE", alternatives = [{ year = "c. 925 CE", sources = [{ cite = "w95 9/15 pp. 26-28 “Who Were the Masoretes?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995688" }] }] }
+region = "galilee"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "w92 10/15 pp. 28-29 “A Model Hebrew Bible Manuscript”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992767" }, { cite = "w95 9/15 pp. 26-28 “Who Were the Masoretes?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995688" }]
+notes = "w92: text corrected and pointed by about 930, by Aaron ben Asher. No page opened says where the codex was written, so it is drawn in the region and not at a place: Galilee is inferred from w95, which makes Tiberias the home of the Ben Asher family and the Masoretic centre from the 8th to the 10th century. The codex was later kept in Aleppo and is now in Jerusalem."
+
+[[events]]
+id = "fatimids-found-cairo"
+title = { en = "The Fatimids take Egypt and found Cairo", it = "I Fatimidi prendono l’Egitto e fondano il Cairo" }
+when = { year = "969 CE", chronology = "secular" }
+place = "cairo"
+groups = ["fatimid-caliphate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto/" }, { cite = "Treccani, “Fatimidi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/fatimidi_(Dizionario-di-Storia)/" }]
+notes = "They came from North Africa, where they had ruled since 909 (Treccani)."
+
+[[events]]
+id = "crusaders-take-jerusalem"
+title = { en = "The crusaders take Jerusalem", it = "I crociati prendono Gerusalemme" }
+when = { year = "1099 CE", label = { en = "15 July", it = "15 luglio" } }
+place = "jerusalem"
+groups = ["crusader-kingdom-of-jerusalem"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g97 10/8 pp. 12-15 “The Crusades—A ‘Tragic Illusion’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101997724" }, { cite = "Treccani, “Le crociate e il regno di Gerusalemme”", url = "https://www.treccani.it/enciclopedia/le-crociate-e-il-regno-di-gerusalemme_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "End of the First Crusade, called in 1095 (batch medieval-europe)."
+
+[[events]]
+id = "saladin-takes-jerusalem"
+title = { en = "Saladin takes Jerusalem from the crusaders", it = "Il Saladino toglie Gerusalemme ai crociati" }
+when = { year = "1187 CE", label = { en = "2 October", it = "2 ottobre" } }
+place = "jerusalem"
+groups = ["ayyubid-dynasty", "crusader-kingdom-of-jerusalem"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w60 6/15 pp. 377-381 “Your Will Be Done on Earth”, part 40 (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960447" }, { cite = "yb80 pp. 210-256 “Israel and Jordan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/301980005" }, { cite = "Treccani, “Il regno di Gerusalemme e i feudi minori”", url = "https://www.treccani.it/enciclopedia/il-regno-di-gerusalemme-e-i-feudi-minori_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "The Treccani article on Palestine prints 1189, against every other page: taken as a slip. The crusader kingdom went on with Acre as its capital."
+
+[[events]]
+id = "mongols-take-baghdad"
+title = { en = "The Mongols take Baghdad: end of the Abbasid caliphate", it = "I mongoli prendono Baghdad: fine del califfato abbaside" }
+when = { year = "1258 CE", label = { en = "February", it = "febbraio" } }
+place = "baghdad"
+groups = ["abbasid-caliphate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g 3/12 pp. 12-14 “Ain Jalut—A Turning Point in World History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102012085" }, { cite = "Treccani, “Califfato”", url = "https://www.treccani.it/enciclopedia/califfato/" }, { cite = "Treccani, “Baghdad”", url = "https://www.treccani.it/enciclopedia/baghdad/" }]
+notes = "g 3/12: the walls were breached in February 1258."
+
+[[events]]
+id = "battle-of-ain-jalut"
+title = { en = "The Mamluks stop the Mongols at Ain Jalut", it = "I mamelucchi fermano i mongoli ad Ain Jalut" }
+when = { year = "1260 CE", label = { en = "September", it = "settembre" } }
+region = "samaria"
+groups = ["mamluk-sultanate"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g 3/12 pp. 12-14 “Ain Jalut—A Turning Point in World History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102012085" }, { cite = "Treccani, “Qutuz (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/qutuz_(Dizionario-di-Storia)/" }]
+notes = "On the Plain of Esdraelon, believed to be near ancient Megiddo (g 3/12). Lane samaria because the places megiddo and jezreel are filed there."
+
+[[events]]
+id = "mamluks-take-acre"
+title = { en = "The Mamluks take Acre: the crusader kingdom ends", it = "I mamelucchi prendono Acri: fine del regno crociato" }
+when = { year = "1291 CE", label = { en = "May", it = "maggio" } }
+place = "ptolemais"
+groups = ["mamluk-sultanate", "crusader-kingdom-of-jerusalem"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g97 10/8 pp. 12-15 “The Crusades—A ‘Tragic Illusion’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101997724" }, { cite = "Treccani, “Regno di Gerusalemme (Federiciana)”", url = "https://www.treccani.it/enciclopedia/regno-di-gerusalemme_(Federiciana)/" }]
+notes = "Acre is the Ptolemais of Acts 21:7, already a place in the data."
+
+# ---- The Ottomans ----
+
+[[events]]
+id = "ottomans-take-constantinople"
+title = { en = "Ottomans take Constantinople: the Byzantine Empire ends", it = "Costantinopoli agli Ottomani: fine dell’impero bizantino" }
+when = { year = "1453 CE", label = { en = "29 May", it = "29 maggio" } }
+place = "constantinople"
+groups = ["ottoman-empire"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "w60 6/15 pp. 377-381 “Your Will Be Done on Earth”, part 40 (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960447" }, { cite = "g01 10/8 “The Forgotten Glory of the Byzantine Empire”", url = "https://www.jw.org/en/library/magazines/g20011008/The-Forgotten-Glory-of-the-Byzantine-Empire/" }, { cite = "Treccani, “Ottomano, Impero (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/impero-ottomano_(Enciclopedia-Italiana)/" }]
+notes = "29 May in the w60 chart and in Treccani; g01: troops entered on 28 May and the city had changed hands by the next day."
+
+[[events]]
+id = "ottomans-take-syria-and-egypt"
+title = { en = "The Ottomans take Syria, Palestine and Egypt", it = "Gli Ottomani prendono Siria, Palestina ed Egitto" }
+when = { from = "1516 CE", to = "1517 CE" }
+region = ["egypt", "aram", "canaan"]
+groups = ["ottoman-empire", "mamluk-sultanate"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w60 6/15 pp. 377-381 “Your Will Be Done on Earth”, part 40 (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960447" }, { cite = "Treccani, “Selim I”", url = "https://www.treccani.it/enciclopedia/selim-i/" }, { cite = "Treccani, “Ottomano, Impero (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/impero-ottomano_(Enciclopedia-Italiana)/" }]
+notes = "Selim I. Jerusalem in 1516 and Egypt in 1517 (w60 chart); yb80 and the Treccani article on Jerusalem put Palestine and Jerusalem in 1517."
+
+[[events]]
+id = "first-ottoman-siege-of-vienna"
+title = { en = "Suleiman the Magnificent besieges Vienna", it = "Solimano il Magnifico assedia Vienna" }
+when = { year = "1529 CE" }
+region = "central-europe"
+groups = ["ottoman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g99 10/22 pp. 15-19 “The Danube—If Only It Could Talk!”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999765" }, { cite = "Treccani, “Sulaiman I”", url = "https://www.treccani.it/enciclopedia/sulaiman-i/" }]
+notes = "The siege failed (g99)."
+
+[[events]]
+id = "suleiman-rebuilds-jerusalem-walls"
+title = { en = "Suleiman the Magnificent rebuilds the walls of Jerusalem", it = "Solimano il Magnifico ricostruisce le mura di Gerusalemme" }
+when = { from = "1536 CE", to = { year = "1541 CE", alternatives = [{ year = "1542 CE", chronology = "secular", sources = [{ cite = "Treccani, “Gerusalemme (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/gerusalemme_%28Enciclopedia-Italiana%29/" }] }] }, chronology = "secular" }
+place = "jerusalem"
+groups = ["ottoman-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Center for Online Judaic Studies, “Rebuilding of the Walls of Jerusalem”", url = "https://cojs.org/rebuilding_of_the_walls_of_jerusalem-_1538-1541/" }, { cite = "Treccani, “Gerusalemme”", url = "https://www.treccani.it/enciclopedia/gerusalemme/" }]
+notes = "The walls of today’s Old City. COJS: 1536 to 1541 in the text, 1538-1541 in its page title. Treccani: 1536, and in the older encyclopedia 1542 with the Damascus Gate in 1536. No JW page with a year was found."
+
+[[events]]
+id = "battle-of-lepanto"
+title = { en = "Fleet of the Holy League defeats the Ottomans at Lepanto", it = "La flotta della Lega santa batte gli Ottomani a Lepanto" }
+when = { year = "1571 CE", chronology = "secular", label = { en = "7 October", it = "7 ottobre" } }
+region = "greece"
+groups = ["ottoman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Lepanto”", url = "https://www.treccani.it/enciclopedia/lepanto/" }]
+notes = "The league joined the pope, Spain and Venice. Fought at the mouth of the Gulf of Lepanto. Added because the batch modern-europe left it out."
+
+[[events]]
+id = "second-ottoman-siege-of-vienna"
+title = { en = "Second Ottoman siege of Vienna fails", it = "Fallisce il secondo assedio ottomano di Vienna" }
+when = { year = "1683 CE" }
+region = "central-europe"
+groups = ["ottoman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g99 10/22 pp. 15-19 “The Danube—If Only It Could Talk!”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999765" }, { cite = "Treccani, “Ottomano, Impero (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/impero-ottomano_(Enciclopedia-Italiana)/" }]
+notes = "From 13 July to 12 September 1683 (Treccani)."
+
+[[events]]
+id = "napoleon-invades-egypt"
+title = { en = "Napoleon invades Egypt; the Rosetta Stone is found", it = "Napoleone invade l’Egitto; trovata la stele di Rosetta" }
+when = { from = "1798 CE", to = "1799 CE" }
+region = "egypt"
+groups = ["ottoman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w60 6/15 pp. 377-381 “Your Will Be Done on Earth”, part 40 (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960447" }, { cite = "g71 11/22 pp. 24-26 “The Rosetta Stone—Key to Egyptian Hieroglyphics”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101971847" }, { cite = "Treccani, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto/" }, { cite = "Treccani, “Pietra di Rosetta (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/pietra-di-rosetta_(Dizionario-di-Storia)/" }]
+notes = "The w60 chart dates the conquest 1798-1799; the stone was found in 1799. French troops stayed until 1801 (Treccani)."
+
+[[events]]
+id = "suez-canal-opens"
+title = { en = "The Suez Canal opens", it = "Si inaugura il canale di Suez" }
+when = { year = "1869 CE", label = { en = "17 November", it = "17 novembre" } }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g74 10/22 pp. 16-18 “What Future for the Suez Canal?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101974765" }, { cite = "Treccani, “Suez”", url = "https://www.treccani.it/enciclopedia/suez/" }]
+notes = "The digging began in 1859."
+
+# ---- From the end of the Ottoman Empire to today ----
+
+[[events]]
+id = "first-zionist-congress"
+title = { en = "First Zionist Congress meets in Basel", it = "A Basilea si riunisce il primo congresso sionista" }
+when = { year = "1897 CE", chronology = "secular", label = { en = "29–31 August", it = "29–31 agosto" } }
+region = "central-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Swiss National Museum, blog, “City on the Rhine as centre of the Zionist movement”", url = "https://blog.nationalmuseum.ch/en/2022/08/city-on-the-rhine-as-centre-of-the-zionist-movement/" }, { cite = "Treccani, “Sionismo”", url = "https://www.treccani.it/enciclopedia/sionismo/" }]
+notes = "Called by Theodor Herzl. City and days from the Swiss National Museum; Treccani gives Basel and 1897."
+
+[[events]]
+id = "balfour-declaration"
+title = { en = "Balfour Declaration: a Jewish “national home” in Palestine", it = "Dichiarazione Balfour: “sede nazionale” ebraica in Palestina" }
+when = { year = "1917 CE", chronology = "secular", label = { en = "2 November", it = "2 novembre" } }
+region = ["canaan", "western-europe"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Yale Law School, Avalon Project, “Balfour Declaration 1917”", url = "https://avalon.law.yale.edu/20th_century/balfour.asp" }, { cite = "Treccani, “Sionismo”", url = "https://www.treccani.it/enciclopedia/sionismo/" }]
+notes = "Letter of the British government: it favours a national home for the Jewish people in Palestine, without prejudice to the rights of the non-Jewish communities there. British troops took Jerusalem on 9 December 1917 (w64 11/1). For the mandate see the group british-mandate-for-palestine."
+
+[[events]]
+id = "turkish-republic-proclaimed"
+title = { en = "The Ottoman Empire ends; Turkey becomes a republic", it = "Finisce l’impero ottomano; la Turchia diventa repubblica" }
+when = { from = "1922 CE", to = "1923 CE", chronology = "secular" }
+region = "asia-minor"
+groups = ["ottoman-empire", "republic-of-turkey"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Turchia”", url = "https://www.treccani.it/enciclopedia/turchia/" }, { cite = "Treccani, “Ottomano, Impero (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/impero-ottomano_(Enciclopedia-Italiana)/" }]
+notes = "Sultanate abolished on 1 November 1922, republic proclaimed in 1923."
+
+[[events]]
+id = "oil-found-in-saudi-arabia"
+title = { en = "Large oil deposits are found in Saudi Arabia", it = "In Arabia Saudita si trovano grandi giacimenti di petrolio" }
+when = { year = "1938 CE", label = { en = "March", it = "marzo" }, alternatives = [{ year = "1937 CE", chronology = "secular", sources = [{ cite = "Treccani, “Arabia Saudita”", url = "https://www.treccani.it/enciclopedia/arabia-saudita/" }], notes = "Treccani: prospecting began in 1935 and the field at Dhahran was found two years later." }] }
+region = "arabia"
+groups = ["saudi-arabia"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g91 1/8 pp. 16-18 “A Kingdom Built on Sand, Oil, and Religion”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101991005" }, { cite = "Saudi Aramco World, May/June 1988, “Well Done, Well Seven”", url = "https://archive.aramcoworld.com/issue/198803/well.done.well.seven.htm" }]
+notes = "Well no. 7 of the Dammam field, at Dhahran, in the first week of March 1938 (Aramco World, the oil company’s own magazine)."
+
+[[events]]
+id = "dead-sea-scrolls-found"
+title = { en = "First Dead Sea Scrolls found near Qumran", it = "Trovati presso Qumran i primi rotoli del Mar Morto" }
+when = { year = "1947 CE" }
+place = "qumran"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w91 4/15 pp. 10-11 “Dead Sea Scrolls—The Prized Find”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1991283" }, { cite = "Treccani, “Qumran”", url = "https://www.treccani.it/enciclopedia/qumran/" }]
+notes = "Found by a young Bedouin shepherd in a cave (w91, which does not name Qumran; Treccani does)."
+
+[[events]]
+id = "un-plan-for-two-states-in-palestine"
+title = { en = "UN votes for an Arab and a Jewish state in Palestine", it = "L’ONU vota per uno Stato arabo e uno ebraico in Palestina" }
+when = { year = "1947 CE", chronology = "secular", label = { en = "29 November", it = "29 novembre" } }
+region = "canaan"
+groups = ["british-mandate-for-palestine"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "U.S. Department of State, Office of the Historian, “Creation of Israel, 1948”", url = "https://history.state.gov/milestones/1945-1952/creation-israel" }, { cite = "Treccani, “Palestina”", url = "https://www.treccani.it/enciclopedia/palestina/" }]
+notes = "General Assembly Resolution 181, the partition plan."
+
+[[events]]
+id = "state-of-israel-proclaimed"
+title = { en = "The State of Israel is proclaimed; first Arab–Israeli war", it = "Proclamato lo Stato d’Israele; prima guerra arabo-israeliana" }
+when = { year = "1948 CE", label = { en = "14 May", it = "14 maggio" } }
+region = "canaan"
+groups = ["state-of-israel", "british-mandate-for-palestine"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "yb80 pp. 210-256 “Israel and Jordan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/301980005" }, { cite = "U.S. Department of State, Office of the Historian, “The Arab-Israeli War of 1948”", url = "https://history.state.gov/milestones/1945-1952/arab-israeli-war" }, { cite = "Treccani, “Israele”", url = "https://www.treccani.it/enciclopedia/israele/" }]
+notes = "Proclaimed on 14 May 1948 as the British mandate ended. The war lasted into 1949."
+
+[[events]]
+id = "suez-crisis"
+title = { en = "Egypt nationalizes the Suez Canal; Suez Crisis", it = "L’Egitto nazionalizza il canale di Suez; crisi di Suez" }
+when = { year = "1956 CE", label = { en = "July to November", it = "da luglio a novembre" } }
+region = ["egypt", "sinai"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "g74 10/22 pp. 16-18 “What Future for the Suez Canal?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101974765" }, { cite = "U.S. Department of State, Office of the Historian, “The Suez Crisis, 1956”", url = "https://history.state.gov/milestones/1953-1960/suez" }]
+notes = "Nationalized on 26 July; Israel, then Britain and France attack from 29 October; cease-fire on 6 November (Office of the Historian)."
+
+[[events]]
+id = "six-day-war"
+title = { en = "Six-Day War between Israel and its Arab neighbours", it = "Guerra dei sei giorni tra Israele e gli Stati arabi vicini" }
+when = { year = "1967 CE", label = { en = "5–10 June", it = "5–10 giugno" } }
+region = ["canaan", "sinai", "aram"]
+groups = ["state-of-israel"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "yb80 pp. 210-256 “Israel and Jordan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/301980005" }, { cite = "U.S. Department of State, Office of the Historian, “The 1967 Arab-Israeli War”", url = "https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967" }]
+notes = "Israel fought Egypt, Jordan and Syria and took Sinai, the Gaza Strip, the West Bank, East Jerusalem and the Golan Heights (Office of the Historian). yb80 gives June 1967."
+
+[[events]]
+id = "arab-israeli-war-of-1973"
+title = { en = "Arab–Israeli war of October 1973", it = "Guerra arabo-israeliana dell’ottobre 1973" }
+when = { year = "1973 CE", chronology = "secular", label = { en = "October", it = "ottobre" } }
+region = ["sinai", "aram", "canaan"]
+groups = ["state-of-israel"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "U.S. Department of State, Office of the Historian, “The 1973 Arab-Israeli War”", url = "https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973" }]
+notes = "Egypt and Syria attacked Israeli forces in Sinai and on the Golan Heights on 6 October; the Security Council called for a cease-fire later that month (Office of the Historian)."
+
+[[events]]
+id = "camp-david-accords"
+title = { en = "Camp David Accords between Egypt and Israel", it = "Accordi di Camp David tra Egitto e Israele" }
+when = { year = "1978 CE", chronology = "secular", label = { en = "September", it = "settembre" } }
+region = ["egypt", "canaan"]
+groups = ["state-of-israel"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "U.S. Department of State, Office of the Historian, “Camp David Accords and the Arab-Israeli Peace Process”", url = "https://history.state.gov/milestones/1977-1980/camp-david" }]
+notes = "Talks held in the United States, 5-17 September 1978; the peace treaty followed on 26 March 1979. Drawn in the lands concerned."
+
+[[events]]
+id = "gulf-war"
+title = { en = "Iraq invades Kuwait; Gulf War", it = "L’Iraq invade il Kuwait; guerra del Golfo" }
+when = { from = "1990 CE", to = "1991 CE", chronology = "secular" }
+region = ["arabia", "babylonia"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "U.S. Department of State, Office of the Historian, “The Gulf War, 1991”", url = "https://history.state.gov/milestones/1989-1992/gulf-war" }, { cite = "Treccani, “Iraq”", url = "https://www.treccani.it/enciclopedia/iraq/" }]
+notes = "Invasion on 2 August 1990; a US-led coalition fought from 16 January to 28 February 1991 and freed Kuwait."
+
+[[events]]
+id = "us-led-invasion-of-iraq"
+title = { en = "US-led forces invade Iraq; Saddam Hussein loses power", it = "Invasione dell’Iraq guidata dagli USA; cade Saddam Hussein" }
+when = { year = "2003 CE", chronology = "secular", label = { en = "March", it = "marzo" } }
+region = "babylonia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Iraq”", url = "https://www.treccani.it/enciclopedia/iraq/" }, { cite = "Treccani, “Baghdad”", url = "https://www.treccani.it/enciclopedia/baghdad/" }]
+notes = "The offensive began in March 2003; a complete US withdrawal was agreed for 2011."
+
+[[events]]
+id = "arab-spring"
+title = { en = "“Arab Spring”: protests and uprisings in Arab countries", it = "“Primavera araba”: proteste e rivolte nei paesi arabi" }
+when = { from = "2010 CE", to = "2011 CE", chronology = "secular" }
+region = ["egypt", "africa", "aram", "arabia"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Primavera araba”", url = "https://www.treccani.it/enciclopedia/primavera-araba/" }, { cite = "Treccani, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto/" }]
+notes = "Began in Tunisia on 17 December 2010; in 2011 it reached Egypt (Mubarak resigned on 11 February), Libya, Syria, Yemen and Bahrain. Drawn in the Egyptian lane, though it began in Africa (Tunisia)."
+
+[[events]]
+id = "war-in-syria"
+title = { en = "War in Syria until the fall of the Assad government", it = "Guerra in Siria fino alla caduta del governo di Assad" }
+when = { from = "2011 CE", to = "2024 CE", chronology = "secular" }
+region = "aram"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Siria”", url = "https://www.treccani.it/enciclopedia/siria/" }, { cite = "European Union Agency for Asylum, Country Focus Syria 2025, “Fall of the Assad government”", url = "https://euaa.europa.eu/coi/syria/2025/country-focus/12-political-developments/121-fall-assad-government/" }]
+notes = "From the protests of 2011 to 8 December 2024, when Damascus fell and Assad fled (EUAA). The end is a choice: no page opened says that all fighting ended then."
+
+[[events]]
+id = "hamas-attack-and-gaza-war"
+title = { en = "Hamas attacks Israel; war in Gaza follows", it = "Hamas attacca Israele; segue la guerra a Gaza" }
+when = { year = "2023 CE", chronology = "secular", label = { en = "7 October", it = "7 ottobre" } }
+region = "canaan"
+groups = ["state-of-israel"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Israele”", url = "https://www.treccani.it/enciclopedia/israele/" }, { cite = "Treccani, “Palestina”", url = "https://www.treccani.it/enciclopedia/palestina/" }]
+notes = "Dated by its start; no end is given. Treccani: ground offensive from 27 October 2023, a truce in January 2025, a cease-fire agreement in October 2025."

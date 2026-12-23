@@ -1,0 +1,292 @@
+# Periods of Japan and states of Korea (research batch japan-korea).
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "yayoi-period"
+name = { en = "Yayoi period", it = "Periodo Yayoi" }
+short = { en = "Yayoi", it = "Yayoi" }
+kind = "other"
+when = { from = "c. 300 BCE", to = "c. 250 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+notes = "AfE: from about 300 BCE; end taken from the start of Kofun (250)."
+
+[[groups]]
+id = "kofun-period"
+name = { en = "Kofun period", it = "Periodo Kofun" }
+short = { en = "Kofun", it = "Kofun" }
+kind = "other"
+when = { from = "c. 250 CE", to = "538 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+notes = "AfE 250-538; Treccani dictionary from the middle of the 4th century."
+
+[[groups]]
+id = "asuka-period"
+name = { en = "Asuka period", it = "Periodo Asuka" }
+short = { en = "Asuka", it = "Asuka" }
+kind = "other"
+when = { from = "538 CE", to = "710 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "New World Encyclopedia, “Asuka period”", url = "https://www.newworldencyclopedia.org/entry/Asuka_period" }]
+
+[[groups]]
+id = "nara-period"
+name = { en = "Nara period", it = "Periodo Nara" }
+short = { en = "Nara", it = "Nara" }
+kind = "other"
+when = { from = "710 CE", to = "794 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }]
+notes = "AfE prints 710-814; Treccani moves the capital to Heian in 794, used here."
+
+[[groups]]
+id = "heian-period"
+name = { en = "Heian period", it = "Periodo Heian" }
+short = { en = "Heian", it = "Heian" }
+kind = "other"
+when = { from = "794 CE", to = "1185 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+
+[[groups]]
+id = "kamakura-period"
+name = { en = "Kamakura period", it = "Periodo Kamakura" }
+short = { en = "Kamakura", it = "Kamakura" }
+kind = "other"
+when = { from = "1185 CE", to = "1333 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "muromachi-period"
+name = { en = "Muromachi period", it = "Periodo Muromachi" }
+short = { en = "Muromachi", it = "Muromachi" }
+kind = "other"
+when = { from = "1336 CE", to = "1573 CE", chronology = "secular", alternatives = [{ year = "1338 CE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }] }] }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+notes = "Ashikaga shogunate. AfE starts it in 1336 (Kemmu restoration 1333-1336 before it); Treccani counts from 1338, when Takauji became shogun."
+
+[[groups]]
+id = "azuchi-momoyama-period"
+name = { en = "Azuchi-Momoyama period", it = "Periodo Azuchi-Momoyama" }
+short = { en = "Azuchi-Momoyama", it = "Azuchi-Momoyama" }
+kind = "other"
+when = { from = "1573 CE", to = "1600 CE", chronology = "secular", alternatives = [{ year = "1568 CE", chronology = "secular", sources = [{ cite = "New World Encyclopedia, “Azuchi-Momoyama period”", url = "https://www.newworldencyclopedia.org/entry/Azuchi-Momoyama_period" }] }] }
+region = "japan"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Enciclopedia on line, “Oda Nobunaga”", url = "https://www.treccani.it/enciclopedia/oda-nobunaga/" }, { cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Edo, periodo”", url = "https://www.treccani.it/enciclopedia/periodo-edo_(Dizionario-di-Storia)/" }, { cite = "New World Encyclopedia, “Azuchi-Momoyama period”", url = "https://www.newworldencyclopedia.org/entry/Azuchi-Momoyama_period" }]
+notes = "From the end of the Ashikaga (1573) to Sekigahara (1600). New World Encyclopedia gives 1568 to 1600 (its introduction also says 1603); AfE calls 1568-1598 “Unification”."
+
+[[groups]]
+id = "edo-period"
+name = { en = "Edo (Tokugawa) period", it = "Periodo Edo (Tokugawa)" }
+short = { en = "Edo", it = "Edo" }
+kind = "other"
+when = { from = "1600 CE", to = "1868 CE", chronology = "secular", alternatives = [{ year = "1603 CE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }] }] }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Edo, periodo”", url = "https://www.treccani.it/enciclopedia/periodo-edo_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+notes = "Counted from Sekigahara (1600); the shogunate dates from 1603. AfE prints 1600-1867."
+
+[[groups]]
+id = "meiji-period"
+name = { en = "Meiji period", it = "Periodo Meiji" }
+short = { en = "Meiji", it = "Meiji" }
+kind = "other"
+when = { from = "1868 CE", to = "1912 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+
+[[groups]]
+id = "taisho-period"
+name = { en = "Taisho period", it = "Periodo Taisho" }
+short = { en = "Taisho", it = "Taisho" }
+kind = "other"
+when = { from = "1912 CE", to = "1926 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "showa-period"
+name = { en = "Showa period", it = "Periodo Showa" }
+short = { en = "Showa", it = "Showa" }
+kind = "other"
+when = { from = "1926 CE", to = "1989 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "heisei-period"
+name = { en = "Heisei period", it = "Periodo Heisei" }
+short = { en = "Heisei", it = "Heisei" }
+kind = "other"
+when = { from = "1989 CE", to = "2019 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "Ends on 1 May 2019, when the Reiwa period begins."
+
+[[groups]]
+id = "reiwa-period"
+name = { en = "Reiwa period", it = "Periodo Reiwa" }
+short = { en = "Reiwa", it = "Reiwa" }
+kind = "other"
+when = { from = "2019 CE", chronology = "secular" }
+region = "japan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Japanese history", url = "https://afe.easia.columbia.edu/timelines/japan_timeline.htm" }, { cite = "Treccani, Enciclopedia, “Giappone”", url = "https://www.treccani.it/enciclopedia/giappone/" }]
+notes = "Begins 1 May 2019, when Naruhito succeeded Akihito."
+
+[[groups]]
+id = "gojoseon"
+name = { en = "Gojoseon (Old Joseon)", it = "Gojoseon (antico Joseon)" }
+short = { en = "Gojoseon", it = "Gojoseon" }
+kind = "kingdom"
+when = { from = "c. 300 BCE", to = "108 BCE", chronology = "secular" }
+region = "korea"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }, { cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+notes = "AfE puts Old Choson about 300 BCE; the book reports a Chinese mention of Joseon for the 7th century BCE. Legendary 2333 BCE left out."
+
+[[groups]]
+id = "goguryeo"
+name = { en = "Goguryeo kingdom", it = "Regno di Goguryeo" }
+short = { en = "Goguryeo", it = "Goguryeo" }
+kind = "kingdom"
+when = { from = "37 BCE", to = "668 CE", chronology = "secular" }
+region = "korea"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }]
+notes = "Start is the traditional date."
+
+[[groups]]
+id = "baekje"
+name = { en = "Baekje kingdom", it = "Regno di Baekje" }
+short = { en = "Baekje", it = "Baekje" }
+kind = "kingdom"
+when = { from = "18 BCE", to = "660 CE", chronology = "secular", alternatives = [{ year = "663 CE", chronology = "secular", sources = [{ cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }] }] }
+region = "korea"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }]
+notes = "Start is traditional. The book has Baekje fall in 660; AfE ends it in 663."
+
+[[groups]]
+id = "silla"
+name = { en = "Silla kingdom", it = "Regno di Silla" }
+short = { en = "Silla", it = "Silla" }
+kind = "kingdom"
+when = { from = "57 BCE", to = "935 CE", chronology = "secular", alternatives = [{ year = "936 CE", chronology = "secular", sources = [{ cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }] }] }
+region = "korea"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }]
+notes = "Start is traditional; unified Silla from 668/676; its last king submits to Goryeo (the book: reign 927-935); AfE ends United Silla in 936."
+
+[[groups]]
+id = "balhae"
+name = { en = "Balhae kingdom", it = "Regno di Balhae" }
+short = { en = "Balhae", it = "Balhae" }
+kind = "kingdom"
+when = { from = "698 CE", to = "926 CE", chronology = "secular" }
+region = "korea"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+
+[[groups]]
+id = "goryeo"
+name = { en = "Goryeo dynasty", it = "Dinastia Goryeo" }
+short = { en = "Goryeo", it = "Goryeo" }
+kind = "dynasty"
+when = { from = "918 CE", to = "1392 CE", chronology = "secular", alternatives = [{ year = "935 CE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Koryo”", url = "https://www.treccani.it/enciclopedia/koryo_(Dizionario-di-Storia)/" }] }] }
+region = "korea"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }, { cite = "Treccani, Dizionario di Storia, “Koryo”", url = "https://www.treccani.it/enciclopedia/koryo_(Dizionario-di-Storia)/" }]
+notes = "918 foundation; Treccani dictionary counts the dynasty from 935."
+
+[[groups]]
+id = "joseon"
+name = { en = "Joseon dynasty", it = "Dinastia Joseon" }
+short = { en = "Joseon", it = "Joseon" }
+kind = "dynasty"
+when = { from = "1392 CE", to = "1897 CE", chronology = "secular", alternatives = [{ year = "1910 CE", chronology = "secular", sources = [{ cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }] }] }
+region = "korea"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }, { cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }]
+notes = "Ends here at the proclamation of the Korean Empire (1897); Treccani counts the dynasty to 1910."
+
+[[groups]]
+id = "korean-empire"
+name = { en = "Korean Empire", it = "Impero coreano" }
+kind = "empire"
+when = { from = "1897 CE", to = "1910 CE", chronology = "secular" }
+region = "korea"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Enciclopedia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea/" }]
+
+[[groups]]
+id = "korea-under-japanese-rule"
+name = { en = "Korea under Japanese rule", it = "Corea sotto il dominio giapponese" }
+short = { en = "Japanese rule", it = "Dominio giapponese" }
+kind = "other"
+when = { from = "1910 CE", to = "1945 CE", chronology = "secular" }
+region = "korea"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), timeline of Korean history", url = "https://afe.easia.columbia.edu/timelines/korea_timeline.htm" }, { cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }]
+
+[[groups]]
+id = "republic-of-korea"
+name = { en = "Republic of Korea (South Korea)", it = "Repubblica di Corea (Corea del Sud)" }
+short = { en = "South Korea", it = "Corea del Sud" }
+kind = "nation"
+when = { from = "1948 CE", chronology = "secular" }
+region = "korea"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "north-korea"
+name = { en = "Democratic People’s Republic of Korea", it = "Repubblica Popolare Democratica di Corea" }
+short = { en = "North Korea", it = "Corea del Nord" }
+kind = "nation"
+when = { from = "1948 CE", chronology = "secular" }
+region = "korea"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Academy of Korean Studies, “A History of Korea” (2019), chapter chronologies and text", url = "https://contents.history.go.kr/resources/common/pdf/A%20History%20of%20Korea_The%20Understanding%20Korea%20Series.pdf" }, { cite = "Treccani, Dizionario di Storia, “Corea”", url = "https://www.treccani.it/enciclopedia/corea_(Dizionario-di-Storia)/" }]

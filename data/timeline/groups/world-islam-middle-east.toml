@@ -1,0 +1,172 @@
+# Kingdoms, caliphates and states: Arabia and the Bible lands after the Bible's time.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "sabaean-kingdom"
+name = { en = "Sabaean kingdom (Sheba)", it = "Regno di Saba" }
+short = { en = "Saba", it = "Saba" }
+kind = "kingdom"
+when = { from = { year = "c. 1000 BCE", sources = ["1 Ki 10:1-13", { cite = "it-2 “Sheba”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003970" }], notes = "Derived: the queen of Sheba visited Solomon between the dedication of the temple (1026 BCE) and the end of his reign (998 BCE), as in the entry queen-of-sheba. The kingdom may be older.", alternatives = [{ year = "c. 750 BCE", chronology = "secular", sources = [{ cite = "Treccani, “Saba (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/saba_(Dizionario-di-Storia)/" }], notes = "First dated mentions outside the Bible, in texts of Assyria and the middle Euphrates (8th century BCE)." }] }, to = { year = "c. 115 BCE", sources = [{ cite = "it-1 “Arabia”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Arabia/" }], notes = "Insight: the Himyarites gained control of South Arabia about 115 BCE; it gives no reason for the year.", alternatives = [{ year = "c. 300 CE", chronology = "secular", sources = [{ cite = "Treccani, “Sabei”", url = "https://www.treccani.it/enciclopedia/sabei/" }, { cite = "Livius, “Arabia Felix”", url = "https://www.livius.org/articles/people/arabs/arabia-felix" }], notes = "Both: Himyar takes over Yemen at the end of the 3rd century CE." }] } }
+region = "arabia"
+refs = ["1 Ki 10:1-13", "Isa 60:6", "Jer 6:20"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "it-2 “Sheba”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003970" }, { cite = "Treccani, “Saba (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/saba_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Sabei”", url = "https://www.treccani.it/enciclopedia/sabei/" }, { cite = "Livius, “Arabia Felix”", url = "https://www.livius.org/articles/people/arabs/arabia-felix" }]
+notes = "Low: both ends are disputed. Insight puts Sheba in all probability in south-western Arabia. Its height under Karib’il Watar is dated about 700 BCE (Treccani, Dizionario; Livius: first half of the 7th century) or 5th-4th century BCE (Treccani, “Sabei”). The same article has the Sabaeans reach Yemen about the 7th-6th century BCE and calls the story of the queen of Sheba late and legendary."
+
+[[groups]]
+id = "nabataean-kingdom"
+name = { en = "Nabataean kingdom", it = "Regno dei nabatei" }
+short = { en = "Nabataeans", it = "Nabatei" }
+kind = "kingdom"
+when = { from = { year = "c. 312 BCE", sources = [{ cite = "w57 8/15 pp. 489-492 “Strangest City Built by Man”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1957604" }, { cite = "it-1 “Arabia”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Arabia/" }], notes = "w57: by 312 BCE they had taken Petra and made it their capital; it-1: powerful from the 4th century BCE onward.", alternatives = [{ year = "c. 169 BCE", chronology = "secular", sources = [{ cite = "Treccani, “Nabatei (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/nabatei_(Enciclopedia-Italiana)/" }, { cite = "Livius, “Nabataeans”", url = "https://www.livius.org/articles/people/nabataeans/" }], notes = "First known king, Aretas I. The Livius page on Petra has 179 BCE." }] }, to = { year = "c. 105 CE", sources = [{ cite = "w57 8/15 pp. 489-492 “Strangest City Built by Man”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1957604" }], alternatives = [{ year = "106 CE", chronology = "secular", sources = [{ cite = "Livius, “Petra”", url = "https://www.livius.org/articles/place/petra/" }, { cite = "Treccani, “Nabatei”", url = "https://www.treccani.it/enciclopedia/nabatei/" }], notes = "Trajan makes the kingdom the Roman province of Arabia." }] } }
+region = "edom"
+refs = ["2 Cor 11:32"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "w57 8/15 pp. 489-492 “Strangest City Built by Man”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1957604" }, { cite = "Livius, “Nabataeans”", url = "https://www.livius.org/articles/people/nabataeans/" }, { cite = "Treccani, “Nabatei (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/nabatei_(Enciclopedia-Italiana)/" }]
+notes = "Low: start and end are disputed. No page gives a founding year: c. 312 BCE is when they already held Petra (w57) and first appear in history; the first king known by name is later (c. 169 BCE; 179 BCE on the Livius page on Petra). Rome takes over about 105 (w57) or in 106 CE (Livius, Treccani). Capital Petra. King Aretas of 2 Cor 11:32 is Aretas IV (c. 9 BCE-40 CE, it-1 “Arabia”)."
+
+[[groups]]
+id = "first-caliphs"
+name = { en = "First caliphs (Rashidun)", it = "Primi califfi (rashidun)" }
+short = { en = "First caliphs", it = "Primi califfi" }
+kind = "other"
+when = { from = "632 CE", to = "661 CE" }
+region = "arabia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "sh chap. 12 pp. 284-305 “Islām—The Way to God by Submission”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990044" }, { cite = "Treccani, “Califfato”", url = "https://www.treccani.it/enciclopedia/califfato/" }, { cite = "Treccani, “Rashidun”", url = "https://www.treccani.it/enciclopedia/rashidun/" }]
+notes = "Abu Bakr 632-634, Omar 634-644, Othman 644-656, Ali 656-661 (Treccani ends Ali in 660). Rashidun, the rightly guided, is the Sunni name for these four."
+
+[[groups]]
+id = "umayyad-caliphate"
+name = { en = "Umayyad caliphate", it = "Califfato omayyade" }
+short = { en = "Umayyads", it = "Omayyadi" }
+kind = "empire"
+when = { from = "661 CE", to = "750 CE", chronology = "secular" }
+region = "aram"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Omayyadi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/omayyadi_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Califfato”", url = "https://www.treccani.it/enciclopedia/califfato/" }]
+notes = "Capital Damascus. A branch ruled in Spain afterwards (batch medieval-europe)."
+
+[[groups]]
+id = "abbasid-caliphate"
+name = { en = "Abbasid caliphate", it = "Califfato abbaside" }
+short = { en = "Abbasids", it = "Abbasidi" }
+kind = "empire"
+when = { from = "750 CE", to = "1258 CE", chronology = "secular" }
+region = "babylonia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Abbasidi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/abbasidi_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Baghdad”", url = "https://www.treccani.it/enciclopedia/baghdad/" }]
+notes = "Capital Baghdad from 762."
+
+[[groups]]
+id = "fatimid-caliphate"
+name = { en = "Fatimid caliphate in Egypt", it = "Califfato fatimide in Egitto" }
+short = { en = "Fatimids", it = "Fatimidi" }
+kind = "dynasty"
+when = { from = "969 CE", to = "1171 CE", chronology = "secular" }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Fatimidi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/fatimidi_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto/" }]
+notes = "Only the years in Egypt: the dynasty began in North Africa in 909."
+
+[[groups]]
+id = "crusader-kingdom-of-jerusalem"
+name = { en = "Crusader kingdom of Jerusalem", it = "Regno crociato di Gerusalemme" }
+short = { en = "Crusader kingdom", it = "Regno crociato" }
+kind = "kingdom"
+when = { from = "1099 CE", to = "1291 CE" }
+region = "canaan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g97 10/8 pp. 12-15 “The Crusades—A ‘Tragic Illusion’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101997724" }, { cite = "Treccani, “Il regno di Gerusalemme e i feudi minori”", url = "https://www.treccani.it/enciclopedia/il-regno-di-gerusalemme-e-i-feudi-minori_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "Capital Jerusalem until 1187, then Acre until its fall in 1291 (Treccani)."
+
+[[groups]]
+id = "ayyubid-dynasty"
+name = { en = "Ayyubid dynasty", it = "Dinastia ayyubide" }
+short = { en = "Ayyubids", it = "Ayyubidi" }
+kind = "dynasty"
+when = { from = "1171 CE", to = { year = "1250 CE", alternatives = [{ year = "1249 CE", chronology = "secular", sources = [{ cite = "Treccani, “Ayyubidi (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/ayyubidi_(Dizionario-di-Storia)/" }] }] }, chronology = "secular" }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto/" }, { cite = "Treccani, “Mamelucchi”", url = "https://www.treccani.it/enciclopedia/mamelucchi/" }]
+notes = "Begun by Saladin. The dictionary article prints 1177 for the start, against 1171 elsewhere. A branch at Hama in Syria lasted until the 14th century (same article). Saladin took power in Egypt from 1169 (Treccani, “Fatimidi”)."
+
+[[groups]]
+id = "mamluk-sultanate"
+name = { en = "Mamluk sultanate", it = "Sultanato dei mamelucchi" }
+short = { en = "Mamluks", it = "Mamelucchi" }
+kind = "kingdom"
+when = { from = "1250 CE", to = "1517 CE" }
+region = "egypt"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g 3/12 pp. 12-14 “Ain Jalut—A Turning Point in World History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102012085" }, { cite = "Treccani, “Mamelucchi”", url = "https://www.treccani.it/enciclopedia/mamelucchi/" }]
+notes = "Also in Syria from 1260 to 1516 (Treccani)."
+
+[[groups]]
+id = "ottoman-empire"
+name = { en = "Ottoman Empire", it = "Impero ottomano" }
+short = { en = "Ottomans", it = "Ottomani" }
+kind = "empire"
+when = { from = { year = "c. 1300 CE", chronology = "secular", alternatives = [{ year = "1299 CE", chronology = "secular", sources = [{ cite = "Treccani, “Ottomano, Impero (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/impero-ottomano_(Enciclopedia-Italiana)/" }], notes = "The year usually given for the foundation." }] }, to = "1922 CE", chronology = "secular" }
+region = "asia-minor"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Ottomano, Impero (Enciclopedia Italiana)”", url = "https://www.treccani.it/enciclopedia/impero-ottomano_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Osman I (Dizionario di Storia)”", url = "https://www.treccani.it/enciclopedia/osman-i-ghazi_(Dizionario-di-Storia)/" }]
+notes = "From the principality of Osman in Bithynia (end of the 13th century) to the end of the sultanate, 1 November 1922."
+
+[[groups]]
+id = "british-mandate-for-palestine"
+name = { en = "British Mandate for Palestine", it = "Mandato britannico della Palestina" }
+short = { en = "British Mandate", it = "Mandato britannico" }
+kind = "other"
+when = { from = { year = "1922 CE", chronology = "secular", label = { en = "24 July", it = "24 luglio" }, alternatives = [{ year = "1920 CE", sources = [{ cite = "w60 6/15 pp. 377-381 “Your Will Be Done on Earth”, part 40 (chart)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960447" }], notes = "The chart puts the mandate in 1920." }] }, to = "1948 CE" }
+region = "canaan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w64 11/1 pp. 648-662 “Jerusalem—‘A Burdensome Stone to All the Peoples’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1964802" }, { cite = "Yale Law School, Avalon Project, “The Palestine Mandate”", url = "https://avalon.law.yale.edu/20th_century/palmanda.asp" }, { cite = "U.S. Department of State, Office of the Historian, “Creation of Israel, 1948”", url = "https://history.state.gov/milestones/1945-1952/creation-israel" }]
+notes = "Council of the League of Nations, London, 24 July 1922 (Avalon, text of the mandate). The w60 6/15 chart has 1920, and w83 8/1 says that the League set up in 1920 gave the mandate. End: May 1948 (w64 11/1: it ran out on 15 May at 00:01; Office of the Historian)."
+
+[[groups]]
+id = "republic-of-turkey"
+name = { en = "Republic of Turkey", it = "Repubblica di Turchia" }
+short = { en = "Turkey", it = "Turchia" }
+kind = "nation"
+when = { from = "1923 CE", chronology = "secular" }
+region = "asia-minor"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Turchia”", url = "https://www.treccani.it/enciclopedia/turchia/" }]
+
+[[groups]]
+id = "state-of-israel"
+name = { en = "State of Israel", it = "Stato d’Israele" }
+kind = "nation"
+when = { from = "1948 CE" }
+region = "canaan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "yb80 pp. 210-256 “Israel and Jordan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/301980005" }, { cite = "U.S. Department of State, Office of the Historian, “Creation of Israel, 1948”", url = "https://history.state.gov/milestones/1945-1952/creation-israel" }]
+notes = "No short form, so that it is not taken for the Israel of the Bible."
+
+[[groups]]
+id = "saudi-arabia"
+name = { en = "Saudi Arabia", it = "Arabia Saudita" }
+kind = "kingdom"
+when = { from = "1932 CE" }
+region = "arabia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "g91 1/8 pp. 16-18 “A Kingdom Built on Sand, Oil, and Religion”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101991005" }, { cite = "U.S. Department of State, Office of the Historian, “Saudi Arabia”", url = "https://history.state.gov/countries/saudi-arabia" }, { cite = "Treccani, “Arabia Saudita”", url = "https://www.treccani.it/enciclopedia/arabia-saudita/" }]
+notes = "The name dates from a decree of 18 September 1932 (Office of the Historian)."

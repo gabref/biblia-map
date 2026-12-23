@@ -393,6 +393,9 @@ function RegionsDrawing({ chart, window: committed, liveWindow, scale: committed
    </>;
 }
 
+/** Where the strip cuts the centuries after the Bible's time: the last ones are short enough to show the minor events too. */
+const LATER_PERIODS = [ 500, 1000, 1300, 1500, 1700 ];
+
 function Regions({ store, params }: { store: TimelineStore; params: TimelineViewProps['params'] }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
@@ -412,7 +415,9 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const span = range[1] - range[0];
    const clampYear = (value: number, [lo, hi]: WindowRange) => Math.max(lo, Math.min(hi, value));
    const routeYear = parseYear(useViewParam('year'));
-   const routeYearInView = clampYear(routeYear ?? -1000, range);
+   // A period from another view may come without a year: the line stands in its middle, never on its edge (R2-20).
+   const routeYearInView = win && (routeYear === null || routeYear < win[0] || routeYear > win[1])
+      ? Math.round((win[0] + win[1]) / 2) : clampYear(routeYear ?? -1000, range);
    const yearKey = `${routeYear}/${rawWindow}`;
    const [yearSource] = useState(createRegionYearSource);
    const hoverYear = useRef<{ key: string; year: number } | null>(null);
@@ -538,8 +543,11 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       // The later periods are always on the strip, so it keeps its layout when the window leaves "All" (R2-14).
       for (const zone of core.axis.zones) {
          if ((zone.id !== 'gap' && zone.id !== 'modern') || zone.from === null || zone.to === null) continue;
-         const label = zone.id === 'modern' ? t('timeline.zone.modern') : formatRange(zone.from, zone.to, locale);
-         segments.push({ lo: zone.from, hi: zone.to, label, title: label, gap: zone.id === 'gap' });
+         const cuts = [ zone.from, ...zone.id === 'gap' ? LATER_PERIODS.filter(year => year > zone.from! && year < zone.to!) : [], zone.to ];
+         for (let i = 1; i < cuts.length; i++) {
+            const [ lo, hi ] = [ cuts[i - 1], cuts[i] ], label = zone.id === 'modern' ? t('timeline.zone.modern') : formatRange(lo, hi, locale);
+            segments.push({ lo, hi, label, title: label, gap: zone.id === 'gap' });
+         }
       }
       return segments;
    }, [store, store.version, core, locale, t]);
@@ -562,7 +570,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       // A year outside the new window moves to its middle, not onto its edge (R2-20, prototype snapTo).
       const [ lo, hi ] = next ?? full, current = currentYear();
       const nextYear = current < lo || current > hi ? Math.round((lo + hi) / 2) : current;
-      setViewParams({ win: formatWindow(next), ...(nextYear === routeYearInView ? {} : { year: String(nextYear) }) });
+      setViewParams({ win: formatWindow(next), ...(nextYear !== routeYear && { year: String(nextYear) }) });
    }
    const [ zoomSink ] = useState<DrawingProps['zoomSink']>(() => ({ zoom: null }));
    /** Ctrl + wheel zooms around the pointer (`at`); the zoom buttons around what is on screen (final audit I-1). */

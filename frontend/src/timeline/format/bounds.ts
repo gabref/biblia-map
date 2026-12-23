@@ -1,5 +1,5 @@
 import type { Person, When } from '../contract';
-import { isSpan } from './dates';
+import { isSpan, whenBounds } from './dates';
 
 /**
  * The years a dated thing covers on the charts (R2-1): only known years, never "for ever". Shared by the Regions view's
@@ -39,6 +39,14 @@ export function knownBounds(when: When | null): { lo: number; hi: number } | nul
  */
 export function lifeBounds(person: Pick<Person, 'born' | 'died'>): { lo: number; hi: number } {
    return { lo: person.born?.lo ?? -Infinity, hi: person.died?.hi ?? Infinity };
+}
+
+/** All the known years of a person, with what they did: null when none is known. */
+export function activityBounds(person: Person): { lo: number; hi: number } | null {
+   const years = [ person.born, person.died, ...person.periods.map(p => p.when) ]
+      .flatMap(when => Object.values(whenBounds(when))).filter((y): y is number => y !== null);
+   if (!years.length) return null;
+   return { lo: person.born?.lo ?? Math.min(...years), hi: person.died?.hi ?? Math.max(...years) };
 }
 
 /**

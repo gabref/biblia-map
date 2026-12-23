@@ -72,6 +72,7 @@ const TEXT_SCALES = [ 0.88, 1, 1.14, 1.3 ];
 const TEXT_SCALE_KEY = 'bibliamap.verse.textScale';
 const CONTEXT_KEY = 'bibliamap.verse.context';
 const WIDE_QUERY = '(min-width: 1120px)';
+const PHONE_QUERY = '(max-width: 760px)';
 const LANGUAGE_TAGS: Record<string, string> = {
    English: 'en',
    Italian: 'it',
@@ -128,6 +129,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
    const { route, params } = useRoute();
    const { catalog, bookMap, abbreviations } = base;
    const wide = useMediaQuery(WIDE_QUERY);
+   const phone = useMediaQuery(PHONE_QUERY);
    const filters = useMemo(() => filtersFromParams(params), [ params ]);
    const [ trail, setTrail ] = useState(readTrail);
 
@@ -149,7 +151,8 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
    const [ flashKey, setFlashKey ] = useState<string | null>(null);
    const [ originKey, setOriginKey ] = useState<string | null>(null);
    const [ morphKey, setMorphKey ] = useState<string | null>(null);
-   const [ view, setView ] = useState<'list' | 'graph'>('list');
+   // Narrow pages show one of the two; the map comes first (owner, 2026-12-23).
+   const [ view, setView ] = useState<'list' | 'graph'>('graph');
    const [ filtersOpen, setFiltersOpen ] = useState(false);
    const [ testament, setTestament ] = useState<TestamentFilter>('all');
    const [ scaleIndex, setScaleIndex ] = useState(() => {
@@ -259,6 +262,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
       [ graph, toItem ],
    );
    const itemByKey = useMemo(() => new Map([ ...items, ...farItems ].map((item) => [ item.key, item ])), [ farItems, items ]);
+   // For event handlers only: while a new verse is being drawn it still holds the previous one's items.
    const itemsRef = useRef(itemByKey);
 
    useEffect(() => {
@@ -456,7 +460,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
          linkParams: params.ds ? { ds: params.ds } : undefined,
          lang,
          passageVerses,
-         labelOf: (key) => itemsRef.current.get(key)?.label ?? null,
+         labelOf: (key) => itemByKey.get(key)?.label ?? null,
          chapterHref: readHref,
          jwLibraryHref,
          onStudy: studyKey,
@@ -464,7 +468,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
          onCopy: copyKey,
          onNavigate: handleInternalLink,
       }),
-      [ base.manifest, bookMap, catalog, copyKey, datasetId, handleInternalLink, handleSelect, jwLibraryHref, lang, params.ds, passageVerses, readHref, studyKey ],
+      [ base.manifest, bookMap, catalog, copyKey, datasetId, handleInternalLink, handleSelect, itemByKey, jwLibraryHref, lang, params.ds, passageVerses, readHref, studyKey ],
    );
    const renderDetail = useCallback(
       (item: ConnectionItem): React.ReactNode => <DetailPanel node={item.node} label={item.label} context={detailContext} />,
@@ -472,7 +476,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
    );
    const describeNode = useCallback(
       (key: string): string => {
-         const item = itemsRef.current.get(key);
+         const item = itemByKey.get(key);
 
          if (!item) {
             return t('verse.graph.node.center', { verse: catalog.byId(Number(key.split('-')[0]))?.label ?? '' });
@@ -487,8 +491,6 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
             ? t('verse.graph.node.far', { verse: named, count: item.node.score })
             : t(`verse.graph.node.${item.node.direction}`, { verse: named });
       },
-      // Labels depend on the items; rebuild when they do.
-      // eslint-disable-next-line react-hooks/exhaustive-deps
       [ bookMap, catalog, itemByKey, nodeLabel, t ],
    );
    const preview = useCallback(
@@ -572,7 +574,8 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
       <section className="vs-map" aria-label={t('verse.graph.title')}>
          <header className="vs-map__head">
             <div>
-               <h2 className="vs-map__title">{t('verse.graph.title')}</h2>
+               {/* On narrow pages the switch right above already says "Map". */}
+               <h2 className={wide ? 'vs-map__title' : 'visually-hidden'}>{t('verse.graph.title')}</h2>
                <p className="t-caption" role="status">
                   {neighborhood.isLoading ? t('verse.list.loading') : summary}
                   {graph.firstHopShown < graph.firstHopTotal ? ` · ${t('verse.graph.capped', { total: graph.firstHopTotal })}` : ''}
@@ -600,6 +603,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
                      flashKey={flashKey}
                      originKey={originKey}
                      busy={neighborhood.isStale}
+                     compact={phone}
                      onHover={handleHover}
                      onSelect={handleSelect}
                      onStudy={studyKey}
@@ -741,8 +745,8 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
                      <Tabs
                         label={t('verse.view.label')}
                         items={[
-                           { value: 'list', label: t('verse.view.list'), icon: <List size={15} /> },
                            { value: 'graph', label: t('verse.view.graph'), icon: <Waypoints size={15} /> },
+                           { value: 'list', label: t('verse.view.list'), icon: <List size={15} /> },
                         ]}
                         value={view}
                         onChange={(value) => {

@@ -726,3 +726,47 @@ today = { name = { en = "Malta", it = "Malta" }, state = "inhabited" }
 confidence = "high"
 sources = [{ cite = "it-2 “Malta”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002875" }, { cite = "Wikipedia, coordinates of “Malta”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon|Sidon|Malta|Phoenicia" }]
 notes = "Insight: the island called Melita in antiquity, about 100 km south of Sicily, about 246 sq km; Paul was wrecked there and stayed three months; the bay of the wreck is now called St. Paul's Bay. Insight gives no year. Wikipedia point 35.9, 14.5167 (provisional)."
+
+# Named in the Bible, added with the history of the ancient Near East
+
+[[places]]
+id = "calah"
+name = { en = "Calah (Nimrud)", it = "Cala (Nimrud)" }
+aliases = ["Nimrud", "Kalhu", "Kalkhu"]
+region = "assyria"
+lat = 36.1
+lon = 43.33
+today = { name = { en = "Nimrud", it = "Nimrud" }, state = "ruins" }
+refs = ["Gen 10:11-12"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Nimrud”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hattusa%7CAmarna%7CKadesh%20%28Syria%29%7CUgarit%7CNimrud%7CQarqar%7CBehistun%20Inscription%7CAlexandria%7CByblos%7CSerabit%20el-Khadim" }, { cite = "it-1 “Calah”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Calah/" }, "Gen 10:11"]
+notes = "Insight: the ruins called Nimrud, in the angle between the Tigris and the Great Zab, about 35 km from Nineveh."
+
+[[places]]
+id = "gebal"
+name = { en = "Gebal (Byblos)", it = "Ghebal (Biblo)" }
+aliases = ["Byblos", "Biblo", "Jebeil"]
+region = "phoenicia"
+lat = 34.12
+lon = 35.65
+today = { name = { en = "Jebeil", it = "Jebeil" }, state = "inhabited" }
+refs = ["Josh 13:5", "1 Ki 5:18", "Ezek 27:9"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Byblos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hattusa%7CAmarna%7CKadesh%20%28Syria%29%7CUgarit%7CNimrud%7CQarqar%7CBehistun%20Inscription%7CAlexandria%7CByblos%7CSerabit%20el-Khadim" }, { cite = "it-1 “Gebal”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Gebal/" }]
+notes = "Insight identifies it with Byblos, now Jebeil, on the coast north of Beirut, and separates it from the Gebal of Ps 83:7, named with Ammon and Amalek."
+
+[[places]]
+id = "alexandria"
+name = { en = "Alexandria", it = "Alessandria" }
+region = "egypt"
+lat = 31.2
+lon = 29.89
+when = { from = { between = ["332 BCE", "331 BCE"] } }
+today = { name = { en = "Alexandria", it = "Alessandria" }, state = "inhabited" }
+refs = ["Acts 18:24", "Acts 27:6", "Acts 28:11"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Alexandria”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hattusa%7CAmarna%7CKadesh%20%28Syria%29%7CUgarit%7CNimrud%7CQarqar%7CBehistun%20Inscription%7CAlexandria%7CByblos%7CSerabit%20el-Khadim" }, { cite = "it-1 “Alexandria”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Alexandria/" }]
+notes = "Insight: founded by Alexander in 332 or 331 BCE."

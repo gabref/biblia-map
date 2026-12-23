@@ -1,0 +1,235 @@
+# World history: dynasties and states of China.
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "shang-dynasty"
+name = { en = "Shang dynasty", it = "Dinastia Shang" }
+short = { en = "Shang", it = "Shang" }
+kind = "dynasty"
+when = { from = "c. 1600 BCE", to = "c. 1046 BCE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Columbia: about 1600-1050; Treccani: 18th or 16th century to 1122 or 1066. End set to the Zhou conquest used here."
+
+[[groups]]
+id = "zhou-dynasty"
+name = { en = "Zhou dynasty", it = "Dinastia Zhou" }
+short = { en = "Zhou", it = "Zhou" }
+kind = "dynasty"
+region = "china"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Western Zhou to 771, then Eastern Zhou. Start about 1070 in Treccani."
+
+[groups.when]
+from = "c. 1046 BCE"
+to = "256 BCE"
+chronology = "secular"
+
+[[groups.when.alternatives]]
+year = "c. 1070 BCE"
+chronology = "secular"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Treccani’s date for the Zhou conquest."
+
+[[groups]]
+id = "qin-dynasty"
+name = { en = "Qin dynasty", it = "Dinastia Qin" }
+short = { en = "Qin", it = "Qin" }
+kind = "dynasty"
+when = { from = "221 BCE", to = "206 BCE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Qin”", url = "https://www.treccani.it/enciclopedia/qin_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "han-dynasty"
+name = { en = "Han dynasty", it = "Dinastia Han" }
+short = { en = "Han", it = "Han" }
+kind = "dynasty"
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Asia for Educators, “The Han Empire and the Roman Empire”, viewing guide", url = "https://video.afe.easia.columbia.edu/teaching-guides/the-han-empire-and-the-roman-empire-in-comparative-perspective-viewing-guide/" }]
+notes = "Interrupted by Wang Mang, 9-23 CE."
+
+[groups.when]
+from = "206 BCE"
+to = "220 CE"
+chronology = "secular"
+
+[[groups.when.alternatives]]
+year = "202 BCE"
+chronology = "secular"
+sources = [{ cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }]
+notes = "Year Columbia’s key points give for the start."
+
+[[groups]]
+id = "three-kingdoms-china"
+name = { en = "Three Kingdoms", it = "Tre Regni" }
+kind = "other"
+when = { from = "220 CE", to = "265 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+
+[[groups]]
+id = "jin-dynasty-china"
+name = { en = "Jin dynasty", it = "Dinastia Jin" }
+short = { en = "Jin", it = "Jin" }
+kind = "dynasty"
+when = { from = "265 CE", to = "420 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "northern-and-southern-dynasties"
+name = { en = "Northern and Southern dynasties", it = "Dinastie del Nord e del Sud" }
+short = { en = "North and South", it = "Nord e Sud" }
+kind = "other"
+region = "china"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Asia for Educators, key points 4000 BCE-1000 CE", url = "https://afe.easia.columbia.edu/main_pop/kpct/kp_4000bce-1000ce.htm" }, { cite = "Treccani, Dizionario di Storia, “Dinastie del Nord e del Sud”", url = "https://www.treccani.it/enciclopedia/dinastie-del-nord-e-del-sud_(Dizionario-di-Storia)/" }]
+notes = "420 is the end of the Jin, 589 the reunification (Columbia). Treccani states no years: its bounds, Jin to Sui, give 420-581. The Columbia timeline counts from 386."
+
+[groups.when]
+from = "420 CE"
+to = "589 CE"
+chronology = "secular"
+
+[[groups.when.alternatives]]
+year = "581 CE"
+chronology = "secular"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Dinastie del Nord e del Sud”", url = "https://www.treccani.it/enciclopedia/dinastie-del-nord-e-del-sud_(Dizionario-di-Storia)/" }]
+notes = "End at the founding of the Sui, derived from the entry’s bounds."
+
+[[groups]]
+id = "sui-dynasty"
+name = { en = "Sui dynasty", it = "Dinastia Sui" }
+short = { en = "Sui", it = "Sui" }
+kind = "dynasty"
+when = { from = "581 CE", to = "618 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
+
+[[groups]]
+id = "tang-dynasty"
+name = { en = "Tang dynasty", it = "Dinastia Tang" }
+short = { en = "Tang", it = "Tang" }
+kind = "dynasty"
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+notes = "Columbia timeline gives 906 as the end."
+
+[groups.when]
+from = "618 CE"
+to = "907 CE"
+chronology = "secular"
+
+[[groups.when.alternatives]]
+year = "906 CE"
+chronology = "secular"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+notes = "End year on the Columbia timeline."
+
+[[groups]]
+id = "five-dynasties-china"
+name = { en = "Five Dynasties", it = "Cinque Dinastie" }
+kind = "other"
+when = { from = "907 CE", to = "960 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]
+
+[[groups]]
+id = "song-dynasty"
+name = { en = "Song dynasty", it = "Dinastia Song" }
+short = { en = "Song", it = "Song" }
+kind = "dynasty"
+when = { from = "960 CE", to = "1279 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Silk Road Seattle (University of Washington), Song essay", url = "https://depts.washington.edu/silkroad/exhibit/song/essay.html" }]
+
+[[groups]]
+id = "yuan-dynasty"
+name = { en = "Yuan dynasty", it = "Dinastia Yuan" }
+short = { en = "Yuan", it = "Yuan" }
+kind = "dynasty"
+region = "china"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Yuan”", url = "https://www.treccani.it/enciclopedia/yuan_(Dizionario-di-Storia)/" }, { cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+notes = "Columbia timeline: 1279-1368."
+
+[groups.when]
+from = "1271 CE"
+to = "1368 CE"
+chronology = "secular"
+
+[[groups.when.alternatives]]
+year = "1279 CE"
+chronology = "secular"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }]
+notes = "Start of rule over all China."
+
+[[groups]]
+id = "ming-dynasty"
+name = { en = "Ming dynasty", it = "Dinastia Ming" }
+short = { en = "Ming", it = "Ming" }
+kind = "dynasty"
+when = { from = "1368 CE", to = "1644 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
+
+[[groups]]
+id = "qing-dynasty"
+name = { en = "Qing dynasty", it = "Dinastia Qing" }
+short = { en = "Qing", it = "Qing" }
+kind = "dynasty"
+when = { from = "1644 CE", to = "1912 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
+
+[[groups]]
+id = "republic-of-china"
+name = { en = "Republic of China (mainland)", it = "Repubblica di Cina (continente)" }
+short = { en = "Republic", it = "Repubblica" }
+kind = "nation"
+when = { from = "1912 CE", to = "1949 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Asia for Educators (Columbia University), “Timelines: China”", url = "https://afe.easia.columbia.edu/timelines/china_timeline.htm" }, { cite = "Office of the Historian (US Department of State), “China”", url = "https://history.state.gov/countries/china" }]
+notes = "The band covers the mainland period; the government continues on Taiwan."
+
+[[groups]]
+id = "peoples-republic-of-china"
+name = { en = "People’s Republic of China", it = "Repubblica popolare cinese" }
+short = { en = "PR China", it = "RP cinese" }
+kind = "nation"
+when = { from = "1949 CE", chronology = "secular" }
+region = "china"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Office of the Historian (US Department of State), “China”", url = "https://history.state.gov/countries/china" }, { cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }]

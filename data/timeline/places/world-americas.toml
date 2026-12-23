@@ -1,0 +1,147 @@
+# World history, the Americas: places.
+
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "cahokia"
+name = { en = "Cahokia", it = "Cahokia" }
+region = "north-america"
+lat = 38.65
+lon = -90.06
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Cahokia”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Cahokia" }]
+
+[[places]]
+id = "l-anse-aux-meadows"
+name = { en = "L’Anse aux Meadows", it = "L’Anse aux Meadows" }
+region = "north-america"
+lat = 51.60
+lon = -55.53
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “L'Anse aux Meadows”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=L%27Anse%20aux%20Meadows" }]
+
+[[places]]
+id = "quebec-city"
+name = { en = "Quebec", it = "Québec" }
+region = "north-america"
+lat = 46.81
+lon = -71.21
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Quebec City”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Quebec%20City" }]
+
+[[places]]
+id = "jamestown"
+name = { en = "Jamestown", it = "Jamestown" }
+region = "north-america"
+lat = 37.21
+lon = -76.78
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Jamestown, Virginia”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Jamestown%2C%20Virginia" }]
+
+[[places]]
+id = "new-york-city"
+name = { en = "New York", it = "New York" }
+region = "north-america"
+lat = 40.71
+lon = -74.01
+aliases = ["New Amsterdam", "Nuova Amsterdam"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “New York City”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=New%20York%20City" }]
+
+[[places]]
+id = "philadelphia"
+name = { en = "Philadelphia", it = "Filadelfia" }
+region = "north-america"
+lat = 39.95
+lon = -75.16
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Philadelphia”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Philadelphia" }]
+
+[[places]]
+id = "san-francisco"
+name = { en = "San Francisco", it = "San Francisco" }
+region = "north-america"
+lat = 37.78
+lon = -122.42
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “San Francisco”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=San%20Francisco" }]
+
+[[places]]
+id = "tenochtitlan"
+name = { en = "Tenochtitlan", it = "Tenochtitlan" }
+region = "central-america"
+lat = 19.43
+lon = -99.13
+aliases = ["Mexico City", "Città del Messico"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Tenochtitlan”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tenochtitlan" }]
+
+[[places]]
+id = "teotihuacan"
+name = { en = "Teotihuacan", it = "Teotihuacan" }
+region = "central-america"
+lat = 19.69
+lon = -98.84
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Teotihuacan”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Teotihuacan" }]
+
+[[places]]
+id = "monte-alban"
+name = { en = "Monte Albán", it = "Monte Albán" }
+region = "central-america"
+lat = 17.04
+lon = -96.77
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Monte Albán”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Monte%20Alb%C3%A1n" }]
+
+[[places]]
+id = "chichen-itza"
+name = { en = "Chichén Itzá", it = "Chichén Itzá" }
+region = "central-america"
+lat = 20.68
+lon = -88.57
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Chichen Itza”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Chichen%20Itza" }]
+
+[[places]]
+id = "chavin-de-huantar"
+name = { en = "Chavín de Huántar", it = "Chavín de Huántar" }
+region = "south-america"
+lat = -9.59
+lon = -77.18
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Chavín de Huántar”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Chav%C3%ADn%20de%20Hu%C3%A1ntar" }]
+
+[[places]]
+id = "cusco"
+name = { en = "Cusco", it = "Cuzco" }
+region = "south-america"
+lat = -13.52
+lon = -71.98
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Cusco”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Cusco" }]
+
+[[places]]
+id = "machu-picchu"
+name = { en = "Machu Picchu", it = "Machu Picchu" }
+region = "south-america"
+lat = -13.16
+lon = -72.55
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Machu Picchu”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Machu%20Picchu" }]

@@ -14,6 +14,7 @@ id = "united-kingdom-of-israel"
 name = { en = "United kingdom of Israel", it = "Regno unito d’Israele" }
 short = { en = "United Israel", it = "Israele unito" }
 kind = "kingdom"
+color = "c1"
 when = "1117-997 BCE"
 region = "canaan"
 refs = ["1 Sam 10:1", "1 Ki 12:16-20"]
@@ -22,6 +23,7 @@ refs = ["1 Sam 10:1", "1 Ki 12:16-20"]
 id = "kingdom-of-judah"
 name = { en = "Kingdom of Judah (two tribes)", it = "Regno di Giuda (due tribù)" }
 kind = "kingdom"
+color = "c2"
 when = "997-607 BCE"
 region = "judah"
 place = "jerusalem"
@@ -31,6 +33,7 @@ refs = ["1 Ki 12:21-24", "2 Ki 25:1-21"]
 id = "kingdom-of-israel"
 name = { en = "Kingdom of Israel (ten tribes)", it = "Regno d’Israele (dieci tribù)" }
 kind = "kingdom"
+color = "c3"
 when = "997-740 BCE"
 region = "samaria"
 refs = ["1 Ki 12:20", "2 Ki 17:6"]
@@ -40,19 +43,22 @@ id = "babylonian-empire"
 name = { en = "Babylonian Empire", it = "Impero babilonese" }
 short = { en = "Babylon", it = "Babilonia" }
 kind = "empire"
+color = "c4"
 scope = "world"
 importance = "major"
-when = { to = "539 BCE" }
+when = { from = { year = "c. 645 BCE", alternatives = [{ year = "626 BCE", chronology = "secular", sources = [{ cite = "Livius, Nabopolassar", url = "https://www.livius.org/articles/person/nabopolassar" }] }, { year = "625 BCE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Nabopolassar”", url = "https://www.treccani.it/enciclopedia/nabopolassar_(Dizionario-di-Storia)/" }] }] }, to = "539 BCE" }
 region = "babylonia"
 place = "babylon"
 refs = ["Dan 2:37-38", "Dan 5:30-31"]
-notes = "Start left open until checked; Nebuchadnezzar's accession is in 625 BCE and his first official year is 624 BCE (entry nebuchadnezzar)."
+sources = [{ cite = "it-1 “Babylon” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000530" }, { cite = "Treccani, Dizionario di Storia, “Nabopolassar”", url = "https://www.treccani.it/enciclopedia/nabopolassar_(Dizionario-di-Storia)/" }]
+notes = "Start: Insight has Nabopolassar found a new dynasty in Babylon about 645 BCE, the one that lasted until Belshazzar; it does not say in so many words that the empire began that year, and gives no reason for the year. It fits the publications' 632 BCE for the fall of Nineveh, his 14th year. Treccani has him found the first dynasty of the Neo-Babylonian empire in 625. Nebuchadnezzar's accession is in 625 BCE and his first official year is 624 BCE (entry nebuchadnezzar)."
 
 [[groups]]
 id = "medo-persian-empire"
 name = { en = "Medo-Persian Empire", it = "Impero medo-persiano" }
 short = { en = "Medo-Persia", it = "Medo-Persia" }
 kind = "empire"
+color = "c5"
 scope = "world"
 importance = "major"
 when = { from = "539 BCE", to = "331 BCE" }
@@ -69,33 +75,37 @@ id = "kingdom-of-egypt"
 name = { en = "Egypt (pharaohs)", it = "Egitto (faraoni)" }
 short = { en = "Egypt", it = "Egitto" }
 kind = "kingdom"
+color = "c6"
 scope = "world"
 importance = "major"
 region = "egypt"
 refs = ["1 Ki 14:25", "2 Ki 23:29", "Jer 44:30"]
 confidence = "medium"
 sources = [{ cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }]
-notes = "No dates: Egypt is older than the timeline's start and the Insight article places its loss of independence in 525 BCE (Persian conquest) and 332 BCE (Alexander), after which the Ptolemies ruled. The end is left open on purpose; the pharaohs of the batch are its rulers (periods `of` this id)."
+notes = "No dates: the Insight article gives no year for its start. It has Hamites settle Egypt some time after the Flood (2370-2369 BCE) and a kingdom there when Abraham went down (between 1943 and 1932 BCE), and places its loss of independence in 525 BCE (Persian conquest) and 332 BCE (Alexander), after which the Ptolemies ruled. The end is left open on purpose; the pharaohs of the batch are its rulers (periods `of` this id)."
 
 [[groups]]
 id = "assyrian-empire"
 name = { en = "Assyrian Empire", it = "Impero assiro" }
 short = { en = "Assyria", it = "Assiria" }
 kind = "empire"
+color = "c7"
 scope = "world"
 importance = "major"
+when = { from = { year = "c. 1000 BCE", chronology = "secular", confidence = "low" }, to = { year = "629 BCE", alternatives = [{ year = "632 BCE", notes = "The fall of Nineveh; the same page speaks of an ignominious end of the empire there." }, { year = "610 BCE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Assiria”", url = "https://www.treccani.it/enciclopedia/assiria_(Dizionario-di-Storia)/" }] }] } }
 region = "assyria"
 place = "nineveh"
 refs = ["2 Ki 15:19", "2 Ki 17:6", "Isa 36:1", "Nah 3:18-19"]
 confidence = "medium"
-sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }]
-notes = "Start and end left open. It ends with the fall of Nineveh, which the JW chronology puts in 632 BCE and secular history in 612 BCE (event fall-of-nineveh); the secular reign dates of its late kings (Ashurbanipal to 631) would fall outside a 632 end, so no end is written until the owner chooses. Nineveh was the main capital in the Bible's time, but Sargon II built Dur-Sharrukin and earlier capitals existed, so `place` names the seat of the late empire only."
+sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }, { cite = "Treccani, Dizionario di Storia, “Assiria”", url = "https://www.treccani.it/enciclopedia/assiria_(Dizionario-di-Storia)/" }]
+notes = "Start: the Neo-Assyrian period, which Treccani counts from about 1000 BCE; the older Assyrian kingdoms are not in the band. End: Nineveh fell in 632 BCE (event fall-of-nineveh), and Insight has the empire at an end when the last king and Pharaoh Necho failed to take Haran back, in Nabopolassar's 17th year, 629 BCE. Why the publications hold these years: see fall-of-nineveh. Treccani has the last king until 610. Nineveh was the main capital in the Bible's time, but Sargon II built Dur-Sharrukin and earlier capitals existed, so `place` names the seat of the late empire only."
 
 [[groups]]
 id = "greek-empire"
 name = { en = "Greek (Macedonian) Empire", it = "Impero greco (macedone)" }
 short = { en = "Greece", it = "Grecia" }
 kind = "empire"
+color = "c8"
 scope = "world"
 importance = "major"
 when = "336-301 BCE"
@@ -110,15 +120,16 @@ id = "roman-empire"
 name = { en = "Roman Empire", it = "Impero romano" }
 short = { en = "Rome", it = "Roma" }
 kind = "empire"
+color = "c9"
 scope = "world"
 importance = "major"
-when = { from = "27 BCE" }
+when = "27 BCE - 476 CE"
 region = "italy"
 place = "rome"
 refs = ["Luke 2:1", "Luke 3:1", "Acts 25:11"]
 confidence = "medium"
 sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
-notes = "Start = 27 BCE, when Octavian was proclaimed Augustus and became emperor (it-2 “Rome”). Octavian was sole ruler from 31 BCE; Rome had taken Judea in 63 BCE (event pompey-takes-jerusalem), long before it had emperors. The existing people augustus, tiberius and claudius (06-first-century.toml) carry no `of`; the project manager can add `of = \"roman-empire\"`. End left open (Rome fell in 476 CE per the same article; far beyond the Bible's time)."
+notes = "Start = 27 BCE, when Octavian was proclaimed Augustus and became emperor (it-2 “Rome”). Octavian was sole ruler from 31 BCE; Rome had taken Judea in 63 BCE (event pompey-takes-jerusalem), long before it had emperors. The existing people augustus, tiberius and claudius (06-first-century.toml) carry no `of`; the project manager can add `of = \"roman-empire\"`. End = 476 CE: Rome fell, and Odoacer became its first “barbarian” king (same article). The eastern half went on (group byzantine-empire)."
 
 # ---- Neighbouring nations of the time of the kings (batch gaps-kingdom-01) ----
 # No dates: no source opened dates the beginning or end of these kingdoms, so they have none. They are
@@ -130,6 +141,7 @@ name = { en = "Kingdom of Tyre", it = "Regno di Tiro" }
 short = { en = "Tyre", it = "Tiro" }
 aliases = ["Phoenicia"]
 kind = "kingdom"
+color = "c10"
 region = "phoenicia"
 place = "tyre"
 refs = ["2 Sam 5:11", "1 Ki 5:1", "1 Ki 9:10-14"]
@@ -142,6 +154,7 @@ id = "kingdom-of-aram-damascus"
 name = { en = "Syria of Damascus (Aram)", it = "Siria di Damasco (Aram)" }
 short = { en = "Damascus", it = "Damasco" }
 kind = "kingdom"
+color = "c11"
 region = "aram"
 place = "damascus"
 refs = ["1 Ki 15:18", "1 Ki 20:1", "2 Ki 13:3", "2 Ki 16:9"]
@@ -154,6 +167,7 @@ id = "kingdom-of-moab"
 name = { en = "Kingdom of Moab", it = "Regno di Moab" }
 short = { en = "Moab", it = "Moab" }
 kind = "kingdom"
+color = "c12"
 region = "transjordan"
 refs = ["2 Sam 8:2", "2 Ki 3:4-27"]
 confidence = "medium"
@@ -165,6 +179,7 @@ id = "kingdom-of-edom"
 name = { en = "Kingdom of Edom", it = "Regno di Edom" }
 short = { en = "Edom", it = "Edom" }
 kind = "kingdom"
+color = "c1"
 refs = ["2 Sam 8:13-14", "2 Ki 8:20-22", "2 Ki 16:6"]
 confidence = "medium"
 sources = ["2 Sam 8:14", "2 Ki 8:20"]
@@ -175,6 +190,7 @@ id = "kingdom-of-ammon"
 name = { en = "Kingdom of Ammon", it = "Regno di Ammon" }
 short = { en = "Ammon", it = "Ammon" }
 kind = "kingdom"
+color = "c2"
 region = "transjordan"
 refs = ["2 Sam 10:1-2", "2 Sam 12:26-31"]
 confidence = "medium"
@@ -185,6 +201,7 @@ notes = "A kingdom with its own king (Hanun) in David’s time."
 id = "philistines"
 name = { en = "Philistines", it = "Filistei" }
 kind = "nation"
+color = "c3"
 refs = ["1 Sam 31:1-2", "2 Sam 5:17-25", "2 Sam 8:1"]
 confidence = "medium"
 sources = ["2 Sam 8:1"]

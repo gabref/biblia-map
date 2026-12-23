@@ -1,0 +1,70 @@
+# World history: places in Persia and Central Asia.
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "isfahan"
+name = { en = "Isfahan", it = "Isfahan" }
+region = "persia"
+lat = 32.67
+lon = 51.67
+today = { name = { en = "Isfahan", it = "Isfahan" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Isfahan”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Ctesiphon|Edessa|Isfahan|Tehran|Samarkand|Karakorum|Lhasa|Kabul" }]
+
+[[places]]
+id = "tehran"
+name = { en = "Tehran", it = "Teheran" }
+region = "persia"
+lat = 35.69
+lon = 51.39
+today = { name = { en = "Tehran", it = "Teheran" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Tehran”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Ctesiphon|Edessa|Isfahan|Tehran|Samarkand|Karakorum|Lhasa|Kabul" }]
+
+[[places]]
+id = "samarkand"
+name = { en = "Samarkand", it = "Samarcanda" }
+region = "central-asia"
+lat = 39.65
+lon = 66.98
+today = { name = { en = "Samarkand", it = "Samarcanda" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Samarkand”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Ctesiphon|Edessa|Isfahan|Tehran|Samarkand|Karakorum|Lhasa|Kabul" }]
+
+[[places]]
+id = "karakorum"
+name = { en = "Karakorum", it = "Karakorum" }
+region = "central-asia"
+lat = 47.21
+lon = 102.85
+today = { name = { en = "Ruins in Mongolia", it = "Rovine in Mongolia" }, state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Karakorum”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Ctesiphon|Edessa|Isfahan|Tehran|Samarkand|Karakorum|Lhasa|Kabul" }]
+
+[[places]]
+id = "lhasa"
+name = { en = "Lhasa", it = "Lhasa" }
+region = "central-asia"
+lat = 29.65
+lon = 91.12
+today = { name = { en = "Lhasa", it = "Lhasa" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Lhasa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Ctesiphon|Edessa|Isfahan|Tehran|Samarkand|Karakorum|Lhasa|Kabul" }]
+
+[[places]]
+id = "kabul"
+name = { en = "Kabul", it = "Kabul" }
+region = "central-asia"
+lat = 34.53
+lon = 69.18
+today = { name = { en = "Kabul", it = "Kabul" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kabul”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Ctesiphon|Edessa|Isfahan|Tehran|Samarkand|Karakorum|Lhasa|Kabul" }]

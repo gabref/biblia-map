@@ -338,7 +338,7 @@ pub struct Defaults {
    pub reviewed_by: Option<String>,
    #[serde(default)]
    pub sources: Sources,
-   /// `world` for a file of secular history (`events/world/…`); people, events and groups only.
+   /// `world` for a file of secular history (`events/world/…`); people, events, groups and places only.
    pub scope: Option<Scope>,
 }
 

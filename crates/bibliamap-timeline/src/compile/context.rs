@@ -230,11 +230,11 @@ impl<'a> Context<'a> {
       let groups = entries!(self.parsed, groups)
          .filter(|(g, _)| self.has(g.id.get_ref()))
          .map(|(g, _)| {
-            (
-               g.id.get_ref().as_str(),
-               g.parent.as_deref().filter(|id| self.has(id)),
-               g.color.as_deref(),
-            )
+            let parent = g.parent.as_deref().filter(|id| self.has(id));
+            // With no colour of its own and no parent, its land's: its bands match the land's lane.
+            let land = (g.region.0.first().filter(|_| parent.is_none()))
+               .map(|id| PALETTE[self.region_color(self.top_region(id)) as usize]);
+            (g.id.get_ref().as_str(), parent, g.color.as_deref().or(land))
          });
       let group_colors = colors(groups.collect(), false);
       self.colors.extend(group_colors);
@@ -711,6 +711,79 @@ groups = [
       });
       with_ctx(&files, Set::Checked, |ctx| {
          assert_eq!(ctx.group_color("child"), PaletteKey::C2)
+      });
+   }
+
+   #[test]
+   fn group_without_a_colour_takes_its_lands() {
+      let regions = r#"
+regions = [{id="asia", name="Asia", color="c11"}, {id="china", name="China", parent="asia"}]
+"#;
+      let groups = r#"
+groups = [
+ {id="han", name="Han", region="china"}, {id="own", name="Own", region="china", color="c2"},
+ {id="child", name="Child", region="china", parent="own"}, {id="nowhere", name="Nowhere"}
+]
+"#;
+      let files = [
+         ("regions/r.toml", FileKind::Regions, regions),
+         ("groups/g.toml", FileKind::Groups, groups),
+      ];
+      with_ctx(&files, Set::All, |ctx| {
+         use PaletteKey::*;
+         assert_eq!(
+            ["han", "own", "child", "nowhere"].map(|id| ctx.group_color(id)),
+            [C11, C2, C2, C1]
+         );
+      });
+   }
+
+   #[test]
+   fn a_place_of_world_history_knows_the_years_told_of_it() {
+      let place = |id: &str, more: &str| format!("{{id='{id}', name='{id}', region='asia'{more}}}");
+      let world = format!(
+         "defaults={{scope='world'}}\nplaces=[{}, {}, {}, {}]",
+         place("capital", ""),
+         place("seat", ""),
+         place("dated", ", when='600-500 BCE'"),
+         place("unused", "")
+      );
+      let bible = format!("places=[{}]", place("babel", ""));
+      let files = [
+         (
+            "regions/r.toml",
+            FileKind::Regions,
+            "regions=[{id='asia', name='Asia'}]",
+         ),
+         ("places/world.toml", FileKind::Places, world.as_str()),
+         ("places/bible.toml", FileKind::Places, bible.as_str()),
+         (
+            "groups/g.toml",
+            FileKind::Groups,
+            "groups=[{id='open', name='Open', place='seat', when={from='50 CE'}}]",
+         ),
+         (
+            "events/e.toml",
+            FileKind::Events,
+            "events=[{id='built', title='Built', when='300 BCE', place=['capital', 'babel', 'dated']},\
+             {id='war', title='War', when='221-210 BCE', place=['capital', 'seat']}]",
+         ),
+      ];
+      with_ctx(&files, Set::All, |ctx| {
+         let known: Vec<_> = super::super::core::places(ctx)
+            .into_iter()
+            .map(|place| (place.id, place.known))
+            .collect();
+         assert_eq!(
+            known,
+            [
+               ("capital".to_owned(), Some([Some(-299), Some(-209)])),
+               ("seat".to_owned(), Some([Some(-220), None])),
+               ("dated".to_owned(), None),
+               ("unused".to_owned(), None),
+               ("babel".to_owned(), None),
+            ]
+         );
       });
    }
 

@@ -1,0 +1,526 @@
+# World history, ancient Europe: Greece, Rome, Carthage and the peoples of Europe, 2200 BCE to 476 CE.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "minoan-palaces-built"
+title = { en = "The first palaces rise on Crete", it = "A Creta sorgono i primi palazzi" }
+when = { year = "c. 1900 BCE", chronology = "secular" }
+place = "knossos"
+groups = ["minoan-civilization"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Alle origini della civiltà greca: minoici e micenei”", url = "https://www.treccani.it/enciclopedia/alle-origini-della-civilta-greca-minoici-e-micenei_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Livius, “Crete”", url = "https://www.livius.org/articles/place/crete/" }]
+notes = "Treccani: first palaces at Knossos, Phaistos and Mallia about 1900 BCE. Livius gives old palaces c. 1900-1750 and warns of a wide margin."
+
+[[events]]
+id = "thera-volcano-erupts"
+title = { en = "The volcano of Thera (Santorini) erupts", it = "Erutta il vulcano di Thera (Santorini)" }
+when = { between = ["1630 BCE", "1550 BCE"], chronology = "secular" }
+region = "greece"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Livius, “Crete”", url = "https://www.livius.org/articles/place/crete/" }, { cite = "Treccani, “Alle origini della civiltà greca: minoici e micenei”", url = "https://www.treccani.it/enciclopedia/alle-origini-della-civilta-greca-minoici-e-micenei_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "Livius gives the window 1630-1550 BCE. Treccani places it in the new-palace period without a year and says it did not directly cause the Cretan destructions."
+
+[[events]]
+id = "trojan-war-traditional"
+title = { en = "Fall of Troy (traditional date)", it = "Caduta di Troia (data tradizionale)" }
+when = { year = "1184 BCE", chronology = "secular" }
+place = "troy"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Eratostene”", url = "https://www.treccani.it/enciclopedia/eratostene_(Enciclopedia-Italiana)/" }, { cite = "Livius, “Olympiad”", url = "https://www.livius.org/articles/concept/olympiad/" }, { cite = "Livius, “Troy”", url = "https://www.livius.org/articles/place/troy/" }]
+notes = "Traditional date: Eratosthenes’ 1184/1183 BCE, a reckoning made about a thousand years later. Treccani “Troia” puts the burnt layer VII in the first half of the 13th century; Livius puts VIIa about 1300-1200."
+
+[[events]]
+id = "first-olympic-games"
+title = { en = "First Olympic Games", it = "Primi giochi olimpici" }
+when = { year = "776 BCE" }
+place = "olympia"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "it-1 “Greece, Greeks”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001765" }, { cite = "Livius, “Olympiad”", url = "https://www.livius.org/articles/concept/olympiad/" }]
+notes = "Traditional date, the starting point of the count by Olympiads."
+
+[[events]]
+id = "greeks-settle-italy-and-sicily"
+title = { en = "Greeks found colonies in southern Italy and Sicily", it = "I greci fondano colonie in Italia meridionale e Sicilia" }
+when = { between = ["760 BCE", "733 BCE"], chronology = "secular" }
+region = ["italy", "sicily"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “I caratteri generali della colonizzazione greca in Occidente”", url = "https://www.treccani.it/enciclopedia/i-caratteri-generali-della-colonizzazione-greca-in-occidente_(Il-Mondo-dell'Archeologia)/" }]
+notes = "Treccani: Pithecusa about 760, Cumae about 750, Naxos 734, Syracuse 734/3 BCE. The window covers these first foundations; later ones followed."
+
+[[events]]
+id = "homeric-poems-composed"
+title = { en = "The Iliad and the Odyssey take shape", it = "Prendono forma l’Iliade e l’Odissea" }
+when = { between = ["800 BCE", "600 BCE"], chronology = "secular" }
+region = "greece"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Omero”", url = "https://www.treccani.it/enciclopedia/omero/" }]
+notes = "Treccani: final phase of the Iliad in the 8th century BCE, the Odyssey’s poet probably about a century later, so the window runs to 600. Herodotus put Homer in the 9th century. Authorship and date are debated."
+
+[[events]]
+id = "solon-reforms-athens"
+title = { en = "Solon gives Athens new laws", it = "Solone dà nuove leggi ad Atene" }
+when = { year = "594 BCE", chronology = "secular" }
+place = "athens"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Solone”", url = "https://www.treccani.it/enciclopedia/solone/" }]
+notes = "Archonship 594-593 BCE."
+
+[[events]]
+id = "cleisthenes-reforms-athens"
+title = { en = "Cleisthenes’ reforms open Athenian democracy", it = "Le riforme di Clistene avviano la democrazia ad Atene" }
+when = { year = "508 BCE", chronology = "secular" }
+place = "athens"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Clistene”", url = "https://www.treccani.it/enciclopedia/clistene/" }]
+notes = "Treccani: the reform of 508 BCE."
+
+[[events]]
+id = "battle-of-marathon"
+title = { en = "Athens defeats the Persians at Marathon", it = "Atene sconfigge i persiani a Maratona" }
+when = { year = "490 BCE" }
+place = "marathon"
+groups = ["medo-persian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-1 “Greece, Greeks”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001765" }]
+notes = "Insight and the usual secular date agree."
+
+[[events]]
+id = "battle-of-salamis"
+title = { en = "Greek fleet defeats Persia at Salamis", it = "La flotta greca sconfigge i persiani a Salamina" }
+when = { year = "480 BCE" }
+place = "salamis-island"
+groups = ["medo-persian-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-1 “Greece, Greeks”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001765" }, { cite = "Livius, “Salamis (480 BCE)”", url = "https://www.livius.org/articles/battle/salamis-480-bce/" }]
+notes = "Insight tells of the sea victory in the campaign begun in 480 BCE; Livius dates the battle itself to 480. This is Salamis near Athens, not the Salamis of Cyprus."
+
+[[events]]
+id = "parthenon-built"
+title = { en = "The Parthenon is built in Athens", it = "Ad Atene si costruisce il Partenone" }
+when = { from = "447 BCE", to = "432 BCE", chronology = "secular" }
+place = "athens"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Il sogno di Pericle, l’Atene di Fidia”", url = "https://www.treccani.it/enciclopedia/il-sogno-di-pericle-l-atene-di-fidia_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "Built 447-432; other Treccani entries say the main work was done by 438."
+
+[[events]]
+id = "peloponnesian-war"
+title = { en = "Peloponnesian War between Athens and Sparta", it = "Guerra del Peloponneso tra Atene e Sparta" }
+when = { from = "431 BCE", to = "404 BCE" }
+region = "greece"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-1 “Greece, Greeks”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001765" }]
+notes = "Insight: Athens fought Sparta’s league 431-404 BCE."
+
+[[events]]
+id = "death-of-socrates"
+title = { en = "Socrates is put to death in Athens", it = "Ad Atene Socrate è messo a morte" }
+when = { year = "399 BCE", chronology = "secular" }
+place = "athens"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Stanford Encyclopedia of Philosophy, “Socrates”", url = "https://plato.stanford.edu/entries/socrates/" }]
+
+[[events]]
+id = "plato-founds-academy"
+title = { en = "Plato founds the Academy", it = "Platone fonda l’Accademia" }
+when = { year = "387 BCE", chronology = "secular" }
+place = "athens"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Platone”", url = "https://www.treccani.it/enciclopedia/platone/" }]
+notes = "Treccani gives 387 BCE."
+
+[[events]]
+id = "battle-of-chaeronea"
+title = { en = "Philip II of Macedon wins at Chaeronea", it = "Filippo II di Macedonia vince a Cheronea" }
+when = { year = "338 BCE" }
+region = "greece"
+groups = ["kingdom-of-macedonia"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-1 “Greece, Greeks”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001765" }, { cite = "Treccani, “Cheronea”", url = "https://www.treccani.it/enciclopedia/cheronea/" }]
+notes = "Insight dates Philip’s conquest of Greece to 338 BCE without naming the battle; Treccani dates the battle of Chaeronea to 338."
+
+[[events]]
+id = "rome-founded"
+title = { en = "Founding of Rome (traditional date)", it = "Fondazione di Roma (data tradizionale)" }
+when = { year = "753 BCE" }
+place = "rome"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }, { cite = "Treccani, “Roma”", url = "https://www.treccani.it/enciclopedia/roma/" }]
+notes = "Traditional date; Treccani gives 754 or 753, and both sources say the site was settled earlier."
+
+[[events]]
+id = "roman-republic-founded"
+title = { en = "Rome becomes a republic", it = "Roma diventa una repubblica" }
+when = { year = "509 BCE", chronology = "secular" }
+place = "rome"
+groups = ["roman-republic"]
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Treccani, “Roma”", url = "https://www.treccani.it/enciclopedia/roma/" }]
+notes = "Traditional date of the expulsion of the last king."
+
+[[events]]
+id = "gauls-sack-rome"
+title = { en = "Gauls sack Rome", it = "I galli saccheggiano Roma" }
+when = { year = "c. 390 BCE", chronology = "secular" }
+place = "rome"
+groups = ["roman-republic"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Roma”", url = "https://www.treccani.it/enciclopedia/roma/" }, { cite = "Treccani, Dizionario di Storia, “Celtiche, popolazioni”", url = "https://www.treccani.it/enciclopedia/popolazioni-celtiche_(Dizionario-di-Storia)/" }]
+notes = "Both Treccani pages give 390 BCE (one passage “about 390”)."
+
+[[events]]
+id = "first-punic-war"
+title = { en = "First war between Rome and Carthage", it = "Prima guerra tra Roma e Cartagine" }
+when = { from = "264 BCE", to = "241 BCE" }
+region = ["sicily", "africa"]
+groups = ["roman-republic", "carthage-state"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 November 2001, “Carthage: The City That Nearly Toppled Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001806" }, { cite = "Livius, “Carthage”", url = "https://www.livius.org/articles/place/carthage/" }]
+notes = "First Punic War; Carthage gives up Sicily."
+
+[[events]]
+id = "hannibal-invades-italy"
+title = { en = "Hannibal crosses the Alps and invades Italy", it = "Annibale valica le Alpi e invade l’Italia" }
+when = { year = "218 BCE" }
+region = ["italy", "africa"]
+groups = ["roman-republic", "carthage-state"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 November 2001, “Carthage: The City That Nearly Toppled Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001806" }]
+notes = "Start of the Second Punic War. Cannae followed in 216 (same article)."
+
+[[events]]
+id = "battle-of-zama"
+title = { en = "Rome defeats Hannibal at Zama", it = "Roma sconfigge Annibale a Zama" }
+when = { year = "202 BCE" }
+region = "africa"
+groups = ["roman-republic", "carthage-state"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 November 2001, “Carthage: The City That Nearly Toppled Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001806" }]
+notes = "Decides the Second Punic War."
+
+[[events]]
+id = "rome-destroys-carthage-and-corinth"
+title = { en = "Rome destroys Carthage and Corinth", it = "Roma distrugge Cartagine e Corinto" }
+when = { year = "146 BCE" }
+region = ["africa", "greece"]
+groups = ["roman-republic", "carthage-state"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 November 2001, “Carthage: The City That Nearly Toppled Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001806" }, { cite = "it-1 “Greece, Greeks”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001765" }, { cite = "Livius, “Carthage”", url = "https://www.livius.org/articles/place/carthage/" }]
+notes = "Both in 146 BCE: Carthage (Awake!, Livius) and Corinth (Insight “Greece”)."
+
+[[events]]
+id = "spartacus-revolt"
+title = { en = "Spartacus leads a slave revolt", it = "Spartaco guida una rivolta di schiavi" }
+when = { from = "73 BCE", to = "71 BCE", chronology = "secular" }
+region = "italy"
+groups = ["roman-republic"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Spartaco”", url = "https://www.treccani.it/enciclopedia/spartaco/" }]
+
+[[events]]
+id = "caesar-conquers-gaul"
+title = { en = "Julius Caesar conquers Gaul", it = "Giulio Cesare conquista la Gallia" }
+when = { from = "58 BCE", to = "52 BCE", chronology = "secular" }
+region = "western-europe"
+groups = ["roman-republic"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Gaio Giulio Cesare”", url = "https://www.treccani.it/enciclopedia/gaio-giulio-cesare/" }]
+notes = "Treccani: the war years 58-52 BCE (the revolt of Vercingetorix ends in 52)."
+
+[[events]]
+id = "caesar-crosses-rubicon"
+title = { en = "Caesar crosses the Rubicon; civil war begins", it = "Cesare passa il Rubicone: è guerra civile" }
+when = { year = "49 BCE", chronology = "secular" }
+region = "italy"
+groups = ["roman-republic"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Gaio Giulio Cesare”", url = "https://www.treccani.it/enciclopedia/gaio-giulio-cesare/" }]
+notes = "January 49 BCE."
+
+[[events]]
+id = "julius-caesar-killed"
+title = { en = "Julius Caesar is assassinated", it = "Giulio Cesare viene assassinato" }
+when = { year = "44 BCE" }
+place = "rome"
+groups = ["roman-republic"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }, { cite = "Treccani, “Gaio Giulio Cesare”", url = "https://www.treccani.it/enciclopedia/gaio-giulio-cesare/" }]
+notes = "Ides of March."
+
+[[events]]
+id = "battle-of-actium"
+title = { en = "Octavian defeats Antony and Cleopatra at Actium", it = "Ottaviano batte Antonio e Cleopatra ad Azio" }
+when = { year = "31 BCE", chronology = "secular" }
+region = "greece"
+groups = ["roman-republic"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Augusto”", url = "https://www.treccani.it/enciclopedia/gaio-giulio-cesare-ottaviano-augusto_(Enciclopedia-Italiana)/" }, { cite = "Treccani, “Roma”", url = "https://www.treccani.it/enciclopedia/roma/" }]
+notes = "2 September 31 BCE."
+
+[[events]]
+id = "battle-of-teutoburg-forest"
+title = { en = "Germans destroy three legions at Teutoburg", it = "A Teutoburgo i germani annientano tre legioni" }
+when = { year = "9 CE", chronology = "secular" }
+region = "central-europe"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Augusto”", url = "https://www.treccani.it/enciclopedia/gaio-giulio-cesare-ottaviano-augusto_(Enciclopedia-Italiana)/" }]
+notes = "Arminius against Varus."
+
+[[events]]
+id = "romans-invade-britain"
+title = { en = "The Romans begin to conquer Britain", it = "I romani iniziano la conquista della Britannia" }
+when = { year = "43 CE", chronology = "secular" }
+region = "western-europe"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Britannia”", url = "https://www.treccani.it/enciclopedia/britannia/" }, { cite = "Livius, “Legio XX Valeria Victrix”", url = "https://www.livius.org/articles/legion/legio-xx-valeria-victrix" }]
+notes = "Under Claudius. Caesar’s landings of 55-54 BCE were not a conquest."
+
+[[events]]
+id = "great-fire-of-rome"
+title = { en = "Fire of Rome; Nero persecutes the Christians", it = "Incendio di Roma; Nerone perseguita i cristiani" }
+when = { year = "64 CE" }
+place = "rome"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }, { cite = "Livius, “Tacitus on the Christians”", url = "https://www.livius.org/sources/content/tacitus/tacitus-on-the-christians" }]
+notes = "Livius: fire 19-27 July, the persecution probably the same summer. Insight dates the fire to 64."
+
+[[events]]
+id = "vesuvius-buries-pompeii"
+title = { en = "Vesuvius erupts and buries Pompeii", it = "Il Vesuvio erutta e seppellisce Pompei" }
+when = { year = "79 CE", chronology = "secular" }
+place = "pompeii"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Pompei”", url = "https://www.treccani.it/enciclopedia/pompei/" }]
+
+[[events]]
+id = "colosseum-inaugurated"
+title = { en = "The Colosseum is inaugurated", it = "Si inaugura il Colosseo" }
+when = { year = "80 CE", chronology = "secular" }
+place = "rome"
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Colosseo”", url = "https://www.treccani.it/enciclopedia/colosseo/" }]
+notes = "Inaugurated by Titus."
+
+[[events]]
+id = "trajan-empire-greatest-extent"
+title = { en = "Under Trajan the empire is at its largest", it = "Con Traiano l’impero raggiunge la massima estensione" }
+when = { from = "98 CE", to = "117 CE" }
+region = "italy"
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }, { cite = "Treccani, “Marco Ulpio Traiano”", url = "https://www.treccani.it/enciclopedia/marco-ulpio-traiano/" }]
+notes = "The window is Trajan’s reign; Insight says the empire reached its greatest extent under him, without a year."
+
+[[events]]
+id = "hadrians-wall-built"
+title = { en = "Hadrian’s Wall is built in Britain", it = "In Britannia si costruisce il Vallo di Adriano" }
+when = { from = "122 CE", to = "125 CE", chronology = "secular" }
+region = "western-europe"
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Livius, “Legio XX Valeria Victrix”", url = "https://www.livius.org/articles/legion/legio-xx-valeria-victrix" }, { cite = "Treccani, “Britannia”", url = "https://www.treccani.it/enciclopedia/britannia/" }]
+notes = "Livius gives c. 122-125 for the legion’s work on the wall."
+
+[[events]]
+id = "antonine-plague"
+title = { en = "A great plague spreads through the Roman Empire", it = "Una grande pestilenza si diffonde nell’impero romano" }
+when = { year = "c. 165 CE", chronology = "secular" }
+region = "italy"
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “L’età degli Antonini, ovvero della scoperta dell’interiorità”", url = "https://www.treccani.it/enciclopedia/l-eta-degli-antonini-ovvero-della-scoperta-dell-interiorita_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }]
+notes = "The essay ties the outbreak to the army’s return after the sack of Seleucia in 165. Other Treccani entries say it began in 167. It returned for years."
+
+[[events]]
+id = "roman-citizenship-for-all"
+title = { en = "Rome grants citizenship to the empire’s free inhabitants", it = "Roma dà la cittadinanza agli abitanti liberi dell’impero" }
+when = { year = "212 CE", chronology = "secular" }
+place = "rome"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Dizionario di Storia, “Antoniniana, Constitutio”", url = "https://www.treccani.it/enciclopedia/constitutio-antoniniana_(Dizionario-di-Storia)/" }]
+notes = "Constitutio Antoniniana of Caracalla; a few groups were excluded."
+
+[[events]]
+id = "diocletian-persecutes-christians"
+title = { en = "Diocletian’s persecution of Christians begins", it = "Inizia la persecuzione di Diocleziano contro i cristiani" }
+when = { year = "303 CE" }
+region = "asia-minor"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Watchtower Online Library, “Diocletian Tried to Destroy Christianity”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1957842" }, { cite = "Treccani, Enciclopedia Italiana, “Diocleziano”", url = "https://www.treccani.it/enciclopedia/gaio-aurelio-valerio-diocleziano_(Enciclopedia-Italiana)/" }]
+notes = "First edict 23 February 303 (other accounts 24), issued at Nicomedia, hence Asia Minor."
+
+[[events]]
+id = "edict-of-milan"
+title = { en = "Edict of Milan: Christians are free to worship", it = "Editto di Milano: libertà di culto ai cristiani" }
+when = { year = "313 CE" }
+place = "milan"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 January 1999, “Religious Freedom—Blessing or Curse?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101999002" }, { cite = "Treccani, “Il 313: Costantino e i cristiani”", url = "https://www.treccani.it/enciclopedia/il-313-costantino-e-i-cristiani_(Enciclopedia-Costantiniana)/" }]
+notes = "The surviving text is a letter of Licinius; some historians doubt there was an edict in the strict sense."
+
+[[events]]
+id = "council-of-nicaea"
+title = { en = "Council of Nicaea", it = "Concilio di Nicea" }
+when = { year = "325 CE" }
+place = "nicaea"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Watchtower Online Library, “Are Religious Councils Approved by God?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1986366" }, { cite = "Treccani, Enciclopedia Italiana, “Costantino I imperatore”", url = "https://www.treccani.it/enciclopedia/costantino-i-imperatore-detto-il-grande_(Enciclopedia-Italiana)/" }]
+
+[[events]]
+id = "constantinople-inaugurated"
+title = { en = "Constantine inaugurates Constantinople", it = "Costantino inaugura Costantinopoli" }
+when = { year = "330 CE", chronology = "secular" }
+place = "constantinople"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Costantino I imperatore”", url = "https://www.treccani.it/enciclopedia/costantino-i-imperatore-detto-il-grande_(Enciclopedia-Italiana)/" }]
+notes = "Solemn inauguration 11 May 330; first stone 326."
+
+[[events]]
+id = "battle-of-adrianople"
+title = { en = "Goths defeat and kill the emperor Valens", it = "I goti sconfiggono e uccidono l’imperatore Valente" }
+when = { year = "378 CE", chronology = "secular" }
+place = "adrianople"
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Visigoti”", url = "https://www.treccani.it/enciclopedia/visigoti/" }]
+notes = "Battle of Adrianople."
+
+[[events]]
+id = "nicene-christianity-state-religion"
+title = { en = "Theodosius makes Nicene Christianity official", it = "Teodosio rende ufficiale il cristianesimo niceno" }
+when = { year = "380 CE", chronology = "secular" }
+place = "thessalonica"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Teodosio I il Grande”", url = "https://www.treccani.it/enciclopedia/teodosio-i-il-grande-imperatore_(Enciclopedia-Italiana)/" }]
+notes = "Edict of Thessalonica, 27 or 28 February 380 (Treccani entries differ on the day). Laws of 391-392 then banned pagan worship."
+
+[[events]]
+id = "last-ancient-olympics"
+title = { en = "End of the ancient Olympic Games", it = "Fine dei giochi olimpici antichi" }
+when = { year = "393 CE", chronology = "secular" }
+place = "olympia"
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Treccani, Enciclopedia dello Sport, “Olimpiadi antiche”", url = "https://www.treccani.it/enciclopedia/olimpiadi-antiche_(Enciclopedia-dello-Sport)/" }]
+notes = "Treccani gives 393 as the conventional date of the end; the same entry says the last recorded edition was in 369."
+
+[[events]]
+id = "roman-empire-divided"
+title = { en = "East and West pass to separate emperors", it = "Oriente e Occidente passano a due imperatori" }
+when = { year = "395 CE", chronology = "secular" }
+region = ["italy", "asia-minor"]
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Teodosio I il Grande”", url = "https://www.treccani.it/enciclopedia/teodosio-i-il-grande-imperatore_(Enciclopedia-Italiana)/" }]
+notes = "On the death of Theodosius: Honorius in the West, Arcadius in the East."
+
+[[events]]
+id = "jerome-completes-vulgate"
+title = { en = "Jerome completes the Latin Vulgate", it = "Girolamo completa la Vulgata latina" }
+when = { year = "c. 405 CE" }
+place = "bethlehem"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Watchtower Online Library, “Jerome—A Controversial Pioneer in Bible Translation”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1999007" }]
+notes = "The article says completed by 405, written here as about 405; Jerome lived in Bethlehem from 386."
+
+[[events]]
+id = "alaric-sacks-rome"
+title = { en = "Alaric’s Visigoths sack Rome", it = "I visigoti di Alarico saccheggiano Roma" }
+when = { year = "410 CE", chronology = "secular" }
+place = "rome"
+groups = ["roman-empire"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Treccani, “Visigoti”", url = "https://www.treccani.it/enciclopedia/visigoti/" }]
+
+[[events]]
+id = "vandals-cross-to-africa"
+title = { en = "The Vandals cross into Africa; Carthage falls in 439", it = "I vandali passano in Africa; Cartagine cade nel 439" }
+when = { from = "429 CE", to = "439 CE", chronology = "secular" }
+region = "africa"
+groups = ["vandal-kingdom"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Vandali”", url = "https://www.treccani.it/enciclopedia/vandali/" }, { cite = "Treccani, Dizionario di Storia, “Vandali”", url = "https://www.treccani.it/enciclopedia/vandali_(Dizionario-di-Storia)/" }, { cite = "Awake!, 8 November 2001, “Carthage: The City That Nearly Toppled Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102001806" }]
+notes = "429 crossing, 439 capture of Carthage."
+
+[[events]]
+id = "attila-invades-the-west"
+title = { en = "Attila the Hun invades Gaul and Italy", it = "Attila, re degli unni, invade la Gallia e l’Italia" }
+when = { from = "451 CE", to = "452 CE", chronology = "secular" }
+region = ["western-europe", "italy"]
+groups = ["roman-empire"]
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Attila”", url = "https://www.treccani.it/enciclopedia/attila/" }]
+notes = "451 Catalaunian Plains, 452 Italy; he dies in 453."
+
+[[events]]
+id = "last-western-roman-emperor"
+title = { en = "The last emperor in the West is deposed", it = "Deposto l’ultimo imperatore d’Occidente" }
+when = { year = "476 CE" }
+region = "italy"
+groups = ["roman-empire"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }, { cite = "Treccani, “Romolo Augustolo”", url = "https://www.treccani.it/enciclopedia/romolo-augustolo/" }]
+notes = "Romulus Augustulus deposed by Odoacer. The eastern empire continued."

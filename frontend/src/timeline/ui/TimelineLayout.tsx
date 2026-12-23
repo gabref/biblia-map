@@ -2,15 +2,32 @@ import { ArrowRight, Info } from 'lucide-react';
 import { useId, useMemo, useRef, useState } from 'react';
 import { PageHeader } from '../../components/PageHeader';
 import { IconButton } from '../../components/ui/Button';
-import { useT } from '../../i18n';
+import { useLocale, useT } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
-import { researchHref, useRoute } from '../../routing/routes';
+import { researchHref, timelineHref, useRoute, type RouteParams } from '../../routing/routes';
 import type { SetId } from '../contract';
+import { formatRange } from '../format/dates';
+import { shownWindow } from '../scale/windows';
+import { formatWindow, parseWindow, useViewParam } from '../urlState';
 import type { TimelineViewId } from '../views';
 import { ManifestSetSwitch } from './SetSwitch';
 import { TimelineFiltersContext, useTimelineNarrow } from './TimelineFilters';
 import { TimelineViewSwitcher } from './TimelineViewSwitcher';
 import './timeline.css';
+
+/** The period kept from Regions when this view cannot draw it alone: only Regions goes on after the Bible's time. */
+function PeriodElsewhere({ params }: { params: RouteParams }): React.ReactElement | null {
+   const t = useT(), locale = useLocale(), period = parseWindow(useViewParam('win'));
+   const now = period && !shownWindow(period) ? formatWindow(period) : null;
+   // The line keeps its room once drawn: choosing another period must not move the chart under the finger.
+   const [ win, setWin ] = useState(now);
+   if (now && now !== win) setWin(now);
+   if (!win) return null;
+   // The link names the period itself: the view may show other years by now (an era of the spiral, a year of the map).
+   return <p role="status" style={now ? undefined : { visibility: 'hidden' }}>
+      {t('timeline.period.elsewhere', { range: formatRange(...parseWindow(win)!, locale) })}{' '}
+      <AppLink href={timelineHref('regions', params, [ [ 'win', win ] ])}>{t('timeline.view.regions.title')}</AppLink></p>;
+}
 
 /**
  * Frame of every timeline page. From 900px: header with the description, set switch, children.
@@ -50,6 +67,7 @@ export function TimelineLayout({ view, title, description, about, actions, child
             <ManifestSetSwitch set={set} />
             <TimelineViewSwitcher params={params} active={view} />
          </>}
+         {view !== 'regions' && view !== 'genealogy' && view !== 'research' && <PeriodElsewhere params={params} />}
          {children}
          {narrow && view !== 'research' && <AppLink className="tl-research-link" href={researchHref(undefined, params)}>
             {t('timeline.layout.researchLink')}<ArrowRight size={16} aria-hidden="true" />

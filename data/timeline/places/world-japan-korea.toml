@@ -1,0 +1,79 @@
+# Places of Japan and Korea (research batch japan-korea).
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "nara"
+name = { en = "Nara", it = "Nara" }
+aliases = ["Heijo-kyo"]
+region = "japan"
+lat = 34.68
+lon = 135.81
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Nara (city)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nara%20(city)%7CKyoto%7CKamakura%7CTokyo%7CHiroshima%7CNagasaki%7CSeoul%7CKaesong" }]
+
+[[places]]
+id = "kyoto"
+name = { en = "Kyoto", it = "Kyoto" }
+aliases = ["Heian-kyo"]
+region = "japan"
+lat = 35.01
+lon = 135.77
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kyoto”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nara%20(city)%7CKyoto%7CKamakura%7CTokyo%7CHiroshima%7CNagasaki%7CSeoul%7CKaesong" }]
+
+[[places]]
+id = "kamakura"
+name = { en = "Kamakura", it = "Kamakura" }
+region = "japan"
+lat = 35.32
+lon = 139.55
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kamakura”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nara%20(city)%7CKyoto%7CKamakura%7CTokyo%7CHiroshima%7CNagasaki%7CSeoul%7CKaesong" }]
+
+[[places]]
+id = "tokyo"
+name = { en = "Tokyo", it = "Tokyo" }
+aliases = ["Edo"]
+region = "japan"
+lat = 35.69
+lon = 139.69
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Tokyo”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nara%20(city)%7CKyoto%7CKamakura%7CTokyo%7CHiroshima%7CNagasaki%7CSeoul%7CKaesong" }]
+
+[[places]]
+id = "hiroshima"
+name = { en = "Hiroshima", it = "Hiroshima" }
+region = "japan"
+lat = 34.39
+lon = 132.45
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Hiroshima”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nara%20(city)%7CKyoto%7CKamakura%7CTokyo%7CHiroshima%7CNagasaki%7CSeoul%7CKaesong" }]
+
+[[places]]
+id = "seoul"
+name = { en = "Seoul", it = "Seul" }
+aliases = ["Hanyang"]
+region = "korea"
+lat = 37.56
+lon = 126.99
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Seoul”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nara%20(city)%7CKyoto%7CKamakura%7CTokyo%7CHiroshima%7CNagasaki%7CSeoul%7CKaesong" }]
+
+[[places]]
+id = "kaesong"
+name = { en = "Kaesong", it = "Kaesong" }
+aliases = ["Gaegyeong", "Songak"]
+region = "korea"
+lat = 37.97
+lon = 126.55
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kaesong”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Nara%20(city)%7CKyoto%7CKamakura%7CTokyo%7CHiroshima%7CNagasaki%7CSeoul%7CKaesong" }]

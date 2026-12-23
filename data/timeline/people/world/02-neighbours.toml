@@ -43,7 +43,7 @@ notes = "Derived reign: first attested when David had taken Jerusalem and built 
 
 [[people]]
 id = "queen-of-sheba"
-name = { en = "Queen of Sheba", it = "Regina di Seba" }
+name = { en = "Queen of Sheba", it = "Regina di Saba" }
 sex = "female"
 roles = ["ruler"]
 refs = ["1 Ki 10:1-13", "2 Chr 9:1-12", "Matt 12:42"]

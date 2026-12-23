@@ -441,6 +441,10 @@ export function routeHref(route: AppRoute, params?: RouteParams): string {
    }
 }
 
+let completeLink: ((target: URL) => string | null) | undefined;
+/** The timeline completes the links that are followed with the period on screen (src/timeline/period.ts). */
+export function onLink(complete: (target: URL) => string | null): void { completeLink = complete; }
+
 /**
  * Client-side navigation: `pushState` (or `replaceState` with `replace: true`), then
  * dispatches `NAVIGATE_EVENT` on `window` so `useRoute()` subscribers re-render.
@@ -461,6 +465,7 @@ export function navigate(href: string, opts?: { replace?: boolean }): void {
    if (replace) {
       window.history.replaceState(window.history.state, '', href);
    } else {
+      href = completeLink?.(target) ?? href;
       window.history.pushState({}, '', href);
    }
 

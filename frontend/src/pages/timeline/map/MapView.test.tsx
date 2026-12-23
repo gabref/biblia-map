@@ -40,6 +40,43 @@ it('moves the URL year with the step buttons, keyboard and wheel', async () => {
    expect(wheel.defaultPrevented).toBe(true);
    expect(Number(new URLSearchParams(location.search).get('year'))).toBeGreaterThan(-645);
 });
+it('opens in the middle of the period kept from another view and marks it on the time bar while the year is in it', async () => {
+   renderView('?win=-700..-500');
+   const band = () => document.querySelector('[data-period]');
+   const slider = await screen.findByRole('slider', { name: 'Year', value: { now: -600 } });
+   expect(band()).toHaveTextContent('Period: 701–501 B.C.E.');
+   await act(async () => { fireEvent.keyDown(slider, { key: 'PageUp' }); });
+   expect(location.search).toContain('win=-700..-500');
+   expect(band()).not.toBeNull();
+   cleanup();
+   renderView('?win=-700..-500&year=-300');
+   await screen.findByRole('slider', { name: 'Year', value: { now: -300 } });
+   expect(band()).toBeNull();
+});
+it('opens on a place of world history that a link names, and says what the data tells of it in the year', async () => {
+   const kyoto = { ...core.places[0], id: 'kyoto', name: { en: 'Kyoto', it: 'Kyoto' }, region: null, lon: 135.76, lat: 35.01,
+      when: null, known: [ -489, -489 ], ended: null, today: null, importance: 'minor' };
+   const override = { 'all/core.json': { ...core, places: [ ...core.places, kyoto ] } };
+   renderView('?pick=place:kyoto&year=-489', override);
+   await waitFor(() => expect(document.querySelector('[data-place="kyoto"]')).not.toBeNull());
+   expect(screen.getByText('In 490 B.C.E.: exists')).toBeVisible();
+   expect(screen.getByText('Events here').nextSibling).toHaveTextContent('490 B.C.E.');
+   cleanup();
+   // In another year it is marked too, and the card does not say that it was there.
+   renderView('?pick=place:kyoto&year=-600', override);
+   expect(await screen.findByText('In 601 B.C.E.: no event recorded here')).toBeVisible();
+   expect(document.querySelector('[data-place="kyoto"]')).not.toBeNull();
+   // Closing the card leaves the map where it is.
+   const jerusalem = () => document.querySelector('[data-place="jerusalem"]');
+   expect(jerusalem()).toBeNull();
+   fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+   await waitFor(() => expect(document.querySelector('[data-place="kyoto"]')).toBeNull());
+   expect(jerusalem()).toBeNull();
+   cleanup();
+   // A place on the start view opens the start view.
+   renderView('?pick=place:babylon&year=-600', override);
+   await waitFor(() => expect(jerusalem()).not.toBeNull());
+});
 it('selects a person on the scene, opens a journey and shows its legs', async () => {
    const requests = renderView('?year=55');
    fireEvent.click(await screen.findByRole('button', { name: /^Paul/ }));

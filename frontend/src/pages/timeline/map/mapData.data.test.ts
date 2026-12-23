@@ -52,8 +52,8 @@ describe('the map scene on the real data (Astra finding 1)', () => {
       expect(happens(joshua.when, -1466)).toBe(true);
       expect(eventsNear(events, -600).map(event => event.id)).not.toContain('death-of-joshua');
       expect(eventsNear(events, -1466, 99).map(event => event.id)).toContain('death-of-joshua');
-      // No event is current in 1900 C.E.
-      expect(events.filter(event => event.kind === 'event' && happens(event.when, 1900))).toEqual([]);
+      // No event the Bible tells is current in 1900 C.E.
+      expect(events.filter(event => event.kind === 'event' && event.scope === 'bible' && happens(event.when, 1900))).toEqual([]);
    });
    it('a territory or power keeps its open side; an "after" instant does not', () => {
       expect(covers({ from: null, to: { lo: -524, hi: -524, q: 'exact', p: 'year' } }, -1500)).toBe(true);

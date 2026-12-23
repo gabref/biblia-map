@@ -8,6 +8,11 @@ function connections(page: Page) {
    return page.getByRole('region', { name: 'Connections', exact: true });
 }
 
+/** Phones open on the map; the list is one tap away. On desktop both are on the page. */
+async function openList(page: Page, mobile: boolean): Promise<void> {
+   if (mobile) await page.getByRole('tablist', { name: 'View' }).getByRole('tab', { name: 'List' }).click();
+}
+
 /** Study a connection from the list: a "Study …" link on desktop, expand the row then "Study this verse" on mobile. */
 async function studyConnection(page: Page, ref: string, mobile: boolean): Promise<void> {
    const list = connections(page);
@@ -39,16 +44,64 @@ function graph(page: Page) {
 }
 
 test.describe('verse study', () => {
-   test('phone: Giovanni 3:16 and the first connection fit above the bottom navigation', async ({ page, isMobile }) => {
+   test('phone: opens on the map, with Giovanni 3:16 and the middle of the map above the bottom navigation', async ({ page, isMobile }) => {
       test.skip(!isMobile);
       await gotoReady(page, JOHN_3_16 + '?lang=it');
       await expect(page.locator('main h1')).toContainText('Giovanni 3:16');
+      const view = page.getByRole('tablist', { name: 'Vista' });
+      await expect(view.getByRole('tab').first()).toHaveText('Mappa');
+      await expect(view.getByRole('tab', { name: 'Mappa' })).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('.vs-map__head [role="status"]')).toHaveText('74 passi collegati');
+      await expect(page.locator('.vs-refs')).toHaveCount(0);
+      await expect(page.locator('.vs-studied__card')).toBeInViewport({ ratio: 1 });
+      const nav = (await page.locator('.nav-list').boundingBox())!.y;
+      const middle = page.locator('.vs-node--center .vs-node__label');
+      await expect.poll(async () => { const box = (await middle.boundingBox())!; return box.y + box.height; }).toBeLessThanOrEqual(nav);
+      // The names next to the verses can be read without zooming (11 px at full size).
+      expect(await page.locator('.vs-node__label').first().evaluate(label => 11 * (label as SVGTextElement).getScreenCTM()!.a)).toBeGreaterThan(8.5);
+
+      await view.getByRole('tab', { name: 'Elenco' }).click();
       await expect(page.locator('.vs-refs [role="status"]')).toHaveText('74 collegamenti');
       const first = page.locator('.vs-refs article').first();
       await expect(first.locator('.ui-verse__text')).toHaveAttribute('lang', 'it');
-      await expect(page.locator('.vs-studied__card')).toBeInViewport({ ratio: 1 });
-      const box = (await first.boundingBox())!;
-      expect(box.y + box.height).toBeLessThanOrEqual((await page.locator('.nav-list').boundingBox())!.y);
+      await expect.poll(async () => { const box = (await first.boundingBox())!; return box.y + box.height; }).toBeLessThanOrEqual(nav);
+   });
+
+   test('phone: a finger scrolls the page over the whole map, and moves the map once it is zoomed', async ({ page, isMobile }) => {
+      test.skip(!isMobile);
+      await gotoReady(page, JOHN_3_16);
+      const viewport = page.getByTestId('graph-viewport');
+      await expect.poll(() => viewport.getAttribute('transform')).toMatch(/scale\(/);
+      await page.waitForTimeout(800);
+      const cdp = await page.context().newCDPSession(page);
+      const swipeUp = async (): Promise<void> => {
+         const box = (await graph(page).boundingBox())!;
+         const x = box.x + 40, y = Math.min(box.y + 220, 740);
+         await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ { x, y } ] });
+         for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ { x, y: y - i * 15 } ] });
+         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      };
+      const scrollTop = (): Promise<number> => page.evaluate(() => Math.round(document.scrollingElement?.scrollTop ?? 0));
+      const whole = await viewport.getAttribute('transform');
+
+      await swipeUp();
+      await expect.poll(scrollTop).toBeGreaterThan(60);
+      expect(await viewport.getAttribute('transform')).toBe(whole);
+
+      await page.getByRole('button', { name: 'Zoom in' }).click();
+      const zoomed = await viewport.getAttribute('transform');
+      expect(zoomed).not.toBe(whole);
+      const before = await scrollTop();
+      await swipeUp();
+      await expect.poll(() => viewport.getAttribute('transform')).not.toBe(zoomed);
+      expect(await scrollTop()).toBe(before);
+
+      // Back to the whole map, and the page scrolls again.
+      await page.getByRole('button', { name: 'Fit' }).click();
+      await expect.poll(() => viewport.getAttribute('transform')).toBe(whole);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await swipeUp();
+      await expect.poll(scrollTop).toBeGreaterThan(60);
    });
 
    test('phone: secondary tools and list search can be expanded', async ({ page, isMobile }) => {
@@ -63,6 +116,7 @@ test.describe('verse study', () => {
       await expect(bar.locator('#vs-verse-tools')).toBeVisible();
       await expect(larger).toBeVisible();
       await more.click();
+      await openList(page, true);
       const list = connections(page);
       const sheet = await filterControls(page, true);
       await sheet.getByRole('button', { name: 'Hebrew', exact: true }).click();
@@ -126,12 +180,13 @@ test.describe('verse study', () => {
       await expect(editor).toBeFocused();
    });
 
-   test('John 3:16 renders its text and the connections list', async ({ page }) => {
+   test('John 3:16 renders its text and the connections list', async ({ page }, testInfo) => {
       await gotoReady(page, JOHN_3_16);
 
       await expect(page.locator('main h1')).toContainText('John 3:16');
       await expect(page.getByRole('article', { name: 'John 3:16' }).first()).toContainText('For God loved the world so much');
 
+      await openList(page, isMobileProject(testInfo));
       const list = connections(page);
 
       await expect(list.getByRole('status')).toHaveText('74 connections');
@@ -155,6 +210,7 @@ test.describe('verse study', () => {
 
    test('studying a connection updates the URL and the trail; Back restores', async ({ page }, testInfo) => {
       await gotoReady(page, JOHN_3_16);
+      await openList(page, isMobileProject(testInfo));
 
       await studyConnection(page, 'Genesis 22:2', isMobileProject(testInfo));
       await expect(page).toHaveURL(/\/verse\/genesis\/22\/2(\?|$)/);
@@ -181,10 +237,7 @@ test.describe('verse study', () => {
       await expect(page).toHaveURL(/[?&]depth=2/);
       await expect(controls.getByRole('tab', { name: 'Extended' })).toHaveAttribute('aria-selected', 'true');
 
-      if (mobile) {
-         await controls.getByRole('button', { name: 'Show connections' }).click();
-         await page.getByRole('tablist', { name: 'View' }).getByRole('tab', { name: 'Map' }).click();
-      }
+      if (mobile) await controls.getByRole('button', { name: 'Show connections' }).click();
 
       const map = page.getByRole('region', { name: 'Map', exact: true });
 
@@ -199,6 +252,7 @@ test.describe('verse study', () => {
 
       const historyLength = await page.evaluate(() => history.length);
 
+      await openList(page, mobile);
       await connections(page).getByRole('tab', { name: /^Cites/ }).click();
       await expect(page).toHaveURL(/[?&]dir=outgoing/);
 
@@ -210,6 +264,7 @@ test.describe('verse study', () => {
 
       await page.reload();
       await expect(page.locator('main h1')).toContainText('John 3:16');
+      await openList(page, mobile);
       await expect(connections(page).getByRole('tab', { name: /^Cites/ })).toHaveAttribute('aria-selected', 'true');
 
       const reloaded = await filterControls(page, mobile);

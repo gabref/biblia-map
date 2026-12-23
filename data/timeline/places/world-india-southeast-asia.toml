@@ -1,0 +1,130 @@
+# Places for the South and Southeast Asia world events. Coordinates from Wikipedia.
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "pataliputra"
+name = { en = "Pataliputra", it = "Pataliputra" }
+aliases = ["Patna"]
+kind = "city"
+region = "india"
+lat = 25.61
+lon = 85.13
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Pataliputra”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "anuradhapura"
+name = { en = "Anuradhapura", it = "Anuradhapura" }
+kind = "city"
+region = "india"
+lat = 8.34
+lon = 80.41
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Anuradhapura”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "thanjavur"
+name = { en = "Thanjavur", it = "Thanjavur" }
+aliases = ["Tanjore"]
+kind = "city"
+region = "india"
+lat = 10.79
+lon = 79.14
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Thanjavur”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "delhi"
+name = { en = "Delhi", it = "Delhi" }
+kind = "city"
+region = "india"
+lat = 28.61
+lon = 77.23
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Delhi”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "agra"
+name = { en = "Agra", it = "Agra" }
+kind = "city"
+region = "india"
+lat = 27.18
+lon = 78.02
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Agra”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "calicut"
+name = { en = "Calicut", it = "Calicut" }
+aliases = ["Kozhikode"]
+kind = "city"
+region = "india"
+lat = 11.25
+lon = 75.78
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kozhikode”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "borobudur"
+name = { en = "Borobudur", it = "Borobudur" }
+kind = "site"
+region = "southeast-asia"
+lat = -7.61
+lon = 110.20
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Borobudur”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "angkor"
+name = { en = "Angkor", it = "Angkor" }
+kind = "city"
+region = "southeast-asia"
+lat = 13.41
+lon = 103.87
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Angkor”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "malacca"
+name = { en = "Malacca", it = "Malacca" }
+aliases = ["Melaka"]
+kind = "city"
+region = "southeast-asia"
+lat = 2.19
+lon = 102.25
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Malacca City”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "jakarta"
+name = { en = "Jakarta", it = "Giacarta" }
+aliases = ["Batavia", "Jacatra"]
+kind = "city"
+region = "southeast-asia"
+lat = -6.18
+lon = 106.83
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Jakarta”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]
+
+[[places]]
+id = "dien-bien-phu"
+name = { en = "Dien Bien Phu", it = "Dien Bien Phu" }
+kind = "city"
+region = "southeast-asia"
+lat = 21.41
+lon = 103.05
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Dien Bien Phu”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Pataliputra%7CDelhi%7CAgra%7CThanjavur%7CAnuradhapura%7CAngkor%7CBagan%7CPalembang%7CMalacca+City%7CJakarta%7CAyutthaya+Historical+Park%7CKozhikode%7CBorobudur%7CHanoi%7CDien+Bien+Phu" }]

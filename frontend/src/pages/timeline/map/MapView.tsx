@@ -17,16 +17,17 @@ import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/Timelin
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { notableFromCounts } from '../../../timeline/scale/ticks';
-import { parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
+import { openingYear } from '../../../timeline/scale/windows';
+import { parseWindow, parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { readStoredValue, writeStoredValue } from '../../../utils/storage';
 import { useBaseMap } from './baseMap';
 import { MAP_PHONE, MapCanvas } from './MapCanvas';
-import { combineContent, covers, entryYearCounts, LENS_CENTRE, mapLens, mapMain, type Lens, type MapLayer, type MapPick } from './mapData';
+import { combineContent, covers, entryYearCounts, inside, LENS_CENTRE, mapLens, mapMain, type Lens, type MapLayer, type MapPick } from './mapData';
 import { formatAlternatives, formatMapDate } from './mapDates';
 import { journeyColor, journeyColors, JourneyRow, PickPanel, personMoves, PickSummary, RoutePanel, RouteSummary, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
 import { isVisible, LevelButtons, levelChoice, PeoplePicker, readPeopleChoice, savePeopleChoice, type PeopleChoice } from './PeoplePicker';
-import { clampView, fitBounds, pxPerDegree, sameView, startView, type Bounds, type MapSize, type MapView as View } from './projection';
+import { clampView, fitBounds, pxPerDegree, sameView, startView, viewBounds, type Bounds, type MapSize, type MapView as View } from './projection';
 import { boundYear, TimeScrubber } from './TimeScrubber';
 
 const colorsKey = 'bibliamap-map-journey-colors';
@@ -79,12 +80,20 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const t = useT(), locale = useLocale();
    const rawYear = parseYear(useViewParam('year')), sel = useViewParam('sel'), pickParam = useViewParam('pick');
    const journeyParam = useViewParam('journey');
-   // The route a journey link opens on; the opening view is refitted when a phone's stage is measured.
+   // What the page opens on: the route a link names, or the place it names when that is off the start view. It belongs
+   // to the stage's size, so it is worked out again when a phone's stage is measured.
    const [ opening ] = useState(() => {
-      const entry = journeyParam && store.get(journeyParam);
-      return (entry && entry.kind === 'journey' && routeBounds([ entry.row ])) || null;
+      const journey = journeyParam && store.get(journeyParam), place = pickParam?.startsWith('place:') && store.get(pickParam.slice(6));
+      const route = journey && journey.kind === 'journey' ? routeBounds([ journey.row ]) : null;
+      const { lon, lat } = place && place.kind === 'place' ? place.row : { lon: null, lat: null };
+      return (size?: MapSize): View => {
+         if (route) return fitBounds(route, 0.7, size);
+         const start = startView(size);
+         return lon === null || lat === null || inside(lon, lat, viewBounds(start, size?.w, size?.h)) ? start
+            : clampView({ ...start, lon, lat }, size);
+      };
    });
-   const [ view, setView ] = useState<View>(() => opening ? fitBounds(opening, 0.7) : startView());
+   const [ view, setView ] = useState<View>(() => opening());
    // The measured stage on phones (MapCanvas); undefined for the 900x560 desktop stage.
    const [ stage, setStage ] = useState<MapSize>();
    const phone = useMediaQuery(MAP_PHONE), narrow = useTimelineNarrow();
@@ -118,7 +127,8 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const entry = resolvedPick.entry;
    const picked = entry && match?.[1] === entry.kind && (entry.kind === 'place' || entry.kind === 'region' || entry.kind === 'territory') ? entry : null;
    const pick = picked && { kind: picked.kind, id: picked.row.id };
-   const year = boundYear(rawYear ?? (journey && whenBounds(journey.when).lo) ?? -600);
+   const rawPeriod = useViewParam('win'), period = useMemo(() => parseWindow(rawPeriod), [ rawPeriod ]);
+   const year = boundYear(rawYear ?? (journey && whenBounds(journey.when).lo) ?? openingYear(period));
    const people = useMemo(() => store.people(), [ store, store.version ]);
    const eras = useMemo(() => store.eras(), [ store, store.version ]);
    // Years many entries share: labelled on the time bar before round years (owner rule 2026-12-09).
@@ -133,10 +143,9 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const content = useMemo(() => combineContent(mainContent, lensContent), [ mainContent, lensContent ]);
    function onStage(next: MapSize | undefined) {
       if (next?.w === stage?.w && next?.h === stage?.h) return;
-      // The start view (and a journey link's opening fit) belong to the stage size; any other view is kept and clamped.
-      if (sameView(view, startView(stage))) setView(startView(next));
-      else if (opening && sameView(view, fitBounds(opening, 0.7, stage))) setView(fitBounds(opening, 0.7, next));
-      else setView(clampView(view, next));
+      // The opening view and the start view belong to the stage's size; any other view is kept and clamped.
+      const own = [ opening, startView ].find(fit => sameView(view, fit(stage)));
+      setView(own ? own(next) : clampView(view, next));
       setStage(next);
    }
    const { scene, places } = content;
@@ -237,7 +246,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
             lens={lens} onLens={setLens} lensCentre={lensCentre} onLensCentre={setLensCentre} colorOf={colorOf} divisions={divisions} onBack={back} enlarged={enlarged} onEnlarge={() => setEnlarged(!enlarged)}
             onSize={onStage} focusRef={mapSurface} />
          {!enlarged && <>
-            <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} notable={notable} />
+            <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} notable={notable} period={period} />
             {/* Narrow: the time bar's key and the modern-map caption, in the page's one "Legend" disclosure. */}
             {narrow && <LegendDisclosure>
                {legend && <p className="caption">{t(`timeline.map.modCaption.${base}`)}</p>}

@@ -15,6 +15,7 @@ import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeSc
 import { sharedEraLabels } from '../../../timeline/scale/eraLabels';
 import { axisFill, labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
 import { includeWindowYear, WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
+import { onShortAxis } from '../../../timeline/weight';
 import { ChartScroll, laneLabelStyle, useChartLaneLabel, useChartRoom, useChartScroll, useDrawnWidth, useKeepChartMark } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../../timeline/ui/DotLegend';
@@ -527,7 +528,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const rest = useMemo(() => {
       const big = (row: { importance: string }) => minor || row.importance !== 'minor';
       const events = store.events().filter(big), lives = store.people().filter(big);
-      const packEvents = (scope: string, max: number) => eventRows(events.filter(e => e.kind === 'event' && e.scope === scope), scale, locale, max);
+      const packEvents = (scope: string, max: number) => eventRows(events.filter(e => e.kind === 'event' && e.scope === scope && onShortAxis(e)), scale, locale, max);
       const packLives = (maxRows: number, compact: boolean) => packPeople(lives, scale, { maxRows, locale, compact });
       return {
          events: lanes.has('events') ? packEvents('bible', laneRows) : [],
@@ -536,7 +537,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          // What a tall screen has room for: the lane's name says how many of them a short one shows.
          total: (compact ? { events: packEvents('bible', 6).length, people: packLives(6, false).length } : {}) as Record<string, number | undefined>,
          powers: lanes.has('world') ? store.core().groups.flatMap(group => {
-            const span = group.scope === 'world' && pixels(group.when, scale);
+            const span = group.scope === 'world' && group.importance === 'major' && pixels(group.when, scale);
             return span ? [{ group, ...span }] : [];
          }) : [],
          /** What the lanes showed last, on this layout: an entry that stays lit keeps its place (`addLit`). */

@@ -1,0 +1,71 @@
+# World history: places in China.
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "anyang"
+name = { en = "Anyang", it = "Anyang" }
+aliases = ["Yin"]
+region = "china"
+lat = 36.1
+lon = 114.39
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Anyang”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Anyang%7CXi%27an%7CLuoyang%7CKaifeng%7CBeijing%7CNanjing%7CWuhan" }]
+
+[[places]]
+id = "chang-an"
+name = { en = "Chang’an", it = "Chang’an" }
+aliases = ["Xi’an"]
+region = "china"
+lat = 34.26
+lon = 108.94
+today = { name = { en = "Xi’an", it = "Xi’an" }, state = "inhabited" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Xi'an”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Anyang%7CXi%27an%7CLuoyang%7CKaifeng%7CBeijing%7CNanjing%7CWuhan" }]
+
+[[places]]
+id = "kaifeng"
+name = { en = "Kaifeng", it = "Kaifeng" }
+aliases = ["Bianjing"]
+region = "china"
+lat = 34.8
+lon = 114.35
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kaifeng”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Anyang%7CXi%27an%7CLuoyang%7CKaifeng%7CBeijing%7CNanjing%7CWuhan" }]
+
+[[places]]
+id = "beijing"
+name = { en = "Beijing", it = "Pechino" }
+aliases = ["Peking", "Pechino", "Dadu", "Khanbaliq"]
+region = "china"
+lat = 39.91
+lon = 116.4
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Beijing”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Anyang%7CXi%27an%7CLuoyang%7CKaifeng%7CBeijing%7CNanjing%7CWuhan" }]
+
+[[places]]
+id = "nanjing"
+name = { en = "Nanjing", it = "Nanchino" }
+aliases = ["Nanking", "Nanchino"]
+region = "china"
+lat = 32.06
+lon = 118.78
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Nanjing”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Anyang%7CXi%27an%7CLuoyang%7CKaifeng%7CBeijing%7CNanjing%7CWuhan" }]
+
+[[places]]
+id = "wuhan"
+name = { en = "Wuhan", it = "Wuhan" }
+aliases = ["Wuchang"]
+region = "china"
+lat = 30.6
+lon = 114.3
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Wuhan”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Anyang%7CXi%27an%7CLuoyang%7CKaifeng%7CBeijing%7CNanjing%7CWuhan" }]

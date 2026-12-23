@@ -918,8 +918,9 @@ lists them with the years it skips.
   when the title is longer than the chart has room for, about 24 characters.
 - Every one needs a `summary` (a warning without it): the reader who does not know the name learns
   from it what the thing is and where it is kept.
-- `importance`: `major` only for the few that everyone has heard of, which come first where room is
-  short; `minor` for what only a closer look needs, shown in windows of 300 years or less.
+- `importance`: `major` only for the few that everyone has heard of, which come before the other texts
+  where room is short; `minor` for what only a closer look needs, shown in windows of 300 years or
+  less. In the lanes of Regions even a `major` text comes after what the Bible tells.
 - A find names its texts in `finds`. The page draws the line from when a text was written to when it
   was found, and links the two cards both ways. A find cannot come before the text was written.
 - `scope = "world"`, except for what the Bible itself tells.

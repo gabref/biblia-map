@@ -1095,6 +1095,7 @@ export const it: Messages = {
    'timeline.main.later.listZoom': 'Con un periodo più corto, al massimo 300 anni, si vedono anche quelle meno note.',
    'timeline.main.later.listEmpty': 'In questi anni non c’è ancora nulla.',
    'timeline.main.later.what': 'Che cos’è',
+   'timeline.main.later.pick': 'Scegli un nome, nel grafico o nell’elenco, per leggere che cos’è, quando fu scritto e quando fu ritrovato.',
    'timeline.main.later.world': 'Che cosa succedeva in ogni terra in questi anni:',
    'timeline.textKind.manuscript': 'Manoscritto',
    'timeline.textKind.version': 'Traduzione',

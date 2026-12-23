@@ -11,6 +11,7 @@ import { textWidth } from '../../../timeline/scale/packing';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { laneLabelStyle } from '../../../timeline/ui/ChartScroll';
 import { markAnchor, useChartPointer, type CardAnchor } from '../../../timeline/ui/ChartCard';
+import { EventSummary } from '../../../timeline/ui/EventSummary';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
@@ -358,9 +359,9 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
                   else onEvents(eventsAt(e, event.id));
                   return;
                }
-               if (label !== name) {
-                  const body = <><strong>{name}</strong>
-                     <ReviewMark review={event.review} /><UnverifiedLinksNote count={event.unverifiedLinks} /></>;
+               if (label !== name || event.summary) {
+                  const body = <>{event.summary ? <EventSummary event={event} /> : <><strong>{name}</strong>
+                     <ReviewMark review={event.review} /></>}<UnverifiedLinksNote count={event.unverifiedLinks} /></>;
                   // The button extends across the label, so position from the diamond in the SVG.
                   const diamond = ref.current?.querySelector(`[data-event-diamond=${JSON.stringify(event.id)}]`);
                   openCard({ id: event.id, name, body }, markAnchor(diamond ?? e.currentTarget, e.currentTarget));

@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { fixtureAxis, fixtureEras } from '../__fixtures__';
 import { createTimeScale } from './timeScale';
-import { clampWindow, zoomAnchor, zoomWindow, zoomWindowAt, panWindow } from './windows';
-import { buildPeriodSegments, layoutSegments } from './periods';
+import { ALL_YEARS, boundsFrom, clampWindow, includeWindowYear, zoomAnchor, zoomWindow, zoomWindowAt, panWindow, WINDOW_BOUNDS } from './windows';
+import { buildPeriodSegments, laterSegments, layoutSegments, segmentWindow } from './periods';
 import { beeswarm, createRowPacker, createLabelBoxes } from './packing';
 const manySegments = Array.from({ length: 12 }, (_, i) => ({ lo: i, hi: i+1, label: String(i), title: '', gap: false }));
 
@@ -68,6 +68,28 @@ it('builds period segments with gaps', () => {
 it('gives every segment at least 86 px', () => {
    const { spans, track } = layoutSegments(manySegments, 400);
    for (const { a, b } of spans) expect((b - a) * track).toBeGreaterThanOrEqual(85.9);
+});
+it('opens on the Bible’s time where the strip has no room for the later centuries, which go on past its edge', () => {
+   const early = buildPeriodSegments(fixtureEras, 'en'), all = [ ...early, ...laterSegments(fixtureAxis, 'en') ];
+   const px = (width: number) => { const { spans, track } = layoutSegments(all, width); return spans.map(({ a, b }) => [ a * track, b * track ]); };
+   const narrow = px(early.length * 90);
+   expect(narrow[early.length - 1][1]).toBeCloseTo(early.length * 90, 5);
+   for (const [ a, b ] of narrow) expect(b - a).toBeGreaterThanOrEqual(85.9);
+   // With room for every one of them, nothing goes past it.
+   expect(px(all.length * 90).at(-1)![1]).toBeCloseTo(all.length * 90, 5);
+});
+it('cuts the centuries after the Bible’s time where the later years begin, and never shows both sides of it', () => {
+   const later = laterSegments(fixtureAxis, 'en');
+   expect(later.map(s => s.label)).toEqual([ '100–500', '500–1000', '1000–1300', '1300–1500', '1500–1700', '1700–1870', 'Modern era' ]);
+   expect(later[0].title).toBe('100–500 C.E.');
+   expect(segmentWindow(later[0], ALL_YEARS)).toEqual([ 100, 524 ]);
+   expect(segmentWindow(later.at(-1)!, ALL_YEARS)).toEqual([ 1858, 2050 ]);
+   expect(segmentWindow(buildPeriodSegments(fixtureEras, 'en').at(-1)!, ALL_YEARS)![1]).toBe(104);
+});
+it('goes past the Bible’s time only from a window that is there already', () => {
+   expect([ null, [ -500, 104 ], [ -500, 105 ] ].map(w => boundsFrom(w as [ number, number ] | null))).toEqual([ WINDOW_BOUNDS, WINDOW_BOUNDS, ALL_YEARS ]);
+   expect(includeWindowYear([ 300, 500 ], 1455, ALL_YEARS)).toEqual([ 1255, 1455 ]);
+   expect(includeWindowYear([ -300, 0 ], 1455)).toEqual([ -196, 104 ]);
 });
 it('packs rows and avoids label overlap', () => {
    const rows = createRowPacker();

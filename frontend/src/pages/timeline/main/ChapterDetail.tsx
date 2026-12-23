@@ -108,15 +108,21 @@ function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNext, dat
    </div>;
 }
 
-/** `later`: the years after the Bible's time are open, with their list; `chapter` null: they have the chart to themselves. */
+/**
+ * `later`: the years after the Bible's time are open, with their list, and what is picked beside it, where the list never
+ * moves (owner 2026-12-22). `chapter` null: they have the chart to themselves.
+ */
 export function MainDetails({ entry, chapter, later, onClose, onPick, onShowInChart, ...props }: Omit<React.ComponentProps<typeof ChapterDetail>, 'chapter'> & {
    chapter: Chapter | null; later: [number, number] | null;
    entry: EntryRef | null; onClose(): void; onPick(id: string): void; onShowInChart(chapterId: string): void;
 }): React.ReactElement {
-   const { store, params } = props;
+   const { store, params } = props, t = useT();
+   const picked = entry && <SelectionPanel {...{ store, params, entry, onClose, onShowInChart }} />;
    return <>
-      {entry && <SelectionPanel {...{ store, params, entry, onClose, onShowInChart }} />}
+      {later ? <div className="main-later-details">
+         <LaterDetails {...{ store, params, onPick }} window={later} selected={entry?.row.id ?? null} />
+         <div className="main-later-pick">{picked ?? <p className="panel main-detail">{t('timeline.main.later.pick')}</p>}</div>
+      </div> : picked}
       {chapter && <ChapterDetail {...props} chapter={chapter} />}
-      {later && <LaterDetails {...{ store, params, onPick }} window={later} selected={entry?.row.id ?? null} />}
    </>;
 }

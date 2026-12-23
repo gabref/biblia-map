@@ -18,6 +18,7 @@ import { isText, onShortAxis } from '../../../timeline/weight';
 import { ChartScroll, laneLabelStyle, useChartLaneLabel, useChartRoom, useChartScroll, useDrawnWidth, useKeepChartMark } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../../timeline/ui/DotLegend';
+import { EventSummary } from '../../../timeline/ui/EventSummary';
 import { ChartCard, markAnchor, useChartCard, useChartPointer } from '../../../timeline/ui/ChartCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { useLiveWindow } from '../../../timeline/ui/liveWindow';
@@ -881,7 +882,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const color = paletteVar(event.color), live = liveEvents.has(event.id), lit = hot.has(event.id), isSelected = selected === event.id;
       const r = lit || live ? 4.2 : event.importance === 'major' ? 3.9 : 3.3;
       // The selected event always has its full label: `addLit` gives it one where the resting rows had no room.
-      return <g key={event.id} data-event={event.id} {...entryHit('event', event.id)}>
+      return <g key={event.id} data-event={event.id} {...entryHit('event', event.id, event.summary ? txt(event.title, locale) : undefined)}>
          <rect x={left - 1} y={y-7} width={Math.max(14, right - left + 2)} height={14}
             fill={isSelected ? 'var(--select-soft)' : 'transparent'} stroke={isSelected ? 'var(--gilt)' : 'none'} rx={3} />
          {lit && <path data-main-pinch-glyph="" d={textShape(event.textKind, x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
@@ -1130,7 +1131,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             {pills.map(({ lane, y, text }) =>
             <span key={lane} className="tl-lane-label" aria-hidden="true" style={laneLabelStyle(y - 10, W)}>{text}</span>)}</div>
          {card && <ChartCard anchor={card.anchor} name={card.item.name} dialog={dialog} onClose={closeCard}
-            details="main-selection-details"><strong>{card.item.name}</strong></ChartCard>}
+            details="main-selection-details">{picked[0]?.summary ? <EventSummary event={picked[0]} /> : <strong>{card.item.name}</strong>}</ChartCard>}
       </ChartScroll>
       {props.below}
       <LegendDisclosure>

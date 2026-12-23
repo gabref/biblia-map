@@ -608,6 +608,19 @@ it('labels a narrow kingdom box with its short name when the full name does not 
    expect(babylon.label).toBe('Babylon');
 });
 
+it('gives a text its short name where its title has no room, and the mark alone where neither has', () => {
+   const scale = scaleFor([ 1500, 1700 ]), [ first ] = laneContents(store, scaleFor(null), { lanes: new Set(LANE_TYPES), regions: null });
+   const base = store.events().find(e => e.id === 'fall-of-jerusalem')!;
+   const text = (id: string, year: number): TimelineEvent => ({ ...base, id, title: { en: 'A very long title of a printed Bible ' + id }, short: { en: 'Bible ' + id },
+      textKind: 'edition', when: { lo: year, hi: year, q: 'exact', p: 'year' } });
+   const labels = (events: TimelineEvent[]) => Object.fromEntries(chartLayout([ { ...first, events, periods: [], groups: [], chapters: [], children: [] } as LaneContent ], scale, new Set(), 'en', desktop)
+      .flatMap(f => f.rows.flatMap(r => r.events)).map(e => [ e.event.id, e.label ]));
+   expect(labels([ text('a', 1550) ])).toEqual({ a: 'A very long title of a printed Bible a' });
+   // Beside the edge of the drawing the title would be cut, then the short name too.
+   expect(labels([ text('b', 1685) ])).toEqual({ b: 'Bible b' });
+   expect(labels([ text('c', 1699) ])).toEqual({ c: '' });
+});
+
 describe('world history', () => {
    const at = (year: number): Instant => ({ lo: year, hi: year, q: 'exact', p: 'year' });
    const secular = (from: number, to: number | null): When => ({ from: at(from), to: to === null ? null : at(to), chronology: 'secular' });

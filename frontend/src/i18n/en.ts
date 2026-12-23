@@ -1102,6 +1102,7 @@ export const en = {
    'timeline.main.later.listZoom': 'Choose a shorter period, 300 years at most, to see the less known ones too.',
    'timeline.main.later.listEmpty': 'Nothing recorded in these years yet.',
    'timeline.main.later.what': 'What it is',
+   'timeline.main.later.pick': 'Choose a name, in the chart or in the list, to read what it is, when it was written and when it was found again.',
    'timeline.main.later.world': 'What was happening in every land in these years:',
    'timeline.textKind.manuscript': 'Manuscript',
    'timeline.textKind.version': 'Translation',

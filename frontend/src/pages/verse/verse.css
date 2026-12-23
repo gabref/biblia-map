@@ -498,11 +498,15 @@
    width: 100%;
    height: 100%;
    cursor: grab;
-   /* Pan and pinch are handled by the graph itself. */
-   touch-action: none;
+   /* Pan and pinch are handled by the graph itself; one finger scrolls the page until the map is zoomed or moved. */
+   touch-action: pan-y;
    user-select: none;
    -webkit-user-select: none;
    transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.vs-graph__svg.is-moved {
+   touch-action: none;
 }
 
 .vs-graph__svg.is-panning {
@@ -683,6 +687,18 @@
 .vs-graph__controls .ui-button {
    background: var(--surface-raised);
    box-shadow: var(--shadow-1);
+}
+
+.vs-graph--compact {
+   display: grid;
+   grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.vs-graph--compact .vs-graph__controls {
+   position: static;
+   grid-auto-flow: column;
+   justify-content: end;
+   padding: 0 var(--space-2) var(--space-2);
 }
 
 /* Moving to another verse: the list row morphs into the header; the map animates itself. */

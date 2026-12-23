@@ -492,6 +492,27 @@ describe('graph layout', () => {
       }
    });
 
+   it('draws a narrower picture for a phone, in the same order', () => {
+      const wide = buildFirstHop({
+         centerId: 1,
+         outgoing: Array.from({ length: 35 }, (_, index) => edge(1, 100 + index)),
+         incoming: [],
+         direction: 'all',
+         edgeKind: 'combined',
+      });
+      const options = { label: () => '1 Cor. 13:4-7', centerLabel: 'Centre' };
+      const many = buildEgoGraph({ centerId: 1, firstHop: wide });
+      const [ normal, compact ] = [ false, true ].map((value) => computeLayout(many, { ...options, compact: value }));
+      const width = ({ bounds }: typeof normal): number => bounds.maxX - bounds.minX;
+
+      expect(width(compact)).toBeLessThan(width(normal) * 0.75);
+      expect(compact.nodes.map((node) => node.key)).toEqual(normal.nodes.map((node) => node.key));
+
+      const rows = compact.nodes.filter((node) => node.depth === 1).map((node) => node.y);
+
+      expect(Math.min(...rows.slice(1).map((y, index) => y - rows[index]))).toBeGreaterThanOrEqual(12);
+   });
+
    it('keeps rows apart on a crowded side', () => {
       const crowded = buildFirstHop({
          centerId: 1,

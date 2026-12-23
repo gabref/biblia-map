@@ -563,6 +563,9 @@ const LABEL_STATES: ReadonlyArray<{ name: string; path: string; shipped?: boolea
       await expect(dialog.getByRole('option').first()).toBeVisible();
    } },
    { name: 'verse with a connection card open', path: '/verse/john/3/16', open: async page => {
+      // Phones open on the map; the cards are in the list.
+      const list = page.getByRole('tab', { name: 'List', exact: true });
+      if (await list.isVisible()) await list.click();
       await page.locator('.vs-refs .ui-verse__main').first().click();
       await expect(page.locator('.vs-refs__active, .ui-verse__main[aria-expanded="true"], .vs-detail').first()).toBeVisible();
    } },

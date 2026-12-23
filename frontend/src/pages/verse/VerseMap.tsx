@@ -17,7 +17,11 @@ export interface VerseMapProps extends Omit<VerseGraphProps, 'layout'> {
  * verse and the picker are usable before the graph code arrives.
  */
 export default function VerseMap({ graph, centerLabel, nodeLabel, ...rest }: VerseMapProps): React.ReactElement {
-   const layout = useMemo(() => computeLayout(graph, { centerLabel, label: nodeLabel }), [ centerLabel, graph, nodeLabel ]);
+   const { compact } = rest;
+   const layout = useMemo(
+      () => computeLayout(graph, { centerLabel, label: nodeLabel, compact }),
+      [ centerLabel, compact, graph, nodeLabel ],
+   );
 
    return <VerseGraph layout={layout} {...rest} />;
 }

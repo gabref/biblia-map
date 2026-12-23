@@ -1,0 +1,98 @@
+# World history, ancient Near East up to 100 CE: cities and sites.
+
+[defaults]
+scope = "world"
+confidence = "unverified"
+
+[[places]]
+id = "hattusa"
+name = { en = "Hattusa", it = "Hattusa" }
+aliases = ["Boğazkale", "Boğazköy"]
+region = "asia-minor"
+lat = 40.02
+lon = 34.62
+today = { name = { en = "Ruins at Boğazkale", it = "Rovine a Boğazkale" }, state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Hattusa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hattusa%7CAmarna%7CKadesh%20%28Syria%29%7CUgarit%7CNimrud%7CQarqar%7CBehistun%20Inscription%7CAlexandria%7CByblos%7CSerabit%20el-Khadim" }, { cite = "Livius, “Hattusa”", url = "https://www.livius.org/articles/place/hattusa-bogazkale/" }]
+notes = "Capital of the Hittites. Livius: refounded about 1650 BCE and left about 1200."
+
+[[places]]
+id = "amarna"
+name = { en = "Akhetaten (Amarna)", it = "Akhetaton (Amarna)" }
+aliases = ["Tell el-Amarna"]
+region = "egypt"
+lat = 27.65
+lon = 30.9
+when = { from = "c. 1352 BCE", to = "c. 1336 BCE", chronology = "secular" }
+today = { name = { en = "Tell el-Amarna", it = "Tell el-Amarna" }, state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Amarna”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hattusa%7CAmarna%7CKadesh%20%28Syria%29%7CUgarit%7CNimrud%7CQarqar%7CBehistun%20Inscription%7CAlexandria%7CByblos%7CSerabit%20el-Khadim" }, { cite = "Treccani, Dizionario di Storia, “Akhetaton”", url = "https://www.treccani.it/enciclopedia/akhetaton_(Dizionario-di-Storia)/" }]
+notes = "Treccani: capital under Akhenaton (1352-1336), built on empty ground and left soon after his death; the dates are his secular reign. The publications set the letters found there before 1473 BCE: see the event akhenaten-promotes-the-sun-disc."
+
+[[places]]
+id = "kadesh-on-the-orontes"
+name = { en = "Kadesh on the Orontes", it = "Qadesh sull’Oronte" }
+aliases = ["Qadesh", "Tell Nebi Mend"]
+region = "aram"
+lat = 34.56
+lon = 36.52
+today = { name = { en = "Tell Nebi Mend", it = "Tell Nebi Mend" }, state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Kadesh (Syria)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hattusa%7CAmarna%7CKadesh%20%28Syria%29%7CUgarit%7CNimrud%7CQarqar%7CBehistun%20Inscription%7CAlexandria%7CByblos%7CSerabit%20el-Khadim" }, { cite = "Treccani, Enciclopedia dell’Arte Antica, “Tell Nebi Mend”", url = "https://www.treccani.it/enciclopedia/tell-nebi-mend_(Enciclopedia-dell'-Arte-Antica)/" }]
+notes = "Treccani: the mound south of Homs has been identified with Qadesh since 1840. Not the Kadesh of the wilderness (kadesh-barnea)."
+
+[[places]]
+id = "ugarit"
+name = { en = "Ugarit", it = "Ugarit" }
+aliases = ["Ras Shamra"]
+region = "aram"
+lat = 35.6
+lon = 35.78
+when = { to = { year = "c. 1200 BCE", alternatives = [{ year = "c. 1175 BCE", chronology = "secular", sources = [{ cite = "Livius, “Ugarit (Ras Shamra)”", url = "https://www.livius.org/articles/place/ugarit-ras-shamra" }, { cite = "Treccani, “Ugarit”", url = "https://www.treccani.it/enciclopedia/ugarit/" }], notes = "Livius: early 12th century, perhaps at the hands of the Sea Peoples; Treccani: about 1180. The magazine gives a round figure." }] } }
+today = { name = { en = "Ras Shamra", it = "Ras Shamra" }, state = "ruins" }
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Ugarit”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Ugarit%7CRas_Shamra%7CTell_Qarqur%7CQarqar" }, { cite = "w03 7/15 pp. 24-28 “Ugarit—Ancient City in the Shadow of Baal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2003526" }]
+notes = "The Watchtower: destroyed about 1200 BCE; found in 1928. Livius and Treccani put the destruction somewhat later."
+
+[[places]]
+id = "qarqar"
+name = { en = "Qarqar", it = "Qarqar" }
+aliases = ["Karkar", "Tell Qarqur"]
+region = "aram"
+lat = 35.74
+lon = 36.33
+today = { name = { en = "Tell Qarqur", it = "Tell Qarqur" }, state = "ruins" }
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "Wikipedia, coordinates of “Qarqar”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&coprimary=all&colimit=50&redirects=1&format=json&titles=Ugarit%7CRas_Shamra%7CTell_Qarqur%7CQarqar" }, { cite = "Livius, “Qarqar (853 BCE)”", url = "https://www.livius.org/articles/battle/qarqar-853-bce/" }, { cite = "it-2 “Shalmaneser”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Shalmaneser/" }]
+notes = "Approximate position: the mound Tell Qarqur, the point Wikipedia gives for Qarqar. Livius and Insight only place the battle on the plain of the Orontes, Insight near Hamath."
+
+[[places]]
+id = "behistun"
+name = { en = "Behistun", it = "Behistun" }
+aliases = ["Bisotun", "Bisutun"]
+region = "media"
+lat = 34.39
+lon = 47.44
+today = { name = { en = "Bisotun", it = "Bisotun" }, state = "inhabited" }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Behistun inscription”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hattusa%7CAmarna%7CKadesh%20%28Syria%29%7CUgarit%7CNimrud%7CQarqar%7CBehistun%20Inscription%7CAlexandria%7CByblos%7CSerabit%20el-Khadim" }, { cite = "Livius, “Behistun”", url = "https://www.livius.org/articles/place/behistun" }]
+notes = "The rock with the inscription of Darius I, on the old road from Babylon to Ecbatana."
+
+[[places]]
+id = "serabit-el-khadim"
+name = { en = "Serabit el-Khadim", it = "Serabit el-Khadim" }
+aliases = ["Serabit el-Khadem"]
+region = "sinai"
+lat = 29.04
+lon = 33.46
+today = { name = { en = "Serabit el-Khadim", it = "Serabit el-Khadim" }, state = "ruins" }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Serabit el-Khadim”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hattusa%7CAmarna%7CKadesh%20%28Syria%29%7CUgarit%7CNimrud%7CQarqar%7CBehistun%20Inscription%7CAlexandria%7CByblos%7CSerabit%20el-Khadim" }, { cite = "ad pp. 57-58 “Alphabet”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200010212" }]
+notes = "Site on the Sinai peninsula where the early alphabetic inscriptions were found."

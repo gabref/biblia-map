@@ -3,8 +3,8 @@
 Asked on 2026-12-23: put the history of the whole world on the timeline, beside the Bible's. It was split into parts.
 Each part was written by one agent, then a second agent read it again against the cited pages and corrected it. Where
 the two differ, the second reading is what the data holds. This log covers China, Japan and Korea, India and Southeast
-Asia, Persia and Central Asia, Islam and the Middle East, ancient, medieval and modern Europe, the Americas, and Africa
-and Oceania. Everything is `review = "pending"`.
+Asia, Persia and Central Asia, Islam and the Middle East, the ancient Near East, ancient, medieval and modern Europe,
+the Americas, and Africa and Oceania. Everything is `review = "pending"`.
 
 Method note. Most used: wol.jw.org, Treccani, Livius, Asia for Educators (Columbia), Silk Road Seattle, the US Office
 of the Historian, the US National Park Service and the US Holocaust Memorial Museum. Refused or blocked, and not forced:
@@ -36,6 +36,14 @@ through a tool that returns a small model's extract, not the raw text. Wikipedia
 7. **Band limits that are choices, not facts:** Byzantium from 330 (or 395), England from 927, France from 987, Venice
    from 751, one Frankish band 482-887, Hungary to 1946, British India from 1757 (or 1858), Alexander's Macedon beside
    an older `kingdom-of-macedonia` that overlaps it.
+8. **Akhenaten and Hammurabi** stand on their secular reigns although a publication points elsewhere.
+   `akhenaten-promotes-the-sun-disc`: 1353-1336 BCE, while The Watchtower (1988) and Insight ("Canaan") set the letters
+   he received before 1473 BCE. As the date drawn, that would put him before Hatshepsut and Thutmose III, the wrong
+   order in every source. `hammurabi-issues-his-laws`: 1792-1750 BCE, while Awake! 1988 has the code in 1700 BCE and
+   later publications have him destroy Mari about 1760. The other dates are alternatives. Keep or swap.
+9. **Thebes** (`ashurbanipal-sacks-thebes`) is now drawn about 684 BCE, the year of Insight ("Cush"). It therefore
+   stands before `esar-haddon-conquers-egypt` (671) and before Ashurbanipal's own reign (668-631), which only secular
+   history dates. Shifting those reigns would be a guess, so they stay.
 
 ## Counts
 
@@ -48,12 +56,13 @@ Counted from the data files. "States" means every band: states, dynasties, and a
 | 12 | india-southeast-asia | 52 | 21 | 18 | 11 |
 | 13 | persia-central-asia | 46 | 20 | 15 | 6 |
 | 14 | islam-middle-east | 46 | 17 | 14 | 8 |
+| 15 | ancient-near-east | 35 | 16 | 11 | 7 |
 | 16 | ancient-europe | 49 | 21 | 9 | 12 |
 | 17 | medieval-europe | 46 | 19 | 16 | 11 |
 | 18 | modern-europe | 60 | 30 | 14 | 9 |
 | 19 | americas | 67 | 27 | 20 | 14 |
 | 20 | africa-oceania | 53 | 21 | 16 | 12 |
-| **Total** | | **506** | **215** | **163** | **96** |
+| **Total** | | **541** | **231** | **174** | **103** |
 
 Lands added to `regions.toml` (18): `arabia`; `asia` with `china`, `korea`, `japan`, `india`, `southeast-asia`,
 `central-asia`; `europe` with `western-europe`, `central-europe`, `eastern-europe`; `africa`; `americas` with
@@ -131,6 +140,27 @@ No new people entries and no territories were written.
 - Left out for room: Husayn's death in 680, Muhammad Ali, the British in Egypt, the Oslo accords. Not researched:
   the fixing of the Koran's text, Lebanon after 1920, the war in Yemen, the Gulf states.
 
+## Ancient Near East (15)
+
+Egypt, Mesopotamia, the Hittites, Syria and Phoenicia, Lydia, Persia's rise and the kingdoms after Alexander.
+
+- Low: `ziggurat-of-ur-built`, `hammurabi-issues-his-laws` and `hittites-sack-babylon` (four chronologies are in use
+  for Mesopotamia before 1500 BCE), `hyksos-rule-northern-egypt`, `first-coins-in-lydia`, and
+  `phoenicians-found-carthage` (814 BCE is a tradition; added on second reading).
+- A publication's date is the one drawn for the early letters in Sinai, the alphabets of Ugarit and Byblos, the steles
+  of Merneptah and Mesha, the Nubian kings, the first coins and Nineveh's library.
+- `nubian-kings-rule-egypt`: the start, about 744 BCE, is derived from Insight's "some 60 years" before about 684.
+- `middle-kingdom-of-egypt`: c. 2000-1600 rests on one remark in The Watchtower of March 2020; historians end it about
+  200 years earlier.
+- `mesha-stele`: "early ninth century" was turned into 900-876 BCE; the Louvre and others have about 840, Awake! 830.
+- `maccabean-revolt`: 167-165 BCE; the publications also have 168 for the start and 164 for the end.
+- `battle-of-qarqar`: the title leaves Ahab out, because Insight doubts that the Assyrian text means him.
+- Livius answered 403 to the second reader. These years rest on it alone and were read once: Megiddo (1457), Kadesh
+  (1274), the peace treaty (1259), the fall of the Hittites, Ramses III, Behistun, the starts of Urartu and Pergamum.
+- `calah`, `gebal` and `alexandria` are in the Bible: they went to `places.toml`, not among the places of world history.
+- Left out as older than 2200 BCE: the pyramids, the first Sumerian cities, the invention of cuneiform, Sargon of
+  Akkad, Ebla. Left out for room: Persepolis, the fall of Susa, Cyrus in Lydia, Mitanni, the Kassites.
+
 ## Ancient Europe (16)
 
 - The group `roman-empire` now ends in 476 CE (Insight, "Rome": the city fell in that year). Its eastern half goes on
@@ -185,8 +215,9 @@ No new people entries and no territories were written.
 ## Africa and Oceania (20)
 
 - Low: `bantu-peoples-begin-to-spread`, `nok-culture-smelts-iron`, `rock-churches-of-lalibela` (by tradition),
-  `meroe-becomes-capital-of-kush` (3rd century BCE, or c. 593), `bible-translated-into-ethiopic` (4th-5th century by
-  Insight; later dates as alternatives).
+  `bible-translated-into-ethiopic` (4th-5th century by Insight; later dates as alternatives).
+- `meroe-becomes-capital-of-kush`: 540 BCE by Awake! 1990, which gives no reason; the 3rd century BCE and c. 593 are
+  the alternatives.
 - Low bands: Aksum, Ghana, Mali (the end year is an estimate), Kanem-Bornu, Great Zimbabwe, Benin.
 - `lapita-people-reach-tonga-and-samoa`: c. 880-800 BCE is worked out from a radiometric age.
 - `polynesians-settle-hawaii`: now 1190-1290 (two sources), with the Park Service's 1000-1200 as alternative.
@@ -203,3 +234,12 @@ No new people entries and no territories were written.
 
 - `queen-of-sheba` and the checklist row `sheba` said "Seba" in Italian; the Italian text of 1 Kings 10:1 has "Saba".
 - `ptolemais` now has the names Acre, Acri and Akko: `mamluks-take-acre` is drawn there.
+- `babylonian-empire` had no start and was drawn from 4026 BCE. It now starts about 645, when Nabopolassar founded the
+  dynasty (Insight, "Babylon"); 626 and 625 are the alternatives. That page also dates `nabopolassar-becomes-king`,
+  which had been called a derivation of this project.
+- `assyrian-empire` had no dates at all. It now runs from about 1000 BCE (Treccani, the Neo-Assyrian period; low) to
+  629, when the last king failed to take Haran back (Insight, "Assyria"); 632 and 610 are the alternatives.
+- `kingdom-of-egypt` still has no dates, so it has no band: Insight gives no year for its start, only a kingdom already
+  there when Abraham went down to Egypt (between 1943 and 1932 BCE).
+- The places checklist had one row for two places called Gebal. `gebal` is now the city of Phoenicia (Josh 13:5) and
+  `gebal-near-edom` the land named in Ps 83:7.

@@ -38,13 +38,13 @@ notes = "SAHO: Nok established 1000 BCE, smelting iron by 500 BCE. Treccani give
 [[events]]
 id = "meroe-becomes-capital-of-kush"
 title = { en = "Meroe becomes the capital of Kush", it = "Meroe diventa la capitale di Kush" }
-when = { between = ["300 BCE", "201 BCE"], alternatives = [{ year = "c. 593 BCE", chronology = "secular", sources = [{ cite = "Livius, “Psammetichus II”", url = "https://www.livius.org/articles/person/psammetichus-ii/" }] }], chronology = "secular" }
+when = { year = "540 BCE", alternatives = [{ between = ["300 BCE", "201 BCE"], chronology = "secular", sources = [{ cite = "Institute for the Study of Ancient Cultures (University of Chicago), “History of Ancient Nubia”", url = "https://isac.uchicago.edu/history-of-ancient-nubia" }, { cite = "Treccani, Dizionario di Storia, “Kush”", url = "https://www.treccani.it/enciclopedia/kush_(Dizionario-di-Storia)/" }] }, { year = "c. 593 BCE", chronology = "secular", sources = [{ cite = "Livius, “Psammetichus II”", url = "https://www.livius.org/articles/person/psammetichus-ii/" }] }] }
 region = "africa"
 groups = ["kingdom-of-kush"]
 importance = "normal"
-confidence = "low"
-sources = [{ cite = "Institute for the Study of Ancient Cultures (University of Chicago), “History of Ancient Nubia”", url = "https://isac.uchicago.edu/history-of-ancient-nubia" }, { cite = "Treccani, Dizionario di Storia, “Kush”", url = "https://www.treccani.it/enciclopedia/kush_(Dizionario-di-Storia)/" }]
-notes = "University of Chicago: in the 3rd century BCE; Treccani: Napata until the 3rd century. Livius (Psammetichus II) puts the move after the Egyptian attack of c. 593 BCE."
+confidence = "medium"
+sources = [{ cite = "g90 6/22 pp. 24-26 “Meroë—Testimony to Forgotten Grandeur”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101990450" }, { cite = "Institute for the Study of Ancient Cultures (University of Chicago), “History of Ancient Nubia”", url = "https://isac.uchicago.edu/history-of-ancient-nubia" }, { cite = "Treccani, Dizionario di Storia, “Kush”", url = "https://www.treccani.it/enciclopedia/kush_(Dizionario-di-Storia)/" }]
+notes = "Awake! 1990: after Napata, Meroe began its time as capital in 540 BCE; no reason is given for the year. University of Chicago: in the 3rd century BCE; Treccani: Napata until the 3rd century. Livius (Psammetichus II) puts the move after the Egyptian attack of c. 593 BCE."
 
 [[events]]
 id = "jenne-jeno-is-settled"

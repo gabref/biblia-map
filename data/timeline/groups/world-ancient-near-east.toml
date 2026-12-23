@@ -1,0 +1,148 @@
+# World history, ancient Near East up to 100 CE: kingdoms and dynasties.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[groups]]
+id = "third-dynasty-of-ur"
+name = { en = "Third Dynasty of Ur", it = "Terza dinastia di Ur" }
+short = { en = "Ur III", it = "Ur III" }
+kind = "dynasty"
+when = { from = "2112 BCE", to = "2004 BCE", chronology = "secular" }
+region = "babylonia"
+place = "ur"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Livius, “Babylonian Empire”", url = "https://www.livius.org/articles/place/babylonian-empire" }, { cite = "Treccani, Dizionario di Storia, “Ur-Nammu”", url = "https://www.treccani.it/enciclopedia/ur-nammu_(Dizionario-di-Storia)/" }, { cite = "Treccani, Dizionario di Storia, “Ibbi-Sin”", url = "https://www.treccani.it/enciclopedia/ibbi-sin_(Dizionario-di-Storia)/" }]
+notes = "Livius: 2112-2004, the end with a question mark; Treccani: Ur-Nammu from about 2112, Ibbi-Sin 2028-2004, when the Elamites took the city. Low because the years rest on the Middle Chronology. Against the Bible’s dates: the first 80 years or so lie inside the window for the tower of Babel (2269-2030 BCE)."
+
+[[groups]]
+id = "middle-kingdom-of-egypt"
+name = { en = "Middle Kingdom of Egypt", it = "Medio Regno d’Egitto" }
+short = { en = "Middle Kingdom", it = "Medio Regno" }
+kind = "kingdom"
+when = { from = "c. 2000 BCE", to = "c. 1600 BCE", alternatives = [{ from = { year = "2046 BCE", chronology = "secular" }, to = { year = "1794 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto_(Dizionario-di-Storia)/" }], notes = "Treccani: Montuhotep II (2046-1995) reunited the land, and the period closed with the 12th dynasty (to 1794/3). The Watchtower gives no reason for its round figures." }, { from = { year = "c. 2140 BCE", chronology = "secular" }, to = { year = "1780 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Livius, “Pharaoh” (list of dynasties)", url = "https://www.livius.org/articles/concept/pharaoh/" }], notes = "Livius, 11th and 12th dynasties together; it calls the early dates estimates." }] }
+region = "egypt"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "w20.03 p. 30 “Did You Know?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2020322" }, { cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }]
+notes = "The Watchtower of March 2020 gives about 2000-1600 BCE in passing, without a reason. Low: the sources differ by up to two centuries, and Insight calls the secular dates for early Egypt very uncertain. Against the Bible’s dates: this start comes after the window for the tower of Babel (2269-2030 BCE), the secular ones fall inside it; Abraham comes to Egypt after 1943 BCE, while the kingdom stands."
+
+[[groups]]
+id = "old-babylonian-kingdom"
+name = { en = "Old Babylonian kingdom", it = "Regno paleobabilonese" }
+short = { en = "Old Babylonian", it = "Paleobabilonese" }
+kind = "kingdom"
+when = { from = "1894 BCE", to = "1595 BCE", chronology = "secular", alternatives = [{ from = { year = "1830 BCE", chronology = "secular" }, to = { year = "1531 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Livius, “Mesopotamian Chronology”", url = "https://www.livius.org/articles/misc/mesopotamian-chronology" }], notes = "The Low Chronology." }] }
+region = "babylonia"
+place = "babylon"
+importance = "normal"
+confidence = "low"
+sources = [{ cite = "Livius, “Babylonian Empire”", url = "https://www.livius.org/articles/place/babylonian-empire" }, { cite = "Treccani, Storia della civiltà europea, “La Babilonia all’epoca di Hammurabi” (N. De Zorzi)", url = "https://www.treccani.it/enciclopedia/la-babilonia-all-epoca-di-hammurabi_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Livius, “Mesopotamian Chronology”", url = "https://www.livius.org/articles/misc/mesopotamian-chronology" }]
+notes = "The first dynasty of Babylon, from its first king to the Hittite raid: Livius (with a question mark) and Treccani. Low because the four chronologies in use differ by up to 150 years."
+
+[[groups]]
+id = "hittite-kingdom"
+name = { en = "Hittite kingdom", it = "Regno ittita" }
+short = { en = "Hittites", it = "Ittiti" }
+kind = "kingdom"
+when = { from = { year = "c. 1650 BCE", chronology = "secular", confidence = "low" }, to = { year = "c. 1190 BCE", chronology = "secular" } }
+region = "asia-minor"
+place = "hattusa"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Hattusa”", url = "https://www.livius.org/articles/place/hattusa-bogazkale/" }, { cite = "Livius, “Hittites”", url = "https://www.livius.org/articles/people/hittites/" }, { cite = "Treccani, Dizionario di Storia, “Khattushili”", url = "https://www.treccani.it/enciclopedia/khattushili_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Ittiti”", url = "https://www.treccani.it/enciclopedia/ittiti/" }, { cite = "it-1 “Hittites”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002040" }]
+notes = "Livius: Hattusa refounded about 1650, when Hattusili I begins to reign, and the end of the empire after about 1190; Treccani also starts Khattushili I about 1650. The start is low because it hangs on the date of the raid on Babylon. The Treccani entry on the Hittites speaks more widely of about 1800-1200. Insight holds that the link with the Hittites of the Bible is not proved."
+
+[[groups]]
+id = "new-kingdom-of-egypt"
+name = { en = "New Kingdom of Egypt", it = "Nuovo Regno d’Egitto" }
+short = { en = "New Kingdom", it = "Nuovo Regno" }
+kind = "kingdom"
+when = { from = "1550 BCE", to = "1070 BCE", chronology = "secular", alternatives = [{ from = { year = "1540 BCE", chronology = "secular" }, to = { year = "1069 BCE", chronology = "secular" }, chronology = "secular", sources = [{ cite = "Livius, “Pharaoh” (list of dynasties)", url = "https://www.livius.org/articles/concept/pharaoh/" }], notes = "Livius, 18th to 20th dynasties." }] }
+region = "egypt"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Treccani, Storia della civiltà europea, “L’Egitto del Nuovo Regno” (E. Ciampini)", url = "https://www.treccani.it/enciclopedia/l-egitto-del-nuovo-regno_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/" }, { cite = "Treccani, Dizionario di Storia, “Egitto”", url = "https://www.treccani.it/enciclopedia/egitto_(Dizionario-di-Storia)/" }, { cite = "it-1 “Canaan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000874" }, { cite = "it-1 “Chinnereth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000958" }]
+notes = "Treccani starts the 18th dynasty in 1550 and the next period, with the 21st, in 1070; the end is read from that, hence medium. These are the secular years. Against the Bible’s dates: the Exodus (1513 BCE) and the whole time of the Judges fall within it. Insight gives no reign years for its kings, but it passes on a 16th-century date for Thutmose III (“Chinnereth”) and sets the letters to Akhenaton before Israel’s conquest of 1473 BCE (“Canaan”), which would put much of the 18th dynasty earlier."
+
+[[groups]]
+id = "kingdom-of-urartu"
+name = { en = "Kingdom of Urartu (Ararat)", it = "Regno di Urartu (Ararat)" }
+short = { en = "Urartu", it = "Urartu" }
+kind = "kingdom"
+when = { from = { between = ["875 BCE", "851 BCE"], chronology = "secular", alternatives = [{ year = "c. 1000 BCE", chronology = "secular", sources = [{ cite = "Treccani, Enciclopedia Italiana, “Urartei”", url = "https://www.treccani.it/enciclopedia/urartei_(Enciclopedia-Italiana)/" }], notes = "Treccani, Enciclopedia Italiana: the state arose about 1000 BCE." }] }, to = { year = "c. 600 BCE", chronology = "secular", alternatives = [{ year = "547 BCE", chronology = "secular", sources = [{ cite = "Livius, “Urartu”", url = "https://www.livius.org/articles/place/urartu" }], notes = "Livius would put the end under Cyrus; it also notes fortresses destroyed shortly before 600." }] } }
+region = "asia-minor"
+refs = ["2 Ki 19:37", "Jer 51:27"]
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Livius, “Urartu”", url = "https://www.livius.org/articles/place/urartu" }, { cite = "Treccani, Enciclopedia Italiana, “Urartei”", url = "https://www.treccani.it/enciclopedia/urartei_(Enciclopedia-Italiana)/" }, { cite = "Treccani, Enciclopedia dell’Arte Antica, “Urartu”", url = "https://www.treccani.it/enciclopedia/urartu_(Enciclopedia-dell'-Arte-Antica)/" }, { cite = "it-1 “Ararat”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Ararat/" }, "Jer 51:27"]
+notes = "Livius: one dynasty ruled from the second quarter of the 9th century, turned here into 875-851. Treccani: the kingdom fell to the Medes about 600; another entry has it flourish from the 9th to the early 6th century. Insight identifies Urartu with the Bible’s land of Ararat. In what is now eastern Turkey and Armenia, so drawn in Asia Minor."
+
+[[groups]]
+id = "kingdom-of-lydia"
+name = { en = "Kingdom of Lydia", it = "Regno di Lidia" }
+short = { en = "Lydia", it = "Lidia" }
+kind = "kingdom"
+when = { from = { year = "c. 680 BCE", chronology = "secular", confidence = "low", alternatives = [{ year = "685 BCE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Gige”", url = "https://www.treccani.it/enciclopedia/gige_(Dizionario-di-Storia)/" }], notes = "Treccani: Gyges king from 685 to 657." }] }, to = { year = "c. 546 BCE", alternatives = [{ year = "c. 547 BCE", chronology = "secular", sources = [{ cite = "Livius, “Lydia”", url = "https://www.livius.org/articles/place/lydia" }], notes = "Livius, which calls the year usual but weakly based. The Watchtower gives 546 without a reason." }] } }
+region = "asia-minor"
+place = "sardis"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "w08 4/1 pp. 21-23 “How the Ancient Kingdom of Lydia Affects Us Today”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2008247" }, { cite = "Livius, “Lydia”", url = "https://www.livius.org/articles/place/lydia" }]
+notes = "From Gyges, whom Livius dates tentatively to about 680, to the defeat of Croesus by Cyrus, about 546 BCE in The Watchtower. Livius names earlier kings without dates."
+
+[[groups]]
+id = "seleucid-kingdom"
+name = { en = "Seleucid kingdom", it = "Regno seleucide" }
+short = { en = "Seleucids", it = "Seleucidi" }
+kind = "kingdom"
+when = { from = "312 BCE", to = "64 BCE" }
+region = "aram"
+place = "antioch-syria"
+refs = ["Dan 8:22", "Dan 11:6"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "it-1 “Babylon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000530" }, { cite = "dp chap. 13 pp. 210-229 “Two Kings in Conflict”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }, { cite = "it-1 “Antioch”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Antioch/" }, { cite = "Livius, “Seleucids”", url = "https://www.livius.org/articles/dynasty/seleucids/" }, { cite = "Treccani, “Seleucidi”", url = "https://www.treccani.it/enciclopedia/seleucidi/" }]
+notes = "Insight (“Babylon”) has Seleucus I take Babylon in 312 BCE; Livius counts his reign, and Treccani his era, from the same year. The end, 64 BCE, is the same in Insight, Daniel’s Prophecy and Livius. It had two capitals, Antioch and Seleucia on the Tigris; drawn in Syria, which was left to it at the end. Daniel’s Prophecy sees its kings in the king of the north."
+
+[[groups]]
+id = "ptolemaic-kingdom"
+name = { en = "Ptolemaic kingdom of Egypt", it = "Regno tolemaico d’Egitto" }
+short = { en = "Ptolemies", it = "Tolomei" }
+kind = "kingdom"
+when = { from = { year = "305 BCE", alternatives = [{ year = "306 BCE", chronology = "secular", sources = [{ cite = "Livius, “Ptolemies”", url = "https://www.livius.org/articles/dynasty/ptolemies/" }, { cite = "Livius, “Pharaoh” (list of dynasties)", url = "https://www.livius.org/articles/concept/pharaoh/" }], notes = "Livius, year of the royal title; its list of dynasties counts the Ptolemies from 323. Daniel’s Prophecy gives 305 without arguing it." }] }, to = "30 BCE" }
+region = "egypt"
+place = "alexandria"
+refs = ["Dan 8:22", "Dan 11:5"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "dp chap. 13 pp. 210-229 “Two Kings in Conflict”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }, { cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }, { cite = "Livius, “Ptolemies”", url = "https://www.livius.org/articles/dynasty/ptolemies/" }]
+notes = "Daniel’s Prophecy: Ptolemy I took the title of king in 305 BCE and his line ruled until Egypt fell to Rome in 30 BCE. He had governed Egypt since the death of Alexander. The book sees these kings in the king of the south."
+
+[[groups]]
+id = "attalid-kingdom"
+name = { en = "Attalid kingdom of Pergamum", it = "Regno attalide di Pergamo" }
+short = { en = "Pergamum", it = "Pergamo" }
+kind = "kingdom"
+when = { from = { year = "283 BCE", chronology = "secular", alternatives = [{ year = "282 BCE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Attalidi”", url = "https://www.treccani.it/enciclopedia/attalidi_(Dizionario-di-Storia)/" }], notes = "Treccani: Philetaerus 282-262." }] }, to = { year = "133 BCE", alternatives = [{ year = "129 BCE", chronology = "secular", sources = [{ cite = "Livius, “Attalids”", url = "https://www.livius.org/articles/dynasty/attalids/" }], notes = "Livius counts on to the end of Aristonicus, who claimed the throne in 133-129." }] } }
+region = "asia-minor"
+place = "pergamum"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Livius, “Attalids”", url = "https://www.livius.org/articles/dynasty/attalids/" }, { cite = "it-2 “Pergamum”", url = "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Pergamum/" }]
+notes = "Livius starts the dynasty with Philetaerus in 283. Insight: Attalus III left the kingdom to Rome in 133 BCE."
+
+[[groups]]
+id = "hasmonean-dynasty"
+name = { en = "Hasmonean dynasty", it = "Dinastia asmonea" }
+short = { en = "Hasmoneans", it = "Asmonei" }
+kind = "dynasty"
+when = { from = { year = "140 BCE", alternatives = [{ year = "152 BCE", chronology = "secular", sources = [{ cite = "Livius, “Hasmonaeans”", url = "https://www.livius.org/articles/dynasty/hasmonaeans/" }], notes = "Livius counts from the year Jonathan became high priest." }] }, to = "37 BCE" }
+region = "judah"
+place = "jerusalem"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "w01 6/15 pp. 27-30 “The Hasmonaeans and Their Legacy”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2001446" }, { cite = "Livius, “Hasmonaeans”", url = "https://www.livius.org/articles/dynasty/hasmonaeans/" }]
+notes = "The Watchtower does not name a first year: the start drawn is the decree of September 140 BCE that confirmed Simon and his line as rulers and high priests, hence medium. It ends with the capture of Jerusalem by Herod in 37 BCE, as does Livius."

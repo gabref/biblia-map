@@ -46,11 +46,12 @@ kind = "empire"
 color = "c4"
 scope = "world"
 importance = "major"
-when = { to = "539 BCE" }
+when = { from = { year = "c. 645 BCE", alternatives = [{ year = "626 BCE", chronology = "secular", sources = [{ cite = "Livius, Nabopolassar", url = "https://www.livius.org/articles/person/nabopolassar" }] }, { year = "625 BCE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Nabopolassar”", url = "https://www.treccani.it/enciclopedia/nabopolassar_(Dizionario-di-Storia)/" }] }] }, to = "539 BCE" }
 region = "babylonia"
 place = "babylon"
 refs = ["Dan 2:37-38", "Dan 5:30-31"]
-notes = "Start left open until checked; Nebuchadnezzar's accession is in 625 BCE and his first official year is 624 BCE (entry nebuchadnezzar)."
+sources = [{ cite = "it-1 “Babylon” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000530" }, { cite = "Treccani, Dizionario di Storia, “Nabopolassar”", url = "https://www.treccani.it/enciclopedia/nabopolassar_(Dizionario-di-Storia)/" }]
+notes = "Start: Insight has Nabopolassar found a new dynasty in Babylon about 645 BCE, the one that lasted until Belshazzar; it does not say in so many words that the empire began that year, and gives no reason for the year. It fits the publications' 632 BCE for the fall of Nineveh, his 14th year. Treccani has him found the first dynasty of the Neo-Babylonian empire in 625. Nebuchadnezzar's accession is in 625 BCE and his first official year is 624 BCE (entry nebuchadnezzar)."
 
 [[groups]]
 id = "medo-persian-empire"
@@ -81,7 +82,7 @@ region = "egypt"
 refs = ["1 Ki 14:25", "2 Ki 23:29", "Jer 44:30"]
 confidence = "medium"
 sources = [{ cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }]
-notes = "No dates: Egypt is older than the timeline's start and the Insight article places its loss of independence in 525 BCE (Persian conquest) and 332 BCE (Alexander), after which the Ptolemies ruled. The end is left open on purpose; the pharaohs of the batch are its rulers (periods `of` this id)."
+notes = "No dates: the Insight article gives no year for its start. It has Hamites settle Egypt some time after the Flood (2370-2369 BCE) and a kingdom there when Abraham went down (between 1943 and 1932 BCE), and places its loss of independence in 525 BCE (Persian conquest) and 332 BCE (Alexander), after which the Ptolemies ruled. The end is left open on purpose; the pharaohs of the batch are its rulers (periods `of` this id)."
 
 [[groups]]
 id = "assyrian-empire"
@@ -91,12 +92,13 @@ kind = "empire"
 color = "c7"
 scope = "world"
 importance = "major"
+when = { from = { year = "c. 1000 BCE", chronology = "secular", confidence = "low" }, to = { year = "629 BCE", alternatives = [{ year = "632 BCE", notes = "The fall of Nineveh; the same page speaks of an ignominious end of the empire there." }, { year = "610 BCE", chronology = "secular", sources = [{ cite = "Treccani, Dizionario di Storia, “Assiria”", url = "https://www.treccani.it/enciclopedia/assiria_(Dizionario-di-Storia)/" }] }] } }
 region = "assyria"
 place = "nineveh"
 refs = ["2 Ki 15:19", "2 Ki 17:6", "Isa 36:1", "Nah 3:18-19"]
 confidence = "medium"
-sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }]
-notes = "Start and end left open. It ends with the fall of Nineveh, which the JW chronology puts in 632 BCE and secular history in 612 BCE (event fall-of-nineveh); the secular reign dates of its late kings (Ashurbanipal to 631) would fall outside a 632 end, so no end is written until the owner chooses. Nineveh was the main capital in the Bible's time, but Sargon II built Dur-Sharrukin and earlier capitals existed, so `place` names the seat of the late empire only."
+sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }, { cite = "Treccani, Dizionario di Storia, “Assiria”", url = "https://www.treccani.it/enciclopedia/assiria_(Dizionario-di-Storia)/" }]
+notes = "Start: the Neo-Assyrian period, which Treccani counts from about 1000 BCE; the older Assyrian kingdoms are not in the band. End: Nineveh fell in 632 BCE (event fall-of-nineveh), and Insight has the empire at an end when the last king and Pharaoh Necho failed to take Haran back, in Nabopolassar's 17th year, 629 BCE. Why the publications hold these years: see fall-of-nineveh. Treccani has the last king until 610. Nineveh was the main capital in the Bible's time, but Sargon II built Dur-Sharrukin and earlier capitals existed, so `place` names the seat of the late empire only."
 
 [[groups]]
 id = "greek-empire"

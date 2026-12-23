@@ -15,7 +15,7 @@ import { TimelineFiltersContext, useTimelineNarrow } from './TimelineFilters';
 import { TimelineViewSwitcher } from './TimelineViewSwitcher';
 import './timeline.css';
 
-/** The period kept from Regions when this view cannot draw it alone: only Regions goes on after the Bible's time. */
+/** The period kept from another view when this one cannot draw it alone: only Regions and the main chart go on after the Bible's time. */
 function PeriodElsewhere({ params }: { params: RouteParams }): React.ReactElement | null {
    const t = useT(), locale = useLocale(), period = parseWindow(useViewParam('win'));
    const now = period && !shownWindow(period) ? formatWindow(period) : null;
@@ -67,7 +67,7 @@ export function TimelineLayout({ view, title, description, about, actions, child
             <ManifestSetSwitch set={set} />
             <TimelineViewSwitcher params={params} active={view} />
          </>}
-         {view !== 'regions' && view !== 'genealogy' && view !== 'research' && <PeriodElsewhere params={params} />}
+         {(view === 'map' || view === 'spiral' || view === 'prophecies') && <PeriodElsewhere params={params} />}
          {children}
          {narrow && view !== 'research' && <AppLink className="tl-research-link" href={researchHref(undefined, params)}>
             {t('timeline.layout.researchLink')}<ArrowRight size={16} aria-hidden="true" />

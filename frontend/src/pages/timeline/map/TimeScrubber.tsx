@@ -3,6 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useFormat, useLocale, useT } from '../../../i18n';
 import type { Axis, Group, Person, TimelineEvent, When } from '../../../timeline/contract';
+import { knownBounds } from '../../../timeline/format/bounds';
 import { formatRange, formatYear, whenBounds } from '../../../timeline/format/dates';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
@@ -30,7 +31,7 @@ const TICK_MIN_PX = 40;
 const REFERENCE_W = 900;
 function barScale(axis: Axis, eras: TimelineEvent[], width: number) {
    return createTimeScale({ axis, x0: 16, width: width - 32, widths: { gap: 0, modern: 0, future: 0 }, window: null,
-      eras: eras.map(e => whenBounds(e.when)).map(({ lo, hi }) => ({ lo: lo ?? axis.start, hi: hi ?? axis.end })) });
+      eras: eras.flatMap(e => knownBounds(e.when) ?? []) });
 }
 export function boundYear(year: number): number {
    return Math.max(MAIN_BOUNDS[0], Math.min(MAIN_BOUNDS[1], Math.round(year)));
@@ -111,7 +112,9 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
       return { x: left, width: Math.max(1, right - left) };
    }
    const band = period && period[0] <= year && year <= period[1] ? bar(...period) : null;
-   const activeEra = eras.filter(era => covers(era.when, year)).at(-1);
+   // An era with no known end ("after 443 B.C.E.") goes as far as the year that is known, not on to ours.
+   const eraYears = useMemo(() => eras.flatMap(era => { const years = knownBounds(era.when); return years ? [ { era, ...years } ] : []; }), [ eras ]);
+   const activeEra = eraYears.filter(({ lo, hi }) => lo <= year && year <= hi).at(-1)?.era;
    const life = selected?.born?.lo != null && selected.died?.hi != null && range({ from: selected.born, to: selected.died });
    // The axis (owner rule 2026-12-09): the selected person's birth and death exact when each is one year, on rows when
    // they collide (the flag shows the current year); years many entries share next; round years fill the gaps. Every
@@ -183,8 +186,8 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
             if (!pending.scrubbing) scrub(event);
          }}
          onPointerCancel={event => { lift(event.pointerId); touch.current = null; }}>
-         {eras.map((era, i) => {
-            const years = range(era.when), name = txt(era.short ?? era.title, locale);
+         {eraYears.map(({ era, lo, hi }, i) => {
+            const years = bar(lo, hi), name = txt(era.short ?? era.title, locale);
             return years && <g key={era.id}><rect {...years} y={Y.era[0]} height={Y.era[1]} fill="var(--viz-grid)" opacity={i % 2 ? 0.35 : 0.7} />
                {!phone && textWidth(name, 11) < years.width && <text x={years.x + 2} y={Y.era[2]} fill={activeEra?.id === era.id ? 'var(--ink)' : 'var(--ink-2)'}>{name}</text>}</g>;
          })}

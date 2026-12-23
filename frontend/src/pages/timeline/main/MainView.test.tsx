@@ -74,24 +74,31 @@ it('moves the window to a chapter whose writing overlaps it but whose middle is 
    expect(lo).toBeLessThan(-985);
    expect(hi).toBeGreaterThan(-985);
 });
-it('shows the whole view for a period after the Bible’s time, and says where it can be seen', async () => {
+it('opens the years after the Bible’s time, with their list and the way to Regions, and “All” closes them', async () => {
    renderView('/timeline?win=1200..1500');
-   const note = await screen.findByText(/^The chosen period, 1200–1500 C.E.,/);
-   // The link names the period itself, whatever this view shows by the time it is followed.
-   expect(within(note).getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions?win=1200..1500');
-   expect(await screen.findByRole('button', { name: 'All', pressed: true })).toBeVisible();
+   expect(await screen.findByText('After the Bible')).toBeVisible();
+   const list = (await screen.findByRole('heading', { name: 'The history of the text' })).closest('section')!;
+   expect(within(list).getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions?win=1200..1500');
+   expect(screen.queryByText(/^The chosen period/)).toBeNull();
+   expect(screen.queryByRole('button', { name: /^Open the 1,770 years/ })).toBeNull();
    expect(location.search).toBe('?win=1200..1500');
-   // Another period: the line goes, its room stays, so the pressed button does not move.
-   fireEvent.click(screen.getByRole('button', { name: /Divided kingdom/ }));
-   await waitFor(() => expect(note).not.toBeVisible());
-   expect(note).toBeInTheDocument();
+   fireEvent.click(screen.getByRole('button', { name: 'All' }));
+   fireEvent.click(await screen.findByRole('button', { name: /^Open the 1,770 years/ }));
+   expect(location.search).toBe('?win=100..2050');
 });
-it.each([ '1200..1500', '80..2050', '-700..-500' ])('leaves the period %s as it is when the next chapter needs no other', async win => {
-   renderView('/timeline?pin=jeremiah-25&win=' + win);
+it('leaves the period as it is when the next chapter needs no other', async () => {
+   renderView('/timeline?pin=jeremiah-25&win=-700..-500');
    fireEvent.click(await screen.findByRole('button', { name: 'Next chapter' }));
    const query = new URLSearchParams(location.search);
    expect(query.get('pin')).not.toBe('jeremiah-25');
-   expect(query.get('win')).toBe(win);
+   expect(query.get('win')).toBe('-700..-500');
+});
+it.each([ [ '1200..1500', 300 ], [ '80..2050', 1970 ] ])('goes back from %s to the time of the next chapter, as wide as it was', async (win, width) => {
+   renderView('/timeline?pin=jeremiah-25&win=' + win);
+   fireEvent.click(await screen.findByRole('button', { name: 'Next chapter' }));
+   const [ lo, hi ] = new URLSearchParams(location.search).get('win')!.split('..').map(Number);
+   expect(hi - lo).toBe(width);
+   expect(hi).toBeLessThanOrEqual(104);
 });
 it('moves a period to the next chapter as wide as it was, even the part after the Bible’s time', async () => {
    renderView('/timeline?pin=jeremiah-25&win=0..200');
@@ -299,7 +306,7 @@ it('filterCount is 0 for the default state and counts each changed control', () 
    const base = { set: 'all', lanes: new Set(mainLanes), widths: defaultWidths, options: defaultOptions, book: null };
    expect(filterCount(base)).toBe(0);
    expect(filterCount({ ...base, set: 'checked' })).toBe(1);
-   expect(filterCount({ ...base, lanes: new Set(['writing', 'people'] as const) })).toBe(3);
+   expect(filterCount({ ...base, lanes: new Set(['writing', 'people'] as const) })).toBe(4);
    expect(filterCount({ ...base, widths: { ...defaultWidths, future: 0 } })).toBe(1);
    expect(filterCount({ ...base, widths: { ...defaultWidths, gap: 0 } })).toBe(1);
    // Closing the modern era closes the gap too: one change.

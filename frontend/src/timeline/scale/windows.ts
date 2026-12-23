@@ -5,8 +5,16 @@ export const MIN_WINDOW = 20;
 /** Where the charts that go on after the Bible's time end: the modern zone's own end (`core.axis`). */
 export const LAST_YEAR = 2050;
 export const WINDOW_BOUNDS = [ -4025, 104 ] as const;
+/** The same for a chart that can give the years after the Bible's time their full length (Regions, Main). */
+export const ALL_YEARS = [ -4025, LAST_YEAR ] as const;
 type Bounds = readonly [ number, number ];
 type Window = [ number, number ];
+
+/** A window past the Bible's time: the chart gives the later years their full length, instead of the break. */
+export const goesLater = (window: Window | null): window is Window => !!window && window[1] > WINDOW_BOUNDS[1];
+
+/** How far a chart with a break pans and zooms from here: past the Bible's time only once the later years are open. */
+export const boundsFrom = (window: Window | null): Bounds => goesLater(window) ? ALL_YEARS : WINDOW_BOUNDS;
 
 export function clampWindow(lo: number, hi: number, bounds: Bounds = WINDOW_BOUNDS): Window | null {
    const span = Math.max(MIN_WINDOW, Math.round(hi - lo));
@@ -29,9 +37,9 @@ export function zoomWindow(window: Window | null, factor: number, centre?: numbe
    return clampWindow(Math.round(middle - half), Math.round(middle + half), bounds);
 }
 /** Slide a zoomed range just enough to retain a selected year when leaving the overview. */
-export function includeWindowYear(window: Window | null, year: number | null): Window | null {
+export function includeWindowYear(window: Window | null, year: number | null, bounds: Bounds = WINDOW_BOUNDS): Window | null {
    if (!window || year === null || (year >= window[0] && year <= window[1])) return window;
-   return panWindow(window, (year - Math.max(window[0], Math.min(window[1], year))) / (window[1] - window[0]));
+   return panWindow(window, (year - Math.max(window[0], Math.min(window[1], year))) / (window[1] - window[0]), bounds);
 }
 export function panWindow([ lo, hi ]: Window, fraction: number, bounds: Bounds = WINDOW_BOUNDS): Window {
    const dx = Math.round((hi - lo) * fraction);

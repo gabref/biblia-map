@@ -4,6 +4,8 @@ import { importanceRank } from './person';
 import { MAIN_BOUNDS } from './scale/timeScale';
 
 type Weighed = Pick<TimelineEvent, 'importance' | 'scope' | 'refs'>;
+/** Something written: a copy of the Bible, a translation, an ancient author, an inscription. A find is an event of its own time. */
+export const isText = ({ textKind }: Pick<TimelineEvent, 'textKind'>) => !!textKind && textKind !== 'find';
 /** World history the Bible does not tell. */
 export const elsewhere = ({ scope, refs }: Weighed) => scope === 'world' && !refs.length;
 /** Who gets the room there is: by importance, and what the Bible tells before what happened elsewhere meanwhile. */

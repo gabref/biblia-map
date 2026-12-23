@@ -1,8 +1,8 @@
 import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { activityBounds } from '../../../timeline/format/bounds';
+import { activityBounds, knownBounds } from '../../../timeline/format/bounds';
 import { chapterColor } from '../../../timeline/format/colors';
-import { countYears, edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, edgeKnown, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
@@ -127,8 +127,8 @@ function markPath(chapter: Chapter, point: [number, number]): string {
 
 export function layoutSpiral(store: TimelineStore) {
    const eras: SpiralEra[] = store.eras().filter(e => e.importance !== 'minor').flatMap(event => {
-      const { lo, hi } = whenBounds(event.when);
-      return lo === null || hi === null ? [] : [{ event, lo, hi, chapters: [], books: new Map() }];
+      const years = knownBounds(event.when);
+      return years ? [{ event, ...years, chapters: [], books: new Map() }] : [];
    });
    const scale = createTimeScale({ axis: store.core().axis, x0: 0, width: lengthAt(1), widths: { gap: 0, modern: 0, future: 0 }, window: null, eras });
    const time = (year: number) => spiralT(year, y => Math.max(0, Math.min(1, scale.x(y)! / scale.mainEnd)))!;

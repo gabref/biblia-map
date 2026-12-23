@@ -56,6 +56,15 @@ export function ChapterHeader({ store, chapter, prophecies, params, onPrev, onNe
          ◇ {t('timeline.main.prophecyChip')} · {txt(p.title, locale)} · {t('timeline.main.fulfilmentsCount', { count: p.fulfilments.length })}</AppLink>)}
    </header>;
 }
+/** In place of the chapter while the years after the Bible's time have the chart: they have none. */
+export function LaterHeader(): React.ReactElement {
+   const t = useT(), narrow = useTimelineNarrow();
+   return <header className="main-chapter-header" data-compact={narrow || undefined}>
+      <div className="main-chapter-heading">{!narrow && <span className="eyebrow">{t('timeline.main.later.eyebrow')}</span>}
+         <strong>{t('timeline.main.later.title')}</strong> {narrow && <span className="main-chapter-written">{t('timeline.main.later.intro')}</span>}</div>
+      {!narrow && <span className="main-chapter-written">{t('timeline.main.later.intro')}</span>}
+   </header>;
+}
 export function WhoSpeaksBar({ store, target, scale, windowed, book, onClear, onChapter }: {
    store: TimelineStore; target: Target; scale: TimeScale; windowed: boolean; book: number | null;
    onClear(): void; onChapter(id: string): void;
@@ -71,6 +80,8 @@ export function WhoSpeaksBar({ store, target, scale, windowed, book, onClear, on
    const prophecies = store.prophecies().filter(p => matches.prophecies.includes(p.id) && shown(p.chapters[0]));
    const entry = 'id' in target && store.get(target.id);
    const yearsBadge = target.kind === 'years' || (entry && entry.kind === 'event' && entry.row.scope === 'world' && !matches.chapters.length);
+   /** Nothing the Bible speaks of or was written meanwhile: a codex, a dynasty of the ninth century. */
+   const elsewhere = entry && entry.kind === 'event' && !matches.chapters.length && !matches.prophecies.length;
    const label = entry ? entryName(entry, store, locale) : target.kind === 'years'
       ? t('timeline.main.aroundYear', { year: formatRange(target.lo, target.hi, locale) }) : t('timeline.main.stillFuture');
    return <div className="main-who">
@@ -78,10 +89,11 @@ export function WhoSpeaksBar({ store, target, scale, windowed, book, onClear, on
          {(chapters.length + prophecies.length > 0) && <button className="main-mini" type="button" aria-expanded={open}
             aria-label={t(open ? 'timeline.main.listHide' : 'timeline.main.listShow')} onClick={() => setOpen(!open)}>
             {open ? '▾' : '▸'} {t('timeline.main.list')}</button>}
+         {elsewhere ? <strong>{label}</strong> : <>
          <strong className="main-gold">{t(target.kind === 'group' ? 'timeline.main.worldPower' : yearsBadge
             ? 'timeline.main.writtenOrReferred' : 'timeline.main.whoSpeaks')}</strong>
          <span>{label}</span><small>{t('timeline.main.targetCount', { chapters: chapters.length, prophecies: prophecies.length })}</small>
-         {windowed && <small>{t('timeline.main.inWindow')}</small>}
+         {windowed && <small>{t('timeline.main.inWindow')}</small>}</>}
          <button type="button" className="main-mini" onClick={onClear}>{t('timeline.main.clearTarget')}</button>
       </div>
       {open && <div className="main-row">

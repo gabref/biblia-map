@@ -1,3 +1,4 @@
+import { linkVertical } from 'd3-shape';
 import { BOOK_ALIASES } from '../../../data/bookAliases';
 import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, TimelineEvent, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
@@ -6,13 +7,14 @@ import { countYears, edgeKnown, formatDated, formatYear, isSpan, singleYear, whe
 import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, markFaceRatio, textWidth } from '../../../timeline/scale/packing';
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, FILL_GAP, FILL_PITCH, HOLE_PX, labelBox, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type AxisFill, type FillYear, type TickAnchor } from '../../../timeline/scale/ticks';
-import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
-import { elsewhere } from '../../../timeline/weight';
+import { createTimeScale, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
+import { goesLater, LAST_YEAR } from '../../../timeline/scale/windows';
+import { elsewhere, isText } from '../../../timeline/weight';
 import { yearFlagGeometry } from '../../../timeline/ui/YearFlag';
 import { txt } from '../../../timeline/format/text';
 import { translate, type Locale } from '../../../i18n';
 
-export const mainLanes = [ 'writing', 'events', 'people', 'world', 'prophecies' ] as const;
+export const mainLanes = [ 'writing', 'texts', 'events', 'people', 'world', 'prophecies' ] as const;
 export type MainLane = typeof mainLanes[number];
 export type MainWindow = [number, number] | null;
 export const defaultWidths = { gap: 52, modern: 160, future: 140 };
@@ -22,7 +24,11 @@ export interface LaneOffsets {
    people: number | null; world: number | null; fulfilments: number | null; height: number;
 }
 const MIN_FIELD = 80, NATURAL_FIELD = 132;
-const EVENT_PITCH = 15, PEOPLE_PITCH = 23;
+const EVENT_PITCH = 15, PEOPLE_PITCH = 23, WORLD_PITCH = 13;
+/** Rows of world events: beside the world powers, and where they have the room of the people too. */
+export const WORLD_ROWS = 3, LATER_WORLD_ROWS = 9;
+/** The texts' rows stand on the writing axis, as the chapters' squares do; the sixteenth century needs them all. */
+const TEXT_PITCH = 13, TEXT_FOOT = 15, LATER_TEXT_ROWS = 12;
 const writingPlateY = 15, landingPlateY = -6;
 /** The same baselines drive the plate rectangles and the space reserved for their deepest rows. */
 export function axisPlateY(axis: number, y: number, row: number): number {
@@ -33,7 +39,7 @@ export function axisPlateY(axis: number, y: number, row: number): number {
 export const COMPACT_HEIGHT = 800;
 const TALL_HEIGHT = 900;
 export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number, viewport?: { room: number; height: number }, nameLine = 0) {
-   const top = lanes.has('writing') || lanes.has('prophecies');
+   const top = lanes.has('writing') || lanes.has('prophecies') || lanes.has('texts');
    const compactPlateRows = 3;
    // Reserve both full stacks even with no pins. Keep the 80-unit chapter field and the 4-unit plate clearance.
    const links = (rows: number) => axisPlateY(0, 0, rows - 1) - axisPlateY(1, 0, rows - 1) + PLATE_HEIGHT + PLATE_GAP;
@@ -76,6 +82,37 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
       height: Math.max(Math.round(y + 12), 480) } };
 }
 /**
+ * The rows the later years need for their texts and for their finds, a few at a time: moving the window a little does not
+ * move the axes, and a century with four texts has no empty field over them.
+ */
+export function laterRows(events: readonly TimelineEvent[], lanes: ReadonlySet<MainLane>, scale: TimeScale, locale: Locale) {
+   const of = (lane: 'texts' | 'events') => events.filter(event => drawnLane(event, lanes) === lane);
+   const steps = (rows: readonly EventRow[], step: number) => Math.ceil(rows.reduce((most, { row }) => Math.max(most, row + 1), 0) / step) * step;
+   return { texts: steps(textRows(of('texts'), scale, locale, { writingAxis: 0, rows: LATER_TEXT_ROWS, taken: createLabelBoxes() }), 4),
+      finds: steps(eventRows(of('events'), scale, locale, 6), 3) };
+}
+/**
+ * The lanes of the years after the Bible's time (the opened break): no people and no chapters there, so the names of the
+ * texts fill the upper field, the finds have the lane of the Bible's events, and what happened in the world gets the rest.
+ */
+export function laterOffsets(lanes: ReadonlySet<MainLane>, need: ReturnType<typeof laterRows>, nameLine = 0) {
+   const field = 2 + TEXT_PITCH * Math.max(4, need.texts), rows = need.finds;
+   const writingAxis = lanes.has('texts') || lanes.has('writing') ? 60 + field : 30, referredAxis = writingAxis + 104;
+   let y = referredAxis + 44 + nameLine;
+   const events = rows ? y : null;
+   if (rows) y += 26 + EVENT_PITCH * rows + nameLine;
+   const world = lanes.has('world') ? y : null;
+   if (world !== null) y += 44 + WORLD_PITCH * LATER_WORLD_ROWS;
+   return { compact: false, plateRows: SELECTED_ROWS, field, rows, offsets: { writingAxis, referredAxis, names: referredAxis + 17, events, people: null,
+      world, fulfilments: null, height: y + 12 } as LaneOffsets };
+}
+/** What opening the break shows. */
+export const LATER_YEARS = [ 100, LAST_YEAR ] as const;
+/** The years after the Bible's time have the chart to themselves; a sliver of it on the left changes nothing. */
+export function isLater(window: MainWindow): boolean {
+   return goesLater(window) && (100 - window[0]) * 8 < window[1] - window[0];
+}
+/**
  * Rows the Prophecies lane keeps for the focus chapter's fulfilments: the most any chapter needs, so the chart's height
  * never depends on the chapter under the pointer (design I-1).
  */
@@ -90,11 +127,14 @@ export function mainZoneFactor(viewWidth: number): number { return viewWidth / M
  * at its own width, `useDrawnWidth`). `widths` are the zones' widths in that drawing (`drawnZoneWidths`).
  */
 export function mainScale(store: TimelineStore, window: MainWindow, widths: ZoneWidths, viewWidth = MAIN_WIDTH): TimeScale {
-   const eras = store.eras().flatMap(era => {
-      const { lo, hi } = whenBounds(era.when);
-      return lo === null || hi === null ? [] : [{ lo, hi }];
-   });
-   return createTimeScale({ axis: store.core().axis, window, widths, x0: 24, width: viewWidth - 36, eras });
+   const eras = store.eras().flatMap(era => knownBounds(era.when) ?? []);
+   return createTimeScale({ axis: store.core().axis, window, widths, x0: 24, width: viewWidth - 36, eras, extended: goesLater(window) });
+}
+/** An era's band: as far as its last known year. */
+export function eraPixels(era: TimelineEvent, scale: TimeScale) {
+   const years = knownBounds(era.when);
+   if (!years || !scale.visible(years.lo, years.hi)) return null;
+   return { x1: clippedX(years.lo, scale) ?? scale.gapEnd, x2: clippedX(years.hi, scale) ?? scale.mainEnd };
 }
 /**
  * The zones' widths in a drawing `viewWidth` wide: the reader's widths are kept in MAIN_WIDTH units (the URL, the
@@ -166,7 +206,7 @@ export function visible(when: When | null, scale: TimeScale): boolean {
 // Zoom extrapolates the main zone. A clipped ancient date must never land in a modern or future lane.
 export function clippedX(year: number, scale: TimeScale): number | null {
    const x = scale.x(year);
-   return x !== null && year <= MAIN_BOUNDS[1] ? Math.max(scale.mainStart, Math.min(scale.mainEnd, x)) : x;
+   return x !== null && year <= scale.mainLast ? Math.max(scale.mainStart, Math.min(scale.mainEnd, x)) : x;
 }
 export interface Curve {
    chapter: string; x1: number; x2: number; mode: RefersToMode | null; forward: boolean | null;
@@ -192,7 +232,7 @@ export function chapterCurves(chapter: Chapter, scale: TimeScale, options: { pro
       if (!visible(chapter.written, scale) && !(future ? scale.zoneOpen('future') : visible(item.at, scale))) return [];
       const x2 = future ? (scale.zoneOpen('future') ? scale.future(null) : null) : clippedX(landing!, scale);
       const raw = future ? null : scale.x(landing!);
-      const outside = future || landing! > MAIN_BOUNDS[1] || raw === null || visible(item.at, scale) ? null
+      const outside = future || landing! > scale.mainLast || raw === null || visible(item.at, scale) ? null
          : raw < scale.mainStart ? 'left' : 'right';
       return [{ chapter: chapter.id, x1, x2: x2 ?? options.edgeX, mode: item.mode, forward: item.forward,
          width: item.mode === 'narrates' ? 1.7 : item.mode === 'recalls' ? 0.9 : 1.2, dash: item.forward ? '5 3' : '',
@@ -201,14 +241,20 @@ export function chapterCurves(chapter: Chapter, scale: TimeScale, options: { pro
 }
 /** An entry of a lane with rows: `left` to `right` is the room its mark and name take, `nameX` where the name is. */
 export interface LaneItem {
-   id: string; lane: 'events' | 'people' | 'world'; name: string; x1: number; x2: number; left: number; right: number; nameX: number;
+   id: string; lane: 'texts' | 'events' | 'people' | 'world'; name: string; x1: number; x2: number; left: number; right: number; nameX: number;
    /** Below 0: the line beside the lane's own name, where the resting layout has nothing (`addLit`). */
    row: number;
    /** False: only the mark had room. */
    label: boolean;
 }
 export interface PeopleRow extends LaneItem { person: Person; bornKnown: boolean; diedKnown: boolean }
-export interface EventRow extends LaneItem { event: TimelineEvent }
+export interface EventRow extends LaneItem {
+   event: TimelineEvent;
+   /** The name is on the left of the mark, where the drawing ends on its right. */
+   before?: boolean;
+   /** The name is on its own bar, which is longer: where the bar goes on after it. */
+   barFrom?: number;
+}
 export function lifeExtent(person: Person) {
    const years = [person.born, ...person.periods.map(p => p.when), person.died].flatMap(when => {
       const { lo, hi } = whenBounds(when);
@@ -309,6 +355,12 @@ export function pixels(when: When | null, scale: TimeScale) {
    return { x1: x1 ?? scale.gapEnd, x2: x2 ?? scale.mainEnd };
 }
 
+/** The lane an event is drawn in, null when the reader has switched it off. What was found is with what happened. */
+export function drawnLane(event: TimelineEvent, lanes: ReadonlySet<MainLane>): 'texts' | 'events' | 'world' | null {
+   if (event.textKind) return !lanes.has('texts') ? null : isText(event) ? 'texts' : 'events';
+   const lane = event.scope === 'bible' ? 'events' : 'world';
+   return lanes.has(lane) ? lane : null;
+}
 /** An event in view, before it has a row (empty when out of view). */
 export function eventItem(event: TimelineEvent, scale: TimeScale, locale: Locale): EventRow[] {
    // Only its known years: "after 1467 B.C.E." is 1467, not every later window (the rule of the Map and of Regions).
@@ -318,19 +370,45 @@ export function eventItem(event: TimelineEvent, scale: TimeScale, locale: Locale
    // An uncertain instant still has a single mark. Only a span has two ends.
    const point = isSpan(event.when) ? null : clippedX((lo + hi) / 2, scale);
    const x1 = point ?? clippedX(lo, scale) ?? scale.gapEnd, x2 = point ?? clippedX(hi, scale) ?? scale.mainEnd;
-   const name = txt(event.title, locale), width = textWidth(name, 11, 700);
-   return [{ id: event.id, lane: event.scope === 'bible' ? 'events' : 'world', event, name, x1, x2, row: 0, label: true,
-      left: x1 - 5, right: x2 + width + 10, nameX: x2 + 8 }];
+   const name = txt(event.short ?? event.title, locale), width = textWidth(name, 11, 700);
+   const item: EventRow = { id: event.id, lane: isText(event) ? 'texts' : event.scope === 'bible' || event.textKind ? 'events' : 'world', event, name,
+      x1, x2, row: 0, label: true, left: x1 - 5, right: x2 + width + 10, nameX: x2 + 8 };
+   if (scale.mainLast !== Infinity) return [item];
+   // The later centuries have long spans: the name goes on its bar when that is longer, to be read where the bar begins.
+   if (x2 - x1 > width + 24) return [{ ...item, right: x2 + 5, nameX: x1 + 9, barFrom: x1 + width + 12 }];
+   // The years run to the end of the drawing: the last names go before their marks.
+   return [item.right > scale.end + 12 && x1 - width - 10 > scale.mainStart
+      ? { ...item, left: x1 - width - 10, right: x2 + 5, nameX: x1 - 8, before: true } : item];
 }
-export function eventRows(events: readonly TimelineEvent[], scale: TimeScale, locale: Locale, maxRows: number): EventRow[] {
+const byImportance = (a: EventRow, b: EventRow) => majorFirst(a.event, b.event)
+   || Number(elsewhere(a.event)) - Number(elsewhere(b.event)) || a.x1 - b.x1;
+/** `named`: only those whose name has room, where a row of bare marks would say nothing. */
+export function eventRows(events: readonly TimelineEvent[], scale: TimeScale, locale: Locale, maxRows: number, named = false): EventRow[] {
    const packer = createRowPacker();
-   return events.flatMap(event => eventItem(event, scale, locale)).sort((a, b) => majorFirst(a.event, b.event)
-      || Number(elsewhere(a.event)) - Number(elsewhere(b.event)) || a.x1 - b.x1).flatMap(item => {
+   return events.flatMap(event => eventItem(event, scale, locale)).sort(byImportance).flatMap(item => {
       // A name the drawing's edge would cut (12px after the scale's end) is left out: the mark alone, and its card.
       let row = item.right <= scale.end + 12 ? packer.place(item.left, item.right, maxRows, 4) : -1;
-      const label = row >= 0, right = label ? item.right : item.x2 + 5;
-      if (!label) row = packer.place(item.left, right, maxRows, 4);
-      return row >= 0 ? [{ ...item, right, row, label }] : [];
+      const label = row >= 0, left = label ? item.left : item.x1 - 5, right = label ? item.right : item.x2 + 5;
+      if (!label && !named) row = packer.place(left, right, maxRows, 4);
+      return row >= 0 ? [{ ...item, left, right, row, label }] : [];
+   });
+}
+export const textY = (writingAxis: number, row: number) => writingAxis - TEXT_FOOT - row * TEXT_PITCH;
+/** The row whose line is at `y`, not a whole one. */
+export const textRowAt = (writingAxis: number, y: number) => (writingAxis - TEXT_FOOT - y) / TEXT_PITCH;
+/** How many of them there are below `top`. */
+export const textRowCount = (writingAxis: number, top: number) => Math.max(0, Math.floor((writingAxis - TEXT_FOOT - 7 - top) / TEXT_PITCH) + 1);
+/**
+ * The texts above the writing axis, each with its name, on the lowest row where neither a chapter's square nor a book's name
+ * (`taken`) is in the way: the ones everyone knows first. One whose name has no room anywhere is left out.
+ */
+export function textRows(texts: readonly TimelineEvent[], scale: TimeScale, locale: Locale, { writingAxis, rows, taken }: {
+   writingAxis: number; rows: number; taken: LabelBoxes;
+}): EventRow[] {
+   return texts.flatMap(event => eventItem(event, scale, locale)).filter(item => item.right <= scale.end + 12).sort(byImportance).flatMap(item => {
+      const row = Array.from({ length: rows }, (_, i) => i).find(i =>
+         taken.fits(item.left - 1, textY(writingAxis, i) - 6, item.right - item.left + 2, TEXT_PITCH - 1, 1));
+      return row === undefined ? [] : [{ ...item, row }];
    });
 }
 /**
@@ -476,7 +554,13 @@ export function namesUnderFlag(names: readonly BandName[], flag: [number, number
    }).map(n => n.key).join(',');
 }
 
-// ---------- Curves that land outside the window (M-7) ----------
+// ---------- Curves ----------
+const braid = linkVertical();
+/** The curve from a place on the upper axis to one on the lower. */
+export function braidCurve(x1: number, y1: number, x2: number, y2: number): string {
+   return braid({ source: [x1, y1], target: [x2, y2] }) ?? '';
+}
+// Those that land outside the window (M-7).
 /**
  * The braid curve of `linkVertical` from (x1, y1) to (x2, y2), split `tail` px (in y) before its end: the head is drawn
  * solid, the tail dashed. Near its end the curve is vertical, so `tail` in y is about `tail` along the curve.
@@ -781,6 +865,11 @@ function landing(when: When | null, scale: TimeScale, base: Omit<AxisItem, 'year
    // Only an exact or circa year is a selected tick; "before 607", "between 1512 and 459" keep their own words.
    const year = singleYear(when);
    return year !== null ? { ...base, year } : { ...base, x, text: formatDated(when, locale) };
+}
+/** The years of a picked event or text on its axis, written like a chapter's. */
+export function eventYears(event: TimelineEvent, scale: TimeScale, locale: Locale): AxisItem[] {
+   const item = landing(event.when, scale, { key: 'event/' + event.id, chapter: event.id, color: 'var(--gilt)', weight: 700 }, locale);
+   return item ? [ item ] : [];
 }
 /**
  * The selected chapters' years (M-4): on the upper axis the writing year under each lit mark (a single year, or the

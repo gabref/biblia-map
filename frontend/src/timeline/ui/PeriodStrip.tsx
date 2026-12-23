@@ -5,6 +5,7 @@ import { useLocale, useT } from '../../i18n';
 import { prefersReducedMotion } from '../../lib/motion';
 import { formatRange, formatYear } from '../format/dates';
 import { layoutSegments, segmentWindow, type PeriodSegment } from '../scale/periods';
+import { MAIN_BOUNDS } from '../scale/timeScale';
 import { clampWindow, MIN_WINDOW, panWindow, WINDOW_BOUNDS, windowLabel } from '../scale/windows';
 import type { LiveWindow } from './liveWindow';
 import './periodStrip.css';
@@ -23,6 +24,9 @@ export interface PeriodStripProps {
 
 /** The window box's CSS min-width (periodStrip.css `.tl-period-window`). */
 const WINDOW_MIN_PX = 14;
+
+/** Past the end of the Bible's time the charts change: a drag goes there once it is pulled this far beyond. */
+const HOLD_PX = 24;
 
 /** How far a grip's touch hit area reaches into the window: 27px, cut so the middle 16px always moves the window. */
 export function gripReach(windowPx: number): number {
@@ -157,26 +161,28 @@ export function PeriodStrip({ segments, window: committed, liveWindow, onWindow,
       if (!start.moved && Math.abs(dx) < 3) return;
       skipClick.current = start.moved = true;
       const [ lo, hi ] = start.range;
-      const centre = (lo + hi) / 2;
+      const centre = (lo + hi) / 2, end = MAIN_BOUNDS[1];
+      const held = (to: number) => last > WINDOW_BOUNDS[1] && hi <= WINDOW_BOUNDS[1] && to > end && (fraction(to) - fraction(end)) * track < HOLD_PX ? end : to;
       if (start.part === 'window') {
          if (!selected) return;
-         const delta = yearAt(fraction(centre) + dx / track) - centre;
-         selectRange(clampWindow(lo + delta, hi + delta, bounds));
-      } else {
-         edge(start.part, yearAt(fraction(start.part === 'start' ? lo : hi) + dx / track), start.range);
-      }
+         const to = held(hi + yearAt(fraction(centre) + dx / track) - centre);
+         selectRange(clampWindow(to - hi + lo, to, bounds));
+      } else if (start.part === 'start') edge('start', yearAt(fraction(lo) + dx / track), start.range);
+      else edge('end', held(yearAt(fraction(hi) + dx / track)), start.range);
    }
    function key(e: KeyboardEvent, part: Part) {
+      // A step stops at the end of the Bible's time; the next one goes on.
+      const reach: WindowRange = range[1] < WINDOW_BOUNDS[1] ? [ bounds[0], WINDOW_BOUNDS[1] ] : bounds;
       if (part === 'window') {
          if (e.key === 'Home') selectRange(clampWindow(bounds[0], bounds[0] + span, bounds));
          else if (e.key === 'End') selectRange(clampWindow(bounds[1] - span, bounds[1], bounds));
-         else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') onWindow(panWindow(range, e.key === 'ArrowLeft' ? -0.1 : 0.1, bounds));
+         else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') onWindow(panWindow(range, e.key === 'ArrowLeft' ? -0.1 : 0.1, reach));
          else return;
       } else {
          const step = Math.max(1, Math.round(span * 0.05));
          const deltas: Record<string, number> = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step, PageDown: -10 * step, PageUp: 10 * step };
          if (!(e.key in deltas)) return;
-         edge(part, range[part === 'start' ? 0 : 1] + deltas[e.key], range);
+         edge(part, Math.min(reach[1], range[part === 'start' ? 0 : 1] + deltas[e.key]), range);
       }
       e.preventDefault();
    }

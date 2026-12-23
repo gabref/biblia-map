@@ -65,7 +65,8 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, sug
       }
       case 'event':
          date = entry.row.when;
-         details.push([ 'timeline.kind.region', links(entry.row.regions) ], [ 'timeline.entry.place', links(entry.row.places) ]);
+         details.push([ 'timeline.kind.region', links(entry.row.regions) ], [ 'timeline.entry.place', links(entry.row.places) ],
+            [ 'timeline.entry.foundBy', links(entry.row.foundBy ?? []) ], [ 'timeline.entry.finds', links(entry.row.finds ?? []) ]);
          break;
       case 'chapter': {
          const ch = entry.row;
@@ -123,11 +124,12 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, sug
    const sources = row.sources.length || backing.length || !('refs' in row) ? newSources(row.sources)
       : row.refs.map((range): Source => ({ cite: '', verses: [ range ] }));
    return <article className="tl-entry" ref={card}>
-      <p className="eyebrow">{t(entryKindKey(entry.kind))}</p>
+      <p className="eyebrow">{t(entry.kind === 'event' && entry.row.textKind ? `timeline.textKind.${entry.row.textKind}` : entryKindKey(entry.kind))}</p>
       <div className="tl-entry-heading">
          <Heading>{entryName(entry, store, locale)}</Heading><ReviewMark review={row.review} />
          {onClose && <button type="button" onClick={onClose}>{t('timeline.entry.close')}</button>}
       </div>
+      {entry.kind === 'event' && entry.row.summary && <p>{txt(entry.row.summary, locale)}</p>}
       {row.confidence !== 'high' && <span className="tl-badge">{t('timeline.entry.confidence', { level: t(`timeline.confidence.${row.confidence}`) })}</span>}
       <dl>
          {details.map(([ key, value ]) => value || value === 0 ? <Fragment key={key}><dt>{t(key)}</dt><dd>{value}</dd></Fragment> : null)}

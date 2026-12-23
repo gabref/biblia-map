@@ -2,12 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useT } from '../../../i18n';
 import type { Book } from '../../../timeline/contract';
 import { txt } from '../../../timeline/format/text';
-import { panWindow, windowLabel } from '../../../timeline/scale/windows';
+import { boundsFrom, goesLater, panWindow, windowLabel } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import type { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
 import type { ZoneWidths } from '../../../timeline/scale/timeScale';
-import { mainLanes, type MainLane, type MainWindow } from './mainLayout';
+import { LATER_YEARS, mainLanes, type MainLane, type MainWindow } from './mainLayout';
 
 export interface MainOptions { allCurves: boolean; hideLow: boolean; arrowLabels: boolean; yearLine: boolean }
 interface OptionProps { options: MainOptions; onOptions(value: MainOptions): void }
@@ -32,7 +32,7 @@ export function MainZoomBar({ window, onWindow, onZoom }: { window: MainWindow; 
    const locale = useLocale();
    return <ZoomBar label={windowLabel(window, locale)}
       onZoomIn={() => onZoom(1.5)} onZoomOut={() => onZoom(1 / 1.5)}
-      onBack={() => window && onWindow(panWindow(window, -0.3))} onForward={() => window && onWindow(panWindow(window, 0.3))} />;
+      onBack={() => window && onWindow(panWindow(window, -0.3, boundsFrom(window)))} onForward={() => window && onWindow(panWindow(window, 0.3, boundsFrom(window)))} />;
 }
 
 /**
@@ -61,7 +61,15 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
    marksNote?: 'enlarged' | 'numbered' | null;
 }): React.ReactElement {
    const t = useT();
-   const onlyBible = !zones.widths.modern && !zones.widths.future;
+   // With the later years open there are no side zones: our time is on the axis, the future is not.
+   const open = goesLater(window), onlyBible = !open && !zones.widths.modern && !zones.widths.future;
+   /** The skipped years: pressed while the break stands for them, else they are open (or the reader has shut the band). */
+   function toggleSkip() {
+      if (!open && zones.widths.gap) return onWindow([...LATER_YEARS]);
+      if (!zones.widths.modern) zones.toggle('modern');
+      if (!zones.widths.gap) zones.toggle('gap');
+      if (open) onWindow(null);
+   }
    const laneRow = <div className="main-row"><span className="eyebrow">{t('timeline.main.lanes')}</span>
       {mainLanes.map(lane => <button key={lane} type="button" className="main-chip" aria-pressed={lanes.has(lane)}
          onClick={() => { const next = new Set(lanes); if (!next.delete(lane)) next.add(lane); if (next.size) onLanes(next); }}>
@@ -79,13 +87,18 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
       {!inSheet && options.yearLine && <SinkNote sink={yearNote} />}
       <div className="main-row"><span className="eyebrow">{t('timeline.main.show')}</span>
          {(['modern', 'future', 'gap'] as const).map(zone => <button type="button" className="main-chip" key={zone}
-            aria-pressed={!!zones.widths[zone]} disabled={zone === 'gap' && !zones.widths.modern} onClick={() => zones.toggle(zone)}>
+            aria-pressed={open ? zone === 'modern' : !!zones.widths[zone]} disabled={zone === 'gap' ? !open && !zones.widths.modern : open}
+            onClick={() => zone === 'gap' ? toggleSkip() : zones.toggle(zone)}>
             {t(`timeline.zone.${zone}`)}{zone === 'gap' && ' (⋯)'}</button>)}
          <button type="button" className="main-chip" aria-pressed={options.arrowLabels} onClick={() => onOptions({ ...options, arrowLabels: !options.arrowLabels })}>
             {t('timeline.main.arrowLabels')}</button>
          <button type="button" className="main-chip" aria-pressed={options.yearLine} onClick={() => onOptions({ ...options, yearLine: !options.yearLine })}>
             {t('timeline.yearLine.label')}</button>
-         <button type="button" className="main-mini" onClick={onlyBible ? zones.showAll : zones.onlyBible}>
+         <button type="button" className="main-mini" onClick={() => {
+            if (onlyBible) return zones.showAll();
+            zones.onlyBible();
+            if (open) onWindow(null);
+         }}>
             {t(onlyBible ? 'timeline.zone.showAll' : 'timeline.zone.onlyBible')}</button>
          {marksNote && <small>{t(marksNote === 'numbered' ? 'timeline.main.zoomNumbered' : 'timeline.main.zoomEnlarged')}</small>}
       </div>

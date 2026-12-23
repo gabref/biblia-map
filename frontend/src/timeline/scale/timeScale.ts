@@ -27,6 +27,8 @@ export interface TimeScaleOptions {
 }
 export interface TimeScale {
    readonly mainStart: number; readonly mainEnd: number; readonly gapEnd: number; readonly modernEnd: number; readonly end: number;
+   /** The last year of the main zone: the end of the Bible's time, or none when the later years have their full length (`extended`). */
+   readonly mainLast: number;
    x(year: number): number | null;
    future(order: number | null): number;
    invert(x: number): number | null;
@@ -106,9 +108,10 @@ export function createTimeScale({ axis, x0, width, widths, window, eras, extende
       }
       return cached.slice();
    }
-   return { mainStart: x0, mainEnd, gapEnd, modernEnd, end, x, invert, visible, ticks,
+   return { mainStart: x0, mainEnd, gapEnd, modernEnd, end, mainLast: extended ? Infinity : axis.end, x, invert, visible, ticks,
       inMain: pixel => pixel >= x0 && pixel <= mainEnd,
-      zoneOpen: zone => zone === 'main' || (!extended && widths[zone] > 0),
+      // Extended, the main zone runs through the years of the break and of our time; only the future is left out.
+      zoneOpen: zone => zone === 'main' || (extended ? zone !== 'future' : widths[zone] > 0),
       future: order => modernEnd + (end - modernEnd) * ((order === null ? futureSlots : order - 1) + 0.7) / (futureSlots + 1.4),
    };
 }

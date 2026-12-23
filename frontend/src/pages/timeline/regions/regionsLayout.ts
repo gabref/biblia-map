@@ -4,7 +4,7 @@ import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
-import { periodBounds, type Bounds } from '../../../timeline/format/bounds';
+import { knownBounds, periodBounds, type Bounds } from '../../../timeline/format/bounds';
 import { countYears, edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { importanceRank } from '../../../timeline/person';
 import { ERA_EVERY_PX, placeEraLabels } from '../../../timeline/scale/eraLabels';
@@ -213,12 +213,9 @@ export function fitText(text: string, max: number, px = 11, weight = 400): strin
    return '';
 }
 
-/** The eras with both bounds, for the era-weighted full view. */
+/** The eras' known years, for the era-weighted full view. */
 export function regionEras(store: TimelineStore): EraSpan[] {
-   return store.eras().flatMap(era => {
-      const { lo, hi } = whenBounds(era.when);
-      return lo === null || hi === null ? [] : [ { lo, hi } ];
-   });
+   return store.eras().flatMap(era => knownBounds(era.when) ?? []);
 }
 
 /**

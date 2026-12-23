@@ -19,6 +19,7 @@ import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { useViewParam } from '../../../timeline/urlState';
 import { canonSection } from '../../insights/canon';
 import type { ChapterProps } from './ChapterHeader';
+import { LaterDetails } from './LaterDetails';
 import { rangeText } from './mainLayout';
 import { referenceText } from './whoSpeaks';
 
@@ -107,11 +108,15 @@ function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNext, dat
    </div>;
 }
 
-export function MainDetails({ entry, onClose, onShowInChart, ...props }: React.ComponentProps<typeof ChapterDetail> & {
-   entry: EntryRef | null; onClose(): void; onShowInChart(chapterId: string): void;
+/** `later`: the years after the Bible's time are open, with their list; `chapter` null: they have the chart to themselves. */
+export function MainDetails({ entry, chapter, later, onClose, onPick, onShowInChart, ...props }: Omit<React.ComponentProps<typeof ChapterDetail>, 'chapter'> & {
+   chapter: Chapter | null; later: [number, number] | null;
+   entry: EntryRef | null; onClose(): void; onPick(id: string): void; onShowInChart(chapterId: string): void;
 }): React.ReactElement {
+   const { store, params } = props;
    return <>
-      {entry && <SelectionPanel store={props.store} params={props.params} {...{ entry, onClose, onShowInChart }} />}
-      <ChapterDetail {...props} />
+      {entry && <SelectionPanel {...{ store, params, entry, onClose, onShowInChart }} />}
+      {chapter && <ChapterDetail {...props} chapter={chapter} />}
+      {later && <LaterDetails {...{ store, params, onPick }} window={later} selected={entry?.row.id ?? null} />}
    </>;
 }

@@ -5,7 +5,7 @@ import { chapterHref, type RouteParams } from '../../../routing/routes';
 import type { Prophecy } from '../../../timeline/contract';
 import { useResolvedEntry } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { knownBounds } from '../../../timeline/format/bounds';
+import { eraSpans, knownBounds } from '../../../timeline/format/bounds';
 import { formatRange, whenMid } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
@@ -111,11 +111,12 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       const years = knownBounds(era.when);
       return years ? [{ ...years, title: txt(era.short ?? era.title, locale) }] : [];
    }), [store, locale]);
+   const spans = useMemo(() => eraSpans(store.eras()), [store]);
    const futureSlots = Math.max(1, ...hits.map(h => h.fulfilment.order ?? 0));
    // One scale per drawn window: ChartScroll and the pinch anchor key their effects on it.
    const lo = win?.[0] ?? null, hi = win?.[1] ?? null;
    const scale = useMemo(() => createTimeScale({ axis, x0: FAN.X0, width: W - (FAN.W - FAN.AW), widths,
-      window: lo === null || hi === null ? null : [lo, hi], eras, futureSlots }), [axis, W, widths, lo, hi, eras, futureSlots]);
+      window: lo === null || hi === null ? null : [lo, hi], eras: spans, futureSlots }), [axis, W, widths, lo, hi, spans, futureSlots]);
    // The axis (P-1, P-2, owner rule 2026-12-09): the selected prophecy's landing years exact, on rows when they
    // collide; years many prophecies land on next; round years fill the gaps. Computed once per render.
    const selection = useMemo(() => fanAxisSelection(mode === 'fan' && prophecy ? hits : [], scale, { modern: modern > 0, future: future > 0 }),

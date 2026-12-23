@@ -324,11 +324,12 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
       </svg>
       {narrow ? <div className="tl-lane-labels">{rows.map(({ lane, strip, y, height: rowHeight }) => {
          const name = txt(lane.region.name, locale), short = txt(lane.region.short ?? lane.region.name, locale);
-         // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden.
+         // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden. Its label
+         // has the words one sees, for those who press by voice.
          return <div key={lane.region.id} className={cx('tl-lane-label regions-lane-label', lane.region.parent && 'regions-lane-child')}
             // On touch the button starts on the row's top and keeps the small backing aligned with its SVG label.
             style={{ ...laneLabelStyle(y + 1, viewWidth), '--lane-hit-h': `min(var(--tap-min), ${rowHeight}px)` } as React.CSSProperties}>
-            <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
+            <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name: name.startsWith(short) ? name : short })}
                onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}>
                <span className="regions-lane-toggle-label" aria-hidden="true"><ChevronRight size={14} />{short}</span>
             </button>

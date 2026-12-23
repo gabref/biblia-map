@@ -2,7 +2,7 @@ import { linkVertical } from 'd3-shape';
 import { BOOK_ALIASES } from '../../../data/bookAliases';
 import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, TimelineEvent, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { knownBounds } from '../../../timeline/format/bounds';
+import { eraSpans, knownBounds } from '../../../timeline/format/bounds';
 import { countYears, edgeKnown, formatDated, formatYear, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, markFaceRatio, textWidth } from '../../../timeline/scale/packing';
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
@@ -127,8 +127,7 @@ export function mainZoneFactor(viewWidth: number): number { return viewWidth / M
  * at its own width, `useDrawnWidth`). `widths` are the zones' widths in that drawing (`drawnZoneWidths`).
  */
 export function mainScale(store: TimelineStore, window: MainWindow, widths: ZoneWidths, viewWidth = MAIN_WIDTH): TimeScale {
-   const eras = store.eras().flatMap(era => knownBounds(era.when) ?? []);
-   return createTimeScale({ axis: store.core().axis, window, widths, x0: 24, width: viewWidth - 36, eras, extended: goesLater(window) });
+   return createTimeScale({ axis: store.core().axis, window, widths, x0: 24, width: viewWidth - 36, eras: eraSpans(store.eras()), extended: goesLater(window) });
 }
 /** An era's band: as far as its last known year. */
 export function eraPixels(era: TimelineEvent, scale: TimeScale) {

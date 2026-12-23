@@ -1,6 +1,6 @@
 import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { activityBounds, knownBounds } from '../../../timeline/format/bounds';
+import { activityBounds, eraSpans, knownBounds } from '../../../timeline/format/bounds';
 import { chapterColor } from '../../../timeline/format/colors';
 import { countYears, edgeKnown, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
@@ -131,7 +131,8 @@ export function layoutSpiral(store: TimelineStore) {
       const years = knownBounds(event.when);
       return years ? [{ event, ...years, chapters: [], books: new Map() }] : [];
    });
-   const scale = createTimeScale({ axis: store.core().axis, x0: 0, width: lengthAt(1), widths: { gap: 0, modern: 0, future: 0 }, window: null, eras });
+   const scale = createTimeScale({ axis: store.core().axis, x0: 0, width: lengthAt(1), widths: { gap: 0, modern: 0, future: 0 }, window: null,
+      eras: eraSpans(eras.map(era => era.event)) });
    const time = (year: number) => spiralT(year, y => Math.max(0, Math.min(1, scale.x(y)! / scale.mainEnd)))!;
    const eraByChapter = new Map<string, SpiralEra>();
    const chapters = store.chapters().flatMap(chapter => {

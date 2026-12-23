@@ -74,6 +74,17 @@ it('moves the window to a chapter whose writing overlaps it but whose middle is 
    expect(lo).toBeLessThan(-985);
    expect(hi).toBeGreaterThan(-985);
 });
+it('shows the whole view for a period after the Bible’s time, and says where it can be seen', async () => {
+   renderView('/timeline?win=1200..1500');
+   const note = await screen.findByText(/^Chosen period: 1200–1500 C.E./);
+   expect(within(note).getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions');
+   expect(await screen.findByRole('button', { name: 'All', pressed: true })).toBeVisible();
+   expect(location.search).toBe('?win=1200..1500');
+   // Another period: the line goes, its room stays, so the pressed button does not move.
+   fireEvent.click(screen.getByRole('button', { name: /Divided kingdom/ }));
+   await waitFor(() => expect(note).not.toBeVisible());
+   expect(note).toBeInTheDocument();
+});
 it('writes the visible period to the URL without adding history', async () => {
    renderView('/timeline');
    const n = history.length;

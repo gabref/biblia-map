@@ -127,7 +127,9 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
       if (!shared.includes(1914) && all.some(h => landingYear(h.fulfilment) === 1914)) shared.push(1914);
       return shared.sort((a, b) => a - b);
    }, [rows, all]);
-   const year = parseYear(useViewParam('year')) ?? years[0] ?? null;
+   const chosen = parseYear(useViewParam('year'));
+   // On the fan the year in the address is another view's: it opens the convergence only when something lands on it.
+   const year = chosen !== null && (mode === 'conv' || all.some(h => landingYear(h.fulfilment) === chosen)) ? chosen : years[0] ?? null;
    // Years many prophecies land on: labelled first on the fan's axis and in the band's gutter (owner rule 2026-12-09).
    const notable = useMemo(() => notableFromCounts(landingCounts(rows, true)), [rows]);
    const hits = useMemo(() => mode === 'fan' ? all.filter(h => h.prophecy === prophecy)
@@ -139,7 +141,7 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
    const active = mode === 'fan' && prophecy?.fulfilments.some(f => f.id === isolated) ? isolated : null;
    function select(p: Prophecy) {
       setIsolated(null);
-      setViewParams({ sel: p.id, mode: null, year: null });
+      setViewParams({ sel: p.id, mode: null, ...(mode === 'conv' && { year: null }) });
    }
    function toggle(id: string) { setIsolated(active === id ? null : id); }
    // Narrow: a tap on a fulfilment selects it and opens the sheet, so it isolates rather than toggles.

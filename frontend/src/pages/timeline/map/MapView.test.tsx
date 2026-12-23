@@ -40,6 +40,19 @@ it('moves the URL year with the step buttons, keyboard and wheel', async () => {
    expect(wheel.defaultPrevented).toBe(true);
    expect(Number(new URLSearchParams(location.search).get('year'))).toBeGreaterThan(-645);
 });
+it('opens in the middle of the period kept from another view and marks it on the time bar while the year is in it', async () => {
+   renderView('?win=-700..-500');
+   const band = () => document.querySelector('[data-period]');
+   const slider = await screen.findByRole('slider', { name: 'Year', value: { now: -600 } });
+   expect(band()).toHaveTextContent('Period: 701–501 B.C.E.');
+   await act(async () => { fireEvent.keyDown(slider, { key: 'PageUp' }); });
+   expect(location.search).toContain('win=-700..-500');
+   expect(band()).not.toBeNull();
+   cleanup();
+   renderView('?win=-700..-500&year=-300');
+   await screen.findByRole('slider', { name: 'Year', value: { now: -300 } });
+   expect(band()).toBeNull();
+});
 it('selects a person on the scene, opens a journey and shows its legs', async () => {
    const requests = renderView('?year=55');
    fireEvent.click(await screen.findByRole('button', { name: /^Paul/ }));

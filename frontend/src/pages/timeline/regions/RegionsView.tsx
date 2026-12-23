@@ -412,7 +412,9 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const span = range[1] - range[0];
    const clampYear = (value: number, [lo, hi]: WindowRange) => Math.max(lo, Math.min(hi, value));
    const routeYear = parseYear(useViewParam('year'));
-   const routeYearInView = clampYear(routeYear ?? -1000, range);
+   // A period from another view may come without a year: the line stands in its middle, never on its edge (R2-20).
+   const routeYearInView = win && (routeYear === null || routeYear < win[0] || routeYear > win[1])
+      ? Math.round((win[0] + win[1]) / 2) : clampYear(routeYear ?? -1000, range);
    const yearKey = `${routeYear}/${rawWindow}`;
    const [yearSource] = useState(createRegionYearSource);
    const hoverYear = useRef<{ key: string; year: number } | null>(null);
@@ -562,7 +564,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       // A year outside the new window moves to its middle, not onto its edge (R2-20, prototype snapTo).
       const [ lo, hi ] = next ?? full, current = currentYear();
       const nextYear = current < lo || current > hi ? Math.round((lo + hi) / 2) : current;
-      setViewParams({ win: formatWindow(next), ...(nextYear === routeYearInView ? {} : { year: String(nextYear) }) });
+      setViewParams({ win: formatWindow(next), ...(nextYear !== routeYear && { year: String(nextYear) }) });
    }
    const [ zoomSink ] = useState<DrawingProps['zoomSink']>(() => ({ zoom: null }));
    /** Ctrl + wheel zooms around the pointer (`at`); the zoom buttons around what is on screen (final audit I-1). */

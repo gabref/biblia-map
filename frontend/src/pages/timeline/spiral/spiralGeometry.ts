@@ -1,5 +1,6 @@
-import type { Chapter, Person, TimelineEvent } from '../../../timeline/contract';
+import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
+import { activityBounds } from '../../../timeline/format/bounds';
 import { chapterColor } from '../../../timeline/format/colors';
 import { countYears, edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
@@ -121,13 +122,6 @@ function markPath(chapter: Chapter, point: [number, number]): string {
    if (chapter.writtenFrom === 'book') return `M${x - 1.8},${y}a1.8,1.8 0 1,0 3.6,0a1.8,1.8 0 1,0 -3.6,0z`;
    const square = `M${x - 2.4},${y - 2.4}h4.8v4.8h-4.8z`;
    return chapter.writtenFrom === 'composed' ? square + `M${x - 1.3},${y - 1.3}v2.6h2.6v-2.6z` : square;
-}
-
-function activityBounds(person: Person) {
-   const years = [person.born, person.died, ...person.periods.map(p => p.when)]
-      .flatMap(when => Object.values(whenBounds(when))).filter((y): y is number => y !== null);
-   if (!years.length) return null;
-   return { lo: person.born?.lo ?? Math.min(...years), hi: person.died?.hi ?? Math.max(...years) };
 }
 
 export function layoutSpiral(store: TimelineStore) {

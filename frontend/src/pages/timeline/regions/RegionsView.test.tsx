@@ -63,6 +63,15 @@ it('moves the year with the ten-year buttons and writes it to the URL', async ()
    expect(window.location.search).toContain('year=-600');
 });
 
+it('puts the year in the middle of a period that came without one, and leaves it there when the period changes', async () => {
+   renderView('?win=-700..-500');
+   expect(await screen.findByRole('button', { name: 'Back 10 years' })).toBeVisible();
+   expect(document.querySelector('.regions-axis .tl-year-flag')).toHaveTextContent(formatYear(-600, 'en'));
+   expect(window.location.search).toBe('?win=-700..-500');
+   fireEvent.click(screen.getAllByRole('button', { name: 'Zoom out' })[0]);
+   expect(window.location.search).toContain('year=-600');
+});
+
 it('collapses and expands a lane', async () => {
    renderView();
    fireEvent.click(await screen.findByRole('button', { name: 'Collapse Judah' }));

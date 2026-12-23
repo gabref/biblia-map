@@ -2,6 +2,8 @@ import { translate, type Locale } from '../../i18n';
 import { formatRange } from '../format/dates';
 
 export const MIN_WINDOW = 20;
+/** Where the charts that go on after the Bible's time end: the modern zone's own end (`core.axis`). */
+export const LAST_YEAR = 2050;
 export const WINDOW_BOUNDS = [ -4025, 104 ] as const;
 type Bounds = readonly [ number, number ];
 type Window = [ number, number ];
@@ -11,6 +13,12 @@ export function clampWindow(lo: number, hi: number, bounds: Bounds = WINDOW_BOUN
    if (span >= bounds[1] - bounds[0]) return null;
    const start = Math.max(bounds[0], Math.min(bounds[1] - span, Math.round((lo + hi - span) / 2)));
    return [ start, start + span ];
+}
+/** What a view draws of the period in the address: the part inside its years, or null (all of them) when most of it lies outside. */
+export function shownWindow(period: Window | null, bounds: Bounds = WINDOW_BOUNDS): Window | null {
+   if (!period) return null;
+   const lo = Math.max(period[0], bounds[0]), hi = Math.min(period[1], bounds[1]);
+   return (hi - lo) * 2 < period[1] - period[0] ? null : clampWindow(lo, hi, bounds) ?? [ ...bounds ];
 }
 export function zoomWindow(window: Window | null, factor: number, centre?: number, bounds: Bounds = WINDOW_BOUNDS): Window | null {
    if (!(factor > 0)) return window;

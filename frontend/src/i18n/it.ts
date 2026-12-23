@@ -851,6 +851,7 @@ export const it: Messages = {
    'timeline.period.window': 'Finestra: trascinala o usa le frecce per spostarla',
    'timeline.period.snap': '{name} · {range} · clic = mostra solo questo',
    'timeline.period.visible': 'In vista: {range}',
+   'timeline.period.elsewhere': 'Periodo scelto: {range}. Qui non si può mostrare da solo. Si vede in',
    'timeline.period.snapTouch': '{name} · {range} · tocca per mostrare solo questo',
    'timeline.zoom.out': 'Riduci zoom',
    'timeline.zoom.in': 'Aumenta zoom',

@@ -13,7 +13,7 @@ import { TimelineEmpty } from '../../../timeline/ui/TimelineEmpty';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
-import { setViewParams, useViewParam } from '../../../timeline/urlState';
+import { parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { LABELS, SpiralChart, type Label } from './SpiralChart';
 import { ChapterPanel, EraPanel, SPIRAL_LANDSCAPE, SPIRAL_PHONE_LIST, chapterBibliaMapHref, spiralDate, writtenDate } from './SpiralPanels';
@@ -41,7 +41,7 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow(), phone = useMediaQuery(SPIRAL_PHONE_LIST), coarse = useMediaQuery('(pointer: coarse)');
    const landscape = useMediaQuery(SPIRAL_LANDSCAPE);
-   const pin = useViewParam('pin'), eraId = useViewParam('era');
+   const pin = useViewParam('pin'), eraId = useViewParam('era'), period = parseWindow(useViewParam('win'));
    const [hovered, setHovered] = useState<Chapter>();
    const [pinnedPerson, setPinnedPerson] = useState<string | null>(null);
    const [labels, setLabels] = useState<Set<Label>>(() => new Set(DEFAULT_LABELS));
@@ -54,9 +54,11 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
    const emptyChart = store.set === 'checked' && !layout.positions.size && !store.events().length && !store.people().length;
    const selected = eraId ? store.get(eraId) : null;
    const selectedEra = layout.eras.find(e => e.event === selected?.row);
+   // The era with most of the period kept from another view (owner 2026-12-23), else the one with most chapters.
+   const years = (e: SpiralEra) => period ? Math.max(0, Math.min(e.hi, period[1]) - Math.max(e.lo, period[0])) : 0;
    const era = selectedEra
       ?? layout.eras.reduce<SpiralEra | undefined>((best, e) =>
-         !best || e.chapters.length > best.chapters.length ? e : best, undefined);
+         !best || (years(e) - years(best) || e.chapters.length - best.chapters.length) > 0 ? e : best, undefined);
    const pinned = pin ? store.get(pin) : null;
    const pinnedChapter = pinned && pinned.kind === 'chapter' ? pinned.row : undefined;
    const chapter = pinnedChapter ?? hovered ?? (era ? era.chapters[0] : store.chapters().find(c => c.written));

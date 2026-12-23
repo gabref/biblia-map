@@ -53,6 +53,22 @@ it('shows hits for the chosen convergence year and opens their prophecy', async 
    expect(location.search).not.toContain('mode=conv');
 });
 
+it('opens the convergence on the year brought from another view only when a fulfilment lands on it', async () => {
+   renderView('?win=-700..-500&year=-606');
+   fireEvent.click(await screen.findByRole('button', { name: 'Convergence on a year' }));
+   expect(location.search).toContain('year=-606');
+   fireEvent.click(screen.getByRole('button', { name: 'Fan of one prophecy' }));
+   expect(location.search).not.toContain('year=');
+   cleanup();
+   renderView('?win=-700..-500&year=-650');
+   // A prophecy picked on the fan keeps the year for the next view.
+   fireEvent.click((await screen.findAllByRole('button', { name: /^Seventy years/ }))[0]);
+   expect(location.search).toContain('year=-650');
+   fireEvent.click(screen.getByRole('button', { name: 'Convergence on a year' }));
+   expect(location.search).toContain('mode=conv');
+   expect(location.search).not.toContain('year=-650');
+});
+
 it('labels round years on the fan axis with gridlines and puts the selected landing years on it in bold (P-1, P-2)', async () => {
    renderView('?sel=seventy-years');
    const chart = await screen.findByRole('img', { name: /Seventy years/ });

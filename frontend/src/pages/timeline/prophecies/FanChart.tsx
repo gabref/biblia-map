@@ -14,7 +14,7 @@ import { verseRangeLabel } from '../../../timeline/format/verses';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import { createTimeScale, MAIN_BOUNDS, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickAnchor, TICK_FONT } from '../../../timeline/scale/ticks';
-import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
+import { clampWindow, shownWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll, useDrawnWidth } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { useLiveWindow } from '../../../timeline/ui/liveWindow';
@@ -89,8 +89,8 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const bounds = useMemo<ChartWindow>(() => [axis.start, axis.end], [axis]);
    const rawWindow = useViewParam('win');
    const committed = useMemo(() => {
-      const raw = parseWindow(rawWindow);
-      return raw && clampWindow(...raw, bounds);
+      const shown = shownWindow(parseWindow(rawWindow), bounds);
+      return shown && clampWindow(...shown, bounds);
    }, [rawWindow, bounds]);
    const pinchPreview = usePinchWindow(committed), win = pinchPreview.window;
    const changeWindow = (w: ChartWindow | null) => setViewParams({ win: formatWindow(w && clampWindow(...w, bounds)) });
@@ -298,7 +298,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       <div className="pf-toolbar">
          <div className="tl-seg pf-mode">
             {(['fan', 'conv'] as const).map(m => <button key={m} aria-pressed={mode === m}
-               onClick={() => setViewParams({ mode: m === 'conv' ? m : null, year: m === 'conv' && year !== null ? String(year) : null })}>
+               onClick={() => m !== mode && setViewParams({ mode: m === 'conv' ? m : null, year: m === 'conv' && year !== null ? String(year) : null })}>
                {t(m === 'fan' ? 'timeline.prophecies.modeFan' : 'timeline.prophecies.modeConv')}</button>)}
          </div>
          {controls}

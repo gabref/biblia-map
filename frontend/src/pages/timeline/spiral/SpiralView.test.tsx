@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
 import { textWidth } from '../../../timeline/scale/packing';
 import { chartLabels, chosenLabels } from './SpiralChart';
@@ -37,6 +37,20 @@ it('selects an era from the list and links its summary to the same window', asyn
    expect(window.location.search).toContain('pin=daniel-2');
    fireEvent.click(screen.getByRole('button', { name: /^Patriarchs/ }));
    expect(screen.getByRole('heading', { name: 'Daniel 2' })).toBeVisible();
+});
+
+it('opens on the era with most of the period kept from another view, and keeps the period', async () => {
+   renderView('?win=-1900..-1000');
+   expect(await screen.findByRole('heading', { name: 'Patriarchs' })).toBeVisible();
+   expect(window.location.search).toBe('?win=-1900..-1000');
+   cleanup();
+   // Outside every era: the usual one, and a line that says where the period can be seen.
+   renderView();
+   const usual = (await screen.findByRole('button', { name: /^(Patriarchs|Divided|Exile|First)/, pressed: true })).textContent;
+   cleanup();
+   renderView('?win=1200..1500');
+   expect(await screen.findByRole('button', { name: /^(Patriarchs|Divided|Exile|First)/, pressed: true })).toHaveTextContent(usual!);
+   expect(screen.getByText(/^Chosen period: 1200–1500 C.E./)).toHaveTextContent(/See it in Regions and people$/);
 });
 
 it('names the highlighted chapter and counts chapters written in each era', async () => {

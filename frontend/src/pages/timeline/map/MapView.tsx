@@ -17,7 +17,7 @@ import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/Timelin
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { notableFromCounts } from '../../../timeline/scale/ticks';
-import { parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
+import { parseWindow, parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { readStoredValue, writeStoredValue } from '../../../utils/storage';
 import { useBaseMap } from './baseMap';
@@ -118,7 +118,8 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const entry = resolvedPick.entry;
    const picked = entry && match?.[1] === entry.kind && (entry.kind === 'place' || entry.kind === 'region' || entry.kind === 'territory') ? entry : null;
    const pick = picked && { kind: picked.kind, id: picked.row.id };
-   const year = boundYear(rawYear ?? (journey && whenBounds(journey.when).lo) ?? -600);
+   const rawPeriod = useViewParam('win'), period = useMemo(() => parseWindow(rawPeriod), [ rawPeriod ]);
+   const year = boundYear(rawYear ?? (journey && whenBounds(journey.when).lo) ?? (period ? (period[0] + period[1]) / 2 : -600));
    const people = useMemo(() => store.people(), [ store, store.version ]);
    const eras = useMemo(() => store.eras(), [ store, store.version ]);
    // Years many entries share: labelled on the time bar before round years (owner rule 2026-12-09).
@@ -237,7 +238,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
             lens={lens} onLens={setLens} lensCentre={lensCentre} onLensCentre={setLensCentre} colorOf={colorOf} divisions={divisions} onBack={back} enlarged={enlarged} onEnlarge={() => setEnlarged(!enlarged)}
             onSize={onStage} focusRef={mapSurface} />
          {!enlarged && <>
-            <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} notable={notable} />
+            <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} notable={notable} period={period} />
             {/* Narrow: the time bar's key and the modern-map caption, in the page's one "Legend" disclosure. */}
             {narrow && <LegendDisclosure>
                {legend && <p className="caption">{t(`timeline.map.modCaption.${base}`)}</p>}

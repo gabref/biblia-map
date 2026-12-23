@@ -3,7 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useFormat, useLocale, useT } from '../../../i18n';
 import type { Axis, Group, Person, TimelineEvent, When } from '../../../timeline/contract';
-import { formatYear, whenBounds } from '../../../timeline/format/dates';
+import { formatRange, formatYear, whenBounds } from '../../../timeline/format/dates';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { createTimeScale, MAIN_BOUNDS, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
@@ -53,10 +53,12 @@ function useBarWidth(ref: React.RefObject<SVGSVGElement | null>, on: boolean): n
    }, [ ref, on ]);
    return on && width ? width : REFERENCE_W;
 }
-export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notable }: {
+export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notable, period }: {
    year: number; onYear(y: number): void; powers: Group[]; selected: Person | null; eras: TimelineEvent[]; axis: Axis;
    /** Years many entries share (memoised): labelled before round years. */
    notable?: readonly NotableYear[];
+   /** The period kept from the other views (owner 2026-12-23): a band on the bar while the year is in it. */
+   period?: readonly [ number, number ] | null;
 }): React.ReactElement {
    const t = useT(), locale = useLocale(), { formatNumber } = useFormat();
    const [ speed, setSpeed ] = useState<Speed>(1);
@@ -101,10 +103,14 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
    }
    function range(when: When | null) {
       const { lo, hi } = whenBounds(when);
+      return bar(lo, hi);
+   }
+   function bar(lo: number | null, hi: number | null) {
       if (!scale.visible(lo, hi)) return null;
       const left = scale.x(boundYear(lo ?? axis.start))!, right = scale.x(boundYear(hi ?? axis.end))!;
       return { x: left, width: Math.max(1, right - left) };
    }
+   const band = period && period[0] <= year && year <= period[1] ? bar(...period) : null;
    const activeEra = eras.filter(era => covers(era.when, year)).at(-1);
    const life = selected?.born?.lo != null && selected.died?.hi != null && range({ from: selected.born, to: selected.died });
    // The axis (owner rule 2026-12-09): the selected person's birth and death exact when each is one year, on rows when
@@ -178,10 +184,12 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
          }}
          onPointerCancel={event => { lift(event.pointerId); touch.current = null; }}>
          {eras.map((era, i) => {
-            const band = range(era.when), name = txt(era.short ?? era.title, locale);
-            return band && <g key={era.id}><rect {...band} y={Y.era[0]} height={Y.era[1]} fill="var(--viz-grid)" opacity={i % 2 ? 0.35 : 0.7} />
-               {!phone && textWidth(name, 11) < band.width && <text x={band.x + 2} y={Y.era[2]} fill={activeEra?.id === era.id ? 'var(--ink)' : 'var(--ink-2)'}>{name}</text>}</g>;
+            const years = range(era.when), name = txt(era.short ?? era.title, locale);
+            return years && <g key={era.id}><rect {...years} y={Y.era[0]} height={Y.era[1]} fill="var(--viz-grid)" opacity={i % 2 ? 0.35 : 0.7} />
+               {!phone && textWidth(name, 11) < years.width && <text x={years.x + 2} y={Y.era[2]} fill={activeEra?.id === era.id ? 'var(--ink)' : 'var(--ink-2)'}>{name}</text>}</g>;
          })}
+         {band && <rect {...band} data-period="" y={Y.era[0]} height={Y.era[1]} fill="var(--select)" fillOpacity={0.16} stroke="var(--select)" strokeOpacity={0.7}>
+            <title>{t('timeline.period.label') + ': ' + formatRange(...period!, locale)}</title></rect>}
          {powers.map(power => {
             if (power.scope === 'bible' ? power.kind !== 'kingdom' : !['kingdom', 'empire'].includes(power.kind)) return null;
             const bar = range(power.when);

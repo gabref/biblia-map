@@ -493,7 +493,8 @@ test('Regions separates the mouse flag row from the Period strip', async ({ page
 
 // Owner-side rulings: in the default overview Egypt's ten label rows are full (Jacob's sons' stays, Gen 46-49), so
 // Johanan's long name goes above his bar (2026-12-17); selecting him moves nothing (2026-12-22), so the lane is as tall in
-// both views. It sits near the height limit (251.6 of 256): a failure there means the label packing changed, not flakiness.
+// both views. It sits near the height limit (269.6 of 274, with the row of Egypt's own kingdoms, 18 high, that came with
+// the history of the world): a failure there means the label packing changed, not flakiness.
 for (const [ query, name ] of [ [ '', 'Jesus' ], [ '?sel=johanan-son-of-kareah', 'Johanan (son of Kareah)' ] ]) {
    test(`Regions keeps Egypt compact with the full wrapped name available${query ? ' on selection' : ''}`, async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo));
@@ -513,7 +514,7 @@ for (const [ query, name ] of [ [ '', 'Jesus' ], [ '?sel=johanan-son-of-kareah',
       const height = (svg: SVGElement | HTMLElement) => (svg as SVGSVGElement).viewBox.baseVal.height;
       const strip = await page.locator('.regions-axis svg').first().evaluate(height);
       expect(strip).toBeLessThan(60);
-      expect(await egypt.evaluate(height) - strip).toBeLessThan(256);
+      expect(await egypt.evaluate(height) - strip).toBeLessThan(274);
    });
 }
 

@@ -332,8 +332,10 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    }, [ view, onView, size ]);
    const geography = { borders: borders.borders, props };
    const atlasError = land.error ? land : borders;
-   // One box set for the main map: place labels claim theirs first, then people labels fit around them.
+   // One box set for the main map: the lens lies over part of it, so it claims its box first (less the air that a
+   // label's box has above its letters); then place labels, then people labels around them.
    const peopleLabels = createLabelBoxes();
+   if (detail && lensBox) peopleLabels.fits(lensBox.left, lensBox.top, lensBox.right - lensBox.left, lensBox.bottom - lensBox.top - 2 * labelScale);
    const placeLabels = layoutPlaceLabels(main.places, projection, props, locale, peopleLabels, labelScale, world);
    function endPointer(id: number) {
       pointers.current.delete(id);

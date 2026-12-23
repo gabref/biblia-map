@@ -160,6 +160,28 @@ function frameCentre(container: HTMLElement): [ number, number ] {
    const mark = container.querySelector('.map-lens-frame-mark')!, n = (name: string) => Number(mark.getAttribute(name));
    return [ n('x') + n('width') / 2, n('y') + n('height') / 2 ];
 }
+it('writes no name of the main map under the lens', async () => {
+   const spots = (container: HTMLElement) => Array.from(container.querySelectorAll('[data-place]'), mark => {
+      const [ x, y ] = mark.getAttribute('transform')!.match(/-?[\d.]+/g)!.map(Number), label = mark.querySelector('text');
+      return { id: mark.getAttribute('data-place'), x, y, from: label && x + Number(label.getAttribute('x')), width: textWidth(label?.textContent ?? '', 11) };
+   });
+   let lens = new DOMRect(0, 0, 0, 0);
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.classList.contains('map-lens') ? lens : new DOMRect(0, 0, 900, 560);
+   });
+   const free = await renderCanvas();
+   // A place with its name on the right: the lens is put just past its dot.
+   const place = spots(free.container).find(({ x, from }) => from !== null && from > x)!;
+   free.unmount();
+   lens = new DOMRect(place.x + 5, place.y - 60, 190, 250);
+
+   const { container } = await renderCanvas();
+   // The letters stand on a line 3 above the dot and are 8 high.
+   const under = spots(container).filter(({ from, width, y }) => from !== null && from < lens.right && from + width > lens.left
+      && y - 3 > lens.top && y - 11 < lens.bottom);
+
+   expect(under).toEqual([]);
+});
 it('moves the lens by its frame on the map, inside the lens and with the arrow keys, and resets it (MAP-1)', async () => {
    const onLensCentre = vi.fn();
    const { props, rerender, container } = await renderCanvas({ lensCentre: [ 35.3, 32.1 ], onLensCentre });

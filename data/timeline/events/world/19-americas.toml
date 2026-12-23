@@ -36,7 +36,7 @@ notes = "NPS: flourished 1-400 CE."
 
 [[events]]
 id = "mesa-verde-cliff-dwellings"
-title = { en = "Pueblo ancestors build cliff dwellings at Mesa Verde", it = "I pueblo antichi costruiscono case nella roccia a Mesa Verde" }
+title = { en = "Pueblo ancestors build cliff dwellings at Mesa Verde", it = "Gli antichi pueblo costruiscono case nella roccia a Mesa Verde" }
 when = { from = "c. 1190 CE", to = "c. 1280 CE", chronology = "secular" }
 region = "north-america"
 importance = "minor"
@@ -58,7 +58,7 @@ notes = "NPS: flourished c. 1000-1350; Treccani: peak c. 1050-1250; museum socie
 
 [[events]]
 id = "norse-reach-newfoundland"
-title = { en = "Norse seafarers settle briefly in Newfoundland", it = "I norreni si stabiliscono per poco a Terranova" }
+title = { en = "Norse seafarers settle briefly in Newfoundland", it = "I norreni si insediano per breve tempo a Terranova" }
 when = { year = "c. 1000 CE", chronology = "secular" }
 place = "l-anse-aux-meadows"
 region = "north-america"
@@ -614,7 +614,7 @@ notes = "Treccani Inca: 1438 victory over the Chanca; Perù: expansion from c. 1
 
 [[events]]
 id = "machu-picchu-built"
-title = { en = "Machu Picchu is inhabited in the Andes", it = "Sulle Ande è abitata Machu Picchu" }
+title = { en = "The Inca live at Machu Picchu, high in the Andes", it = "Gli inca abitano Machu Picchu, sulle Ande" }
 when = { from = "c. 1420 CE", to = "c. 1530 CE", chronology = "secular" }
 place = "machu-picchu"
 region = "south-america"

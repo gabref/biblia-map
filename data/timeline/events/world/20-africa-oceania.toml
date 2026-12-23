@@ -409,7 +409,7 @@ notes = "Derived: the study dates the first landing in Tonga to 2838 years befor
 
 [[events]]
 id = "polynesians-settle-hawaii"
-title = { en = "Polynesians settle the Hawaiian Islands", it = "I Polinesiani si stabiliscono alle Hawaii" }
+title = { en = "Polynesians settle the Hawaiian Islands", it = "I polinesiani si stabiliscono alle Hawaii" }
 when = { between = ["1190 CE", "1290 CE"], alternatives = [{ between = ["1000 CE", "1200 CE"], chronology = "secular", sources = [{ cite = "US National Park Service, Hawaiʻi Volcanoes, “Native Hawaiians”", url = "https://www.nps.gov/havo/learn/historyculture/native-hawaiians.htm" }] }], chronology = "secular" }
 region = "oceania"
 importance = "normal"
@@ -429,7 +429,7 @@ notes = "Radiocarbon studies: 1190-1290. Treccani: waves between the 10th and 14
 
 [[events]]
 id = "polynesians-settle-easter-island"
-title = { en = "Polynesians settle Easter Island and carve its statues", it = "I Polinesiani popolano l’isola di Pasqua e scolpiscono i moai" }
+title = { en = "Polynesians settle Easter Island and carve its statues", it = "I polinesiani popolano l’isola di Pasqua e scolpiscono i moai" }
 when = { from = "c. 1200 CE", to = "c. 1700 CE", chronology = "secular" }
 region = "oceania"
 importance = "minor"
@@ -542,7 +542,7 @@ notes = "90.77% yes: the federal parliament could make laws for Aboriginal peopl
 
 [[events]]
 id = "australian-apology-to-stolen-generations"
-title = { en = "Australia apologises to the Stolen Generations", it = "L’Australia chiede scusa alle «generazioni rubate»" }
+title = { en = "Australia apologises to the Stolen Generations", it = "L’Australia chiede scusa alle “generazioni rubate”" }
 when = { year = "2008 CE", label = { en = "13 February", it = "13 febbraio" }, chronology = "secular" }
 region = "oceania"
 groups = ["australia"]

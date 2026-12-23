@@ -79,3 +79,8 @@ Si parte dal punto fisso e si va verso l'esterno; non passare al passo dopo senz
 17. **Persone dalle genealogie (stimatore).** Chi appare solo nelle genealogie non riceve date a mano: `scripts/timeline/estimate_genealogy.py` stima la finestra dai parenti datati (note «Estimated:», sempre `low`). Fonte: [estimates.md](estimates.md); Gen, Num, 1 Cron 1-9, Luca 3.
     Voci: le persone con periodi «Estimated:» (es. `enoch-son-of-cain`, `irad`, `mehujael`).
     Aperto: una stima non è mai base di un'altra data; rilanciare lo script dopo ogni correzione delle ancore.
+
+## E. Ciò che non dipende dalle ancore
+
+18. **Storia del mondo.** Stati, dinastie ed eventi che la Bibbia non racconta hanno date secolari e non poggiano su nessuno dei passi precedenti: si possono verificare in qualsiasi momento, una parte del mondo alla volta. In «Research» sono una lista a parte, «World history».
+    Aperto: dubbi, discordanze tra le fonti e scelte da confermare, parte per parte, nel [registro world-02](research-log/world-02.md).

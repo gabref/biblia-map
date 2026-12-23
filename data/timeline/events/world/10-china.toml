@@ -498,14 +498,14 @@ notes = "Party plenum of 1978."
 
 [[events]]
 id = "tiananmen-protests"
-title = { en = "The army ends the Tiananmen Square protests", it = "L’esercito pone fine alle proteste di Tiananmen" }
+title = { en = "The army crushes the Tiananmen Square protests", it = "L’esercito reprime le proteste di piazza Tiananmen" }
 when = { year = "1989 CE", chronology = "secular", label = { en = "June", it = "giugno" } }
 place = "beijing"
 groups = ["peoples-republic-of-china"]
 importance = "minor"
 confidence = "high"
 sources = [{ cite = "Treccani, Dizionario di Storia, “Cina”", url = "https://www.treccani.it/enciclopedia/cina_(Dizionario-di-Storia)/" }, { cite = "Treccani, “Cina”", url = "https://www.treccani.it/enciclopedia/cina/" }]
-notes = "Protests April-June; the army moves in on 3 June."
+notes = "Protests from April; martial law on 19 May; on 3 June the army moves in with force and people are killed (Treccani, “Cina”)."
 
 [[events]]
 id = "covid-19-first-reported-in-wuhan"

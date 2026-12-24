@@ -1,0 +1,34 @@
+# Places for the ancient writers (batch writers).
+
+[defaults]
+scope = "world"
+
+[[places]]
+id = "hierapolis"
+name = { en = "Hierapolis", it = "Ierapoli" }
+region = "asia-minor"
+lat = 37.925
+lon = 29.126
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Hierapolis”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hierapolis" }]
+
+[[places]]
+id = "lyon"
+name = { en = "Lyon", it = "Lione" }
+region = "western-europe"
+lat = 45.768
+lon = 4.835
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Lyon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Lyon" }]
+
+[[places]]
+id = "hippo-regius"
+name = { en = "Hippo Regius", it = "Ippona" }
+region = "africa"
+lat = 36.883
+lon = 7.75
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Wikipedia, coordinates of “Hippo Regius”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Hippo+Regius" }]

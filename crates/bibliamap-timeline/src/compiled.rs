@@ -3,8 +3,8 @@ pub use crate::date::{Precision, Qualifier};
 pub use crate::index::{EntryKind, Lang, LangText};
 pub use crate::raw::{
    Confidence, DescentKind, EventKind, FulfilmentKind, GroupKind, Importance, Mode as RefersToMode,
-   PeriodRole as Role, PlaceKind, RelationKind, Review, Role as PersonRole, Scope, Sex, TodayState,
-   Travel as TravelBy,
+   PeriodRole as Role, PlaceKind, RelationKind, Review, Role as PersonRole, Scope, Sex, TextKind,
+   TodayState, Travel as TravelBy,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -501,6 +501,14 @@ pub struct Event {
    pub color: Option<PaletteKey>,
    pub refs: Vec<VerseRange>,
    pub tags: Vec<String>,
+   #[serde(skip_serializing_if = "Option::is_none")]
+   pub summary: Option<LangText>,
+   #[serde(skip_serializing_if = "Option::is_none")]
+   pub text_kind: Option<TextKind>,
+   #[serde(skip_serializing_if = "Vec::is_empty")]
+   pub finds: Vec<String>,
+   #[serde(skip_serializing_if = "Vec::is_empty")]
+   pub found_by: Vec<String>,
    #[serde(flatten)]
    pub meta: EntryMeta,
 }

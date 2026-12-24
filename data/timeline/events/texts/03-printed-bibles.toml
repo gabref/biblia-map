@@ -1,0 +1,738 @@
+# The history of the texts: printed Bibles, printed and critical texts and modern translations, from 1450.
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "malermi-italian-bible"
+title = { en = "Malermi’s Italian Bible", it = "Bibbia italiana del Malermi" }
+short = { en = "Malermi’s Bible", it = "Bibbia del Malermi" }
+summary = { en = "The first complete Bible printed in Italian. In eight months the monk Nicolò Malermi, or Malerbi, corrected older translations against the Latin. It had at least thirty editions in a century.", it = "La prima Bibbia completa stampata in italiano. In otto mesi il monaco Nicolò Malermi, o Malerbi, corresse sul latino traduzioni più antiche. In un secolo ebbe almeno trenta edizioni." }
+textKind = "version"
+when = { year = "1471 CE" }
+place = "venice"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }, { cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }, { cite = "Treccani, Dizionario Biografico, “Malerbi, Nicolò”", url = "https://www.treccani.it/enciclopedia/nicolo-malerbi_(Dizionario-Biografico)/" }]
+notes = "Published 1 August 1471. The Watchtower spells the name Malerbi. Another Italian Bible, long attributed to Jenson, came out on 1 October of the same year. Treccani counts the thirty editions up to 1567."
+
+[[events]]
+id = "soncino-hebrew-bible"
+title = { en = "Soncino Hebrew Bible", it = "Bibbia ebraica di Soncino" }
+short = { en = "Soncino Bible", it = "Bibbia di Soncino" }
+summary = { en = "The first complete Hebrew Bible to be printed, with vowel points and accents. Luther translated from a copy of a later edition, made at Brescia by the same family of Jewish printers.", it = "La prima Bibbia ebraica completa a essere stampata, con vocali e accenti. Lutero tradusse da una copia di un’edizione successiva, stampata a Brescia dalla stessa famiglia di tipografi ebrei." }
+textKind = "edition"
+when = { year = "1488 CE" }
+place = "soncino"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 October 1960, “The Church Started with the Holy Scriptures”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960723" }, { cite = "Jewish Encyclopedia, “Bible Editions”", url = "https://www.jewishencyclopedia.com/articles/3262-bible-editions" }, { cite = "Treccani, “Soncino”", url = "https://www.treccani.it/enciclopedia/soncino/" }]
+notes = "Both The Watchtower and the Jewish Encyclopedia give 23 February 1488. The Brescia edition is of 1494."
+
+[[events]]
+id = "complutensian-polyglot"
+title = { en = "Complutensian Polyglot", it = "Poliglotta Complutense" }
+summary = { en = "The first polyglot Bible, with Hebrew, Greek and Latin side by side, was a project of Cardinal Cisneros. It has the first New Testament ever printed in Greek, but was released only in 1522.", it = "La prima Bibbia poliglotta, con ebraico, greco e latino affiancati, voluta dal cardinale Cisneros. Contiene il primo Nuovo Testamento greco mai stampato, ma uscì al pubblico solo nel 1522." }
+textKind = "edition"
+when = { from = "1514 CE", to = "1517 CE" }
+place = "alcala-de-henares"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 April 2004, “The Complutensian Polyglot—A Historic Translation Tool”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2004285" }, { cite = "The Watchtower, 15 June 1992, “The Spanish Bible’s Battle for Survival”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992442" }, { cite = "The Watchtower, 1 February 1962, “Why Is It Missing from the New World Translation?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1962086" }]
+notes = "Drawn over the years of printing; the six volumes were finished on 10 July 1517. Some parts are in Aramaic. The pope approved the work in 1520."
+
+[[events]]
+id = "erasmus-greek-new-testament"
+title = { en = "Erasmus’ Greek New Testament", it = "Nuovo Testamento greco di Erasmo" }
+short = { en = "Erasmus’ Greek text", it = "Testo greco di Erasmo" }
+summary = { en = "The first Greek New Testament to be published in print, beside a new Latin translation. Luther and Tyndale translated from its later editions.", it = "Il primo Nuovo Testamento greco pubblicato a stampa, accanto a una nuova traduzione latina. Lutero e Tyndale tradussero dalle sue edizioni successive." }
+textKind = "edition"
+when = { year = "1516 CE" }
+place = "basel"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 6 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }, { cite = "Awake!, No. 6, 2016, “Desiderius Erasmus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102016208" }, { cite = "The Watchtower, 1 February 1962, “Why Is It Missing from the New World Translation?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1962086" }]
+notes = "Later editions 1519, 1522, 1527, 1535. Luther used that of 1519, Tyndale that of 1522 (The Watchtower, 1962)."
+
+[[events]]
+id = "luther-new-testament"
+title = { en = "Luther’s German New Testament", it = "Nuovo Testamento tedesco di Lutero" }
+short = { en = "Luther’s Testament", it = "N. Testamento di Lutero" }
+summary = { en = "Luther translated Erasmus’ Greek text while hiding in Wartburg castle. It came out in September without his name: a copy cost a maid’s yearly wages, yet 6,000 were printed within a year.", it = "Lutero tradusse il testo greco di Erasmo mentre viveva nascosto alla Wartburg. Uscì anonimo in settembre: una copia costava la paga annua di una domestica, eppure in un anno se ne stamparono 6.000." }
+textKind = "version"
+when = { year = "1522 CE" }
+region = "central-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 September 2003, “Martin Luther—The Man and His Legacy”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2003686" }, { cite = "“All Scripture Is Inspired”, study 6 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }]
+notes = "Known as the September Bible."
+
+[[events]]
+id = "bomberg-rabbinic-bible"
+title = { en = "Second Rabbinic Bible of Bomberg", it = "Seconda Bibbia rabbinica di Bomberg" }
+short = { en = "Rabbinic Bible", it = "Bibbia rabbinica" }
+summary = { en = "Jacob ben Chayyim edited this Hebrew Bible with its Masoretic notes for the printer Daniel Bomberg. It stayed the standard printed text into the 19th century.", it = "Jacob ben Chayyim curò per il tipografo Daniel Bomberg questa Bibbia ebraica con le note masoretiche. Restò il testo stampato di riferimento fino all’Ottocento." }
+textKind = "edition"
+when = { from = "1524 CE", to = "1525 CE" }
+place = "venice"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 5 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+
+[[events]]
+id = "lefevre-french-bible"
+title = { en = "French Bible of Lefèvre d’Étaples", it = "Bibbia francese di Lefèvre d’Étaples" }
+short = { en = "Lefèvre’s Bible", it = "Bibbia di Lefèvre" }
+summary = { en = "The first complete Bible printed in French. Jacques Lefèvre d’Étaples, a Catholic scholar, translated the Latin Vulgate, correcting it from Hebrew and Greek; no printer in France dared to print it.", it = "La prima Bibbia completa stampata in francese. Lo studioso cattolico Jacques Lefèvre d’Étaples tradusse la Vulgata, correggendola sull’ebraico e sul greco; in Francia nessun tipografo osò stamparla." }
+textKind = "version"
+when = { year = "1530 CE" }
+place = "antwerp"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 September 2002, “A Refuge for Bible Printing”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102002648" }, { cite = "Awake!, 8 December 1997, “The French Bible’s Fight for Survival”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101997884" }, { cite = "The Watchtower, No. 6, 2016, “Lefèvre d’Étaples—He Wanted the Common People to Know God’s Word”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2016405" }]
+notes = "His New Testament had come out in Paris in 1523."
+
+[[events]]
+id = "tyndale-pentateuch"
+title = { en = "Tyndale’s English Pentateuch", it = "Pentateuco inglese di Tyndale" }
+short = { en = "Tyndale’s Pentateuch", it = "Pentateuco di Tyndale" }
+summary = { en = "Working in hiding abroad, William Tyndale was the first to translate directly from Hebrew into English. Here God’s name, in the form Iehouah, appeared in English for the first time.", it = "Nascosto all’estero, William Tyndale fu il primo a tradurre direttamente dall’ebraico in inglese. Qui il nome di Dio, nella forma Iehouah, comparve per la prima volta in quella lingua." }
+textKind = "version"
+when = { year = "1530 CE" }
+place = "antwerp"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 September 1997, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }, { cite = "Awake!, 8 September 2002, “A Refuge for Bible Printing”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102002648" }, { cite = "New World Translation, appendix A4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070204" }, { cite = "New World Translation, glossary, “Tyndale, William”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077434" }]
+
+[[events]]
+id = "brucioli-italian-bible"
+title = { en = "Brucioli’s Italian Bible", it = "Bibbia italiana del Brucioli" }
+short = { en = "Brucioli’s Bible", it = "Bibbia del Brucioli" }
+summary = { en = "The first Italian Bible based on the Hebrew and Greek texts, by the Florentine Antonio Brucioli. Some editions have God’s name as Ieova. Protestants and dissenters read it for almost a century.", it = "La prima Bibbia italiana basata sul testo ebraico e greco, opera del fiorentino Antonio Brucioli. In alcune edizioni c’è il nome di Dio, nella forma Ieova. Per quasi un secolo la lessero protestanti e dissidenti." }
+textKind = "version"
+when = { year = "1532 CE" }
+place = "venice"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }, { cite = "Treccani, Dizionario Biografico, “Brucioli, Antonio”", url = "https://www.treccani.it/enciclopedia/antonio-brucioli_(Dizionario-Biografico)/" }]
+notes = "His New Testament came out in 1530. The Dizionario Biografico says the Bible of 1532 rested in great part on the Latin translation of Sante Pagnini (1527), itself made from the Hebrew and Greek."
+
+[[events]]
+id = "olivetan-french-bible"
+title = { en = "Olivétan’s French Bible", it = "Bibbia francese di Olivétan" }
+short = { en = "Olivétan’s Bible", it = "Bibbia di Olivétan" }
+summary = { en = "The first French Bible translated from Hebrew and Greek, paid for largely by the Waldensians. Olivétan, a cousin of Calvin, signed himself “the humble little translator”.", it = "La prima Bibbia francese tradotta dall’ebraico e dal greco, pagata in gran parte dai valdesi. Olivétan, cugino di Calvino, si firmò “l’umile e piccolo traduttore”." }
+textKind = "version"
+when = { year = "1535 CE" }
+place = "neuchatel"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 September 2011, “Olivétan—‘The Humble Little Translator’ of the French Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2011648" }, { cite = "Awake!, 8 December 1997, “The French Bible’s Fight for Survival”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101997884" }]
+notes = "Printed on 4 June 1535. The Waldensians put up 500 of the 800 gold crowns needed. God’s name is mostly rendered “The Eternal”, in several places “Jehovah”."
+
+[[events]]
+id = "coverdale-english-bible"
+title = { en = "Coverdale’s English Bible", it = "Bibbia inglese di Coverdale" }
+short = { en = "Coverdale’s Bible", it = "Bibbia di Coverdale" }
+summary = { en = "The first complete Bible printed in English. Miles Coverdale revised Tyndale’s work and filled it out from Latin and German versions.", it = "La prima Bibbia completa stampata in inglese. Miles Coverdale rivide il lavoro di Tyndale e lo completò servendosi di versioni latine e tedesche." }
+textKind = "version"
+when = { year = "1535 CE" }
+region = "europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 June 2012, “Coverdale and the First Complete Printed English Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2012408" }]
+notes = "The page says only that it was printed in Continental Europe, hence the region."
+
+[[events]]
+id = "munster-hebrew-matthew"
+title = { en = "Münster’s Hebrew Gospel of Matthew", it = "Vangelo di Matteo in ebraico di Münster" }
+short = { en = "Münster’s Matthew", it = "Matteo di Münster" }
+summary = { en = "Sebastian Münster published Matthew’s Gospel in Hebrew with a Latin translation. Some verses carry the Hebrew letters of God’s name.", it = "Sebastian Münster pubblicò il Vangelo di Matteo in ebraico con una traduzione latina. In alcuni versetti compaiono le lettere ebraiche del nome di Dio." }
+textKind = "version"
+when = { year = "1537 CE" }
+place = "basel"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "New World Translation, appendix C4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070244" }]
+
+[[events]]
+id = "trent-decree-on-the-vulgate"
+title = { en = "The Council of Trent’s decree on the Vulgate", it = "Decreto del concilio di Trento sulla Vulgata" }
+short = { en = "Trent and the Vulgate", it = "Trento e la Vulgata" }
+summary = { en = "The council declared the Latin Vulgate “authentic”: it became the Catholic Church’s reference text, and a revision was called for. On Bibles in the people’s languages it took no final stand.", it = "Il concilio dichiarò “autentica” la Vulgata latina, che divenne il testo di riferimento della Chiesa Cattolica, e ne chiese una revisione. Sulle Bibbie in volgare non prese una posizione definitiva." }
+textKind = "edition"
+when = { year = "1546 CE" }
+place = "trento"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 April 2009, “Even in a Dead Language, the Bible Is Alive”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009251" }, { cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }]
+notes = "The revision asked for is the Sixtine–Clementine Vulgate of 1592."
+
+[[events]]
+id = "estienne-greek-text-1550"
+title = { en = "Estienne’s Greek New Testament", it = "Nuovo Testamento greco di Estienne" }
+short = { en = "Estienne’s Greek text", it = "Testo greco di Estienne" }
+summary = { en = "Robert Estienne’s third edition noted readings from some 15 manuscripts. In Britain it became the “received text”, the one everybody accepted, and the basis of the King James Version.", it = "La terza edizione di Robert Estienne riportava varianti di una quindicina di manoscritti. In Gran Bretagna divenne il “testo ricevuto”, cioè accettato da tutti, base della Bibbia del re Giacomo." }
+textKind = "edition"
+when = { year = "1550 CE" }
+place = "paris"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 6 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }, { cite = "The Watchtower, 15 April 1995, “A Printer Who Left His Mark”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995282" }, { cite = "The Watchtower, 1 February 1962, “Why Is It Missing from the New World Translation?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1962086" }]
+notes = "The Watchtower of 1962 says others hold that Beza’s edition of 1589 was the English received text."
+
+[[events]]
+id = "estienne-verse-numbers"
+title = { en = "Estienne’s verse numbers", it = "Numeri dei versetti di Estienne" }
+short = { en = "Verse numbers", it = "Numeri dei versetti" }
+summary = { en = "Robert Estienne numbered the verses of the New Testament; two years later his French Bible had them throughout. The same numbering is used today.", it = "Robert Estienne numerò i versetti del Nuovo Testamento; due anni dopo la sua Bibbia francese li aveva in tutto il testo. È la numerazione usata ancora oggi." }
+textKind = "edition"
+when = { year = "1551 CE" }
+place = "geneva"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 April 1995, “A Printer Who Left His Mark”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995282" }, { cite = "“All Scripture Is Inspired”, study 6 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }]
+notes = "Estienne moved to Geneva in November 1550 and reprinted his Greek New Testament there in 1551, with two Latin versions beside it."
+
+[[events]]
+id = "index-of-1559-vernacular-bibles"
+title = { en = "Ban on Bibles in the people’s languages", it = "Divieto delle Bibbie in volgare" }
+short = { en = "Index of 1559", it = "Indice del 1559" }
+summary = { en = "Paul IV’s Index of Forbidden Books barred Catholics from reading, selling, translating or owning such Bibles. The Index of 1596 had them destroyed; for some 200 years no Catholic put the Bible into Italian.", it = "L’Indice dei libri proibiti di Paolo IV vietò ai cattolici di leggere, vendere, tradurre o possedere tali Bibbie. Quello del 1596 le fece distruggere: per circa 200 anni nessun cattolico tradusse la Bibbia in italiano." }
+textKind = "edition"
+when = { year = "1559 CE" }
+place = "rome"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }]
+notes = "Brucioli’s translation was named among the forbidden ones."
+
+[[events]]
+id = "geneva-bible"
+title = { en = "Geneva Bible", it = "Bibbia di Ginevra" }
+summary = { en = "English exiles in Geneva, led by William Whittingham, made the first English Bible with numbered verses, in easy-to-read type and with maps and notes. Shakespeare took his Bible quotations from it.", it = "Esuli inglesi a Ginevra, guidati da William Whittingham, fecero la prima Bibbia inglese con i versetti numerati, in caratteri facili da leggere e con cartine e note. Da questa citava Shakespeare." }
+textKind = "version"
+when = { year = "1560 CE" }
+place = "geneva"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Awake!, 22 August 2004, “The Geneva Bible—A Forgotten Translation”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102004604" }, { cite = "Awake!, December 2011, “The King James Version—How It Became Popular”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102011446" }]
+
+[[events]]
+id = "reina-spanish-bible"
+title = { en = "Casiodoro de Reina’s Spanish Bible", it = "Bibbia spagnola di Casiodoro de Reina" }
+short = { en = "Reina’s Bible", it = "Bibbia di Reina" }
+summary = { en = "The first complete Spanish Bible from the original languages, by a former monk hunted by the Inquisition. It uses God’s name in the form Iehoua.", it = "La prima Bibbia spagnola completa dalle lingue originali, opera di un ex monaco ricercato dall’Inquisizione. Usa il nome di Dio nella forma Iehoua." }
+textKind = "version"
+when = { year = "1569 CE" }
+place = "basel"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 June 1996, “Casiodoro de Reina’s Fight for a Spanish Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1996406" }, { cite = "The Watchtower, 15 June 1992, “The Spanish Bible’s Battle for Survival”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992442" }]
+
+[[events]]
+id = "rheims-douay-bible"
+title = { en = "Rheims–Douay Bible", it = "Bibbia di Reims-Douai" }
+summary = { en = "The English Bible of Catholic exiles, made from the Latin Vulgate: the New Testament came out at Reims, the Old at Douai many years later.", it = "La Bibbia inglese degli esuli cattolici, tradotta dalla Vulgata latina: il Nuovo Testamento uscì a Reims, l’Antico a Douai molti anni dopo." }
+textKind = "version"
+when = { from = "1582 CE", to = "1610 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si), table of Bibles", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }, { cite = "Catholic Encyclopedia, “Versions of the Bible”", url = "https://www.newadvent.org/cathen/15367a.htm" }]
+notes = "New Testament 1582 (Reims), Old Testament 1609-10 (Douai)."
+
+[[events]]
+id = "clementine-vulgate"
+title = { en = "Sixtine–Clementine Vulgate", it = "Vulgata sisto-clementina" }
+short = { en = "Clementine Vulgate", it = "Vulgata clementina" }
+summary = { en = "The revision of the Latin Bible asked for at Trent, issued under Clement VIII after a faulty printing was withdrawn. It long stayed the official Catholic text; the Nova Vulgata came in 1979.", it = "La revisione della Bibbia latina chiesta a Trento, uscita sotto Clemente VIII dopo il ritiro di una stampa piena di errori. Rimase a lungo il testo cattolico ufficiale; la Nova Vulgata è del 1979." }
+textKind = "edition"
+when = { year = "1592 CE" }
+place = "rome"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 April 2009, “Even in a Dead Language, the Bible Is Alive”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009251" }, { cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+
+[[events]]
+id = "hutter-nuremberg-polyglot"
+title = { en = "Hutter’s New Testament in twelve languages", it = "Nuovo Testamento in 12 lingue di Hutter" }
+short = { en = "Hutter’s Polyglot", it = "Poliglotta di Hutter" }
+summary = { en = "Elias Hutter printed the New Testament in twelve languages at once. Finding no Hebrew translation to include, he made one himself in just a year, and put God’s name in it.", it = "Elias Hutter stampò il Nuovo Testamento in dodici lingue insieme. Non trovando una traduzione ebraica da inserire, la fece lui stesso in appena un anno, e vi mise il nome di Dio." }
+textKind = "edition"
+when = { year = "1599 CE" }
+place = "nuremberg"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, No. 4, 2017, “Elias Hutter and His Remarkable Hebrew Bibles”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2017128" }, { cite = "New World Translation, appendix C4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070244" }]
+notes = "Appendix C4 gives 1599-1600."
+
+[[events]]
+id = "valera-spanish-bible"
+title = { en = "Cipriano de Valera’s revision", it = "Revisione di Cipriano de Valera" }
+short = { en = "Valera’s revision", it = "Revisione di Valera" }
+summary = { en = "Another former monk from Seville revised Reina’s translation. As Reina-Valera it became the Bible most used by Spanish-speaking Protestants.", it = "Un altro ex monaco di Siviglia rivide la traduzione di Reina. Con il nome di Reina-Valera divenne la Bibbia più usata dai protestanti di lingua spagnola." }
+textKind = "version"
+when = { year = "1602 CE" }
+place = "amsterdam"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 June 1992, “The Spanish Bible’s Battle for Survival”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992442" }]
+
+[[events]]
+id = "elzevir-received-text"
+title = { en = "Elzevir “received text”", it = "“Testo ricevuto” degli Elzevir" }
+short = { en = "Received text", it = "Testo ricevuto" }
+summary = { en = "In their Greek New Testament the Dutch printers Elzevir told readers that they now had the text accepted by everybody. The name stuck: Textus Receptus, the “received text”.", it = "Nel loro Nuovo Testamento greco i tipografi olandesi Elzevir scrissero al lettore che ora aveva il testo accettato da tutti. Il nome rimase: Textus Receptus, il “testo ricevuto”." }
+textKind = "edition"
+when = { year = "1633 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 February 1962, “Why Is It Missing from the New World Translation?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1962086" }, { cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "Second of seven Elzevir editions, printed at Leiden."
+
+[[events]]
+id = "statenvertaling"
+title = { en = "Statenvertaling, the Dutch States Bible", it = "Statenvertaling, la Bibbia olandese degli Stati" }
+short = { en = "Statenvertaling", it = "Statenvertaling" }
+summary = { en = "The Synod of Dort ordered a Dutch Bible from the original languages. Six translators had to agree on every sentence; for two centuries no other book was in so many Dutch homes.", it = "Il sinodo di Dordrecht volle una Bibbia olandese dalle lingue originali. Sei traduttori dovevano accordarsi su ogni frase; per due secoli nessun altro libro fu in tante case olandesi." }
+textKind = "version"
+when = { year = "1637 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si), table of Bibles", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }, { cite = "New World Translation, appendix C4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070244" }, { cite = "Calvin University, Meeter Center, “The Statenvertaling Bible”", url = "https://calvin.edu/centers-institutes/meeter-center/about-the-synod-of-dordt/the-statenvertaling-bible" }]
+notes = "Appendix C4 gives Leiden, 1636 (1637)."
+
+[[events]]
+id = "london-polyglot"
+title = { en = "London Polyglot of Brian Walton", it = "Poliglotta di Londra di Brian Walton" }
+short = { en = "London Polyglot", it = "Poliglotta di Londra" }
+summary = { en = "Brian Walton edited a many-language Bible built on the Antwerp Polyglot, adding ancient translations such as the Ethiopic and the Persian.", it = "Brian Walton curò una Bibbia in più lingue basata sulla Poliglotta di Anversa, aggiungendo antiche traduzioni come quella etiopica e quella persiana." }
+textKind = "edition"
+when = { from = "1655 CE", to = "1657 CE" }
+place = "london"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 August 2005, “The Royal Bible—A Milestone in Scholarship”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005603" }]
+
+[[events]]
+id = "almeida-new-testament"
+title = { en = "Almeida’s Portuguese New Testament", it = "Nuovo Testamento portoghese di Almeida" }
+short = { en = "Almeida’s Testament", it = "N. Testamento di Almeida" }
+summary = { en = "João Ferreira de Almeida, a Portuguese Protestant in Asia, had begun translating as a teenager. The whole Bible was complete only in 1751; Bibles based on his are still among the most used in Portuguese.", it = "João Ferreira de Almeida, protestante portoghese in Asia, aveva iniziato a tradurre da ragazzo. La Bibbia intera fu completa solo nel 1751; quelle basate sulla sua sono ancora tra le più diffuse in portoghese." }
+textKind = "version"
+when = { year = "1681 CE" }
+place = "amsterdam"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 July 2007, “The First Bible in Portuguese—A Story of Perseverance”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2007483" }]
+notes = "Revisers in the Netherlands had altered his text, and he had the worst errors corrected by hand. He died in 1691, while working on the last chapter of Ezekiel."
+
+[[events]]
+id = "ziegenbalg-tamil-new-testament"
+title = { en = "Ziegenbalg’s Tamil New Testament", it = "Nuovo Testamento tamil di Ziegenbalg" }
+short = { en = "Tamil New Testament", it = "N. Testamento tamil" }
+summary = { en = "A German at the Danish station of Tranquebar learned Tamil among children, writing in the dust, and translated the Christian Greek Scriptures.", it = "Un tedesco della stazione danese di Tranquebar imparò il tamil fra i bambini, scrivendo nella polvere, e tradusse le Scritture Greche Cristiane." }
+textKind = "version"
+when = { year = "1714 CE" }
+region = "india"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Awake!, 8 June 1979, “Translating the Bible in India”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/101979409" }]
+notes = "The whole Tamil Bible appeared in 1728."
+
+[[events]]
+id = "saur-german-bible-germantown"
+title = { en = "Saur’s German Bible of Germantown", it = "Bibbia tedesca di Saur a Germantown" }
+short = { en = "Saur’s Bible", it = "Bibbia di Saur" }
+summary = { en = "Christoph Saur printed Luther’s German Bible in Pennsylvania: the first Bible in a European language to be published in the Americas.", it = "Christoph Saur stampò in Pennsylvania la Bibbia tedesca di Lutero: la prima Bibbia in una lingua europea pubblicata nelle Americhe." }
+textKind = "edition"
+when = { year = "1743 CE", chronology = "secular" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Bridwell Library, “First American Translation of a European Bible Translation”", url = "https://bridwell.omeka.net/exhibits/show/prothrobible/american/saur" }]
+
+[[events]]
+id = "martini-italian-bible"
+title = { en = "Martini’s Italian Bible", it = "Bibbia italiana del Martini" }
+short = { en = "Martini’s Bible", it = "Bibbia del Martini" }
+summary = { en = "After Rome allowed approved translations in 1757, Antonio Martini, later archbishop of Florence, put the Latin Vulgate into Italian. For about 150 years it was the only version for Italian Catholics.", it = "Dopo che nel 1757 Roma permise le traduzioni approvate, Antonio Martini, poi arcivescovo di Firenze, tradusse la Vulgata in italiano. Per circa 150 anni fu l’unica versione per i cattolici italiani." }
+textKind = "version"
+when = { from = "1769 CE", to = "1781 CE" }
+region = "italy"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }, { cite = "Treccani, “Martini, Antonio”", url = "https://www.treccani.it/enciclopedia/antonio-martini/" }]
+notes = "Treccani: New Testament 1769-71, Old Testament 1776-81, final edition 1782-92."
+
+[[events]]
+id = "kennicott-hebrew-variants"
+title = { en = "Kennicott’s Hebrew variants", it = "Le varianti ebraiche di Kennicott" }
+short = { en = "Kennicott’s variants", it = "Varianti di Kennicott" }
+summary = { en = "Benjamin Kennicott of Oxford published the differences found in over 600 Hebrew manuscripts, an early step in the critical study of the text.", it = "Benjamin Kennicott di Oxford pubblicò le differenze trovate in oltre 600 manoscritti ebraici, un primo passo nello studio critico del testo." }
+textKind = "edition"
+when = { from = "1776 CE", to = "1780 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 5 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "Treccani, “Kennicott, Benjamin”", url = "https://www.treccani.it/enciclopedia/benjamin-kennicott/" }]
+
+[[events]]
+id = "de-rossi-hebrew-variants"
+title = { en = "De Rossi’s Hebrew variants", it = "Le varianti ebraiche di De Rossi" }
+short = { en = "De Rossi’s variants", it = "Varianti di De Rossi" }
+summary = { en = "Giovanni Bernardo De Rossi, who taught Oriental languages at Parma, published the variant readings of over 800 Hebrew manuscripts, besides those already compared by Kennicott.", it = "Giovanni Bernardo De Rossi, che insegnava lingue orientali a Parma, pubblicò le varianti di oltre 800 manoscritti ebraici, in aggiunta a quelli già confrontati da Kennicott." }
+textKind = "edition"
+when = { from = "1784 CE", to = "1798 CE" }
+region = "italy"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 5 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "Treccani, Enciclopedia Italiana, “De Rossi, Giovanni Bernardo”", url = "https://www.treccani.it/enciclopedia/de-rossi-giovanni-bernardo_(Enciclopedia-Italiana)/" }]
+notes = "Four volumes 1784-88 (Treccani); 1784-98 with the supplement."
+
+[[events]]
+id = "griesbach-greek-text"
+title = { en = "Griesbach’s Greek New Testament", it = "Testo greco di Griesbach" }
+short = { en = "Griesbach’s text", it = "Testo di Griesbach" }
+summary = { en = "J. J. Griesbach could use the hundreds of Greek manuscripts then coming to light and began to move away from the received text. The Emphatic Diaglott prints his Greek text.", it = "J. J. Griesbach poté usare le centinaia di manoscritti greci che allora venivano alla luce e cominciò a staccarsi dal testo ricevuto. Il suo testo greco è quello della Emphatic Diaglott." }
+textKind = "edition"
+when = { from = "1796 CE", to = "1806 CE" }
+region = "central-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 6 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }, { cite = "The Watchtower, 1 February 1962, “Why Is It Missing from the New World Translation?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1962086" }, { cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "The two volumes of his chief edition. Treccani places his editions at Halle (1774 and 1796) and Leipzig (1805)."
+
+[[events]]
+id = "bible-in-71-languages"
+title = { en = "The Bible in 71 languages", it = "La Bibbia in 71 lingue" }
+short = { en = "71 languages", it = "71 lingue" }
+summary = { en = "By this date the whole Bible or some part of it had appeared in 71 languages, three and a half centuries after printing began.", it = "A questa data la Bibbia, per intero o in parte, era uscita in 71 lingue, tre secoli e mezzo dopo l’inizio della stampa." }
+textKind = "version"
+when = { year = "1800 CE" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }]
+notes = "The chart in The Watchtower of 15 October 1997 estimates 81 languages for 1804."
+
+[[events]]
+id = "lachmann-greek-text"
+title = { en = "Lachmann’s Greek New Testament", it = "Testo greco di Lachmann" }
+short = { en = "Lachmann’s text", it = "Testo di Lachmann" }
+summary = { en = "Karl Lachmann of Berlin was the first to build the Greek text wholly on ancient witnesses, setting the received text aside.", it = "Karl Lachmann, di Berlino, fu il primo a fondare il testo greco interamente su testimoni antichi, mettendo da parte il testo ricevuto." }
+textKind = "edition"
+when = { year = "1831 CE" }
+place = "berlin"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 1 February 1962, “Why Is It Missing from the New World Translation?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1962086" }, { cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+
+[[events]]
+id = "diaglott"
+title = { en = "The Emphatic Diaglott", it = "The Emphatic Diaglott" }
+summary = { en = "Benjamin Wilson set Griesbach’s Greek text with a word-for-word English between the lines and, beside it, his own version, which has the name Jehovah 18 times.", it = "Benjamin Wilson presentò il testo greco di Griesbach con l’inglese parola per parola fra le righe e, accanto, la propria versione, che riporta 18 volte il nome Geova." }
+textKind = "edition"
+when = { year = "1864 CE" }
+place = "new-york-city"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Emphatic Diaglott, The”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077435" }, { cite = "“All Scripture Is Inspired”, study 7 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }, { cite = "New World Translation, appendix C4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070244" }]
+notes = "Only the Christian Greek Scriptures. The Watch Tower Society became its publisher in 1902."
+
+[[events]]
+id = "tischendorf-eighth-edition"
+title = { en = "Tischendorf’s eighth Greek edition", it = "Ottava edizione greca di Tischendorf" }
+short = { en = "Tischendorf’s text", it = "Testo di Tischendorf" }
+summary = { en = "Constantin von Tischendorf’s largest critical edition rests above all on Codex Sinaiticus, the manuscript he brought to light.", it = "La più ampia edizione critica di Constantin von Tischendorf si fonda soprattutto sul codice Sinaitico, il manoscritto che egli fece conoscere." }
+textKind = "edition"
+when = { year = "1872 CE", alternatives = [{ from = { year = "1869 CE", chronology = "secular" }, to = { year = "1872 CE", chronology = "secular" }, chronology = "secular", notes = "The years in which the two volumes came out.", sources = [{ cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }] }] }
+region = "central-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 6 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }, { cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "Printed at Leipzig (Treccani)."
+
+[[events]]
+id = "delitzsch-hebrew-new-testament"
+title = { en = "Delitzsch’s Hebrew New Testament", it = "Nuovo Testamento ebraico di Delitzsch" }
+short = { en = "Delitzsch’s Hebrew NT", it = "NT ebraico di Delitzsch" }
+summary = { en = "Franz Delitzsch translated the Christian Greek Scriptures into Hebrew, writing God’s name, whole or abbreviated, in many verses.", it = "Franz Delitzsch tradusse in ebraico le Scritture Greche Cristiane, scrivendo il nome di Dio, intero o abbreviato, in molti versetti." }
+textKind = "version"
+when = { year = "1877 CE" }
+region = "central-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "New World Translation, appendix C4", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070244" }]
+notes = "Leipzig."
+
+[[events]]
+id = "westcott-hort-greek-text"
+title = { en = "Westcott and Hort’s Greek text", it = "Testo greco di Westcott e Hort" }
+short = { en = "Westcott and Hort", it = "Westcott e Hort" }
+summary = { en = "Two Cambridge scholars spent nearly thirty years on this Greek New Testament. The New World Translation was made principally from it.", it = "Due studiosi di Cambridge lavorarono quasi trent’anni a questo Nuovo Testamento greco. La Traduzione del Nuovo Mondo si basa principalmente su di esso." }
+textKind = "edition"
+when = { year = "1881 CE" }
+region = "western-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 6 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990133" }, { cite = "New World Translation, glossary, “Westcott and Hort Greek text”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077437" }]
+
+[[events]]
+id = "english-revised-version"
+title = { en = "English Revised Version", it = "English Revised Version" }
+short = { en = "Revised Version", it = "Revised Version" }
+summary = { en = "A revision of the King James Version made in England with newer knowledge of the Greek text: first the New Testament, four years later the Old, and last the Apocrypha.", it = "Una revisione della Bibbia del re Giacomo fatta in Inghilterra con nuove conoscenze del testo greco: prima il Nuovo Testamento, quattro anni dopo l’Antico e infine gli apocrifi." }
+textKind = "version"
+when = { from = "1881 CE", to = "1895 CE", alternatives = [{ from = { year = "1881 CE", chronology = "secular" }, to = { year = "1885 CE", chronology = "secular" }, chronology = "secular", notes = "New Testament 1881, Old Testament 1885, without the Apocrypha of 1895.", sources = [{ cite = "Bible Research, “English Revised Version”", url = "https://www.bible-researcher.com/erv.html" }] }] }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si), table of Bibles", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }, { cite = "Bible Research, “English Revised Version”", url = "https://www.bible-researcher.com/erv.html" }, { cite = "Awake!, December 2011, “The King James Version—How It Became Popular”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102011446" }]
+notes = "Work on it began in 1870."
+
+[[events]]
+id = "ginsburg-hebrew-text"
+title = { en = "Ginsburg’s Hebrew Bible", it = "Bibbia ebraica di Ginsburg" }
+short = { en = "Ginsburg’s text", it = "Testo di Ginsburg" }
+summary = { en = "C. D. Ginsburg spent many years on a critical Hebrew text with its Masoretic evidence; a final revision followed in 1926.", it = "C. D. Ginsburg lavorò per molti anni a un testo critico ebraico, attento alla tradizione masoretica; l’ultima revisione è del 1926." }
+textKind = "edition"
+when = { year = "1894 CE" }
+region = "western-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 5 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }, { cite = "Treccani, Enciclopedia Italiana, “Bibbia”", url = "https://www.treccani.it/enciclopedia/bibbia_(Enciclopedia-Italiana)/" }]
+notes = "Region from Treccani, which names London for the later edition (1908-26)."
+
+[[events]]
+id = "nestle-greek-text"
+title = { en = "Nestle’s Greek New Testament", it = "Testo greco di Nestle" }
+short = { en = "Nestle’s text", it = "Testo di Nestle" }
+summary = { en = "Eberhard Nestle’s text, carried on by his son and then by Kurt and Barbara Aland, is one of the most used today. Its 28th edition came out in 2012.", it = "Il testo di Eberhard Nestle, continuato dal figlio e poi da Kurt e Barbara Aland, è tra i più usati oggi. La 28ª edizione è del 2012." }
+textKind = "edition"
+when = { year = "1898 CE" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Nestle-Aland Greek text”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077433" }, { cite = "Treccani, Enciclopedia Italiana, “Nestle, Eberhard”", url = "https://www.treccani.it/enciclopedia/eberhard-nestle_(Enciclopedia-Italiana)/" }]
+notes = "Made for the Bible Society of Württemberg (Treccani)."
+
+[[events]]
+id = "bible-in-567-languages"
+title = { en = "The Bible in 567 languages", it = "La Bibbia in 567 lingue" }
+short = { en = "567 languages", it = "567 lingue" }
+summary = { en = "A century of Bible societies had carried the Bible, whole or in part, into 567 languages. There had been 71 a hundred years before.", it = "Dopo un secolo di società bibliche la Bibbia, intera o in parte, si leggeva in 567 lingue. Cento anni prima erano 71." }
+textKind = "version"
+when = { year = "1900 CE" }
+region = []
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }]
+notes = "Medium because the chart in The Watchtower of 15 October 1997 estimates 522 languages for 1900."
+
+[[events]]
+id = "american-standard-version"
+title = { en = "American Standard Version", it = "American Standard Version" }
+short = { en = "American Standard", it = "American Standard" }
+summary = { en = "The American form of the Revised Version. It puts the name Jehovah in the Hebrew Scriptures nearly 7,000 times.", it = "La forma americana della Revised Version. Nelle Scritture Ebraiche riporta il nome Geova quasi 7.000 volte." }
+textKind = "version"
+when = { year = "1901 CE" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }, { cite = "Bible Research, “English Revised Version”", url = "https://www.bible-researcher.com/erv.html" }]
+
+[[events]]
+id = "kittel-biblia-hebraica"
+title = { en = "Kittel’s Biblia Hebraica", it = "Biblia Hebraica di Kittel" }
+short = { en = "Biblia Hebraica", it = "Biblia Hebraica" }
+summary = { en = "Rudolf Kittel’s Hebrew text with footnotes comparing sources. From the third edition it follows the Leningrad Codex; the New World Translation used it.", it = "Il testo ebraico di Rudolf Kittel, con note che confrontano le fonti. Dalla terza edizione segue il codice di Leningrado; lo usò la Traduzione del Nuovo Mondo." }
+textKind = "edition"
+when = { year = "1906 CE" }
+region = "central-europe"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Biblia Hebraica”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077430" }, { cite = "“All Scripture Is Inspired”, study 5 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990132" }]
+notes = "Third edition completed 1937; 7th-9th editions 1951-55."
+
+[[events]]
+id = "traducao-brasileira"
+title = { en = "Tradução Brasileira", it = "Tradução Brasileira" }
+summary = { en = "A Portuguese Bible with the name Jehovah all through the Hebrew Scriptures. In São Paulo missionaries of Jehovah’s Witnesses bought so many that the Bible Society’s shop refused to sell them more.", it = "Una Bibbia in portoghese con il nome Geova in tutte le Scritture Ebraiche. A San Paolo i missionari dei Testimoni di Geova ne compravano tante che il negozio della Società Biblica smise di vendergliele." }
+textKind = "version"
+when = { year = "1917 CE" }
+region = "south-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Tradução do Novo Mundo, apêndice A4", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1001070204" }, { cite = "Raciocínios à Base das Escrituras, “Jeová”", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1101989238" }, { cite = "1997 Yearbook of Jehovah’s Witnesses, “Brazil”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/301997010" }]
+notes = "Also called Versão Brasileira. It writes “Jehovah”; the edition of 2010 has “Jeová”."
+
+[[events]]
+id = "luzzi-riveduta"
+title = { en = "Luzzi’s Riveduta", it = "La Riveduta del Luzzi" }
+summary = { en = "Diodati’s Bible revised on the Hebrew and Greek by a committee under the Waldensian Giovanni Luzzi. God’s name appears as “the Eternal”. It became the most widespread Bible among Italian Protestants.", it = "La Bibbia del Diodati riveduta sull’ebraico e sul greco da una commissione guidata dal valdese Giovanni Luzzi. Il nome di Dio è reso “l’Eterno”. Divenne la Bibbia più diffusa tra i protestanti italiani." }
+textKind = "version"
+when = { year = "1925 CE", alternatives = [{ year = "1924 CE", chronology = "secular", notes = "Year given for the first edition by a list of Italian Bibles and by Swiss radio for the centenary.", sources = [{ cite = "tradurre, “La Bibbia in italiano”", url = "https://rivistatradurre.it/la-bibbia-in-italiano/" }, { cite = "RSI, “I cento anni ben portati de La Bibbia ‘Riveduta’ di Giovanni Luzzi”", url = "https://www.rsi.ch/cultura/filosofia-e-religione/I-cento-anni-ben-portati-de-La-Bibbia-%E2%80%9CRiveduta%E2%80%9D-di-Giovanni-Luzzi--2485261.html" }] }] }
+region = "italy"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“Tutta la Scrittura è ispirata”, studio 7 (si), tabella", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1101990134" }, { cite = "Treccani, Enciclopedia Italiana, “Luzzi, Giovanni”", url = "https://www.treccani.it/enciclopedia/giovanni-luzzi_(Enciclopedia-Italiana)/" }, { cite = "RSI, “I cento anni ben portati de La Bibbia ‘Riveduta’ di Giovanni Luzzi”", url = "https://www.rsi.ch/cultura/filosofia-e-religione/I-cento-anni-ben-portati-de-La-Bibbia-%E2%80%9CRiveduta%E2%80%9D-di-Giovanni-Luzzi--2485261.html" }]
+notes = "“All Scripture Is Inspired” and Treccani give 1925. Luzzi also made a separate translation of his own with notes, 12 volumes, 1921-30."
+
+[[events]]
+id = "revised-standard-version"
+title = { en = "Revised Standard Version", it = "Revised Standard Version" }
+short = { en = "Revised Standard", it = "Revised Standard" }
+summary = { en = "A revision of the American Standard Version: first the New Testament, six years later the whole Bible. The editors dropped the name Jehovah, which the earlier version had used.", it = "Una revisione dell’American Standard Version: prima il Nuovo Testamento, sei anni dopo la Bibbia intera. I curatori tolsero il nome Geova, che la versione precedente usava." }
+textKind = "version"
+when = { from = "1946 CE", to = "1952 CE" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si), table of Bibles", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }, { cite = "The Watchtower, 15 December 2015, “A Living Translation of God’s Word”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2015922" }, { cite = "Bible Research, “Revised Standard Version”", url = "https://www.bible-researcher.com/rsv.html" }]
+notes = "Its preface calls the use of any proper name for God inappropriate for the Christian faith."
+
+[[events]]
+id = "new-world-translation-greek-scriptures"
+title = { en = "New World Translation: Christian Greek Scriptures", it = "Traduzione del Nuovo Mondo: Scritture Greche" }
+short = { en = "New World Translation", it = "Nuovo Mondo 1950" }
+summary = { en = "The first part of the New World Translation, in English, released at Yankee Stadium. The Hebrew Scriptures followed in five volumes up to 1960.", it = "La prima parte della Traduzione del Nuovo Mondo, in inglese, presentata allo Yankee Stadium. Le Scritture Ebraiche seguirono in cinque volumi fino al 1960." }
+textKind = "version"
+when = { year = "1950 CE" }
+place = "new-york-city"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }]
+notes = "Released 2 August 1950 before 82,075 people."
+
+[[events]]
+id = "pontifical-biblical-institute-bible"
+title = { en = "Pontifical Biblical Institute’s Italian Bible", it = "Bibbia del Pontificio Istituto Biblico" }
+short = { en = "Biblical Institute Bible", it = "Pontificio Istituto" }
+summary = { en = "The first complete Catholic translation into Italian from the original texts, directed by the Jesuit Alberto Vaccari. In a few places it has God’s name, in the form Jahve.", it = "La prima traduzione cattolica completa in italiano dai testi originali, diretta dal gesuita Alberto Vaccari. In alcuni punti riporta il nome di Dio, nella forma Jahve." }
+textKind = "version"
+when = { year = "1958 CE" }
+region = "italy"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }, { cite = "tradurre, “La Bibbia in italiano”", url = "https://rivistatradurre.it/la-bibbia-in-italiano/" }]
+notes = "The table in “All Scripture Is Inspired”, study 7, dates the work 1923-58; tradurre lists ten volumes completed in 1957 and one volume in 1958, printed by Salani."
+
+[[events]]
+id = "new-world-translation-one-volume"
+title = { en = "New World Translation in one volume", it = "Traduzione del Nuovo Mondo in un volume" }
+short = { en = "Complete NWT", it = "Nuovo Mondo completo" }
+summary = { en = "The complete Bible of Jehovah’s Witnesses in English, revised and bound as one book. It uses God’s name, Jehovah, in both the Hebrew and the Greek Scriptures.", it = "La Bibbia completa dei Testimoni di Geova in inglese, riveduta e in un solo libro. Usa il nome di Dio, Geova, sia nelle Scritture Ebraiche sia in quelle Greche." }
+textKind = "version"
+when = { year = "1961 CE" }
+region = "north-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }, { cite = "The Watchtower, 15 October 1999, “A Milestone for Lovers of God’s Word”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1999766" }]
+notes = "Released in the summer of 1961 at assemblies in the United States and Europe."
+
+[[events]]
+id = "new-world-translation-italian-portuguese"
+title = { en = "New World Translation in Italian and Portuguese", it = "Traduzione del Nuovo Mondo in italiano e portoghese" }
+short = { en = "NWT in Italian", it = "Nuovo Mondo in italiano" }
+summary = { en = "The Christian Greek Scriptures came out in Italian, Portuguese, Spanish and three other languages; four years later Italian and Portuguese had the whole Bible.", it = "Le Scritture Greche Cristiane uscirono in italiano, portoghese, spagnolo e altre tre lingue; quattro anni dopo la Bibbia era completa in italiano e in portoghese." }
+textKind = "version"
+when = { from = "1963 CE", to = "1967 CE" }
+region = ["italy", "western-europe", "south-america"]
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Jehovah’s Witnesses—Proclaimers of God’s Kingdom, “Printing and Distributing God’s Own Sacred Word”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101993037" }, { cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }, { cite = "1997 Yearbook of Jehovah’s Witnesses, “Brazil”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/301997010" }]
+notes = "1963 Christian Greek Scriptures, 1967 complete Bible. Spanish complete also in 1967."
+
+[[events]]
+id = "biblia-hebraica-stuttgartensia"
+title = { en = "Biblia Hebraica Stuttgartensia", it = "Biblia Hebraica Stuttgartensia" }
+short = { en = "Stuttgartensia", it = "Stuttgartensia" }
+summary = { en = "The successor of Kittel’s text, still based on the Leningrad Codex and with later research on the Dead Sea Scrolls. A further series, the Quinta, began in 2004.", it = "Il successore del testo di Kittel, ancora basato sul codice di Leningrado e aggiornato con gli studi sui Rotoli del Mar Morto. Dal 2004 esce una nuova serie, la Quinta." }
+textKind = "edition"
+when = { from = "1967 CE", to = "1977 CE" }
+region = "central-europe"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Biblia Hebraica”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077430" }]
+
+[[events]]
+id = "cei-italian-bible"
+title = { en = "Bible of the Italian bishops (CEI)", it = "La Bibbia della CEI" }
+short = { en = "CEI Bible", it = "Bibbia CEI" }
+summary = { en = "The translation of the Italian bishops’ conference, the official text of the Catholic Church in Italy, used in its services. It was lightly corrected in 1974 and thoroughly revised in 2008.", it = "La traduzione della Conferenza episcopale italiana, testo ufficiale della Chiesa Cattolica in Italia, usato nella liturgia. Fu ritoccata nel 1974 e riveduta a fondo nel 2008." }
+textKind = "version"
+when = { year = "1971 CE" }
+region = "italy"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "“Tutta la Scrittura è ispirata”, studio 7 (si), tabella", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1101990134" }, { cite = "AITB, “The History of the Bible in Italy”", url = "https://aitb.it/en/?p=1563" }, { cite = "Avvenire, 10 December 2017, “Il ‘Padre Nostro’, ecco come cambia in italiano”", url = "https://www.avvenire.it/chiesa/pagine/ii-padre-nostro-ecco-come-cambia-in-italiano" }]
+notes = "Based on the translation published by UTET in 1963, revised on the original texts. The edition of 2008 changes the Lord’s Prayer: “non abbandonarci alla tentazione”."
+
+[[events]]
+id = "new-world-translation-1984"
+title = { en = "New World Translation, 1984 revision", it = "Traduzione del Nuovo Mondo, revisione del 1984" }
+short = { en = "NWT revision 1984", it = "Nuovo Mondo 1984" }
+summary = { en = "A revised English reference edition, with over 125,000 cross-references, more than 11,000 footnotes and a concordance.", it = "Un’edizione inglese riveduta con riferimenti: oltre 125.000 riferimenti marginali, più di 11.000 note in calce e un indice delle parole." }
+textKind = "version"
+when = { year = "1984 CE" }
+region = "north-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired”, study 7 (si)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990134" }]
+
+[[events]]
+id = "new-world-translation-2013"
+title = { en = "New World Translation, 2013 revision", it = "Traduzione del Nuovo Mondo, revisione del 2013" }
+short = { en = "NWT revision 2013", it = "Nuovo Mondo 2013" }
+summary = { en = "The most extensive revision: plainer English, more books set out as poetry, and God’s name 7,216 times, six more than before.", it = "La revisione più estesa: un inglese più semplice, più libri impaginati come poesia e il nome di Dio 7.216 volte, sei in più di prima." }
+textKind = "version"
+when = { year = "2013 CE" }
+region = "north-america"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "The Watchtower, 15 December 2015, “The 2013 Revision of the New World Translation”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2015923" }, { cite = "The Watchtower, 15 December 2015, “A Living Translation of God’s Word”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2015922" }, { cite = "2015 Yearbook of Jehovah’s Witnesses, “A Bible That Is Made to Last”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/302015054" }]
+notes = "Released 5 October 2013 at the annual meeting of the Watch Tower Society."
+
+[[events]]
+id = "new-world-translation-study-edition"
+title = { en = "New World Translation, Study Edition", it = "Traduzione del Nuovo Mondo, edizione per lo studio" }
+short = { en = "NWT Study Edition", it = "Edizione per lo studio" }
+summary = { en = "An online edition with study notes, pictures and videos. Matthew came out first in English; other books were added as their material was ready.", it = "Edizione online con note di studio, immagini e video. Uscì per primo Matteo in inglese; gli altri libri si aggiunsero man mano che erano pronti." }
+textKind = "edition"
+when = { year = "2015 CE" }
+region = []
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "JW.ORG help, “Online Study Bible”", url = "https://www.jw.org/en/online-help/using-jw-org/nwt-study-bible/" }]
+notes = "Matthew, October 2015."
+
+[[events]]
+id = "new-world-translation-portuguese-2015"
+title = { en = "New World Translation: Portuguese revision", it = "Traduzione del Nuovo Mondo: revisione portoghese" }
+short = { en = "NWT in Portuguese", it = "Revisione portoghese" }
+summary = { en = "The revised Bible of Jehovah’s Witnesses in Brazilian Portuguese, based on the English edition of 2013, with the original languages consulted.", it = "La Bibbia riveduta dei Testimoni di Geova nel portoghese del Brasile, basata sull’edizione inglese del 2013 e con il confronto delle lingue originali." }
+textKind = "version"
+when = { year = "2015 CE" }
+region = "south-america"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "A Sentinela, 15 de dezembro de 2015, “Uma tradução da Bíblia que toca o coração”, nota", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/2015922" }, { cite = "Tradução do Novo Mundo (revisão de 2015), página de rosto", url = "https://www.jw.org/pt/biblioteca/biblia/nwt/P%C3%A1gina-de-rostoP%C3%A1gina-editora/" }]
+notes = "The Brazilian edition was released on 22 March 2015."
+
+[[events]]
+id = "new-world-translation-italian-2017"
+title = { en = "New World Translation: Italian revision", it = "Traduzione del Nuovo Mondo: revisione italiana" }
+short = { en = "NWT in Italian, 2017", it = "Revisione italiana" }
+summary = { en = "The revised Italian edition was presented in Rome before 7,528 people. Of the Italian translation some 8,100,000 copies had been printed since 1967.", it = "L’edizione italiana riveduta fu presentata a Roma davanti a 7.528 persone. Dal 1967 la traduzione italiana era stata stampata in circa 8.100.000 copie." }
+textKind = "version"
+when = { year = "2017 CE" }
+place = "rome"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "JW.ORG, “Presentata la Traduzione del Nuovo Mondo (edizione riveduta)”", url = "https://www.jw.org/it/testimoni-di-geova/attivita/editoriale/bibbia-traduzione-nuovo-mondo-italiano/" }]
+notes = "16 December 2017, at the PalaLottomatica."

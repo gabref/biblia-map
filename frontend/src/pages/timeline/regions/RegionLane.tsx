@@ -11,6 +11,7 @@ import { textWidth } from '../../../timeline/scale/packing';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { laneLabelStyle } from '../../../timeline/ui/ChartScroll';
 import { markAnchor, useChartPointer, type CardAnchor } from '../../../timeline/ui/ChartCard';
+import { EventSummary } from '../../../timeline/ui/EventSummary';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
@@ -323,11 +324,12 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
       </svg>
       {narrow ? <div className="tl-lane-labels">{rows.map(({ lane, strip, y, height: rowHeight }) => {
          const name = txt(lane.region.name, locale), short = txt(lane.region.short ?? lane.region.name, locale);
-         // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden.
+         // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden. Its label
+         // has the words one sees, for those who press by voice.
          return <div key={lane.region.id} className={cx('tl-lane-label regions-lane-label', lane.region.parent && 'regions-lane-child')}
             // On touch the button starts on the row's top and keeps the small backing aligned with its SVG label.
             style={{ ...laneLabelStyle(y + 1, viewWidth), '--lane-hit-h': `min(var(--tap-min), ${rowHeight}px)` } as React.CSSProperties}>
-            <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
+            <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name: name.startsWith(short) ? name : short })}
                onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}>
                <span className="regions-lane-toggle-label" aria-hidden="true"><ChevronRight size={14} />{short}</span>
             </button>
@@ -358,9 +360,9 @@ function LaneDrawing({ family, scale, store, span, openCard, onSelect, onToggle,
                   else onEvents(eventsAt(e, event.id));
                   return;
                }
-               if (label !== name) {
-                  const body = <><strong>{name}</strong>
-                     <ReviewMark review={event.review} /><UnverifiedLinksNote count={event.unverifiedLinks} /></>;
+               if (label !== name || event.summary) {
+                  const body = <>{event.summary ? <EventSummary event={event} /> : <><strong>{name}</strong>
+                     <ReviewMark review={event.review} /></>}<UnverifiedLinksNote count={event.unverifiedLinks} /></>;
                   // The button extends across the label, so position from the diamond in the SVG.
                   const diamond = ref.current?.querySelector(`[data-event-diamond=${JSON.stringify(event.id)}]`);
                   openCard({ id: event.id, name, body }, markAnchor(diamond ?? e.currentTarget, e.currentTarget));

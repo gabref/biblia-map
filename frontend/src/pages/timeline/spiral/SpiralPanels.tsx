@@ -8,14 +8,16 @@ import { jwFinderChapterHref } from '../../../routing/externalLinks';
 import type { Chapter, Person, RefersTo, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { formatDated, isSpan, whenAlternatives } from '../../../timeline/format/dates';
+import { formatDated, formatYear, isSpan, whenAlternatives } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
+import { LATER_YEARS } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { SourceList } from '../../../timeline/ui/SourceList';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
+import { elsewhere } from '../../../timeline/weight';
 import type { SpiralEra, SpiralLayout } from './spiralGeometry';
 
 export function spiralDate(when: When | null, locale: Locale): string {
@@ -95,48 +97,56 @@ function Capped<T>({ items, limit, onShowAll, children }: {
 }
 
 export function EraPanel({ era, layout, params, heading = true, className = 'spiral-panel spiral-summary' }: {
-   era: SpiralEra; layout: SpiralLayout; params: RouteParams;
+   /** null: the years after the Bible's time. */
+   era: SpiralEra | null; layout: SpiralLayout; params: RouteParams;
    /** false where the era's name is already shown (the accordion row, the sheet title). */
    heading?: boolean; className?: string;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const capped = useMediaQuery(SPIRAL_LIST_CAP);
    const landscape = useMediaQuery(SPIRAL_LANDSCAPE);
-   const limit = landscape ? 2 : capped ? 8 : undefined;
+   const limit = landscape ? 2 : capped ? 8 : era ? undefined : 20;
    // Expanded lists are local: callers key the panel by era, so another era starts collapsed.
-   const [ open, setOpen ] = useState({ events: false, world: false, people: false });
+   const [ open, setOpen ] = useState({ events: false, texts: false, world: false, people: false });
    const showAll = (list: keyof typeof open) => setOpen({ ...open, [list]: true });
-   const windowParam: Array<[string, string]> = [['win', [era.lo, era.hi].join('..')]];
-   const world = layout.world.filter(e => era.lo <= e.year && e.year <= era.hi);
-   const events = layout.events.filter(e => era.lo <= e.year && e.year <= era.hi && !world.includes(e));
-   const people = layout.people.filter(p => p.lo <= era.hi && p.hi >= era.lo);
+   const [ lo, hi ] = era ? [ era.lo, era.hi ] : LATER_YEARS;
+   const windowParam: Array<[string, string]> = [['win', lo + '..' + hi]];
+   const dated = era ? layout.dated.filter(e => lo <= e.year && e.year <= hi) : layout.later;
+   const lists = ([
+      [ 'events', dated.filter(({ event }) => !event.textKind && !elsewhere(event)), 'timeline.spiral.events' ],
+      [ 'texts', dated.filter(({ event }) => event.textKind), 'timeline.main.later.list' ],
+      [ 'world', dated.filter(({ event }) => !event.textKind && elsewhere(event)), 'timeline.main.pill.world' ],
+   ] as const).filter(([ list, items ]) => items.length > 0 || (era && list === 'events')).map(([ list, items, title ]) => <Fragment key={list}><h3>{t(title)}</h3>
+      <Capped items={items} limit={open[list] ? undefined : limit} onShowAll={() => showAll(list)}>
+         {({ event }) => <li className="spiral-event-row" key={event.id}>
+            <span>{spiralDate(event.when, locale)}</span><span>{txt(event.title, locale)} <ReviewMark review={event.review} /></span>
+            {event.unverifiedLinks > 0 && <UnverifiedLinksNote count={event.unverifiedLinks} />}
+         </li>}
+      </Capped></Fragment>);
+   const people = layout.people.filter(p => p.lo <= hi && p.hi >= lo);
    return <section className={className}>
-      <p className="eyebrow">{t('timeline.spiral.eraOf', { n: layout.eras.indexOf(era) + 1, total: layout.eras.length })}</p>
-      {heading && <h2>{txt(era.event.title, locale)}</h2>}
-      <div>{spiralDate(era.event.when, locale)} · {t('timeline.spiral.span', { count: era.hi - era.lo })} <ReviewMark review={era.event.review} /></div>
-      <UnverifiedLinksNote count={era.event.unverifiedLinks} />
-      {era.event.sources.length > 0 && <Disclosure label={t('timeline.entry.sources')}>
-         <SourceList sources={era.event.sources} params={params} />
-      </Disclosure>}
-      <h3>{t('timeline.spiral.booksWritten')}</h3>
-      <div className="tl-row-links">{[...era.books].map(([book, count]) => <span className="tl-badge" key={book}>
-         <i className="spiral-swatch" style={{ background: chapterColor(book) }} />{bookName(book, locale)} · {count}</span>)}
-         {!era.books.size && <p>{t('timeline.spiral.noBooks')}</p>}</div>
+      <p className="eyebrow">{era ? t('timeline.spiral.eraOf', { n: layout.eras.indexOf(era) + 1, total: layout.eras.length }) : t('timeline.main.later.eyebrow')}</p>
+      {heading && <h2>{era ? txt(era.event.title, locale) : t('timeline.main.later.title')}</h2>}
+      <div>{era ? <>{spiralDate(era.event.when, locale)} · {t('timeline.spiral.span', { count: hi - lo })} <ReviewMark review={era.event.review} /></>
+         : t('timeline.main.from', { date: formatYear(lo, locale) })}</div>
+      {era && <>
+         <UnverifiedLinksNote count={era.event.unverifiedLinks} />
+         {era.event.sources.length > 0 && <Disclosure label={t('timeline.entry.sources')}>
+            <SourceList sources={era.event.sources} params={params} />
+         </Disclosure>}
+         <h3>{t('timeline.spiral.booksWritten')}</h3>
+         <div className="tl-row-links">{[...era.books].map(([book, count]) => <span className="tl-badge" key={book}>
+            <i className="spiral-swatch" style={{ background: chapterColor(book) }} />{bookName(book, locale)} · {count}</span>)}
+            {!era.books.size && <p>{t('timeline.spiral.noBooks')}</p>}</div>
+      </>}
       <div className="spiral-summary-lists">
-         <div>{([ [ 'events', events, 'timeline.spiral.events' ], [ 'world', world, 'timeline.main.pill.world' ] ] as const).map(([ list, items, title ]) =>
-            (list === 'events' || items.length > 0) && <Fragment key={list}><h3>{t(title)}</h3>
-            <Capped items={items} limit={open[list] ? undefined : limit} onShowAll={() => showAll(list)}>
-               {({ event }) => <li className="spiral-event-row" key={event.id}>
-                  <span>{spiralDate(event.when, locale)}</span><span>{txt(event.title, locale)} <ReviewMark review={event.review} /></span>
-                  {event.unverifiedLinks > 0 && <UnverifiedLinksNote count={event.unverifiedLinks} />}
-               </li>}
-            </Capped></Fragment>)}</div>
+         {era ? <><div>{lists}</div>
          <div><h3>{t('timeline.spiral.alive')}</h3>
             <Capped items={people} limit={open.people ? undefined : limit} onShowAll={() => showAll('people')}>
                {({ person }) => <li key={person.id}>
                   <strong>{txt(person.name, locale)}</strong> <ReviewMark review={person.review} /><div>{personDates(person, locale)}</div><UnverifiedLinksNote count={person.unverifiedLinks} />
                </li>}
-            </Capped></div>
+            </Capped></div></> : lists.map(list => <div key={list.key}>{list}</div>)}
       </div>
       <div className="tl-row-links">
          <AppLink href={timelineHref('regions', params, windowParam)}>{t('timeline.spiral.openRegions')}</AppLink>

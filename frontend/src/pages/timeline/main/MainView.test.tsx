@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { controlTimelineIdle, mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
+import { events } from '../../../timeline/__fixtures__/all/events';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import { core, year } from '../../../timeline/__fixtures__/all/core';
 import { MainView } from './MainView';
@@ -74,24 +75,31 @@ it('moves the window to a chapter whose writing overlaps it but whose middle is 
    expect(lo).toBeLessThan(-985);
    expect(hi).toBeGreaterThan(-985);
 });
-it('shows the whole view for a period after the Bible’s time, and says where it can be seen', async () => {
+it('opens the years after the Bible’s time, with their list and the way to Regions, and “All” closes them', async () => {
    renderView('/timeline?win=1200..1500');
-   const note = await screen.findByText(/^The chosen period, 1200–1500 C.E.,/);
-   // The link names the period itself, whatever this view shows by the time it is followed.
-   expect(within(note).getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions?win=1200..1500');
-   expect(await screen.findByRole('button', { name: 'All', pressed: true })).toBeVisible();
+   expect(await screen.findByText('After the Bible')).toBeVisible();
+   const list = (await screen.findByRole('heading', { name: 'The history of the text' })).closest('section')!;
+   expect(within(list).getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions?win=1200..1500');
+   expect(screen.queryByText(/^The chosen period/)).toBeNull();
+   expect(screen.queryByRole('button', { name: /^Open the 1,770 years/ })).toBeNull();
    expect(location.search).toBe('?win=1200..1500');
-   // Another period: the line goes, its room stays, so the pressed button does not move.
-   fireEvent.click(screen.getByRole('button', { name: /Divided kingdom/ }));
-   await waitFor(() => expect(note).not.toBeVisible());
-   expect(note).toBeInTheDocument();
+   fireEvent.click(screen.getByRole('button', { name: 'All' }));
+   fireEvent.click(await screen.findByRole('button', { name: /^Open the 1,770 years/ }));
+   expect(location.search).toBe('?win=100..2050');
 });
-it.each([ '1200..1500', '80..2050', '-700..-500' ])('leaves the period %s as it is when the next chapter needs no other', async win => {
-   renderView('/timeline?pin=jeremiah-25&win=' + win);
+it('leaves the period as it is when the next chapter needs no other', async () => {
+   renderView('/timeline?pin=jeremiah-25&win=-700..-500');
    fireEvent.click(await screen.findByRole('button', { name: 'Next chapter' }));
    const query = new URLSearchParams(location.search);
    expect(query.get('pin')).not.toBe('jeremiah-25');
-   expect(query.get('win')).toBe(win);
+   expect(query.get('win')).toBe('-700..-500');
+});
+it.each([ [ '1200..1500', 300 ], [ '80..2050', 1970 ] ])('goes back from %s to the time of the next chapter, as wide as it was', async (win, width) => {
+   renderView('/timeline?pin=jeremiah-25&win=' + win);
+   fireEvent.click(await screen.findByRole('button', { name: 'Next chapter' }));
+   const [ lo, hi ] = new URLSearchParams(location.search).get('win')!.split('..').map(Number);
+   expect(hi - lo).toBe(width);
+   expect(hi).toBeLessThanOrEqual(104);
 });
 it('moves a period to the next chapter as wide as it was, even the part after the Bible’s time', async () => {
    renderView('/timeline?pin=jeremiah-25&win=0..200');
@@ -299,7 +307,7 @@ it('filterCount is 0 for the default state and counts each changed control', () 
    const base = { set: 'all', lanes: new Set(mainLanes), widths: defaultWidths, options: defaultOptions, book: null };
    expect(filterCount(base)).toBe(0);
    expect(filterCount({ ...base, set: 'checked' })).toBe(1);
-   expect(filterCount({ ...base, lanes: new Set(['writing', 'people'] as const) })).toBe(3);
+   expect(filterCount({ ...base, lanes: new Set(['writing', 'people'] as const) })).toBe(4);
    expect(filterCount({ ...base, widths: { ...defaultWidths, future: 0 } })).toBe(1);
    expect(filterCount({ ...base, widths: { ...defaultWidths, gap: 0 } })).toBe(1);
    // Closing the modern era closes the gap too: one change.
@@ -443,4 +451,165 @@ it('puts the details link on the pinned header, updating its labels on language 
       expect(container.querySelector('#main-chapter-details h2')).toHaveFocus();
       expect(screen.queryByRole('dialog')).toBeNull();
    } finally { act(() => setLocale('en')); }
+});
+
+describe('the history of the text, once the break is open', () => {
+   const base = { ...events.events.find(e => e.id === 'fall-of-babylon')!, refs: [], passages: [] };
+   const codex = { ...base, id: 'codex', title: { en: 'Codex Sinaiticus' }, short: null, when: { lo: 301, hi: 400, q: 'between', p: 'year' }, textKind: 'manuscript',
+      summary: { en: 'The whole Bible in Greek, in capital letters.' }, foundBy: [ 'found' ] };
+   const found = { ...base, id: 'found', title: { en: 'The codex is found at Sinai' }, short: { en: 'Found at Sinai' }, when: year(1844), textKind: 'find', finds: [ 'codex' ] };
+   const less = { ...base, id: 'less', title: { en: 'A less known copy' }, when: year(350), textKind: 'manuscript', importance: 'normal' };
+   const override = { 'all/events.json': { events: [ ...events.events, codex, found, less ] } };
+   const search = () => new URLSearchParams(location.search);
+   const chart = () => document.querySelector('.main-drawing')!;
+
+   it('shows the texts of the period on the chart and in a list; a name in the list picks its mark, with its card', async () => {
+      renderView('/timeline?win=100..2050', override);
+      const list = (await screen.findByRole('heading', { name: 'The history of the text' })).closest('section')!;
+      expect(within(list).getByText(/^3 entries in 100–2050 C\.E\./)).toBeVisible();
+      expect([ ...list.querySelectorAll('li') ].map(row => row.textContent)).toEqual([ '301–400 C.E. · ManuscriptCodex SinaiticusFound again: 1844 C.E.',
+         '350 C.E. · ManuscriptA less known copy', '1844 C.E. · FindThe codex is found at Sinai' ]);
+      expect(chart().querySelector('[data-event="codex"]')).toHaveTextContent('Codex Sinaiticus');
+      expect(chart().querySelector('[data-event="found"]')).toHaveTextContent('Found at Sinai');
+      const curve = () => chart().querySelector('[data-found="found"] path')!.getAttribute('opacity');
+      const faint = Number(curve());
+      fireEvent.click(within(list).getByRole('button', { name: 'Codex Sinaiticus' }));
+      expect(search().get('sel')).toBe('codex');
+      await waitFor(() => expect(Number(curve())).toBeGreaterThan(faint));
+      // Its entry is beside the list, which keeps its place.
+      const card = (await screen.findByText('The whole Bible in Greek, in capital letters.')).closest('article')!;
+      expect(card.closest('.main-later-pick')).not.toBeNull();
+      expect(within(card).getByRole('link', { name: 'The codex is found at Sinai' })).toBeVisible();
+      expect(within(card).getByText('Manuscript')).toBeVisible();
+   });
+   it('says what a text is in a card at its mark, which its name does not say', async () => {
+      renderView('/timeline?win=100..2050', override);
+      await screen.findByRole('heading', { name: 'The history of the text' });
+      fireEvent.click(chart().querySelector('[data-event="codex"]')!);
+      const card = screen.getByRole('dialog', { name: 'Codex Sinaiticus' });
+      expect(card).toHaveTextContent('301–400 C.E. · Manuscript');
+      expect(card).toHaveTextContent('The whole Bible in Greek, in capital letters.');
+      fireEvent.click(within(card).getByRole('button', { name: 'Close' }));
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(search().get('sel')).toBe('codex');
+      // An event whose name says it all has none.
+      fireEvent.click(chart().querySelector('[data-event="found"]')!);
+      expect(search().get('sel')).toBe('found');
+      expect(screen.queryByRole('dialog')).toBeNull();
+   });
+   it('lists the first ones on a phone, and the others on request', async () => {
+      mockNarrow();
+      const many = Array.from({ length: 20 }, (_, i) => ({ ...codex, id: 'copy-' + i, title: { en: 'Copy ' + i }, when: year(200 + i), foundBy: undefined }));
+      renderView('/timeline?win=100..500', { 'all/events.json': { events: [ ...events.events, ...many ] } });
+      const list = (await screen.findByRole('heading', { name: 'The history of the text' })).closest('section')!;
+      expect(list.querySelectorAll('li')).toHaveLength(12);
+      fireEvent.click(within(list).getByRole('button', { name: 'Show all (20)' }));
+      expect(list.querySelectorAll('li')).toHaveLength(20);
+   });
+   it('opens around a text that a link names, and stays closed once the reader closes it, also when they come back', async () => {
+      renderView('/timeline?sel=codex', override);
+      await waitFor(() => expect(search().get('win')).toBe('251..451'));
+      fireEvent.click(await screen.findByRole('button', { name: 'All' }));
+      // What the closed break hides is let go with its years: the address would open them again.
+      expect(location.search).toBe('');
+      cleanup();
+      renderView(location.pathname + location.search, override);
+      expect(await screen.findByRole('button', { name: /^Open the 1,770 years/ })).toBeVisible();
+      expect(search().get('win')).toBeNull();
+      cleanup();
+      // What the closed chart draws stays selected.
+      renderView('/timeline?win=100..2050&sel=fall-of-jerusalem', override);
+      fireEvent.click(await screen.findByRole('button', { name: 'All' }));
+      expect(location.search).toBe('?sel=fall-of-jerusalem');
+   });
+   it('stays open when the reader zooms out, up to every year there is, and selects no chapter nobody chose', async () => {
+      const { container } = renderView('/timeline?win=100..2050', override);
+      await screen.findByRole('heading', { name: 'The history of the text' });
+      const zoomOut = () => fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
+      zoomOut();
+      expect(search().get('win')).toBe('-875..2050');
+      await waitFor(() => expect(container.querySelector('.main-chapter-header')).toHaveTextContent('Jeremiah 25'));
+      for (let i = 0; i < 3; i++) zoomOut();
+      expect(search().get('win')).toBe('-4025..2050');
+      fireEvent.wheel(chart(), { deltaY: 400, ctrlKey: true });
+      expect(search().get('win')).toBe('-4025..2050');
+      expect(chart().querySelector('[data-event="codex"]')).not.toBeNull();
+   });
+   it.each([ '100..104', '95..104', '90..104' ])('stays closed for a short period that ends with the Bible’s time (%s)', async win => {
+      renderView('/timeline?win=' + win, override);
+      expect(await screen.findByRole('button', { name: /^Open the 1,770 years/ })).toBeVisible();
+   });
+   it('tells what is on the chart, in its description and its table, also with a chapter pinned', async () => {
+      const acts = { ...base, id: 'acts', title: { en: 'Paul in Corinth' }, when: year(50), scope: 'bible' }, world = { ...base, id: 'world', title: { en: 'Council of Nicaea' }, when: year(325), scope: 'world' };
+      for (const pin of [ '', '&pin=jeremiah-25' ]) {
+         renderView('/timeline?win=40..900' + pin, { 'all/events.json': { events: [ ...events.events, codex, found, less, acts, world ] } });
+         await screen.findByRole('heading', { name: 'The history of the text' });
+         const drawing = chart().querySelector('svg[role="img"]')!;
+         expect(drawing.getAttribute('aria-label')).toMatch(/^After the Bible: 2 texts, 0 finds, 1 event of world history\. Bible events: 2\./);
+         if (pin) expect(drawing.getAttribute('aria-label')).toContain('Jeremiah 25');
+         fireEvent.click(screen.getByRole('button', { name: /table/i }));
+         const rows = within(screen.getByRole('table')).getAllByRole('row').map(row => row.textContent);
+         expect(rows.find(row => row?.startsWith('Paul in Corinth'))).toMatch(/Bible events$/);
+         expect(rows.find(row => row?.startsWith('Council of Nicaea'))).toMatch(/World history$/);
+         expect(rows.find(row => row?.startsWith('Codex Sinaiticus'))).toMatch(/Manuscript$/);
+         cleanup();
+      }
+   });
+   it('draws no fulfilment over the texts: their lane is not there', async () => {
+      const { container } = renderView('/timeline?win=100..2050&pin=daniel-2', override);
+      await screen.findByRole('heading', { name: 'The history of the text' });
+      await waitFor(() => expect(container.querySelector('.main-chapter-header')).toHaveTextContent('Daniel 2'));
+      expect(chart().querySelector('[data-fulfilment-row]')).toBeNull();
+   });
+   it('goes on from the title of what it opened: the button went with the break', async () => {
+      const { container } = renderView('/timeline?win=-700..-400', override);
+      const all = await screen.findByRole('button', { name: 'All' });
+      fireEvent.click(all);
+      // The view answers to the address from just after it is first drawn.
+      await waitFor(() => expect(all).toHaveAttribute('aria-pressed', 'true'));
+      const button = screen.getByRole('button', { name: /^Open the 1,770 years/ });
+      button.focus();
+      fireEvent.click(button);
+      expect(search().get('win')).toBe('100..2050');
+      expect(document.activeElement).toBe(container.querySelector('.main-chapter-header'));
+      expect(document.activeElement).toHaveTextContent('After the Bible');
+   });
+   it('explains in the legend only the kinds of text on the chart', async () => {
+      const legend = () => [ ...document.querySelectorAll('.tl-legend') ].find(el => el.textContent?.startsWith('Texts and finds'));
+      renderView('/timeline', { 'all/events.json': { events: [ ...events.events, less ] } });
+      await screen.findByRole('img', { name: /written/ });
+      expect(legend()).toBeUndefined();
+      cleanup();
+      clearTimelineCache();
+      renderView('/timeline?win=100..2050', override);
+      await screen.findByRole('heading', { name: 'The history of the text' });
+      expect([ ...legend()!.querySelectorAll('span') ].map(el => el.textContent)).toEqual([ 'Manuscript', 'Find' ]);
+   });
+   it('opens and closes with the chip of the break too, and “Bible times only” closes it', async () => {
+      renderView('/timeline', override);
+      const chip = (name: RegExp | string) => screen.getByRole('button', { name });
+      await screen.findByRole('img', { name: /written/ });
+      expect(chip(/^Gap of 1,770 years/)).toHaveAttribute('aria-pressed', 'true');
+      fireEvent.click(chip(/^Gap of 1,770 years/));
+      expect(search().get('win')).toBe('100..2050');
+      // The view answers to the address from just after it is first drawn.
+      await waitFor(() => expect(chip(/^Gap of 1,770 years/)).toHaveAttribute('aria-pressed', 'false'));
+      // The modern era is on the axis, the future is not.
+      expect([ 'Modern era', 'Future' ].map(name => screen.getAllByRole('button', { name }).find(b => b.classList.contains('main-chip')))
+         .map(b => [ b!.getAttribute('aria-pressed'), (b as HTMLButtonElement).disabled ])).toEqual([ [ 'true', true ], [ 'false', true ] ]);
+      fireEvent.click(chip(/^Gap of 1,770 years/));
+      expect(search().get('win')).toBeNull();
+      expect(chip(/^Gap of 1,770 years/)).toHaveAttribute('aria-pressed', 'true');
+      fireEvent.click(chip(/^Gap of 1,770 years/));
+      fireEvent.click(chip('Bible times only'));
+      expect(search().get('win')).toBeNull();
+      expect(screen.queryByRole('button', { name: /^Open the 1,770 years/ })).toBeNull();
+   });
+   it('hides texts and finds together with their switch', async () => {
+      renderView('/timeline?win=100..2050', override);
+      await screen.findByRole('heading', { name: 'The history of the text' });
+      fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+      fireEvent.click(screen.getByRole('button', { name: 'Texts and finds' }));
+      expect(chart().querySelector('[data-event="codex"], [data-event="found"]')).toBeNull();
+   });
 });

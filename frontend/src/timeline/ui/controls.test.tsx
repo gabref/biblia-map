@@ -8,8 +8,8 @@ import { markAnchor, useChartCard } from './ChartCard';
 import { useYearLine } from './yearLine';
 import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout } from './YearFlag';
 import { ChartTable } from './ChartTable';
-import { fixtureEras } from '../__fixtures__';
-import { buildPeriodSegments, segmentWindow } from '../scale/periods';
+import { fixtureAxis, fixtureEras } from '../__fixtures__';
+import { buildPeriodSegments, laterSegments, segmentWindow } from '../scale/periods';
 
 const segs = buildPeriodSegments(fixtureEras, 'en');
 
@@ -157,6 +157,22 @@ it('closes a zone below its snap width and reopens it with Enter', () => {
    fireEvent.keyDown(handle, { key: 'Enter' });
    expect(onChange).toHaveBeenLastCalledWith('modern', 160);
 });
+it('opens the whole of a zone that is pulled well past its widest, once', () => {
+   const onChange = vi.fn(), onPast = vi.fn();
+   render(<svg><ZoneHandles handles={[ { zone: 'gap', x: 764, width: 52, min: 44, max: 100, def: 52, snap: 26, onPast } ]} viewWidth={1128} top={246} bottom={414}
+      height={480} onChange={onChange} /></svg>);
+   const handle = screen.getByRole('separator');
+   Object.defineProperty(handle, 'setPointerCapture', { value: vi.fn() });
+   fireEvent.pointerDown(handle, { clientX: 764, pointerId: 1, button: 0 });
+   fireEvent.pointerMove(handle, { clientX: 680, pointerId: 1 });
+   expect(onChange).toHaveBeenLastCalledWith('gap', 100);
+   expect(onPast).not.toHaveBeenCalled();
+   fireEvent.pointerMove(handle, { clientX: 660, pointerId: 1 });
+   fireEvent.pointerMove(handle, { clientX: 640, pointerId: 1 });
+   expect(onPast).toHaveBeenCalledTimes(1);
+   // Closed again, it is as wide as the reader had it.
+   expect(onChange.mock.calls).toEqual([ [ 'gap', 100 ], [ 'gap', 52 ] ]);
+});
 it('keeps secondary lists closed by default', () => {
    render(<Disclosure label="Who speaks of it">list</Disclosure>);
    expect(screen.getByRole('button', { name: 'Who speaks of it' })).toHaveAttribute('aria-expanded', 'false');
@@ -220,6 +236,53 @@ it('keeps a pinned year on leave and releases it on the next click', () => {
    expect(result.current).toMatchObject({ year: 2, pinned: true });
    act(() => result.current.onClick(3));
    expect(result.current).toMatchObject({ year: 3, pinned: false });
+});
+it('holds a drag at the end of the Bible’s time until it is pulled well beyond, and a step of the keyboard once', () => {
+   const { resize } = observePeriodBox();
+   const onWindow = vi.fn(), all = [ ...segs, ...laterSegments(fixtureAxis, 'en') ];
+   const strip = (window: [ number, number ]) => <PeriodStrip segments={all} window={window} onWindow={onWindow} />;
+   try {
+      const { rerender } = render(strip([ -400, 0 ]));
+      resize(segs.length * 100);
+      const end = screen.getByRole('slider', { name: 'End of the window' }), body = screen.getByRole('button', { name: /Window: drag/ });
+      const at = parseFloat(end.style.left) + 10;
+      function pull(el: HTMLElement, to: number): [ number, number ] {
+         Object.defineProperty(el, 'setPointerCapture', { value: vi.fn(), configurable: true });
+         fireEvent.pointerDown(el, { clientX: at, pointerId: 1, button: 0 });
+         fireEvent.pointerMove(el, { clientX: to, pointerId: 1 });
+         fireEvent.lostPointerCapture(el);
+         return onWindow.mock.lastCall![0];
+      }
+      // The box shows the Bible's time, which ends at its edge.
+      const edge = segs.length * 100;
+      expect(pull(end, edge + 20)).toEqual([ -400, 100 ]);
+      // The whole window too: it stops there, then goes on from well beyond.
+      const ends = Array.from({ length: 30 }, (_, i) => pull(body, at + 2 * i)[1]);
+      expect(ends.filter(year => year === 100).length).toBeGreaterThan(2);
+      expect(ends.at(-1)).toBeGreaterThan(180);
+      expect(ends.filter(year => year > 100 && year < 180)).toEqual([]);
+      expect(pull(end, edge + 40)[1]).toBeGreaterThan(200);
+      fireEvent.keyDown(end, { key: 'PageDown' });
+      expect(onWindow.mock.lastCall![0][1]).toBeLessThan(0);
+      fireEvent.keyDown(end, { key: 'PageUp' });
+      expect(onWindow).toHaveBeenLastCalledWith([ -400, 104 ]);
+      rerender(strip([ -400, 104 ]));
+      fireEvent.keyDown(end, { key: 'PageUp' });
+      expect(onWindow).toHaveBeenLastCalledWith([ -400, 354 ]);
+      // From its very end a small pull to the right moves nothing, neither the window nor its edge.
+      onWindow.mockClear();
+      expect(pull(end, at + 10)).toEqual([ -400, 104 ]);
+      expect(pull(body, at + 10)).toEqual([ -400, 104 ]);
+      // "End" makes the same two steps.
+      rerender(strip([ -400, 0 ]));
+      fireEvent.keyDown(body, { key: 'End' });
+      expect(onWindow).toHaveBeenLastCalledWith([ -296, 104 ]);
+      rerender(strip([ -296, 104 ]));
+      fireEvent.keyDown(body, { key: 'End' });
+      expect(onWindow).toHaveBeenLastCalledWith([ 1650, 2050 ]);
+   } finally {
+      vi.unstubAllGlobals();
+   }
 });
 it('keeps a period window inside the axis when dragging beyond its edge', () => {
    const onWindow = vi.fn();

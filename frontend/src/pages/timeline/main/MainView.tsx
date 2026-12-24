@@ -10,7 +10,8 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import { formatDated, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName } from '../../../timeline/format/entries';
-import { clampWindow, shownWindow, zoomWindow } from '../../../timeline/scale/windows';
+import { ALL_YEARS, boundsFrom, clampWindow, goesLater, shownWindow, zoomWindow } from '../../../timeline/scale/windows';
+import { onShortAxis } from '../../../timeline/weight';
 import { ChartDetailsLink } from '../../../timeline/ui/ChartCard';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
@@ -20,10 +21,10 @@ import { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { ChartLayout } from './ChartLayout';
-import { ChapterHeader, WhoSpeaksBar } from './ChapterHeader';
+import { ChapterHeader, LaterHeader, WhoSpeaksBar } from './ChapterHeader';
 import { MainChart, type ZoomSink } from './MainChart';
 import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, useNoteSink, type MainOptions } from './MainControls';
-import { defaultWidths, mainLanes, mainScale, markVisible, pinColors, rangeText, type MainLane, type MainWindow } from './mainLayout';
+import { defaultWidths, isLater, mainLanes, mainScale, markVisible, pinColors, rangeText, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
 
 /**
@@ -117,7 +118,10 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const target = useMemo<Target | null>(() =>
       entry ? { kind: entry.kind, id: entry.row.id } : targetId ? null : selection, [entry, targetId, selection]);
    const rawWindow = useViewParam('win');
-   const window = useMemo<MainWindow>(() => shownWindow(parseWindow(rawWindow)), [rawWindow]);
+   const window = useMemo<MainWindow>(() => {
+      const period = parseWindow(rawWindow);
+      return shownWindow(period, boundsFrom(period));
+   }, [rawWindow]);
    const [hover, setHover] = useState<string | null>(null);
    useKeepPressed(pins + ' ' + (target && formatTarget(target)));
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
@@ -142,10 +146,29 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const resting = chapters.find(c => c.id === pins.at(-1)) ?? chapters.find(c => c.id === keptId)
       ?? drawable.find(c => c.id === 'jeremiah-25') ?? drawable[0] ?? chapters.find(c => c.written) ?? chapters[0];
    const focus = (hover !== null && chapters.find(c => c.id === hover)) || resting;
+   // The years after the Bible's time have no chapters: none is in focus until one is pinned.
+   const chapter = isLater(window) && !pins.length && hover === null ? null : focus;
    const [ zoomSink ] = useState<ZoomSink>(() => ({ zoom: null }));
 
+   // What the closed break hides brings its years with it (a link from another page, the pickers). Closed again by the
+   // reader, they stay closed: it is let go with them (`onWindow`), or the way back to this address would open them.
+   const beyond = entry?.kind === 'event' && entry.row.kind === 'event' && !onShortAxis(entry.row) ? entry.row : null;
+   const brought = useRef<string | null>(null);
+   useEffect(() => {
+      const id = entry?.row.id ?? null;
+      if (brought.current === id) return;
+      brought.current = id;
+      const year = !window && beyond ? whenMid(beyond.when) : null;
+      if (year !== null) setViewParams({ win: formatWindow(clampWindow(year - 100, year + 100, ALL_YEARS)) });
+   }, [entry, window]);
+
+   const targetParams = (next: Target | null) => ({ sel: formatTarget(next), ...(legacy && { pin: writePins(pins) }) });
    function changeTarget(next: Target | null) {
-      setViewParams({ sel: formatTarget(next), ...(legacy && { pin: writePins(pins) }) });
+      setViewParams(targetParams(next));
+   }
+   function pickTarget(next: Target | null) {
+      if (narrow && next && 'id' in next) setSheet(single(next.id));
+      changeTarget(next);
    }
    function togglePin(id: string) {
       const item = store.get(id);
@@ -175,11 +198,12 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    }
    function onWindow(value: MainWindow, kind?: 'pan' | 'zoom') {
       setHover(null);
-      const win = formatWindow(value);
-      setKept(kind === 'zoom' && !pins.length && resting ? { id: resting.id, win } : null);
-      setViewParams({ win });
+      // Zooming out of the opened years stops at every year there is: only the reader's own choice of "All" closes them.
+      const win = formatWindow(value ?? (kind && goesLater(window) ? [...ALL_YEARS] : null));
+      setKept(kind === 'zoom' && !pins.length && resting && !isLater(window) ? { id: resting.id, win } : null);
+      setViewParams({ win, ...(!win && beyond && targetParams(null)) });
    }
-   const onZoom = (factor: number) => zoomSink.zoom ? zoomSink.zoom(factor) : onWindow(zoomWindow(window, factor), 'zoom');
+   const onZoom = (factor: number) => zoomSink.zoom ? zoomSink.zoom(factor) : onWindow(zoomWindow(window, factor, undefined, boundsFrom(window)), 'zoom');
    const missing = (targetId && (selected.status === 'notShown' || (selected.status === 'found' && !entry))) ? targetId :
       pinEntry.status === 'notShown' || (legacy && !entry) ? rawPins.at(-1) : null;
    const error = selected.status === 'error' ? selected : pinEntry.status === 'error' ? pinEntry : null;
@@ -220,21 +244,18 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       {error && <ErrorState title={t('timeline.error.title')} error={error.error} onRetry={error.retry} />}
       {missing && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: missing })}</p>}
       <section className="well main-well">
-         <ChapterHeader store={store} chapter={focus} {...{ prophecies, params }} onPrev={prev} onNext={next} />
-         <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id} resting={resting?.id}
+         {chapter ? <ChapterHeader {...{ store, chapter, prophecies, params }} onPrev={prev} onNext={next} /> : <LaterHeader />}
+         <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={chapter && chapter.id} resting={resting?.id}
             below={below} regionRef={region} zoomSink={zoomSink}
             onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
             onPin={narrow ? id => pickChapter(id) : togglePin}
             onChapters={narrow ? ids => ids.length === 1 ? pickChapter(ids[0]) : setSheet({ ids, picked: null }) : undefined}
-            onTarget={next => {
-               if (narrow && next && 'id' in next) setSheet(single(next.id));
-               changeTarget(next);
-            }}
+            onTarget={pickTarget}
             onClear={() => { setHover(null); setViewParams({ pin: null, sel: null }); }} />
       </section>
       <ChunkBoundary inline><Suspense fallback={<DetailsSkeleton />}>
-         <MainDetails chapter={focus} {...{ store, prophecies, params, datasetId, entry }} onPrev={prev} onNext={next}
-            onClose={() => changeTarget(null)} onShowInChart={focusChapter} />
+         <MainDetails {...{ store, chapter, prophecies, params, datasetId, entry }} later={goesLater(window) ? window : null} onPrev={prev} onNext={next}
+            onPick={id => pickTarget({ kind: 'event', id })} onClose={() => changeTarget(null)} onShowInChart={focusChapter} />
       </Suspense></ChunkBoundary>
       {narrow && <MainSelectionSheet store={store} sheet={sheet} params={params} returnFocus={region} onClose={() => setSheet(null)}
          onPick={id => pickChapter(id, sheet?.ids)} onBack={() => sheet && setSheet({ ...sheet, picked: null })}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Instant } from '../contract';
-import { endOf, knownBounds, lifeBounds, startOf } from './bounds';
+import { endOf, eraSpans, knownBounds, lifeBounds, startOf } from './bounds';
 
 const at = (lo: number | null, hi: number | null, q: Instant['q'] = 'exact'): Instant => ({ lo, hi, q, p: 'year' });
 
@@ -30,5 +30,10 @@ describe('known years of a date (Astra finding 1)', () => {
       expect(lifeBounds({ born: at(-617, -617), died: at(-535, null, 'after') })).toEqual({ lo: -617, hi: Infinity });
       // Born after / died before keep their one known bound.
       expect(lifeBounds({ born: at(-700, null, 'after'), died: at(null, -560, 'before') })).toEqual({ lo: -700, hi: -560 });
+   });
+   it('weighs the axis by the eras with both ends known: one that ends "after" a year is drawn, but moves nothing', () => {
+      const exile = { from: at(-606, -606), to: at(-536, -536) }, restoration = { from: at(-536, -536), to: at(-442, null, 'after') };
+      expect(knownBounds(restoration)).toEqual({ lo: -536, hi: -442 });
+      expect(eraSpans([ { when: exile }, { when: restoration } ])).toEqual([ { lo: -606, hi: -536 } ]);
    });
 });

@@ -5,6 +5,7 @@ import { useLocale, useT } from '../../i18n';
 import { prefersReducedMotion } from '../../lib/motion';
 import { formatRange, formatYear } from '../format/dates';
 import { layoutSegments, segmentWindow, type PeriodSegment } from '../scale/periods';
+import { MAIN_BOUNDS } from '../scale/timeScale';
 import { clampWindow, MIN_WINDOW, panWindow, WINDOW_BOUNDS, windowLabel } from '../scale/windows';
 import type { LiveWindow } from './liveWindow';
 import './periodStrip.css';
@@ -23,6 +24,9 @@ export interface PeriodStripProps {
 
 /** The window box's CSS min-width (periodStrip.css `.tl-period-window`). */
 const WINDOW_MIN_PX = 14;
+
+/** Past the end of the Bible's time the charts change: a drag goes there once it is pulled this far beyond. */
+const HOLD_PX = 24;
 
 /** How far a grip's touch hit area reaches into the window: 27px, cut so the middle 16px always moves the window. */
 export function gripReach(windowPx: number): number {
@@ -92,7 +96,7 @@ export function PeriodStrip({ segments, window: committed, liveWindow, onWindow,
       return lo + (f - a) * (hi - lo) / (b - a);
    }
    const a = fraction(range[0]), b = fraction(range[1]);
-   const movedEdge = useRef<'start' | 'end' | null>(null);
+   const movedEdge = useRef<'start' | 'end' | null>(null), measured = useRef(0);
    function scrollBox(left: number, smooth = false) {
       const el = box.current;
       if (!el) return;
@@ -111,9 +115,11 @@ export function PeriodStrip({ segments, window: committed, liveWindow, onWindow,
       // The box is drawn at least WINDOW_MIN_PX wide (CSS min-width), so a short window far along the track (300-400 C.E.)
       // is kept in view by its drawn right edge, not cut by the box's edge.
       const left = a * track, right = Math.max(b * track, left + WINDOW_MIN_PX);
-      const edge = movedEdge.current;
+      const edge = movedEdge.current, resized = measured.current !== boxWidth;
       movedEdge.current = null;
-      if (!selected && !edge) scrollBox(0);
+      measured.current = boxWidth;
+      // In a box that has grown (a wider page) the strip starts at its beginning again when that shows the window.
+      if ((!selected && !edge) || (resized && right <= boxWidth)) scrollBox(0);
       else if (right - left >= boxWidth) scrollBox(edge === 'end' ? right - boxWidth : left);
       else if (left < scrollPosition.current) scrollBox(left);
       else if (right > scrollPosition.current + boxWidth) scrollBox(right - boxWidth);
@@ -157,26 +163,28 @@ export function PeriodStrip({ segments, window: committed, liveWindow, onWindow,
       if (!start.moved && Math.abs(dx) < 3) return;
       skipClick.current = start.moved = true;
       const [ lo, hi ] = start.range;
-      const centre = (lo + hi) / 2;
+      const centre = (lo + hi) / 2, end = Math.max(MAIN_BOUNDS[1], hi);
+      const held = (to: number) => last > WINDOW_BOUNDS[1] && hi <= WINDOW_BOUNDS[1] && to > end && (fraction(to) - fraction(end)) * track < HOLD_PX ? end : to;
       if (start.part === 'window') {
          if (!selected) return;
-         const delta = yearAt(fraction(centre) + dx / track) - centre;
-         selectRange(clampWindow(lo + delta, hi + delta, bounds));
-      } else {
-         edge(start.part, yearAt(fraction(start.part === 'start' ? lo : hi) + dx / track), start.range);
-      }
+         const to = held(hi + yearAt(fraction(centre) + dx / track) - centre);
+         selectRange(clampWindow(to - hi + lo, to, bounds));
+      } else if (start.part === 'start') edge('start', yearAt(fraction(lo) + dx / track), start.range);
+      else edge('end', held(yearAt(fraction(hi) + dx / track)), start.range);
    }
    function key(e: KeyboardEvent, part: Part) {
+      // A step stops at the end of the Bible's time; the next one goes on.
+      const reach: WindowRange = range[1] < WINDOW_BOUNDS[1] ? [ bounds[0], WINDOW_BOUNDS[1] ] : bounds;
       if (part === 'window') {
          if (e.key === 'Home') selectRange(clampWindow(bounds[0], bounds[0] + span, bounds));
-         else if (e.key === 'End') selectRange(clampWindow(bounds[1] - span, bounds[1], bounds));
-         else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') onWindow(panWindow(range, e.key === 'ArrowLeft' ? -0.1 : 0.1, bounds));
+         else if (e.key === 'End') selectRange(clampWindow(reach[1] - span, reach[1], reach));
+         else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') onWindow(panWindow(range, e.key === 'ArrowLeft' ? -0.1 : 0.1, reach));
          else return;
       } else {
          const step = Math.max(1, Math.round(span * 0.05));
          const deltas: Record<string, number> = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step, PageDown: -10 * step, PageUp: 10 * step };
          if (!(e.key in deltas)) return;
-         edge(part, range[part === 'start' ? 0 : 1] + deltas[e.key], range);
+         edge(part, Math.min(reach[1], range[part === 'start' ? 0 : 1] + deltas[e.key]), range);
       }
       e.preventDefault();
    }

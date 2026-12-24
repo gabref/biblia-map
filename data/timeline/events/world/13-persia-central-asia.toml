@@ -475,12 +475,15 @@ notes = "301 is the traditional date (Vatican letter); Treccani says only the be
 [[events]]
 id = "armenian-alphabet-and-bible"
 title = { en = "An Armenian alphabet opens the way to an Armenian Bible", it = "Nasce l’alfabeto armeno, via alla Bibbia in armeno" }
+short = { en = "Armenian Bible", it = "Bibbia armena" }
+summary = { en = "A new alphabet, traditionally credited to Mesrop, gave the Armenians writing of their own. Their version was probably made from Greek and Syriac texts.", it = "Un nuovo alfabeto, che la tradizione attribuisce a Mesrop, diede agli armeni una scrittura propria. La loro versione deriva probabilmente da testi greci e siriaci." }
+textKind = "version"
 when = { between = ["405 CE", "406 CE"], chronology = "secular" }
 region = "asia-minor"
 importance = "normal"
 confidence = "medium"
-sources = [{ cite = "Treccani, “Caucaso, culture del (Enciclopedia dell’Arte Antica)”", url = "https://www.treccani.it/enciclopedia/culture-del-caucaso_(Enciclopedia-dell'-Arte-Antica)/" }, { cite = "Treccani, “Armenia”", url = "https://www.treccani.it/enciclopedia/armenia/" }, { cite = "it-2 “Versions” (Armenian)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }]
-notes = "Alphabet 405-406 (Treccani), tradition credits Mesrop; it-2 dates the Armenian version to the 5th century."
+sources = [{ cite = "Treccani, “Caucaso, culture del (Enciclopedia dell’Arte Antica)”", url = "https://www.treccani.it/enciclopedia/culture-del-caucaso_(Enciclopedia-dell'-Arte-Antica)/" }, { cite = "Treccani, “Armenia”", url = "https://www.treccani.it/enciclopedia/armenia/" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }, { cite = "New World Translation, glossary, “Armenian version”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077419" }]
+notes = "Alphabet 405-406 (Treccani), tradition credits Mesrop; it-2 dates the Armenian version to the 5th century; the glossary: as early as the 5th century, when the alphabet was created."
 
 [[events]]
 id = "armenian-massacres-and-deportations"

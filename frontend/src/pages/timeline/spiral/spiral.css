@@ -97,6 +97,8 @@
    /* Show the chart and collapsed era list alongside one another when there is room. */
    .spiral-well { flex: 1 1 55%; }
    .spiral-side { flex: 1 1 35%; }
+   .spiral-eras { gap: 2px; }
+   .spiral-eras > button { padding-block: 6px; }
    /* The drawing is short and centred: the tools stand beside it instead of covering it. */
    .spiral-tools { right: auto; bottom: 0; left: calc(100% + var(--space-3)); }
 }

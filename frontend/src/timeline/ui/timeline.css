@@ -34,6 +34,8 @@
    position: fixed; z-index: var(--z-tooltip); width: max-content; max-width: min(320px, calc(100vw - 16px)); background: var(--surface-raised);
    color: var(--ink); padding: 12px 40px 12px 12px; border-radius: 10px; box-shadow: var(--shadow-2); overflow-wrap: anywhere;
 }
+.tl-pop > p { margin: 4px 0 0; font-size: var(--text-sm); }
+.tl-pop > small { display: block; }
 .tl-pop-close {
    position: absolute; top: 4px; right: 4px; display: grid; place-items: center;
    width: 24px; height: 24px; border-radius: 4px;

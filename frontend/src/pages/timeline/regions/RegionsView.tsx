@@ -10,7 +10,7 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { useEnsureMinor, useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import { formatDated, formatRange, isSpan } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
-import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
+import { buildPeriodSegments, laterSegments, type PeriodSegment } from '../../../timeline/scale/periods';
 import { TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
@@ -393,9 +393,6 @@ function RegionsDrawing({ chart, window: committed, liveWindow, scale: committed
    </>;
 }
 
-/** Where the strip cuts the centuries after the Bible's time: the last ones are short enough to show the minor events too. */
-const LATER_PERIODS = [ 500, 1000, 1300, 1500, 1700 ];
-
 function Regions({ store, params }: { store: TimelineStore; params: TimelineViewProps['params'] }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
@@ -540,17 +537,8 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          const label = formatRange(core.axis.start, core.axis.end, locale);
          segments.push({ lo: core.axis.start, hi: core.axis.end, label, title: label, gap: true });
       }
-      // The later periods are always on the strip, so it keeps its layout when the window leaves "All" (R2-14).
-      for (const zone of core.axis.zones) {
-         if ((zone.id !== 'gap' && zone.id !== 'modern') || zone.from === null || zone.to === null) continue;
-         const cuts = [ zone.from, ...zone.id === 'gap' ? LATER_PERIODS.filter(year => year > zone.from! && year < zone.to!) : [], zone.to ];
-         for (let i = 1; i < cuts.length; i++) {
-            const [ lo, hi ] = [ cuts[i - 1], cuts[i] ], label = zone.id === 'modern' ? t('timeline.zone.modern') : formatRange(lo, hi, locale);
-            segments.push({ lo, hi, label, title: label, gap: zone.id === 'gap' });
-         }
-      }
-      return segments;
-   }, [store, store.version, core, locale, t]);
+      return [ ...segments, ...laterSegments(core.axis, locale) ];
+   }, [store, store.version, core, locale]);
    const allRange = useMemo<WindowRange>(() => [ core.axis.start, core.axis.end ], [core]);
    const roots = core.regions.filter(r => !r.parent);
    const rows = useMemo(() => committedContents.flatMap(l => [ ...l.kings, ...l.periods ].map(({ person, period }) => {

@@ -25,8 +25,10 @@ const budgetsKb = {
    // tree and a lit line's sources: GenealogyView 29,880 → 30,757 B. The total stays at 454.
    // Total 454 → 456 KB on 2026-12-23, by the same word of the owner: the period that follows the reader from view to
    // view, the study map that opens first and world history in every view bring it to 454.7 KB.
+   // Total 456 → 464 KB on 2026-12-24: the years after the Bible that open on the main chart, with the history of the text
+   // there, on the spiral and in Regions, bring it to 461.1 KB. Only the timeline's own files grow.
    routeChunk: 31,
-   totalJs: 456,
+   totalJs: 464,
 };
 
 const distDir = path.resolve(process.argv[2] ?? 'dist');

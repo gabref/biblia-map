@@ -197,12 +197,12 @@ fn a_bare_id_links_only_to_an_entry_of_the_lists_kind() {
 }
 
 #[test]
-fn world_history_the_bible_does_not_tell_has_a_list_of_its_own() {
+fn world_history_and_the_history_of_texts_have_lists_of_their_own() {
    let output = compile_fixture(&[
       ("people/kings.toml", PEOPLE),
       (
          "events/world/01.toml",
-         "[defaults]\nscope = 'world'\n\n[[events]]\nid = 'babylon-falls'\ntitle = 'Babylon falls'\nwhen = '539 BCE'\nrefs = ['Dan 5:30']\n\n[[events]]\nid = 'confucius-is-born'\ntitle = 'Confucius is born'\nwhen = '551 BCE'\nplace = 'qufu'\n",
+         "[defaults]\nscope = 'world'\n\n[[events]]\nid = 'babylon-falls'\ntitle = 'Babylon falls'\nwhen = '539 BCE'\nrefs = ['Dan 5:30']\n\n[[events]]\nid = 'mesha-stone'\ntitle = 'Mesha writes on stone'\nwhen = '900 BCE'\ntextKind = 'inscription'\nrefs = ['2 Ki 3:4']\n\n[[events]]\nid = 'confucius-is-born'\ntitle = 'Confucius is born'\nwhen = '551 BCE'\nplace = 'qufu'\n",
       ),
       (
          "groups/world.toml",
@@ -222,6 +222,7 @@ fn world_history_the_bible_does_not_tell_has_a_list_of_its_own() {
       })
    };
    assert_eq!(ids("world-history"), ["confucius-is-born", "qufu", "zhou"]);
+   assert_eq!(ids("texts"), ["mesha-stone"]);
    assert!(ids("events").contains(&"babylon-falls"));
    assert_eq!(ids("groups"), ["kingdom-of-judah"]);
    assert_eq!(ids("places"), ["jerusalem"]);

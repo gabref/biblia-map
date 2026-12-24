@@ -173,13 +173,15 @@ notes = "Treccani dates the treatise about 830, elsewhere between 813 and 833, t
 
 [[events]]
 id = "aleppo-codex-produced"
-title = { en = "Aaron ben Asher corrects and points the Aleppo Codex", it = "Aaron ben Asher corregge e vocalizza il Codice di Aleppo" }
-when = { year = "c. 930 CE", alternatives = [{ year = "c. 925 CE", sources = [{ cite = "w95 9/15 pp. 26-28 “Who Were the Masoretes?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995688" }] }] }
-region = "galilee"
-importance = "minor"
-confidence = "medium"
-sources = [{ cite = "w92 10/15 pp. 28-29 “A Model Hebrew Bible Manuscript”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992767" }, { cite = "w95 9/15 pp. 26-28 “Who Were the Masoretes?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995688" }]
-notes = "w92: text corrected and pointed by about 930, by Aaron ben Asher. No page opened says where the codex was written, so it is drawn in the region and not at a place: Galilee is inferred from w95, which makes Tiberias the home of the Ben Asher family and the Masoretic centre from the 8th to the 10th century. The codex was later kept in Aleppo and is now in Jerusalem."
+title = { en = "Aleppo Codex", it = "Codice di Aleppo" }
+summary = { en = "A model Hebrew Bible made in Tiberias, copied by Shlomo ben Buya’a and given its vowels by Aaron ben Asher. It was complete until 1947; about a third of the leaves are now lost. It is in the Israel Museum in Jerusalem.", it = "Una Bibbia ebraica modello fatta a Tiberiade, copiata da Shelomo ben Buya’a e vocalizzata da Aaron ben Asher. Fu completa fino al 1947; oggi manca circa un terzo dei fogli. È al Museo di Israele, a Gerusalemme." }
+textKind = "manuscript"
+when = { year = "c. 930 CE", alternatives = [{ year = "c. 925 CE", sources = [{ cite = "w95 9/15 pp. 26-29 “Who Were the Masoretes?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995688" }] }] }
+place = "tiberias"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Aleppo Codex”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077427" }, { cite = "it-2 “Manuscripts of the Bible”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002893" }, { cite = "w92 10/15 pp. 28-29 “A Model Hebrew Bible Manuscript”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992767" }, { cite = "w95 9/15 pp. 26-29 “Who Were the Masoretes?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1995688" }]
+notes = "Glossary: made in Tiberias about 930, copied by Shlomo ben Buya’a, completed by Aaron ben Asher, who added vowel signs, accents and notes. it-2 and w92: corrected and pointed by about 930; it-2: complete until 1947. The glossary says about a third of the leaves are lost, w92 that about three quarters survived. The 925 of the alternative stands only in a footnote of the English w95; the Italian edition has about 930."
 
 [[events]]
 id = "fatimids-found-cairo"
@@ -383,12 +385,16 @@ notes = "Well no. 7 of the Dammam field, at Dhahran, in the first week of March 
 [[events]]
 id = "dead-sea-scrolls-found"
 title = { en = "First Dead Sea Scrolls found near Qumran", it = "Trovati presso Qumran i primi rotoli del Mar Morto" }
+textKind = "find"
+short = { en = "Dead Sea Scrolls found", it = "Rotoli di Qumran trovati" }
+summary = { en = "A young Bedouin shepherd threw a stone into a cave, heard a jar break and found leather scrolls, among them a whole book of Isaiah.", it = "Un giovane pastore beduino lanciò un sasso in una grotta, sentì rompersi una giara e trovò rotoli di pelle, tra cui un intero libro di Isaia." }
+finds = ["dead-sea-scrolls", "great-isaiah-scroll"]
 when = { year = "1947 CE" }
 place = "qumran"
-importance = "normal"
+importance = "major"
 confidence = "high"
-sources = [{ cite = "w91 4/15 pp. 10-11 “Dead Sea Scrolls—The Prized Find”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1991283" }, { cite = "Treccani, “Qumran”", url = "https://www.treccani.it/enciclopedia/qumran/" }]
-notes = "Found by a young Bedouin shepherd in a cave (w91, which does not name Qumran; Treccani does)."
+sources = [{ cite = "w91 4/15 pp. 10-11 “Dead Sea Scrolls—The Prized Find”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1991283" }, { cite = "nwtsty “The Great Isaiah Scroll”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001072081" }, { cite = "Treccani, “Qumran”", url = "https://www.treccani.it/enciclopedia/qumran/" }]
+notes = "Found by a young Bedouin shepherd in a cave (w91). The study Bible says that the Isaiah scroll was found in 1947 in a cave in Qumran, and Treccani names Qumran too."
 
 [[events]]
 id = "un-plan-for-two-states-in-palestine"

@@ -4,8 +4,9 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, TimelineEvent, When } from '../../../timeline/contract';
-import { textWidth } from '../../../timeline/scale/packing';
-import { addLit, eventRows, axisPlateY, PLATE_HEIGHT, axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, type LaneItem, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
+import { LAST_YEAR } from '../../../timeline/scale/windows';
+import { addLit, drawnLane, eventItem, eventYears, isLater, laterOffsets, laterRows, mainLanes, textRows, eventRows, axisPlateY, PLATE_HEIGHT, axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, type LaneItem, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve, type Plate } from './mainLayout';
 import { SELECTED_ROWS, SPAN_ENDS_PX } from '../../../timeline/scale/ticks';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
@@ -513,5 +514,96 @@ describe('rows of events', () => {
       const rows = eventRows([ event('a name far too long for the room that is left here', year(2040)), event('short', year(-600)) ], scale, 'en', 3);
       expect(Object.fromEntries(rows.map(r => [ r.id, r.label ]))).toEqual({ 'a name far too long for the room that is left here': false, short: true });
       for (const row of rows) expect(row.right).toBeLessThanOrEqual(scale.end + 12);
+   });
+});
+
+describe('the years after the Bible’s time, opened', () => {
+   const written = (id: string, when: When, textKind: TimelineEvent['textKind'], rest: Partial<TimelineEvent> = {}) =>
+      ({ id, title: { en: id }, short: null, when, textKind, kind: 'event', scope: 'world', importance: 'major', refs: [], color: 'c1', ...rest }) as TimelineEvent;
+   const lanes = new Set(mainLanes), scaleOf = async (window: [ number, number ]) => mainScale(await readyStore('all', FIRST_FILES.main), window, widths);
+   it('gives them the whole axis, without a break and without the zones beside it', async () => {
+      const scale = await scaleOf([ 100, LAST_YEAR ]);
+      expect([ scale.x(100), scale.x(LAST_YEAR), scale.zoneOpen('future') ]).toEqual([ 24, 1116, false ]);
+      expect(scale.x(1075)).toBeCloseTo(570, 0);
+      // One that begins before them is as continuous.
+      const both = await scaleOf([ -900, 1100 ]);
+      expect(both.x(100)).toBeCloseTo(570, 0);
+   });
+   it('has them to itself but for a sliver of the time before', () => {
+      expect([ [ 100, 2050 ], [ 80, 300 ], [ 60, 300 ], [ -900, 104 ], [ -900, 1100 ], null ].map(w => isLater(w as [ number, number ] | null)))
+         .toEqual([ true, true, false, false, false, false ]);
+   });
+   it('keeps what was found with what happened, and both under one switch', () => {
+      const lane = (textKind: TimelineEvent['textKind'], on = lanes, scope: 'bible' | 'world' = 'world') => drawnLane(written('x', year(330), textKind, { scope }), on);
+      expect([ lane('manuscript'), lane('writer'), lane('find'), lane(undefined), lane(undefined, lanes, 'bible') ]).toEqual([ 'texts', 'texts', 'events', 'world', 'events' ]);
+      const off = new Set(mainLanes.filter(l => l !== 'texts' && l !== 'world'));
+      expect([ lane('manuscript', off), lane('find', off), lane(undefined, off), lane(undefined, off, 'bible') ]).toEqual([ null, null, null, 'events' ]);
+   });
+   it('writes a name where it can be read: on a longer bar, else after the mark, before it at the end of the drawing', async () => {
+      const scale = await scaleOf([ 100, LAST_YEAR ]);
+      const [ long ] = eventItem(written('Long', span(200, 900), 'version'), scale, 'en'), [ short ] = eventItem(written('Short', year(330), 'manuscript'), scale, 'en'),
+         [ last ] = eventItem(written('At the end', year(2040), 'edition'), scale, 'en');
+      expect(long.nameX).toBeGreaterThan(long.x1);
+      expect(long.barFrom!).toBeLessThan(long.x2);
+      expect(short).toMatchObject({ nameX: short.x2 + 8 });
+      expect(short.before ?? short.barFrom).toBeUndefined();
+      expect(last).toMatchObject({ before: true, nameX: last.x1 - 8 });
+      expect(last.right).toBeLessThanOrEqual(scale.end + 12);
+      // With the break closed nothing changes: the name is after the bar.
+      const [ closed ] = eventItem(written('Long', span(-900, -200), 'version'), await scaleOf([ -1000, -100 ]), 'en');
+      expect(closed).toMatchObject({ nameX: closed.x2 + 8 });
+      expect(closed.barFrom).toBeUndefined();
+   });
+   it('stands a text on the lowest row that is free of chapters, the ones everyone knows first', async () => {
+      const scale = await scaleOf([ 100, LAST_YEAR ]), texts = [ 'a', 'b', 'c' ].map(id => written(id, year(1000), 'manuscript', { importance: 'normal' }));
+      const rows = (count: number, taken = createLabelBoxes(), of = texts) => textRows(of, scale, 'en', { writingAxis: 200, rows: count, taken, named: true })
+         .map(r => [ r.event.id, r.row ]);
+      expect(rows(3)).toEqual([ [ 'a', 0 ], [ 'b', 1 ], [ 'c', 2 ] ]);
+      expect(rows(3, createLabelBoxes(), [ ...texts.slice(0, 2), { ...texts[2], importance: 'major' } ])).toEqual([ [ 'c', 0 ], [ 'a', 1 ], [ 'b', 2 ] ]);
+      const squares = createLabelBoxes();
+      squares.fits(scale.x(1000)! - 10, 170, 20, 30);
+      expect(rows(4, squares)).toEqual([ [ 'a', 2 ], [ 'b', 3 ] ]);
+   });
+   it('draws only the beginning of a bar that meets the chapters, then the name before the mark, then the mark alone', async () => {
+      const scale = await scaleOf([ 100, LAST_YEAR ]), x = scale.x(1000)!, scroll = written('Scroll', span(1000, 1200), 'manuscript');
+      const alone = (named: boolean, ...squares: Array<[from: number, to: number]>) => {
+         const taken = createLabelBoxes();
+         for (const [from, to] of squares) taken.fits(x + from, 150, to - from, 50);
+         return textRows([ scroll ], scale, 'en', { writingAxis: 200, rows: 1, taken, named })[0];
+      };
+      expect(alone(false)).toMatchObject({ x1: x, label: true });
+      expect(alone(false).x2).toBeGreaterThan(x + 60);
+      expect(alone(false, [ 70, 90 ])).toMatchObject({ x1: x, x2: x, nameX: x + 8, label: true });
+      expect(alone(false, [ 20, 90 ])).toMatchObject({ x1: x, x2: x, nameX: x - 8, before: true, label: true });
+      expect(alone(false, [ -90, -20 ], [ 20, 90 ])).toMatchObject({ x1: x, x2: x, left: x - 5, right: x + 5, label: false });
+      // Among all the chapters of the Bible a mark alone would pass for one of them.
+      expect(alone(true, [ -90, -20 ], [ 20, 90 ])).toBeUndefined();
+      expect(alone(false, [ -90, 90 ])).toBeUndefined();
+   });
+   it('makes the lanes as tall as what they hold, a few rows at a time', async () => {
+      const scale = await scaleOf([ 100, LAST_YEAR ]);
+      const need = (texts: number, finds: number, on = lanes) => laterRows([ ...Array.from({ length: texts }, (_, i) => written('t' + i, year(1000), 'manuscript')),
+         ...Array.from({ length: finds }, (_, i) => written('f' + i, year(1900), 'find')) ], on, scale, 'en');
+      expect([ need(0, 0), need(1, 1), need(5, 4), need(40, 40) ]).toEqual([ { texts: 0, finds: 0 }, { texts: 4, finds: 3 }, { texts: 8, finds: 6 }, { texts: 12, finds: 9 } ]);
+      const few = laterOffsets(lanes, need(1, 1)).offsets, many = laterOffsets(lanes, need(5, 4)).offsets, none = laterOffsets(lanes, need(1, 0)).offsets;
+      expect(few.writingAxis).toBeLessThan(many.writingAxis);
+      expect(few).toMatchObject({ people: null, fulfilments: null });
+      // Without finds they have no lane, and the history of the world begins there.
+      expect(none).toMatchObject({ events: null, world: few.events });
+      expect(few.world!).toBeGreaterThan(few.events!);
+      const alone = new Set(mainLanes.filter(l => l === 'world'));
+      expect(laterOffsets(alone, need(5, 4, alone)).offsets).toMatchObject({ writingAxis: 30, events: null });
+   });
+   it('writes the years of a picked text on its axis: one year as a year, a window in its own words', async () => {
+      const scale = await scaleOf([ 100, LAST_YEAR ]);
+      expect(eventYears(written('a', year(405), 'version'), scale, 'en')).toMatchObject([ { year: 405, chapter: 'a' } ]);
+      expect(eventYears(written('b', { lo: 301, hi: 400, q: 'between', p: 'year' } as When, 'manuscript'), scale, 'en')[0].text).toMatch(/301.*400/);
+      expect(eventYears(written('c', year(-300), 'version'), scale, 'en')).toEqual([]);
+   });
+   it('puts a lit text on the line of the lane’s name past that name, whatever row the line is', () => {
+      const lit = (left: number): LaneItem => ({ id: 'lit', lane: 'texts', name: 'lit', x1: left + 5, x2: left + 5, left, right: left + 60, nameX: left + 13, row: 0, label: true });
+      const full = (left: number): LaneItem[] => [ { ...lit(left), id: 'other' } ];
+      const row = (left: number) => addLit(full(left), [ lit(left) ], 1, 6.4, 90).find(r => r.id === 'lit')!.row;
+      expect([ row(200), row(40) ]).toEqual([ 6.4, 0 ]);
    });
 });

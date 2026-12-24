@@ -428,7 +428,7 @@ constants of [the extended axis](data-model.md#the-extended-axis-modern-era-and-
 | --- | --- | --- |
 | `id`, `title` | string, `LangText` | |
 | `kind` | `event` \| `era` | |
-| `short` | `LangText \| null` | Era only. |
+| `short` | `LangText \| null` | Eras and texts only. |
 | `scope`, `importance` | | Effective. |
 | `when` | `When` | |
 | `regions`, `places` | `string[]` | Resolved where. |
@@ -437,6 +437,10 @@ constants of [the extended axis](data-model.md#the-extended-axis-modern-era-and-
 | `parts` | `string[]` | Derived: events whose `partOf` is this one, in file order. |
 | `color` | `PaletteKey \| null` | Derived colour of the land ([§8](#colours)). |
 | `refs`, `tags` | | |
+| `summary` | `LangText` | What it is, in a sentence or two. Absent when not written. |
+| `textKind` | `TextKind` | `manuscript` \| `version` \| `edition` \| `writer` \| `inscription` \| `find`: its place in the history of texts. Absent on every other event. |
+| `finds` | `string[]` | The texts a find brought back. Absent when empty. |
+| `foundBy` | `string[]` | Derived: the finds that name this text, in file order. Absent when empty. |
 | metadata | | |
 
 ### 6.3 `people.json`
@@ -1252,6 +1256,9 @@ one to the other. Otherwise there is none. Former ids are redirected.
 **The `world-history` list** has no CSV. It holds the events, groups and places of `scope = "world"`
 without `refs`, the ones the Bible does not tell, so they do not stand among the Bible's own entries
 or lower their percentage. One that a CSV row links stays in that list.
+
+**The `texts` list** has no CSV either. It holds every event with a `textKind`
+([History of the texts](data-model.md#history-of-the-texts)), with or without `refs`.
 
 **Status** (derived from the **`all`** data):
 

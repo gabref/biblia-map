@@ -918,6 +918,24 @@ pub enum EventKind {
    Era,
 }
 
+/// What an entry is in the history of texts: the Bible's own and those of other ancient writers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum TextKind {
+   /// A copy of the Bible, or of part of it, that still exists: dated when it was copied.
+   Manuscript,
+   /// A translation.
+   Version,
+   /// Work on the text: a printed or critical text, chapters and verses, a list of the books.
+   Edition,
+   /// An ancient author writes a work.
+   Writer,
+   /// Another document of the time: a stone, a tablet, a letter.
+   Inscription,
+   /// A text is found, deciphered or published.
+   Find,
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Event {
@@ -925,8 +943,15 @@ pub struct Event {
    #[serde(default)]
    pub former_ids: ScalarList,
    pub title: Text,
-   /// Short title for an era in a narrow timeline view.
+   /// Short title for an era or a text, where there is little room.
    pub short: Option<Text>,
+   /// What it is, in a sentence or two of our own.
+   pub summary: Option<Text>,
+   /// Its place in the history of texts; absent on every other event.
+   pub text_kind: Option<TextKind>,
+   /// The texts a find brought back.
+   #[serde(default)]
+   pub finds: ScalarList,
    #[serde(default)]
    pub passages: Vec<Passage>,
    #[serde(default)]

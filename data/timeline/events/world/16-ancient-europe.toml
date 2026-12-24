@@ -475,12 +475,15 @@ notes = "On the death of Theodosius: Honorius in the West, Arcadius in the East.
 [[events]]
 id = "jerome-completes-vulgate"
 title = { en = "Jerome completes the Latin Vulgate", it = "Girolamo completa la Vulgata latina" }
+short = { en = "The Vulgate", it = "La Vulgata" }
+summary = { en = "Jerome’s Latin Bible, with the Hebrew Scriptures translated from the Hebrew. It met hostility at first and later became the common Bible of western Europe.", it = "La Bibbia latina di Girolamo, con le Scritture Ebraiche tradotte dall’ebraico. All’inizio fu osteggiata, poi divenne la Bibbia comune dell’Europa occidentale." }
+textKind = "version"
 when = { year = "c. 405 CE" }
 place = "bethlehem"
-importance = "minor"
-confidence = "medium"
-sources = [{ cite = "Watchtower Online Library, “Jerome—A Controversial Pioneer in Bible Translation”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1999007" }]
-notes = "The article says completed by 405, written here as about 405; Jerome lived in Bethlehem from 386."
+importance = "major"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Vulgate”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077389" }, { cite = "w99 1/1 “Jerome—A Controversial Pioneer in Bible Translation”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1999007" }, { cite = "“All Scripture Is Inspired of God and Beneficial”, Study 4, “The Bible and Its Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990131" }, { cite = "it-2 “Versions”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004554" }]
+notes = "Glossary and Study 4: completed in about 405; w99: by the year 405; it-2: from the Hebrew about 390 to 405. w97 8/15 has the round figure, about 400; Treccani 404. Jerome lived in Bethlehem from 386."
 
 [[events]]
 id = "alaric-sacks-rome"

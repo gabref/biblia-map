@@ -4,7 +4,7 @@ import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
-import { periodBounds, type Bounds } from '../../../timeline/format/bounds';
+import { eraSpans, periodBounds, type Bounds } from '../../../timeline/format/bounds';
 import { countYears, edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { importanceRank } from '../../../timeline/person';
 import { ERA_EVERY_PX, placeEraLabels } from '../../../timeline/scale/eraLabels';
@@ -213,13 +213,8 @@ export function fitText(text: string, max: number, px = 11, weight = 400): strin
    return '';
 }
 
-/** The eras with both bounds, for the era-weighted full view. */
-export function regionEras(store: TimelineStore): EraSpan[] {
-   return store.eras().flatMap(era => {
-      const { lo, hi } = whenBounds(era.when);
-      return lo === null || hi === null ? [] : [ { lo, hi } ];
-   });
-}
+/** The eras of the era-weighted full view. */
+export function regionEras(store: TimelineStore): EraSpan[] { return eraSpans(store.eras()); }
 
 /**
  * The Regions time scale (R2-5, Decision 5): era-weighted (width ∝ √years) in the full view, linear inside a zoom window,
@@ -629,10 +624,13 @@ function openRow(row: Row, scale: TimeScale, locale: Locale, dots: ReturnType<ty
    const eventRows = createRowPacker();
    used = 0;
    for (const event of [...lane.events].sort(byWeight)) {
-      const x = markX(scale, event.when), name = txt(event.title, locale);
-      const right = x + 7 + textWidth(name);
-      let slot = right < viewWidth ? eventRows.place(x - 4, right, 3, 2) : -1;
-      const label = slot >= 0 ? name : '';
+      const x = markX(scale, event.when);
+      // The title, or the short name of a text where the title has no room, or the mark alone.
+      let slot = -1, label = '';
+      for (const name of new Set([ txt(event.title, locale), txt(event.short, locale) ].filter(Boolean))) {
+         const right = x + 7 + textWidth(name);
+         if (slot < 0 && right < viewWidth && (slot = eventRows.place(x - 4, right, 3, 2)) >= 0) label = name;
+      }
       if (slot < 0) slot = eventRows.place(x - 4, x + 4, 3, 2);
       if (slot < 0) continue;
       row.events.push({ event, x, y: y + (slot + 0.5) * eventRowHeight, label });

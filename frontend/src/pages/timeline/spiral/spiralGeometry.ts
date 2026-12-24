@@ -1,11 +1,12 @@
 import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { activityBounds } from '../../../timeline/format/bounds';
+import { activityBounds, eraSpans, knownBounds } from '../../../timeline/format/bounds';
 import { chapterColor } from '../../../timeline/format/colors';
-import { countYears, edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, edgeKnown, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
+import { LATER_YEARS } from '../../../timeline/scale/windows';
 import { elsewhere, onShortAxis } from '../../../timeline/weight';
 import type { Locale } from '../../../i18n';
 
@@ -127,10 +128,11 @@ function markPath(chapter: Chapter, point: [number, number]): string {
 
 export function layoutSpiral(store: TimelineStore) {
    const eras: SpiralEra[] = store.eras().filter(e => e.importance !== 'minor').flatMap(event => {
-      const { lo, hi } = whenBounds(event.when);
-      return lo === null || hi === null ? [] : [{ event, lo, hi, chapters: [], books: new Map() }];
+      const years = knownBounds(event.when);
+      return years ? [{ event, ...years, chapters: [], books: new Map() }] : [];
    });
-   const scale = createTimeScale({ axis: store.core().axis, x0: 0, width: lengthAt(1), widths: { gap: 0, modern: 0, future: 0 }, window: null, eras });
+   const scale = createTimeScale({ axis: store.core().axis, x0: 0, width: lengthAt(1), widths: { gap: 0, modern: 0, future: 0 }, window: null,
+      eras: eraSpans(eras.map(era => era.event)) });
    const time = (year: number) => spiralT(year, y => Math.max(0, Math.min(1, scale.x(y)! / scale.mainEnd)))!;
    const eraByChapter = new Map<string, SpiralEra>();
    const chapters = store.chapters().flatMap(chapter => {
@@ -167,12 +169,13 @@ export function layoutSpiral(store: TimelineStore) {
       /** How far out from the spine the book's dots reach: its name goes beyond them (design re-review m-10). */
       rim: bookRims.get(book) ?? 8,
    })).sort((a, b) => b.count - a.count);
-   const dated = store.events().filter(e => e.kind === 'event' && e.importance !== 'minor' && onShortAxis(e)).flatMap(event => {
+   const all = store.events().filter(e => e.kind === 'event' && e.importance !== 'minor').flatMap(event => {
       const year = whenMid(event.when);
-      return year === null ? [] : [{ event, year, point: spiralPoint(time(year)) }];
+      return year === null ? [] : [{ event, year }];
    }).sort((a, b) => a.year - b.year);
-   // The rest of the world is in the era's list. On the spine, only what everyone knows.
-   const world = dated.filter(({ event }) => elsewhere(event)), events = dated.filter(e => !world.includes(e) || e.event.importance === 'major');
+   // The rest of the world is in the era's list (`dated`). On the spine, only what everyone knows.
+   const dated = all.filter(({ event }) => onShortAxis(event)), later = all.filter(e => e.year > LATER_YEARS[0]);
+   const events = dated.filter(({ event }) => !elsewhere(event) || event.importance === 'major').map(e => ({ ...e, point: spiralPoint(time(e.year)) }));
 
    const people = store.people().filter(p => p.importance !== 'minor').flatMap(person => {
       const bounds = activityBounds(person);
@@ -205,7 +208,9 @@ export function layoutSpiral(store: TimelineStore) {
    const future = (order: number | null) => spiralFutureT(order, futureSlots);
    // Busy years (countYears): many chapters written or events, labelled before round years on the spine.
    const notable = notableFromCounts(countYears([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
-   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, world, people, arcs, notable };
+   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, dated,
+      /** After the Bible's time: how its text came down to us, and the history of the world. The spine has room for little of it. */
+      later, people, arcs, notable };
 }
 
 export type SpiralLayout = ReturnType<typeof layoutSpiral>;

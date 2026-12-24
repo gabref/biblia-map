@@ -836,7 +836,10 @@ refs = ["Matt 1:1-17"]
 | `id` | yes | id | |
 | `title` | yes | text | Short factual title, not prose. |
 | `kind` | | `"event"` (default) \| `"era"` | `era` = a named band of the axis ("Divided kingdom"); needs a period as `when`. Eras are navigation aids, kept in `events/00-eras.toml`. |
-| `short` | | text | Only on an era. A translated name for narrow views, e.g. `{ en = "Patriarchs", it = "Patriarchi" }`. |
+| `short` | | text | Only on an era or a text (`textKind`). A translated name for narrow views, shorter than the title, e.g. `{ en = "Patriarchs", it = "Patriarchi" }`. |
+| `summary` | | text | What it is, in one or two sentences of your own, at most 240 characters in each language. Shown on the entry’s card. |
+| `textKind` | | see [History of the texts](#history-of-the-texts) | Its place in the history of the Bible’s text and of the documents around it. Not on an era. |
+| `finds` | | event ids | Only with `textKind = "find"`: the texts it brought back. |
 | `when` | yes | when | Instant or span. |
 | `region`, `place` | | | Warned when both are missing; `region = []` says "location not known". |
 | `people` | | person ids | |
@@ -885,12 +888,55 @@ Secular dates before that clash with the Flood (2370 BCE) and stay out. What the
   wherever room is short.
 - **After 100 CE** Regions gives the years their full length and shows everything. Main and the spiral
   shorten them, so they leave world history out of the long break and show only `major` events from
-  1870 on.
+  1870 on. The reader can open the break: on Main a period that ends after 100 CE gives those years
+  their full length, with their `major` and `normal` events; on the spiral they are picked like an era
+  and have their own lists.
 - **States and dynasties** of every `kind` are bands in the lane of their land. One that began after
   100 CE and has no end reaches our days.
 - **Places** in a world file are drawn on the map only from 50 years before to 50 years after the time
   the entries at that place tell of, unless the place has its own `when`. A place that no event or
   group names gives a warning.
+
+### History of the texts
+
+How the Bible reached us, and what else was written around it: copies, translations, printed texts,
+ancient historians, inscriptions, and the day each was found again. These are events with a
+`textKind`, in `events/texts/` or beside the world event they already were. Main and Regions show
+them; on Main the years from 100 to 1870 CE are closed until the reader opens them, and the spiral
+lists them with the years it skips.
+
+| `textKind` | What it is | `when` |
+| --- | --- | --- |
+| `manuscript` | A copy of the Bible, or of part of it, that still exists | When it was copied |
+| `version` | A translation | When it was made or came out |
+| `edition` | Work on the text itself: a printed or critical text, chapters and verses, a concordance, an early list of the books | When it was done or came out |
+| `writer` | An ancient author writes a work that speaks of the Bible’s lands, people or books | When it was written |
+| `inscription` | Another document of the time: a stone, a tablet, a letter, a chronicle | When it was made |
+| `find` | A text is found, bought, recognised, deciphered or first published | When that happened |
+
+- The title is the thing’s name (“Codex Sinaiticus”); a find’s title is a short fact. Give `short`
+  when the title is longer than the chart has room for, about 24 characters.
+- Every one needs a `summary` (a warning without it): the reader who does not know the name learns
+  from it what the thing is and where it is kept.
+- `importance`: `major` only for the few that everyone has heard of, which come before the other texts
+  where room is short; `minor` for what only a closer look needs, shown in windows of 300 years or
+  less. In the lanes of Regions even a `major` text comes after what the Bible tells.
+- A find names its texts in `finds`, each once. The page draws the line from when a text was written
+  to when it was found, and links the two cards both ways. A find cannot come before the text was
+  written. Leave `finds` out when no single text of the data came back with it, as with a whole
+  store of fragments.
+- `scope = "world"`, except for what the Bible itself tells.
+
+```toml
+[[events]]
+id = "codex-sinaiticus-found"
+title = { en = "…", it = "…" }
+summary = { en = "…", it = "…" }
+textKind = "find"
+finds = ["codex-sinaiticus"]
+when = { from = "1844 CE", to = "1859 CE" }
+region = "sinai"
+```
 
 ## Journeys
 
@@ -1393,7 +1439,7 @@ right, and only the first is to scale with the rest of the page:
 | Zone | What lands there | How it is drawn |
 | --- | --- | --- |
 | `main` | Everything up to 100 CE. | Linear, zoomable: the axis described in the design brief. |
-| `gap` | [World history](#world-history) from 100 to 1870 CE, which only Regions shows. A fulfilment dated here (rare: 455 CE, 1799 CE) is pinned to the notch with its year written out. | A fixed-width break; never zooms. In Regions, once the reader opens the later years, these have their full length. |
+| `gap` | The [history of the texts](#history-of-the-texts) and [of the world](#world-history) from 100 to 1870 CE. A fulfilment dated here (rare: 455 CE, 1799 CE) is pinned to the notch with its year written out. | A fixed-width break until the reader opens it, on Main (a period that ends after 100 CE) or in Regions. Then the axis is one linear scale from the first year of the period to 2050. |
 | `modern` | Fulfilments dated 1870–2050 CE, and the `major` events of world history. | A short linear segment with its own ticks (decades). Fixed width; years are legible, distances are **not** comparable with the main axis. |
 | `future` | `future = true`. | An open-ended area after "today", no ticks. Fulfilments take evenly spaced slots by `order`, unordered ones after them. |
 

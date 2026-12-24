@@ -17,6 +17,9 @@ notes = "Both give 1517; The Watchtower says autumn."
 [[events]]
 id = "tyndale-new-testament"
 title = { en = "Tyndale’s English New Testament is printed", it = "Stampato il Nuovo Testamento inglese di Tyndale" }
+short = { en = "Tyndale’s Testament", it = "N. Testamento di Tyndale" }
+summary = { en = "William Tyndale translated from the Greek so that ordinary English people could read it. Copies were smuggled into England, where many were burned.", it = "William Tyndale tradusse dal greco perché anche la gente comune d’Inghilterra potesse leggerlo. Le copie entrarono di nascosto nel paese, dove molte furono bruciate." }
+textKind = "version"
 when = { year = "1526 CE" }
 place = "worms"
 importance = "normal"
@@ -37,6 +40,9 @@ notes = "royal.uk dates the break from 1533; the Act of Supremacy, in both, is 1
 [[events]]
 id = "luther-complete-german-bible"
 title = { en = "Luther’s complete German Bible appears", it = "Esce la Bibbia tedesca completa di Lutero" }
+short = { en = "Luther Bible", it = "Bibbia di Lutero" }
+summary = { en = "Luther wanted the mother at home and the man in the market to understand it, and listened to how they spoke. It helped to shape written German and is still the most popular Bible in that language.", it = "Lutero voleva che la capissero la madre in casa e l’uomo al mercato, e ascoltava come parlavano. Contribuì a formare il tedesco scritto ed è ancora la Bibbia più popolare in quella lingua." }
+textKind = "version"
 when = { year = "1534 CE" }
 region = "central-europe"
 importance = "normal"
@@ -104,22 +110,28 @@ sources = [{ cite = "Treccani, “Francia, storia della” (Enciclopedia dei rag
 
 [[events]]
 id = "diodati-italian-bible"
-title = { en = "Diodati’s Italian Bible is published in Geneva", it = "A Ginevra esce la Bibbia italiana di Diodati" }
+title = { en = "Diodati’s Italian Bible is published in Geneva", it = "A Ginevra esce la Bibbia italiana del Diodati" }
+short = { en = "Diodati’s Bible", it = "Bibbia del Diodati" }
+summary = { en = "Giovanni Diodati, a Calvinist pastor from a family that had fled Italy, translated from the original languages. It was the Italian Protestants’ Bible for centuries.", it = "Giovanni Diodati, pastore calvinista di famiglia fuggita dall’Italia, tradusse dalle lingue originali. Per secoli fu la Bibbia dei protestanti italiani." }
+textKind = "version"
 when = { year = "1607 CE" }
 place = "geneva"
-importance = "minor"
+importance = "normal"
 confidence = "high"
 sources = [{ cite = "The Watchtower, 15 December 2005, “The Bible in Italian—A Troubled History”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005923" }, { cite = "Treccani, “Diodati, Giovanni”", url = "https://www.treccani.it/enciclopedia/giovanni-diodati/" }]
 notes = "Drawn at Geneva, where it was published."
 
 [[events]]
 id = "king-james-bible"
-title = { en = "The King James Version is published", it = "Pubblicata la Bibbia di re Giacomo" }
+title = { en = "The King James Version is published", it = "Pubblicata la Bibbia del re Giacomo" }
+short = { en = "King James Version", it = "Bibbia del re Giacomo" }
+summary = { en = "King James I wanted a Bible without offensive notes, and 47 scholars prepared it. Much of its wording is William Tyndale’s. It is still the most widely published text in English.", it = "Re Giacomo I voleva una Bibbia senza note offensive e 47 studiosi la prepararono. Gran parte delle parole è di William Tyndale. È ancora il testo inglese più diffuso al mondo." }
+textKind = "version"
 when = { year = "1611 CE" }
 region = "western-europe"
-importance = "normal"
+importance = "major"
 confidence = "high"
-sources = [{ cite = "The Watchtower, 15 September 1997, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }, { cite = "New World Translation, glossary, “Tyndale, William”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077434" }]
+sources = [{ cite = "Awake!, December 2011, “The King James Version—How It Became Popular”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102011446" }, { cite = "The Watchtower, 15 September 1997, “Part Two—How the Bible Came to Us”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1997685" }, { cite = "New World Translation, glossary, “Tyndale, William”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077434" }]
 
 [[events]]
 id = "thirty-years-war"
@@ -220,6 +232,9 @@ sources = [{ cite = "Treccani, “Francia, storia della” (Enciclopedia dei rag
 [[events]]
 id = "british-and-foreign-bible-society"
 title = { en = "British and Foreign Bible Society is formed", it = "Nasce la Società Biblica Britannica e Forestiera" }
+short = { en = "Bible Society", it = "Società Biblica" }
+summary = { en = "Founded in London to give people Bibles they could afford, in their own languages and printed without notes or comments.", it = "Nata a Londra per dare alla gente Bibbie a basso prezzo, nella propria lingua e stampate senza note né commenti." }
+textKind = "edition"
 when = { year = "1804 CE" }
 region = "western-europe"
 groups = ["united-kingdom"]

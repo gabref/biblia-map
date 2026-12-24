@@ -148,9 +148,11 @@ test(`desktop: ${name} hovered for 1.5 s opens no card and does not move (no fli
 function chartPlaces(page: Page) {
    return page.locator('.main-drawing > svg').first().evaluate(svg => {
       type Box = [ left: number, top: number, right: number, bottom: number ];
+      const own = svg.getBoundingClientRect();
+      /** In the drawing, which a phone may have scrolled sideways to reach a mark. */
       const box = (el: Element): Box => {
          const r = el.getBoundingClientRect();
-         return [ r.left + scrollX, r.top + scrollY, r.right + scrollX, r.bottom + scrollY ];
+         return [ r.left - own.left, r.top - own.top, r.right - own.left, r.bottom - own.top ];
       };
       const at = (el: Element, ...names: string[]) => names.map(name => Math.round(Number(el.getAttribute(name)) * 10) / 10).join(' ');
       const places: Record<string, { at: string; box: Box }> = {};
@@ -161,8 +163,9 @@ function chartPlaces(page: Page) {
       for (const el of svg.querySelectorAll('[data-event]')) if (!beside(el)) add('event ' + el.getAttribute('data-event'), el.querySelector('rect')!, 'x', 'y');
       for (const el of svg.querySelectorAll('.main-hit text')) if (!beside(el)) add(`name ${el.textContent} ${at(el, 'x')}`, el, 'y');
       for (const el of svg.querySelectorAll('.main-pill, .main-book-label')) add(`name ${el.textContent} ${at(el, 'x')}`, el, 'y');
-      for (const el of svg.querySelectorAll('.main-tick')) add(`year ${/\d+/.exec(el.textContent)?.[0]} ${at(el, 'x')}`, el, 'y');
-      return { chart: [ ...box(svg), scrollY ].map(Math.round), places, over: [ ...svg.querySelectorAll('.main-axis-plate rect, rect:has(+ .main-chapter-label)') ].map(box) };
+      // The same year can stand on both axes: its height is part of what it is.
+      for (const el of svg.querySelectorAll('.main-tick')) add(`year ${/\d+/.exec(el.textContent)?.[0]} ${at(el, 'x', 'y')}`, el);
+      return { chart: [ own.left + scrollX, own.top + scrollY, own.right + scrollX, own.bottom + scrollY, scrollY ].map(Math.round), places, over: [ ...svg.querySelectorAll('.main-axis-plate rect, rect:has(+ .main-chapter-label)') ].map(box) };
    });
 }
 /** What is not where it was: moved, or gone with nothing new over its place. */
@@ -200,10 +203,11 @@ test('selecting an event, a person or a chapter moves nothing on the chart (owne
       const now = await chartPlaces(page);
       expect(now.chart, name).toEqual(chart);
       expect(displaced(before, now), name).toEqual([]);
-      if (phone) {
-         await page.keyboard.press('Escape');
-         await expect(page.getByRole('dialog')).toHaveCount(0);
-      }
+      // A card with more to say stands over the names beside its mark, until it is closed.
+      const card = page.locator('.tl-pop');
+      if (phone) await page.keyboard.press('Escape');
+      else if (await card.count()) await card.getByRole('button', { name: 'Close', exact: true }).click();
+      await expect(phone ? page.getByRole('dialog') : card).toHaveCount(0);
    }
    for (const id of phone ? [] : [ '1-samuel-2', 'ezekiel-31', 'matthew-5' ]) {
       const chart = await press(drawing.locator(`[data-main-pinch-marks] > [data-chapter="${id}"] > rect`).first());

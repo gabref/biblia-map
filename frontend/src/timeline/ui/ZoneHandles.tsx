@@ -6,6 +6,8 @@ import { useTimelineNarrow } from './TimelineFilters';
 
 export interface ZoneHandleSpec {
    zone: keyof ZoneWidths; x: number; width: number; min: number; max: number; def: number; snap: number;
+   /** Pulled well past its widest: the reader wants all of it. */
+   onPast?(): void;
 }
 const zones = [ 'gap', 'modern', 'future' ] as const;
 
@@ -73,7 +75,13 @@ export function ZoneHandles({ handles, viewWidth, top, bottom, height, onChange 
             e.currentTarget.setPointerCapture(e.pointerId);
          }} onPointerMove={e => {
             const start = drag.current;
-            if (start?.zone === h.zone) resize(start.width + (start.x - e.clientX) * start.ratio);
+            if (start?.zone !== h.zone) return;
+            const width = start.width + (start.x - e.clientX) * start.ratio;
+            if (!h.onPast || width < h.max * 1.5) return resize(width);
+            drag.current = null;
+            // Closed again, the zone is as wide as before the pull.
+            onChange(h.zone, start.width);
+            h.onPast();
          }} onLostPointerCapture={() => { drag.current = null; }}>
          <rect x={h.x - hit / 2} y={y} width={hit} height={slice} fill="transparent" />
          <rect x={h.x - 2.5} y={y + (slice - grip) / 2} width={5} height={grip} rx={2.5} fill={h.width ? 'var(--line-strong)' : 'var(--accent)'} />

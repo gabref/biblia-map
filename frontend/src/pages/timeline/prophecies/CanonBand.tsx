@@ -5,7 +5,8 @@ import type { Chapter, Prophecy } from '../../../timeline/contract';
 import { useResolvedEntry } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { countYears, formatRange, singleYear, whenBounds } from '../../../timeline/format/dates';
+import { eraSpans } from '../../../timeline/format/bounds';
+import { countYears, formatRange, singleYear } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
@@ -91,10 +92,7 @@ export function CanonBand({ store, selected, onSelect }: {
          return size === count ? null : [left, left + size];
       } }, scroll);
    const { visible, columns, marks, dateLabels, yOf, landings } = useMemo(() => {
-      const eras = store.eras().flatMap(e => {
-         const { lo, hi } = whenBounds(e.when);
-         return lo !== null && hi !== null ? [{ lo, hi }] : [];
-      });
+      const eras = eraSpans(store.eras());
       const axis = store.core().axis;
       const visible = chapters.slice(start, end);
       const domain = full ? null : bandDateWindow(visible, eras, axis);

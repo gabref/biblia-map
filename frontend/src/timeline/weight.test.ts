@@ -14,6 +14,15 @@ it('puts importance first, then what the Bible tells, then what happened elsewhe
    expect([ event('far'), told, jerusalem ].map(elsewhere)).toEqual([ true, false, false ]);
 });
 
+it('gives a text the room that what the Bible tells leaves, even one everyone knows', () => {
+   const text = (id: string, patch: Partial<TimelineEvent>) => event(id, { textKind: 'manuscript', ...patch });
+   const temple = event('temple', { scope: 'bible', importance: 'normal' });
+   expect([ event('far-normal', { importance: 'normal' }), text('scrolls', { importance: 'major' }), text('named', { importance: 'normal', refs: [ [ 12020020, 12020020 ] ] }),
+      temple, jerusalem, event('far') ].sort(byWeight).map(e => e.id)).toEqual([ 'fall-of-jerusalem', 'far', 'temple', 'scrolls', 'far-normal', 'named' ]);
+   // A find is an event of its own time.
+   expect([ temple, event('found', { textKind: 'find' }) ].sort(byWeight).map(e => e.id)).toEqual([ 'found', 'temple' ]);
+});
+
 it('keeps world history off the shortened years, but for what everyone knows of our time', () => {
    const shown = (when: TimelineEvent['when'], patch?: Partial<TimelineEvent>) => onShortAxis(event('e', { when, ...patch }));
    expect(shown(year(-478), { importance: 'normal' })).toBe(true);

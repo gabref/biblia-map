@@ -1,28 +1,30 @@
 import { Fragment, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { linkVertical } from 'd3-shape';
+import { flushSync } from 'react-dom';
 import { ErrorState } from '../../../components/ErrorState';
 import { translate, useLocale, useT, type Locale } from '../../../i18n';
-import type { Chapter, Fulfilment, Prophecy } from '../../../timeline/contract';
+import type { Chapter, Fulfilment, Prophecy, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { useEnsureMinor } from '../../../timeline/data/hooks';
 import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/format/colors';
-import { formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { blockNumberFonts, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
-import { buildPeriodSegments } from '../../../timeline/scale/periods';
+import { buildPeriodSegments, laterSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { sharedEraLabels } from '../../../timeline/scale/eraLabels';
 import { axisFill, labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
-import { includeWindowYear, WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
-import { onShortAxis } from '../../../timeline/weight';
+import { ALL_YEARS, boundsFrom, goesLater, includeWindowYear, LATER_YEARS, WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
+import { isText, onShortAxis } from '../../../timeline/weight';
 import { ChartScroll, laneLabelStyle, useChartLaneLabel, useChartRoom, useChartScroll, useDrawnWidth, useKeepChartMark } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../../timeline/ui/DotLegend';
+import { EventSummary } from '../../../timeline/ui/EventSummary';
 import { ChartCard, markAnchor, useChartCard, useChartPointer } from '../../../timeline/ui/ChartCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { useLiveWindow } from '../../../timeline/ui/liveWindow';
 import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodStrip';
+import { diamond, TextMark, textShape } from '../../../timeline/ui/TextMark';
 import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout, useYearFlagCaption } from '../../../timeline/ui/YearFlag';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
@@ -32,9 +34,10 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { addLit, AXIS_FONT, AXIS_TICK_GAP, PLATE_GAP, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX,
-   eventItem, eventRows, flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, personItem, pinColors, pixels, restingLabels, selectedAxisYears, splitCurve,
-   visible, type AxisLayout, type AxisTick, type BandName, type ChapterLabel, type EventRow, type LaneItem, type MainLane, type MainWindow, type LaneOffsets, type PeopleRow } from './mainLayout';
+import { addLit, braidCurve as curve, drawnLane, AXIS_FONT, AXIS_TICK_GAP, PLATE_GAP, axisPlateY, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisSelection, layoutAxis, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, COMPACT_HEIGHT, markRadius, chapterCurves, chapterLabels, chapterMarks, clippedX,
+   eraPixels, eventItem, eventRows, eventYears, flagExtent, isLater, laneOffsets, laterRows, LATER_WORLD_ROWS, laterOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, personItem, pinColors, pixels, restingLabels, selectedAxisYears, splitCurve,
+   textRowAt, textRowCount, textRows, textY, visible, WORLD_ROWS, type AxisLayout, type AxisTick, type BandName, type ChapterLabel, type EventRow, type LaneItem, type MainLane, type MainWindow, type LaneOffsets, type PeopleRow } from './mainLayout';
+import { FoundCurves, OpenYearsButton, TextLegend } from './LaterMarks';
 import type { MainOptions } from './MainControls';
 import { formatTarget, fulfilmentMatches, referenceMatches, referenceText, type Target } from './whoSpeaks';
 import type { mainPinchDrawing } from './mainPinch';
@@ -42,7 +45,8 @@ import './main.css';
 
 export interface MainChartProps {
    store: TimelineStore; lanes: ReadonlySet<MainLane>; window: MainWindow; widths: ZoneWidths; options: MainOptions;
-   pins: readonly string[]; focus: string; resting?: string; target: Target | null; book?: number | null;
+   /** `focus`: null when the years on screen have no chapters (the ones after the Bible's time). */
+   pins: readonly string[]; focus: string | null; resting?: string; target: Target | null; book?: number | null;
    onHover(chapterId: string | null): void; onPin(chapterId: string): void; onTarget(target: Target | null, tap?: boolean): void;
    /** A new window; `kind` 'zoom' for the zoom buttons, Ctrl + wheel and a pinch, which keep the chapter (final audit I-1). */
    onWindow(window: MainWindow, kind?: 'pan' | 'zoom'): void; onZone(zone: keyof ZoneWidths, width: number): void;
@@ -68,13 +72,8 @@ export interface ZoomSink { zoom: ((factor: number) => void) | null }
 export const TAP_RADIUS = 22;
 /** Most marks a tap list offers (the nearest ones); a denser cluster asks for zoom. */
 const TAP_LIST_MAX = 12;
-const braid = linkVertical();
-function curve(x1: number, y1: number, x2: number, y2: number) {
-   return braid({ source: [x1, y1], target: [x2, y2] }) ?? '';
-}
-function diamond(x: number, y: number, r: number) {
-   return `M${x} ${y-r}l${r} ${r}l${-r} ${r}l${-r} ${-r}Z`;
-}
+/** The side zones of the opened years: none, they have the whole width. */
+const NO_ZONES: ZoneWidths = { gap: 0, modern: 0, future: 0 };
 /** In the modern era the three years every reader knows get labels first, before the years data makes busy. */
 const MODERN: readonly NotableYear[] = [1914, 1945, 2000].map(year => ({ year, weight: 1e6 }));
 function axisTarget(x: number, scale: TimeScale, notable: number[]): Target | null {
@@ -99,6 +98,11 @@ function gapYears(store: TimelineStore, locale: Locale): string {
    return translate(locale, 'timeline.main.gapYears', { years: years.toLocaleString(locale === 'it' ? 'it-IT' : 'en-US',
       { useGrouping: 'always' } as unknown as Intl.NumberFormatOptions) });
 }
+/** Our time on the opened axis. */
+function modernSpan(store: TimelineStore, scale: TimeScale): { x1: number; x2: number } | null {
+   const modern = store.core().axis.zones.find(zone => zone.id === 'modern');
+   return modern?.from != null && scale.visible(modern.from, modern.to) ? { x1: clippedX(modern.from, scale)!, x2: scale.mainEnd } : null;
+}
 function Zigzag({ x, y }: { x: number; y: number }): React.ReactElement {
    return <path d={`M${x} ${y-7}l-2.5 2.33l5 4.67l-5 4.67l2.5 2.33`} fill="none" stroke="var(--line-strong)" />;
 }
@@ -107,26 +111,29 @@ function Zigzag({ x, y }: { x: number; y: number }): React.ReactElement {
  * drag; the fixed copy holds the gap, modern and future zones. `names` are placed once for both copies (M-8);
  * `hidden` lists the keys under the year flag; `axes` holds each axis's ticks with the labels a selected year covers
  * blanked (M-4), `grid` the referred axis's at rest: a gridline stays when its year is covered. Minor ticks are 3px marks
- * without a label or gridline.
+ * without a label or gridline. With the later years `open` everything moves: our time and the Today line are in the first copy.
  */
-const Backdrop = memo(function Backdrop({ store, scale, offsets, axes, grid, widths, names, hidden, fixed = false }: {
-   fixed?: boolean; store: TimelineStore; scale: TimeScale; offsets: LaneOffsets; axes: readonly AxisLayout[]; grid: readonly AxisTick[];
+const Backdrop = memo(function Backdrop({ store, scale, offsets, axes, grid, widths, names, hidden, open, fixed = false }: {
+   fixed?: boolean; open: boolean; store: TimelineStore; scale: TimeScale; offsets: LaneOffsets; axes: readonly AxisLayout[]; grid: readonly AxisTick[];
    widths: ZoneWidths; names: readonly BandName[]; hidden: string;
 }): React.ReactElement {
    const locale = useLocale(), t = useT();
    const off = new Set(hidden.split(','));
    const { writingAxis, referredAxis, height } = offsets;
-   const today = fixed && widths.modern ? scale.x(new Date().getFullYear()) : null;
+   const now = new Date().getFullYear();
+   const today = (fixed ? widths.modern : open && scale.visible(now, now)) ? scale.x(now) : null, todayNamed = open || widths.modern >= 70;
+   const ours = !fixed && open ? modernSpan(store, scale) : null;
    const gap = fixed && widths.gap >= 40 ? gapYears(store, locale).split(' ') : null;
    /** A modern label that would touch the Today line is left out; "Today · 2026" carries the year (design m-5). */
-   const touchesToday = (tick: Tick) => today !== null && widths.modern >= 70 && tick.zone === 'modern' && labelBox(tick, AXIS_FONT)[0] < today + 4
+   const touchesToday = (tick: Tick) => today !== null && todayNamed && labelBox(tick, AXIS_FONT)[0] < today + 4
       && labelBox(tick, AXIS_FONT)[1] > today - 4;
    // Busy years read --ink-2 (things happen here), round and fill years --ink-3, the scale (design m-3): see main.css.
    return <g pointerEvents="none">
       {!fixed && store.eras().map((era, i) => {
-         const span = pixels(era.when, scale);
+         const span = eraPixels(era, scale);
          return span && i % 2 === 0 && <rect key={era.id} x={span.x1} y={26} width={span.x2 - span.x1} height={height - 34} fill="var(--viz-grid)" />;
       })}
+      {ours && <rect x={ours.x1} y={26} width={ours.x2 - ours.x1} height={height - 34} fill="var(--zone-modern)" />}
       {fixed && ([ ['gap', scale.mainEnd], ['modern', scale.gapEnd], ['future', scale.modernEnd] ] as const).map(([zone, x]) => widths[zone] > 0 &&
          <rect key={zone} x={x} y={26} width={widths[zone]} height={height - 34} fill={zone === 'gap' ? 'var(--zone-gap)' : 'var(--zone-modern)'} />)}
       {names.filter(n => n.fixed === fixed && !off.has(n.key)).map(n => <text key={n.key} x={n.x} y={16} textAnchor="middle">{n.label}</text>)}
@@ -137,7 +144,7 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, axes, grid, wid
          <path key={'grid' + tick.year} className="main-grid" d={`M${tick.x} ${writingAxis}V${height - 8}`} stroke="var(--line)" opacity={0.5} />)}
       {today !== null && <g className="main-today">
          <path d={`M${today} 26V${height - 8}`} stroke="var(--select)" strokeDasharray="4 3" />
-         {widths.modern >= 70 && <text x={today - 4} y={35} textAnchor="end">{t('timeline.entry.today')} · {new Date().getFullYear()}</text>}</g>}
+         {todayNamed && <text x={today - 4} y={35} textAnchor="end">{t('timeline.entry.today')} · {now}</text>}</g>}
       {[writingAxis, referredAxis].map((y, axis) => <g key={axis}>
          {fixed && <>
             <path d={`M${scale.mainStart} ${y}H${scale.mainEnd}`} stroke="var(--line-strong)" />
@@ -239,8 +246,8 @@ function YearLineControls({ line, scale, store, window, touch, peopleCount }: {
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const axis = store.core().axis;
-   const lo = window?.[0] ?? axis.start, hi = Math.min(window?.[1] ?? axis.end, axis.end);
-   const modern = scale.zoneOpen('modern') && axis.zones.find(z => z.id === 'modern');
+   const lo = window?.[0] ?? axis.start, hi = Math.min(window?.[1] ?? axis.end, scale.mainLast);
+   const modern = !goesLater(window) && scale.zoneOpen('modern') && axis.zones.find(z => z.id === 'modern');
    // Consecutive slider positions skip the break between the biblical and modern axes.
    const skipped = modern ? modern.from! - hi - 1 : 0;
    const max = modern ? modern.to! - skipped : hi;
@@ -283,7 +290,10 @@ function VisibleStrip({ sink, ...props }: Omit<PeriodStripProps, 'visible'> & { 
 }
 
 export function MainChart(props: MainChartProps): React.ReactElement {
-   const { store, lanes, window, options, pins, target, focus, onYearNote, onMarksNote } = props;
+   const { store, lanes, window, options, pins, target, onYearNote, onMarksNote } = props;
+   const focus = props.focus ?? '';
+   /** The years after the Bible's time have their full length, instead of the break; `later`: they are what the window is about. */
+   const open = goesLater(window), later = isLater(window), bounds = boundsFrom(window);
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
    /** The drawing scrolls sideways at its natural width: narrow, or a touch tablet (final audit I-5). */
@@ -296,7 +306,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
     */
    const { width: W } = useDrawnWidth(() => chart.api.current?.scroller ?? null, MAIN_WIDTH);
    const zoneFactor = mainZoneFactor(W);
-   const widths = useMemo(() => drawnZoneWidths(props.widths, W), [props.widths, W]);
+   const widths = useMemo(() => open ? NO_ZONES : drawnZoneWidths(props.widths, W), [open, props.widths, W]);
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
    const liveWindow = useLiveWindow();
    /** Where the pointer was when the hovered chapter was entered (design n-6). */
@@ -341,12 +351,17 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const peopleFile = useEnsureMinor(store, 'people', minor), eventsFile = useEnsureMinor(store, 'events', minor);
    const scale = useMemo(() => mainScale(store, window, widths, W),
       [store, window?.[0], window?.[1], widths.gap, widths.modern, widths.future, W]);
+   /** The events of the period: on a short axis none of the years it skips, on a long one the ones everyone knows. */
+   const events = useMemo(() => store.events().filter(e => e.kind === 'event' && (minor || e.importance !== 'minor')
+      && (open || onShortAxis(e)) && (!isText(e) || !!window || e.importance === 'major')),
+   // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
+   [store, store.version, minor, open, !window, eventsFile.status]);
    const coarse = useMediaQuery('(pointer: coarse)');
    /** Touch or narrow (M-2): nothing to hover, so the year line is always set. */
    const touch = narrow || coarse;
    const fine = useMediaQuery('(pointer: fine)');
    const zoomed = !!window && window[1] - window[0] < WINDOW_BOUNDS[1] - WINDOW_BOUNDS[0];
-   const canFit = !touch && fine && !zoomed;
+   const canFit = !touch && fine && !zoomed && !later;
    const viewport = useChartRoom(chart.api, canFit, W, COMPACT_HEIGHT);
    const widerSquares = fine && !touch;
    const detailRows = useMemo(() => {
@@ -355,8 +370,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }, [store]);
    // A phone's lane names stick to the edge of the screen, over the chart: there each has a line of its own.
    const nameLine = scroll ? 19 : 0;
-   const { compact, plateRows, offsets, field, rows: laneRows } = useMemo(
-      () => laneOffsets(lanes, detailRows, canFit ? viewport : undefined, nameLine), [lanes, detailRows, canFit, viewport, nameLine]);
+   // With the later years open, what was found shares the rows of the Bible's events.
+   const { compact, plateRows, offsets, field, rows: laneRows } = useMemo(() => later ? laterOffsets(lanes, laterRows(events, lanes, scale, locale), nameLine)
+      : laneOffsets(open && lanes.has('texts') ? new Set(lanes).add('events') : lanes, detailRows, canFit ? viewport : undefined, nameLine),
+   [later, open, lanes, detailRows, canFit, viewport, nameLine, later && events, later && scale, locale]);
    const mouseLine = useYearLine({ enabled: options.yearLine && !touch, yearAt: year => year });
    // Touch: the line follows the selected chapter's writing year until a tap, the slider or "Pin year" sets it by hand.
    const [ handYear, setHandYear ] = useState<number | null>(null);
@@ -393,8 +410,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const restingEntry = store.get(resting);
    const restingYear = restingEntry?.kind === 'chapter' ? whenMid(restingEntry.row.written) : null;
    useTimeChartWheel(host, (factor, fraction) => {
-      const next = zoomWindow(window, factor, scale.invert(Math.min(scale.mainEnd, Math.max(scale.mainStart, fraction * W))) ?? undefined);
-      props.onWindow(compact ? includeWindowYear(next, restingYear) : next, 'zoom');
+      const next = zoomWindow(window, factor, scale.invert(Math.min(scale.mainEnd, Math.max(scale.mainStart, fraction * W))) ?? undefined, bounds);
+      props.onWindow(compact ? includeWindowYear(next, restingYear, bounds) : next, 'zoom');
    });
    const selected = target && 'id' in target ? target.id : null;
    const { isTouchClick, ...pointer } = useChartPointer();
@@ -410,7 +427,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const pinchModule = useRef<typeof import('./mainPinch') | null>(null);
    useEffect(() => { import('./mainPinch').then(m => { pinchModule.current = m; }, () => undefined); }, []);
    // Keep the laid-out chart in place during the pinch. Only release builds the exact window.
-   const gesture = useWindowGesture(chart, { scale, width: W, window, bounds: WINDOW_BOUNDS, liveWindow,
+   const gesture = useWindowGesture(chart, { scale, width: W, window, bounds, liveWindow, fullWindow: open ? [...ALL_YEARS] : undefined,
       onStart: () => { closeCard(); pinchDrawing.current = null; },
       onPinchFrame(ratio, shift) {
          const canvas = pinchCanvas.current, root = markRoot.current, el = host.current;
@@ -524,18 +541,38 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const direct = near.find(m => m.inside && markById.get(m.id)!.cell >= 13);
       return direct ? [direct.id] : near.slice(0, TAP_LIST_MAX).map(m => m.id);
    }
+   const books = useMemo(() => {
+      if (!lanes.has('writing')) return [];
+      const boxes = createLabelBoxes();
+      reserveMarks(marks, writingAxis, boxes);
+      // The squares of a sliver of the Bible's time, on the left, reach up to the lane's name.
+      if (later) boxes.take(24, 30, pillWidth(t('timeline.main.pill.writing')), 15);
+      return bookLabels(marks, !!window, writingAxis, store, locale, boxes);
+   }, [lanes, marks, !!window, writingAxis, store, locale, later, t]);
+   /** Texts stand on the writing axis, up to the prophecies' marks or, without them, to the lane's name. */
+   const textMax = textRowCount(writingAxis, later ? 50 : 72), worldRows = later ? LATER_WORLD_ROWS : WORLD_ROWS;
    // Perf (I-5): the lanes' packing depends on the data, the period and the size, never on what is lit or on the year line.
    const rest = useMemo(() => {
-      const big = (row: { importance: string }) => minor || row.importance !== 'minor';
-      const events = store.events().filter(big), lives = store.people().filter(big);
-      const packEvents = (scope: string, max: number) => eventRows(events.filter(e => e.kind === 'event' && e.scope === scope && onShortAxis(e)), scale, locale, max);
+      const lives = store.people().filter(person => minor || person.importance !== 'minor');
+      const of = (lane: LaneItem['lane']) => events.filter(e => drawnLane(e, lanes) === lane);
+      const packEvents = (max: number) => eventRows(of('events'), scale, locale, max);
       const packLives = (maxRows: number, compact: boolean) => packPeople(lives, scale, { maxRows, locale, compact });
+      // The texts take the room the squares, the books' names, the prophecies' marks and the break's "1,770 years" leave.
+      const taken = createLabelBoxes();
+      if (lanes.has('writing')) reserveMarks(marks, writingAxis, taken);
+      if (!open && widths.gap) taken.take(scale.mainEnd, writingAxis - 24, widths.gap, 24);
+      for (const { box } of books) taken.fits(...box);
+      if (later && lanes.has('prophecies')) for (const { chapters: [id] } of store.prophecies()) {
+         const mark = markById.get(id);
+         if (mark) taken.fits(mark.x - 6, 56, 12, 12);
+      }
       return {
-         events: lanes.has('events') ? packEvents('bible', laneRows) : [],
-         people: lanes.has('people') ? packLives(laneRows, compact) : [],
-         world: lanes.has('world') ? packEvents('world', 3) : [],
+         texts: textRows(of('texts'), scale, locale, { writingAxis, rows: textMax, taken, named: !window }),
+         events: offsets.events === null ? [] : packEvents(laneRows),
+         people: offsets.people === null ? [] : packLives(laneRows, compact),
+         world: lanes.has('world') ? eventRows(of('world'), scale, locale, worldRows, later) : [],
          // What a tall screen has room for: the lane's name says how many of them a short one shows.
-         total: (compact ? { events: packEvents('bible', 6).length, people: packLives(6, false).length } : {}) as Record<string, number | undefined>,
+         total: (compact ? { events: packEvents(6).length, people: packLives(6, false).length } : {}) as Record<string, number | undefined>,
          powers: lanes.has('world') ? store.core().groups.flatMap(group => {
             const span = group.scope === 'world' && group.importance === 'major' && pixels(group.when, scale);
             return span ? [{ group, ...span }] : [];
@@ -544,40 +581,52 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          last: [] as LaneItem[],
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
-   }, [store, store.version, lanes, scale, locale, minor, laneRows, compact, peopleFile.status, eventsFile.status]);
+   }, [store, store.version, events, lanes, scale, !window, locale, minor, laneRows, compact, offsets, marks, books, peopleFile.status, open, widths.gap]);
+   /** The world events are under the bands of the world powers; most later windows have none. */
+   const worldTop = later && !rest.powers.length ? 26 : 40;
    /** The same for the lit chapters' own labels, at this zoom: on the axes, beside the marks and under the landings. */
    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new zoom starts afresh
    const kept = useMemo(() => ({ axes: [] as AxisLayout[], names: [] as ChapterLabel[], rows: {} as Record<string, number | undefined> }), [scale]);
    const laneLabel = useChartLaneLabel();
    const pills = (['writing', 'prophecies', 'events', 'people', 'world', 'fulfilments'] as const).flatMap(lane => {
-      const y = lane === 'writing' ? lanes.has(lane) ? 40 : null : lane === 'prophecies' ? lanes.has(lane) ? 58 : null
+      const y = lane === 'writing' ? lanes.has(lane) || lanes.has('texts') ? 40 : null : lane === 'prophecies' ? lanes.has(lane) && !later ? 58 : null
          : offsets[lane] === null ? null : offsets[lane] + 4 - (lane === 'fulfilments' ? 0 : nameLine);
       if (y === null) return [];
-      return [{ lane, y, ...laneLabel(t(`timeline.main.pill.${lane}`), (rest as Partial<Record<typeof lane, readonly LaneItem[]>>)[lane]?.length, rest.total[lane]) }];
+      // With the later years open, the lane of the Bible's events says what it holds.
+      const name = lane !== 'events' || !open || !lanes.has('texts') ? lane : rest.events.some(e => !e.event.textKind) ? 'eventsFinds' : 'finds';
+      return [{ lane, y, ...laneLabel(t(`timeline.main.pill.${name}`), (rest as Partial<Record<typeof lane, readonly LaneItem[]>>)[lane]?.length, rest.total[lane]) }];
    });
    /** Where the line of a lane's name is free: past the name. */
-   const pastName = (lane: MainLane) => 30 + pillWidth(pills.find(p => p.lane === lane)?.text ?? '');
+   const pastName = (lane: LaneItem['lane']) => 30 + pillWidth(pills.find(p => p.lane === (lane === 'texts' ? 'writing' : lane))?.text ?? '');
    // The pins, then the focus, also when it is a pin: what they add to the chart is placed in this order, so hovering moves
    // nothing of a pinned chapter.
    const lit = useMemo(() => [...pins.filter(p => p !== focus), focus].flatMap(id => {
       const entry = store.get(id);
       return entry?.kind === 'chapter' ? [entry.row] : [];
    }), [store, pins, focus]);
-   const { hot, bible, people, world } = useMemo(() => {
-      const hot = new Set(lit.flatMap(c => [...c.writers, ...c.prophecies,
-         ...(c.refersTo ?? []).map(r => r.target === 'person' ? r.person : r.target === 'event' ? r.event : '')]));
+   // What is picked, and with a text the finds that brought it back (with a find, the texts).
+   const picked = useMemo(() => {
+      const event = (id: string) => { const entry = store.get(id); return entry?.kind === 'event' ? [entry.row] : []; };
+      return selected === null ? [] : event(selected).flatMap(row => [row, ...[...row.finds ?? [], ...row.foundBy ?? []].flatMap(event)]);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
+   }, [store, store.version, selected]);
+   const { hot, texts, bible, people, world } = useMemo(() => {
+      const hot = new Set([...picked.slice(1).map(row => row.id), ...lit.flatMap(c => [...c.writers, ...c.prophecies,
+         ...(c.refersTo ?? []).map(r => r.target === 'person' ? r.person : r.target === 'event' ? r.event : '')])]);
       const items = [selected ?? '', ...hot].flatMap((id): LaneItem[] => {
          const entry = store.get(id);
          return entry?.kind === 'person' ? personItem(entry.row, scale, locale) : entry?.kind === 'event' ? eventItem(entry.row, scale, locale) : [];
       });
       // `line`: the row whose y, as drawn below, is the line of the lane's name; that line is free past the name.
       const add = <L extends LaneItem['lane']>(lane: L, rows: number, line: number) => addLit<LaneItem>(rest[lane],
-         items.filter(item => item.lane === lane && lanes.has(lane)), rows, line, pastName(lane), rest.last) as typeof rest[L];
-      const bible = add('events', laneRows, -1.47), people = add('people', laneRows, -.87), world = add('world', 3, -3.1);
-      rest.last = [...bible, ...people, ...world];
-      return { hot, bible, people, world };
+         items.filter(item => item.lane === lane && ('event' in item ? drawnLane(item.event as TimelineEvent, lanes) === lane : lanes.has('people'))),
+         rows, line, pastName(lane), rest.last) as typeof rest[L];
+      const texts = add('texts', textMax, textRowAt(writingAxis, 40)), bible = offsets.events === null ? [] : add('events', laneRows, -1.47),
+         people = offsets.people === null ? [] : add('people', laneRows, -.87), world = add('world', worldRows, -(worldTop + .3) / 13);
+      rest.last = [...texts, ...bible, ...people, ...world];
+      return { hot, texts, bible, people, world };
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the pills' text follows `rest`
-   }, [store, rest, scale, locale, lit, selected, laneRows]);
+   }, [store, rest, scale, locale, lit, selected, picked, laneRows]);
    const yearX = year !== null && scale.visible(year, year) ? scale.x(year) : null;
    // Measured again only when the flag or the chip can have moved, not on every render (final review m-12): the year,
    // the scale, and the lanes, which move the rows the flag head sits over (W2 review n-5). Scrolls and resizes measure on
@@ -588,24 +637,27 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const livePeople = new Set(people.filter(p => { const life = lifeExtent(p.person)!; return alive(life.lo, life.hi); }).map(p => p.person.id));
    const tolerance = yearX === null || year === null ? 0 : Math.max(0.5,
       Math.abs((scale.invert(yearX + 2) ?? year) - (scale.invert(yearX - 2) ?? year)) / 2);
-   const liveEvents = new Set([...bible, ...world].filter(({ event }) => {
+   const liveEvents = new Set([...texts, ...bible, ...world].filter(({ event }) => {
       const { lo, hi } = whenBounds(event.when);
       return alive(lo === null ? null : lo - tolerance, hi === null ? null : hi + tolerance);
    }).map(e => e.event.id));
    const liveKey = [...liveEvents, '|', ...livePeople].join(' ');
-   const yearNote = narrow || yearX === null || year === null ? '' : t('timeline.main.yearLineNote', { year: formatYear(year, locale), count: livePeople.size });
+   const yearNote = narrow || yearX === null || year === null ? '' : offsets.people === null
+      ? t('timeline.main.yearLineOnly', { year: formatYear(year, locale) })
+      : t('timeline.main.yearLineNote', { year: formatYear(year, locale), count: livePeople.size });
    useEffect(() => { onYearNote?.(yearNote); }, [yearNote, onYearNote]);
 
    // Era names, then zone names, in one pass; the ones under the year flag are dropped (M-8).
    const names = useMemo(() => bandNames([
       ...store.eras().flatMap(era => {
-         const span = pixels(era.when, scale);
+         const span = eraPixels(era, scale);
          return span ? [{ key: era.id, ...span, name: txt(era.short ?? era.title, locale), fixed: false }] : [];
       }),
       ...([ ['gap', scale.mainEnd, scale.gapEnd], ['modern', scale.gapEnd, scale.modernEnd], ['future', scale.modernEnd, scale.end] ] as const)
          .flatMap(([zone, x1, x2]) => widths[zone] > 0 ? [{ key: 'zone-' + zone, x1, x2, fixed: true,
             name: zone === 'gap' ? '⋯' : translate(locale, `timeline.zone.${zone}`) }] : []),
-   ]), [store, store.version, scale, locale, widths]);
+      ...(open ? [modernSpan(store, scale)] : []).flatMap(span => span ? [{ key: 'zone-modern', ...span, fixed: false, name: translate(locale, 'timeline.zone.modern') }] : []),
+   ]), [store, store.version, scale, locale, widths, open]);
    const flagCaption = useYearFlagCaption(line.pinned);
    // The hint turns where the flag turns it: at the right edge of what is on screen on touch (design r4-4).
    const hiddenNames = namesUnderFlag(names, flagExtent(yearX, year === null ? '' : formatYear(year, locale), flagCaption, line.pinned,
@@ -616,17 +668,23 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          fulfilments: id => store.prophecies().find(p => p.id === id)?.fulfilments ?? [],
          lit: lit.map(chapter => ({ chapter, mark: lanes.has('writing') ? markById.get(chapter.id) ?? null : null, focus: chapter.id === focus,
             color: chapter.id === focus ? 'var(--select)' : pinColors[pins.indexOf(chapter.id)] })) });
+      // Then those of what is picked, each on its axis: when a text was written, when something happened.
+      for (const event of picked) (isText(event) ? writing : referred).push(...eventYears(event, scale, locale));
       return [writing, referred];
-   }, [store, store.version, scale, locale, options.hideLow, lit, focus, pins, lanes, markById]);
+   }, [store, store.version, scale, locale, options.hideLow, lit, focus, pins, lanes, markById, picked]);
    // Busy years (owner rule 2026-12-09): years where many chapters were written, or many references land, get labels
    // as the zoom gives them room; the modern era's three years come first there.
    const counts = useMemo(() => {
       const ids = new Set(chapters.map(c => c.id)), prophecyLane = lanes.has('prophecies');
       const fulfilments = prophecyLane ? store.prophecies().filter(p => ids.has(p.chapters[0])).flatMap(p => p.fulfilments) : [];
-      return axisCounts(chapters, fulfilments, { prophecyLane, hideLow: options.hideLow });
+      const counts = axisCounts(chapters, fulfilments, { prophecyLane, hideLow: options.hideLow });
+      // The opened years have few chapters or none: what is drawn there names its own years.
+      const years = (rows: readonly EventRow[]) => rows.map(({ event: { when } }) => whenMid(isSpan(when) ? when.from : when));
+      if (open) { countYears(years(rest.texts), counts.writing); countYears(years([...rest.events, ...rest.world]), counts.referred); }
+      return counts;
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
-   }, [store, store.version, chapters, lanes, options.hideLow]);
-   const modernOpen = scale.zoneOpen('modern');
+   }, [store, store.version, chapters, lanes, options.hideLow, open, rest]);
+   const modernOpen = !open && scale.zoneOpen('modern');
    const notable = useMemo(() => {
       const modern = modernOpen ? MODERN : [];
       return [[...modern, ...notableFromCounts(counts.writing)], [...modern, ...notableFromCounts(counts.referred)]] as const;
@@ -771,11 +829,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    // A lit mark's name (hover says which chapter) goes over a book's name, which comes back in its place (owner 2026-12-22).
    const labelLayer = useMemo(() => {
       if (!lanes.has('writing')) return null;
-      const boxes = createLabelBoxes(), atRest = createLabelBoxes();
-      reserveMarks(marks, writingAxis, atRest);
+      const boxes = createLabelBoxes();
       kept.names = chapterLabels(lit.flatMap(({ id }) => markById.get(id) ?? []), writingAxis, W, locale, boxes, marks, widerSquares, kept.names);
       return <g pointerEvents="none">
-         {bookLabels(marks, !!window, writingAxis, store, locale, atRest).filter(b => boxes.free(...b.box, 3)).map(b =>
+         {books.filter(b => boxes.free(...b.box, 3)).map(b =>
             <text key={b.book+'/'+b.x} className="main-book-label" x={b.x} y={b.y} textAnchor="middle" style={{ fill: bookTextColor(b.book),
                fontSize: 'var(--text-2xs)', ...halo }}>{b.label}</text>)}
          {kept.names.map(n => <g key={n.id}>
@@ -785,15 +842,30 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             <text className="main-chapter-label" data-chapter-label={n.id} x={n.x} y={n.y} textAnchor={n.anchor}
                style={{ fontSize: CHAPTER_LABEL_FONT, fontWeight: 650, fill: 'var(--ink)' }}>{n.label}</text></g>)}
       </g>;
-   }, [lanes, marks, markById, lit, !!window, writingAxis, W, store, locale, widerSquares, kept]);
+   }, [lanes, marks, markById, lit, books, writingAxis, W, locale, widerSquares, kept]);
    const nameBoxes = createLabelBoxes(), lastRows = kept.rows, modeRows = createRowPacker();
    kept.rows = {};
+   const openYears = () => props.onWindow([...LATER_YEARS]);
+   /** The legend names the kinds of text on the chart, whatever is selected. */
+   const kinds = new Set([...rest.texts, ...rest.events].flatMap(({ event }) => event.textKind ?? []));
    const targetEvents = new Map([...bible.filter(e => e.label).map(e => [e.event.id, offsets.events! + 22 + e.row * 15] as const),
-      ...world.filter(e => e.label).map(e => [e.event.id, offsets.world! + 40 + e.row * 13] as const)]);
-   let nextDetail = (offsets.fulfilments ?? 0) + 22;
-   const summary = t('timeline.main.takeaway', { chapter: chapterName(focus, store, locale), date: formatDated(focused?.written ?? null, locale),
-      count: focused?.refersTo?.length ?? 0, forward: focused?.refersTo?.filter(r => r.forward).length ?? 0 });
-   const segments = useMemo(() => buildPeriodSegments(store.eras(), locale), [store, store.version, locale]);
+      ...world.filter(e => e.label).map(e => [e.event.id, offsets.world! + worldTop + e.row * 13] as const)]);
+   let nextDetail = offsets.fulfilments === null ? null : offsets.fulfilments + 22;
+   const finds = rest.events.filter(row => row.event.textKind).length, told = rest.events.length - finds;
+   const summary = [
+      later && t('timeline.main.later.title') + ': ' + t('timeline.main.later.count', { texts: rest.texts.length, finds, world: rest.world.length }) + '.',
+      later && told > 0 && t('timeline.main.pill.events') + ': ' + told + '.',
+      props.focus && t('timeline.main.takeaway', { chapter: chapterName(focus, store, locale), date: formatDated(focused?.written ?? null, locale),
+         count: focused?.refersTo?.length ?? 0, forward: focused?.refersTo?.filter(r => r.forward).length ?? 0 }),
+   ].filter(Boolean).join(' ');
+   const axis = store.core().axis;
+   const segments = useMemo(() => [...buildPeriodSegments(store.eras(), locale), ...laterSegments(axis, locale)], [store, store.version, axis, locale]);
+   const allRange = useMemo<Range>(() => [axis.start, axis.end], [axis]);
+   const laterTable = () => [...marks.map(({ x, chapter }) => ({ x, chapter: chapterName(chapter.id, store, locale), written: formatDated(chapter.written, locale),
+      name: t('timeline.kind.chapter') })),
+   ...[...rest.texts, ...rest.events, ...rest.world].map(({ x1, event }) => ({ x: x1, chapter: txt(event.title, locale), written: formatDated(event.when, locale),
+      name: t(event.textKind ? `timeline.textKind.${event.textKind}` : event.scope === 'bible' ? 'timeline.main.pill.events' : 'timeline.main.pill.world') })),
+   ].sort((a, b) => a.x - b.x).map(({ x: _, ...row }) => row);
    const chapterRows = useCallback(() => [...marks.map(m => m.chapter), ...chapters.filter(c => !c.written)].flatMap(ch => {
       const base = { chapter: chapterName(ch.id, store, locale), written: ch.written ? formatDated(ch.written, locale) : t('timeline.main.dateNotVerified') };
       const state = refersState(ch, store.set, ch.unverifiedLinks);
@@ -820,19 +892,19 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    useLayoutEffect(() => {
       if (props.regionRef) props.regionRef.current = chart.api.current?.scroller ?? null;
    });
-   const axis = store.core().axis;
-   const drawn: Range = window ?? [ axis.start, axis.end ];
-   function renderEvent({ event, x1, x2, left, right, name, nameX, label }: EventRow, y: number) {
+   const drawn: Range = window ?? allRange;
+   function renderEvent({ event, x1, x2, left, right, name, nameX, before, barFrom, label }: EventRow, y: number) {
       const color = paletteVar(event.color), live = liveEvents.has(event.id), lit = hot.has(event.id), isSelected = selected === event.id;
       const r = lit || live ? 4.2 : event.importance === 'major' ? 3.9 : 3.3;
       // The selected event always has its full label: `addLit` gives it one where the resting rows had no room.
-      return <g key={event.id} data-event={event.id} {...entryHit('event', event.id)}>
+      return <g key={event.id} data-event={event.id} {...entryHit('event', event.id, event.summary ? txt(event.title, locale) : undefined)}>
          <rect x={left - 1} y={y-7} width={Math.max(14, right - left + 2)} height={14}
             fill={isSelected ? 'var(--select-soft)' : 'transparent'} stroke={isSelected ? 'var(--gilt)' : 'none'} rx={3} />
-         {lit && <path data-main-pinch-glyph="" d={diamond(x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
-         {x2 > x1 + 1 ? <rect x={x1} y={y-2.5} width={x2-x1} height={live ? 7 : 5} rx={2} fill={color} />
-            : <path data-main-pinch-glyph="" d={diamond(x1, y, r)} fill={color} />}
-         {label && <text x={nameX} y={y+4} style={{ fill: `color-mix(in oklab, ${color} 48%, var(--ink))`, fontWeight: live || lit ? 700 : 500 }}>{name}</text>}
+         {lit && <path data-main-pinch-glyph="" d={textShape(event.textKind, x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
+         {x2 > x1 + 1 && (barFrom ? [ [x1, x1 + 5], [barFrom, x2] ] : [ [x1, x2] ]).map(([a, b]) =>
+            <rect key={a} x={a} y={y-2.5} width={b-a} height={live ? 7 : 5} rx={2} fill={color} opacity={event.textKind && 0.45} />)}
+         {(event.textKind || x2 <= x1 + 1) && <TextMark kind={event.textKind} x={x1} y={y} r={r} color={color} pinch />}
+         {label && <text x={nameX} y={y+4} textAnchor={before ? 'end' : undefined} style={{ fill: `color-mix(in oklab, ${color} 48%, var(--ink))`, fontWeight: live || lit ? 700 : 500 }}>{name}</text>}
       </g>;
    }
    function entryHit(kind: 'event' | 'person' | 'group', id: string, cardName?: string) {
@@ -847,6 +919,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }
    // Lanes memoised on what is live (I-5): a year step that changes no live entry draws nothing new here.
    const laneLayer = useMemo(() => <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd} keepRight>
+      {texts.map(e => renderEvent(e, textY(writingAxis, e.row)))}
       {bible.map(e => renderEvent(e, offsets.events! + 22 + e.row*15))}
       {people.map(p => {
          const y = offsets.people! + 30 + p.row*23, isSelected = selected === p.id, lit = isSelected || hot.has(p.id), live = livePeople.has(p.id);
@@ -869,16 +942,16 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             {selected === group.id && drawn !== label && <text x={scroll ? x1 : Math.max(x1, pastName('world'))} y={y - 8}>{label}</text>}
          </g>;
       })}
-      {world.map(e => renderEvent(e, offsets.world! + 40 + e.row*13))}
+      {world.map(e => renderEvent(e, offsets.world! + worldTop + e.row*13))}
    </WindowTrack>,
    // eslint-disable-next-line react-hooks/exhaustive-deps -- renderEvent and the live sets follow liveKey
-   [bible, world, people, rest, offsets, scale, hot, selected, locale, liveKey, handlers]);
+   [texts, bible, world, people, rest, offsets, scale, hot, selected, locale, liveKey, handlers]);
    return <>
       {[peopleFile, eventsFile].map((file, i) => file.status === 'error' && <ErrorState key={i} title={t('timeline.error.title')} error={file.error} onRetry={file.retry} />)}
       {options.yearLine && <YearLineControls {...{ line, scale, store, window, touch }}
          peopleCount={narrow && yearX !== null && people.length ? t('timeline.main.yearCount', { count: livePeople.size, total: people.length }) : null} />}
       <div className="main-period-head">
-      <VisibleStrip sink={visibleSink} segments={segments} window={window} liveWindow={liveWindow} onWindow={props.onWindow} yearMark={year} />
+      <VisibleStrip sink={visibleSink} segments={segments} allRange={allRange} window={window} liveWindow={liveWindow} onWindow={props.onWindow} yearMark={year} />
       {/* Touch (design I-4): the year sticks to the top of the screen under the period strip, also with the lower axis
           in view; a sideways drag on it moves the year as the flag does. */}
       {touch && options.yearLine && <div className="main-year-row">
@@ -950,11 +1023,12 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                {(['left', 'right'] as const).map(side => <linearGradient key={side} id={`${id}-fade-${side}`} x1={side === 'left' ? 0 : 1} x2={side === 'left' ? 1 : 0}>
                   <stop offset="0" style={{ stopColor: 'var(--gilt)', stopOpacity: 0 }} /><stop offset="1" style={{ stopColor: 'var(--gilt)' }} /></linearGradient>)}</defs>
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd}>
-               <Backdrop {...{ store, scale, offsets, widths, names }} hidden={hiddenNames} axes={axisYears} grid={restYears[1]} />
+               <Backdrop {...{ store, scale, offsets, widths, names, open }} hidden={hiddenNames} axes={axisYears} grid={restYears[1]} />
             </WindowTrack>
-            <Backdrop {...{ store, scale, offsets, widths, names }} hidden={hiddenNames} axes={axisYears} grid={restYears[1]} fixed />
+            <Backdrop {...{ store, scale, offsets, widths, names, open }} hidden={hiddenNames} axes={axisYears} grid={restYears[1]} fixed />
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd} keepRight>
                {curveLayer}
+               {lanes.has('texts') && <FoundCurves {...{ store, scale, texts, writingAxis, referredAxis, selected }} rowOf={id => targetEvents.get(id)} />}
                {litList.map((c, i) => {
                   const isFocus = c.chapter === focus;
                   const opacity = 0.95 * (c.lowConfidence ? 0.6 : 1);
@@ -998,7 +1072,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   const x = mark?.x ?? (written === null || !(lit && (entry.row.id === focus || pins.includes(entry.row.id))) ? null : clippedX(written, scale));
                   if (x === null) return null;
                   const detailStart = focusProps.includes(p.id) ? nextDetail : null;
-                  if (detailStart !== null) nextDetail += p.fulfilments.length * 15;
+                  if (detailStart !== null) nextDetail = detailStart + p.fulfilments.length * 15;
                   const match = p.fulfilments.some(f => fulfilmentMatches(f, target));
                   return <Fragment key={p.id}><ProphecyLines store={store} prop={p} chapter={entry.row} hot={lit} viewWidth={W} {...{ x, scale, offsets, detailStart, target, marker }}
                      allCurves={options.allCurves} hideLow={options.hideLow} />
@@ -1055,34 +1129,44 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   })}
                </g>
             </WindowTrack>
-            <g onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
+            {!open && <g onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
                {/* Handles work in the drawing's units; the reader's widths stay in MAIN_WIDTH units. */}
                <ZoneHandles handles={([
-                  ...(widths.modern ? [{ zone: 'gap' as const, x: scale.mainEnd, width: widths.gap, min: 20, max: 96, def: 52, snap: 12 }] : []),
+                  ...(widths.modern ? [{ zone: 'gap' as const, x: scale.mainEnd, width: widths.gap, min: 20, max: 96, def: 52, snap: 12, onPast: openYears }] : []),
                   { zone: 'modern' as const, x: scale.gapEnd, width: widths.modern, min: 44, max: 340, def: 160, snap: 26 },
                   { zone: 'future' as const, x: scale.modernEnd, width: widths.future, min: 44, max: 260, def: 140, snap: 26 },
                ]).map(h => ({ ...h, min: h.min * zoneFactor, max: h.max * zoneFactor, def: h.def * zoneFactor, snap: h.snap * zoneFactor }))}
                   viewWidth={W} top={writingAxis === 30 ? 27 : writingAxis + 10} bottom={referredAxis - 16} height={height}
                   onChange={(zone, width) => props.onZone(zone, Math.round(width / zoneFactor))} />
-            </g>
+            </g>}
          </svg>
+         {/* Over the squares or, where a phone's lane names stick to the edge of the screen, over the handles between the axes. */}
+         {!open && widths.gap > 0 && <OpenYearsButton x={(scale.mainEnd + scale.gapEnd) / 2 / W}
+            y={(narrow && writingAxis > 30 ? writingAxis + 34 : 33) / height} onOpen={() => {
+               if (dragged()) return;
+               flushSync(openYears);
+               // The button went with the break: the reader goes on from the title of what it opened.
+               host.current?.closest('.main-well')?.querySelector<HTMLElement>('.main-chapter-header')?.focus({ preventScroll: true });
+            }} />}
          <div className="tl-lane-labels">
             {pills.map(({ lane, y, text }) =>
             <span key={lane} className="tl-lane-label" aria-hidden="true" style={laneLabelStyle(y - 10, W)}>{text}</span>)}</div>
          {card && <ChartCard anchor={card.anchor} name={card.item.name} dialog={dialog} onClose={closeCard}
-            details="main-selection-details"><strong>{card.item.name}</strong></ChartCard>}
+            details="main-selection-details">{picked[0]?.summary ? <EventSummary event={picked[0]} /> : <strong>{card.item.name}</strong>}</ChartCard>}
       </ChartScroll>
       {props.below}
       <LegendDisclosure>
          <DotLegend title={t('timeline.legend.lands')} items={landLegend(store.core(), locale)} />
+         {kinds.size > 0 && <TextLegend kinds={kinds} />}
          <div className="main-legend"><span className="main-gold">{t('timeline.main.goldRing')}</span>
             {(['marks','back','forward','isEvent','glyphs'] as const).map(key => <span key={key}>{t(`timeline.main.legend.${key}`)}</span>)}</div>
          <DotLegend title={t('timeline.legend.sections')} items={sectionLegend(t)} />
          <div className="main-legend"><svg aria-hidden="true" width={52} height={14}><LifeBar x1={20} x2={47} y={7} height={4} color="var(--ink-2)" bornKnown={false} diedKnown /></svg>
             {t('timeline.legend.uncertain')}</div>
       </LegendDisclosure>
-      <ChartTable caption={t('timeline.table.caption', { window: windowLabel(window, locale) })} rows={chapterRows}
-         columns={[{ key: 'chapter', label: t('timeline.kind.chapter') }, { key: 'written', label: t('timeline.entry.written') },
+      <ChartTable caption={t('timeline.table.caption', { window: windowLabel(window, locale) })} rows={later ? laterTable : chapterRows}
+         columns={later ? [{ key: 'chapter', label: t('timeline.kind.event') }, { key: 'written', label: t('timeline.entry.when') },
+            { key: 'name', label: t('timeline.main.later.what') }] : [{ key: 'chapter', label: t('timeline.kind.chapter') }, { key: 'written', label: t('timeline.entry.written') },
             { key: 'name', label: t('timeline.main.refersTo') }, { key: 'mode', label: t('timeline.main.mode') }, { key: 'date', label: t('timeline.main.landing') }]} />
    </>;
 }

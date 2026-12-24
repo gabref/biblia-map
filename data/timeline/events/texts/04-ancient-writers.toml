@@ -1,0 +1,525 @@
+# Ancient authors and when they wrote, up to about 600 CE (batch writers).
+
+[defaults]
+confidence = "unverified"
+scope = "world"
+
+[[events]]
+id = "herodotus-histories"
+title = { en = "Herodotus: Histories", it = "Erodoto: Storie" }
+summary = { en = "A Greek inquiry into the wars with Persia and the peoples involved. It tells how Cyrus took Babylon: he drew off the water of the Euphrates, and his men came in along the river bed (compare Isaiah 44:27).", it = "Un’indagine greca sulle guerre con la Persia e sui popoli coinvolti. Racconta come Ciro prese Babilonia: fece abbassare le acque dell’Eufrate e i suoi uomini entrarono dal letto del fiume (confronta Isaia 44:27)." }
+textKind = "writer"
+when = { between = ["430 BCE", "425 BCE"], chronology = "secular" }
+region = "greco-roman-world"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Encyclopedia.com, “The Histories”", url = "https://www.encyclopedia.com/arts/culture-magazines/histories" }, { cite = "Livius.org, “Herodotus”", url = "https://www.livius.org/articles/person/herodotus/" }, { cite = "Insight on the Scriptures, “Cyrus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001102" }]
+notes = "Encyclopedia.com: published c. 430-425 BCE. Insight quotes Herodotus I, 191 on the fall of Babylon, beside Isa 44:27. The Watchtower of 1 April 1969 warns that his dates need checking against other facts."
+
+[[events]]
+id = "thucydides-peloponnesian-war"
+title = { en = "Thucydides: The Peloponnesian War", it = "Tucidide: La guerra del Peloponneso" }
+short = { en = "Thucydides", it = "Tucidide" }
+summary = { en = "A history of the war between Athens and Sparta. It says that Themistocles fled to Persia when Artaxerxes had just become king: a clue used to date Nehemiah’s journey to Jerusalem.", it = "Storia della guerra tra Atene e Sparta. Dice che Temistocle fuggì in Persia quando Artaserse era re da poco: un indizio usato per datare il viaggio di Neemia a Gerusalemme." }
+textKind = "writer"
+when = { from = "c. 430 BCE", to = "c. 400 BCE", chronology = "secular" }
+region = "greece"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Encyclopedia.com, “The Peloponnesian War”", url = "https://www.encyclopedia.com/arts/culture-magazines/peloponnesian-war" }, { cite = "Treccani, “Tucidide”", url = "https://www.treccani.it/enciclopedia/tucidide/" }, { cite = "Watchtower, 1 April 1969, “‘Classical’ Historians—How Dependable?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1969247" }]
+notes = "Encyclopedia.com: written c. 430-400 BCE. Treccani: exiled in 424 for twenty years, at work on the history until he died, probably before 395. The w69 article uses his words on Artaxerxes for the twentieth year of Ne 2:1-8."
+
+[[events]]
+id = "ctesias-persica"
+title = { en = "Ctesias: History of the Persians", it = "Ctesia: Storia dei persiani" }
+short = { en = "Ctesias", it = "Ctesia" }
+summary = { en = "A Greek doctor at the court of Artaxerxes II wrote about Assyria, Media and Persia. His books are lost, known only through later writers. He denied that Cyrus was descended from the kings of the Medes.", it = "Un medico greco alla corte di Artaserse II scrisse di Assiria, Media e Persia. I suoi libri sono perduti, noti solo da autori successivi. Negava che Ciro discendesse dai re dei medi." }
+textKind = "writer"
+when = { between = ["398 BCE", "390 BCE"], chronology = "secular" }
+place = "cnidus"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Andrew Nichols, “The Complete Fragments of Ctesias of Cnidus” (dissertation, University of Florida)", url = "https://www.attalus.org/info/Ctesias_translated_by_Nichols.pdf" }, { cite = "Livius.org, “Ctesias of Cnidus”", url = "https://www.livius.org/articles/person/ctesias-of-cnidus" }, { cite = "Insight on the Scriptures, “Cyrus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001102" }]
+notes = "Nichols: back from Persia in 398/397, wrote in the mid 390s, not finished before 393. Livius: the history breaks off in 398/397 and he went back to Cnidus. The end of the window, 390, is ours."
+
+[[events]]
+id = "xenophon-anabasis"
+title = { en = "Xenophon: Anabasis", it = "Senofonte: Anabasi" }
+summary = { en = "How some ten thousand Greek mercenaries marched into the Persian empire and fought their way out, told by one of their leaders. He passed the site of Nineveh, so ruined that he did not hear its name.", it = "La marcia di circa diecimila mercenari greci nell’impero persiano e la loro ritirata, narrate da uno dei capi. Passò dal sito di Ninive, così distrutta che non ne sentì nemmeno il nome." }
+textKind = "writer"
+when = { between = ["387 BCE", "365 BCE"], chronology = "secular" }
+region = "greece"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "John W. I. Lee, “Xenophon’s Anabasis and the Origins of Military Autobiography”", url = "https://www.history.ucsb.edu/wp-content/uploads/histpublications/files/00067-lee_2005.pdf" }, { cite = "Treccani, Enciclopedia Italiana, “Senofonte”", url = "https://www.treccani.it/enciclopedia/senofonte_%28Enciclopedia-Italiana%29/" }, { cite = "Watchtower, 1960, “Nineveh—‘The Bloody City’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1960165" }]
+notes = "The date is disputed. Enciclopedia Italiana: most likely in the years at Scillus (387 to about 371). Lee: late in his life, perhaps the early 360s, after Scillus and before 365. The window holds both. The book is told in the third person."
+
+[[events]]
+id = "xenophon-cyropaedia"
+title = { en = "Xenophon: Cyropaedia", it = "Senofonte: Ciropedia" }
+summary = { en = "An idealised life of Cyrus the Great, closer to a novel with a moral than to a plain history. In it he turns the Euphrates aside and takes Babylon during a feast (compare Daniel 5:1, 30).", it = "Una vita idealizzata di Ciro il Grande, più un romanzo con uno scopo morale che una cronaca dei fatti. Qui Ciro devia l’Eufrate e prende Babilonia durante una festa (confronta Daniele 5:1, 30)." }
+textKind = "writer"
+when = { year = "c. 360 BCE", chronology = "secular" }
+region = "greece"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Senofonte”", url = "https://www.treccani.it/enciclopedia/senofonte_%28Enciclopedia-Italiana%29/" }, { cite = "Watchtower, 1 April 1969, “‘Classical’ Historians—How Dependable?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1969247" }, { cite = "Insight on the Scriptures, “Cyrus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001102" }]
+notes = "Enciclopedia Italiana: the conclusion is of about 360, and the whole work belongs to those years. Insight sets his account of the fall of Babylon beside that of Herodotus."
+
+[[events]]
+id = "manetho-history-of-egypt"
+title = { en = "Manetho: History of Egypt", it = "Manetone: Storia d’Egitto" }
+short = { en = "Manetho", it = "Manetone" }
+summary = { en = "An Egyptian priest listed his country’s kings in thirty dynasties, a frame still used today. Josephus quotes him as saying that the ancestors of the Jews conquered Egypt and were later driven out.", it = "Un sacerdote egiziano ordinò i re del suo paese in trenta dinastie, uno schema usato ancora oggi. Secondo Giuseppe Flavio, scrisse che gli antenati degli ebrei avevano conquistato l’Egitto e poi ne erano stati scacciati." }
+textKind = "writer"
+when = { year = "c. 280 BCE" }
+region = "egypt"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Insight on the Scriptures, “Exodus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001458" }, { cite = "Insight on the Scriptures, “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "Treccani, “Manetone”", url = "https://www.treccani.it/enciclopedia/manetone/" }]
+notes = "Insight “Exodus”: wrote about 280 BCE. Treccani: published under Ptolemy II and dedicated to him, which agrees. Insight “Chronology”: only quotations by later writers survive, often distorted."
+
+[[events]]
+id = "berossus-history-of-babylonia"
+title = { en = "Berossus: History of Babylonia", it = "Beroso: Storia di Babilonia" }
+short = { en = "Berossus", it = "Beroso" }
+summary = { en = "A Babylonian priest told his country’s history in Greek. It is lost, but Josephus and Eusebius preserve pieces of it. It told how Cyrus took Babylon from Nabonidus, the father of Belshazzar.", it = "Un sacerdote babilonese raccontò in greco la storia del suo paese. L’opera è perduta, ma ne restano brani in Giuseppe Flavio ed Eusebio. Narrava come Ciro tolse Babilonia a Nabonedo, padre di Baldassarre." }
+textKind = "writer"
+when = { year = "c. 281 BCE", alternatives = [{ year = "278 BCE", chronology = "secular", sources = [{ cite = "Livius.org, “Berossus”", url = "https://www.livius.org/articles/person/berossus/" }], notes = "Livius, from Tatian: the third year of Antiochus I, to whom the work is dedicated." }] }
+place = "babylon"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Watchtower, 2011, “When Was Ancient Jerusalem Destroyed?—Part One”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2011736" }, { cite = "Livius.org, “Berossus”", url = "https://www.livius.org/articles/person/berossus/" }, { cite = "Insight on the Scriptures, “Nabonidus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003156" }]
+notes = "w11 1 October: written about 281 BCE. Insight “Chronology” gives only the third century."
+
+[[events]]
+id = "polybius-histories"
+title = { en = "Polybius: Histories", it = "Polibio: Storie" }
+summary = { en = "A Greek held in Rome explains how Rome rose to power. He tells how it humbled the Syrian king Antiochus III, the “king of the north” of Daniel 11:10-19.", it = "Un greco trattenuto a Roma spiega l’ascesa della città. Racconta come i romani umiliarono il re di Siria Antioco III, il “re del nord” di Daniele 11:10-19." }
+textKind = "writer"
+when = { from = "167 BCE", to = "118 BCE", chronology = "secular" }
+region = "greco-roman-world"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Polibio”", url = "https://www.treccani.it/enciclopedia/polibio_%28Enciclopedia-Italiana%29/" }, { cite = "Livius.org, “Polybius”", url = "https://www.livius.org/sources/content/polybius" }, { cite = "Pay Attention to Daniel’s Prophecy!, “Two Kings in Conflict”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101999032" }]
+notes = "Enciclopedia Italiana: the first six books came out while he was held in Italy (from 167), he revised them later, and the final edition is posthumous. Livius: lived c. 200 to c. 118 BCE."
+
+[[events]]
+id = "first-book-of-maccabees"
+title = { en = "First Book of the Maccabees", it = "Primo libro dei Maccabei" }
+short = { en = "First Maccabees", it = "Primo Maccabei" }
+summary = { en = "The Jewish struggle against the Syrian kings, from 175 to about 134 BCE. It tells how the temple was dedicated again, the origin of the festival mentioned at John 10:22. It is not part of the Hebrew canon.", it = "La lotta degli ebrei contro i re di Siria, dal 175 al 134 a.E.V. circa. Racconta la nuova dedicazione del tempio, origine della festa citata in Giovanni 10:22. Non fa parte del canone ebraico." }
+textKind = "writer"
+when = { between = ["134 BCE", "101 BCE"], alternatives = [{ between = ["100 BCE", "81 BCE"], chronology = "secular", sources = [{ cite = "Jewish Encyclopedia (1901-06), “Maccabees, Books of”", url = "https://www.jewishencyclopedia.com/articles/10237-maccabees-books-of" }], notes = "Jewish Encyclopedia: Schürer and Fairweather put it in the first or second decade of the first century BCE, Torrey soon after 135." }] }
+region = "canaan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Insight on the Scriptures, “Apocrypha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000305" }, { cite = "Insight on the Scriptures, “Chislev”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000960" }, { cite = "Jewish Encyclopedia (1901-06), “Maccabees, Books of”", url = "https://www.jewishencyclopedia.com/articles/10237-maccabees-books-of" }]
+notes = "Insight: written in Hebrew about the latter part of the second century BCE. The window opens with the death of Simon (c. 134), where the book ends. Jewish Encyclopedia: the author lived and wrote in Palestine."
+
+[[events]]
+id = "diodorus-library-of-history"
+title = { en = "Diodorus of Sicily: Library of History", it = "Diodoro Siculo: Biblioteca storica" }
+short = { en = "Diodorus", it = "Diodoro Siculo" }
+summary = { en = "A world history in forty books, partly lost. It helps to fix the first year of Cyrus as king of Persia, a step towards dating the fall of Babylon.", it = "Una storia universale in quaranta libri, in parte perduta. Aiuta a fissare il primo anno di Ciro re di Persia, un passo per datare la caduta di Babilonia." }
+textKind = "writer"
+when = { from = "c. 60 BCE", to = "c. 30 BCE", chronology = "secular" }
+region = "greco-roman-world"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Livius.org, “Diodorus”", url = "https://www.livius.org/sources/content/diodorus" }, { cite = "Insight on the Scriptures, “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Livius: research and writing between 65/60 and 35/30 BCE, thirty years of work, hence a span."
+
+[[events]]
+id = "strabo-geography"
+title = { en = "Strabo: Geography", it = "Strabone: Geografia" }
+summary = { en = "Seventeen books describing the known world, land by land. They say that Tarsus, Paul’s home town, outranked even Athens and Alexandria as a seat of learning (compare Acts 21:39).", it = "Diciassette libri che descrivono il mondo allora noto, paese per paese. Vi si legge che Tarso, la città di Paolo, superava perfino Atene e Alessandria come centro di studi (confronta Atti 21:39)." }
+textKind = "writer"
+when = { between = ["7 BCE", "20 CE"], chronology = "secular" }
+region = "greco-roman-world"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, “Strabone”", url = "https://www.treccani.it/enciclopedia/strabone/" }, { cite = "Insight on the Scriptures, “Tarsus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004326" }]
+notes = "Treccani: perhaps finished in 7 BCE, with additions in the first years of Tiberius; he died c. 20 CE."
+
+[[events]]
+id = "livy-history-of-rome"
+title = { en = "Livy: History of Rome", it = "Livio: Storia di Roma" }
+summary = { en = "Rome’s story from the founding of the city to 9 BCE, in 142 books; about a quarter survive. It shows how harshly debtors could be treated, as in Jesus’ illustration at Matthew 18:28-30.", it = "La storia di Roma dalla fondazione della città al 9 a.E.V., in 142 libri: ne resta circa un quarto. Mostra con quanta durezza si potevano trattare i debitori, come nella parabola di Gesù in Matteo 18:28-30." }
+textKind = "writer"
+when = { from = "c. 27 BCE", to = "17 CE", chronology = "secular" }
+region = "italy"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Livio, Tito”", url = "https://www.treccani.it/enciclopedia/tito-livio/" }, { cite = "Insight on the Scriptures, “Loan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002759" }]
+notes = "Treccani: begun between 27 and 25 BCE and continued for the rest of his life (d. 17 CE)."
+
+[[events]]
+id = "philo-writings"
+title = { en = "Philo of Alexandria: Writings", it = "Filone di Alessandria: Scritti" }
+short = { en = "Philo", it = "Filone" }
+summary = { en = "A Greek-speaking Jew of Egypt explains the Scriptures from the Septuagint, mixing them with Greek philosophy. He also describes Pontius Pilate, as an inflexible, self-willed man.", it = "Un ebreo d’Egitto di lingua greca spiega le Scritture sulla base della Settanta, mescolandole con la filosofia greca. Descrive anche Ponzio Pilato, come uomo inflessibile e ostinato." }
+textKind = "writer"
+when = { between = ["1 CE", "50 CE"] }
+place = "alexandria"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "New World Translation, glossary, “Philo”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077380" }, { cite = "Watchtower, 2005, “Philo of Alexandria—Mixing Scripture With Speculation”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2005442" }, { cite = "Insight on the Scriptures, “Pilate”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003485" }]
+notes = "Many works, and no opened page dates them one by one: the window comes from his life (born 20-10 BCE, died c. 50 CE). The only dated event in his books is the embassy to Caligula, 40 CE (Jewish Encyclopedia)."
+
+[[events]]
+id = "josephus-jewish-war"
+title = { en = "Josephus: The Jewish War", it = "Giuseppe Flavio: La guerra giudaica" }
+short = { en = "Jewish War", it = "Guerra giudaica" }
+summary = { en = "An eyewitness tells of the revolt against Rome and the ruin of Jerusalem and its temple. He shows in detail how Jesus’ words about the city came true (Luke 19:41-44; 21:20-24).", it = "Un testimone oculare racconta la rivolta contro Roma e la rovina di Gerusalemme e del tempio. Mostra nei dettagli come si avverarono le parole di Gesù sulla città (Luca 19:41-44; 21:20-24)." }
+textKind = "writer"
+when = { between = ["75 CE", "79 CE"], chronology = "secular" }
+place = "rome"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Jewish Encyclopedia (1901-06), “Josephus, Flavius”", url = "https://www.jewishencyclopedia.com/articles/8905-josephus-flavius" }, { cite = "New World Translation, glossary, “Josephus, Flavius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077411" }, { cite = "Watchtower, 1994, “The Fascinating Chronicles of Josephus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1994208" }]
+notes = "Jewish Encyclopedia: written after 75 and before Vespasian died (79). No JW page found that dates this work."
+
+[[events]]
+id = "josephus-jewish-antiquities"
+title = { en = "Josephus: Jewish Antiquities", it = "Giuseppe Flavio: Antichità giudaiche" }
+short = { en = "Jewish Antiquities", it = "Antichità giudaiche" }
+summary = { en = "Twenty books on the Jews from creation to the war with Rome, following the Bible’s order. It also mentions Jesus, his half brother James and John the Baptist.", it = "Venti libri sugli ebrei dalla creazione alla guerra con Roma, nell’ordine della Bibbia. Parla anche di Gesù, del suo fratellastro Giacomo e di Giovanni Battista." }
+textKind = "writer"
+when = { year = "93 CE" }
+place = "rome"
+importance = "major"
+confidence = "high"
+sources = [{ cite = "The Bible—God’s Word or Man’s?, “The ‘New Testament’—History or Myth?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101989035" }, { cite = "New World Translation, glossary, “Josephus, Flavius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077411" }, { cite = "Watchtower, 1994, “The Fascinating Chronicles of Josephus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1994208" }, { cite = "Jewish Encyclopedia (1901-06), “Josephus, Flavius”", url = "https://www.jewishencyclopedia.com/articles/8905-josephus-flavius" }]
+notes = "God’s Word or Man’s?: “writing in 93 C.E.”; Insight “Christian”: about 93. The Jewish Encyclopedia agrees."
+
+[[events]]
+id = "josephus-against-apion"
+title = { en = "Josephus: Against Apion", it = "Giuseppe Flavio: Contro Apione" }
+short = { en = "Against Apion", it = "Contro Apione" }
+summary = { en = "A defence of the Jews and their antiquity. It shows that their sacred books were a fixed set, long settled, without the Apocryphal writings.", it = "Una difesa degli ebrei e della loro antichità. Mostra che i loro libri sacri erano un insieme fisso, stabilito da tempo, senza gli scritti apocrifi." }
+textKind = "writer"
+when = { year = "c. 100 CE" }
+place = "rome"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Insight on the Scriptures, “Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000880" }, { cite = "Jewish Encyclopedia (1901-06), “Josephus, Flavius”", url = "https://www.jewishencyclopedia.com/articles/8905-josephus-flavius" }, { cite = "Watchtower, 1994, “The Fascinating Chronicles of Josephus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1994208" }]
+notes = "Insight: around 100 CE; Jewish Encyclopedia: later than 93."
+
+[[events]]
+id = "pliny-natural-history"
+title = { en = "Pliny the Elder: Natural History", it = "Plinio il Vecchio: Storia naturale" }
+short = { en = "Pliny’s Natural History", it = "Storia naturale" }
+summary = { en = "A Roman encyclopedia in thirty-seven books. It places a community of Essenes by the Dead Sea between Jericho and En-gedi, a clue used to link them with the Dead Sea Scrolls.", it = "Enciclopedia romana in trentasette libri. Colloca una comunità di esseni sul Mar Morto tra Gerico ed En-Ghedi, un indizio usato per collegarli ai Rotoli del Mar Morto." }
+textKind = "writer"
+when = { year = "77 CE", chronology = "secular" }
+region = "italy"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Treccani, “Plinio il Vecchio”", url = "https://www.treccani.it/enciclopedia/plinio-il-vecchio/" }, { cite = "Watchtower, 2001, “What Is the Truth About the Dead Sea Scrolls?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2001120" }]
+notes = "Treccani: published in 77."
+
+[[events]]
+id = "clement-of-rome-letter"
+title = { en = "Clement of Rome: Letter to the Corinthians", it = "Clemente di Roma: Lettera ai Corinti" }
+short = { en = "First Clement", it = "Clemente ai Corinti" }
+summary = { en = "A letter from the Christians of Rome to those of Corinth. It quotes First Corinthians, Paul’s letter to the same congregation: a sign that it was already known in Rome.", it = "Lettera dei cristiani di Roma a quelli di Corinto. Cita Prima Corinti, la lettera di Paolo alla stessa congregazione: segno che a Roma era già conosciuta." }
+textKind = "writer"
+when = { year = "c. 95 CE", alternatives = [{ between = ["80 CE", "140 CE"], chronology = "secular", sources = [{ cite = "Early Christian Writings, “First Clement”", url = "https://www.earlychristianwritings.com/1clement.html" }], notes = "The site’s range for the letter; the same page gives 95 or 96 as the customary date." }] }
+place = "rome"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "New World Translation, “Introduction to 1 Corinthians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001070050" }, { cite = "Insight on the Scriptures, “Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000880" }, { cite = "Catholic Encyclopedia, “Pope St. Clement I”", url = "https://www.newadvent.org/cathen/04012c.htm" }]
+notes = "Introduction to 1 Corinthians: about 95 CE. Catholic Encyclopedia: the last year of Domitian (96) or just after."
+
+[[events]]
+id = "papias-expositions"
+title = { en = "Papias: Exposition of the Lord’s Sayings", it = "Papia: Esposizione dei detti del Signore" }
+short = { en = "Papias", it = "Papia" }
+summary = { en = "Five books by an overseer of Hierapolis, now lost. The passages others quote say that Matthew wrote in Hebrew and that Mark, Peter’s interpreter, wrote down what he remembered.", it = "Cinque libri di un sorvegliante di Ierapoli, oggi perduti. I brani citati da altri dicono che Matteo scrisse in ebraico e che Marco, interprete di Pietro, mise per iscritto ciò che ricordava." }
+textKind = "writer"
+when = { year = "c. 135 CE", alternatives = [{ between = ["110 CE", "140 CE"], chronology = "secular", sources = [{ cite = "Early Christian Writings, “Fragments of Papias”", url = "https://www.earlychristianwritings.com/papias.html" }, { cite = "Catholic Encyclopedia, “St. Papias”", url = "https://www.newadvent.org/cathen/11457c.htm" }], notes = "Early Christian Writings: 110-140, with a case for about 100. Catholic Encyclopedia: 115-140." }] }
+place = "hierapolis"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Watchtower, 1993, “Papias Valued the Lord’s Sayings”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1993682" }, { cite = "Eusebius, Church History, book III, chapter 39", url = "https://www.newadvent.org/fathers/250103.htm" }]
+notes = "w93 15 September: about 135 CE Papias put what he had to tell into a book. Eusebius quotes the passages on Matthew and Mark."
+
+[[events]]
+id = "pliny-younger-letter-trajan"
+title = { en = "Pliny the Younger: Letter to Trajan", it = "Plinio il Giovane: Lettera a Traiano" }
+short = { en = "Pliny’s letter", it = "Lettera di Plinio" }
+summary = { en = "A Roman governor in Bithynia asks the emperor how to deal with Christians. He reports that he had those who would not renounce their faith executed.", it = "Un governatore romano in Bitinia chiede all’imperatore come trattare i cristiani. Riferisce di aver fatto giustiziare chi non voleva rinnegare la fede." }
+textKind = "writer"
+when = { between = ["111 CE", "112 CE"] }
+region = "asia-minor"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Insight on the Scriptures, “Christian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000967" }, { cite = "Awake!, 2016, “Did Jesus Really Exist?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102016164" }, { cite = "Treccani, “Plinio il Giovane”", url = "https://www.treccani.it/enciclopedia/plinio-il-giovane/" }]
+notes = "Insight: governor in 111 or 112, when he wrote to Trajan. Other JW pages say about 111, or 112."
+
+[[events]]
+id = "tacitus-annals"
+title = { en = "Tacitus: Annals", it = "Tacito: Annali" }
+summary = { en = "A history of Rome’s emperors. It tells of Nero’s cruelty to Christians after the fire of 64 and says that Christ was put to death under Pontius Pilate.", it = "Storia degli imperatori di Roma. Racconta la crudeltà di Nerone verso i cristiani dopo l’incendio del 64 e dice che Cristo fu messo a morte sotto Ponzio Pilato." }
+textKind = "writer"
+when = { between = ["115 CE", "117 CE"] }
+region = "italy"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Tacitus, Publius Cornelius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077385" }, { cite = "Awake!, 2016, “Did Jesus Really Exist?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102016164" }]
+notes = "Glossary: Annals c. 115-117. Awake! quotes Annals XV, 44 on Christ and Pilate."
+
+[[events]]
+id = "suetonius-lives-of-the-caesars"
+title = { en = "Suetonius: Lives of the Caesars", it = "Svetonio: Vite dei Cesari" }
+short = { en = "Suetonius", it = "Svetonio" }
+summary = { en = "Lives of twelve rulers from Julius Caesar to Domitian. It says Claudius expelled the Jews from Rome over disturbances stirred by “Chrestus” (compare Acts 18:2).", it = "Vite di dodici sovrani, da Giulio Cesare a Domiziano. Dice che Claudio cacciò da Roma gli ebrei per i tumulti istigati da “Cresto” (confronta Atti 18:2)." }
+textKind = "writer"
+when = { between = ["119 CE", "122 CE"], chronology = "secular" }
+place = "rome"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "G. B. Townend, “The Date of Composition of Suetonius’ Caesares”, Classical Quarterly, 1959", url = "https://www.cambridge.org/core/journals/classical-quarterly/article/abs/date-of-composition-of-suetonius-caesares/286F92601C4BF782536ED2C0B1E84534" }, { cite = "Awake!, 2016, “Did Jesus Really Exist?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/102016164" }, { cite = "Insight on the Scriptures, “Claudius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000987" }, { cite = "Treccani, “Svetonio Tranquillo, Gaio”", url = "https://www.treccani.it/enciclopedia/gaio-svetonio-tranquillo/" }]
+notes = "Townend: the dedication to the prefect Septicius Clarus belongs to 119-122; he doubts that all the Lives were finished by then. Early Christian Writings gives 115 without a reason. No JW page found that dates the work."
+
+[[events]]
+id = "justin-martyr-apologies"
+title = { en = "Justin Martyr: Apologies", it = "Giustino Martire: Apologie" }
+short = { en = "Justin’s Apologies", it = "Apologie di Giustino" }
+summary = { en = "A Christian philosopher defends the faith before the Roman authorities. He calls the apostles’ memoirs “Gospels”, an early witness to the books in use.", it = "Un filosofo cristiano difende la fede davanti alle autorità romane. Chiama “Vangeli” le memorie degli apostoli, una testimonianza antica sui libri in uso." }
+textKind = "writer"
+when = { between = ["150 CE", "160 CE"], chronology = "secular" }
+region = "greco-roman-world"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Early Christian Writings, “Justin Martyr”", url = "https://www.earlychristianwritings.com/justin.html" }, { cite = "Catholic Encyclopedia, “St. Justin Martyr”", url = "https://www.newadvent.org/cathen/08580c.htm" }, { cite = "Insight on the Scriptures, “Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000880" }, { cite = "Watchtower, 1992, “Justin—Philosopher, Apologist, and Martyr”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992206" }]
+notes = "Early Christian Writings: 150-160, with an argument for 156. Catholic Encyclopedia: 153-155. w92: addressed to Antoninus Pius."
+
+[[events]]
+id = "ptolemy-canon-of-kings"
+title = { en = "Ptolemy: Canon of Kings", it = "Tolomeo: Canone dei re" }
+short = { en = "Ptolemy’s Canon", it = "Canone di Tolomeo" }
+summary = { en = "A list of kings with the length of their reigns, tied to a work on astronomy. Historians lean on it for Babylon; it was drawn up centuries after those kings.", it = "Un elenco di re con la durata dei regni, legato a un’opera di astronomia. Gli storici vi si basano per Babilonia, ma fu compilato secoli dopo quei re." }
+textKind = "writer"
+when = { between = ["101 CE", "200 CE"], precision = "century" }
+place = "alexandria"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Insight on the Scriptures, “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "Watchtower, 2011, “When Was Ancient Jerusalem Destroyed?—Part One”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2011736" }, { cite = "Treccani, “Tolomeo, Claudio”", url = "https://www.treccani.it/enciclopedia/claudio-tolomeo/" }]
+notes = "Insight and w11: second century CE; w11: some 600 years after the Neo-Babylonian period."
+
+[[events]]
+id = "irenaeus-against-heresies"
+title = { en = "Irenaeus: Against Heresies", it = "Ireneo: Contro le eresie" }
+short = { en = "Irenaeus", it = "Ireneo" }
+summary = { en = "A Christian of Lyons answers the Gnostic teachers. He quotes Paul’s letters at least 200 times, showing which writings were treated as Scripture.", it = "Un cristiano di Lione risponde ai maestri gnostici. Cita le lettere di Paolo almeno 200 volte, mostrando quali scritti erano considerati Scrittura." }
+textKind = "writer"
+when = { year = "c. 180 CE" }
+place = "lyon"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "“All Scripture Is Inspired of God and Beneficial”, “The Bible and Its Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1101990131" }, { cite = "Insight on the Scriptures, “Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000880" }, { cite = "Early Christian Writings, “Irenaeus of Lyons”", url = "https://www.earlychristianwritings.com/irenaeus.html" }, { cite = "Catholic Encyclopedia, “St. Irenaeus”", url = "https://www.newadvent.org/cathen/08130b.htm" }]
+notes = "The chart in “All Scripture” dates his quotations about 180 CE. Early Christian Writings: c. 175-185, about 180."
+
+[[events]]
+id = "clement-of-alexandria-stromata"
+title = { en = "Clement of Alexandria: Stromata", it = "Clemente Alessandrino: Stromati" }
+short = { en = "Clement’s Stromata", it = "Stromati di Clemente" }
+summary = { en = "A loosely ordered collection by a Christian teacher of Alexandria. He answers opponents from the Scriptures, setting the Gospel beside “the law and the prophets”.", it = "Una raccolta senza ordine stretto di un maestro cristiano di Alessandria. Risponde agli avversari con le Scritture, mettendo il Vangelo accanto alla legge e ai profeti." }
+textKind = "writer"
+when = { year = "c. 202 CE", chronology = "secular" }
+place = "alexandria"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Catholic Encyclopedia, “Clement of Alexandria”", url = "https://www.newadvent.org/cathen/04045a.htm" }, { cite = "Insight on the Scriptures, “Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000880" }, { cite = "Early Christian Writings, “Clement of Alexandria”", url = "https://www.earlychristianwritings.com/clement.html" }]
+notes = "Catholic Encyclopedia: the first two books belong to the time of the persecution of 202; the work was never finished. For the author’s writing in general, Early Christian Writings gives 182-202 and the chart in “All Scripture” 190."
+
+[[events]]
+id = "tertullian-apology"
+title = { en = "Tertullian: Apology", it = "Tertulliano: Apologetico" }
+summary = { en = "A Latin plea from Carthage to the rulers of the empire for better treatment of Christians. Its author gives the Christian Scriptures the same authority as the Hebrew ones.", it = "Un’arringa in latino da Cartagine ai governanti dell’impero per un trattamento migliore dei cristiani. L’autore riconosce alle Scritture cristiane la stessa autorità di quelle ebraiche." }
+textKind = "writer"
+when = { year = "197 CE" }
+place = "carthage"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Watchtower, 1993, “The Early Christians and the World”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1993480" }, { cite = "Catholic Encyclopedia, “Tertullian”", url = "https://www.newadvent.org/cathen/14520c.htm" }, { cite = "Insight on the Scriptures, “Canon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000880" }]
+notes = "w93 1 July and the Catholic Encyclopedia both give 197 CE."
+
+[[events]]
+id = "mishnah"
+title = { en = "The Mishnah", it = "La Mishnah" }
+summary = { en = "The Jewish oral law set down in writing, the base of the Talmud. It helps to understand Jewish customs found in the Bible and attitudes to God’s name.", it = "La legge orale ebraica messa per iscritto, base del Talmud. Aiuta a capire usanze ebraiche presenti nella Bibbia e gli atteggiamenti verso il nome di Dio." }
+textKind = "writer"
+when = { year = "c. 200 CE" }
+region = "canaan"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "Watchtower, 1998, “What Is the Talmud?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1998367" }, { cite = "New World Translation, glossary, “Mishnah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077379" }]
+notes = "“By the beginning of the third century” (w98); compiled by Judah ha-Nasi. JW Italian pages write “Mishnàh”; the data already has “Mishnah”."
+
+[[events]]
+id = "cassius-dio-roman-history"
+title = { en = "Cassius Dio: Roman History", it = "Dione Cassio: Storia romana" }
+short = { en = "Cassius Dio", it = "Dione Cassio" }
+summary = { en = "A Roman senator’s history in eighty books, partly lost. It reports that under Claudius citizenship was often sold: the officer in Acts 22:28 had bought his.", it = "La storia in ottanta libri di un senatore romano, in parte perduta. Riferisce che sotto Claudio la cittadinanza si vendeva spesso: così l’aveva ottenuta l’ufficiale di Atti 22:28." }
+textKind = "writer"
+when = { from = "211 CE", to = "233 CE", chronology = "secular" }
+region = "greco-roman-world"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Livius.org, “Cassius Dio”", url = "https://www.livius.org/sources/content/cassius-dio/" }, { cite = "Treccani, “Dione Cassio Cocceiano”", url = "https://www.treccani.it/enciclopedia/dione-cassio-cocceiano/" }, { cite = "Insight on the Scriptures, “Claudius Lysias”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000988" }]
+notes = "Livius: written 211-233. Treccani: ten years of collecting from 198 and twelve of writing, taken up again late in life; the story reaches 229. Scholars differ by some ten years."
+
+[[events]]
+id = "julius-africanus-chronography"
+title = { en = "Julius Africanus: Chronography", it = "Giulio Africano: Cronografia" }
+short = { en = "Africanus’ Chronography", it = "Cronografia di Africano" }
+summary = { en = "A history from creation to 221 CE that sets the Bible’s account beside secular history. It is among the sources used to date the reign of Cyrus.", it = "Una storia dalla creazione al 221 E.V. che affianca il racconto biblico alla storia profana. È tra le fonti usate per datare il regno di Ciro." }
+textKind = "writer"
+when = { between = ["212 CE", "221 CE"], chronology = "secular" }
+region = []
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Catholic Encyclopedia, “Julius Africanus”", url = "https://www.newadvent.org/cathen/08565a.htm" }, { cite = "Insight on the Scriptures, “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Catholic Encyclopedia: Gelzer thinks it was written between 212 and 221, the year where it stops."
+
+[[events]]
+id = "origen-against-celsus"
+title = { en = "Origen: Against Celsus", it = "Origene: Contro Celso" }
+summary = { en = "An answer in eight books to Celsus, a pagan enemy of Christianity whose own work is lost. In it Origen preserves nearly eighty of Celsus’ quotations from the Scriptures.", it = "Risposta in otto libri a Celso, un pagano nemico del cristianesimo la cui opera è perduta. Origene vi conserva quasi ottanta citazioni di Celso dalle Scritture." }
+textKind = "writer"
+when = { between = ["245 CE", "250 CE"], chronology = "secular" }
+place = "caesarea"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Eusebius, Church History, book VI, chapter 36", url = "https://www.newadvent.org/fathers/250106.htm" }, { cite = "Catholic Encyclopedia, “Origen and Origenism”", url = "https://www.newadvent.org/cathen/11306b.htm" }, { cite = "Watchtower, 1951, “Christianity’s Non-Christian Witnesses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1951326" }]
+notes = "The window is derived. Eusebius: written when Origen was over sixty, in the days of the emperor Philip. Catholic Encyclopedia: born in 185, over sixty when he wrote it, and stopped by the persecution of 250. He was living at Caesarea."
+
+[[events]]
+id = "eusebius-chronicle"
+title = { en = "Eusebius: Chronicle", it = "Eusebio: Cronaca" }
+summary = { en = "Tables that count the years from the birth of Abraham and set the kings of the nations side by side. The original is lost, but the work survives in Armenian and in Jerome’s Latin.", it = "Tavole che contano gli anni dalla nascita di Abraamo e affiancano i re dei vari popoli. L’originale è perduto, ma l’opera sopravvive in armeno e nel latino di Girolamo." }
+textKind = "writer"
+when = { year = "c. 303 CE", chronology = "secular" }
+place = "caesarea"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Eusebio di Cesarea”", url = "https://www.treccani.it/enciclopedia/eusebio-di-cesarea_%28Enciclopedia-Italiana%29/" }, { cite = "Catholic Encyclopedia, “Chronicle of Eusebius”", url = "https://www.newadvent.org/cathen/05616a.htm" }]
+notes = "Enciclopedia Italiana: composed about 303. Catholic Encyclopedia: he mentions it in earlier books, so there were two editions; the one that survives goes further down."
+
+[[events]]
+id = "eusebius-church-history"
+title = { en = "Eusebius: Ecclesiastical History", it = "Eusebio: Storia ecclesiastica" }
+short = { en = "Ecclesiastical History", it = "Storia ecclesiastica" }
+summary = { en = "The story of the Christians from the apostles to the author’s own day. It says that the Christians of Jerusalem fled to Pella, across the Jordan, before the city was destroyed in 70 (compare Luke 21:20-22).", it = "La storia dei cristiani dagli apostoli ai giorni dell’autore. Dice che i cristiani di Gerusalemme fuggirono a Pella, oltre il Giordano, prima che la città fosse distrutta nel 70 (confronta Luca 21:20-22)." }
+textKind = "writer"
+when = { year = "c. 324 CE" }
+place = "caesarea"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Eusebius of Caesarea”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077372" }, { cite = "Watchtower, 2003, “Eusebius—‘The Father of Church History’?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2003527" }]
+notes = "Glossary and w03 15 July: published about 324 CE, in ten books."
+
+[[events]]
+id = "jerusalem-talmud"
+title = { en = "The Palestinian Talmud", it = "Il Talmud palestinese" }
+summary = { en = "The Mishnah with the discussions of the rabbis of the land of Israel, put together in haste while restrictions and persecution were weakening their academies.", it = "La Mishnah con le discussioni dei rabbi della terra d’Israele, messe insieme in fretta mentre restrizioni e persecuzioni indebolivano le loro accademie." }
+textKind = "writer"
+when = { year = "c. 400 CE" }
+region = "canaan"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Watchtower, 1998, “What Is the Talmud?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1998367" }, { cite = "New World Translation, glossary, “Talmud”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077386" }]
+notes = "w98: latter part of the fourth century; glossary: c. 400."
+
+[[events]]
+id = "egeria-travels"
+title = { en = "Egeria: Travels", it = "Egeria: Diario di viaggio" }
+short = { en = "Egeria", it = "Egeria" }
+summary = { en = "A woman pilgrim writes to her “sisters” about three years of travel to Bible places, among them Sinai, Goshen and Mount Nebo. One incomplete later copy survives, in Arezzo.", it = "Una pellegrina scrive alle “sorelle” di tre anni di viaggio nei luoghi della Bibbia, tra cui il Sinai, Gosen e il monte Nebo. Ne resta una sola copia tarda, incompleta, ad Arezzo." }
+textKind = "writer"
+when = { between = ["381 CE", "384 CE"], chronology = "secular" }
+place = "constantinople"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Biblical Archaeology Society, “Text Treasures: The Pilgrimage of Egeria”", url = "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-rome/text-treasures-the-pilgrimage-of-egeria/" }, { cite = "Encyclopedia.com, “Egeria, Itinerarium of”", url = "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/egeria-itinerarium" }]
+notes = "Both pages favour 381-384, inferred from events and names in the text. She writes at the end from Constantinople (Encyclopedia.com). The same page: Gamurrini found the copy at Arezzo in 1884."
+
+[[events]]
+id = "augustine-city-of-god"
+title = { en = "Augustine: The City of God", it = "Agostino: La città di Dio" }
+short = { en = "City of God", it = "Città di Dio" }
+summary = { en = "Written after Rome was sacked in 410, it answers those who blamed Christianity. It says that the Church on earth is already the kingdom of Christ and the kingdom of heaven.", it = "Scritta dopo il sacco di Roma del 410, risponde a chi ne dava la colpa al cristianesimo. Dice che la Chiesa sulla terra è già il regno di Cristo e il regno dei cieli." }
+textKind = "writer"
+when = { from = "413 CE", to = "426 CE" }
+place = "hippo-regius"
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "Watchtower, 1958, “Augustine and ‘The City of God’”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1958446" }, { cite = "Watchtower, 1984, “How Christian Expectation Faded”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1984881" }, { cite = "Catholic Encyclopedia, “Works of St. Augustine of Hippo”", url = "https://www.newadvent.org/cathen/02089a.htm" }]
+notes = "w58 15 June: begun by 413, finished in 426; the Catholic Encyclopedia agrees. w58 and w84 quote the sentence on the Church as the kingdom."
+
+[[events]]
+id = "babylonian-talmud"
+title = { en = "The Babylonian Talmud", it = "Il Talmud babilonese" }
+summary = { en = "The larger of the two Talmuds, edited by the academies of Babylonia. It became the pillar of rabbinic law and shows how Scripture was interpreted.", it = "Il maggiore dei due Talmud, redatto dalle accademie di Babilonia. Divenne il pilastro della legge rabbinica e mostra come si interpretava la Scrittura." }
+textKind = "writer"
+when = { year = "c. 600 CE" }
+region = "babylonia"
+importance = "normal"
+confidence = "high"
+sources = [{ cite = "New World Translation, glossary, “Talmud”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1001077386" }, { cite = "Watchtower, 1998, “What Is the Talmud?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1998367" }]
+notes = "w98: final editing continued into the sixth century."
+
+# Added by the second reader.
+
+[[events]]
+id = "didache"
+title = { en = "The Didache", it = "La Didachè" }
+summary = { en = "Sixteen short chapters by an unknown author on what people needed to know to become Christians, also called “Teaching of the Twelve Apostles”. They prescribe baptism in the words of Matthew 28:19.", it = "Sedici brevi capitoli di autore ignoto su ciò che bisognava sapere per diventare cristiani, detti anche “Dottrina dei dodici apostoli”. Prescrivono il battesimo con le parole di Matteo 28:19." }
+textKind = "writer"
+when = { year = "c. 100 CE", alternatives = [{ between = ["50 CE", "120 CE"], chronology = "secular", sources = [{ cite = "Early Christian Writings, “Didache”", url = "https://www.earlychristianwritings.com/didache.html" }], notes = "The site’s range; the same page quotes Draper on a growing agreement about 100 CE." }] }
+region = []
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Watchtower, 1992, “Did the Apostolic Fathers Teach the Trinity Doctrine?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1992084" }, { cite = "Early Christian Writings, “Didache”", url = "https://www.earlychristianwritings.com/didache.html" }]
+notes = "w92 1 February: some historians date it before or about 100 CE. The Greek text was found in a monastery in Constantinople and published by Bryennios in 1883 (Early Christian Writings): a find entry is possible."
+
+[[events]]
+id = "arrian-anabasis-of-alexander"
+title = { en = "Arrian: Anabasis of Alexander", it = "Arriano: Anabasi di Alessandro" }
+short = { en = "Arrian", it = "Arriano" }
+summary = { en = "The campaigns of Alexander the Great, from the accounts of two men who took part in them. It says that for his causeway to island Tyre he scraped up the very dust of the old city (compare Ezekiel 26:4, 12).", it = "Le campagne di Alessandro Magno, dai racconti di due uomini che vi presero parte. Dice che Alessandro, per la strada verso l’isola di Tiro, raccolse perfino la polvere della città vecchia (confronta Ezechiele 26:4, 12)." }
+textKind = "writer"
+when = { between = ["137 CE", "146 CE"], chronology = "secular" }
+place = "athens"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Arriano”", url = "https://www.treccani.it/enciclopedia/arriano_%28Enciclopedia-Italiana%29/" }, { cite = "Livius.org, “Arrian”", url = "https://www.livius.org/sources/content/arrian/" }, { cite = "Watchtower, 1959, “Tyre—City Where Mammon Was God”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1959364" }]
+notes = "Enciclopedia Italiana: written in his first years at Athens. Livius: he settled there after 137 and held office there in 145/146. The window is derived from the two."
+
+[[events]]
+id = "melito-lists-hebrew-scriptures"
+title = { en = "Melito lists the books of the Hebrew Scriptures", it = "Melitone elenca i libri delle Scritture Ebraiche" }
+short = { en = "Melito’s list of books", it = "Elenco di Melitone" }
+summary = { en = "A bishop of Sardis travelled to the Bible lands to learn the exact number of the sacred books. His list is the oldest by a professed Christian; it does not name Nehemiah or Esther.", it = "Un vescovo di Sardi andò nei luoghi della Bibbia per accertare il numero esatto dei libri sacri. Il suo elenco è il più antico in ambito cristiano; non nomina Neemia né Ester." }
+textKind = "edition"
+when = { between = ["165 CE", "175 CE"], chronology = "secular" }
+place = "sardis"
+importance = "normal"
+confidence = "medium"
+sources = [{ cite = "Watchtower, 2006, “Melito of Sardis—Defender of Bible Truths?”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2006284" }, { cite = "Early Christian Writings, “Fragments of Melito of Sardis”", url = "https://www.earlychristianwritings.com/melito.html" }, { cite = "Eusebius, Church History, book IV, chapter 26", url = "https://www.newadvent.org/fathers/250104.htm" }]
+notes = "Early Christian Writings: Melito wrote c. 165-175; no page dates the list by itself. Eusebius copies the list. The kind is edition, like the lists of Athanasius and Carthage in 02-versions.toml, and the entry could move there."
+
+[[events]]
+id = "eusebius-onomasticon"
+title = { en = "Eusebius: Onomasticon", it = "Eusebio: Onomastico" }
+summary = { en = "A dictionary of the Bible’s place names, in Greek; Jerome put it into Latin. The mosaic map at Madaba drew on it, and it still helps to look for places such as Beth-peor.", it = "Un dizionario dei nomi di luogo della Bibbia, in greco; Girolamo lo tradusse in latino. Fu una fonte della carta a mosaico di Madaba e aiuta ancora a cercare luoghi come Bet-Peor." }
+textKind = "writer"
+when = { year = "c. 330 CE", chronology = "secular" }
+place = "caesarea"
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "The Tertullian Project, Eusebius of Caesarea, Onomasticon (1971), introduction", url = "https://www.tertullian.org/fathers/eusebius_onomasticon_01_intro.htm" }, { cite = "Treccani, Enciclopedia Italiana, “Eusebio di Cesarea”", url = "https://www.treccani.it/enciclopedia/eusebio-di-cesarea_%28Enciclopedia-Italiana%29/" }, { cite = "Insight on the Scriptures, “Beth-peor”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000704" }]
+notes = "Introduction of the 1971 edition: finished about 330 CE or shortly before, a date it argues from the dedication to Paulinus of Tyre. Same page: close links with the sixth-century map at Madaba."

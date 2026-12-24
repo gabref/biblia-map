@@ -61,7 +61,8 @@ export function createLabelBoxes() {
    function free(x: number, y: number, w: number, h: number, pad = 0): boolean {
       return boxes.every(b => x + w + pad <= b.x || x >= b.x + b.w + pad || y + h + pad <= b.y || y >= b.y + b.h + pad);
    }
-   return { free, fits(x: number, y: number, w: number, h: number, pad = 0): boolean {
+   return { free, take(x: number, y: number, w: number, h: number): void { boxes.push({ x, y, w, h }); },
+   fits(x: number, y: number, w: number, h: number, pad = 0): boolean {
       if (!free(x, y, w, h, pad)) return false;
       boxes.push({ x, y, w, h });
       return true;

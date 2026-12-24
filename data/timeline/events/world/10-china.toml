@@ -369,13 +369,16 @@ notes = "Li Zicheng takes Beijing, then the Manchus; Qing dynasty from 1644."
 [[events]]
 id = "morrison-chinese-bible"
 title = { en = "Robert Morrison publishes the Bible in Chinese", it = "Robert Morrison pubblica la Bibbia in cinese" }
+short = { en = "Morrison’s Bible", it = "Bibbia di Morrison" }
+summary = { en = "Robert Morrison finished translating it in 1819, although Chinese were forbidden to teach their language to foreigners and printing Christian books was a capital crime.", it = "Robert Morrison finì di tradurla nel 1819, benché ai cinesi fosse vietato insegnare la lingua agli stranieri e stampare libri cristiani fosse punito con la morte." }
+textKind = "version"
 when = { year = "1823 CE", chronology = "secular" }
 region = "china"
 groups = ["qing-dynasty"]
 importance = "minor"
 confidence = "high"
-sources = [{ cite = "Treccani, Enciclopedia Italiana, “Robert Morrison”", url = "https://www.treccani.it/enciclopedia/robert-morrison_(Enciclopedia-Italiana)/" }, { cite = "The Watchtower, 1 June 2009, “They Loved the Word of God”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009402" }]
-notes = "Treccani: published 1823. The Watchtower says the translation was finished on 25 November 1819."
+sources = [{ cite = "Treccani, Enciclopedia Italiana, “Robert Morrison”", url = "https://www.treccani.it/enciclopedia/robert-morrison_(Enciclopedia-Italiana)/" }, { cite = "The Watchtower, 1 June 2009, “They Loved the Word of God”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2009402" }, { cite = "Catholic Encyclopedia, “Versions of the Bible”", url = "https://www.newadvent.org/cathen/15367a.htm" }]
+notes = "Treccani: published 1823; the Catholic Encyclopedia adds the place, Malacca. The Watchtower says the translation was finished on 25 November 1819."
 
 [[events]]
 id = "first-opium-war"

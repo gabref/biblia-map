@@ -1,4 +1,4 @@
-import type { Person, When } from '../contract';
+import type { Person, TimelineEvent, When } from '../contract';
 import { isSpan, whenBounds } from './dates';
 
 /**
@@ -30,6 +30,17 @@ export function knownBounds(when: When | null): { lo: number; hi: number } | nul
    const lo = startOf(when), hi = endOf(when);
    if (lo === null && hi === null) return null;
    return { lo: lo ?? hi!, hi: hi ?? lo! };
+}
+
+/**
+ * The eras a full view is weighted by (`createTimeScale`): the ones with both ends known. One that ends "after 443 B.C.E."
+ * is drawn as far as that year, but gives the axis no step of its own.
+ */
+export function eraSpans(eras: ReadonlyArray<Pick<TimelineEvent, 'when'>>): Array<{ lo: number; hi: number }> {
+   return eras.flatMap(({ when }) => {
+      const { lo, hi } = whenBounds(when);
+      return lo === null || hi === null ? [] : [ { lo, hi } ];
+   });
 }
 
 /**

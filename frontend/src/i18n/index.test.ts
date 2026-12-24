@@ -223,6 +223,13 @@ describe('it.ts parity', () => {
       }
    });
 
+   it('puts no full stop after a year or a date: “B.C.E.” and “a.E.V.” bring their own', () => {
+      const doubled = [ en, itMessages ].flatMap((messages) => Object.entries(messages)
+         .filter(([ key, value ]) => key.startsWith('timeline.') && /\{(years?|dates?|range|from|to)\}\./.test(value as string)).map(([ key ]) => key));
+
+      expect(doubled).toEqual([]);
+   });
+
    it('the check script sees the same keys as TypeScript', () => {
       const parsed = [ ...enSource.matchAll(/^\s*(['"])([\w.-]+)\1\s*:/gm) ].map((match) => match[2]);
 

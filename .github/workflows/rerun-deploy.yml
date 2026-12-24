@@ -1,0 +1,57 @@
+name: Rerun deploy on another runner
+
+# The hosting provider seems to drop the addresses of some GitHub runners, mostly those hosted on AWS. The deploy job
+# then gets no SSH host key, however often it asks. A rerun gets another runner, which can usually reach the server.
+on:
+   workflow_run:
+      workflows:
+         - Build, Test, Deploy BibliaMap
+      types:
+         - completed
+      branches:
+         - main
+
+permissions:
+   actions: write
+   contents: read
+
+# One job per deploy run. It waits for each rerun itself, because GitHub does not promise to report the end of a rerun
+# that a workflow started.
+concurrency: rerun-deploy-${{ github.event.workflow_run.id }}
+
+jobs:
+   rerun:
+      if: github.event.workflow_run.conclusion == 'failure'
+      runs-on: ubuntu-latest
+      timeout-minutes: 30
+      steps:
+         - name: Rerun the deploy if only its SSH key scan failed
+           env:
+              GH_TOKEN: ${{ github.token }}
+              RUN: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+              RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+           run: |
+              attempt=$(gh api "$RUN" --jq .run_attempt)
+              while true; do
+                failed=$(gh api "$RUN/attempts/$attempt/jobs?per_page=100" --jq '.jobs[].steps[] | select(.conclusion == "failure") | .name')
+                if [ "$failed" != "Install SSH key" ]; then
+                  echo "Nothing to rerun. Failed steps in attempt $attempt: ${failed:-none}"
+                  exit 0
+                fi
+                if [ "$attempt" -ge 4 ]; then
+                  echo "::error title=Deploy still blocked::Attempt $attempt got no SSH host key either, so there are no more automatic reruns. Check that the server is up, then rerun the failed job."
+                  exit 1
+                fi
+                # An old deploy would put its old docker-compose.yml back on the server.
+                newest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+                if [ "$newest" != "$RUN_SHA" ]; then
+                  echo "Not rerunning: main has a newer commit, and its own run deploys that one."
+                  exit 0
+                fi
+                echo "Attempt $attempt got no SSH host key. Rerunning the failed job on another runner."
+                gh api --method POST "$RUN/rerun-failed-jobs" --silent
+                attempt=$((attempt + 1))
+                until [ "$(gh api "$RUN/attempts/$attempt" --jq .status 2>/dev/null)" = completed ]; do
+                  sleep 20
+                done
+              done

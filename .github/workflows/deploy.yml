@@ -163,11 +163,26 @@ jobs:
          - name: Checkout
            uses: actions/checkout@v7
 
-         - name: Install SSH key
+         - name: Install SSH key # rerun-deploy.yml finds this step by its name
            run: |
               install -m 600 -D /dev/null ~/.ssh/id_rsa
               echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-              ssh-keyscan -H "${{ secrets.SSH_HOST }}" > ~/.ssh/known_hosts
+              # Some runners get no answer from the server within the default 5 s: wait longer and try again.
+              # Only a line with a key counts: a server that stops after its banner leaves just a comment line.
+              # stderr can name the host, so it stays out of the log.
+              attempts=4
+              for attempt in $(seq "$attempts"); do
+                if ssh-keyscan -T 20 -H "${{ secrets.SSH_HOST }}" > ~/.ssh/known_hosts 2>/dev/null &&
+                  grep -q '^[^#]' ~/.ssh/known_hosts; then
+                  break
+                fi
+                if [ "$attempt" -eq "$attempts" ]; then
+                  echo "::error title=No SSH host key::The server sent no SSH host key in $attempts attempts, so the deploy stopped before changing anything on it. The hosting provider seems to drop some runner addresses. If this commit is the newest on main, rerun-deploy.yml tries up to 3 other runners. If they fail too, check that the server is up."
+                  exit 1
+                fi
+                echo "Attempt $attempt of $attempts: no SSH host key from the server. Trying again in 10 s."
+                sleep 10
+              done
 
          - name: Prepare VPS folder
            run: |

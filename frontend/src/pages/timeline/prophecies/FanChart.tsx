@@ -23,6 +23,7 @@ import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodS
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
 import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
+import { GapHatch } from '../../../timeline/ui/GapHatch';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { WindowTrack } from '../../../timeline/ui/WindowTrack';
@@ -195,7 +196,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       if (focusAt.current !== null && width) api!.anchor(focusAt.current, width / 2);
    }, [lo, hi, chart.api]);
 
-   const arrow = useId();
+   const arrow = useId(), hatch = useId();
    const counts = { main: 0, modern: 0, future: 0, gap: 0 };
    hits.forEach(({ fulfilment: f }) => counts[f.zoneEnd ?? f.zone]++);
    const yearLabel = year === null ? '—' : axisYear(year, locale);
@@ -277,8 +278,9 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       </g>;
    }, [origins, scale, locale, tapHit, store, actions]);
    const fixedLayer = <g pointerEvents="none">
+         <GapHatch id={hatch} />
          {([
-            ['gap', scale.mainEnd, scale.gapEnd, 'var(--zone-gap)', '⋯'],
+            ['gap', scale.mainEnd, scale.gapEnd, `url(#${hatch})`, '⋯'],
             ['modern', scale.gapEnd, scale.modernEnd, 'var(--zone-modern)', t('timeline.prophecies.zoneModern')],
             ['future', scale.modernEnd, scale.end, 'var(--gilt-soft)', t('timeline.prophecies.zoneFuture')],
          ] as const).map(([z, a, b, fill, label]) => <g key={z}>

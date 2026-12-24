@@ -77,7 +77,7 @@ describe.each(views)('selecting moves nothing on the real data: %s', (_, window)
    function draw(props: Partial<MainChartProps>) {
       const all: MainChartProps = { store, lanes, window, widths: defaultWidths, pins: [], focus: 'none', resting: 'jeremiah-25', target: null,
          options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: false },
-         onHover() {}, onPin() {}, onTarget() {}, onWindow() {}, onZone() {}, ...props };
+         onHover() {}, onPin() {}, onTarget() {}, onWindow() {}, onZone() {}, onCloseYears() {}, ...props };
       return <MainChart {...all} />;
    }
    it('keeps every mark, name, year and lane in its place, or under a highlight', { timeout: 120_000 }, async () => {

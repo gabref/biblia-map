@@ -31,7 +31,7 @@ async function renderChart(overrides: Partial<MainChartProps> = {}, prepare?: (s
    const props: MainChartProps = { store, lanes: new Set(mainLanes), window: null, widths: defaultWidths,
       options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: false },
       pins: [], focus: 'jeremiah-25', target: null, onHover: vi.fn(), onPin: vi.fn(), onTarget: vi.fn(),
-      onWindow: vi.fn(), onZone: vi.fn(), ...overrides };
+      onWindow: vi.fn(), onCloseYears: () => {}, onZone: vi.fn(), ...overrides };
    return { ...render(<MainChart {...props} />), props, requests };
 }
 it('gives the Fulfilments pill four units on the left and six beyond its rounded text width', async () => {
@@ -645,33 +645,6 @@ it('works out the axis fill once per zoom: a new focus (a hover) only lays the p
    rerender(<MainChart {...props} window={[-900, -500]} />);
    expect(fill.mock.calls.length).toBeGreaterThan(before);
 });
-it('says the zoom shows chapter numbers only when a square shows one (review n-9)', async () => {
-   const seen = new Set<string>();
-   for (const window of [[-700, -500], [-660, -560], [-620, -560], [-610, -600], [-1100, -500], [-2000, 100]] as const) {
-      const onMarksNote = vi.fn();
-      const { container, unmount } = await renderChart({ window: [...window], onMarksNote });
-      const note = onMarksNote.mock.calls.at(-1)?.[0] ?? null;
-      const numbers = container.querySelectorAll('.main-number').length;
-      seen.add(`${note}/${numbers > 0}`);
-      expect(note === 'numbered', `${window}: ${note}, ${numbers} numbers`).toBe(numbers > 0);
-      unmount();
-   }
-   // A crowd of two-digit chapters in one year: 13px squares, too small for "25" at 10px, so no number and no claim.
-   for (const count of [20, 40, 50, 60, 70, 80, 100]) {
-      const onMarksNote = vi.fn();
-      const { container, unmount } = await renderChart({ window: [-640, -580], onMarksNote }, store => {
-         const chapters = store.chapters(), jer = chapters.find(ch => ch.id === 'jeremiah-25')!;
-         vi.spyOn(store, 'chapters').mockReturnValue([...Array.from({ length: count }, (_, i) =>
-            ({ ...jer, id: 'crowd-' + i, chapter: 10 + i, written: year(-604) }))]);
-      });
-      const note = onMarksNote.mock.calls.at(-1)?.[0] ?? null;
-      const numbers = container.querySelectorAll('.main-number').length;
-      seen.add(`${note}/${numbers > 0}`);
-      expect(note === 'numbered', `${count}: ${note}, ${numbers} numbers`).toBe(numbers > 0);
-      unmount();
-   }
-   expect([...seen].join(" ")).toContain("enlarged/false");
-});
 it('keeps the third row of world events clear of the Fulfilments lane name (design n-8)', async () => {
    const { props } = await renderChart();
    const { offsets } = laneOffsets(props.lanes, 1);
@@ -808,6 +781,14 @@ it('stops a lit curve that lands outside the window at the edge, dashed, and say
    // The dim layer has no curve running onto the left edge.
    const edge = mainScale(props.store, props.window, props.widths).mainStart;
    for (const path of container.querySelectorAll('[data-main-curve]')) expect(path.getAttribute('d')).not.toMatch(new RegExp(`,${edge},[-\\d.]+$`));
+});
+
+it('paints the skipped years striped and edged, never as an era (owner 2026-12-24)', async () => {
+   const { container } = await renderChart();
+   const stripes = container.querySelector('pattern')!, gap = container.querySelector(`rect[fill="url(#${stripes.id})"]`)!;
+   expect(gap).not.toBeNull();
+   const [ x, width ] = [ 'x', 'width' ].map(name => Number(gap.getAttribute(name)));
+   expect(container.querySelector('.main-gap-edges')!.getAttribute('d')).toMatch(new RegExp(`^M${x} .*M${x + width} `));
 });
 
 it('touch: the year line starts on the focus chapter, shows a sticky readout, and its flag can be dragged', async () => {

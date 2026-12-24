@@ -294,7 +294,7 @@ export interface ChapterMark { chapter: Chapter; x: number; row: number; cell: n
  * room to the next group; a group that only fits the 5px cell and would cross its left neighbour is merged with it and
  * laid out again, so no two squares ever overlap (C-1).
  */
-export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: boolean, field?: number): { marks: ChapterMark[]; numbered: boolean; enlarged: boolean } {
+export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: boolean, field?: number): { marks: ChapterMark[] } {
    const drawn = chapters.flatMap(chapter => {
       if (!markVisible(chapter, scale)) return [];
       return [{ chapter, x: scale.x(whenMid(chapter.written)!)!, book: chapter.book }];
@@ -337,7 +337,7 @@ export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: bool
             .forEach((index, i) => { marks[index] = { ...marks[index], ...slots[i] }; });
       }
    }
-   return { marks, numbered: marks.some(m => m.cell >= 13), enlarged: marks.some(m => m.cell > BASE_CELL) };
+   return { marks };
 }
 /** Centre of a chapter mark's square. */
 export function markY(mark: { row: number; cell: number }, writingAxis: number): number {

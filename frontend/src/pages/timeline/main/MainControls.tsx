@@ -1,32 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { useCallback, useEffect, useId, useState } from 'react';
 import { useLocale, useT } from '../../../i18n';
 import type { Book } from '../../../timeline/contract';
 import { txt } from '../../../timeline/format/text';
 import { boundsFrom, goesLater, LATER_YEARS, panWindow, windowLabel } from '../../../timeline/scale/windows';
-import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import type { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
 import type { ZoneWidths } from '../../../timeline/scale/timeScale';
 import { mainLanes, type MainLane, type MainWindow } from './mainLayout';
 
 export interface MainOptions { allCurves: boolean; hideLow: boolean; arrowLabels: boolean; yearLine: boolean }
-interface OptionProps { options: MainOptions; onOptions(value: MainOptions): void }
-
-export function MainActions({ books, book, onBook, options, onOptions }: OptionProps & {
-   books: Book[]; book: number | null; onBook(book: number | null): void;
-}): React.ReactElement {
-   const t = useT(), locale = useLocale();
-   return <div className="main-actions">
-      <label>{t('timeline.main.books')} <select value={book ?? ''} onChange={e => onBook(Number(e.target.value) || null)}>
-         <option value="">{t('timeline.main.allBooks', { count: books.length })}</option>
-         {books.map(b => <option key={b.book} value={b.book}>{txt(b.name, locale)}</option>)}
-      </select></label>
-      {([ ['allCurves', 'allCurves'], ['hideLow', 'hideUncertain'] ] as const).map(([key, label]) =>
-         <label className="main-chip" key={key}><input type="checkbox" checked={options[key]}
-            onChange={e => onOptions({ ...options, [key]: e.target.checked })} />{t(`timeline.main.${label}`)}</label>)}
-   </div>;
-}
-
 /** The zoom bar of the main chart: inside the controls from 900px, under the chart when narrow (design 4.6). */
 export function MainZoomBar({ window, onWindow, onZoom }: { window: MainWindow; onWindow(window: MainWindow): void; onZoom(factor: number): void }): React.ReactElement {
    const locale = useLocale();
@@ -35,10 +18,6 @@ export function MainZoomBar({ window, onWindow, onZoom }: { window: MainWindow; 
       onBack={() => window && onWindow(panWindow(window, -0.3, boundsFrom(window)))} onForward={() => window && onWindow(panWindow(window, 0.3, boundsFrom(window)))} />;
 }
 
-/**
- * Lanes, zoom bar and "Show" chips. Narrow (`inSheet`), inside the filters sheet: the lanes group is open in place
- * (no nested disclosure) and the zoom bar is left out (the view draws it under the chart).
- */
 /** The year line's note, written by the chart on every year step without re-rendering the view (I-5). */
 export interface NoteSink { set: ((note: string) => void) | null; last: string }
 export function createNoteSink(): NoteSink { return { set: null, last: '' }; }
@@ -52,56 +31,54 @@ function SinkNote({ sink }: { sink: NoteSink }): React.ReactElement | null {
       setNote(sink.last);
       return () => { if (sink.set === setNote) sink.set = null; };
    }, [sink]);
-   return note ? <small>{note}</small> : null;
+   return note ? <small className="main-year-note">{note}</small> : null;
 }
-export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, onZoom, yearNote, marksNote = null, inSheet = false }: OptionProps & {
+const SHOWN = [ [ 'allCurves', 'timeline.main.allCurves' ], [ 'arrowLabels', 'timeline.main.arrowLabels' ], [ 'yearLine', 'timeline.yearLine.label' ],
+   [ 'hideLow', 'timeline.main.hideUncertain' ] ] as const;
+/**
+ * One row a question (owner 2026-12-24): which years, what is drawn on them; “Lanes” opens a third. Narrow (`inSheet`),
+ * inside the filters sheet: the lanes are open in place and the zoom bar is left out (the view draws it under the chart).
+ */
+export function MainControls({ books, book, onBook, lanes, onLanes, options, onOptions, zones, window, onWindow, onCloseYears, onZoom, yearNote, inSheet = false }: {
+   books: Book[]; book: number | null; onBook(book: number | null): void; options: MainOptions; onOptions(value: MainOptions): void;
    lanes: ReadonlySet<MainLane>; onLanes(lanes: Set<MainLane>): void; zones: ReturnType<typeof useZoneWidths>;
-   window: MainWindow; onWindow(window: MainWindow): void; onZoom(factor: number): void; yearNote: NoteSink; inSheet?: boolean;
-   /** The chapter squares are enlarged by the zoom (M-6): 'numbered' when they carry the chapter number. */
-   marksNote?: 'enlarged' | 'numbered' | null;
+   window: MainWindow; onWindow(window: MainWindow): void; onCloseYears(): void; onZoom(factor: number): void; yearNote: NoteSink; inSheet?: boolean;
 }): React.ReactElement {
-   const t = useT();
-   // With the later years open there are no side zones: our time is on the axis, the future is not.
-   const open = goesLater(window), onlyBible = !open && !zones.widths.modern && !zones.widths.future;
-   /** The skipped years: pressed while the break stands for them, else they are open (or the reader has shut the band). */
-   function toggleSkip() {
-      if (!open && zones.widths.gap) return onWindow([...LATER_YEARS]);
-      if (!zones.widths.modern) zones.toggle('modern');
-      if (!zones.widths.gap) zones.toggle('gap');
-      if (open) onWindow(null);
+   const t = useT(), locale = useLocale(), lanesId = useId();
+   const [ lanesOpen, setLanesOpen ] = useState(false);
+   const years = goesLater(window) ? 'later' : zones.widths.modern || zones.widths.future ? 'today' : 'bible';
+   function pickYears(next: typeof years) {
+      if (next === 'later') return years === next || onWindow([...LATER_YEARS]);
+      if (next === 'bible') zones.onlyBible();
+      else zones.showAll();
+      if (years === 'later') onCloseYears();
    }
-   const laneRow = <div className="main-row"><span className="eyebrow">{t('timeline.main.lanes')}</span>
-      {mainLanes.map(lane => <button key={lane} type="button" className="main-chip" aria-pressed={lanes.has(lane)}
-         onClick={() => { const next = new Set(lanes); if (!next.delete(lane)) next.add(lane); if (next.size) onLanes(next); }}>
-         {t(`timeline.main.lane.${lane}`)}</button>)}
-   </div>;
+   const chip = (key: string, label: string, pressed: boolean, onClick: () => void) =>
+      <button key={key} type="button" className="main-chip" aria-pressed={pressed} onClick={onClick}>{label}</button>;
+   const laneChips = mainLanes.map(lane => chip(lane, t(`timeline.main.lane.${lane}`), lanes.has(lane), () => {
+      const next = new Set(lanes);
+      if (!next.delete(lane)) next.add(lane);
+      if (next.size) onLanes(next);
+   }));
    return <section className={'main-controls' + (inSheet ? ' main-controls--sheet' : ' panel')}>
-      {inSheet ? laneRow : <>
-         <Disclosure label={t('timeline.main.filters')}>
-            {laneRow}
-            <small>{t('timeline.main.filtersSummary',
-               { lanes: mainLanes.filter(lane => lanes.has(lane)).map(lane => t(`timeline.main.lane.${lane}`)).join(', ') })}</small>
-         </Disclosure>
-         <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />
-      </>}
-      {!inSheet && options.yearLine && <SinkNote sink={yearNote} />}
-      <div className="main-row"><span className="eyebrow">{t('timeline.main.show')}</span>
-         {(['modern', 'future', 'gap'] as const).map(zone => <button type="button" className="main-chip" key={zone}
-            aria-pressed={open ? zone === 'modern' : !!zones.widths[zone]} disabled={zone === 'gap' ? !open && !zones.widths.modern : open}
-            onClick={() => zone === 'gap' ? toggleSkip() : zones.toggle(zone)}>
-            {t(`timeline.zone.${zone}`)}{zone === 'gap' && ' (⋯)'}</button>)}
-         <button type="button" className="main-chip" aria-pressed={options.arrowLabels} onClick={() => onOptions({ ...options, arrowLabels: !options.arrowLabels })}>
-            {t('timeline.main.arrowLabels')}</button>
-         <button type="button" className="main-chip" aria-pressed={options.yearLine} onClick={() => onOptions({ ...options, yearLine: !options.yearLine })}>
-            {t('timeline.yearLine.label')}</button>
-         <button type="button" className="main-mini" onClick={() => {
-            if (onlyBible) return zones.showAll();
-            zones.onlyBible();
-            if (open) onWindow(null);
-         }}>
-            {t(onlyBible ? 'timeline.zone.showAll' : 'timeline.zone.onlyBible')}</button>
-         {marksNote && <small>{t(marksNote === 'numbered' ? 'timeline.main.zoomNumbered' : 'timeline.main.zoomEnlarged')}</small>}
+      <div className="main-row" role="group" aria-label={t('timeline.years.label')}><span className="eyebrow">{t('timeline.years.label')}</span>
+         {([ 'bible', 'today', 'later' ] as const).map(id => chip(id, t(`timeline.years.${id}`), id === years, () => pickYears(id)))}
+         {!inSheet && <MainZoomBar window={window} onWindow={onWindow} onZoom={onZoom} />}
       </div>
+      <div className="main-row" role="group" aria-label={t('timeline.main.show')}><span className="eyebrow">{t('timeline.main.show')}</span>
+         <label><span>{t('timeline.main.books')}</span> <select value={book ?? ''} onChange={e => onBook(Number(e.target.value) || null)}>
+            <option value="">{t('timeline.main.allBooks', { count: books.length })}</option>
+            {books.map(b => <option key={b.book} value={b.book}>{txt(b.name, locale)}</option>)}
+         </select></label>
+         {SHOWN.map(([ key, label ]) => chip(key, t(label), options[key], () => onOptions({ ...options, [key]: !options[key] })))}
+         {!inSheet && <>
+            <button type="button" className="main-chip main-lanes-toggle" aria-expanded={lanesOpen} aria-controls={lanesId} onClick={() => setLanesOpen(!lanesOpen)}>
+               {t('timeline.main.lanes')}{lanes.size < mainLanes.length && <small>{lanes.size}/{mainLanes.length}</small>}<ChevronDown size={14} aria-hidden="true" /></button>
+            {options.yearLine && <SinkNote sink={yearNote} />}
+         </>}
+      </div>
+      <div id={lanesId} className="main-row" role="group" aria-label={t('timeline.main.lanes')} hidden={!inSheet && !lanesOpen}>
+         <span className="eyebrow">{t('timeline.main.lanes')}</span>{(inSheet || lanesOpen) && laneChips}</div>
    </section>;
 }
 

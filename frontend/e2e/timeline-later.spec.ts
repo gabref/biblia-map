@@ -22,6 +22,7 @@ test.beforeEach(async ({ page }) => {
    await page.route(/\/all\/events\.json(?:\?|$)/, route => route.fulfill({ json: { events: [ ...events.events, ...texts ] } }));
 });
 const open = (page: Page) => page.getByRole('button', { name: /^Open the 1,770 years/ });
+const close = (page: Page) => page.getByRole('button', { name: 'Close the 1,770 years' });
 const mark = (page: Page, id: string) => page.locator(`.main-drawing [data-event="${id}"]`);
 const all = (page: Page) => page.getByRole('button', { name: 'All', exact: true });
 const chartTop = (page: Page) => page.locator('.main-drawing').evaluate(el => Math.round(el.getBoundingClientRect().top));
@@ -32,8 +33,9 @@ const places = (page: Page) => page.locator('.main-drawing [data-event]').evalua
    return [ (el as HTMLElement).dataset.event, [ Math.round(x + width / 2), Math.round(y + height / 2) ].join() ];
 })));
 
-test('the break is closed by default; its button opens the history of the text where the reader is, and “All” closes it', async ({ page }) => {
+test('the break is closed by default; its button opens the history of the text where the reader is, and closes it again', async ({ page }) => {
    await gotoReady(page, '/timeline');
+   await expect(close(page)).toHaveCount(0);
    await expect(mark(page, 'codex')).toHaveCount(0);
    await expect(mark(page, 'columbus')).toHaveCount(0);
    await open(page).evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -44,10 +46,52 @@ test('the break is closed by default; its button opens the history of the text w
    for (const id of [ 'codex', 'found', 'vulgate', 'gutenberg', 'nicaea', 'columbus' ]) await expect(mark(page, id)).toHaveCount(1);
    expect(Math.abs(await chartTop(page) - top)).toBeLessThan(2);
    await expect(page.getByRole('heading', { name: 'The history of the text' })).toBeVisible();
+   // The way back is on the screen, with nothing over it.
+   await close(page).click();
+   await expect(page).toHaveURL(url => !url.searchParams.has('win'));
+   expect(Math.abs(await chartTop(page) - top)).toBeLessThan(2);
+   await expect(mark(page, 'codex')).toHaveCount(0);
+   await expect(open(page)).toBeFocused();
+   await open(page).click();
    await all(page).click();
    await expect(page).toHaveURL(url => !url.searchParams.has('win'));
-   await expect(mark(page, 'codex')).toHaveCount(0);
-   await expect(open(page)).toBeVisible();
+   await expect(close(page)).toHaveCount(0);
+});
+
+for (const [ width, height ] of [ [ 320, 640 ], [ 390, 844 ], [ 900, 800 ], [ 1180, 820 ], [ 1600, 1000 ] ]) for (const lang of [ 'en', 'it' ]) {
+   test(`the way back from the opened years is in view and covers nothing at ${width}×${height}, ${lang}`, async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'the size is set here');
+      await page.unrouteAll();
+      await page.setViewportSize({ width, height });
+      for (const win of [ '100..2050', '-200..600', '-4025..2050', '1850..2050' ]) {
+         await gotoReady(page, `/timeline?lang=${lang}&win=${win}`);
+         const button = page.locator('.main-close-years > button');
+         await button.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
+         expect(await button.evaluate(button => {
+            const own = button.getBoundingClientRect(), chart = button.closest('.main-drawing')!;
+            const shown = (el: Element) => getComputedStyle(el).visibility !== 'hidden' && !!el.getClientRects().length;
+            const under = [ ...chart.querySelectorAll('svg text, [data-chapter], [data-event], .tl-lane-label') ].filter(el => {
+               const { left, right, top, bottom } = el.getBoundingClientRect();
+               return shown(el) && left < own.right - 0.5 && right > own.left + 0.5 && top < own.bottom - 0.5 && bottom > own.top + 0.5;
+            }).map(el => el.textContent);
+            return { under, inView: own.left >= 0 && own.right <= innerWidth, hit: button.contains(document.elementFromPoint(own.x + own.width / 2, own.y + own.height / 2)) };
+         }), win).toEqual({ under: [], inView: true, hit: true });
+      }
+   });
+}
+
+test('Regions has the same way back, over its axis also once the page has scrolled', async ({ page }, testInfo) => {
+   await gotoReady(page, '/timeline/regions?win=100..2050');
+   await expect(close(page)).toBeInViewport({ ratio: 1 });
+   if (!isMobileProject(testInfo)) {
+      await page.unrouteAll();
+      await gotoReady(page, '/timeline/regions?win=100..2050');
+      await page.evaluate(() => scrollTo({ top: 1100, behavior: 'instant' }));
+      await expect(close(page)).toBeInViewport({ ratio: 1 });
+   }
+   await close(page).click();
+   await expect(page).toHaveURL(url => !url.searchParams.has('win'));
+   await expect(close(page)).toHaveCount(0);
 });
 
 test('a picked text moves nothing, lights its way to the find and has its card', async ({ page }, testInfo) => {

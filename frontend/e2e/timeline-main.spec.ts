@@ -57,6 +57,29 @@ test('desktop opens with both ends of the selected timeline curve on screen', as
    }
 });
 
+for (const lang of ['it', 'en']) for (const width of [1000, 1280, 1440, 1920]) test(`the panel over the chart keeps its rows and its height, whatever is pressed or pointed at (${lang}, ${width})`, async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width, height: 900 });
+   await gotoReady(page, '/timeline?lang=' + lang);
+   const panel = page.locator('.main-controls'), chart = page.locator('.main-drawing');
+   const tops = () => chart.evaluate(el => Math.round(el.getBoundingClientRect().top + scrollY));
+   const rows = await panel.locator('.main-row:visible').evaluateAll(rows => rows.map(row => new Set([...row.children]
+      .filter(el => getComputedStyle(el).position !== 'absolute').map(el => Math.round((el.getBoundingClientRect().top + el.getBoundingClientRect().bottom) / 6))).size));
+   expect(rows, `${lang} ${width}`).toEqual([1, 1]);
+   const before = await tops();
+   await chart.hover({ position: { x: 400, y: 200 } });
+   await expect(panel.locator('.main-year-note')).toHaveText(/\d+ (people|person|persone|persona)/);
+   expect(await tops()).toBe(before);
+   // The lanes open under the button, which stays where the finger is.
+   const lanes = panel.locator('.main-lanes-toggle'), at = await lanes.boundingBox();
+   await lanes.click();
+   expect(await lanes.boundingBox()).toEqual(at);
+   await expect(panel.getByRole('group', { name: /^(Corsie|Lanes)$/ }).getByRole('button')).toHaveCount(6);
+   await lanes.click();
+   await page.mouse.move(0, 0);
+   expect(await tops()).toBe(before);
+});
+
 test('the chart has a table alternative', async ({ page }) => {
    await gotoReady(page, '/timeline');
    await page.getByRole('button', { name: 'Show as a table' }).click();
@@ -66,7 +89,6 @@ test('the chart has a table alternative', async ({ page }) => {
 test('positions, pins and releases a year with the keyboard (the year line is on by default)', async ({ page }, testInfo) => {
    await gotoReady(page, '/timeline?win=-1925..-1905');
    const phone = isMobileProject(testInfo);
-   await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
    const slider = page.getByRole('slider', { name: 'Year line' });
    const flag = page.locator('.tl-year-flag');
    const pinned = page.locator('.tl-year-flag', { hasText: 'year pinned' });
@@ -240,8 +262,10 @@ for (const lang of [ 'en', 'it' ]) test(`the chart stays where it is whatever th
          const last = await heading.textContent();
          await page.locator(`[data-main-pinch-marks] > [data-chapter="${id}"]`).dispatchEvent('pointerover', { pointerType: 'mouse', clientX: 100 + i * 10, clientY: 100 });
          await expect(heading).not.toHaveText(last!);
-         // All 4 references of 2 Kings 25 do not fit at every width: the header counts the ones it leaves out.
-         if (i === 0 && !phone) await expect(page.locator('.main-chapter-header')).toContainText(width < 1240 ? '+3' : '+1');
+         // Of the 4 references of 2 Kings 25 the header shows two and counts the others.
+         if (i === 0 && !phone) await expect(page.locator('.main-chapter-header')).toContainText('+2');
+         // Nothing it says is cut by its height.
+         if (!phone) expect(await page.locator('.main-chapter-header').evaluate(el => el.scrollHeight - el.clientHeight), id).toBeLessThanOrEqual(0);
          expect(await top(), `${id} at ${width}px`).toBe(rest);
       }
       if (!phone) continue;
@@ -594,7 +618,7 @@ test('phone: filters live in a sheet with a count, and a tap on a mark opens the
    await gotoReady(page, '/timeline');
    await page.getByRole('button', { name: 'Filters', exact: true }).click();
    const filters = page.getByRole('dialog', { name: 'Filters' });
-   await filters.getByRole('button', { name: 'Future', exact: true }).click();
+   await filters.getByRole('button', { name: 'Bible times only', exact: true }).click();
    await filters.getByRole('button', { name: 'Done' }).click();
    await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 

@@ -605,6 +605,12 @@ describe('the history of the text, once the break is open', () => {
       expect(search().get('win')).toBeNull();
       expect(screen.queryByRole('button', { name: /^Open the 1,770 years/ })).toBeNull();
    });
+   it('names the year of the year line alone: nobody of the Bible is shown there to count', async () => {
+      renderView('/timeline?win=100..2050', override);
+      await screen.findByRole('heading', { name: 'The history of the text' });
+      fireEvent.mouseMove(chart().querySelector('svg')!, { clientX: 350 });
+      expect((await screen.findByText(/^Year line · /)).textContent).toMatch(/^Year line · \d+ C\.E\.$/);
+   });
    it('hides texts and finds together with their switch', async () => {
       renderView('/timeline?win=100..2050', override);
       await screen.findByRole('heading', { name: 'The history of the text' });

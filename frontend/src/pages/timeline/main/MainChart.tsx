@@ -14,7 +14,7 @@ import { buildPeriodSegments, laterSegments } from '../../../timeline/scale/peri
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { sharedEraLabels } from '../../../timeline/scale/eraLabels';
 import { axisFill, labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
-import { ALL_YEARS, boundsFrom, goesLater, includeWindowYear, LATER_YEARS, WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
+import { ALL_YEARS, boundsFrom, goesLater, includeWindowYear, LATER_YEARS, SKIPPED_YEARS, WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
 import { isText, onShortAxis } from '../../../timeline/weight';
 import { ChartScroll, laneLabelStyle, useChartLaneLabel, useChartRoom, useChartScroll, useDrawnWidth, useKeepChartMark } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -27,6 +27,8 @@ import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodS
 import { diamond, TextMark, textShape } from '../../../timeline/ui/TextMark';
 import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout, useYearFlagCaption } from '../../../timeline/ui/YearFlag';
+import { CloseYears } from '../../../timeline/ui/CloseYears';
+import { GapHatch } from '../../../timeline/ui/GapHatch';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { WindowTrack } from '../../../timeline/ui/WindowTrack';
@@ -49,10 +51,8 @@ export interface MainChartProps {
    pins: readonly string[]; focus: string | null; resting?: string; target: Target | null; book?: number | null;
    onHover(chapterId: string | null): void; onPin(chapterId: string): void; onTarget(target: Target | null, tap?: boolean): void;
    /** A new window; `kind` 'zoom' for the zoom buttons, Ctrl + wheel and a pinch, which keep the chapter (final audit I-1). */
-   onWindow(window: MainWindow, kind?: 'pan' | 'zoom'): void; onZone(zone: keyof ZoneWidths, width: number): void;
+   onWindow(window: MainWindow, kind?: 'pan' | 'zoom'): void; onCloseYears(): void; onZone(zone: keyof ZoneWidths, width: number): void;
    onClear?(): void; onYearNote?(note: string): void;
-   /** Zoomed chapter squares: 'enlarged', 'numbered' (enlarged with numbers) or null (the overview size). */
-   onMarksNote?(note: 'enlarged' | 'numbered' | null): void;
    /**
     * Narrow: a tap in the writing lane resolves to the chapter marks within `TAP_RADIUS` screen px of the finger,
     * nearest first. One mark is a pick; several open a list. Without it a tap pins the mark it lands on.
@@ -106,6 +106,11 @@ function modernSpan(store: TimelineStore, scale: TimeScale): { x1: number; x2: n
 function Zigzag({ x, y }: { x: number; y: number }): React.ReactElement {
    return <path d={`M${x} ${y-7}l-2.5 2.33l5 4.67l-5 4.67l2.5 2.33`} fill="none" stroke="var(--line-strong)" />;
 }
+/** The middle of the opened years that are in view, where their way back stands; the start of the chart when none is. */
+function closeAt(window: Range, scale: TimeScale): number {
+   const lo = Math.max(window[0], SKIPPED_YEARS[0]), hi = Math.min(window[1], SKIPPED_YEARS[1]);
+   return lo < hi ? ((scale.x(lo) ?? scale.mainStart) + (scale.x(hi) ?? scale.mainEnd)) / 2 : scale.mainStart;
+}
 /**
  * Era bands, zone bands, the two axes with their ticks and gridlines. The main-zone copy (`fixed` false) moves with a
  * drag; the fixed copy holds the gap, modern and future zones. `names` are placed once for both copies (M-8);
@@ -117,7 +122,7 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, axes, grid, wid
    fixed?: boolean; open: boolean; store: TimelineStore; scale: TimeScale; offsets: LaneOffsets; axes: readonly AxisLayout[]; grid: readonly AxisTick[];
    widths: ZoneWidths; names: readonly BandName[]; hidden: string;
 }): React.ReactElement {
-   const locale = useLocale(), t = useT();
+   const locale = useLocale(), t = useT(), hatch = useId();
    const off = new Set(hidden.split(','));
    const { writingAxis, referredAxis, height } = offsets;
    const now = new Date().getFullYear();
@@ -135,7 +140,9 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, axes, grid, wid
       })}
       {ours && <rect x={ours.x1} y={26} width={ours.x2 - ours.x1} height={height - 34} fill="var(--zone-modern)" />}
       {fixed && ([ ['gap', scale.mainEnd], ['modern', scale.gapEnd], ['future', scale.modernEnd] ] as const).map(([zone, x]) => widths[zone] > 0 &&
-         <rect key={zone} x={x} y={26} width={widths[zone]} height={height - 34} fill={zone === 'gap' ? 'var(--zone-gap)' : 'var(--zone-modern)'} />)}
+         <rect key={zone} x={x} y={26} width={widths[zone]} height={height - 34} fill={zone === 'gap' ? `url(#${hatch})` : 'var(--zone-modern)'} />)}
+      {fixed && widths.gap > 0 && <><GapHatch id={hatch} />
+         <path className="main-gap-edges" d={`M${scale.mainEnd} 26V${height - 8}M${scale.gapEnd} 26V${height - 8}`} stroke="var(--line-strong)" /></>}
       {names.filter(n => n.fixed === fixed && !off.has(n.key)).map(n => <text key={n.key} x={n.x} y={16} textAnchor="middle">{n.label}</text>)}
       {fixed && [1, 2, 3, 4, 5, 6, 7].filter(n => widths.future && (widths.future >= 110 || (widths.future >= 64 ? n % 2 : n === 1 || n === 7)))
          .map(n => <text key={n} x={scale.future(n)} y={35} textAnchor="middle">{n}°</text>)}
@@ -290,7 +297,7 @@ function VisibleStrip({ sink, ...props }: Omit<PeriodStripProps, 'visible'> & { 
 }
 
 export function MainChart(props: MainChartProps): React.ReactElement {
-   const { store, lanes, window, options, pins, target, onYearNote, onMarksNote } = props;
+   const { store, lanes, window, options, pins, target, onYearNote } = props;
    const focus = props.focus ?? '';
    /** The years after the Bible's time have their full length, instead of the break; `later`: they are what the window is about. */
    const open = goesLater(window), later = isLater(window), bounds = boundsFrom(window);
@@ -511,11 +518,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const focused = store.chapters().find(c => c.id === focus);
    const focusProps = focused?.prophecies ?? [];
    const { height, writingAxis, referredAxis } = offsets;
-   const { marks, numbered, enlarged } = useMemo(() => chapterMarks(chapters, scale, zoomed, field), [chapters, scale, zoomed, field]);
+   const { marks } = useMemo(() => chapterMarks(chapters, scale, zoomed, field), [chapters, scale, zoomed, field]);
    const numberFonts = useMemo(() => blockNumberFonts(marks, fine && !touch), [marks, fine, touch]);
-   // 'numbered' only when a square really shows its number: with the 10px floor a 13px block may have none (review n-9).
-   const anyNumber = numbered && [...numberFonts.values()].some(font => font !== null);
-   useEffect(() => { onMarksNote?.(enlarged ? anyNumber ? 'numbered' : 'enlarged' : null); }, [enlarged, anyNumber, onMarksNote]);
    const markById = useMemo(() => new Map(marks.map(m => [m.chapter.id, m])), [marks]);
    const hasRightMarks = useMemo(() => marks.some(m => m.x > scale.mainEnd), [marks, scale.mainEnd]);
    /** Narrow: the selection sheet (or the one chapter); a coarse pointer on a wide screen pins the nearest. */
@@ -1147,6 +1151,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                flushSync(openYears);
                // The button went with the break: the reader goes on from the title of what it opened.
                host.current?.closest('.main-well')?.querySelector<HTMLElement>('.main-chapter-header')?.focus({ preventScroll: true });
+            }} />}
+         {/* Between the names of the eras and those of the books. */}
+         {open && <CloseYears className="main-close-years" style={{ top: (writingAxis > 30 ? narrow ? 32 : 28 : 64) / height * 100 + '%', '--at': closeAt(window, scale) / W * 100 + '%' } as React.CSSProperties}
+            onClose={() => {
+               if (dragged()) return;
+               flushSync(props.onCloseYears);
+               host.current?.querySelector<HTMLElement>('.main-open-years')?.focus({ preventScroll: true });
             }} />}
          <div className="tl-lane-labels">
             {pills.map(({ lane, y, text }) =>

@@ -198,3 +198,12 @@
 @media (width < 900px) and (orientation: landscape) and (max-height: 500px) {
    .regions-axis { top: var(--topbar-h); }
 }
+
+/* The way back from the opened years: over the axis, in the corner above the regions' names, and as sticky as the axis is. */
+.regions-close-years { position: sticky; top: var(--topbar-h); z-index: var(--z-sticky); height: 0; }
+.regions-close-years > button { position: absolute; top: 28px; inset-inline-start: 0; }
+/* A phone has the year and its flag there: the button has a row of its own. */
+@media (width < 900px) {
+   .regions-close-years { position: static; height: auto; padding: 6px var(--space-2) 6px 0; text-align: end; }
+   .regions-close-years > button { position: relative; top: auto; }
+}

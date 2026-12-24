@@ -13,6 +13,7 @@ import { chapterName, entryName } from '../../../timeline/format/entries';
 import { ALL_YEARS, boundsFrom, clampWindow, goesLater, shownWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { onShortAxis } from '../../../timeline/weight';
 import { ChartDetailsLink } from '../../../timeline/ui/ChartCard';
+import { useYearsBefore } from '../../../timeline/ui/CloseYears';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
@@ -23,7 +24,7 @@ import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { ChartLayout } from './ChartLayout';
 import { ChapterHeader, LaterHeader, WhoSpeaksBar } from './ChapterHeader';
 import { MainChart, type ZoomSink } from './MainChart';
-import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, useNoteSink, type MainOptions } from './MainControls';
+import { createNoteSink, defaultOptions, filterCount, MainControls, MainZoomBar, useNoteSink, type MainOptions } from './MainControls';
 import { defaultWidths, isLater, mainLanes, mainScale, markVisible, pinColors, rangeText, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
 
@@ -127,7 +128,6 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
    const [yearNote] = useState(createNoteSink);
    const setYearNote = useNoteSink(yearNote);
-   const [marksNote, setMarksNote] = useState<'enlarged' | 'numbered' | null>(null);
    const zones = useZoneWidths(defaultWidths, { total: 1092, mainMin: 520 });
    const { gap, modern, future } = zones.widths;
    const widths = useMemo(() => ({ gap, modern, future }), [gap, modern, future]);
@@ -203,6 +203,12 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       setKept(kind === 'zoom' && !pins.length && resting && !isLater(window) ? { id: resting.id, win } : null);
       setViewParams({ win, ...(!win && beyond && targetParams(null)) });
    }
+   const yearsBefore = useYearsBefore(window);
+   function onCloseYears() {
+      setHover(null);
+      setKept(null);
+      setViewParams({ win: formatWindow(yearsBefore()), ...(beyond && targetParams(null)) });
+   }
    const onZoom = (factor: number) => zoomSink.zoom ? zoomSink.zoom(factor) : onWindow(zoomWindow(window, factor, undefined, boundsFrom(window)), 'zoom');
    const missing = (targetId && (selected.status === 'notShown' || (selected.status === 'found' && !entry))) ? targetId :
       pinEntry.status === 'notShown' || (legacy && !entry) ? rawPins.at(-1) : null;
@@ -238,16 +244,15 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    </>;
    return <>
       <TimelineFilters count={count}>
-         {narrow && <MainActions {...{ books, book, onBook, options, onOptions }} />}
-         <MainControls {...{ lanes, onLanes: setLanes, options, onOptions, zones, window, onWindow, onZoom, yearNote, marksNote }} inSheet={narrow} />
+         <MainControls {...{ books, book, onBook, lanes, onLanes: setLanes, options, onOptions, zones, window, onWindow, onCloseYears, onZoom, yearNote }} inSheet={narrow} />
       </TimelineFilters>
       {error && <ErrorState title={t('timeline.error.title')} error={error.error} onRetry={error.retry} />}
       {missing && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: missing })}</p>}
       <section className="well main-well">
          {chapter ? <ChapterHeader {...{ store, chapter, prophecies, params }} onPrev={prev} onNext={next} /> : <LaterHeader />}
-         <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={chapter && chapter.id} resting={resting?.id}
+         <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow, onCloseYears }} widths={widths} focus={chapter && chapter.id} resting={resting?.id}
             below={below} regionRef={region} zoomSink={zoomSink}
-            onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
+            onYearNote={setYearNote} onHover={setHover} onZone={zones.set}
             onPin={narrow ? id => pickChapter(id) : togglePin}
             onChapters={narrow ? ids => ids.length === 1 ? pickChapter(ids[0]) : setSheet({ ids, picked: null }) : undefined}
             onTarget={pickTarget}
@@ -279,9 +284,10 @@ export function MainView({ params, datasetId }: TimelineViewProps): React.ReactE
       <p>{t(coarse ? 'timeline.main.hintTouch' : 'timeline.main.hint')}</p>
       <p>{t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.zoom.hint')}</p>
       <p>{t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')}</p>
+      <p>{t('timeline.years.handles')}</p>
    </>;
    return <div className="main-timeline"><ChartLayout narrow={narrow} view="main" title={t('timeline.view.main.title')} description={description}
-      about={about} actions={store && <MainActions {...{ books, options, onOptions }} book={activeBook} onBook={setBook} />}>
+      about={about}>
       <TimelineGate state={state} isEmpty={s => !s.chapters().some(c => c.written)}>
          {s => <MainContent key={s.set} store={s} {...{ params, datasetId, options, onOptions, books }} book={activeBook} onBook={setBook} />}
       </TimelineGate>

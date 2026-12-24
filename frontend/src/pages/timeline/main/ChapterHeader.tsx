@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT, type Locale } from '../../../i18n';
 import { AppLink } from '../../../routing/AppLink';
 import { timelineHref, type RouteParams } from '../../../routing/routes';
@@ -31,29 +30,35 @@ export function ChapterHeader({ store, chapter, prophecies, params, onPrev, onNe
    // Narrow (design 5.8): one compact strip; "is about" and the prophecy chips are in "Chapter in focus" below.
    const narrow = useTimelineNarrow();
    const state = refersState(chapter, store.set, chapter.unverifiedLinks), refs = chapter.refersTo ?? [];
-   // What two lines always hold, with a count of the others: the panel below has them all.
-   const few = useMediaQuery('(width < 1240px)') ? 1 : 3;
    const review = <ReviewMark review={chapter.review} />;
-   const written = <span className="main-chapter-written">{chapter.written ? compactDates(chapter, store, locale, t, narrow ? refs : [])
-      : t('timeline.main.dateNotVerified')} {narrow ? review : <ChartDetailsLink panelId="main-chapter-details" />}</span>;
-   return <header className="main-chapter-header" data-compact={narrow || undefined}>
-      <div className="main-chapter-heading"><span className={narrow ? 'visually-hidden' : 'eyebrow'}>{t('timeline.main.selectedChapter')}</span>
-         <strong>{chapterName(chapter.id, store, locale)}</strong> {narrow ? written : review}</div>
-      {narrow && <div className="main-chapter-steps">
+   if (narrow) return <header className="main-chapter-header" data-compact="">
+      <div className="main-chapter-heading"><span className="visually-hidden">{t('timeline.main.selectedChapter')}</span>
+         <strong>{chapterName(chapter.id, store, locale)}</strong> <span className="main-chapter-written">
+            {chapter.written ? compactDates(chapter, store, locale, t) : t('timeline.main.dateNotVerified')} {review}</span></div>
+      <div className="main-chapter-steps">
          <button type="button" className="main-mini" aria-label={t('timeline.main.prevChapter')} disabled={!onPrev} onClick={onPrev}>‹</button>
          <button type="button" className="main-mini" aria-label={t('timeline.main.nextChapter')} disabled={!onNext} onClick={onNext}>›</button>
-      </div>}
-      {!narrow && written}
-      {!narrow && refs.slice(0, few).map((r, i) => {
-         const ref = referenceText(r, store, locale);
-         // A target with no name ("Period") shows only its dates (design n-4).
-         return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.named && <>{ref.name} </>}<small>{ref.date}</small></span>;
-      })}
-      {!narrow && refs.length > few && <span className="main-reference">+{refs.length - few}</span>}
-      {!narrow && state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
-         : state === 'notVerified' ? 'timeline.confidence.unverified' : 'timeline.main.notResearched')}</span>}
-      {!narrow && prophecies.map(p => <AppLink key={p.id} className="main-reference main-gold" href={timelineHref('prophecies', params, [['sel', p.id]])}>
-         ◇ {t('timeline.main.prophecyChip')} · {txt(p.title, locale)} · {t('timeline.main.fulfilmentsCount', { count: p.fulfilments.length })}</AppLink>)}
+      </div>
+   </header>;
+   /** Three lines always fit; with more, the third counts the others: the panel below has them all. */
+   const lines = <T,>(items: readonly T[], line: (item: T, i: number) => React.ReactNode) => <>
+      {items.slice(0, items.length > 3 ? 2 : 3).map(line)}{items.length > 3 && <span>+{items.length - 2}</span>}</>;
+   return <header className="main-chapter-header">
+      <div className="main-chapter-heading"><span className="eyebrow">{t('timeline.main.selectedChapter')}</span>
+         <strong>{chapterName(chapter.id, store, locale)}</strong> {review}</div>
+      <div className="main-fact"><b>{t('timeline.entry.written')}</b>
+         <span>{chapter.written ? rangeText(chapter.written, locale) : t('timeline.main.dateNotVerified')}</span><ChartDetailsLink panelId="main-chapter-details" /></div>
+      <div className="main-fact"><b>{t('timeline.main.refersTo')}</b>
+         {state !== 'items' ? <span>{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
+            : state === 'notVerified' ? 'timeline.confidence.unverified' : 'timeline.main.notResearched')}</span>
+            : lines(refs, (r, i) => {
+               const ref = referenceText(r, store, locale);
+               // A target with no name ("Period") shows only its dates (design n-4).
+               return <span key={i} className="main-fact-line" title={ref.named ? ref.name : undefined}>{ref.named && <span>{ref.name}</span>} <small>{ref.date}{r.mode && ' · ' + ref.mode}</small></span>;
+            })}</div>
+      {prophecies.length > 0 && <div className="main-fact"><b>{t('timeline.main.lane.prophecies')}</b>
+         {lines(prophecies, p => <AppLink key={p.id} className="main-fact-line" title={txt(p.title, locale)} href={timelineHref('prophecies', params, [['sel', p.id]])}>
+            <span>{txt(p.title, locale)}</span> <small>{t('timeline.main.fulfilmentsCount', { count: p.fulfilments.length })}</small></AppLink>)}</div>}
    </header>;
 }
 /** In place of the chapter while the years after the Bible's time have the chart: they have none. */

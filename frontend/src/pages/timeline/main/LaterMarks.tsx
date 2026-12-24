@@ -44,7 +44,7 @@ export function FoundCurves({ store, scale, texts, writingAxis, referredAxis, se
 /** The break of the axis opens the years it skips. On the drawing, not in it: that is an image to a screen reader. `x`, `y`: 0–1. */
 export function OpenYearsButton({ x, y, onOpen }: { x: number; y: number; onOpen(): void }): React.ReactElement {
    const t = useT(), label = t('timeline.main.later.open');
-   return <button type="button" className="main-open-years" style={{ left: x * 100 + '%', top: y * 100 + '%' }} title={label} aria-label={label} onClick={onOpen}>
+   return <button type="button" className="tl-years-button main-open-years" style={{ left: x * 100 + '%', top: y * 100 + '%' }} title={label} aria-label={label} onClick={onOpen}>
       <UnfoldHorizontal size={13} aria-hidden="true" />{t('timeline.main.later.openShort')}</button>;
 }
 

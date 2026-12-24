@@ -1,5 +1,5 @@
 import { Minus, Plus, RotateCcw } from 'lucide-react';
-import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { IconButton } from '../../../components/ui/Button';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { bookName, translate, useLocale, useT, type Locale } from '../../../i18n';
@@ -12,6 +12,7 @@ import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { batchedMarkAnchor, ChartCard, markAnchor, useChartCard, useChartPointer } from '../../../timeline/ui/ChartCard';
+import { GapHatch } from '../../../timeline/ui/GapHatch';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
@@ -30,8 +31,8 @@ export type Label = typeof LABELS[number];
 type Hit = Chapter | Person;
 
 const zones = [
-   { start: 0, end: 1 }, { start: 1, end: 1.03, band: '--zone-gap', dash: '2 4', later: true },
-   { start: 1.03, end: 1.11, band: '--zone-modern', later: true }, { start: 1.11, end: 1.17, band: '--zone-gap', dash: '1 4' },
+   { start: 0, end: 1 }, { start: 1, end: 1.03, band: 'gap', dash: '2 4', later: true },
+   { start: 1.03, end: 1.11, band: 'var(--zone-modern)', later: true }, { start: 1.11, end: 1.17, band: 'var(--viz-grid)', dash: '1 4' },
 ].map(z => ({ ...z, guide: spiralArc(z.start, z.end), path: z.band && spiralArc(z.start, z.end, 4) }));
 
 // Use the very same polyline as the drawing. A narrow box can touch a segment even when its endpoints miss it.
@@ -359,18 +360,20 @@ export function SpiralChart({ store, params, layout, labels, eraId, chapter, sum
    const actions = useCommittedRef({ hover, selectPerson, hit, isTouchClick });
    const eraNodes = useRef(new Map<string, SVGElement>());
    const personNodes = useRef(new Map<string, SVGGElement>());
+   const hatch = useId();
    const eraLayer = useMemo(() => {
       const pickable = (id: string) => ({ 'data-era': id,
          ref: (el: SVGElement | null) => { if (el) eraNodes.current.set(id, el); else eraNodes.current.delete(id); } });
       const band = (z: typeof zones[number]) => z.path && <path key={z.start} d={z.path} fill="none" strokeWidth={44}
-         stroke={`var(--spiral-era-stroke, var(${z.band}))`} strokeOpacity="var(--spiral-era-opacity, 1)" />;
+         stroke={`var(--spiral-era-stroke, ${z.band === 'gap' ? `url(#${hatch})` : z.band})`} strokeOpacity="var(--spiral-era-opacity, 1)" />;
       return <g>
+      <GapHatch id={hatch} />
       <g {...layout.later.length ? pickable(LATER_ERA) : undefined}>{zones.filter(z => z.later).map(band)}</g>
       {zones.filter(z => !z.later).map(band)}
       {layout.eras.map((e, i) => <path key={e.event.id} {...pickable(e.event.id)} d={bands[i]} fill="none" strokeWidth={84}
          stroke="var(--spiral-era-stroke, var(--ink-3))" strokeOpacity={`var(--spiral-era-opacity, ${i % 2 ? 0.11 : 0.05})`} />)}
       <g fill="none" stroke="var(--ink-3)" pointerEvents="none">{zones.map(z => <path key={z.start} d={z.guide} strokeDasharray={z.dash} />)}</g>
-   </g>; }, [layout, bands]);
+   </g>; }, [layout, bands, hatch]);
    const peopleLayer = useMemo(() => labels.has('people') && <g>{layout.arcs.map(({ person, d, edges }) =>
       <g key={person.id} data-person={person.id} data-pinned={false} fill="none" stroke="var(--spiral-person-stroke, var(--ink-2))"
          ref={el => { if (el) personNodes.current.set(person.id, el); else personNodes.current.delete(person.id); }}

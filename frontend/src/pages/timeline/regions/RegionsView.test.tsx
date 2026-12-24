@@ -55,6 +55,17 @@ function renderView(query = '', fail?: string[], override?: Record<string, unkno
    return requests;
 }
 
+it('closes the years after the Bible on the chart itself, back to the period before them (owner 2026-12-24)', async () => {
+   renderView('?win=-700..-500');
+   const close = () => screen.queryByRole('button', { name: 'Close the 1,770 years' });
+   const segment = await screen.findByRole('button', { name: /^1500–1700/ });
+   expect(close()).toBeNull();
+   await waitFor(() => { fireEvent.click(segment); expect(close()).not.toBeNull(); });
+   fireEvent.click(close()!);
+   expect(new URLSearchParams(window.location.search).get('win')).toBe('-700..-500');
+   await waitFor(() => expect(close()).toBeNull());
+});
+
 it('moves the year with the ten-year buttons and writes it to the URL', async () => {
    renderView('?year=-600');
    fireEvent.click(await screen.findByRole('button', { name: 'Back 10 years' }));

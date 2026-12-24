@@ -231,19 +231,19 @@ it('retries a failed minor file on the same zoomed page', async () => {
    expect(await screen.findByText('Jehoiachin released')).toBeVisible();
    expect(requests.filter(path => path === 'all/events-minor.json')).toHaveLength(2);
 });
-it('keeps one reset in the period strip and the three hints in About', async () => {
+it('keeps one reset in the period strip and the hints in About', async () => {
    renderView('/timeline?win=-640..-600');
    await screen.findByRole('img', { name: /written/ });
    const reset = screen.getByRole('button', { name: 'All' });
    expect(reset.closest('.tl-period')).not.toBeNull();
    expect(screen.getByText(/Each chapter’s writing date/, { selector: '.page-description' })).toBeVisible();
    expect(document.querySelector('.main-controls > small')).toBeNull();
-   const hints = [ /^Click an event, a person/, /Ctrl \+ wheel/, /^Move over the chart/ ];
+   const hints = [ /^Click an event, a person/, /Ctrl \+ wheel/, /^Move over the chart/, /^The grips at the edges/ ];
    for (const hint of hints) expect(screen.queryByText(hint)).toBeNull();
    const about = screen.getByRole('button', { name: 'About this view' });
    fireEvent.click(about);
    const help = document.getElementById(about.getAttribute('aria-controls')!)!;
-   expect(help.querySelectorAll('p')).toHaveLength(3);
+   expect(help.querySelectorAll('p')).toHaveLength(4);
    for (const hint of hints) expect(within(help).getByText(hint)).toBeVisible();
    fireEvent.click(about);
    expect(help).not.toBeVisible();
@@ -251,13 +251,15 @@ it('keeps one reset in the period strip and the three hints in About', async () 
    await waitFor(() => expect(location.search).toBe(''));
 });
 
-it('keeps filters closed on entry and loads only first files before idle', async () => {
+it('keeps the lanes closed on entry and loads only first files before idle', async () => {
    const { requests } = renderView('/timeline');
    await screen.findByRole('img', { name: /written/ });
    expect(requests.slice().sort()).toEqual(['manifest.json', 'all/core.json', 'all/chapters.json', 'all/events.json', 'all/people.json', 'all/prophecies.json'].sort());
-   expect(screen.getByRole('button', { name: /^Filters/ })).toHaveAttribute('aria-expanded', 'false');
-   fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+   expect(screen.getByRole('button', { name: 'Lanes' })).toHaveAttribute('aria-expanded', 'false');
+   fireEvent.click(screen.getByRole('button', { name: 'Lanes' }));
    fireEvent.click(screen.getByRole('button', { name: 'Writing' }));
+   // Closed again, the row still says that one is off.
+   expect(screen.getByRole('button', { name: /^Lanes/ })).toHaveTextContent('5/6');
    expect(document.querySelector('[data-chapter]')).toBeNull();
 });
 
@@ -405,13 +407,8 @@ it('on a touch screen the year line is on and set to the selected chapter until 
    await screen.findByRole('img', { name: /written/ });
    expect(screen.getByRole('button', { name: 'Year line' })).toHaveAttribute('aria-pressed', 'true');
    expect(document.querySelector('.tl-year-flag')).toHaveTextContent('625 B.C.E.');
-   expect(await screen.findByText(/^Year line · 625 B\.C\.E\./)).toBeInTheDocument();
+   expect(await screen.findByText(/^625 B\.C\.E\.: \d+ (person|people) alive$/)).toBeInTheDocument();
    expect(screen.getByRole('slider', { name: 'Year line' })).toBeEnabled();
-});
-
-it('says under “Show” when the zoom enlarges the chapter squares', async () => {
-   renderView('/timeline?win=-640..-600');
-   expect(await screen.findByText('Zoom: chapter squares enlarged, with the chapter number.')).toBeInTheDocument();
 });
 
 it('renders one pin chip when an alias and a canonical ID name the same chapter', async () => {
@@ -425,7 +422,7 @@ it('renders one pin chip when an alias and a canonical ID name the same chapter'
 it('prints only the dates of a reference with no name in the header chip and the panel (design n-4)', async () => {
    const { container } = await act(async () => renderView('/timeline?pin=matthew-24'));
    await waitFor(() => expect(container.querySelector('.main-chapter-header')).toHaveTextContent('Matthew 24'));
-   const chips = [...container.querySelectorAll('.main-chapter-header .main-reference')].map(el => el.textContent ?? '');
+   const chips = [...container.querySelectorAll('.main-chapter-header .main-fact-line')].map(el => el.textContent ?? '');
    expect(chips.some(text => /2 B\.C\.E\.–70 C\.E\./.test(text))).toBe(true);
    expect(chips.join(' ')).not.toMatch(/Period/);
    // The panel under the chart too.
@@ -585,25 +582,45 @@ describe('the history of the text, once the break is open', () => {
       await screen.findByRole('heading', { name: 'The history of the text' });
       expect([ ...legend()!.querySelectorAll('span') ].map(el => el.textContent)).toEqual([ 'Manuscript', 'Find' ]);
    });
-   it('opens and closes with the chip of the break too, and “Bible times only” closes it', async () => {
+   const years = (name: string) => within(screen.getByRole('group', { name: 'Years' })).getByRole('button', { name });
+   const pressed = () => within(screen.getByRole('group', { name: 'Years' })).getAllByRole('button', { pressed: true }).map(b => b.textContent);
+   it('says which years are shown, one choice of three, none of them ever switched off', async () => {
       renderView('/timeline', override);
-      const chip = (name: RegExp | string) => screen.getByRole('button', { name });
       await screen.findByRole('img', { name: /written/ });
-      expect(chip(/^Gap of 1,770 years/)).toHaveAttribute('aria-pressed', 'true');
-      fireEvent.click(chip(/^Gap of 1,770 years/));
+      expect(pressed()).toEqual([ 'Bible, today and future' ]);
+      fireEvent.click(years('Also the 1,770 years between'));
       expect(search().get('win')).toBe('100..2050');
       // The view answers to the address from just after it is first drawn.
-      await waitFor(() => expect(chip(/^Gap of 1,770 years/)).toHaveAttribute('aria-pressed', 'false'));
-      // The modern era is on the axis, the future is not.
-      expect([ 'Modern era', 'Future' ].map(name => screen.getAllByRole('button', { name }).find(b => b.classList.contains('main-chip')))
-         .map(b => [ b!.getAttribute('aria-pressed'), (b as HTMLButtonElement).disabled ])).toEqual([ [ 'true', true ], [ 'false', true ] ]);
-      fireEvent.click(chip(/^Gap of 1,770 years/));
+      await waitFor(() => expect(pressed()).toEqual([ 'Also the 1,770 years between' ]));
+      for (const name of [ 'Bible times only', 'Bible, today and future' ]) expect(years(name)).toBeEnabled();
+      fireEvent.click(years('Bible, today and future'));
       expect(search().get('win')).toBeNull();
-      expect(chip(/^Gap of 1,770 years/)).toHaveAttribute('aria-pressed', 'true');
-      fireEvent.click(chip(/^Gap of 1,770 years/));
-      fireEvent.click(chip('Bible times only'));
+      expect(pressed()).toEqual([ 'Bible, today and future' ]);
+      fireEvent.click(years('Also the 1,770 years between'));
+      fireEvent.click(years('Bible times only'));
       expect(search().get('win')).toBeNull();
+      expect(pressed()).toEqual([ 'Bible times only' ]);
       expect(screen.queryByRole('button', { name: /^Open the 1,770 years/ })).toBeNull();
+      fireEvent.click(years('Bible, today and future'));
+      expect(screen.getByRole('button', { name: /^Open the 1,770 years/ })).toBeVisible();
+   });
+   it('closes on the chart itself, where the reader was before opening it (owner 2026-12-24)', async () => {
+      renderView('/timeline?win=-700..-400', override);
+      await screen.findByRole('img', { name: /written/ });
+      expect(screen.queryByRole('button', { name: 'Close the 1,770 years' })).toBeNull();
+      await waitFor(() => { fireEvent.click(years('Also the 1,770 years between')); expect(screen.getByRole('button', { name: 'Close the 1,770 years' })).toBeVisible(); });
+      // Whatever the reader looks at meanwhile.
+      fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+      expect(search().get('win')).not.toBe('100..2050');
+      fireEvent.click(screen.getByRole('button', { name: 'Close the 1,770 years' }));
+      expect(search().get('win')).toBe('-700..-400');
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Open the 1,770 years/ }));
+   });
+   it.each([ '100..2050', '-200..600', '1900..2050' ])('has its way back for every period that goes on after the Bible (%s), also from a link', async win => {
+      renderView('/timeline?win=' + win + '&sel=codex', override);
+      fireEvent.click(await screen.findByRole('button', { name: 'Close the 1,770 years' }));
+      // What the closed break hides is let go with it.
+      await waitFor(() => expect(location.search).toBe(''));
    });
    it('names the year of the year line alone: nobody of the Bible is shown there to count', async () => {
       renderView('/timeline?win=100..2050', override);
@@ -614,7 +631,7 @@ describe('the history of the text, once the break is open', () => {
    it('hides texts and finds together with their switch', async () => {
       renderView('/timeline?win=100..2050', override);
       await screen.findByRole('heading', { name: 'The history of the text' });
-      fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+      fireEvent.click(screen.getByRole('button', { name: 'Lanes' }));
       fireEvent.click(screen.getByRole('button', { name: 'Texts and finds' }));
       expect(chart().querySelector('[data-event="codex"], [data-event="found"]')).toBeNull();
    });

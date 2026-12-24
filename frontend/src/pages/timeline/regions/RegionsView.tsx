@@ -13,11 +13,12 @@ import { txt } from '../../../timeline/format/text';
 import { buildPeriodSegments, laterSegments, type PeriodSegment } from '../../../timeline/scale/periods';
 import { TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
-import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
+import { clampWindow, goesLater, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, drawnWidth, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartCard, useChartCard, type CardAnchor } from '../../../timeline/ui/ChartCard';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { useLiveWindow, type LiveWindow } from '../../../timeline/ui/liveWindow';
+import { CloseYears, useYearsBefore } from '../../../timeline/ui/CloseYears';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet } from '../../../timeline/ui/SelectionSheet';
 import { TimelineFilters, useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
@@ -560,6 +561,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       const nextYear = current < lo || current > hi ? Math.round((lo + hi) / 2) : current;
       setViewParams({ win: formatWindow(next), ...(nextYear !== routeYear && { year: String(nextYear) }) });
    }
+   const yearsBefore = useYearsBefore(win);
    const [ zoomSink ] = useState<DrawingProps['zoomSink']>(() => ({ zoom: null }));
    /** Ctrl + wheel zooms around the pointer (`at`); the zoom buttons around what is on screen (final audit I-1). */
    function zoom(factor: number, at?: number) {
@@ -621,6 +623,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       <section className="regions-well" aria-label={t('timeline.regions.title')}>
          <div ref={well}>
             <RegionsStrip visible={visible} segments={segments} window={win} liveWindow={liveWindow} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
+            {goesLater(win) && <CloseYears className="regions-close-years" onClose={() => changeWindow(yearsBefore())} />}
             <RegionsDrawing window={win} liveWindow={liveWindow} scale={committedScale} onVisible={range => visible.current?.(range)}
                {...{ chart, bounds, makeScale, layoutPreview, families, selected, lanes, store, revealId: id, span, narrow: scroll, pageNarrow: narrow, touch, chartWidth, viewWidth, year,
                   pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, notable, years, axisDrawing, zoomSink }} />

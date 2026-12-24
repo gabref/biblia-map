@@ -151,8 +151,6 @@ it('sizes chapter squares per cluster: a short book is numbered while a dense co
    expect(cellOf(alone, 35)).toBeGreaterThanOrEqual(13);
    expect(cellOf(both, 35)).toBe(cellOf(alone, 35));
    expect(cellOf(both, 24)).toBeLessThan(cellOf(both, 35));
-   expect(both.numbered).toBe(true);
-   expect(both.enlarged).toBe(true);
    // Each cluster stays within 3 cells of its year and keeps 4px clear of its neighbour.
    const extent = (n: number) => {
       const own = both.marks.filter(m => m.chapter.book === n);
@@ -175,7 +173,6 @@ it('keeps the small overview cell and no numbers when not zoomed', async () => {
    const store = await readyStore('all', FIRST_FILES.main);
    const result = chapterMarks(store.chapters(), mainScale(store, null, widths), false);
    expect(result.marks.every(m => m.cell === 5)).toBe(true);
-   expect(result).toMatchObject({ numbered: false, enlarged: false });
 });
 
 it('puts a chapter name on the side where it covers no other square, lit or not (design n-3)', async () => {

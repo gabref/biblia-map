@@ -3,7 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useFormat, useLocale, useT } from '../../../i18n';
 import type { Axis, Group, Person, TimelineEvent, When } from '../../../timeline/contract';
-import { knownBounds } from '../../../timeline/format/bounds';
+import { eraSpans, knownBounds } from '../../../timeline/format/bounds';
 import { formatRange, formatYear, whenBounds } from '../../../timeline/format/dates';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
@@ -30,8 +30,7 @@ const TICK_MIN_PX = 40;
 /** The desktop bar's width: playback runs at its pace on every screen. */
 const REFERENCE_W = 900;
 function barScale(axis: Axis, eras: TimelineEvent[], width: number) {
-   return createTimeScale({ axis, x0: 16, width: width - 32, widths: { gap: 0, modern: 0, future: 0 }, window: null,
-      eras: eras.flatMap(e => knownBounds(e.when) ?? []) });
+   return createTimeScale({ axis, x0: 16, width: width - 32, widths: { gap: 0, modern: 0, future: 0 }, window: null, eras: eraSpans(eras) });
 }
 export function boundYear(year: number): number {
    return Math.max(MAIN_BOUNDS[0], Math.min(MAIN_BOUNDS[1], Math.round(year)));

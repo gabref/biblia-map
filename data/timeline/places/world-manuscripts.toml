@@ -1,5 +1,8 @@
 # Places for the history of the texts (batch manuscripts).
 
+[defaults]
+scope = "world"
+
 [[places]]
 id = "oxyrhynchus"
 name = { en = "Oxyrhynchus", it = "Ossirinco" }

@@ -1,5 +1,8 @@
 # Places for the inscriptions batch of the history of the texts.
 
+[defaults]
+scope = "world"
+
 [[places]]
 id = "dibon"
 name = { en = "Dibon", it = "Dibon" }

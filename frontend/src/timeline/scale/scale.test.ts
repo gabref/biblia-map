@@ -75,6 +75,10 @@ it('opens on the Bible’s time where the strip has no room for the later centur
    const narrow = px(early.length * 90);
    expect(narrow[early.length - 1][1]).toBeCloseTo(early.length * 90, 5);
    for (const [ a, b ] of narrow) expect(b - a).toBeGreaterThanOrEqual(85.9);
+   // On a small laptop they go a little narrower, so that the first century stays on screen.
+   const laptop = px(early.length * 79);
+   expect(laptop[early.length - 1][1]).toBeCloseTo(early.length * 79, 5);
+   expect(px(early.length * 77)[early.length - 1][1]).toBeGreaterThan(early.length * 85.9);
    // With room for every one of them, nothing goes past it.
    expect(px(all.length * 90).at(-1)![1]).toBeCloseTo(all.length * 90, 5);
 });

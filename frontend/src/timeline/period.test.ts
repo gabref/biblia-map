@@ -124,7 +124,7 @@ describe('a view with a year of its own', () => {
       expect(follow('/timeline')).toBe('/timeline?win=-1100..-900');
       // The years it skips are picked like one.
       at('/timeline/spiral?win=-1100..-900&era=later');
-      expect(follow('/timeline')).toBe('/timeline?win=100..1870');
+      expect(follow('/timeline')).toBe('/timeline?win=100..2050');
    });
 });
 

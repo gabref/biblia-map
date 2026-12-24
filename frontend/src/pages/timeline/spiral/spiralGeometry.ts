@@ -6,7 +6,7 @@ import { countYears, edgeKnown, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
-import { SKIPPED_YEARS } from '../../../timeline/scale/windows';
+import { LATER_YEARS } from '../../../timeline/scale/windows';
 import { elsewhere, onShortAxis } from '../../../timeline/weight';
 import type { Locale } from '../../../i18n';
 
@@ -174,7 +174,7 @@ export function layoutSpiral(store: TimelineStore) {
       return year === null ? [] : [{ event, year }];
    }).sort((a, b) => a.year - b.year);
    // The rest of the world is in the era's list (`dated`). On the spine, only what everyone knows.
-   const dated = all.filter(({ event }) => onShortAxis(event)), later = all.filter(e => !dated.includes(e) && e.year < SKIPPED_YEARS[1]);
+   const dated = all.filter(({ event }) => onShortAxis(event)), later = all.filter(e => e.year > LATER_YEARS[0]);
    const events = dated.filter(({ event }) => !elsewhere(event) || event.importance === 'major').map(e => ({ ...e, point: spiralPoint(time(e.year)) }));
 
    const people = store.people().filter(p => p.importance !== 'minor').flatMap(person => {
@@ -209,7 +209,7 @@ export function layoutSpiral(store: TimelineStore) {
    // Busy years (countYears): many chapters written or events, labelled before round years on the spine.
    const notable = notableFromCounts(countYears([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
    return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, dated,
-      /** What the break stands for: how the Bible's text came down to us, and the history of the world. */
+      /** After the Bible's time: how its text came down to us, and the history of the world. The spine has room for little of it. */
       later, people, arcs, notable };
 }
 

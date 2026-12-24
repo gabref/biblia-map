@@ -1029,6 +1029,7 @@ export const en = {
    'timeline.main.pill.world': 'World history',
    'timeline.main.pill.fulfilments': 'Fulfilments',
    'timeline.main.arrowLabels': 'Labels on the arrows',
+   'timeline.main.yearLineOnly': 'Year line · {year}.',
    'timeline.main.yearLineNote': 'Year line · {year}: {count, plural, one {# person alive} other {# people alive}} among those shown.',
    'timeline.main.yearCount': '{count} of {total} alive',
    'timeline.main.pinYear': 'Pin year',

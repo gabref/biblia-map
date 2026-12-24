@@ -40,14 +40,17 @@ export function laterSegments(axis: Axis, locale: Locale): PeriodSegment[] {
       });
    });
 }
+/** What a segment takes at least, and what it can do with when that keeps the Bible's time whole on a small laptop. */
+const SEGMENT_PX = 86, TIGHT_PX = 78;
 /** The strip shows every segment when they fit, else the Bible's time when that fits: the later centuries go on past its edge. */
-export function layoutSegments(segments: readonly PeriodSegment[], boxWidth: number, minPx = 86) {
+export function layoutSegments(segments: readonly PeriodSegment[], boxWidth: number) {
    const early = segments.filter(s => s.lo < MAIN_BOUNDS[1]).length;
-   const fitting = [ segments.length, early ].find(count => count * minPx <= boxWidth) ?? 0;
+   const fitting = segments.length * SEGMENT_PX <= boxWidth ? segments.length : early * TIGHT_PX <= boxWidth ? early : 0;
+   const least = fitting ? Math.min(SEGMENT_PX, boxWidth / fitting) : SEGMENT_PX;
    const weights = segments.map(s => Math.max(3 + Math.max(0, s.hi - s.lo) ** 0.3, 7.4, s.label.length * 0.75));
    const rest = weights.slice(fitting), min = Math.min(...rest), max = Math.max(...rest);
    const sum = weights.slice(0, fitting).reduce((s, w) => s + w, 0);
-   const widths = weights.map((w, i) => minPx + (i < fitting ? (boxWidth - fitting * minPx) * w / sum : 34 * (w - min) / (max - min || 1)));
+   const widths = weights.map((w, i) => i < fitting ? least + (boxWidth - fitting * least) * w / sum : SEGMENT_PX + 34 * (w - min) / (max - min || 1));
    const track = widths.reduce((s, w) => s + w, 0);
    let used = 0;
    const spans = widths.map(w => {

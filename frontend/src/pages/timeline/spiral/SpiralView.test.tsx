@@ -51,10 +51,11 @@ it('opens on the era with most of the period kept from another view, and keeps t
    renderView('?win=1200..1500');
    expect(await screen.findByRole('button', { name: /^First century/, pressed: true })).toBeVisible();
    const line = screen.getByText(/^The chosen period, 1200–1500 C.E.,/);
-   expect(line).toHaveTextContent(/See it in Regions and people$/);
-   // Its link keeps to the period it names once an era is picked.
+   expect(line).toHaveTextContent(/See it in Regions and people · Written → refers to$/);
+   // Its links keep to the period it names once an era is picked.
    fireEvent.click(screen.getByRole('button', { name: /^Exile/ }));
-   expect(within(line).getByRole('link', { hidden: true })).toHaveAttribute('href', '/timeline/regions?win=1200..1500');
+   expect(within(line).getAllByRole('link', { hidden: true }).map(link => link.getAttribute('href')))
+      .toEqual([ '/timeline/regions?win=1200..1500', '/timeline?win=1200..1500' ]);
 });
 
 it('names the highlighted chapter and counts chapters written in each era', async () => {
@@ -647,17 +648,18 @@ it('lists the rest of the world apart in the era, what the Bible tells of it wit
    expect(own).not.toHaveTextContent('Confucius');
 });
 
-describe('the years the spiral skips', () => {
+describe('the years after the Bible’s time', () => {
    const base = { ...events.events.find(e => e.id === 'fall-of-babylon')!, refs: [], importance: 'normal' as const };
    const later = [ { ...base, id: 'codex', title: { en: 'Codex Sinaiticus' }, when: year(330), textKind: 'manuscript' },
       { ...base, id: 'found', title: { en: 'Found at Sinai' }, when: year(1844), textKind: 'find', finds: [ 'codex' ] },
-      { ...base, id: 'printing', title: { en: 'Printing with movable type' }, when: year(1455) } ];
+      { ...base, id: 'printing', title: { en: 'Printing with movable type' }, when: year(1455) },
+      { ...base, id: 'scrolls', title: { en: 'Scrolls found' }, when: year(1947), textKind: 'find' } ];
    const override = { 'all/events.json': { events: [ ...events.events, ...later ] } };
    const row = () => screen.findByRole('button', { name: /^After the Bible/ });
 
    it('are picked like an era, in the list and on the drawing, with their texts and the history of the world', async () => {
       renderView('', override);
-      expect(await row()).toHaveTextContent('100–1870 C.E.1 text, 1 find, 1 event of world history');
+      expect(await row()).toHaveTextContent('from 100 C.E.1 text, 2 finds, 1 event of world history');
       expect(await row()).toHaveAttribute('aria-pressed', 'false');
       fireEvent.click(document.querySelector('[data-era="later"]')!);
       expect(window.location.search).toBe('?era=later');
@@ -665,18 +667,22 @@ describe('the years the spiral skips', () => {
       expect(screen.queryByText('Not shown in this view.')).toBeNull();
       const panel = (await screen.findByRole('heading', { name: 'After the Bible' })).closest('section')!;
       const listed = (name: string) => [ ...within(panel).getByRole('heading', { name }).nextElementSibling!.querySelectorAll('li') ].map(li => li.textContent);
-      expect(listed('The history of the text')).toEqual([ expect.stringContaining('Codex Sinaiticus'), expect.stringContaining('Found at Sinai') ]);
+      expect(listed('The history of the text')).toEqual([ expect.stringContaining('Codex Sinaiticus'), expect.stringContaining('Found at Sinai'), expect.stringContaining('Scrolls found') ]);
       expect(listed('World history')).toEqual([ expect.stringContaining('Printing with movable type') ]);
       expect(within(panel).queryByRole('heading', { name: 'Who was alive' })).toBeNull();
-      expect(within(panel).getByRole('link', { name: 'Open in Written → refers to' })).toHaveAttribute('href', '/timeline?win=100..1870');
+      expect(within(panel).getByRole('link', { name: 'Open in Written → refers to' })).toHaveAttribute('href', '/timeline?win=100..2050');
       // Another era: they are left as any era is.
       fireEvent.click(screen.getByRole('button', { name: /^Exile/ }));
       expect(await row()).toHaveAttribute('aria-pressed', 'false');
    });
    it('are picked for a period of theirs kept from another view, an era for any other', async () => {
-      renderView('?win=1200..1500', override);
-      expect(await row()).toHaveAttribute('aria-pressed', 'true');
-      cleanup();
+      for (const win of [ '1200..1500', '100..1870', '1900..2000' ]) {
+         renderView('?win=' + win, override);
+         expect(await row()).toHaveAttribute('aria-pressed', 'true');
+         // They are what is shown: there is nothing to look for elsewhere.
+         expect(screen.queryByText(/^The chosen period/)).toBeNull();
+         cleanup();
+      }
       renderView('?win=0..150', override);
       expect(await row()).toHaveAttribute('aria-pressed', 'false');
       expect(screen.getByRole('button', { name: /^First century/, pressed: true })).toBeVisible();

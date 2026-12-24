@@ -7,8 +7,10 @@ export const LAST_YEAR = 2050;
 export const WINDOW_BOUNDS = [ -4025, 104 ] as const;
 /** The same for a chart that can give the years after the Bible's time their full length (Regions, Main). */
 export const ALL_YEARS = [ -4025, LAST_YEAR ] as const;
-/** The years a chart that ends with the Bible's time leaves out; on the spiral they are picked like an era, by this name. */
-export const SKIPPED_YEARS = [ 100, 1870 ] as const, SKIPPED_ERA = 'later';
+/** The years a chart that ends with the Bible's time leaves out. */
+export const SKIPPED_YEARS = [ 100, 1870 ] as const;
+/** The years after the Bible's time: what opening the break shows. On the spiral they are picked like an era, by this name. */
+export const LATER_YEARS = [ 100, LAST_YEAR ] as const, LATER_ERA = 'later';
 type Bounds = readonly [ number, number ];
 type Window = [ number, number ];
 

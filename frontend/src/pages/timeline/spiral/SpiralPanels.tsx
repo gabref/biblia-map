@@ -8,10 +8,10 @@ import { jwFinderChapterHref } from '../../../routing/externalLinks';
 import type { Chapter, Person, RefersTo, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { formatDated, formatRange, isSpan, whenAlternatives } from '../../../timeline/format/dates';
+import { formatDated, formatYear, isSpan, whenAlternatives } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
-import { SKIPPED_YEARS } from '../../../timeline/scale/windows';
+import { LATER_YEARS } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { SourceList } from '../../../timeline/ui/SourceList';
@@ -97,7 +97,7 @@ function Capped<T>({ items, limit, onShowAll, children }: {
 }
 
 export function EraPanel({ era, layout, params, heading = true, className = 'spiral-panel spiral-summary' }: {
-   /** null: the years after the Bible's time, which the spiral skips. */
+   /** null: the years after the Bible's time. */
    era: SpiralEra | null; layout: SpiralLayout; params: RouteParams;
    /** false where the era's name is already shown (the accordion row, the sheet title). */
    heading?: boolean; className?: string;
@@ -109,7 +109,7 @@ export function EraPanel({ era, layout, params, heading = true, className = 'spi
    // Expanded lists are local: callers key the panel by era, so another era starts collapsed.
    const [ open, setOpen ] = useState({ events: false, texts: false, world: false, people: false });
    const showAll = (list: keyof typeof open) => setOpen({ ...open, [list]: true });
-   const [ lo, hi ] = era ? [ era.lo, era.hi ] : SKIPPED_YEARS;
+   const [ lo, hi ] = era ? [ era.lo, era.hi ] : LATER_YEARS;
    const windowParam: Array<[string, string]> = [['win', lo + '..' + hi]];
    const dated = era ? layout.dated.filter(e => lo <= e.year && e.year <= hi) : layout.later;
    const lists = ([
@@ -127,7 +127,8 @@ export function EraPanel({ era, layout, params, heading = true, className = 'spi
    return <section className={className}>
       <p className="eyebrow">{era ? t('timeline.spiral.eraOf', { n: layout.eras.indexOf(era) + 1, total: layout.eras.length }) : t('timeline.main.later.eyebrow')}</p>
       {heading && <h2>{era ? txt(era.event.title, locale) : t('timeline.main.later.title')}</h2>}
-      <div>{era ? spiralDate(era.event.when, locale) : formatRange(lo, hi, locale)} · {t('timeline.spiral.span', { count: hi - lo })} {era && <ReviewMark review={era.event.review} />}</div>
+      <div>{era ? <>{spiralDate(era.event.when, locale)} · {t('timeline.spiral.span', { count: hi - lo })} <ReviewMark review={era.event.review} /></>
+         : t('timeline.main.from', { date: formatYear(lo, locale) })}</div>
       {era && <>
          <UnverifiedLinksNote count={era.event.unverifiedLinks} />
          {era.event.sources.length > 0 && <Disclosure label={t('timeline.entry.sources')}>

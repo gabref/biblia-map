@@ -59,7 +59,7 @@ export function ChapterHeader({ store, chapter, prophecies, params, onPrev, onNe
 /** In place of the chapter while the years after the Bible's time have the chart: they have none. */
 export function LaterHeader(): React.ReactElement {
    const t = useT(), narrow = useTimelineNarrow();
-   return <header className="main-chapter-header" data-compact={narrow || undefined}>
+   return <header className="main-chapter-header" data-compact={narrow || undefined} tabIndex={-1}>
       <div className="main-chapter-heading">{!narrow && <span className="eyebrow">{t('timeline.main.later.eyebrow')}</span>}
          <strong>{t('timeline.main.later.title')}</strong> {narrow && <span className="main-chapter-written">{t('timeline.main.later.eyebrow')}</span>}</div>
       {!narrow && <span className="main-chapter-written">{t('timeline.main.later.intro')}</span>}

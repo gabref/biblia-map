@@ -42,15 +42,15 @@ export function FoundCurves({ store, scale, texts, writingAxis, referredAxis, se
 }
 
 /** The break of the axis opens the years it skips. On the drawing, not in it: that is an image to a screen reader. `x`, `y`: 0–1. */
-export function OpenYearsButton({ x, y, named, onOpen }: { x: number; y: number; named: boolean; onOpen(): void }): React.ReactElement {
+export function OpenYearsButton({ x, y, onOpen }: { x: number; y: number; onOpen(): void }): React.ReactElement {
    const t = useT(), label = t('timeline.main.later.open');
    return <button type="button" className="main-open-years" style={{ left: x * 100 + '%', top: y * 100 + '%' }} title={label} aria-label={label} onClick={onOpen}>
-      <UnfoldHorizontal size={16} aria-hidden="true" />{named && t('timeline.main.later.openShort')}</button>;
+      <UnfoldHorizontal size={13} aria-hidden="true" />{t('timeline.main.later.openShort')}</button>;
 }
 
-export function TextLegend(): React.ReactElement {
+export function TextLegend({ kinds }: { kinds: ReadonlySet<string> }): React.ReactElement {
    const t = useT();
-   return <div className="tl-legend"><strong>{t('timeline.main.lane.texts')}</strong>{KINDS.map(kind => <span key={kind}>
+   return <div className="tl-legend"><strong>{t('timeline.main.lane.texts')}</strong>{KINDS.filter(kind => kinds.has(kind)).map(kind => <span key={kind}>
       <svg aria-hidden="true" width={12} height={12} viewBox="0 0 12 12"><TextMark kind={kind} x={6} y={6} r={4.6} color="var(--ink-2)" /></svg>
       {t(`timeline.textKind.${kind}`)}</span>)}</div>;
 }

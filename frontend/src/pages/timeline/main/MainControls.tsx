@@ -2,12 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useT } from '../../../i18n';
 import type { Book } from '../../../timeline/contract';
 import { txt } from '../../../timeline/format/text';
-import { boundsFrom, goesLater, panWindow, windowLabel } from '../../../timeline/scale/windows';
+import { boundsFrom, goesLater, LATER_YEARS, panWindow, windowLabel } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import type { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
 import type { ZoneWidths } from '../../../timeline/scale/timeScale';
-import { LATER_YEARS, mainLanes, type MainLane, type MainWindow } from './mainLayout';
+import { mainLanes, type MainLane, type MainWindow } from './mainLayout';
 
 export interface MainOptions { allCurves: boolean; hideLow: boolean; arrowLabels: boolean; yearLine: boolean }
 interface OptionProps { options: MainOptions; onOptions(value: MainOptions): void }

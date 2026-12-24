@@ -8,7 +8,7 @@ import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, markFaceR
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, FILL_GAP, FILL_PITCH, HOLE_PX, labelBox, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type AxisFill, type FillYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
-import { goesLater, LAST_YEAR } from '../../../timeline/scale/windows';
+import { goesLater } from '../../../timeline/scale/windows';
 import { elsewhere, isText } from '../../../timeline/weight';
 import { yearFlagGeometry } from '../../../timeline/ui/YearFlag';
 import { txt } from '../../../timeline/format/text';
@@ -103,11 +103,10 @@ export function laterOffsets(lanes: ReadonlySet<MainLane>, need: ReturnType<type
    if (rows) y += 26 + EVENT_PITCH * rows + nameLine;
    const world = lanes.has('world') ? y : null;
    if (world !== null) y += 44 + WORLD_PITCH * LATER_WORLD_ROWS;
-   return { compact: false, plateRows: SELECTED_ROWS, field, rows, offsets: { writingAxis, referredAxis, names: referredAxis + 17, events, people: null,
+   // Chapters at the left edge leave the line over their squares to the names of their books.
+   return { compact: false, plateRows: SELECTED_ROWS, field: field - 14, rows, offsets: { writingAxis, referredAxis, names: referredAxis + 17, events, people: null,
       world, fulfilments: null, height: y + 12 } as LaneOffsets };
 }
-/** What opening the break shows. */
-export const LATER_YEARS = [ 100, LAST_YEAR ] as const;
 /** The years after the Bible's time have the chart to themselves; a sliver of it on the left changes nothing. */
 export function isLater(window: MainWindow): boolean {
    return goesLater(window) && (100 - window[0]) * 8 < window[1] - window[0];

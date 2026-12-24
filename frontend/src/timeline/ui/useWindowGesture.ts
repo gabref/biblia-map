@@ -126,7 +126,7 @@ export function useWindowGesture(
       onWindow(next: Range | null, kind: 'pan' | 'zoom'): void;
       canPan?(): boolean;
       onStart?(): void;
-      /** Regions represents an extended overview by an explicit window rather than null. */
+      /** Every year there is, where that is an explicit window rather than null: Regions, and Main with the later years open. */
       fullWindow?: Range;
       zoomFromFull?: boolean;
       minSpan?: number;
@@ -266,8 +266,7 @@ export function useWindowGesture(
          // Discard overshoot at the limits so reversing direction immediately changes the preview.
          at.factor = Math.max(min, Math.min(span / minSpan, at.factor * factor));
          const next = !from && !zoomFromFull && at.factor === 1 ? null :
-            zoomRange ? zoomRange(from, at.factor, at.value) ?? fullWindow ?? null :
-               zoomWindow(from, at.factor, at.value, bounds);
+            (zoomRange ? zoomRange(from, at.factor, at.value) : zoomWindow(from, at.factor, at.value, bounds)) ?? fullWindow ?? null;
          pending.current = next;
          if (previewFrame.current === null) previewFrame.current = requestAnimationFrame(() => {
             previewFrame.current = null;

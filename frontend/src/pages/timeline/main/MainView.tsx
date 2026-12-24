@@ -118,7 +118,10 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const target = useMemo<Target | null>(() =>
       entry ? { kind: entry.kind, id: entry.row.id } : targetId ? null : selection, [entry, targetId, selection]);
    const rawWindow = useViewParam('win');
-   const window = useMemo<MainWindow>(() => shownWindow(parseWindow(rawWindow), ALL_YEARS), [rawWindow]);
+   const window = useMemo<MainWindow>(() => {
+      const period = parseWindow(rawWindow);
+      return shownWindow(period, boundsFrom(period));
+   }, [rawWindow]);
    const [hover, setHover] = useState<string | null>(null);
    useKeepPressed(pins + ' ' + (target && formatTarget(target)));
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
@@ -148,18 +151,20 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const [ zoomSink ] = useState<ZoomSink>(() => ({ zoom: null }));
 
    // What the closed break hides brings its years with it (a link from another page, the pickers). Closed again by the
-   // reader, they stay closed.
+   // reader, they stay closed: it is let go with them (`onWindow`), or the way back to this address would open them.
+   const beyond = entry?.kind === 'event' && entry.row.kind === 'event' && !onShortAxis(entry.row) ? entry.row : null;
    const brought = useRef<string | null>(null);
    useEffect(() => {
-      const id = entry?.row.id ?? null, event = entry?.kind === 'event' && entry.row.kind === 'event' ? entry.row : null;
+      const id = entry?.row.id ?? null;
       if (brought.current === id) return;
       brought.current = id;
-      const year = !window && event && !onShortAxis(event) ? whenMid(event.when) : null;
+      const year = !window && beyond ? whenMid(beyond.when) : null;
       if (year !== null) setViewParams({ win: formatWindow(clampWindow(year - 100, year + 100, ALL_YEARS)) });
    }, [entry, window]);
 
+   const targetParams = (next: Target | null) => ({ sel: formatTarget(next), ...(legacy && { pin: writePins(pins) }) });
    function changeTarget(next: Target | null) {
-      setViewParams({ sel: formatTarget(next), ...(legacy && { pin: writePins(pins) }) });
+      setViewParams(targetParams(next));
    }
    function pickTarget(next: Target | null) {
       if (narrow && next && 'id' in next) setSheet(single(next.id));
@@ -193,9 +198,10 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    }
    function onWindow(value: MainWindow, kind?: 'pan' | 'zoom') {
       setHover(null);
-      const win = formatWindow(value);
-      setKept(kind === 'zoom' && !pins.length && resting ? { id: resting.id, win } : null);
-      setViewParams({ win });
+      // Zooming out of the opened years stops at every year there is: only the reader's own choice of "All" closes them.
+      const win = formatWindow(value ?? (kind && goesLater(window) ? [...ALL_YEARS] : null));
+      setKept(kind === 'zoom' && !pins.length && resting && !isLater(window) ? { id: resting.id, win } : null);
+      setViewParams({ win, ...(!win && beyond && targetParams(null)) });
    }
    const onZoom = (factor: number) => zoomSink.zoom ? zoomSink.zoom(factor) : onWindow(zoomWindow(window, factor, undefined, boundsFrom(window)), 'zoom');
    const missing = (targetId && (selected.status === 'notShown' || (selected.status === 'found' && !entry))) ? targetId :

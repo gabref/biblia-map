@@ -170,7 +170,8 @@ it('opens the whole of a zone that is pulled well past its widest, once', () => 
    fireEvent.pointerMove(handle, { clientX: 660, pointerId: 1 });
    fireEvent.pointerMove(handle, { clientX: 640, pointerId: 1 });
    expect(onPast).toHaveBeenCalledTimes(1);
-   expect(onChange).toHaveBeenCalledTimes(1);
+   // Closed again, it is as wide as the reader had it.
+   expect(onChange.mock.calls).toEqual([ [ 'gap', 100 ], [ 'gap', 52 ] ]);
 });
 it('keeps secondary lists closed by default', () => {
    render(<Disclosure label="Who speaks of it">list</Disclosure>);
@@ -268,6 +269,17 @@ it('holds a drag at the end of the Bible’s time until it is pulled well beyond
       rerender(strip([ -400, 104 ]));
       fireEvent.keyDown(end, { key: 'PageUp' });
       expect(onWindow).toHaveBeenLastCalledWith([ -400, 354 ]);
+      // From its very end a small pull to the right moves nothing, neither the window nor its edge.
+      onWindow.mockClear();
+      expect(pull(end, at + 10)).toEqual([ -400, 104 ]);
+      expect(pull(body, at + 10)).toEqual([ -400, 104 ]);
+      // "End" makes the same two steps.
+      rerender(strip([ -400, 0 ]));
+      fireEvent.keyDown(body, { key: 'End' });
+      expect(onWindow).toHaveBeenLastCalledWith([ -296, 104 ]);
+      rerender(strip([ -296, 104 ]));
+      fireEvent.keyDown(body, { key: 'End' });
+      expect(onWindow).toHaveBeenLastCalledWith([ 1650, 2050 ]);
    } finally {
       vi.unstubAllGlobals();
    }

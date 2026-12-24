@@ -4,16 +4,16 @@ import { useLocale, useT, type TranslateFn } from '../../../i18n';
 import type { Chapter, EntryMeta, SetId } from '../../../timeline/contract';
 import { useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { formatDated, formatRange } from '../../../timeline/format/dates';
+import { formatDated, formatYear } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
-import { SKIPPED_ERA, SKIPPED_YEARS } from '../../../timeline/scale/windows';
+import { LATER_ERA, LATER_YEARS } from '../../../timeline/scale/windows';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
 import { TimelineEmpty } from '../../../timeline/ui/TimelineEmpty';
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
-import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
+import { PeriodElsewhere, TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { isText } from '../../../timeline/weight';
@@ -57,10 +57,10 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
    const selected = eraId ? store.get(eraId) : null;
    const selectedEra = layout.eras.find(e => e.event === selected?.row);
    // The era with most of the period kept from another view (owner 2026-12-23), the nearest when none has a part of it;
-   // without a period, the one with most chapters. The years the spiral skips count as one, with their own lists.
+   // without a period, the one with most chapters. The years after the Bible's time count as one, with their own lists.
    const years = (e: { lo: number; hi: number }) => period ? Math.min(e.hi, period[1]) - Math.max(e.lo, period[0]) : 0;
-   const [ lo, hi ] = SKIPPED_YEARS;
-   const later = layout.later.length > 0 && (eraId === SKIPPED_ERA || (!selectedEra && !!period && layout.eras.every(e => years(e) < years({ lo, hi }))));
+   const [ lo, hi ] = LATER_YEARS;
+   const later = layout.later.length > 0 && (eraId === LATER_ERA || (!selectedEra && !!period && layout.eras.every(e => years(e) < years({ lo, hi }))));
    const era = later ? undefined : selectedEra
       ?? layout.eras.reduce<SpiralEra | undefined>((best, e) =>
          !best || (years(e) - years(best) || e.chapters.length - best.chapters.length) > 0 ? e : best, undefined);
@@ -72,8 +72,8 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
          name: txt(e.event.title, locale), review: reviewText(e.event, t),
          facts: [ phone ? formatDated(e.event.when, locale) : spiralDate(e.event.when, locale),
             e.chapters.length ? t('timeline.spiral.chapters', { count: e.chapters.length }) : t('timeline.spiral.noChapter') ] })),
-      ...layout.later.length ? [ { id: SKIPPED_ERA, era: null, name: t('timeline.main.later.title'), review: '',
-         facts: [ formatRange(lo, hi, locale), t('timeline.main.later.count', { texts: layout.later.filter(e => isText(e.event)).length,
+      ...layout.later.length ? [ { id: LATER_ERA, era: null, name: t('timeline.main.later.title'), review: '',
+         facts: [ t('timeline.main.from', { date: formatYear(lo, locale) }), t('timeline.main.later.count', { texts: layout.later.filter(e => isText(e.event)).length,
             finds: layout.later.filter(e => e.event.textKind === 'find').length, world: layout.later.filter(e => !e.event.textKind).length }) ] } ] : [],
    ];
    const current = list.find(row => row.era === (era ?? null) && (era || later));
@@ -118,6 +118,7 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
    const sheetChapter = sheet?.kind !== 'chapter' ? undefined : pinnedChapter ?? (tapped?.kind === 'chapter' ? tapped.row : undefined);
    const sheetEra = sheet?.kind === 'era' ? list.find(row => row.id === sheet.id) : undefined;
    return <>
+      {!layout.later.length && <PeriodElsewhere params={params} />}
       {((pin && (!pinned || pinned.kind !== 'chapter')) || (eraId && !selectedEra && !later)) &&
          <p>{t('timeline.notShown')}</p>}
       <div className="spiral-overview">

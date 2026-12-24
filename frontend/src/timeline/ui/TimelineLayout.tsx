@@ -1,5 +1,5 @@
 import { ArrowRight, Info } from 'lucide-react';
-import { useId, useMemo, useRef, useState } from 'react';
+import { Fragment, useId, useMemo, useRef, useState } from 'react';
 import { PageHeader } from '../../components/PageHeader';
 import { IconButton } from '../../components/ui/Button';
 import { useLocale, useT } from '../../i18n';
@@ -15,8 +15,11 @@ import { TimelineFiltersContext, useTimelineNarrow } from './TimelineFilters';
 import { TimelineViewSwitcher } from './TimelineViewSwitcher';
 import './timeline.css';
 
-/** The period kept from another view when this one cannot draw it alone: only Regions and the main chart go on after the Bible's time. */
-function PeriodElsewhere({ params }: { params: RouteParams }): React.ReactElement | null {
+/**
+ * The period kept from another view when this one cannot draw it alone: only Regions and the main chart go on after the
+ * Bible's time. The spiral says so itself, when it has no list for those years.
+ */
+export function PeriodElsewhere({ params }: { params: RouteParams }): React.ReactElement | null {
    const t = useT(), locale = useLocale(), period = parseWindow(useViewParam('win'));
    const now = period && !shownWindow(period) ? formatWindow(period) : null;
    // The line keeps its room once drawn: choosing another period must not move the chart under the finger.
@@ -26,7 +29,8 @@ function PeriodElsewhere({ params }: { params: RouteParams }): React.ReactElemen
    // The link names the period itself: the view may show other years by now (an era of the spiral, a year of the map).
    return <p role="status" style={now ? undefined : { visibility: 'hidden' }}>
       {t('timeline.period.elsewhere', { range: formatRange(...parseWindow(win)!, locale) })}{' '}
-      <AppLink href={timelineHref('regions', params, [ [ 'win', win ] ])}>{t('timeline.view.regions.title')}</AppLink></p>;
+      {([ 'regions', 'main' ] as const).map((view, i) => <Fragment key={view}>{i > 0 && ' · '}
+         <AppLink href={timelineHref(view, params, [ [ 'win', win ] ])}>{t(`timeline.view.${view}.title`)}</AppLink></Fragment>)}</p>;
 }
 
 /**
@@ -67,7 +71,7 @@ export function TimelineLayout({ view, title, description, about, actions, child
             <ManifestSetSwitch set={set} />
             <TimelineViewSwitcher params={params} active={view} />
          </>}
-         {(view === 'map' || view === 'spiral' || view === 'prophecies') && <PeriodElsewhere params={params} />}
+         {(view === 'map' || view === 'prophecies') && <PeriodElsewhere params={params} />}
          {children}
          {narrow && view !== 'research' && <AppLink className="tl-research-link" href={researchHref(undefined, params)}>
             {t('timeline.layout.researchLink')}<ArrowRight size={16} aria-hidden="true" />

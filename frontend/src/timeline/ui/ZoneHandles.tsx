@@ -79,6 +79,8 @@ export function ZoneHandles({ handles, viewWidth, top, bottom, height, onChange 
             const width = start.width + (start.x - e.clientX) * start.ratio;
             if (!h.onPast || width < h.max * 1.5) return resize(width);
             drag.current = null;
+            // Closed again, the zone is as wide as before the pull.
+            onChange(h.zone, start.width);
             h.onPast();
          }} onLostPointerCapture={() => { drag.current = null; }}>
          <rect x={h.x - hit / 2} y={y} width={hit} height={slice} fill="transparent" />

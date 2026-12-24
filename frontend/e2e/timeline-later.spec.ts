@@ -100,6 +100,66 @@ test('desktop: the break opens when its edge is pulled well past its widest', as
    await expect(page).toHaveURL(url => url.searchParams.get('win') === '100..2050');
 });
 
+test.describe('the button on the break', () => {
+   test.use({ viewport: { width: 1180, height: 820 }, hasTouch: true });
+   const grips = (page: Page) => page.locator('.tl-zone-handle').evaluateAll(handles => handles.slice(0, 2).map(handle => {
+      const { x, y, width, height } = [ ...handle.querySelectorAll('rect') ].at(-1)!.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+   }));
+
+   test('leaves the handles beside it to a finger', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'a tablet');
+      await gotoReady(page, '/timeline');
+      const handle = page.getByRole('separator', { name: /Gap of 1,770 years/ });
+      const width = async () => Number(await handle.getAttribute('aria-valuenow'));
+      const before = await width();
+      const cdp = await page.context().newCDPSession(page);
+      await handle.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const [ { x, y } ] = await grips(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ { x, y } ] });
+      for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ { x: x - i * 4, y } ] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await expect.poll(width).toBeGreaterThan(before + 15);
+      await expect(page).toHaveURL(url => !url.searchParams.has('win'));
+   });
+   for (const [ width, height ] of [ [ 1180, 820 ], [ 1366, 768 ], [ 1920, 1080 ], [ 390, 844 ] ]) {
+      test(`covers no chapter, no name and no handle at ${width}×${height}`, async ({ page }, testInfo) => {
+         test.skip(isMobileProject(testInfo), 'the size is set here');
+         // The site's own data: the first century has 260 chapters up to the edge of the break.
+         await page.unrouteAll();
+         await page.setViewportSize({ width, height });
+         await gotoReady(page, '/timeline');
+         await expect(open(page)).toHaveCount(1);
+         expect(await open(page).evaluate(button => {
+            const own = button.getBoundingClientRect(), chart = button.closest('.main-drawing')!;
+            const under = (selector: string) => [ ...chart.querySelectorAll(selector) ].filter(el => {
+               const { left, right, top, bottom } = el.getBoundingClientRect();
+               return left < own.right - 0.5 && right > own.left + 0.5 && top < own.bottom - 0.5 && bottom > own.top + 0.5;
+            }).map(el => el.textContent || el.getAttribute('data-chapter') || el.nodeName);
+            return [ under('[data-chapter]'), under('.main-book-label, .main-gap-years, .main-tick, .main-axis-year'), under('.tl-zone-handle > rect:last-child') ];
+         })).toEqual([ [], [], [] ]);
+      });
+   }
+});
+
+test('phone: two fingers go from the opened years to all there are, and do not close them', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline?win=100..2050');
+   const chart = page.locator('.main-drawing');
+   await chart.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+   const box = (await chart.boundingBox())!, x = page.viewportSize()!.width / 2, y = Math.min(box.y + box.height / 2, 600);
+   const cdp = await page.context().newCDPSession(page);
+   const fingers = (apart: number) => [ { x: x - apart, y, id: 0 }, { x: x + apart, y, id: 1 } ];
+   for (let pinch = 0; pinch < 4; pinch++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers(150) });
+      for (let apart = 135; apart >= 45; apart -= 15) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: fingers(apart) });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.waitForTimeout(350);
+      await expect(mark(page, 'gutenberg')).toHaveCount(1);
+   }
+   await expect(page).toHaveURL(url => url.searchParams.get('win') === '-4025..2050');
+});
+
 test('the strip shows the same periods as ever until it is moved on', async ({ page }) => {
    await gotoReady(page, '/timeline');
    const strip = page.locator('.tl-period-box');

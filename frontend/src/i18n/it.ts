@@ -1023,6 +1023,7 @@ export const it: Messages = {
    'timeline.main.pill.world': 'Storia del mondo',
    'timeline.main.pill.fulfilments': 'Adempimenti',
    'timeline.main.arrowLabels': 'Scritte sulle frecce',
+   'timeline.main.yearLineOnly': 'Riga dell’anno · {year}.',
    'timeline.main.yearLineNote': 'Riga dell’anno · {year}: {count, plural, one {# personaggio in vita} other {# personaggi in vita}} tra quelli mostrati, in evidenza.',
    'timeline.main.yearCount': '{count} su {total} in vita',
    'timeline.main.pinYear': 'Fissa anno',

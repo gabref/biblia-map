@@ -2225,7 +2225,11 @@ fn check_text_history(checker: &mut Checker, event: &raw::Event, what: &str, at:
    }
    checker.check_ids(&event.finds, "event", at);
    let found = raw_bounds(Some(&event.when));
+   let mut listed = HashSet::new();
    for id in event.finds.iter() {
+      if !listed.insert(id) {
+         checker.error(at, format!("{what} finds `{id}` twice"));
+      }
       match checker.texts.get(id) {
          None if !checker.events.contains_key(id) => {}
          None | Some(raw::TextKind::Find) => checker.error(
@@ -4083,6 +4087,9 @@ importance = "major"
       assert!(errors.is_empty(), "{errors:?}");
       assert!(warnings.is_empty(), "{warnings:?}");
 
+      let (errors, _) = run(&found("1947 CE", "great-scroll\", \"great-scroll"));
+      let twice = "event `scroll-found` finds `great-scroll` twice";
+      assert!(has(&errors, twice), "{errors:?}");
       let (errors, _) = run(&found("200 BCE", "great-scroll"));
       let early = "event `scroll-found` finds `great-scroll` before it was written";
       assert!(has(&errors, early), "{errors:?}");

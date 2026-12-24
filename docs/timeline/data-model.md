@@ -921,8 +921,10 @@ lists them with the years it skips.
 - `importance`: `major` only for the few that everyone has heard of, which come before the other texts
   where room is short; `minor` for what only a closer look needs, shown in windows of 300 years or
   less. In the lanes of Regions even a `major` text comes after what the Bible tells.
-- A find names its texts in `finds`. The page draws the line from when a text was written to when it
-  was found, and links the two cards both ways. A find cannot come before the text was written.
+- A find names its texts in `finds`, each once. The page draws the line from when a text was written
+  to when it was found, and links the two cards both ways. A find cannot come before the text was
+  written. Leave `finds` out when no single text of the data came back with it, as with a whole
+  store of fragments.
 - `scope = "world"`, except for what the Bible itself tells.
 
 ```toml

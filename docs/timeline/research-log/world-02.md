@@ -18,7 +18,8 @@ through a tool that returns a small model's extract, not the raw text. Wikipedia
 
 1. **The Armenians in 1915.** The title of `armenian-massacres-and-deportations` says "massacres and deportations".
    Both works cited for it call it genocide. The word appears in the Holocaust Museum's source title and in the entry's
-   note. `genocide-in-rwanda` does use "genocide" in its title, so the two are not treated alike. Keep or change.
+   note. `genocide-in-rwanda` does use "genocide" in its title, so the two are not treated alike.
+   Kept as it is: the owner's choice, 2026-12-24.
 2. **Dates before the Flood (2370 BCE).** The first Sumerian cities, the pyramids, Caral and the start of the Indus
    cities were left out, because their usual dates clash with the Bible's chronology. The writers drew the line at
    2200 BCE. Also left out for this reason: Jomon Japan, early Crete and Troy, the Xia dynasty, Kerma's start.
